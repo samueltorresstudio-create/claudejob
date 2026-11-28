@@ -100,3 +100,9 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 ## 79 · Comparado con las referencias de 15 M (28-11-2026)
 - **«Muy malo» comparado con naranjas/caballos.** Causa: personajes diminutos en plano general, cámara de frente a la pared, mitad inferior de suelo vacío, nadie hace nada con las manos, luz beige y apagada, todo en el mismo establo. Arreglo: **plano medio o medio-general**, con el protagonista ocupando el 40–60 % del alto; cámara a la altura del pecho y en diagonal (3/4) para que el fondo tenga profundidad; contorno de tinta también en el decorado; luz de sol fuerte y colores saturados.
 - **NO hacer la vaca en 3D**: la de Blender salió «feísima». Las vacas son SIEMPRE el dibujo `vaca2d` aprobado, pero grandes y cerca de cámara, no en fila al fondo.
+- **Método v2 del 79 (28-11-2026), para los próximos vídeos:**
+  - Plan plano a plano revisado por los 4 agentes en 2 vueltas, más bocetos revisados otra vez antes del render.
+  - Las referencias van grabadas a 2× → cortan cada 3,5 s reales; unos 28 planos en 70 s y una acción por palabra con carga.
+  - Cámara calculada desde los personajes: protagonista en PM (de la cadera a la cabeza), secundarios con solo la cabeza dentro. Auditor `check2.js`: cabeza y manos dentro, cara fuera del subtítulo, cámara ≤1 s quieta.
+  - Actuación con `acting.js`: brazos con codo, poses con nombre y caras nuevas; labial con cualquier cara.
+  - El usuario quitó la nube de pensamiento («queda muy mal»): las ideas se cuentan con gestos, nunca con bocadillos.

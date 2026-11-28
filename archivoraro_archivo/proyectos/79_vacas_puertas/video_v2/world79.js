@@ -284,7 +284,7 @@ const W2 = (() => {
   // ---------- ambientes (color según la emoción) ----------
   const MOODS = {
     establo: { sun: '#fff4e0', sunI: 1.6, dir: [.5, .7, .6], hemi: '#eaf2ff', ground: '#7a5a38', hemiI: .7, fog: '#e8dcc4', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .18, tint: [1.0, 1.0, 1.0], sat: 1.25 },
-    establo27: { sun: '#ffc888', sunI: 1.8, dir: [.5, .7, .6], hemi: '#ffe8d0', ground: '#7a4a6a', hemiI: .7, fog: '#e0c090', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .3, tint: [1.06, 1.0, .9], sat: 1.25 },
+    establo27: { sun: '#ffb870', sunI: 2.0, dir: [.5, .7, .6], hemi: '#ffd8b0', ground: '#7a4a6a', hemiI: .8, fog: '#e0c090', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .35, tint: [1.14, 1.0, .82], sat: 1.32 },
     noche: { sun: '#4a6fb0', sunI: .12, dir: [-.4, .8, .5], hemi: '#2a3e6a', ground: '#1a1410', hemiI: .35, fog: '#1c2a48', fogD: .022, top: '#0c1630', hor: '#25335a', bloom: .5, tint: [.92, .98, 1.08], sat: 1.0, night: 1 },
     nieve: { sun: '#ffe8c8', sunI: 1.2, dir: [-.5, .4, .5], hemi: '#c8d8f0', ground: '#6e8cc8', hemiI: .8, fog: '#d8dee8', fogD: .004, top: '#2b3f7a', hor: '#f4b98a', bloom: .15, tint: [.98, 1.0, 1.03], sat: 1.2 },
     nieveCub: { sun: '#e8eef8', sunI: .7, dir: [-.3, .8, .4], hemi: '#d8e0ec', ground: '#6e8cc8', hemiI: 1.0, fog: '#c8d0dc', fogD: .012, top: '#8a9ab8', hor: '#d8dee8', bloom: .12, tint: [.98, 1.0, 1.03], sat: 1.15 },
@@ -293,7 +293,7 @@ const W2 = (() => {
     tele: { sun: '#4a6fb0', sunI: .2, dir: [-.4, .8, .5], hemi: '#2a3e6a', ground: '#1a1410', hemiI: .3, fog: '#1c2a48', fogD: .02, top: '#0c1630', hor: '#25335a', bloom: .5, tint: [.97, 1.0, 1.04], sat: 1.0, night: 1 },
     vecino: { sun: '#ff9a50', sunI: 1.5, dir: [-.4, .8, .4], hemi: '#9ab0e0', ground: '#4a3428', hemiI: .55, fog: '#a89078', fogD: 0, top: '#000', hor: '#000', bloom: .3, tint: [1.04, .99, .94], sat: 1.25},
     vecinoMal: { sun: '#ff8a40', sunI: 1.2, dir: [-.4, .8, .4], hemi: '#7a90c0', ground: '#3a2a20', hemiI: .45, fog: '#a89078', fogD: 0, top: '#000', hor: '#000', bloom: .25, tint: [.98, .97, 1.0], sat: 1.0},
-    vecinoFrio: { sun: '#5a8cff', sunI: .9, dir: [.5, .7, .4], hemi: '#5a6a9a', ground: '#1e2438', hemiI: .5, fog: '#1e2438', fogD: 0, top: '#000', hor: '#000', bloom: .4, tint: [.96, 1.0, 1.06], sat: 1.15},
+    vecinoFrio: { sun: '#7aa8ff', sunI: 1.1, dir: [.5, .7, .4], hemi: '#6a80c0', ground: '#1e2438', hemiI: .6, fog: '#1e2438', fogD: 0, top: '#000', hor: '#000', bloom: .45, tint: [.9, .98, 1.14], sat: 1.15},
     tienda: { sun: '#ffb45a', sunI: 1.0, dir: [-.3, .9, .5], hemi: '#fff0d8', ground: '#6a4a28', hemiI: .5, fog: '#d8c8b0', fogD: 0, top: '#000', hor: '#000', bloom: .1, tint: [1.03, 1.0, .96], sat: 1.25},
     pasillo: { sun: '#ffc88a', sunI: .3, dir: [-.6, .7, .2], hemi: '#eef0ff', ground: '#a89878', hemiI: .45, fog: '#d8c8b0', fogD: .006, top: '#000', hor: '#000', bloom: .18, tint: [1.03, 1.0, .97], sat: 1.1 },
   };
