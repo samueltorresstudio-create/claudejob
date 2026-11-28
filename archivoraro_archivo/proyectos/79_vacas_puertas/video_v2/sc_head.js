@@ -2,7 +2,7 @@
 // Reglas (camara_animacion.md): cámara SIEMPRE en movimiento (máx. 1 s quieta), calculada desde los personajes (followcam.js) → nadie recortado;
 // personajes vivos (life.js: parpadeo, mirada, cabeza, respiración, gestos, labial); vacas con cola, orejas, masticar y respirar; luz y color por emoción.
 window.CFG = { capY: 1365, capSize: 92, transDur: .35, blurK: .4, antic: 0, blurChars: false, transDefault: 'cut', flash: false,
-  trans: { p11: 'cut', p12: 'cut', p13: 'glide', p25: 'glide' } };
+  trans: {} };
 const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const EVS = {}; window.SCRIPT.forEach(l => { EVS[l.sc] = EVS[l.sc] || (() => ({})); });
 const capWords = (sc, li) => { const L = window.SCRIPT.filter(l => l.sc === sc)[li]; return L ? L.cap.split(' ').map(w => norm(w.split('|')[0])) : []; };

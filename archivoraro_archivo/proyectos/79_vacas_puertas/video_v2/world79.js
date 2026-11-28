@@ -289,7 +289,7 @@ const W2 = (() => {
     nieve: { sun: '#ffe8c8', sunI: 1.2, dir: [-.5, .4, .5], hemi: '#c8d8f0', ground: '#6e8cc8', hemiI: .8, fog: '#d8dee8', fogD: .004, top: '#2b3f7a', hor: '#f4b98a', bloom: .15, tint: [.98, 1.0, 1.03], sat: 1.2 },
     nieveCub: { sun: '#e8eef8', sunI: .7, dir: [-.3, .8, .4], hemi: '#d8e0ec', ground: '#6e8cc8', hemiI: 1.0, fog: '#c8d0dc', fogD: .012, top: '#8a9ab8', hor: '#d8dee8', bloom: .12, tint: [.98, 1.0, 1.03], sat: 1.15 },
     prado: { sun: '#ffe066', sunI: 1.6, dir: [-.5, .7, .4], hemi: '#cfe8ff', ground: '#4caf3a', hemiI: .9, fog: '#e8f0d8', fogD: .003, top: '#3fa0f0', hor: '#9ad8ff', bloom: .3, tint: [1.0, 1.0, .98], sat: 1.25},
-    sueno: { sun: '#ffd9a0', sunI: .9, dir: [.3, .9, .5], hemi: '#1e2b4a', ground: '#1e2b4a', hemiI: .45, fog: '#1e2b4a', fogD: .012, top: '#000', hor: '#000', bloom: .6, tint: [.95, .98, 1.05], sat: 1.15 },
+    sueno: { sun: '#ffd9a0', sunI: .9, dir: [.3, .9, .5], hemi: '#1e2b4a', ground: '#1e2b4a', hemiI: .45, fog: '#1e2b4a', fogD: .035, top: '#000', hor: '#000', bloom: .6, tint: [.95, .98, 1.05], sat: 1.15 },
     tele: { sun: '#4a6fb0', sunI: .2, dir: [-.4, .8, .5], hemi: '#2a3e6a', ground: '#1a1410', hemiI: .3, fog: '#1c2a48', fogD: .02, top: '#0c1630', hor: '#25335a', bloom: .5, tint: [.97, 1.0, 1.04], sat: 1.0, night: 1 },
     vecino: { sun: '#ff9a50', sunI: 1.5, dir: [-.4, .8, .4], hemi: '#9ab0e0', ground: '#4a3428', hemiI: .55, fog: '#a89078', fogD: 0, top: '#000', hor: '#000', bloom: .3, tint: [1.04, .99, .94], sat: 1.25},
     vecinoMal: { sun: '#ff8a40', sunI: 1.2, dir: [-.4, .8, .4], hemi: '#7a90c0', ground: '#3a2a20', hemiI: .45, fog: '#a89078', fogD: 0, top: '#000', hor: '#000', bloom: .25, tint: [.98, .97, 1.0], sat: 1.0},

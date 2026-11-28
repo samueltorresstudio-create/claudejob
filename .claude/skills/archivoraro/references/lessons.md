@@ -106,3 +106,5 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - Cámara calculada desde los personajes: protagonista en PM (de la cadera a la cabeza), secundarios con solo la cabeza dentro. Auditor `check2.js`: cabeza y manos dentro, cara fuera del subtítulo, cámara ≤1 s quieta.
   - Actuación con `acting.js`: brazos con codo, poses con nombre y caras nuevas; labial con cualquier cara.
   - El usuario quitó la nube de pensamiento («queda muy mal»): las ideas se cuentan con gestos, nunca con bocadillos.
+- **Render en el PC del usuario: la fuente Inter va DENTRO del proyecto** (`fonts/*.otf` + `@font-face` en index.html). Sin eso, Windows pone una fuente con serifa en los subtítulos y en los letreros (28-11-2026).
+- Establo largo: las lámparas cuelgan sobre el eje central → cámara y personaje desplazados 1 m del eje (si no, sale un cono verde gigante). El fondo del tejado se tapa con niebla. Transición «glide» entre sitios = fotograma negro → usar corte.

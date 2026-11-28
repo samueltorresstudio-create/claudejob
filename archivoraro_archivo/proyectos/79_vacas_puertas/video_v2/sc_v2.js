@@ -2,7 +2,7 @@
 // Reglas (camara_animacion.md): cámara SIEMPRE en movimiento (máx. 1 s quieta), calculada desde los personajes (followcam.js) → nadie recortado;
 // personajes vivos (life.js: parpadeo, mirada, cabeza, respiración, gestos, labial); vacas con cola, orejas, masticar y respirar; luz y color por emoción.
 window.CFG = { capY: 1365, capSize: 92, transDur: .35, blurK: .4, antic: 0, blurChars: false, transDefault: 'cut', flash: false,
-  trans: { p11: 'cut', p12: 'cut', p13: 'glide', p25: 'glide' } };
+  trans: {} };
 const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const EVS = {}; window.SCRIPT.forEach(l => { EVS[l.sc] = EVS[l.sc] || (() => ({})); });
 const capWords = (sc, li) => { const L = window.SCRIPT.filter(l => l.sc === sc)[li]; return L ? L.cap.split(' ').map(w => norm(w.split('|')[0])) : []; };
@@ -392,10 +392,10 @@ S.p24 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, tD = wd(B, 'd
 
 // ---------- 25 · El establo largo en penumbra: filas sin fin; se encienden 12 visores en ola; el Cine, pequeño, abre los brazos ----------
 S.p25 = (t, D, B) => { setup(t, 'long', 'sueno'); const T = t, L0 = 4000, tC = wd(B, 'ciento');
-  camK(eM(clamp(t / D)), [L0, 1.6, 2.5], [L0, 1.4, -6], 40, [L0, 4.2, 8.5], [L0, 1.2, -14], 46);
+  camK(eM(clamp(t / D)), [L0 + 1.3, 1.5, 1.0], [L0 + 1.0, 1.4, -6], 40, [L0 + 1.4, 3.0, 7.5], [L0 + .9, 1.0, -14], 46);
   const L = []; let n = 0;
   for (let r = 0; r < 14; r++) for (const sd of [-1, 1]) { const z = -3 - r * 2.6, x = L0 + sd * 2.6; const lit = n < 12 && r < 6; const on = lit && t > tC - .6 + n * .07; L.push(COW(V3(x, 0, z), T, { var: ['frisona', 'gorda', 'parda', 'negra'][(r + (sd > 0 ? 1 : 0)) % 4], seed: r * 2 + (sd > 0 ? 1 : 0), vr: on ? 1 : 0, screenShow: on ? 1 : 0, tag: 10 + r * 3 }, on ? 'feliz' : 'serio', {}, true)); if (lit) n++; }
-  L.push(PJV('granjero2d', V3(L0, 0, -4.5), 1.75, t, { act: [[0, 'reposo'], [tC - .5, 'brazosArribaGrito', { dur: .4 }]], faces: [[0, 'feliz'], [tC, 'risa']], life: { seed: 1 } }));
+  L.push(PJV('granjero2d', V3(L0 + 1.0, 0, -4.5), 1.75, t, { act: [[0, 'reposo'], [tC - .5, 'brazosArribaGrito', { dur: .4 }]], faces: [[0, 'feliz'], [tC, 'risa']], life: { seed: 1 } }));
   return out(L); };
 
 // ---------- 26 · El vecino vuelve a la tienda (campanilla); el tendero le ofrece PIENSO y él lo aparta con la mano ----------
