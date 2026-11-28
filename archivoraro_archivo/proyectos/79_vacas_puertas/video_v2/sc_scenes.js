@@ -79,7 +79,7 @@ S.p03 = (t, D, B) => { setup(t, 'snow', 'nieve'); const T = t, tT = wd(B, 'teled
   cam2(() => [PM(ve, 1.86, .5)], t, D, { yaw: 36, occ: .72, elev: -.3, side: -.35 }, { yaw: 52, occ: .66, elev: -.25, side: -.5 });
   const head = scr(ve, 1.86, 300, 260), sack = P3(3002.75, .5, 1.0);
   const L = [PJV('granjero2d', iz, 1.75, t, { act: [[0, 'cruzado']], faces: [[0, 'aburrido']], o: { invierno: 1 }, life: { seed: 1, look: [.7, 0] } }),
-    PJV('vecino2d', ve, 1.86, t, { flip: true, act: [[0, 'señala'], [tT - .25, { L: { d: [-120, -520], hand: 'open', front: 1, out: 'out' }, R: { d: [-120, -520], hand: 'open', front: 1, out: 'out' } }, { dur: .3, wig: 6, wigF: 3 }]], faces: [[0, 'picaro'], [tT - .2, 'confiado'], [tT + .5, 'risa']], o: { invierno: 1 }, life: { seed: 2, words: LIFE.words(B, CUR, 0) } })];
+    PJV('vecino2d', ve, 1.86, t, { flip: true, act: [[0, 'señala'], [tT - .25, { L: { d: [300, -470], hand: 'open', out: 'down' }, R: { d: [300, -470], hand: 'open', out: 'down' } }, { dur: .3, wig: 6, wigF: 3 }]], faces: [[0, 'picaro'], [tT - .2, 'confiado'], [tT + .5, 'risa']], o: { invierno: 1 }, life: { seed: 2, words: LIFE.words(B, CUR, 0) } })];
   return out(L, ACT.prop('sack', [sack.x, sack.y], [1, 0], sack.s * .75, 70) + breath(ve, 1.86, T, 1, -1) ); };
 
 // ---------- 4 · PG: el pueblo nevado de Turquía (minarete), el establo enterrado en nieve; grúa que baja ----------
@@ -151,7 +151,7 @@ S.p11 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, cF = V3(.75, 0,
   camC({ pos: [.75 + .35 * (1 - k), 1.24 + .04 * k, -4.45 + 2.05 - .75 * k], look: [.75, 1.2, -4.45], fov: 40 - 6 * k });
   const L = [COW(cF, T, { var: 'gorda', seed: 7, tag: 33, vr: 1, screenShow: on ? 1 : 0, vrGlow: on, head: [0, 0, on ? Math.sin(T * 10) * 2 * clamp(1 - (t - .42) * 2) : 0] }, on ? 'sorpresa' : 'serio', {}, true)];
   const btn = cowPt(cF, 790, 738), v0 = cowPt(cF, 404, 748), v1 = cowPt(cF, 786, 888), press = clamp((t - .12) / .22) * clamp((.62 - t) / .2);
-  const finger = press > 0 ? `<g transform="translate(${(btn.x + 260 * (1 - press)).toFixed(0)},${(btn.y - 120 * (1 - press)).toFixed(0)})"><path d="M0,0 L170,-80" stroke="#261717" stroke-width="${(26 * btn.s * 4).toFixed(0)}" stroke-linecap="round"/><circle r="${(40 * btn.s * 4).toFixed(0)}" fill="#261717"/></g>` : '';
+  const finger = press > 0 ? `<g transform="translate(${(btn.x + 30 + 300 * (1 - press)).toFixed(0)},${(btn.y - 30 - 160 * (1 - press)).toFixed(0)})"><path d="M0,0 L260,-140" stroke="#261717" stroke-width="${(16 * btn.s * 4).toFixed(0)}" stroke-linecap="round"/><circle cx="6" cy="-4" r="${(14 * btn.s * 4).toFixed(0)}" fill="#261717"/></g>` : '';
   const glow = on ? `<defs><radialGradient id="vg11"><stop offset="0" stop-color="#3cf0b0" stop-opacity=".55"/><stop offset="1" stop-color="#3cf0b0" stop-opacity="0"/></radialGradient></defs><ellipse cx="${((v0.x + v1.x) / 2).toFixed(0)}" cy="${((v0.y + v1.y) / 2 + 60).toFixed(0)}" rx="${(Math.abs(v1.x - v0.x) * 1.1).toFixed(0)}" ry="${(Math.abs(v1.y - v0.y) * 2.6).toFixed(0)}" fill="url(#vg11)" style="mix-blend-mode:screen"/>` : '';
   // apertura: el rectángulo de la pantalla crece hasta llenar el cuadro (con el prado dentro) — empalma con la máscara de lente del plano 12
   const ko = clamp((t - (D - .45)) / .45), ex = eIO(ko);
