@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#efe6d4}</style></head><body>
+<svg id="sh" width="2160" height="1920" viewBox="0 0 2160 1920"></svg>
+<script src="tendero2d.js"></script><script src="pjt.js"></script><script src="models.js"></script><script src="models79.js"></script><script src="models79c.js"></script><script src="acting.js"></script>
+<script>
+window.draw = (cells) => { let o = ''; cells.forEach((c, i) => { const col = i % 6, row = Math.floor(i / 6), x = col * 360, y = row * 480;
+  const base = { face: c.face, id: 'c' + i }; const fnO = window[c.fn]({}); // para leer hombros
+  const opt = Object.assign({}, base, c.o || {}); const tmp = window[c.fn]; let pl = null;
+  // resolver pose con los hombros del modelo: pasamos armL/armR por defecto leyendo la fuente del modelo
+  const src = tmp.toString(); const mL = src.match(/armL: [^']*'(M[\d.]+,[\d.]+)/), mR = src.match(/armR: [^']*'(M[\d.]+,[\d.]+)/);
+  const fake = { armL: mL ? mL[1] : null, armR: mR ? mR[1] : null };
+  if (c.pose) { const P = ACT.play(fake, [[0, c.pose, c.op || {}]], c.t || 0);
+  Object.assign(opt, { arms: P.arms, lean: P.lean, squash: P.squash, head: P.head, jump: P.jump }); }
+  o += `<rect x="${x + 6}" y="${y + 6}" width="348" height="468" rx="18" fill="#fbf6ea" stroke="#c8b89a" stroke-width="3"/>`;
+  o += `<g transform="translate(${x + (c.dx ?? 60)},${y + 40}) scale(${c.sc || .2})">${window[c.fn](opt)}</g>`;
+  o += `<text x="${x + 180}" y="${y + 462}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#5a4a3a">${c.lab || (c.pose + ' · ' + c.face)}</text>`; });
+  document.getElementById('sh').innerHTML = o; };
+</script></body></html>

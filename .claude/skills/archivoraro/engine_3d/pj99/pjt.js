@@ -42,7 +42,11 @@ function pjT(o) {
   const [armL, handL] = moveArm(o.armL || 'M305,1260 C250,1400 215,1600 205,1760', o.handL || [205, 1770], AA.L);
   const [armR, handR] = moveArm(o.armR || 'M888,1270 C930,1420 965,1600 985,1745', o.handR || [985, 1755], AA.R);
   const hand = ([x, y]) => o.gloves ? `<circle cx="${x}" cy="${y}" r="46" fill="${o.gloves}" stroke="${TK}" stroke-width="12"/><path d="M${x - 26},${y - 14} A30,30 0 0 1 ${x + 6},${y - 30}" stroke="#fff" stroke-width="8" fill="none" opacity=".8" stroke-linecap="round"/><path d="M${x - 20},${y + 30} L${x + 20},${y + 30}" stroke="#b8b2a8" stroke-width="6"/>` : `<circle cx="${x}" cy="${y}" r="44" fill="#261717"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".45" filter="url(#${id}S1)"/>`;
-  s += `<path d="${armL}" stroke="#261717" stroke-width="${o.armW || 26}" fill="none" stroke-linecap="round"/>${hand(handL)}<path d="${armR}" stroke="#261717" stroke-width="${o.armW || 26}" fill="none" stroke-linecap="round"/>${hand(handR)}`;
+  let armsFront = '';
+  if (o.arms && window.ACT) { const sL = ACT.shoulder(o.armL, [305, 1260]), sR = ACT.shoulder(o.armR, [888, 1270]), dflt = (sh, sd) => ({ h: [sh[0] + sd * 10, sh[1] + 470], hand: 'fist', out: 'out' });
+    const A = { L: o.arms.L || dflt(sL, -1), R: o.arms.R || dflt(sR, 1) }, ao = { armW: o.armW, gloves: o.gloves, sleeve: o.sleeve };
+    ['L', 'R'].forEach(sd => { const g = ACT.drawArm(sd === 'L' ? sL : sR, A[sd], ao); if (A[sd].front) armsFront += g; else s += g; }); }
+  else s += `<path d="${armL}" stroke="#261717" stroke-width="${o.armW || 26}" fill="none" stroke-linecap="round"/>${hand(handL)}<path d="${armR}" stroke="#261717" stroke-width="${o.armW || 26}" fill="none" stroke-linecap="round"/>${hand(handR)}`;
   const shadowSvg = o.shadow === false ? '' : `<ellipse cx="${o.shadowX || 595}" cy="${o.shadowY || 2096}" rx="${o.shadowW || 300}" ry="40" fill="#140a06" opacity=".45" filter="url(#${id}So)"/>`;
   const defsEnd = s.indexOf('</defs>') + 7, limbs = s.slice(defsEnd); s = s.slice(0, defsEnd); // patas y brazos fuera del contorno grueso (siguen finos)
   // cuerpo: igual que el tendero (luz a la izquierda, sombra interior derecha/abajo, sombra de la cabeza)
@@ -73,7 +77,9 @@ function pjT(o) {
   if (o.hat) s += o.hat(id);
   if (HD) s += '</g>';
   const defs0 = s.slice(0, s.indexOf('</defs>') + 7), body0 = s.slice(s.indexOf('</defs>') + 7);
-  return shadowSvg + legsSvg + (W8 ? '' : underSvg) + `<g transform="translate(0,${(-LEG + BOB).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${limbs}${pjOutline(id, defs0 + body0)}</g>`;
+  const SQ = o.squash || 0, JP = o.jump || 0, shK = Math.max(.4, 1 - JP / 900);
+  const shadowJ = JP ? `<g transform="translate(595,2096) scale(${shK.toFixed(3)}) translate(-595,-2096)">${shadowSvg}</g>` : shadowSvg;
+  return shadowJ + `<g transform="translate(0,${(-JP).toFixed(1)}) translate(595,2100) scale(${(1 + SQ * .6).toFixed(4)},${(1 - SQ).toFixed(4)}) translate(-595,-2100)">` + legsSvg + (W8 ? '' : underSvg) + `<g transform="translate(0,${(-LEG + BOB).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${limbs}${pjOutline(id, defs0 + body0)}${armsFront}</g></g>`;
 }
 
 // cara con el mismo dibujo que el tendero: cejas en bloque, ojos de párpado + media pupila; boca rellena con contorno si no hay bigote
@@ -83,9 +89,11 @@ function faceT(f, o, id) {
   const browL = { serio: 'M458,762 C470,742 540,744 600,778 L598,798 C545,786 488,792 466,788 C452,786 450,772 458,762Z',
     sorpresa: 'M462,728 C480,700 560,700 598,720 L596,742 C545,728 490,730 470,744 C456,750 452,738 462,728Z',
     feliz: 'M460,752 C478,722 560,722 598,746 L596,768 C545,752 490,756 468,768 C454,774 452,762 460,752Z' };
+  const F0 = f; f = ({ risa: 'feliz', lagrimas: 'feliz', aburrido: 'serio', platos: 'sorpresa', dientes: 'enfadado', guino: 'picaro', confiado: 'picaro', sudor: 'preocupado', tristeza: 'preocupado', sorpresaBoca: 'serio', duda: 'serio', concentrado: 'serio' })[f] || f;
   const flip = d => d.replace(/(-?\d+(\.\d+)?),(-?\d+(\.\d+)?)/g, (m, x, _, y) => `${1210 - +x},${y}`);
   const bl = f === 'enfadado' ? browL.serio : f === 'preocupado' ? browL.serio : (browL[f] || (f === 'picaro' ? browL.feliz : browL.serio));
-  const rl = f === 'enfadado' ? ['rotate(20,528,775) translate(0,26)', 'rotate(-20,682,775) translate(0,26)'] : f === 'preocupado' ? ['rotate(-24,528,775) translate(0,6)', 'rotate(24,682,775) translate(0,6)'] : f === 'picaro' ? ['translate(0,14)', 'translate(0,-20)'] : ['', ''];
+  const rl0 = F0 === 'aburrido' ? ['translate(0,28)', 'translate(0,28)'] : F0 === 'duda' ? ['translate(0,-34) rotate(-6,528,775)', 'translate(0,16)'] : F0 === 'risa' || F0 === 'lagrimas' ? ['translate(0,-24)', 'translate(0,-24)'] : null;
+  const rl = rl0 ? rl0 : f === 'enfadado' ? ['rotate(20,528,775) translate(0,26)', 'rotate(-20,682,775) translate(0,26)'] : f === 'preocupado' ? ['rotate(-24,528,775) translate(0,6)', 'rotate(24,682,775) translate(0,6)'] : f === 'picaro' ? ['translate(0,14)', 'translate(0,-20)'] : ['', ''];
   const bw = o.browThin ? `transform-origin:528px 770px;` : '';
   const sc = o.browThin ? ' scale(1,.7)' : '';
   s += `<g transform="${o.browThin ? 'translate(0,230) scale(1,.7)' : ''}"><path d="${bl}" transform="${rl[0]}" fill="${BR}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="${flip(bl)}" transform="${rl[1]}" fill="${BR}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>`;
@@ -93,7 +101,12 @@ function faceT(f, o, id) {
   const lk = o.look || [0, 0], blk = (o.blink || 0) > .5;
   const pupil = (cx, y) => blk ? '' : `<path d="M${cx - 46},${y} A46,50 0 0 0 ${cx + 46},${y}Z" fill="${K}" transform="translate(${lk[0].toFixed(1)},${lk[1].toFixed(1)})"/>`;
   const lash = (x, y, sd) => o.lashes ? `<path d="M${x},${y} l${sd * 26},-20 M${x - sd * 6},${y + 8} l${sd * 30},-4" stroke="${K}" stroke-width="10" stroke-linecap="round"/>` : '';
-  if (f === 'sorpresa' && blk) s += lid(446, 582, 850) + lid(630, 766, 850);
+  const eyeW = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="72" fill="#fff" stroke="${K}" stroke-width="12"/><circle cx="${cx + lk[0] * .6}" cy="${cy + 4 + lk[1] * .6}" r="22" fill="${K}"/>`;
+  if (F0 === 'platos' && !blk) s += eyeW(505, 830) + eyeW(705, 830);
+  else if ((F0 === 'aburrido' || F0 === 'confiado') && !blk) { const dy = F0 === 'aburrido' ? 26 : 12; s += pupil(512, 846 + dy) + pupil(698, 850 + dy) + lid(446, 582, 840 + dy) + lid(630, 766, 846 + dy); }
+  else if (F0 === 'guino') s += `<path d="M450,858 Q512,884 575,858" stroke="${K}" stroke-width="22" fill="none" stroke-linecap="round"/>` + pupil(698, 846) + lid(630, 766, 840);
+  else if (F0 === 'risa' || F0 === 'lagrimas') s += `<path d="M446,868 Q512,790 580,868 M630,868 Q698,790 764,868" stroke="${K}" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M430,900 l-34,10 M780,900 l34,10" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`;
+  else if (f === 'sorpresa' && blk) s += lid(446, 582, 850) + lid(630, 766, 850);
   else if (f === 'sorpresa') s += `<ellipse cx="512" cy="850" rx="34" ry="44" fill="${K}"/><ellipse cx="698" cy="850" rx="34" ry="44" fill="${K}"/><circle cx="522" cy="836" r="7" fill="#fff" opacity=".5"/><circle cx="708" cy="836" r="7" fill="#fff" opacity=".5"/>` + lash(468, 820, -1) + lash(742, 820, 1);
   else if (f === 'feliz') s += `<path d="M450,860 Q512,800 575,860 M635,860 Q698,800 760,860" stroke="${K}" stroke-width="24" fill="none" stroke-linecap="round"/>` + lash(450, 858, -1) + lash(760, 858, 1);
   else if (f === 'picaro') s += pupil(512, 846) + lid(446, 582, 840) + `<path d="M635,860 Q698,800 760,860" stroke="${K}" stroke-width="24" fill="none" stroke-linecap="round"/>` + lash(446, 840, -1) + lash(760, 858, 1);
@@ -105,10 +118,22 @@ function faceT(f, o, id) {
     serio: `M548,1012 C580,1004 620,1004 652,1012 C656,1026 652,1034 640,1032 C612,1026 588,1026 560,1032 C548,1034 544,1026 548,1012Z`,
     preocupado: `M540,1030 C560,1010 580,1010 600,1022 C620,1034 640,1034 660,1014 C668,1028 662,1042 648,1046 C628,1050 612,1042 600,1036 C586,1030 572,1032 556,1046 C542,1050 534,1042 540,1030Z`,
     picaro: `M560,1018 C600,1030 640,1024 676,996 C688,1000 690,1014 680,1024 C646,1054 600,1056 562,1038 C550,1032 550,1020 560,1018Z` };
-  if (o.talk && f !== 'feliz' && f !== 'sorpresa') { const h = 14 + 30 * o.talk; s += `<path d="M540,1010 C570,${1000} 630,1000 660,1010 C664,${1010 + h} 630,${1020 + h} 600,${1020 + h} C570,${1020 + h} 536,${1010 + h} 540,1010Z" fill="#5a1c20" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>`; }
+  const MX = { risa: `<path d="M490,975 C560,992 640,992 710,975 C718,1100 660,1160 600,1160 C540,1160 482,1100 490,975Z" fill="#5a1c20" stroke="${K}" stroke-width="16" stroke-linejoin="round"/><path d="M500,985 C560,1000 640,1000 700,985 L696,1020 C640,1032 560,1032 504,1020Z" fill="#fff"/><path d="M540,1120 C570,1090 630,1090 660,1120 C640,1146 560,1146 540,1120Z" fill="#c8505a"/>`,
+    dientes: `<rect x="512" y="986" width="176" height="70" rx="22" fill="#fff" stroke="${K}" stroke-width="14"/><path d="M512,1021 L688,1021 M556,988 L556,1054 M600,988 L600,1054 M644,988 L644,1054" stroke="${K}" stroke-width="7"/>`,
+    tristeza: `<path d="M540,1046 Q600,990 660,1046" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round"/>`,
+    sorpresaBoca: `<ellipse cx="600" cy="1032" rx="22" ry="28" fill="#5a1c20" stroke="${K}" stroke-width="12"/>`,
+    platos: `<ellipse cx="600" cy="1036" rx="26" ry="32" fill="#5a1c20" stroke="${K}" stroke-width="12"/>`,
+    duda: `<path d="M555,1034 Q600,1030 655,1000" stroke="${K}" stroke-width="16" fill="none" stroke-linecap="round"/>`,
+    aburrido: `<path d="M560,1026 L642,1030" stroke="${K}" stroke-width="16" stroke-linecap="round"/>`,
+    concentrado: `<path d="M560,1022 L642,1022" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M620,1026 C622,1066 662,1070 662,1030Z" fill="#e0707a" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>` };
+  MX.lagrimas = MX.risa;
+  if (MX[F0]) s += MX[F0];
+  else if (o.talk && f !== 'feliz' && f !== 'sorpresa') { const h = 14 + 30 * o.talk; s += `<path d="M540,1010 C570,${1000} 630,1000 660,1010 C664,${1010 + h} 630,${1020 + h} 600,${1020 + h} C570,${1020 + h} 536,${1010 + h} 540,1010Z" fill="#5a1c20" stroke="${K}" stroke-width="12" stroke-linejoin="round"/>`; }
   else if (f === 'feliz') s += `<path d="M520,990 C560,1000 640,1000 680,990 C688,1060 640,1100 600,1100 C560,1100 512,1060 520,990Z" fill="#5a1c20" stroke="${K}" stroke-width="16" stroke-linejoin="round"/><path d="M556,1070 C580,1050 620,1050 644,1070 C630,1090 570,1090 556,1070Z" fill="#c8505a"/>` + (o.gap ? `<path d="M534,1000 L594,1004 L592,1030 L538,1026Z M608,1004 L666,1000 L662,1026 L610,1030Z" fill="#fbf6ec" stroke="${K}" stroke-width="5"/>` : '') + (lip ? `<path d="M520,990 C560,1000 640,1000 680,990" stroke="${lip}" stroke-width="10" fill="none"/>` : '');
   else if (f === 'sorpresa') s += `<ellipse cx="600" cy="1040" rx="34" ry="42" fill="#5a1c20" stroke="${lip || K}" stroke-width="${lip ? 16 : 14}"/>`;
   else s += `<path d="${M[f] || M.serio}" fill="${lip || K}" stroke="${K}" stroke-width="${lip ? 7 : 4}" stroke-linejoin="round"/>` + (lip ? `<path d="M570,1012 C590,1008 610,1008 630,1012" stroke="#ff9a9a" stroke-width="5" opacity=".6" fill="none"/>` : '');
+  if (F0 === 'lagrimas') { const T = (o.tearT || 0); [[430, 880, -1], [780, 880, 1]].forEach(([x, y, sd]) => { for (let k = 0; k < 3; k++) { const ph = (T * 1.6 + k / 3) % 1; s += `<ellipse cx="${(x + sd * ph * 170).toFixed(0)}" cy="${(y - 40 + ph * ph * 260 - ph * 120).toFixed(0)}" rx="${(16 - ph * 6).toFixed(0)}" ry="${(24 - ph * 8).toFixed(0)}" fill="#8fd8ff" stroke="${K}" stroke-width="6" opacity="${(1 - ph * .6).toFixed(2)}"/>`; } }); }
+  if (F0 === 'sudor') s += `<path d="M905,640 C930,690 955,720 955,748 C955,776 932,792 905,792 C878,792 856,776 856,748 C856,720 880,690 905,640Z" fill="#8fd8ff" stroke="${K}" stroke-width="9"/><path d="M880,740 C882,760 892,772 905,774" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   return s;
 }
 
