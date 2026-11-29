@@ -1,0 +1,36 @@
+OK      p01  3.4 s, 1 planos
+OK      p02  3.0 s, 1 planos
+BLOQUEA p03  vecino2d tapa la cara de granjero2d (32–96 %)  ×12  (t 0.05…1.15)
+OK      p04  2.7 s, 1 planos
+AVISO   p05  vaca2d (fondo): cuerpo cortado por el lado (17–87 %)  ×13  (t 0.05…1.15)
+AVISO   p06  vaca2d (fondo): cuerpo cortado por el lado (83–87 %)  ×4  (t 1.85…2.15)
+BLOQUEA p07  vaca2d: cuerpo cortado por el lado (66–87 %)  ×21  (t 0.55…2.55)
+BLOQUEA p07  vaca2d: cabeza cortada por el lado  ×10  (t 1.65…2.55)
+AVISO   p08  abuelo2d (fondo): cuerpo cortado por el lado (36–88 %)  ×3  (t 0.25…0.45)
+AVISO   p08  granjero2d tapa la cara de abuelo2d (52–100 %)  ×7  (t 0.85…1.45)
+AVISO   p09  vecino2d tapa la cara de vaca2d (36–71 %)  ×11  (t 1.45…2.45)
+AVISO   p09  vaca2d (fondo): cuerpo cortado por el lado (82–87 %)  ×4  (t 2.15…2.45)
+AVISO   p10  vaca2d (fondo): cuerpo cortado por el lado (80–88 %)  ×15  (t 0.05…1.45)
+AVISO   p11  vaca2d (fondo): cuerpo cortado por el lado (50–87 %)  ×13  (t 0.65…1.85)
+OK      p12  1.5 s, 1 planos
+AVISO   p13  vaca2d (fondo): cuerpo cortado por el lado (13–18 %)  ×5  (t 0.05…0.45)
+AVISO   p14  vaca2d (fondo): cuerpo cortado por el lado (14–87 %)  ×31  (t 0.65…2.45)
+BLOQUEA p14  cámara quieta más de 1 s  ×1  (t 1.35)
+OK      p15  1.9 s, 1 planos
+OK      p16  2.7 s, 1 planos
+OK      p17  2.2 s, 1 planos
+AVISO   p18  vecino2d (parcial a propósito): cuerpo cortado por el lado (29–63 %)  ×2  (t 2.15…2.25)
+AVISO   p19  vaca2d (fondo): cuerpo cortado por el lado (14–61 %)  ×8  (t 0.05…0.75)
+OK      p20  2.2 s, 1 planos
+OK      p21  1.8 s, 1 planos
+OK      p22  3.4 s, 2 planos
+BLOQUEA p23  granjero2d: cabeza cortada por el lado  ×12  (t 0.05…2.35)
+BLOQUEA p23  granjero2d: mano fuera de cuadro  ×18  (t 1.55…2.35)
+BLOQUEA p23  granjero2d: cara detrás del subtítulo  ×1  (t 2.15)
+OK      p24  1.9 s, 1 planos
+AVISO   p25  vaca2d (fondo): cuerpo cortado por el lado (13–85 %)  ×35  (t 0.05…1.85)
+AVISO   p25  granjero2d tapa la cara de vaca2d (48–48 %)  ×1  (t 0.05)
+OK      p26  3.6 s, 1 planos
+OK      p27  2.7 s, 2 planos
+
+7 fallos BLOQUEA: no se enseña ni se renderiza hasta dejarlo a 0.
