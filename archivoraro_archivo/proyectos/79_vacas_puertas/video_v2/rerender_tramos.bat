@@ -1,5 +1,13 @@
 @echo off
 REM Re-render SOLO de los tramos corregidos del 79 v2 (no borra frames/). Ejecutar dentro de video_v2.
+echo Plano 3 la burla en la nieve: fotogramas 192-286
+set R0=192
+set R1=287
+node render.js full 6
+echo Plano 4 el pueblo nevado: fotogramas 283-366
+set R0=283
+set R1=367
+node render.js full 6
 echo Plano 6 vaca aburrida: fotogramas 445-517
 set R0=445
 set R1=518
@@ -8,7 +16,7 @@ echo Plano 8 la calle: fotogramas 592-665
 set R0=592
 set R1=666
 node render.js full 6
-echo Plano 9 el vecino: fotogramas 661-821
+echo Plano 9 el vecino y el pienso: fotogramas 661-821
 set R0=661
 set R1=822
 node render.js full 6

@@ -256,6 +256,43 @@ for i_, (w, h, col, door) in enumerate([(4.4, 3.2, 'cream2', 'blue'), (3.8, 3.6,
     for sd in (-1, 1):
         if sd > 0 and i_ == 3: continue
         grp(S, lambda q, w=w, h=h, col=col, door=door, sd=sd: casa(q, w, h, col, door, -sd), Matrix.Translation(Vector((SX + sd * 4.6, 0, CZ - i_ * 4.4))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'))
+# detalles de la calle (frase 5): farolas, fuente nevada, muñeco de nieve, carro, leña, barriles, jardineras, pinos y la mezquita al fondo de la calle
+def farola(q):
+    q.cyl((0, 0, 0), (0, 3.2, 0), .06, M['iron'], 10); q.cyl((0, 3.2, 0), (.45, 3.35, 0), .04, M['iron'], 8)
+    q.box((.5, 3.15, 0), (.26, .34, .26), M['iron']); q.box((.5, 3.12, 0), (.2, .26, .2), M['glassw']); q.box((.5, 3.36, 0), (.34, .06, .34), M['snowm'])
+for (x, z, ry) in [(SX - 2.3, -37.5, 0.), (SX + 2.3, -44.0, math.pi)]: grp(S, farola, TR(x, 0, z, ry))
+def fuente(q):
+    q.cyl((0, 0, 0), (0, .55, 0), 1.0, M['stone'], 24); q.cyl((0, .55, 0), (0, .62, 0), 1.05, M['snowm'], 24); q.cyl((0, .6, 0), (0, 1.5, 0), .16, M['stone'], 12)
+    q.cyl((0, 1.5, 0), (0, 1.62, 0), .45, M['stone'], 16); q.sph((0, 1.7, 0), .3, M['snowm'], sc=(1.4, .5, 1.4), seg=14, rings=6)
+    for k in range(6): a = k / 6 * 6.283; q.cyl((math.cos(a) * .4, 1.5, math.sin(a) * .4), (math.cos(a) * .4, 1.2, math.sin(a) * .4), .03, M['ice'], 6, r1=.005)
+grp(S, fuente, TR(SX + .2, 0, -47.5))
+def snowman(q):
+    q.sph((0, .45, 0), .45, M['snowm'], seg=16, rings=10); q.sph((0, 1.1, 0), .32, M['snowm'], seg=16, rings=10); q.sph((0, 1.58, 0), .22, M['snowm'], seg=14, rings=8)
+    q.cyl((0, 1.58, .2), (0, 1.56, .42), .04, M['orange'], 8, r1=.005); q.cyl((0, 1.78, 0), (0, 2.05, 0), .16, M['black'], 12); q.cyl((0, 1.78, 0), (0, 1.8, 0), .26, M['black'], 14)
+    q.torus((0, 1.36, 0), .2, .05, M['redd'], 14)
+    for sd in (-1, 1): q.cyl((sd * .3, 1.15, 0), (sd * .75, 1.45, 0), .025, M['bark'], 6, r1=.01)
+grp(S, snowman, TR(SX + 2.1, 0, -42.3, -.4))
+def carro(q):
+    q.box((0, .75, 0), (1.1, .12, 1.8), M['wood']); q.box((.55, .95, 0), (.06, .4, 1.8), M['woodd']); q.box((-.55, .95, 0), (.06, .4, 1.8), M['woodd'])
+    q.box((0, 1.1, 0), (1.05, .25, 1.7), M['snowm'])
+    for sd in (-1, 1): q.torus((sd * .62, .45, -.3), .42, .05, M['woodd'], 20, axis='Z')
+    q.cyl((0, .75, .9), (0, .5, 1.9), .05, M['woodd'], 8)
+grp(S, carro, TR(SX - 2.0, 0, -44.8, .15))
+def lena(q):
+    for r in range(4):
+        for k in range(5 - (r % 2)): q.cyl((-.5 + k * .24 + (r % 2) * .12, .12 + r * .22, -.4), (-.5 + k * .24 + (r % 2) * .12, .12 + r * .22, .4), .11, M['woodl'], 10)
+    q.box((0, .98, 0), (1.3, .08, .9), M['snowm'])
+for (x, z) in [(SX - 2.45, -34.5), (SX + 2.45, -39.8)]: grp(S, lena, TR(x, 0, z, math.pi / 2))
+def barril(q): q.cyl((0, 0, 0), (0, .9, 0), .32, M['wood'], 16); q.torus((0, .2, 0), .33, .02, M['iron'], 16); q.torus((0, .7, 0), .33, .02, M['iron'], 16); q.cyl((0, .9, 0), (0, 1.0, 0), .33, M['snowm'], 16)
+for (x, z) in [(SX + 2.4, -35.6), (SX + 2.45, -36.4), (SX - 2.5, -41.2)]: grp(S, barril, TR(x, 0, z))
+for (x, z) in [(SX - 2.62, -30.9), (SX + 2.62, -35.3), (SX - 2.62, -39.7), (SX + 2.62, -44.1)]:
+    S.box((x, 1.42, z), (.18, .16, .9), M['woodd'])
+    for k in range(4): S.sph((x, 1.56, z - .33 + k * .22), .09, M[['fl_r', 'fl_y', 'fl_p', 'fl_r'][k]], seg=8, rings=5)
+for (x, z, h) in [(-5.5, -52, 6.5), (6.0, -53, 7.5), (-9, -56, 6), (10, -58, 7)]:
+    for j in range(3): S.cyl((SX + x, h * (.15 + j * .25), z), (SX + x, h * (.55 + j * .2), z), h * (.32 - j * .08), M['pine'], 9, r1=.05); S.cyl((SX + x, h * (.4 + j * .23), z), (SX + x, h * (.55 + j * .2), z), h * (.16 - j * .04), M['snowm'], 9, r1=.04)
+# la mezquita al fondo de la calle: cúpula y minarete (Turquía)
+S.box((SX + .5, 2.2, -62), (8, 4.4, 6), M['cream2']); S.sph((SX + .5, 4.4, -62), 2.8, M['snowd'], sc=(1, .85, 1), seg=24, rings=12); S.cyl((SX + .5, 6.6, -62), (SX + .5, 7.6, -62), .08, M['gold'], 8)
+S.cyl((SX + 5.2, 0, -61), (SX + 5.2, 14, -61), .45, M['cream2'], 14); S.cyl((SX + 5.2, 9.5, -61), (SX + 5.2, 9.9, -61), .7, M['cream2'], 14); S.cyl((SX + 5.2, 14, -61), (SX + 5.2, 16.2, -61), .48, M['snowd'], 14, r1=.02)
 S.finish(origin=(SX, 0, 0))
 
 # ================================================= ESTABLO LARGO (x = 4000) — el sueño de las 180 vacas =================================================
