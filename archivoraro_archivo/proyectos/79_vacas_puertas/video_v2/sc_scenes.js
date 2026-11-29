@@ -96,13 +96,17 @@ S.p05 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, k = eM(clamp(t 
   const stain = M.x > -400 && M.x < 1480 ? `<g transform="translate(${M.x.toFixed(0)},${M.y.toFixed(0)}) scale(${(ms / 420).toFixed(3)})" opacity=".85"><path d="M-220,-60 C-200,-170 -40,-210 60,-160 C180,-200 260,-80 220,20 C250,120 120,190 20,150 C-80,200 -230,140 -220,40 C-260,10 -250,-30 -220,-60Z" fill="#7a5a30" opacity=".35"/><path d="M-60,-200 L-40,-120 L-80,-60 L-30,0 L-60,80" stroke="#3a2a14" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-40,-120 L20,-100 M-30,0 L40,20" stroke="#3a2a14" stroke-width="7" fill="none" stroke-linecap="round"/></g>` : '';
   return out(L, stain + fly(nose, T, .06)); };
 
-// ---------- 6 · La vaca aburrida bosteza; grúa que baja hasta el cubo: gota… gota ----------
-S.p06 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, cF = V3(.75, 0, -4.45), tL = wd(B, 'leche');
-  go(t, D, pc([.75, 0, -4.45], 10, 2.9, 1.45, 1.42, 40), pc([.75, 0, -4.45], 2, 2.2, .9, .62, 40));
-  const yawn = clamp((t - .15) / .5) * clamp((tL - .2 - t) / .3);
-  const L = [COW(cF, T, { var: 'gorda', seed: 7, tag: 33, head: [0, 60 * yawn, 0], earL: -18, earR: -18, blink: yawn > .3 ? 1 : 0 }, yawn > .3 ? 'muge' : 'serio')];
-  const ud = cowPt(cF, 595, 1745), bk = cowPt(cF, 700, 2080);
-  return out(L, bucket(bk, ud.s * 1.0, .05) + drip(ud, { x: bk.x, y: bk.y - 150 * ud.s * 1.0 }, T, 1, ud.s * 4)); };
+// ---------- 6 · A) PP: la vaca aburrida (ojos medio cerrados, cabeza ladeada, resopla vaho) · B) la ubre: un hilillo de leche cae al cubo casi vacío ----------
+S.p06 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, cF = V3(.75, 0, -4.45), tL = wd(B, 'da') - .05;
+  const cut = t >= tL, u = t - tL;
+  if (!cut) go(t, tL, pc([.75, 0, -4.45], 10, 2.7, 1.35, 1.15, 40), pc([.75, 0, -4.45], 4, 2.35, 1.3, 1.12, 40));
+  else go(u, D - tL, pc([.75, 0, -4.45], -18, 2.2, .75, .55, 40), pc([.75, 0, -4.45], -10, 1.9, .7, .5, 40));
+  const L = [COW(cF, T, { var: 'gorda', seed: 7, tag: 33, head: [0, 8, -5 + Math.sin(T * .9) * 2], earL: -16, earR: -16 }, 'relajada', { chew: Math.sin(T * 1.6) * .5, tail: Math.sin(T * .7) * 8 }, true)];
+  const nose = cowPt(cF, 595, 1215), ud = cowPt(cF, 640, 1760), bk = cowPt(cF, 640, 2085);
+  const puff = !cut ? breath(cF, 2.0, T * .7, 2, 1).replace(/<ellipse/g, '<ellipse') : '';
+  const vaho = !cut ? [0, 1].map(k => { const ph = ((T * .55) + k * .5) % 1; return `<ellipse cx="${(nose.x + (k ? 50 : -50) * nose.s * 4 + (k ? 1 : -1) * ph * 120).toFixed(0)}" cy="${(nose.y + 40 + ph * 60).toFixed(0)}" rx="${(30 + ph * 70).toFixed(0)}" ry="${(18 + ph * 40).toFixed(0)}" fill="#ffffff" opacity="${(.55 * (1 - ph)).toFixed(2)}"/>`; }).join('') : '';
+  const milk = cut ? bucket({ x: bk.x, y: bk.y }, ud.s * 1.0, .04) + drip({ x: ud.x, y: ud.y + 10 }, { x: bk.x, y: bk.y - 150 * ud.s }, T * 1.3, 2, ud.s * 1.2) : '';
+  return out(L, vaho + milk); };
 
 // ---------- 7 · El Cine escribe el 22 en la pizarra y niega con el índice: ni uno más ----------
 S.p07 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tN = wd(B, 'ni');
@@ -114,26 +118,32 @@ S.p07 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tN = wd(B, 'ni'
   const L = [COW(V3(.75, 0, -4.5), T, { var: 'gorda', q34: 1, seed: 7, tag: 33, blink: 1 }, 'relajada'), PJV('granjero2d', iz, 1.75, t, { flip: true, act, faces: [[0, 'concentrado'], [tN, 'serio']], life: { seed: 1, look: [-.6, -.8] } })];
   return out(L, chalkDust(num, T, t < tN - .3)); };
 
-// ---------- 8 · La calle del pueblo: el Cine pasa con un visor en la mano; dos del pueblo con palomitas: «el Cine» ----------
+// ---------- 8 · La calle del pueblo, mirando a lo largo: el Cine viene hacia la cámara con el visor; delante, dos del pueblo con palomitas se ríen: «el Cine» ----------
 S.p08 = (t, D, B) => { setup(t, 'snow', 'nieve'); const T = t, tC = wd(B, 'cine');
-  const z = -38.6 + 1.3 * seg(t, 0, D), iz = V3(3000.6, 0, z), v1 = V3(3002.45, 0, -38.3), v2 = V3(3001.45, 0, -36.5);
-  cam2(tt => [PM(V3(3000.6, 0, -38.6 + 1.3 * seg(tt, 0, D)), 1.75, .45), HD(v1, 1.8), HD(v2, 1.7)], t, D, { yaw: 30, occ: 1.0, side: .1 }, { yaw: 16, occ: 1.08, side: -.1 });
-  const L = [PJV('granjero2d', iz, 1.75, t, { act: [[0, { L: { d: [-10, 470] }, R: { d: [-160, 150], out: 'down', front: 1, prop: 'vr', ps: .9 } }], [tC, { L: { d: [-10, 470] }, R: { d: [-160, 150], out: 'down', front: 1, prop: 'vr', ps: .9 } }]],
-      faces: [[0, 'serio'], [tC, 'duda']], walk: walkPh(z + 38.6), o: { invierno: 1 }, life: { seed: 1, look: [t > tC - .2 ? .8 : 0, -.3] } }),
-    PJV('paco2d', v1, 1.8, t, { flip: true, act: [[0, { L: { d: [-250, -320], hand: 'open', front: 1, out: 'down' }, R: { d: [-250, -320], hand: 'open', front: 1, out: 'down' } }, { wig: 8, wigF: 3 }]], faces: [[0, 'picaro'], [tC - .3, 'risa']], life: { seed: 8 } }),
-    PJV('remedios2d', v2, 1.7, t, { flip: true, act: [[0, 'cargaDos', { L: { prop: 'popcorn', ps: 1.3 } }], [.4, 'tapaBoca', { L: { d: [-150, 260], front: 1, out: 'down', prop: 'popcorn', ps: 1.3 } }]], faces: [[0, 'feliz'], [.4, 'risa']], life: { seed: 9 } })];
+  const z = -41.0 + 1.6 * seg(t, 0, D), iz = V3(2999.9, 0, z), v1 = V3(3001.75, 0, -39.4), v2 = V3(3001.15, 0, -38.7);
+  cam2(tt => [PM(V3(2999.9, 0, -41.0 + 1.6 * seg(tt, 0, D)), 1.75, .45), HD(v1, 1.8), HD(v2, 1.7)], t, D, { yaw: 8, occ: .95, box: [2997.8, 3002.2, -46, -28] }, { yaw: -6, occ: 1.02, box: [2997.8, 3002.2, -46, -28] });
+  const L = [PJV('granjero2d', iz, 1.75, t, { act: [[0, { L: { d: [-10, 470] }, R: { d: [-160, 150], out: 'down', front: 1, prop: 'vr', ps: .9 } }]], faces: [[0, 'serio'], [tC - .2, 'duda']], walk: walkPh(z + 41.0), o: { invierno: 1 }, life: { seed: 1, look: [t > tC - .3 ? .7 : 0, -.3] } }),
+    PJV('paco2d', v1, 1.8, t, { flip: true, act: [[0, { L: { d: [300, -470], hand: 'open', out: 'down' }, R: { d: [300, -470], hand: 'open', out: 'down' } }, { wig: 8, wigF: 3 }]], faces: [[0, 'picaro'], [tC - .3, 'risa']], life: { seed: 8 } }),
+    PJV('remedios2d', v2, 1.7, t, { flip: true, o: { legX: 0 }, act: [[0, 'cargaDos', { L: { prop: 'popcorn', ps: 1.3 } }], [.5, 'tapaBoca', { L: { d: [-150, 260], front: 1, out: 'down', prop: 'popcorn', ps: 1.3 } }]], faces: [[0, 'feliz'], [.5, 'risa']], life: { seed: 9 } })];
   return out(L, breath(iz, 1.75, T, 0, 1)); };
 
-// ---------- 9 · El establo del vecino: un solo travelling — se toca la sien, vuelca el pienso, agita las vitaminas, la estufa ----------
-S.p09 = (t, D, B) => { setup(t, 'vbarn', 'vecino'); const T = t, tCl = wd(B, 'claro'), tP = wd(B, 'pienso'), tV = wd(B, 'vitaminas'), tE = wd(B, 'estufa');
-  const x = t < tV + .3 ? 4999.4 + .7 * seg(t, tP + .2, tV - .1) : 5000.1 + 3.0 * seg(t, tV + .4, tE - .1), ve = V3(x, 0, -3.35);
-  go(t, D, pc([4999.4, 0, -3.35], 22, 2.7, 1.3, 1.3, 40), pc([5003.1, 0, -3.35], 8, 2.5, 1.3, 1.3, 40)); { const c = W.camera; c.position.x += (x - (4999.4 + 3.7 * eM(clamp(t / D)))) * .8; c.updateMatrixWorld(); }
-  const act = [[0, 'señalaSien'], [tP - .2, 'cargaDos', { L: { prop: 'sack', ps: 1.1, pr: 40 } }], [tV - .2, 'levanta', { R: { prop: 'bottle', ps: 1.2 }, wig: 30, wigF: 6 }], [tE - .1, 'calientaManos', { wig: 6, wigF: 8 }]];
-  const feed = P3(x - .2, .7, -4.0), sk = hand('vecino2d', ve, 1.86, act, t, 'L');
-  const L = [...VC.map((cx, i) => COW(V3(cx, 0, -4.5 + (i % 2) * .12), T, { var: ['blanca', 'frisona', 'parda'][i], q34: 1, seed: 20 + i * 5, tag: [61, 74, 88][i] }, 'serio', { chew: Math.sin(T * 1.2 + i) * .3 }, true)),
-    PJV('vecino2d', ve, 1.86, t, { act, faces: [[0, 'confiado'], [tP, 'concentrado'], [tV, 'confiado'], [tE, 'feliz']], walk: (t > tV + .4 && t < tE - .1) || (t > tP + .2 && t < tV - .1) ? walkPh(x - 4999.4) : null, life: { seed: 2, look: [.4, 0] } })];
-  const st = P3(5004.2, 1.0, -4.3);
-  return out(L, pellets(sk, feed, T, sk.s, t > tP + .1 && t < tV - .15) + pills(hand('vecino2d', ve, 1.86, act, t, 'R'), T, tV + .25, sk.s) + sparks(st, T, tE - .05, st.s)); };
+// ---------- 9 · El establo del vecino en 4 planos cortos: A) se toca la sien · B) PP: el pienso cae en cascada al comedero · C) agita las vitaminas junto a la cara · D) la estufa con chispas, se calienta las manos ----------
+S.p09 = (t, D, B) => { setup(t, 'vbarn', 'vecino'); const T = t, tP = wd(B, 'pienso') - .12, tV = wd(B, 'vitaminas') - .12, tE = wd(B, 'estufa') - .25;
+  const cows = (bg = true) => VC.map((cx, i) => COW(V3(cx, 0, -4.5 + (i % 2) * .12), T, { var: ['blanca', 'frisona', 'parda'][i], q34: 1, seed: 20 + i * 5, tag: [61, 74, 88][i] }, 'serio', { chew: Math.sin(T * 1.2 + i) * .3 }, bg));
+  if (t < tP) { const ve = V3(5000.3, 0, -3.3);   // A
+    cam2(() => [PM(ve, 1.86, .45)], t, tP, { yaw: 20, occ: 1.0, elev: -.3 }, { yaw: 8, occ: 1.1, elev: -.3 });
+    return out([...cows(), PJV('vecino2d', ve, 1.86, t, { act: [[0, 'reposo'], [.25, 'señalaSien', { dur: .3 }]], faces: [[0, 'confiado']], life: { seed: 2, look: [.4, -.2] } })]); }
+  if (t < tV) { const u = t - tP, ve = V3(4999.05, 0, -3.75), cF = V3(4998.35, 0, -4.5);   // B
+    go(u, tV - tP, pc([4998.8, 0, -4.1], 28, 2.7, 1.2, 1.05, 40), pc([4998.8, 0, -4.1], 16, 2.45, 1.15, 1.0, 40));
+    const act = [[0, 'cargaDos', { L: { prop: 'sack', ps: 1.2, pr: 50 } }]], sk = hand('vecino2d', ve, 1.86, act, u, 'L', true), feed = P3(4998.45, .62, -4.05);
+    return out([COW(cF, T, { var: 'parda', seed: 30, tag: 88, head: [0, 30, 0] }, 'feliz', { chew: Math.sin(T * 6) }, true), PJV('vecino2d', ve, 1.86, u, { flip: true, act, faces: [[0, 'concentrado']], life: { seed: 2, look: [-.7, .6] } })], pellets(sk, feed, T, sk.s * .55, true)); }
+  if (t < tE) { const u = t - tV, ve = V3(5000.9, 0, -3.3);   // C
+    cam2(() => [{ x: ve.x, y: 1.05, z: ve.z, h: .95 / 1.12, w: .55 }], u, tE - tV, { yaw: -16, occ: .95 }, { yaw: -4, occ: 1.05 });
+    const act = [[0, 'levanta', { R: { prop: 'bottle', ps: 1.5, d: [220, -330], out: 'down', front: 1 }, wig: 34, wigF: 6 }]];
+    return out([...cows(), PJV('vecino2d', ve, 1.86, u, { act, faces: [[0, 'confiado']], life: { seed: 2, look: [.6, -.5] } })], pills(hand('vecino2d', ve, 1.86, act, u, 'R'), T, tV + .2, .25)); }
+  const u = t - tE, ve = V3(5003.15, 0, -3.65), st = P3(5004.2, 1.0, -4.3);   // D
+  cam2(() => [PM(ve, 1.86, .5), OB(5004.2, 0, -4.6, 1.1, .5)], u, D - tE, { yaw: -20, occ: .95 }, { yaw: -8, occ: .85 });
+  return out([...cows(), PJV('vecino2d', ve, 1.86, u, { act: [[0, 'calientaManos', { wig: 6, wigF: 8 }]], faces: [[0, 'feliz']], life: { seed: 2, look: [.6, .3] } })], sparks(st, T, tE + .05, st.s) + sparks(st, T, tE + .6, st.s)); };
 
 // ---------- 10 · PP de las dos gafas → alejamiento que revela las dos vacas; «2» con los dedos ----------
 S.p10 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tD = wd(B, 'dos', 1), tPr = wd(B, 'probar');
@@ -189,17 +199,17 @@ S.p13 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t;
 // ---------- 14 · DÍA 1: lateral del letrero a las vacas; ni se inmutan, ni con una mosca grande en el morro ----------
 S.p14 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tN = wd(B, 'ni'), k = eM(clamp(t / (D * .55)));
   W.setDay(t > .25 ? 1 : 0);
-  camC(camMixA({ pos: [2.75, 2.45, -4.5], look: [2.85, 2.6, -6.0], fov: 38 }, { pos: [1.4, 1.5, -2.2], look: [0, 1.35, -4.5], fov: 40 }, k));
+  camC(camMixA({ pos: [2.75, 2.45, -4.5], look: [2.85, 2.6, -6.0], fov: 38 }, { pos: [.9, 1.45, .7], look: [0, 1.1, -4.5], fov: 40 }, k));
   const cF = V3(.75, 0, -4.45), nose = cowPt(cF, 640, 1170), land = clamp((t - tN - .3) / .5);
   const fx = { x: nose.x + (1 - land) * Math.sin(T * 7) * 220, y: nose.y - (1 - land) * (140 + Math.sin(T * 11) * 90) };
   const L = [COW(V3(-.75, 0, -4.5), T, { var: 'frisona', q34: 1, vr: 1, screenShow: 1, seed: 2, tag: 14 }, 'serio', { still: true }, true), COW(cF, T, { var: 'gorda', q34: 1, vr: 1, screenShow: 1, seed: 7, tag: 33 }, 'serio', { still: true }, true)];
   const sign = P3(2.75, 2.62, -5.98), flipFx = t > .2 && t < .55 ? `<circle cx="${sign.x.toFixed(0)}" cy="${sign.y.toFixed(0)}" r="${(120 * (t - .2) / .35 * sign.s * 6).toFixed(0)}" fill="none" stroke="#fff" stroke-width="10" opacity="${(1 - (t - .2) / .35).toFixed(2)}"/>` : '';
-  return out(L, flipFx + `<g transform="translate(${fx.x.toFixed(0)},${fx.y.toFixed(0)}) scale(${(nose.s * 9).toFixed(2)})"><ellipse rx="22" ry="16" fill="#1e1418"/><ellipse cx="-14" cy="-20" rx="20" ry="11" fill="#cfe8ff" stroke="#1e1418" stroke-width="3" opacity=".9" transform="rotate(${(Math.sin(T * 90) * 30).toFixed(0)})"/><ellipse cx="14" cy="-20" rx="20" ry="11" fill="#cfe8ff" stroke="#1e1418" stroke-width="3" opacity=".9" transform="rotate(${(-Math.sin(T * 90) * 30).toFixed(0)})"/><circle cx="-8" cy="-2" r="5" fill="#c8342c"/><circle cx="8" cy="-2" r="5" fill="#c8342c"/></g>`); };
+  return out(L, flipFx + `<g transform="translate(${fx.x.toFixed(0)},${fx.y.toFixed(0)}) scale(${(nose.s * 3.5).toFixed(2)})"><ellipse rx="22" ry="16" fill="#1e1418"/><ellipse cx="-14" cy="-20" rx="20" ry="11" fill="#cfe8ff" stroke="#1e1418" stroke-width="3" opacity=".9" transform="rotate(${(Math.sin(T * 90) * 30).toFixed(0)})"/><ellipse cx="14" cy="-20" rx="20" ry="11" fill="#cfe8ff" stroke="#1e1418" stroke-width="3" opacity=".9" transform="rotate(${(-Math.sin(T * 90) * 30).toFixed(0)})"/><circle cx="-8" cy="-2" r="5" fill="#c8342c"/><circle cx="8" cy="-2" r="5" fill="#c8342c"/></g>`); };
 
 // ---------- 15 · El vecino se parte de risa en la puerta: cabeza atrás, se dobla, lágrimas; el Cine suspira al fondo ----------
 S.p15 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t;
-  const ve = V3(4.2, 0, 1.6), iz = V3(.9, 0, .6);
-  cam2(() => [PM(ve, 1.86, .45)], t, D, { yaw: -58, occ: .9, elev: -.35, side: -.25 }, { yaw: -64, occ: .76, elev: -.3, side: -.35 });
+  const ve = V3(4.2, 0, 1.6), iz = V3(2.6, 0, -.2);
+  cam2(() => [PM(ve, 1.86, .45), HD(iz)], t, D, { yaw: -58, occ: .9, elev: -.35, side: -.25 }, { yaw: -64, occ: .76, elev: -.3, side: -.35 });
   const L = [PJV('granjero2d', iz, 1.75, t, { act: [[0, 'reposo'], [.5, 'encoge', { dur: .5 }]], faces: [[0, 'aburrido']], life: { seed: 1, look: [.6, 0] } }),
     PJV('vecino2d', ve, 1.86, t, { flip: true, act: [[0, 'risaAtras', { shake: 4 }], [.75, 'tripaRisa', { dur: .3, shake: 5 }]], faces: [[0, 'risa'], [.75, 'lagrimas']], o: { tearT: T, invierno: 1 }, life: { seed: 2 } })];
   return `<g transform="${shake(t, .75, 6)}">${out(L)}</g>`; };
@@ -240,13 +250,16 @@ S.p19 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, iz = V3(.9, 0
   cam2(() => [PM(iz, 1.75, .42)], t, D, { yaw: -22, occ: .82 }, { yaw: -6, occ: .92 });
   return out([COW(V3(-.75, 0, -4.5), T, { var: 'frisona', q34: -1, vr: 1, screenShow: 1, seed: 2, tag: 14 }, 'relajada', {}, true), PJV('granjero2d', iz, 1.75, t, { act: [[0, 'rascaCabeza', { wig: 25, wigF: 4, R: { d: [-20, -640], hand: 'open', out: 'out', front: 1 } }]], faces: [[0, 'duda']], life: { seed: 1, look: [0, -.3] } })]); };
 
-// ---------- 20 · PP: la vaca del vecino, estresada junto a la estufa: tiembla, suda, nube con rayo; da una coz y el cubo vacío rueda ----------
-S.p20 = (t, D, B) => { setup(t, 'vbarn', 'vecinoMal'); const T = t, cF = V3(4998.35, 0, -4.5), tR = wd(B, 'retiene');
-  go(t, D, pc([4998.35, 0, -4.5], -14, 2.8, 1.35, 1.0, 40), pc([4998.35, 0, -4.5], -8, 2.5, 1.3, .95, 40));
-  const tr = Math.sin(T * 40) * 6;
-  const L = [COW(cF, T, { var: 'parda', seed: 30, tag: 88, head: [tr, 0, Math.sin(T * 33) * 3] }, 'sorpresa', { tail: Math.sin(T * 9) * 40 })];
-  const top = cowPt(cF, 595, 480), bk = cowPt(cF, 760, 2080), roll = clamp((t - tR) / .8);
-  return out(L, cloudBolt(top, T, top.s * 2.4) + sweatStream(cowPt(cF, 595, 760), T, top.s) + bucket({ x: bk.x + roll * 420, y: bk.y - 60 * top.s * 4 }, top.s * 1.0, 0, roll * 140)); };
+// ---------- 20 · La vaca del vecino, estresada junto a la estufa (suda, ojos como platos, tiembla, cola que azota); el vecino enseña el cubo VACÍO con pena ----------
+S.p20 = (t, D, B) => { setup(t, 'vbarn', 'vecinoMal'); const T = t, cF = V3(4998.35, 0, -4.5), ve = V3(4999.35, 0, -3.7), tR = wd(B, 'retiene');
+  cam2(() => [CHh(cF), PM(ve, 1.86, .45)], t, D, { yaw: -18, occ: .95 }, { yaw: -6, occ: 1.05 });
+  const tr = Math.sin(T * 38) * 5;
+  const act = [[0, 'reposo'], [tR - .2, { L: { d: [-10, 470] }, R: { d: [60, -120], out: 'down', front: 1 } }, { dur: .3 }]];
+  const L = [COW(cF, T, { var: 'parda', seed: 30, tag: 88, head: [tr, 0, Math.sin(T * 31) * 2], earL: -20, earR: -20 }, 'sorpresa', { tail: Math.sin(T * 9) * 40 }, true),
+    PJV('vecino2d', ve, 1.86, t, { flip: true, act, faces: [[0, 'sudor'], [tR, 'tristeza']], life: { seed: 2, look: [-.4, .3] } })];
+  const hb = hand('vecino2d', ve, 1.86, act, t, 'R', true), hd = cowPt(cF, 595, 700);
+  const heat = [0, 1, 2].map(k => `<path d="M${(900 + k * 50).toFixed(0)},${(1100 - ((T * 120 + k * 90) % 300)).toFixed(0)} q15,-30 0,-60 q-15,-30 0,-60" stroke="#ffcf8a" stroke-width="7" fill="none" opacity=".45"/>`).join('');
+  return out(L, heat + sweatStream(hd, T, hd.s) + (t > tR - .1 ? bucket({ x: hb.x, y: hb.y + 40 }, hb.s * 1.25, 0, -25) : '')); };
 
 // ---------- 21 · La vaca del Cine, tranquila con su visor: corazones y un chorro de leche que cae en el cubo ----------
 S.p21 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, cF = V3(.75, 0, -4.45);
@@ -255,13 +268,16 @@ S.p21 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, cF = V3(.75, 
   const ud = cowPt(cF, 595, 1745), bk = cowPt(cF, 700, 2080), top = cowPt(cF, 595, 560);
   return out(L, hearts(top, T, 3) + bucket(bk, ud.s * 1.0, clamp(t / D)) + stream(ud, { x: bk.x, y: bk.y - 150 * ud.s * 1.0 }, T, 18 * ud.s * 4)); };
 
-// ---------- 22 · PP: la vaca intenta comerse la hierba del visor (lame el aire), feliz; reflejo verde; órbita corta ----------
-S.p22 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, cF = V3(.75, 0, -4.45), tM = wd(B, 'mentira');
-  go(t, D, pc([.75, 0, -4.45], -14, 2.4, 1.25, .92, 40), pc([.75, 0, -4.45], 12, 2.15, 1.2, .9, 40));
-  const chew = Math.sin(T * 7);
-  const L = [COW(cF, T, { var: 'gorda', seed: 7, tag: 33, vr: 1, screenShow: 1, head: [Math.sin(T * 3) * 10, 0, SWAY(T, 6)], chew }, 'feliz')];
-  const m = cowPt(cF, 595, 1300), top = cowPt(cF, 595, 560);
-  return out(L, tongue({ x: m.x + chew * 20 * m.s * 4, y: m.y }, m.s * 4.2, T) + `<ellipse cx="${m.x.toFixed(0)}" cy="${(m.y - 90 * m.s * 4).toFixed(0)}" rx="${(260 * m.s * 4).toFixed(0)}" ry="${(160 * m.s * 4).toFixed(0)}" fill="#3cf0b0" opacity=".12"/>` + (t > tM - .3 ? hearts(top, T, 4) : '')); };
+// ---------- 22 · A) la vaca con el visor baja la cabeza al comedero y mastica feliz (en el visor, hierba) · B) el Cine se ríe con el pulgar arriba ----------
+S.p22 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, cF = V3(.75, 0, -4.45), tC = D * .55;
+  if (t < tC) { go(t, tC, pc([.75, 0, -4.45], -16, 2.7, 1.3, 1.05, 40), pc([.75, 0, -4.45], 8, 2.45, 1.25, 1.0, 40));
+    const dip = Math.max(0, Math.sin(T * 2.6)) * 34;
+    const L = [COW(cF, T, { var: 'gorda', seed: 7, tag: 33, vr: 1, screenShow: 1, head: [0, dip, SWAY(T, 4)] }, 'feliz', { chew: Math.sin(T * 7) }, true)];
+    const top = cowPt(cF, 595, 560); return out(L, hearts(top, T, 3)); }
+  const u = t - tC, iz = V3(1.7, 0, -3.6);
+  cam2(() => [PM(iz, 1.75, .45), CHh(cF)], u, D - tC, { yaw: 18, occ: .95 }, { yaw: 6, occ: 1.05 });
+  return out([COW(cF, T, { var: 'gorda', seed: 7, tag: 33, vr: 1, screenShow: 1, head: [0, Math.max(0, Math.sin(T * 2.6)) * 34, SWAY(T, 4)] }, 'feliz', { chew: Math.sin(T * 7) }, true),
+    PJV('granjero2d', iz, 1.75, u, { flip: true, act: [[0, 'pulgar']], faces: [[0, 'risa']], o: { lean: Math.sin(T * 9) * 2 }, life: { seed: 1, look: [-.6, 0] } })]); };
 
 // ---------- 23 · La tele: el experto (bata y corbata, sin gafas) niega; el Cine, brazos cruzados; lateral hasta la pizarra: 27 ----------
 S.p23 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, tP = wd(B, 'pero'), k = eM(clamp(t / D));
