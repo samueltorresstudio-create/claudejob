@@ -52,5 +52,7 @@ const PLANO_MAX = +(process.env.PLANO_MAX || 4.0);   // las referencias cortan c
     try { const o = execFileSync('python3', ['-I', path.join(__dirname, 'auditar_fotos.py'), dir, ...shots], { encoding: 'utf8' }); o.trim().split('\n').filter(Boolean).forEach(l => { const [niv, ...m] = l.split('\t'); add(m[0], niv, m.slice(1).join(' ')); }); }
     catch (e) { add('—', 'BLOQUEA', 'auditar_fotos.py falló: ' + (e.stdout || e.message)); } }
   const txt = lines.join('\n') + `\n\n${bloquea ? bloquea + ' fallos BLOQUEA: no se enseña ni se renderiza hasta dejarlo a 0.' : 'Auditoría automática limpia. Ahora toca la revisión a ojo (primera_vez.md §5).'}\n`;
-  fs.writeFileSync(path.join(__dirname, 'auditoria', 'informe.txt'), txt); console.log(txt);
+  fs.writeFileSync(path.join(__dirname, 'auditoria', 'informe.txt'), txt);
+  // en pantalla solo lo que bloquea (el informe completo queda en auditoria/informe.txt): ahorra contexto
+  const bl = lines.filter(l => l.startsWith('BLOQUEA')); console.log(bl.slice(0, 25).join('\n') + (bl.length > 25 ? `\n… ${bl.length - 25} más en auditoria/informe.txt` : '') + '\n' + (bloquea ? bloquea + ' fallos BLOQUEA.' : 'Sin BLOQUEA.'));
   await br.close(); process.exit(bloquea ? 1 : 0); })();

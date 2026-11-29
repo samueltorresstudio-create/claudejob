@@ -95,3 +95,19 @@ Además:
 - Cada fallo nuevo que encuentre el usuario se convierte en:
   1. una línea en `lessons.md`;
   2. si se puede medir, en una comprobación más de `auditar.js`, para que no vuelva a pasar.
+
+## 9. Gastar mucho menos (lo pidió el usuario el 29-11-2026: el 79 consumió el 39 % del semanal)
+Cada respuesta relee TODO el contexto de la conversación. Por eso el coste crece con el tamaño del contexto y con el número de vueltas. La calidad no baja si el control de calidad se hace con lo mismo, pero con menos ruido.
+
+- **Una conversación por vídeo.** Al empezar uno nuevo, se arranca en limpio con `CONTEXTO.md`, el plan y `lessons.md`. No se arrastran los turnos del vídeo anterior.
+- **Compactar entre fases** (después del plan, después de los bocetos, después del render), no esperar a que el contexto esté lleno.
+- **Salidas cortas.** Cualquier comando que imprima más de 30 líneas se redirige a un archivo y se muestra con `tail`/`grep`. El auditor solo imprime los BLOQUEA; el informe completo queda en `auditoria/informe.txt`.
+- **Nada de volcar archivos grandes.** Prohibido `cat` de `three_post.js`, `glb*.js` o `sc_*.js` completos: se usa `grep -n` y `sed -n a,bp`.
+- **No releer lo que ya está en contexto.** Si el archivo lo escribí yo en esta conversación, no hace falta abrirlo.
+- **Cambios con `Edit`, no con `Write`**, salvo que se reescriba más de la mitad del archivo.
+- **Un comando por fase** en vez de diez pequeños. Cada turno cuesta lo mismo que el contexto entero.
+- **Imágenes: solo la hoja** (`auditoria/hoja.jpg`). Los PNG de cada plano no se abren uno a uno salvo que el auditor marque un AVISO concreto.
+- **Revisores Sonnet con contexto limpio y tarea acotada**: cada uno recibe solo su parte (luces, cámara, personajes, lógica), no el proyecto entero, y responde en menos de 15 líneas.
+- **Render siempre en el PC del usuario**: aquí no se gasta nada en esperar frames.
+
+Lo que no se recorta: auditoría completa antes de enseñar nada, revisión a ojo de cada plano y la lista de planos con cada fase.
