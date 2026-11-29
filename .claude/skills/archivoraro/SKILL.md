@@ -9,6 +9,8 @@ Canal en español de historias de supervivencia, misterio y terror suave. **Desd
 
 El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, subtítulos, sonido sintetizado y render. Tu trabajo es dirigir: buena historia, buenos planos, buen sonido y cero errores de lógica. Los dos vídeos de `example/` son el listón de calidad.
 
+> **PRIMERO: `references/primera_vez.md`** (29-11-2026). El usuario quiere cada vídeo bien **a la primera**, sin tener que corregirme. Se usa el método v2 del 79 (`scripts/new_v2.sh`), y nada se enseña con `node auditar.js` por encima de 0 BLOQUEA ni sin la revisión a ojo escrita. Ese documento manda sobre lo que lo contradiga.
+
 ## Qué hacer según lo que pida
 
 | el usuario… | haces |

@@ -191,3 +191,6 @@ El usuario listó fallos «básicos» del 75 (no hay que rehacerlo; aplicar desd
 
 ## Mejora extrema de cámara, animación y calidad (28-11-2026, aplica desde el 79)
 El usuario pidió: cámara dinámica SIEMPRE (prioridad absoluta, nada quieto ≥ 1,5 s), animación de personajes viva (andar completo, brazos, cabeza, ojos, labial), PROHIBIDO recortar personajes, mejor luz/color y fluidez. Convertido en herramientas y reglas: `.claude/skills/archivoraro/references/camara_animacion.md` (análisis del 78: 16,8 s de cámara quieta y recortes en casi todas las escenas), `engine_3d/followcam.js` (cámara calculada desde las posiciones de los personajes), `engine_3d/check_cam.js`+`.py` (auditoría sin renderizar), `engine_3d/pj99/pjt.js` (animación ampliada) y `pj99/life.js` (parpadeo, mirada, labial, gestos). `new_3d.sh` los copia a cada proyecto. El 78 NO se rehizo con esto por orden del usuario («esto es para los siguientes vídeos»).
+
+## 29-11-2026 · A LA PRIMERA
+El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo que quiero es que lo hagas a la primera en cada vídeo». Desde el 80 es obligatorio `.claude/skills/archivoraro/references/primera_vez.md`: método v2 (`scripts/new_v2.sh`), auditor `node auditar.js` con 0 BLOQUEA y revisión a ojo escrita antes de enseñar nada.

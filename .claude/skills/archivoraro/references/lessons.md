@@ -108,3 +108,14 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - El usuario quitó la nube de pensamiento («queda muy mal»): las ideas se cuentan con gestos, nunca con bocadillos.
 - **Render en el PC del usuario: la fuente Inter va DENTRO del proyecto** (`fonts/*.otf` + `@font-face` en index.html). Sin eso, Windows pone una fuente con serifa en los subtítulos y en los letreros (28-11-2026).
 - Establo largo: las lámparas cuelgan sobre el eje central → cámara y personaje desplazados 1 m del eje (si no, sale un cono verde gigante). El fondo del tejado se tapa con niebla. Transición «glide» entre sitios = fotograma negro → usar corte.
+
+## 79 · Lo que tuvo que corregir el usuario (29-11-2026). Desde ahora lo detecta `auditar.js` o la revisión a ojo de `primera_vez.md`
+- s. 15–17: «la leche rara y la cara de la vaca bugeada». Los objetos llevan su forma real (chorro fino y cubo) y las caras son solo las aprobadas.
+- s. 20: «el fondo se queda en negro»; era la cámara dentro de una casa. Ahora → foto por plano con % de negro.
+- s. 22–27: «pierde el interés, visualmente es mala»; la calle estaba vacía y el pienso eran manchas. Ahora → detalles al fondo en todos los planos, objetos con su forma real y algo nuevo a mitad de cada plano.
+- s. 37: «las vacas se cortan». Ahora → cuerpo cortado por un lado.
+- s. 38: «el vecino tapa al granjero». Ahora → cara tapada más del 30 %. El auditor encontró otro caso que se nos pasó a los dos: el plano 3, el de la burla en la nieve.
+- s. 49: la nube de pensamiento. No se vuelve a usar.
+- s. 53: la lengua y «la cámara se queda en la vaca demasiado tiempo». No hay lengua, y el plano dura 4 s como máximo.
+- Calle: «bolas» flotantes (humo hecho con esferas). Nunca más.
+- Al ver el resultado: «quiero que lo hagas a la primera en cada vídeo» → `primera_vez.md`.

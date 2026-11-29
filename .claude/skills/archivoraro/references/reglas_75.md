@@ -22,6 +22,7 @@ Críticas del usuario al vídeo 75 («errores un poco básicos»). **No se rehac
 - Revisar cada tramo de caminata en fotogramas consecutivos antes de entregar; si patina o se ve rígido, rehacerlo.
 
 ## 5. Cámara y cortes
+> **Cambiado el 29-11-2026 (`primera_vez.md` §6):** corte seco entre planos, porque la transición «glide» sacó un fotograma negro en el 79. Sigue valiendo que la cámara se mueva siempre dentro de cada plano.
 - **La cámara NO puede estar quieta más de 1–2 s**: movimiento constante (empuje, órbita, travelling, paneo) en TODOS los planos.
 - **Los cambios de plano llevan transición de cámara** (whip, desplazamiento, zoom que conecta con el siguiente); prohibido el corte seco «porque sí». Ya se acordó así: si no hay movimiento de transición, no está terminado.
 - En la lista de planos, anotar para cada corte: cómo se mueve la cámara al salir y al entrar.

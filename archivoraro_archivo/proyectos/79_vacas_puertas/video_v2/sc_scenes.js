@@ -147,7 +147,7 @@ S.p09 = (t, D, B) => { setup(t, 'vbarn', 'vecino'); const T = t, tP = wd(B, 'pie
   if (t < tV) { const u = t - tP, ve = V3(4999.05, 0, -3.75), cF = V3(4998.35, 0, -4.5);   // B
     go(u, tV - tP, pc([4998.8, 0, -4.1], 28, 2.7, 1.2, 1.05, 40), pc([4998.8, 0, -4.1], 16, 2.45, 1.15, 1.0, 40));
     const act = [[0, 'cargaDos', { L: { prop: 'sack', ps: 1.2, pr: 50 } }]], sk = hand('vecino2d', ve, 1.86, act, u, 'L', true), feed = P3(4998.6, .42, -3.95);
-    return out([COW(cF, T, { var: 'parda', seed: 30, tag: 88, head: [0, 30, 0] }, 'feliz', { chew: Math.sin(T * 6) }, true), PJV('vecino2d', ve, 1.86, u, { flip: true, act, faces: [[0, 'concentrado']], life: { seed: 2, look: [-.7, .6] } })], feedPour({ x: sk.x + 40 * sk.s * 4, y: sk.y + 30 * sk.s * 4 }, feed, T, feed.s * 15, clamp(u / (tV - tP)))); }
+    return out([COW(cF, T, { var: 'parda', seed: 30, tag: 88, head: [0, 30, 0] }, 'feliz', { chew: Math.sin(T * 6) }, true), PJV('vecino2d', ve, 1.86, u, { flip: true, parcial: true, act, faces: [[0, 'concentrado']], life: { seed: 2, look: [-.7, .6] } })], feedPour({ x: sk.x + 40 * sk.s * 4, y: sk.y + 30 * sk.s * 4 }, feed, T, feed.s * 15, clamp(u / (tV - tP)))); }
   if (t < tE) { const u = t - tV, ve = V3(5000.9, 0, -3.3);   // C
     cam2(() => [{ x: ve.x, y: 1.05, z: ve.z, h: .95 / 1.12, w: .55 }], u, tE - tV, { yaw: -16, occ: .95 }, { yaw: -4, occ: 1.05 });
     const act = [[0, 'levanta', { R: { prop: 'bottle', ps: 1.5, d: [220, -330], out: 'down', front: 1 }, wig: 34, wigF: 6 }]];
@@ -251,7 +251,7 @@ S.p18 = (t, D, B) => { setup(t, 'vbarn', 'vecinoMal'); const T = t, tVi = wd(B, 
   if (t > t22) { const c = W.camera; c.position.z -= (t - t22) * .35; c.fov -= (t - t22) * 2; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
   const act = [[0, 'levanta', { R: { prop: 'bottle', ps: 1.2, d: [140, -200], out: 'down' } }], [tVi + .1, 'encoge', { dur: .3 }]];
   const L = [...VC.map((cx, i) => COW(V3(cx, 0, -4.5 + (i % 2) * .12), T, { var: ['blanca', 'frisona', 'parda'][i], q34: 1, seed: 20 + i * 5, tag: [61, 74, 88][i], blink: 1 }, 'relajada', {}, true)),
-    PJV('vecino2d', ve, 1.86, t, { flip: true, act, faces: [[0, 'sudor'], [tVi + .1, 'platos'], [t22 - .2, 'tristeza']], life: { seed: 2, look: [-.6, -.6] } })];
+    PJV('vecino2d', ve, 1.86, t, { flip: true, parcial: true, act, faces: [[0, 'sudor'], [tVi + .1, 'platos'], [t22 - .2, 'tristeza']], life: { seed: 2, look: [-.6, -.6] } })];
   const hd = scr(ve, 1.86, 595, 700), bt = hand('vecino2d', ve, 1.86, act, Math.min(t, tVi), 'R', true), fall = t - tVi - .1;
   const bot = fall > 0 ? `<g transform="translate(${bt.x.toFixed(0)},${(bt.y + 900 * fall * fall * bt.s * 4).toFixed(0)}) rotate(${(fall * 400).toFixed(0)})">${ACT.prop('bottle', [0, 0], [1, 0], bt.s * 1.2)}</g>` : '';
   return out(L, sweatStream(hd, T, hd.s) + bot + pills(bt, T, tVi + .35, bt.s)); };
