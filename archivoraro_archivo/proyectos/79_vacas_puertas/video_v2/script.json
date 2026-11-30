@@ -55,8 +55,8 @@
 },
 {
 "sc": "p10",
-"say": "El Cine solo tiene dos gafas y dos vacas para probar.",
-"cap": "EL CINE SOLO TIENE DOS GAFAS Y DOS VACAS PARA PROBAR.",
+"say": "El Cine solo tiene unas gafas y dos vacas para probar.",
+"cap": "EL CINE SOLO TIENE UNAS GAFAS Y DOS VACAS PARA PROBAR.",
 "pause": 0.1
 },
 {
@@ -157,8 +157,8 @@
 },
 {
 "sc": "p27",
-"say": "Compra unas gafas.",
-"cap": "COMPRA UNAS GAFAS.",
+"say": "Compra… unas gafas.",
+"cap": "COMPRA… UNAS GAFAS.",
 "pause": 0.1
 }
 ]

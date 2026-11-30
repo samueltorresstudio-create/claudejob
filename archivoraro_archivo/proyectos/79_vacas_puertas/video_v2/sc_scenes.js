@@ -86,7 +86,7 @@ S.p02 = (t, D, B) => { setup(t, 'shop', 'tienda'); const T = t, tC = wd(B, 'comp
 // ---------- 3 · «¿Y qué les vas a poner, el telediario?» — el vecino se burla junto a la valla; bocadillo con la tele ----------
 S.p03 = (t, D, B) => { setup(t, 'snow', 'nieve'); const T = t, tT = wd(B, 'telediario');
   const ve = V3(3003.05, 0, 1.4), iz = V3(3005.3, 0, -1.6);
-  cam2(() => [PM(ve, 1.86, .5)], t, D, { yaw: 36, occ: .72, elev: -.3, side: -.35 }, { yaw: 52, occ: .66, elev: -.25, side: -.5 });
+  cam2(() => [PM(ve, 1.86, .5)], t, D, { yaw: 50, occ: .72, elev: -.3, side: -.35 }, { yaw: 58, occ: .66, elev: -.25, side: -.5 });
   const head = scr(ve, 1.86, 300, 260), sack = P3(3002.6, .95, .9);
   const L = [PJV('granjero2d', iz, 1.75, t, { act: [[0, 'cruzado']], faces: [[0, 'aburrido']], o: { invierno: 1 }, life: { seed: 1, look: [.7, 0] } }),
     PJV('vecino2d', ve, 1.86, t, { flip: true, act: [[0, 'señala'], [tT - .25, { L: { d: [300, -470], hand: 'open', out: 'down' }, R: { d: [300, -470], hand: 'open', out: 'down' } }, { dur: .3, wig: 6, wigF: 3 }]], faces: [[0, 'picaro'], [tT - .2, 'confiado'], [tT + .5, 'risa']], o: { invierno: 1 }, life: { seed: 2, words: LIFE.words(B, CUR, 0) } })];
@@ -125,7 +125,7 @@ S.p07 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tN = wd(B, 'ni'
   cam2(() => [PM(iz, 1.75, .42), OB(1.4, 2.05, -6.0, .85, .6)], t, D, { yaw: 26, occ: .92, side: .1 }, { yaw: 12, occ: 1.0, side: -.12 });
   const num = P3(1.4 - .1 + .35 * kw, 2.5, -5.96), tgt = aimAt('granjero2d', iz, 1.75, num, 'R', true, 640);
   const act = [[0, 'escribe', { R: { h: tgt, out: 'down', prop: 'chalk', ps: 2.6 }, wig: 14, wigF: 4, wigY: 10 }], [tN - .1, 'golpea', { dur: .2, R: { h: aimAt('granjero2d', iz, 1.75, P3(1.4, 2.45, -5.96), 'R', true, 640), hand: 'point' } }], [tN + .35, 'niega', { wig: 30, wigF: 4, wigSide: 'R' }]];
-  const L = [COW(V3(.75, 0, -4.5), T, { var: 'gorda', q34: 1, seed: 7, tag: 33, blink: 1 }, 'relajada'), PJV('granjero2d', iz, 1.75, t, { flip: true, act, faces: [[0, 'concentrado'], [tN, 'serio']], life: { seed: 1, look: [-.6, -.8] } })];
+  const L = [PJV('granjero2d', iz, 1.75, t, { flip: true, act, faces: [[0, 'concentrado'], [tN, 'serio']], life: { seed: 1, look: [-.6, -.8] } })];
   return out(L, chalkDust(num, T, t < tN - .3)); };
 
 // ---------- 8 · La calle del pueblo, mirando a lo largo: el Cine viene hacia la cámara con el visor; delante, dos del pueblo con palomitas se ríen: «el Cine» ----------
@@ -210,7 +210,7 @@ S.p13 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t;
 // ---------- 14 · DÍA 1: lateral del letrero a las vacas; ni se inmutan, ni con una mosca grande en el morro ----------
 S.p14 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, tN = wd(B, 'ni'), k = eM(clamp(t / (D * .55)));
   W.setDay(t > .25 ? 1 : 0);
-  camC(camMixA({ pos: [2.75, 2.45, -4.5], look: [2.85, 2.6, -6.0], fov: 38 }, { pos: [.9, 1.45, .7], look: [0, 1.1, -4.5], fov: 40 }, k));
+  camC(camMixA({ pos: [2.75, 2.45, -4.5], look: [2.85, 2.6, -6.0], fov: 38 }, { pos: [.9, 1.45, .7], look: [0, 1.1, -4.5], fov: 40 }, .85 * k + .15 * clamp(t / D)));
   const cF = V3(.75, 0, -4.45), nose = cowPt(cF, 640, 1170), land = clamp((t - tN - .3) / .5);
   const fx = { x: nose.x + (1 - land) * Math.sin(T * 7) * 220, y: nose.y - (1 - land) * (140 + Math.sin(T * 11) * 90) };
   const L = [COW(V3(-.75, 0, -4.5), T, { var: 'frisona', q34: 1, vr: 1, screenShow: 1, seed: 2, tag: 14 }, 'serio', { still: true }, true), COW(cF, T, { var: 'gorda', q34: 1, vr: 1, screenShow: 1, seed: 7, tag: 33 }, 'serio', { still: true }, true)];
@@ -247,8 +247,10 @@ S.p17 = (t, D, B) => { const T = t, tV = wd(B, 'veintisiete'), tJ = tV + .35, go
 // ---------- 18 · El establo de al lado, más oscuro: el vecino suda junto a la estufa, se le escurren las vitaminas; termina en su 22 ----------
 S.p18 = (t, D, B) => { setup(t, 'vbarn', 'vecinoMal'); const T = t, tVi = wd(B, 'vitaminas'), t22 = wd(B, 'veintidos');
   const ve = V3(5003.0, 0, -3.5);
-  camC(camMixA(frm([PM(ve, 1.86, .45)], { yaw: 30 - 22 * eM(clamp(t / t22)), occ: .86 + .14 * clamp(t / t22) }), { pos: [5002.0, 2.2, -3.1], look: [5001.6, 2.4, -6.0], fov: 40 }, eM(clamp((t - (t22 - 1.0)) / 1.0))));
-  if (t > t22) { const c = W.camera; c.position.z -= (t - t22) * .35; c.fov -= (t - t22) * 2; c.updateProjectionMatrix(); c.updateMatrixWorld(); }
+  { const A0 = frm([PM(ve, 1.86, .45)], { yaw: 30 - 22 * eM(clamp(t / t22)), occ: .86 + .14 * clamp(t / t22) }), tc = t22 - .7;
+    A0.pos = [A0.pos[0], A0.pos[1] + t * .22, A0.pos[2]];
+    const B0 = { pos: [5002.0, 2.2, -3.1 - Math.max(0, t - tc) * .4], look: [5001.6, 2.4, -6.0], fov: 40 - Math.max(0, t - tc) * 2 };
+    camC(t < tc ? A0 : B0); }
   const act = [[0, 'levanta', { R: { prop: 'bottle', ps: 1.2, d: [140, -200], out: 'down' } }], [tVi + .1, 'encoge', { dur: .3 }]];
   const L = [...VC.map((cx, i) => COW(V3(cx, 0, -4.5 + (i % 2) * .12), T, { var: ['blanca', 'frisona', 'parda'][i], q34: 1, seed: 20 + i * 5, tag: [61, 74, 88][i], blink: 1 }, 'relajada', {}, true)),
     PJV('vecino2d', ve, 1.86, t, { flip: true, parcial: true, act, faces: [[0, 'sudor'], [tVi + .1, 'platos'], [t22 - .2, 'tristeza']], life: { seed: 2, look: [-.6, -.6] } })];
@@ -293,8 +295,8 @@ S.p22 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, cF = V3(.75, 
 // ---------- 23 · La tele: el experto (bata y corbata, sin gafas) niega; el Cine, brazos cruzados; lateral hasta la pizarra: 27 ----------
 S.p23 = (t, D, B) => { setup(t, 'barn', 'establo27'); const T = t, tP = wd(B, 'pero'), k = eM(clamp(t / D));
   const iz = V3(-5.0, 0, -.6);
-  camC(camMixA(camMixA(pc([-6.0, 0, -1.6], 60, 4.2, 1.5, 1.5, 40), pc([-6.0, 0, -1.6], 50, 3.8, 1.5, 1.55, 40), eM(clamp(k / .6))), { pos: [-.2, 1.9, -2.2], look: [1.4, 2.35, -6.0], fov: 40 }, k < .6 ? 0 : eM((k - .6) / .4)));
-  const L = [PJV('granjero2d', iz, 1.75, t, { flip: true, act: [[0, 'cruzado'], [tP, 'señala', { dur: .3 }]], faces: [[0, 'duda'], [tP, 'confiado']], life: { seed: 1, look: [-.8, 0] } })];
+  camC(camMixA(camMixA(pc([-5.0, 0, -.6], 60, 4.6, 1.5, 1.3, 40), pc([-5.0, 0, -.6], 50, 4.2, 1.5, 1.35, 40), eM(clamp(k / .6))), { pos: [-.2, 1.9, -2.2], look: [1.4, 2.35, -6.0], fov: 40 }, k < .6 ? 0 : eM((k - .6) / .4)));
+  const L = [PJV('granjero2d', iz, 1.75, t, { flip: true, parcial: k > .6, act: [[0, 'cruzado'], [tP, 'señala', { dur: .3 }]], faces: [[0, 'duda'], [tP, 'confiado']], life: { seed: 1, look: [-.8, 0] } })];
   return out(L); };
 
 // ---------- 24 · Pide por teléfono; caen DIEZ cajas GAFAS VR, una por pulso, y se apilan (abajo, fuera del subtítulo) ----------
