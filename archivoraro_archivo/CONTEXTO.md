@@ -194,3 +194,4 @@ El usuario pidió: cámara dinámica SIEMPRE (prioridad absoluta, nada quieto �
 
 ## 29-11-2026 · A LA PRIMERA
 El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo que quiero es que lo hagas a la primera en cada vídeo». Desde el 80 es obligatorio `.claude/skills/archivoraro/references/primera_vez.md`: método v2 (`scripts/new_v2.sh`), auditor `node auditar.js` con 0 BLOQUEA y revisión a ojo escrita antes de enseñar nada.
+- **79 · Vacas con gafas VR**: ENTREGADO CON VOZ el 30-11-2026 (69,7 s; voz de ElevenLabs con pausas recortadas, música nueva acústica más suave y baja, efectos). Portada y textos en `textos/publicar_79_vacas.txt`. Listo para publicar.
