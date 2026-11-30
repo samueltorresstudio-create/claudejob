@@ -2,3 +2,5 @@ auditoria/*.png
 narration.wav
 preview/
 voice_fake.js
+narration_raw.wav
+voice_in.wav
