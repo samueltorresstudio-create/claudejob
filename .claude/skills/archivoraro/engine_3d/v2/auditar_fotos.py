@@ -8,8 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 out, files = sys.argv[1], sys.argv[2:]
 thumbs = []
 for f in files:
-    m = re.search(r'pl(\d+)_(p\d+)_([\d.]+)\.png$', f)
-    n, sc, t = m.group(1), m.group(2), m.group(3)
+    m = re.search(r'(pl|xa|xb)(\d+)_(p\d+)_([\d.]+)\.png$', f)
+    kind, n, sc, t = m.group(1), m.group(2), m.group(3), m.group(4)
     im = Image.open(f).convert('RGB')
     a = np.asarray(im).astype(np.float32)
     lum = a @ np.array([.299, .587, .114], np.float32)
@@ -24,6 +24,7 @@ for f in files:
     liso = (blk < 2.5).mean()
     if liso > .45:
         print(f'AVISO\t{sc}\tplano {n} (t {t}): fondo liso en el {liso*100:.0f} % de la mitad de arriba (pared sin detalles)')
+    if kind != 'pl': continue
     th = im.resize((270, 480))
     d = ImageDraw.Draw(th)
     d.rectangle([0, 0, 270, 34], fill=(0, 0, 0))

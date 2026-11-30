@@ -2,7 +2,7 @@ OK      p01  3.6 s, 1 planos
 OK      p02  3.0 s, 1 planos
 OK      p03  2.3 s, 1 planos
 OK      p04  2.7 s, 1 planos
-AVISO   p05  vaca2d (fondo): cuerpo cortado por el lado (25–85 %)  ×11  (t 0.05…1.05)
+AVISO   p05  vaca2d (fondo): cuerpo cortado por el lado (13–85 %)  ×12  (t 0.05…1.15)
 AVISO   p06  vaca2d (fondo): cuerpo cortado por el lado (83–87 %)  ×4  (t 1.75…2.05)
 OK      p07  2.8 s, 1 planos
 AVISO   p08  abuelo2d (fondo): cuerpo cortado por el lado (13–67 %)  ×3  (t 0.15…0.35)
@@ -28,5 +28,7 @@ AVISO   p25  vaca2d (fondo): cuerpo cortado por el lado (14–84 %)  ×33  (t 0.
 AVISO   p25  granjero2d tapa la cara de vaca2d (50–50 %)  ×1  (t 0.05)
 OK      p26  3.7 s, 1 planos
 OK      p27  2.3 s, 2 planos
+AVISO   p05  plano 05 (t 13.90): fondo liso en el 46 % de la mitad de arriba (pared sin detalles)
+AVISO   p18  plano 23 (t 46.97): fondo liso en el 47 % de la mitad de arriba (pared sin detalles)
 
 Auditoría automática limpia. Ahora toca la revisión a ojo (primera_vez.md §5).

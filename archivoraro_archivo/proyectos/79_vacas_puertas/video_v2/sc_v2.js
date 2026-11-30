@@ -212,7 +212,7 @@ S.p04 = (t, D, B) => { setup(t, 'snow', 'nieveCub'); const T = t;
 
 // ---------- 5 · Dentro: las vacas giradas hacia la pared; la cámara sigue su mirada hasta la mancha ----------
 S.p05 = (t, D, B) => { setup(t, 'barn', 'establo'); const T = t, k = eM(clamp(t / D)) ** 1.8;
-  const A = { pos: [3.3, 1.4, -2.1], look: [.5, 1.15, -4.5], fov: 42 }, Bc = { pos: [2.2, 1.3, 2.4], look: [.8, 1.45, 6.0], fov: 40 };
+  const A = { pos: [3.3, 1.4, -2.1], look: [.5, 1.15, -4.5], fov: 42 }, Bc = { pos: [2.2, 1.25, 3.3], look: [.8, 1.15, 6.0], fov: 38 };
   camC(camMixA(A, Bc, k));
   const L = [-.75, .75, 2.25].map((x, i) => COW(V3(x, 0, -4.5 + i * .08), T, { var: ['negra', 'gorda', 'parda'][i], q34: 1, seed: i * 5, look: [-26, -6] }, 'serio', { still: false, chew: i === 1 ? Math.sin(T * 2) * .9 : 0 }, true));
   const nose = cowPt(V3(.75, 0, -4.42), 595, 1220), M = P3(.8, 1.95, 6.0), ms = M.s * 1000;

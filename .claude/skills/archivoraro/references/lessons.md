@@ -119,3 +119,4 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - s. 53: la lengua y «la cámara se queda en la vaca demasiado tiempo». No hay lengua, y el plano dura 4 s como máximo.
 - Calle: «bolas» flotantes (humo hecho con esferas). Nunca más.
 - Al ver el resultado: «quiero que lo hagas a la primera en cada vídeo» → `primera_vez.md`.
+- s. 13,5 (CON VOZ, 30-11): hueco negro entre pared y tejado al FINAL del empujón de «la misma pared». El auditor solo fotografiaba la mitad del plano → ahora hace 3 fotos por plano (inicio, mitad, final).

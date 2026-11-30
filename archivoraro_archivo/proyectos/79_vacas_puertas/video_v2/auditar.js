@@ -47,7 +47,8 @@ const PLANO_MAX = +(process.env.PLANO_MAX || 4.0);   // las referencias cortan c
     ks.forEach(k => { const f = found[k]; add(sc, f.nivel, `${k}${f.v.length ? ` (${Math.min(...f.v)}–${Math.max(...f.v)} %)` : ''}  ×${f.ts.length}  (t ${f.ts[0]}${f.ts.length > 1 ? '…' + f.ts[f.ts.length - 1] : ''})`); }); }
   // fotos: una por plano (en su mitad) → zonas negras, cámara dentro de una pared, hoja de contacto para la revisión a ojo
   if (!noFotos) { const dir = path.join(__dirname, 'auditoria'), shots = [];
-    for (const [i, P] of planos.entries()) { const t = (P.a + P.b) / 2, f = path.join(dir, `pl${String(i + 1).padStart(2, '0')}_${P.sc}_${t.toFixed(2)}.png`);
+    // 3 fotos por plano (inicio, mitad, final): el hueco negro del 79 (s. 13,5) solo salía al final del plano. A la hoja va la de la mitad.
+    for (const [i, P] of planos.entries()) for (const [pre, u] of [['xa', .12], ['pl', .5], ['xb', .92]]) { const t = P.a + (P.b - P.a) * u, f = path.join(dir, `${pre}${String(i + 1).padStart(2, '0')}_${P.sc}_${t.toFixed(2)}.png`);
       await pg.evaluate(t => window.render(t), t); await pg.screenshot({ path: f, timeout: 300000 }); shots.push(f); }
     try { const o = execFileSync('python3', ['-I', path.join(__dirname, 'auditar_fotos.py'), dir, ...shots], { encoding: 'utf8' }); o.trim().split('\n').filter(Boolean).forEach(l => { const [niv, ...m] = l.split('\t'); add(m[0], niv, m.slice(1).join(' ')); }); }
     catch (e) { add('—', 'BLOQUEA', 'auditar_fotos.py falló: ' + (e.stdout || e.message)); } }
