@@ -131,3 +131,12 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - el ametrallador, «más cuadrado que gordo»;
   - la ametralladora, «súper básica».
 - Regla para siempre: `copiar_referencia.md`. Ficha de cada objeto, modelado con el detalle de la referencia, efectos con física y comparación lado a lado (también medida) antes de enseñar nada.
+
+### 80 · Caras: la versión buena es la «cara grande v1»
+- El usuario eligió la PRIMERA versión de ojos grandes (`faceBig` en `pjt.js`, opción `bigEyes: true`):
+  - ojos redondos blancos grandes (r≈86) simétricos, con una pupila negra grande que mira y un brillo blanco;
+  - cejas cortas y gruesas;
+  - sonrisa en media luna;
+  - risa con rejilla de dientes;
+  - piel de siempre.
+- La versión «medida» (óvalos en 3/4, cara desplazada, cabeza blanca, sargento morado) le pareció rara: no volver a ella.
