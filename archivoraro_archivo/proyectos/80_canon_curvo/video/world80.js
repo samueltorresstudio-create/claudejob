@@ -34,7 +34,7 @@ const W2 = (() => {
   // ---------- materiales de tebeo + materiales que brillan ----------
   const MATS = {}, SIGN = {};
   const PAINTED = /^(sign|brick|brickhit|cobble|plaster|plaster2|plaster3|sandbag|crate|rooftile|grass|siding|dirt|poster)$/;
-  const TILE = { brickhit: 1.4, brick: 1.4, cobble: 1.5, plaster: 3, plaster2: 3, plaster3: 3, sandbag: .7, rooftile: 1.2, grass: 3, siding: 1.5, dirt: 3 };
+  const TILE = { brickhit: 1.5, brick: 1.5, cobble: 1.4, plaster: 3, plaster2: 3, plaster3: 3, sandbag: .7, rooftile: 1.2, grass: 3, siding: 1.5, dirt: 3 };
   const GLOW = /^(lamp)$/;
   function toon(m) { if (MATS[m.name]) return MATS[m.name]; let o;
     if (GLOW.test(m.name)) { o = new T.MeshBasicMaterial({ color: m.color.clone(), fog: m.name === 'snow' }); o.name = m.name; if (PAINTED.test(m.name)) { o.color.set('#ffffff'); SIGN[m.name] = o; } return (MATS[m.name] = o); }
@@ -105,9 +105,9 @@ const W2 = (() => {
   function book(g, x, y, bw, bh, col, rn) { g.fillStyle = col; g.fillRect(x, y - bh, bw, bh); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x + 3, y - bh + 3, 4, bh - 6); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + bw - 5, y - bh, 5, bh);
     g.fillStyle = 'rgba(255,240,200,.75)'; g.fillRect(x + 4, y - bh + bh * .2, bw - 8, 5); g.fillRect(x + 4, y - bh * .25, bw - 8, 4); g.strokeStyle = KK; g.lineWidth = 2.5; g.strokeRect(x, y - bh, bw, bh); }
   function paintSigns() {
-    const brickTex = (g, w, h, hits) => { const rn = rn0(hits ? 17 : 5); g.fillStyle = '#d8c8b0'; g.fillRect(0, 0, w, h); const rows = 10, bh = h / rows, bw = w / 4;
+    const brickTex = (g, w, h, hits) => { const rn = rn0(hits ? 17 : 5); g.fillStyle = '#4e3226'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
       for (let r = 0; r < rows; r++) for (let c = -1; c < 5; c++) { const x = c * bw + (r % 2) * bw / 2, y = r * bh, k = rn();
-        g.fillStyle = ['#c8643a', '#b8582e', '#d4703e', '#a84e2a', '#c06a40', '#b45c34'][Math.floor(k * 6)]; g.fillRect(x + 5, y + 5, bw - 10, bh - 10);
+        g.fillStyle = ['#c8643a', '#b8582e', '#d4703e', '#a84e2a', '#c06a40', '#d89a6a', '#9a4a2a'][Math.floor(k * 7)]; g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
         g.fillStyle = 'rgba(255,220,180,.18)'; g.fillRect(x + 5, y + 5, bw - 10, 6); g.fillStyle = 'rgba(40,10,0,.25)'; g.fillRect(x + 5, y + bh - 11, bw - 10, 6);
         if (rn() < .04) { g.fillStyle = 'rgba(200,160,130,.4)'; g.beginPath(); g.moveTo(x + 10 + rn() * 40, y + 6); g.lineTo(x + 60 + rn() * 40, y + 6); g.lineTo(x + 40 + rn() * 30, y + 26); g.fill(); } }
       speck(g, w, h, 900, ['rgba(60,20,10,.25)', 'rgba(255,230,200,.18)'], .6, 2, rn);
@@ -123,11 +123,11 @@ const W2 = (() => {
     const S = {
       brick: tex(512, 512, (g, w, h) => brickTex(g, w, h, 0)),
       brickhit: tex(512, 512, (g, w, h) => brickTex(g, w, h, 1)),
-      cobble: tex(512, 512, (g, w, h) => { const rn = rn0(9); g.fillStyle = '#3e3834'; g.fillRect(0, 0, w, h); const n = 6, s = w / n;
-        for (let r = 0; r < n; r++) for (let c = -1; c <= n; c++) { const x = c * s + (r % 2) * s / 2 + 6, y = r * s + 6, k = rn(), ww = s - 12 - rn() * 10, hh = s - 12 - rn() * 10;
-          g.fillStyle = ['#9a9088', '#8a8078', '#a89c90', '#7e766e', '#948a80'][Math.floor(k * 5)]; g.beginPath(); g.roundRect(x, y, ww, hh, 18 + rn() * 10); g.fill();
-          g.fillStyle = 'rgba(255,255,255,.13)'; g.beginPath(); g.roundRect(x + 6, y + 5, ww * .7, hh * .3, 12); g.fill(); g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x + 8, y + hh - 10, ww - 16, 7); }
-        speck(g, w, h, 900, ['rgba(40,30,20,.3)', 'rgba(200,180,150,.2)'], .8, 2.5, rn); }),
+      cobble: tex(512, 512, (g, w, h) => { const rn = rn0(9); g.fillStyle = '#4a3e36'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
+        for (let r = 0; r < rows; r++) for (let c = -1; c < 4; c++) { const x = c * bw + (r % 2) * bw / 2, y = r * bh, k = rn();
+          g.fillStyle = ['#b4aa9c', '#a89e90', '#bcb2a4', '#9e9486', '#c4baac'][Math.floor(k * 5)]; g.beginPath(); g.roundRect(x + 7, y + 7, bw - 14, bh - 14, 8); g.fill();
+          g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + 10, y + 9, bw - 22, 5); g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(x + 10, y + bh - 16, bw - 22, 6); }
+        speck(g, w, h, 700, ['rgba(40,30,20,.25)', 'rgba(255,240,220,.15)'], .8, 2.5, rn); }),
       plaster: tex(512, 512, plasterTex('#e2cfa6', 3)), plaster2: tex(512, 512, plasterTex('#d9b98a', 4)), plaster3: tex(512, 512, plasterTex('#e8c6b0', 6)),
       sandbag: tex(256, 256, (g, w, h) => { const rn = rn0(11); g.fillStyle = '#b8a070'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2200; i++) { g.fillStyle = rn() < .5 ? 'rgba(110,90,50,.25)' : 'rgba(240,225,180,.25)'; g.fillRect(rn() * w, rn() * h, 4, 1.5); }
         g.strokeStyle = 'rgba(90,70,40,.6)'; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(0, h * .5); g.lineTo(w, h * .5); g.stroke(); g.setLineDash([]); }),

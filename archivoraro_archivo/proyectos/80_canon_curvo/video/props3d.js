@@ -3,7 +3,7 @@
 // Dos capas: lo que está en el decorado va en la escena principal (W2.scene, con profundidad real); lo que llevan en la mano
 // va en una CAPA DELANTERA (canvas#gl2, encima de los personajes 2D), con la misma cámara.
 window.P3D = (() => {
-  const T = THREE, W = 1080, H = 1920;
+  const T = THREE, W = 1080, H = 1920, V3 = (x, y, z) => new T.Vector3(x, y, z);
   // ---------- capa delantera ----------
   const cv2 = document.getElementById('gl2');
   const R2 = new T.WebGLRenderer({ canvas: cv2, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -12,7 +12,7 @@ window.P3D = (() => {
   { const es = new T.Scene(); es.background = new T.Color('#8aa8c8'); const add = (c, x, y, z, w, h, i = 2) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); es.add(m); };
     add('#ffffff', 0, 9, 0, 10, 10, 2.4); add('#ffd9a0', -7, 2, -5, 6, 3); add('#a8d0ff', 7, 3, 4, 6, 3); add('#6a5a48', 0, -6, 0, 12, 12, 1); FRONT.environment = new T.PMREMGenerator(R2).fromScene(es, 0, .1, 100).texture; }
   // ---------- materiales con contorno de tinta (casco invertido) ----------
-  const INK = new T.ShaderMaterial({ side: T.BackSide, uniforms: { k: { value: .0042 }, col: { value: new T.Color('#050507') } },
+  const INK = new T.ShaderMaterial({ side: T.BackSide, uniforms: { k: { value: .0042 }, col: { value: new T.Color('#16162a') } },
     vertexShader: `uniform float k; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 nn=normalize(normalMatrix*normal); mv.xyz+=nn*clamp(-mv.z*k,.0022,.05); gl_Position=projectionMatrix*mv; }`,
     fragmentShader: 'uniform vec3 col; void main(){ gl_FragColor=vec4(col,1.);\n#include <colorspace_fragment>\n}' });
   const M = (col, rough = .6, metal = 0, extra = {}) => new T.MeshStandardMaterial(Object.assign({ color: col, roughness: rough, metalness: metal, envMapIntensity: .9 }, extra));
@@ -20,51 +20,86 @@ window.P3D = (() => {
     for (let i = 0; i < 46; i++) { g.strokeStyle = `rgba(${90 + (i % 3) * 20},${45 + (i % 4) * 8},15,${.25 + (i % 5) * .06})`; g.lineWidth = 1 + (i % 3); g.beginPath(); let y = (i * 2.9) % 128; g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * .02 + i) * 3); g.stroke(); }
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
   const MAT = { wood: M('#ffffff', .5, 0, { map: woodTex }), woodD: M('#7a4a24', .55), steel: M('#4c5058', .35, .75), steelL: M('#8a8e98', .3, .8), chrome: M('#e8ecf2', .08, 1), glass: M('#cfe2f4', .02, 1),
-    olive: M('#5e6e3a', .7), oliveD: M('#3e4a26', .75), grey: M('#7a808a', .6), greyD: M('#4a4e58', .5, .3), brass: M('#c89a3a', .35, .8), hose: M('#3aa04a', .45), hoseD: M('#2a7a34', .5), stickM: M('#8a5a30', .7), black: M('#121216', .4) };
+    olive: M('#62803c', .55), oliveD: M('#3e4a26', .75), grey: M('#6a7280', .5), greyD: M('#4a4e58', .5, .3), brass: M('#c89a3a', .35, .8), hose: M('#3aa04a', .45), hoseD: M('#2a7a34', .5), stickM: M('#8a5a30', .7), black: M('#121216', .4) };
   const hull = g => { let h = g.clone(); ['normal', 'uv', 'color', 'uv1'].forEach(a => h.deleteAttribute(a)); h = mergeVertices(h, 2e-3); h.computeVertexNormals(); h.clearGroups(); return h; };
   const ink = (mesh, k) => { const h = new T.Mesh(hull(mesh.geometry), INK); if (k) { h.material = INK.clone(); h.material.uniforms.k.value = k; } mesh.add(h); return mesh; };
   const mesh = (geo, mat, inked = true) => { const m = new T.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; if (inked) ink(m); return m; };
-  // ---------- FUSIL: perfil de la culata extruido, cajón, guardamanos, cerrojo, alza y punto de mira; cañón = tubo que se dobla ----------
-  function stockGeo() { const s = new T.Shape(); s.moveTo(-.62, -.02); s.bezierCurveTo(-.64, .03, -.62, .07, -.58, .075); s.lineTo(-.2, .035); s.lineTo(-.05, .03); s.lineTo(-.05, -.03);
-    s.bezierCurveTo(-.1, -.035, -.13, -.075, -.17, -.08); s.lineTo(-.22, -.06); s.bezierCurveTo(-.35, -.08, -.5, -.1, -.6, -.11); s.bezierCurveTo(-.64, -.1, -.65, -.06, -.62, -.02);
-    const g = new T.ExtrudeGeometry(s, { depth: .042, bevelEnabled: true, bevelThickness: .008, bevelSize: .007, bevelSegments: 3, curveSegments: 24 }); g.translate(0, 0, -.021); return g; }
-  function guardGeo() { const s = new T.Shape(); s.moveTo(.08, -.028); s.lineTo(.42, -.02); s.quadraticCurveTo(.45, -.005, .42, .012); s.lineTo(.08, .02); s.lineTo(.08, -.028);
-    const g = new T.ExtrudeGeometry(s, { depth: .036, bevelEnabled: true, bevelThickness: .006, bevelSize: .005, bevelSegments: 2, curveSegments: 12 }); g.translate(0, 0, -.018); return g; }
-  // curva del cañón: recto desde la boca del cajón, luego un arco de «bend·90°» hacia abajo (−y) y otro tramo recto
-  function barrelCurve(bend, len = .62, at = .42, up = 1) { const R = .075, a = bend * Math.PI / 2, P = [];
-    const x0 = .05; for (let i = 0; i <= 8; i++) P.push(new T.Vector3(x0 + (at - x0) * i / 8, 0, 0));
-    for (let i = 1; i <= 16; i++) { const t = a * i / 16; P.push(new T.Vector3(at + R * Math.sin(t), -up * R * (1 - Math.cos(t)), 0)); }
-    const ex = P[P.length - 1].clone(), dir = new T.Vector3(Math.cos(a), -up * Math.sin(a), 0), rest = len - (at - x0) - R * a;
-    for (let i = 1; i <= 8; i++) P.push(ex.clone().addScaledVector(dir, rest * i / 8));
-    return new T.CatmullRomCurve3(P, false, 'centripetal'); }
+  // ---------- FUSIL detallado (ANALISIS_REF §2): culata larga con veta, cantonera, guardamanos superior, cajón y cerrojo, alza, gatillo,
+  // dos abrazaderas con anillas, correa de cuero con hebilla, cañón que se dobla con JUNTAS en la curva, boca con punto de mira y resalte ----------
+  const MET = M('#9aa2b0', .32, .55), METD = M('#5c6270', .38, .55), LEA = M('#7a4a24', .7), BUCK = M('#c8ccd4', .25, .85);
+  function stockGeo() { const s = new T.Shape(); s.moveTo(-.63, .045); s.bezierCurveTo(-.6, .07, -.52, .07, -.44, .055); s.lineTo(-.16, .035); s.bezierCurveTo(-.13, .033, -.11, .03, -.09, .03);
+    s.lineTo(.34, .022); s.quadraticCurveTo(.36, .01, .34, -.008); s.lineTo(.06, -.02); s.lineTo(-.06, -.028); s.bezierCurveTo(-.1, -.03, -.12, -.06, -.15, -.085); s.bezierCurveTo(-.17, -.1, -.2, -.1, -.22, -.08);
+    s.bezierCurveTo(-.32, -.075, -.48, -.095, -.6, -.115); s.bezierCurveTo(-.64, -.1, -.645, -.03, -.63, .045);
+    const g = new T.ExtrudeGeometry(s, { depth: .036, bevelEnabled: true, bevelThickness: .009, bevelSize: .008, bevelSegments: 4, curveSegments: 32 }); g.translate(0, 0, -.018); return g; }
+  function rimGeo(r, w) { return new T.TorusGeometry(r, w, 10, 28); }
+  // cañón como el de la referencia: sale por encima de la madera, codo cerrado de tubería (bend·90°) y caída larga
+  const BY = .036, BR = .016, ELB = .045;
+  function barrelCurve(bend, len = .95, at = .52, up = 1) { const a = bend * Math.PI / 2, P = [], x0 = -.02;
+    for (let i = 0; i <= 12; i++) P.push(new T.Vector3(x0 + (at - x0) * i / 12, BY, 0));
+    for (let i = 1; i <= 20; i++) { const t = a * i / 20; P.push(new T.Vector3(at + ELB * Math.sin(t), BY - up * ELB * (1 - Math.cos(t)), 0)); }
+    const ex = P[P.length - 1].clone(), dir = new T.Vector3(Math.cos(a), -up * Math.sin(a), 0), rest = Math.max(.05, len - (at - x0) - ELB * a);
+    for (let i = 1; i <= 14; i++) P.push(ex.clone().addScaledVector(dir, rest * i / 14));
+    return new T.CatmullRomCurve3(P, false, 'centripetal', .5); }
   function rifle(o = {}) { const G = new T.Group(); G.name = 'rifle';
-    G.add(mesh(stockGeo(), MAT.wood)); G.add(mesh(guardGeo(), MAT.wood));
-    const rc = mesh(new T.BoxGeometry(.2, .05, .034), MAT.steel); rc.position.set(-.02, .03, 0); G.add(rc);
-    const bolt = mesh(new T.CylinderGeometry(.008, .008, .06, 10), MAT.steelL); bolt.rotation.x = Math.PI / 2; bolt.position.set(-.06, .045, .04); G.add(bolt); const knob = mesh(new T.SphereGeometry(.014, 12, 10), MAT.steelL); knob.position.set(-.06, .045, .072); G.add(knob);
-    const tg = mesh(new T.TorusGeometry(.03, .006, 8, 18, Math.PI), MAT.steel); tg.rotation.z = Math.PI; tg.position.set(-.1, -.03, 0); G.add(tg);
-    const rs = mesh(new T.BoxGeometry(.04, .022, .02), MAT.steel); rs.position.set(.05, .062, 0); G.add(rs);
-    [.12, .34].forEach(x => { const b = mesh(new T.TorusGeometry(.03, .006, 8, 18), MAT.steelL); b.rotation.y = Math.PI / 2; b.position.set(x, -.002, 0); G.add(b); });
-    const bar = mesh(new T.TubeGeometry(barrelCurve(o.bend || 0), 60, .012, 12, false), MAT.steel); bar.name = 'barrel'; G.add(bar); G.userData.barrel = bar;
-    const fs = mesh(new T.BoxGeometry(.012, .026, .008), MAT.steel); fs.name = 'sight'; G.add(fs); G.userData.sight = fs;
-    if (o.mirror) G.add(mirror());
-    G.userData.len = o.len || .62; G.userData.up = o.up ? -1 : 1; setBend(G, o.bend || 0); return G; }
-  const boreTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#6a6e78'; g.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#2a2c32' : '#3a3e46'; g.beginPath(); g.arc(128, 128, 112 - i * 16, 0, 7); g.fill(); } g.fillStyle = '#050507'; g.beginPath(); g.arc(128, 128, 22, 0, 7); g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 8; g.beginPath(); g.arc(128, 128, 104, 3.6, 4.6); g.stroke(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
-  function setBend(G, bend) { if (!G.userData.bore) { const b = new T.Mesh(new T.CircleGeometry(.0122, 32), new T.MeshBasicMaterial({ map: boreTex })); G.add(b); G.userData.bore = b; } const bar = G.userData.barrel, c = barrelCurve(bend, G.userData.len || .62, .42, G.userData.up || 1); bar.geometry.dispose(); bar.geometry = new T.TubeGeometry(c, 60, .012, 12, false); bar.children[0].geometry = hull(bar.geometry);
-    const p = c.getPoint(1), t = c.getTangent(1); G.userData.sight.position.copy(p).addScaledVector(t, -.02).add(new T.Vector3(-t.y, t.x, 0).multiplyScalar(.016)); G.userData.sight.rotation.z = Math.atan2(t.y, t.x); G.userData.bend = bend; G.userData.tip = p; G.userData.tipDir = t; const bo = G.userData.bore; bo.position.copy(p).addScaledVector(t, .0005); bo.lookAt(bo.position.clone().add(t)); }
-  // espejito de dentista: abrazadera en el cañón, varilla y espejo redondo cromado (refleja el entorno)
-  function mirror() { const G = new T.Group(); G.name = 'mirror';
-    const cl = mesh(new T.CylinderGeometry(.018, .018, .03, 14), MAT.steelL); cl.rotation.z = Math.PI / 2; cl.position.set(.36, 0, 0); G.add(cl);
-    const rod = mesh(new T.CylinderGeometry(.004, .004, .13, 8), MAT.steelL); rod.position.set(.36, .07, 0); G.add(rod);
-    const rim = mesh(new T.TorusGeometry(.04, .006, 10, 32), MAT.chrome); rim.position.set(.36, .16, 0); rim.rotation.y = Math.PI / 2 - .5; G.add(rim);
-    const face = new T.Mesh(new T.CircleGeometry(.04, 32), MAT.glass); face.position.copy(rim.position); face.rotation.copy(rim.rotation); face.rotateY(Math.PI); G.add(face);
-    const back = new T.Mesh(new T.CircleGeometry(.04, 32), MAT.greyD); back.position.copy(rim.position); back.rotation.copy(rim.rotation); back.translateZ(-.002); G.add(back); return G; }
-  // ---------- CASCO 3D (con agujero opcional) y palo ----------
-  function helmet(col = MAT.olive, holes = 0, enemigo = false) { const G = new T.Group();
-    const dome = mesh(new T.SphereGeometry(.15, 32, 16, 0, Math.PI * 2, 0, enemigo ? Math.PI * .55 : Math.PI * .46), col); dome.scale.set(1.05, .95, 1.1); G.add(dome);
-    const rim = mesh(enemigo ? new T.CylinderGeometry(.165, .19, .06, 32, 1, true) : new T.TorusGeometry(.172, .014, 8, 40), col); if (!enemigo) rim.rotation.x = Math.PI / 2; rim.position.y = enemigo ? -.01 : .018; rim.scale.set(1, 1, 1.08); G.add(rim);
-    for (let i = 0; i < holes; i++) { const h = new T.Mesh(new T.CircleGeometry(.022, 16), MAT.black); const a = .4 + i * 1.3; h.position.set(Math.sin(a) * .155, .07 + i * .02, Math.cos(a) * .16); h.lookAt(h.position.clone().multiplyScalar(2)); G.add(h); }
+    const st = mesh(stockGeo(), MAT.wood); G.add(st);
+    const bp = mesh(new T.BoxGeometry(.012, .17, .05), METD); bp.position.set(-.635, -.035, 0); bp.rotation.z = -.12; G.add(bp);
+    const hg = mesh(new T.CapsuleGeometry(.013, .2, 4, 12), MAT.wood); hg.rotation.z = Math.PI / 2; hg.position.set(.23, .02, 0); G.add(hg);
+    const rc = mesh(new T.CylinderGeometry(.021, .021, .2, 16), MET); rc.rotation.z = Math.PI / 2; rc.position.set(.02, .03, 0); G.add(rc);
+    const tang = mesh(new T.BoxGeometry(.08, .012, .02), MET); tang.position.set(-.1, .036, 0); G.add(tang);
+    const bolt = mesh(new T.CylinderGeometry(.0065, .0065, .055, 10), MET); bolt.position.set(-.04, .03, .035); bolt.rotation.set(Math.PI / 2, 0, .5); G.add(bolt);
+    const knob = mesh(new T.SphereGeometry(.013, 14, 10), MET); knob.position.set(-.052, .012, .06); G.add(knob);
+    const rsight = mesh(new T.BoxGeometry(.03, .022, .018), METD); rsight.position.set(.1, .055, 0); G.add(rsight); const notch = mesh(new T.BoxGeometry(.006, .012, .02), METD); notch.position.set(.11, .07, 0); G.add(notch);
+    const mag = mesh(new T.BoxGeometry(.07, .014, .034), METD); mag.position.set(.01, -.026, 0); G.add(mag);
+    const tg = mesh(new T.TorusGeometry(.026, .005, 8, 20, Math.PI * 1.1), MET); tg.rotation.z = Math.PI * 1.05; tg.position.set(-.07, -.028, 0); G.add(tg);
+    const trig = mesh(new T.BoxGeometry(.006, .026, .006), METD); trig.position.set(-.065, -.03, 0); trig.rotation.z = .3; G.add(trig);
+    const bands = [.2, .33]; bands.forEach(x => { const b = mesh(new T.BoxGeometry(.022, .085, .056), MET); b.position.set(x, .012, 0); G.add(b); const sc2 = mesh(new T.BoxGeometry(.008, .01, .06), METD); sc2.position.set(x, .045, 0); G.add(sc2); });
+    const sw1 = mesh(rimGeo(.012, .003), MET); sw1.position.set(.33, -.036, 0); G.add(sw1); const sw2 = mesh(rimGeo(.012, .003), MET); sw2.position.set(-.42, -.09, 0); G.add(sw2);
+    if (o.sling !== false) { const sc = new T.CatmullRomCurve3([V3(.33, -.045, 0), V3(.15, -.13, .005), V3(-.1, -.17, .01), V3(-.3, -.14, .005), V3(-.42, -.1, 0)]);
+      const sl = mesh(new T.TubeGeometry(sc, 40, .008, 4), LEA); sl.scale.z = 2.6; for (let i = 1; i < 9; i++) { const hp = new T.Mesh(new T.SphereGeometry(.0035, 6, 4), MAT.black); hp.position.copy(sc.getPoint(i / 9)); hp.position.z += .022; G.add(hp); } G.add(sl); const bk = mesh(new T.BoxGeometry(.03, .02, .02), BUCK); bk.position.copy(sc.getPoint(.45)); G.add(bk); }
+    const bar = mesh(new T.TubeGeometry(barrelCurve(o.bend || 0), 120, BR, 18, false), MET); bar.name = 'barrel'; G.add(bar); G.userData.barrel = bar;
+    const joints = new T.Group(); G.add(joints); G.userData.joints = joints;
+    const fs = new T.Group(); const fb = mesh(new T.CylinderGeometry(BR * 1.45, BR * 1.45, .06, 18), MET); fb.rotation.z = Math.PI / 2; fs.add(fb); const fp = mesh(new T.BoxGeometry(.008, .026, .008), METD); fp.position.set(.01, BR * 1.45 + .01, 0); fs.add(fp);
+    const lug = mesh(new T.BoxGeometry(.012, .012, .055), METD); lug.position.set(-.012, 0, BR * 1.45 + .02); fs.add(lug); G.add(fs); G.userData.sight = fs;
+    if (o.mirror) G.add(mirror(o.mirrorMap));
+    G.userData.len = o.len || .95; G.userData.up = o.up ? -1 : 1; setBend(G, o.bend || 0); return G; }
+  const boreTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#7a808c'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 7; i++) { g.fillStyle = i % 2 ? '#24262c' : '#3a3e48'; g.beginPath(); g.arc(128, 128, 116 - i * 14, 0, 7); g.fill(); } g.fillStyle = '#030304'; g.beginPath(); g.arc(128, 128, 22, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 9; g.beginPath(); g.arc(128, 128, 110, 3.6, 4.8); g.stroke(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+  const JM = M('#4a505c', .4, .5);
+  function setBend(G, bend) { if (!G.userData.bore) { const b = new T.Mesh(new T.CircleGeometry(BR * 1.45, 32), new T.MeshBasicMaterial({ map: boreTex })); G.add(b); G.userData.bore = b; }
+    const bar = G.userData.barrel, c = barrelCurve(bend, G.userData.len || .95, .52, G.userData.up || 1); bar.geometry.dispose(); bar.geometry = new T.TubeGeometry(c, 120, BR, 18, false); bar.children[0].geometry = hull(bar.geometry);
+    const J = G.userData.joints; while (J.children.length) J.remove(J.children[0]);
+    const L = c.getLength(), sA = .52 + .02, sE = sA + ELB * bend * Math.PI / 2 + .01, marks = [.44, sE + .03]; for (let d = sE + .12; d < L - .06; d += .09) marks.push(d);
+    marks.forEach(d => { const u = Math.min(.99, d / L), p = c.getPointAt(u), t = c.getTangentAt(u), cp = mesh(new T.CylinderGeometry(BR * 1.32, BR * 1.32, .022, 18), JM); cp.position.copy(p); cp.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), t); J.add(cp); });
+    const p = c.getPoint(1), t = c.getTangent(1), sg = G.userData.sight; sg.position.copy(p).addScaledVector(t, -.028); sg.rotation.z = Math.atan2(t.y, t.x);
+    G.userData.bend = bend; G.userData.tip = p; G.userData.tipDir = t; const bo = G.userData.bore; bo.position.copy(p).addScaledVector(t, .0025); bo.lookAt(bo.position.clone().add(t)); }
+  // espejo tipo lupa de dentista: abrazadera al cañón, brazo de dos tramos con rótulas, aro cromado GRUESO y cristal que refleja (map opcional)
+  function mirror(map) { const G = new T.Group(); G.name = 'mirror';
+    const cl = mesh(new T.CylinderGeometry(BR * 1.5, BR * 1.5, .03, 18), MET); cl.rotation.z = Math.PI / 2; cl.position.set(.47, BY, 0); G.add(cl);
+    const arm = mesh(new T.CylinderGeometry(.007, .007, .07, 10), MET); arm.position.set(.47, BY + .05, 0); G.add(arm); const kn = mesh(new T.SphereGeometry(.011, 10, 8), MET); kn.position.set(.47, BY + .085, 0); G.add(kn);
+    const H = new T.Group(); H.position.set(.47, BY + .16, 0); H.rotation.y = -Math.PI / 4; G.add(H); G.userData.head = H;
+    const rim = mesh(new T.TorusGeometry(.068, .014, 16, 48), MAT.chrome); H.add(rim); const rim2 = new T.Mesh(new T.TorusGeometry(.058, .004, 8, 48), METD); rim2.position.z = .006; H.add(rim2);
+    const gm = map ? new T.MeshBasicMaterial({ map }) : new T.MeshStandardMaterial({ color: '#dce8f4', roughness: .02, metalness: 1, envMapIntensity: 1.4 });
+    const face = new T.Mesh(new T.CircleGeometry(.058, 48), gm); face.position.z = .002; H.add(face); G.userData.glass = face;
+    const shine = new T.Mesh(new T.RingGeometry(.035, .048, 24, 1, 2.2, 1.0), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .45 })); shine.position.z = .004; H.add(shine);
+    const back = mesh(new T.CylinderGeometry(.068, .068, .01, 40), METD); back.rotation.x = Math.PI / 2; back.position.z = -.007; H.add(back);
+    const stem = mesh(new T.CylinderGeometry(.007, .007, .05, 10), MET); stem.position.set(0, -.09, -.004); H.add(stem); return G; }
+  // ---------- CASCO detallado (§3): cúpula con brillo, ala marcada, barboquejo, remaches; agujero = negro + anillo quemado + pétalos ----------
+  const holeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = 'rgba(120,120,120,.9)'; g.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, r = 70 + (i % 2) * 22; g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); } g.fill();
+    g.fillStyle = '#f4f2ea'; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + .3; g.beginPath(); g.moveTo(128 + Math.cos(a - .25) * 40, 128 + Math.sin(a - .25) * 40); g.lineTo(128 + Math.cos(a) * 96, 128 + Math.sin(a) * 96); g.lineTo(128 + Math.cos(a + .25) * 40, 128 + Math.sin(a + .25) * 40); g.fill(); }
+    g.fillStyle = '#3a3a3e'; g.beginPath(); g.arc(128, 128, 52, 0, 7); g.fill(); g.fillStyle = '#050505'; g.beginPath(); g.arc(128, 128, 38, 0, 7); g.fill();
+    g.strokeStyle = '#1c1c34'; g.lineWidth = 6; g.beginPath(); g.arc(128, 128, 52, 0, 7); g.stroke(); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
+  const HOLEM = new T.MeshBasicMaterial({ map: holeTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+  function helmet(col = MAT.olive, holes = 0, enemigo = false, o_strap = false) { const G = new T.Group(); G.name = 'helmet';
+    const dome = mesh(new T.SphereGeometry(.15, 40, 20, 0, Math.PI * 2, 0, enemigo ? Math.PI * .56 : Math.PI * .5), col); dome.scale.set(1.0, 1.05, 1.1); G.add(dome);
+    const rim = mesh(enemigo ? new T.CylinderGeometry(.157, .185, .1, 40, 1, true) : new T.CylinderGeometry(.152, .162, .018, 40, 1, true), col); rim.position.y = enemigo ? -.045 : -.006; rim.scale.set(1.0, 1, 1.1); G.add(rim);
+    const lip = mesh(new T.TorusGeometry(enemigo ? .185 : .163, .0075, 8, 48), col); lip.rotation.x = Math.PI / 2; lip.position.y = enemigo ? -.095 : -.017; lip.scale.set(1.0, 1.1, 1); G.add(lip);
+    for (const sd of [-1, 1]) { const rv = mesh(new T.SphereGeometry(.007, 8, 6), col, false); rv.position.set(sd * .152, .03, 0); G.add(rv); }
+    if (!enemigo) { const strap = mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V3(-.155, -.01, .02), V3(-.13, -.07, .06), V3(0, -.1, .11), V3(.13, -.07, .06), V3(.155, -.01, .02)]), 30, .005, 6), MAT.oliveD); strap.visible = !!(o_strap); G.add(strap); }
+    const hl = new T.Mesh(new T.SphereGeometry(.03, 12, 8), new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .28 })); hl.position.set(-.05, .11, .06); hl.scale.set(1.6, .6, 1); G.add(hl);
+    for (let i = 0; i < holes; i++) { const a = .5 + i * 1.6, el = .6 - i * .15, p = V3(Math.sin(a) * Math.cos(el) * .157, Math.sin(el) * .137, Math.cos(a) * Math.cos(el) * .168);
+      const h = new T.Mesh(new T.PlaneGeometry(.11, .11), HOLEM); h.position.copy(p).multiplyScalar(1.05); h.lookAt(p.clone().multiplyScalar(2)); G.add(h); }
     return G; }
   function stick(len = 1.3) { return mesh(new T.CylinderGeometry(.012, .014, len, 8), MAT.stickM); }
   // ---------- AMETRALLADORA en trípode: cajón, camisa de refrigeración con agujeros, cañón, anillo de mira, asas, cinta de balas ----------

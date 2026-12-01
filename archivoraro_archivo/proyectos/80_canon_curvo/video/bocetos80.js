@@ -20,11 +20,13 @@ const RIFLE = (k, R = {}, mirror = 0) => ({ R: Object.assign({ d: [330, 140], pr
 const paper = (inner) => `<rect width="1080" height="1920" fill="#f2ecdc"/>${[...Array(20)].map((_, i) => `<path d="M${i * 60},0 L${i * 60},1920" stroke="#d8d0bc" stroke-width="2"/>`).join('')}${[...Array(34)].map((_, i) => `<path d="M0,${i * 60} L1080,${i * 60}" stroke="#d8d0bc" stroke-width="2"/>`).join('')}${inner}`;
 window.REF_T = [0.0, 1.3, 2.0, 3.0, 4.7, 6.3, 7.3, 9.7, 13.3, 14.0, 14.7, 16.0, 17.7, 19.3, 20.7, 21.0, 22.7, 24.0, 25.7, 27.0, 28.3];
 const PAPER = P3D.paperSet(); PAPER.position.set(2000, 0, 0); W.scene.add(PAPER);
-window.propTest = () => { CUR = 'pt'; P3D.clearFront(); clearScene(); setup(1, 'garden', 'papel'); W.site('none'); cam(V3(2000.15, .6, 2.9), V3(2000.15, .5, 0), 40);
-  const r0 = P3D.rifle({ bend: 0 }); r0.position.set(1999.6, .95, 0); inScene(r0);
-  const r1 = P3D.rifle({ bend: .5 }); r1.position.set(1999.6, .55, 0); inScene(r1);
-  const r2 = P3D.rifle({ bend: 1, mirror: 1 }); r2.position.set(1999.6, .1, 0); inScene(r2);
-  const h = P3D.helmet(P3D.MAT.olive, 2); h.position.set(2000.75, .9, 0); inScene(h); const he = P3D.helmet(P3D.MAT.grey, 0, true); he.position.set(2000.75, .45, 0); inScene(he);
+window.propTest = (v = 0) => { CUR = 'pt'; P3D.clearFront(); clearScene(); setup(1, 'garden', 'papel'); W.site('none');
+  if (v === 0) { cam(V3(2000.15, .62, 3.3), V3(2000.15, .6, 0), 40);
+    const r0 = P3D.rifle({ bend: 0 }); r0.position.set(2000.05, 1.0, 0); inScene(r0);
+    const r2 = P3D.rifle({ bend: 1, mirror: 1 }); r2.position.set(2000.05, .45, 0); r2.rotation.y = -.3; inScene(r2); }
+  else { cam(V3(2000.0, .62, 1.35), V3(2000.0, .5, 0), 40);
+    const h = P3D.helmet(P3D.MAT.olive, 2); h.position.set(1999.82, .62, 0); h.rotation.set(.2, .5, 0); inScene(h); const h2 = P3D.helmet(P3D.MAT.olive, 1); h2.position.set(2000.18, .62, 0); h2.rotation.set(.5, -.4, .1); inScene(h2);
+    const he = P3D.helmet(P3D.MAT.grey, 0, true); he.position.set(2000.0, .3, 0); he.rotation.x = .2; inScene(he); }
   document.getElementById('fx').innerHTML = ''; W.render(); P3D.renderFront(); };
 const SHOTS = [
   // 1 · 0.0 · cuerpo entero: el cañón ya doblado apuntando al suelo; archivador y cajas a la izquierda, muro detrás
