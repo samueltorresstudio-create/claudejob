@@ -155,10 +155,14 @@ window.P3D = (() => {
     const jet = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([...Array(10)].map((_, i) => { const t = i / 9 * .4, p = new T.Vector3(...from).addScaledVector(new T.Vector3(...dir).normalize(), speed * t); p.y -= .5 * grav * t * t; return p; })), 40, .012, 8), M('#e8f6ff', .05, 0, { transparent: true, opacity: .7 })); G.add(jet); return G; }
   // ---------- papel cuadriculado (los planos de explicación, en 3D) ----------
   function paperSet() { const G = new T.Group(); G.name = 'paper';
-    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#f4efe2'; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = '#ddd4c0'; g.lineWidth = 3; for (let i = 0; i <= 16; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(1024, i * 64); g.stroke(); }
-    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(4, 4);
-    const back = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshStandardMaterial({ map: t, roughness: .95 })); back.position.set(0, 2, -1.2); back.receiveShadow = true; G.add(back);
-    const floor = new T.Mesh(new T.PlaneGeometry(8, 8), new T.MeshStandardMaterial({ map: t, roughness: .95 })); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 2.8); floor.receiveShadow = true; G.add(floor); return G; }
+    // papel de la referencia (medido): crema #ece3c8, cuadrícula #d6c8a8, un doblez vertical algo más oscuro; sin luz (color exacto)
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.fillStyle = '#ece3c8'; g.fillRect(0, 0, 1024, 1024);
+    g.strokeStyle = '#d6c8a8'; g.lineWidth = 4; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(1024, i * 128); g.stroke(); }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(4, 4); t.anisotropy = 8;
+    const pm = new T.MeshBasicMaterial({ map: t, toneMapped: false, fog: false });
+    const back = new T.Mesh(new T.PlaneGeometry(8, 8), pm); back.position.set(0, 2, -1.2); G.add(back);
+    const fold = new T.Mesh(new T.PlaneGeometry(.035, 8), new T.MeshBasicMaterial({ color: '#d9ceb2', toneMapped: false, fog: false })); fold.position.set(.55, 2, -1.19); G.add(fold);
+    const floor = new T.Mesh(new T.PlaneGeometry(8, 8), pm); floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 2.8); G.add(floor); return G; }
   // ---------- colocar un objeto en la mano: punto de pantalla + profundidad del personaje → mundo ----------
   function atScreen(x, y, d) { const cam = W2.camera, ndc = new T.Vector3(x / W * 2 - 1, 1 - y / H * 2, .5).unproject(cam), dir = ndc.sub(cam.position).normalize();
     const fwd = new T.Vector3(); cam.getWorldDirection(fwd); return cam.position.clone().addScaledVector(dir, d / dir.dot(fwd)); }

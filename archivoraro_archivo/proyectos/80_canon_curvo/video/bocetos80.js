@@ -21,6 +21,12 @@ const paper = (inner) => `<rect width="1080" height="1920" fill="#f2ecdc"/>${[..
 window.REF_T = [0.0, 1.3, 2.0, 3.0, 4.7, 6.3, 7.3, 9.7, 13.3, 14.0, 14.7, 16.0, 17.7, 19.3, 20.7, 21.0, 22.7, 24.0, 25.7, 27.0, 28.3];
 const PAPER = P3D.paperSet(); PAPER.position.set(2000, 0, 0); W.scene.add(PAPER);
 window.propTest = (v = 0) => { CUR = 'pt'; P3D.clearFront(); clearScene(); setup(1, 'garden', 'papel'); W.site('none');
+  if (v >= 3) { const r = P3D.rifle({ bend: v === 3 ? 0 : 1, mirror: v !== 3 }); r.position.set(2000, .6, 0); inScene(r);
+    if (v === 3) { const r2 = P3D.rifle({ bend: 1, mirror: 1 }); r2.position.set(2000, .25, 0); inScene(r2); cam(V3(1999.88, .45, 2.75), V3(1999.88, .42, 0), 40); }
+    if (v === 4) cam(V3(2000.62, .95, .42), V3(2000.38, .5, 0), 40);            // como rifle_zoom 1: desde arriba y detrás, espejo cerca
+    if (v === 5) { r.rotation.x = -Math.PI / 2; r.getObjectByName('mirror').rotation.x = Math.PI / 2; cam(V3(2000.38, .5, 1.0), V3(2000.45, .63, .22), 40); }   // como 24.4: boca hacia cámara, espejo al lado
+    if (v === 6) cam(V3(2000.2, .63, .5), V3(2000.0, .62, 0), 40);              // detalle del cajón y la correa
+    document.getElementById('fx').innerHTML = ''; W.render(); P3D.renderFront(); return; }
   if (v === 0) { cam(V3(2000.15, .62, 3.3), V3(2000.15, .6, 0), 40);
     const r0 = P3D.rifle({ bend: 0 }); r0.position.set(2000.05, 1.0, 0); inScene(r0);
     const r2 = P3D.rifle({ bend: 1, mirror: 1 }); r2.position.set(2000.05, .45, 0); r2.rotation.y = -.3; inScene(r2); }
@@ -43,8 +49,8 @@ const SHOTS = [
     const L = [Pj('soldado2d', -5.7, 1.35, 'dientes', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 });
     L.push(Pj('sargento2d', -4.85, 1.65, 'enfadado', 'jarras'), Pj('soldadoB2d', -6.35, 1.0, 'sorpresa', 'reposo'), Pj('soldadoC2d', -4.05, 1.05, 'preocupado', 'cruzado'), Pj('soldadoB2d', -3.45, .85, 'sudor', 'reposo')); return out(L); },
   // 5 · 4.7 · primer plano: le engancha el espejito al cañón (la cabeza arriba a la derecha, el espejo abajo a la izquierda)
-  () => { setup(4, 'street', 'calle'); cam(V3(-4.75, 1.55, 2.85), V3(-4.95, 1.25, 1.4), 34);
-    const L = [Pj('soldado2d', -4.6, 1.45, 'concentrado', { L: { d: [-150, 160], out: 'down', front: 1 }, R: { d: [-40, 210], out: 'down', front: 1 } })]; (() => { const r = P3D.rifle({ bend: 0, mirror: 1 }); r.position.set(-4.55, 1.02, 1.95); r.rotation.y = Math.PI - .35; r.rotation.z = .08; r.scale.setScalar(.9); P3D.front(r); })(); return out(L); },
+  () => { setup(4, 'street', 'calle'); cam(V3(-4.6, 1.5, 3.45), V3(-4.68, 1.22, 1.4), 34);
+    const L = [Pj('soldado2d', -4.6, 1.45, 'sonrisa', { L: { d: [-150, 160], out: 'down', front: 1 }, R: { d: [-40, 210], out: 'down', front: 1 } }, { look: [-24, 26] })]; (() => { const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.set(-4.48, 1.1, 1.8); r.rotation.y = Math.PI - .5; r.rotation.z = .04; const mi = r.getObjectByName('mirror'); mi.rotation.x = -.9; P3D.front(r); r.updateMatrixWorld(true); const hd = mi.userData.head; hd.lookAt(W.camera.position.clone().add(V3(.25, .1, 0))); })(); return out(L); },
   // 6 · 6.3 · plano alto: los que asomaron por la esquina caen en la plaza; cascos por el suelo
   () => { setup(5, 'street', 'calleTensa'); cam(V3(1.25, 4.2, 3.4), V3(.3, 0, -3.2), 44);
     groundHelmet(1.4, -.5, 1, .4); groundHelmet(2.6, -3.4, 2, 1.2); groundHelmet(1.1, -4.6, 0, 2.2, -.4);
@@ -92,8 +98,9 @@ const SHOTS = [
   () => { setup(9, 'street', 'calle'); cam(V3(1.6, 1.3, 5.2), V3(-.6, 1.2, .0), 36);
     const L = [Pj('soldado2d', -.5, .75, 'confiado', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); L.push(Pj('soldadoB2d', -1.5, 1.1, 'sorpresa', 'reposo'), Pj('sargento2d', -2.4, 1.0, 'sudor', 'cruzado')); return out(L); },
   // 15 · 20.7 · papel: la boca del cañón vista de frente, grande y con volumen («es solo un tubo»)
-  () => { setup(9, 'garden', 'papel'); W.site('none'); cam(V3(2000.45, 1.25, 5.0), V3(2000.0, .9, 2.4), 40);
-    const r = P3D.rifle({ bend: 0 }); r.scale.setScalar(20); r.position.set(2000.0, .9, 2.5 - 13.4); r.rotation.y = -Math.PI / 2; inScene(r); return ''; },
+  () => { setup(9, 'garden', 'papel'); W.site('none'); const K = 3, ax = .62;
+    const r = P3D.rifle({ bend: 0, dark: 1, sling: false }); r.scale.setScalar(K); r.position.set(2000.0, ax - .03 * K, 2.4 - .935 * K); r.rotation.y = -Math.PI / 2; r.userData.lug.visible = false; inScene(r);
+    cam(V3(2000.08, ax + .025, 2.82), V3(2000.0, ax - .035, 2.4), 40); const pp = W2.scene.getObjectByName('paper'); if (pp) pp.children[2].visible = false; return ''; },
   // 16 · 21.0 · el jardín: el vecino del sombrero de paja dobla la manguera y el agua sale hacia donde apunta
   () => { setup(10, 'garden', 'jardin'); cam(V3(999.9, 1.3, 3.0), V3(999.6, 1.1, -2.2), 36);
     const L = [Pj('civil2d', 999.4, -1.4, 'picaro', { L: { d: [-120, 80], hand: 'fist', out: 'down', front: 1 }, R: { d: [260, 200], hand: 'fist', out: 'down', front: 1 } })], e = lastPJ(), [A, B] = e.hands;
@@ -101,14 +108,17 @@ const SHOTS = [
     const pts = [[998.5, .03, -.2], [998.8, .05, -.6], [a.x - .1, a.y - .3, a.z + .05], [a.x, a.y, a.z], [(a.x + b.x) / 2, Math.max(a.y, b.y) + .35, (a.z + b.z) / 2], [b.x, b.y, b.z], [b.x + .06, b.y - .1, b.z]];
     P3D.front(P3D.hose(pts)); P3D.front(P3D.water([b.x + .06, b.y - .12, b.z], [.25, -.6, .3], 40, 2.2, 5)); return out(L); },
   // 17 · 22.7 · papel: corte del cañón doblado; la bala sigue la curva y sale hacia donde apunta la punta
-  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.05, .62, 1.55), V3(2000.05, .62, 0), 36);
-    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1 }); r.position.set(1999.75, .5, 0); inScene(r); const bm = r.userData.barrel; bm.material = bm.material.clone(); bm.material.transparent = true; bm.material.opacity = .4; bm.material.depthWrite = false;
-    const bl = P3D.mesh(new THREE.CapsuleGeometry(.009, .02, 6, 10), P3D.MAT.brass); bl.position.set(2000.24, .58, 0); bl.rotation.z = 0; inScene(bl);
-    for (let i = 0; i < 5; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .04, 8), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); d.position.set(2000.25, .72 + i * .07, 0); inScene(d); }
-    const cn = new THREE.Mesh(new THREE.ConeGeometry(.02, .05, 16), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); cn.position.set(2000.25, 1.09, 0); inScene(cn); return ''; },
+  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.0, .58, 2.05), V3(2000.0, .53, 0), 36);
+    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, cut: 1, dark: 1, sling: false, at: .44, len: .62, cutR: 2.6 }); r.position.set(1999.8, .57, 0); const mi = r.getObjectByName('mirror'); mi.scale.setScalar(.5); mi.position.set(.44 - .1 - .235, .03 + .032, 0); mi.userData.head.rotation.y = 0; inScene(r); const pp = W2.scene.getObjectByName('paper'); if (pp) pp.children[2].visible = false;
+    // bala de latón dentro del corte, con su estela amarilla
+    const bl = new THREE.Group(); const bm = new THREE.MeshBasicMaterial({ color: '#d9a43a' }); const body = new THREE.Mesh(new THREE.CylinderGeometry(.0085, .0085, .02, 20), bm); body.rotation.z = Math.PI / 2; bl.add(body);
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(.0085, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#f0c860' })); nose.rotation.z = -Math.PI / 2; nose.position.x = .01; nose.scale.y = 1.8; bl.add(nose);
+    const tc = document.createElement('canvas'); tc.width = 256; tc.height = 32; const tg = tc.getContext('2d'), gr = tg.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, 'rgba(255,220,80,0)'); gr.addColorStop(1, 'rgba(255,240,140,1)'); tg.fillStyle = gr; tg.beginPath(); tg.ellipse(128, 16, 128, 9, 0, 0, 7); tg.fill();
+    const tr = new THREE.Mesh(new THREE.PlaneGeometry(.12, .014), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(tc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); tr.position.x = -.07; bl.add(tr);
+    bl.position.set(1999.8 + .2, .57 + .03 + .0173, .001); bl.scale.setScalar(1.25); inScene(bl); return ''; },
   // 18 · 24.0 · desde la plaza, bajo: por la esquina solo asoma la punta curva con el espejito
-  () => { setup(11, 'street', 'calleTensa'); cam(V3(.75, 1.2, -1.35), V3(-.25, 1.5, .0), 36);
-    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, len: 1.1 }); r.position.set(-.47, 1.45, .4); r.rotation.x = -Math.PI / 2; const mi = r.getObjectByName('mirror'), tp = r.userData.tip, td = r.userData.tipDir; mi.position.set(tp.x - .36 - td.x * .16, tp.y - td.y * .16, 0); mi.rotation.x = Math.PI / 2; inScene(r); return ''; },
+  () => { setup(11, 'street', 'calleTensa'); cam(V3(-.1, 1.22, -1.0), V3(.2, 1.47, .05), 40);
+    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, len: 1.4 }); r.position.set(-.4, 1.45, .55); r.rotation.x = -Math.PI / 2; const mi = r.getObjectByName('mirror'); mi.rotation.x = Math.PI / 2; mi.userData.head.rotation.y = -Math.PI * .35; inScene(r); return ''; },
   // 19 · 25.7 · el espejito: dentro, la plaza y el ametrallador pequeño, todavía esperando una cabeza
   () => { setup(11, 'street', 'calle'); cam(V3(.3, 1.5, -.6), V3(5.5, 2.6, -36.0), 26);
     const L = [Pj('ametrallador2d', 6.0, -36.3, 'serio', 'reposo', {}, { parcial: true }, -.25)];

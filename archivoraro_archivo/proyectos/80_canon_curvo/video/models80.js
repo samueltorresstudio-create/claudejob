@@ -25,8 +25,8 @@ function soldier(o, def) {
   const sx = def.sx || 1, sy = def.sy || 1, yb = 1066 + (1840 - 1066) * sy, wrap = f => f ? (id => `<g transform="translate(595,1066) scale(${sx},${sy}) translate(-595,-1066)">${f(id)}</g>`) : f;
   const A = Object.fromEntries(Object.entries(ARMS_MIL).map(([k, v]) => [k, typeof v === 'string' ? SCP(v, sx, sy) : [595 + (v[0] - 595) * sx, 1066 + (v[1] - 1066) * sy]]));
   const lx = 80 * Math.min(1.5, sx);
-  return pjT(Object.assign({ hatC: (def.top || OLIVA).slice(0, 4), gloves: '#f4f0e8', brow: '#2a1c18' }, A, def,
-    def.bodyRaw ? { bodyPath: def.bodyRaw, bodyEdge: def.edgeRaw, legs: def.legsRaw, bodyIn: def.bodyIn } : { bodyPath: SCP(BODY_MIL, sx, sy), bodyEdge: SCP('M892,1300 C890,1520 860,1760 600,1852', sx, sy), legs: legsAt(595 - lx, 595 + lx, yb), bodyIn: wrap(def.bodyIn) }, o)); }
+  return pjT(Object.assign({ hatC: (def.top || OLIVA).slice(0, 4), gloves: '#f4f0e8', brow: '#1a1416', bigEyes: true, skin: ['#f2f8ff', '#ecf4ff', '#dfe8f8', '#c8cfe4'] }, A, def,
+    def.faceTop ? { faceTop: id => `<g transform="translate(${o.faceDx ?? def.faceDx ?? 34},-14)">${def.faceTop(id)}</g>` } : {}, def.bodyRaw ? { bodyPath: def.bodyRaw, bodyEdge: def.edgeRaw, legs: def.legsRaw, bodyIn: def.bodyIn } : { bodyPath: SCP(BODY_MIL, sx, sy), bodyEdge: SCP('M892,1300 C890,1520 860,1760 600,1852', sx, sy), legs: legsAt(595 - lx, 595 + lx, yb), bodyIn: wrap(def.bodyIn) }, o)); }
 // protagonista: joven, casco algo ladeado, sin bigote, pecas
 function soldado2d(o = {}) {
   return soldier(o, { id: 'so', sx: .82, sy: 1.04, top: OLIVA, freckles: 1, bodyIn: MIL_IN(OLIVA),
@@ -36,10 +36,10 @@ function soldado2d(o = {}) {
 function sargento2d(o = {}) {
   const C = ['#5e6c3e', '#4c5830', '#3a4424', '#222a12', '#8a9a62', '#b8c48e'];
   return soldier(o, { id: 'sa', sx: 1.16, sy: 1.0, top: C, brow: '#1a1210', bodyIn: MIL_IN(C, [0, 1, 2].map(k => `<path d="M440,${1420 + k * 34} L500,${1390 + k * 34} L560,${1420 + k * 34}" stroke="#e8c860" stroke-width="16" fill="none" stroke-linejoin="round"/>`).join('')),
-    faceTop: id => mustache(id, MUST.morsa, '#3a2a20', '#6a5040'), hat: id => casco(id, C) });
+    mustache: 1, rage: 1, faceTop: id => mustache(id, MUST.morsa, '#3a2a20', '#6a5040'), hat: id => casco(id, C) });
 }
 // escuadra: dos más, con gafas o con barba de varios días
-function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => glasses('#3a2a20', 70), hat: id => casco(id, OLIVA) }); }
+function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => glasses('#3a2a20', 96), hat: id => casco(id, OLIVA) }); }
 function soldadoC2d(o = {}) { return soldier(o, { id: 'sc', top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => `<g opacity=".35">${[...Array(40)].map((_, i) => `<circle cx="${430 + (i * 53) % 340}" cy="${1010 + (i * 29) % 90}" r="6" fill="#2a1c18"/>`).join('')}</g>`, hat: id => casco(id, OLIVA) }); }
 // ametrallador enemigo: gris, casco de faldón
 function ametrallador2d(o = {}) {
@@ -50,7 +50,7 @@ function ametrallador2d(o = {}) {
     <path d="M380,1200 L520,1200 L520,1280 L380,1280Z M670,1200 L810,1200 L810,1280 L670,1280Z" fill="${GRIS[1]}" stroke="${TK}" stroke-width="7"/>`;
   return soldier(o, { id: 'am', sx: 1.7, sy: 1.0, top: GRIS, bodyRaw: EGG, edgeRaw: SCP('M940,1400 C990,1600 960,1790 600,1890', 1.3, 1), legsRaw: legsAt(480, 710, 1880), bodyIn: inside,
     armL: 'M150,1330 C100,1460 85,1600 80,1720', handL: [80, 1730], armR: 'M1040,1330 C1090,1460 1105,1600 1110,1720', handR: [1110, 1730],
-    faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40'), hat: id => casco(id, GRIS, true) });
+    mustache: 1, faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40'), hat: id => casco(id, GRIS, true) });
 }
 // ---------- objetos: fusil (recto → curvo, k = 0..1), espejito con el ametrallador reflejado, casco en un palo (con agujero) ----------
 function rifleSVG(k = 0, espejo = 0) {
