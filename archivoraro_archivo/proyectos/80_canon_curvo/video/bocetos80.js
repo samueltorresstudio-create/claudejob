@@ -108,7 +108,7 @@ const SHOTS = [
     const pts = [[998.5, .03, -.2], [998.8, .05, -.6], [a.x - .1, a.y - .3, a.z + .05], [a.x, a.y, a.z], [(a.x + b.x) / 2, Math.max(a.y, b.y) + .35, (a.z + b.z) / 2], [b.x, b.y, b.z], [b.x + .06, b.y - .1, b.z]];
     P3D.front(P3D.hose(pts)); P3D.front(P3D.water([b.x + .06, b.y - .12, b.z], [.25, -.6, .3], 40, 2.2, 5)); return out(L); },
   // 17 · 22.7 · papel: corte del cañón doblado; la bala sigue la curva y sale hacia donde apunta la punta
-  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.0, .58, 2.05), V3(2000.0, .53, 0), 36);
+  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.02, .58, 1.85), V3(2000.02, .53, 0), 36);
     const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, cut: 1, dark: 1, sling: false, at: .44, len: .62, cutR: 2.6 }); r.position.set(1999.8, .57, 0); const mi = r.getObjectByName('mirror'); mi.scale.setScalar(.5); mi.position.set(.44 - .1 - .235, .03 + .032, 0); mi.userData.head.rotation.y = 0; inScene(r); const pp = W2.scene.getObjectByName('paper'); if (pp) pp.children[2].visible = false;
     // bala de latón dentro del corte, con su estela amarilla
     const bl = new THREE.Group(); const bm = new THREE.MeshBasicMaterial({ color: '#d9a43a' }); const body = new THREE.Mesh(new THREE.CylinderGeometry(.0085, .0085, .02, 20), bm); body.rotation.z = Math.PI / 2; bl.add(body);
