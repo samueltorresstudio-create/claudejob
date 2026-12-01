@@ -20,7 +20,7 @@ window.P3D = (() => {
     for (let i = 0; i < 46; i++) { g.strokeStyle = `rgba(${90 + (i % 3) * 20},${45 + (i % 4) * 8},15,${.25 + (i % 5) * .06})`; g.lineWidth = 1 + (i % 3); g.beginPath(); let y = (i * 2.9) % 128; g.moveTo(0, y); for (let x = 0; x <= 512; x += 32) g.lineTo(x, y + Math.sin(x * .02 + i) * 3); g.stroke(); }
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; return t; })();
   const MAT = { wood: M('#ffffff', .5, 0, { map: woodTex }), woodD: M('#7a4a24', .55), steel: M('#4c5058', .35, .75), steelL: M('#8a8e98', .3, .8), chrome: M('#e8ecf2', .08, 1), glass: M('#cfe2f4', .02, 1),
-    olive: M('#62803c', .55), oliveD: M('#3e4a26', .75), grey: M('#6a7280', .5), greyD: M('#4a4e58', .5, .3), brass: M('#c89a3a', .35, .8), hose: M('#3aa04a', .45), hoseD: M('#2a7a34', .5), stickM: M('#8a5a30', .7), black: M('#121216', .4) };
+    olive: M('#6e7a3a', .55), oliveD: M('#3e4a26', .75), grey: M('#6a7280', .5), greyD: M('#4a4e58', .5, .3), brass: M('#c89a3a', .35, .8), hose: M('#3aa04a', .45), hoseD: M('#2a7a34', .5), stickM: M('#8a5a30', .7), black: M('#121216', .4) };
   const hull = g => { let h = g.clone(); ['normal', 'uv', 'color', 'uv1'].forEach(a => h.deleteAttribute(a)); h = mergeVertices(h, 2e-3); h.computeVertexNormals(); h.clearGroups(); return h; };
   const ink = (mesh, k) => { const h = new T.Mesh(hull(mesh.geometry), INK); if (k) { h.material = INK.clone(); h.material.uniforms.k.value = k; } mesh.add(h); return mesh; };
   const mesh = (geo, mat, inked = true) => { const m = new T.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; if (inked) ink(m); return m; };

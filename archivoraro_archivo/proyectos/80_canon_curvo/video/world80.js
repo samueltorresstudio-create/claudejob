@@ -105,9 +105,9 @@ const W2 = (() => {
   function book(g, x, y, bw, bh, col, rn) { g.fillStyle = col; g.fillRect(x, y - bh, bw, bh); g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(x + 3, y - bh + 3, 4, bh - 6); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x + bw - 5, y - bh, 5, bh);
     g.fillStyle = 'rgba(255,240,200,.75)'; g.fillRect(x + 4, y - bh + bh * .2, bw - 8, 5); g.fillRect(x + 4, y - bh * .25, bw - 8, 4); g.strokeStyle = KK; g.lineWidth = 2.5; g.strokeRect(x, y - bh, bw, bh); }
   function paintSigns() {
-    const brickTex = (g, w, h, hits) => { const rn = rn0(hits ? 17 : 5); g.fillStyle = '#4e3226'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
+    const brickTex = (g, w, h, hits) => { const rn = rn0(hits ? 17 : 5); g.fillStyle = '#3c2218'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
       for (let r = 0; r < rows; r++) for (let c = -1; c < 5; c++) { const x = c * bw + (r % 2) * bw / 2, y = r * bh, k = rn();
-        g.fillStyle = ['#c8643a', '#b8582e', '#d4703e', '#a84e2a', '#c06a40', '#d89a6a', '#9a4a2a'][Math.floor(k * 7)]; g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
+        g.fillStyle = ['#a8502e', '#94442a', '#b65c34', '#86391f', '#a8583a', '#c4825a', '#7a3420'][Math.floor(k * 7)]; g.fillRect(x + 6, y + 6, bw - 12, bh - 12);
         g.fillStyle = 'rgba(255,220,180,.18)'; g.fillRect(x + 5, y + 5, bw - 10, 6); g.fillStyle = 'rgba(40,10,0,.25)'; g.fillRect(x + 5, y + bh - 11, bw - 10, 6);
         if (rn() < .04) { g.fillStyle = 'rgba(200,160,130,.4)'; g.beginPath(); g.moveTo(x + 10 + rn() * 40, y + 6); g.lineTo(x + 60 + rn() * 40, y + 6); g.lineTo(x + 40 + rn() * 30, y + 26); g.fill(); } }
       speck(g, w, h, 900, ['rgba(60,20,10,.25)', 'rgba(255,230,200,.18)'], .6, 2, rn);
@@ -123,13 +123,13 @@ const W2 = (() => {
     const S = {
       brick: tex(512, 512, (g, w, h) => brickTex(g, w, h, 0)),
       brickhit: tex(512, 512, (g, w, h) => brickTex(g, w, h, 1)),
-      cobble: tex(512, 512, (g, w, h) => { const rn = rn0(9); g.fillStyle = '#4a3e36'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
+      cobble: tex(512, 512, (g, w, h) => { const rn = rn0(9); g.fillStyle = '#3a2c22'; g.fillRect(0, 0, w, h); const rows = 8, bh = h / rows, bw = w / 3;
         for (let r = 0; r < rows; r++) for (let c = -1; c < 4; c++) { const x = c * bw + (r % 2) * bw / 2, y = r * bh, k = rn();
-          g.fillStyle = ['#b4aa9c', '#a89e90', '#bcb2a4', '#9e9486', '#c4baac'][Math.floor(k * 5)]; g.beginPath(); g.roundRect(x + 7, y + 7, bw - 14, bh - 14, 8); g.fill();
+          g.fillStyle = ['#a8907a', '#9a826c', '#b49c84', '#8c7460', '#bca690'][Math.floor(k * 5)]; g.beginPath(); g.roundRect(x + 7, y + 7, bw - 14, bh - 14, 8); g.fill();
           g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + 10, y + 9, bw - 22, 5); g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(x + 10, y + bh - 16, bw - 22, 6); }
         speck(g, w, h, 700, ['rgba(40,30,20,.25)', 'rgba(255,240,220,.15)'], .8, 2.5, rn); }),
-      plaster: tex(512, 512, plasterTex('#e2cfa6', 3)), plaster2: tex(512, 512, plasterTex('#d9b98a', 4)), plaster3: tex(512, 512, plasterTex('#e8c6b0', 6)),
-      sandbag: tex(256, 256, (g, w, h) => { const rn = rn0(11); g.fillStyle = '#b8a070'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2200; i++) { g.fillStyle = rn() < .5 ? 'rgba(110,90,50,.25)' : 'rgba(240,225,180,.25)'; g.fillRect(rn() * w, rn() * h, 4, 1.5); }
+      plaster: tex(512, 512, plasterTex('#d4b08a', 3)), plaster2: tex(512, 512, plasterTex('#c8a47e', 4)), plaster3: tex(512, 512, plasterTex('#dcbc98', 6)),
+      sandbag: tex(256, 256, (g, w, h) => { const rn = rn0(11); g.fillStyle = '#c8a070'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2200; i++) { g.fillStyle = rn() < .5 ? 'rgba(110,90,50,.25)' : 'rgba(240,225,180,.25)'; g.fillRect(rn() * w, rn() * h, 4, 1.5); }
         g.strokeStyle = 'rgba(90,70,40,.6)'; g.lineWidth = 4; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(0, h * .5); g.lineTo(w, h * .5); g.stroke(); g.setLineDash([]); }),
       crate: cv(512, 512, (g, w, h) => { const rn = rn0(13); g.fillStyle = '#9a6a3a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? '#a8763e' : '#8e6034'; g.fillRect(0, i * h / 5, w, h / 5 - 4); }
         speck(g, w, h, 500, ['rgba(60,30,10,.3)', 'rgba(255,220,170,.2)'], 1, 3, rn); g.strokeStyle = '#5a3a1e'; g.lineWidth = 16; g.strokeRect(8, 8, w - 16, h - 16);
@@ -137,7 +137,7 @@ const W2 = (() => {
       rooftile: tex(256, 256, (g, w, h) => { g.fillStyle = '#7a3420'; g.fillRect(0, 0, w, h); for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.fillStyle = (r + c) % 3 ? '#b4583a' : '#a44c30'; g.beginPath(); g.ellipse(c * w / 4 + (r % 2) * w / 8, r * h / 4 + h / 6, w / 9, h / 7, 0, 0, Math.PI); g.fill(); } }),
       grass: tex(512, 512, (g, w, h) => { const rn = rn0(21); g.fillStyle = '#5aae3e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.strokeStyle = ['#4a9a34', '#6ac24a', '#3e8a2c', '#7ad05a'][i % 4]; g.lineWidth = 2; const x = rn() * w, y = rn() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rn() - .5) * 8, y - 8 - rn() * 10); g.stroke(); } }),
       siding: tex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#a8b8c8' : '#9eaec0'; g.fillRect(0, i * h / 8, w, h / 8); g.fillStyle = 'rgba(20,30,60,.35)'; g.fillRect(0, (i + 1) * h / 8 - 5, w, 5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, i * h / 8, w, 3); } }),
-      dirt: tex(512, 512, (g, w, h) => { const rn = rn0(23); g.fillStyle = '#b08a5a'; g.fillRect(0, 0, w, h); speck(g, w, h, 2000, ['rgba(90,60,30,.25)', 'rgba(230,200,150,.25)'], 1, 4, rn); }),
+      dirt: tex(512, 512, (g, w, h) => { const rn = rn0(23); g.fillStyle = '#c08a5c'; g.fillRect(0, 0, w, h); speck(g, w, h, 2000, ['rgba(90,60,30,.25)', 'rgba(230,200,150,.25)'], 1, 4, rn); }),
       sign: cv(512, 340, (g, w, h) => { g.fillStyle = '#e8dcbc'; g.fillRect(0, 0, w, h); speck(g, w, h, 500, ['rgba(120,90,50,.25)'], 1, 3, rn0(31)); g.strokeStyle = '#3a2a1a'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20); txt(g, 'FUSILES', w / 2, h / 2, 120, '#2a1c12', null, 0, 900, 'Inter'); }),
       poster: cv(360, 500, (g, w, h) => { g.fillStyle = '#e8dcb8'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8342c'; g.fillRect(20, 20, w - 40, 160); txt(g, 'AVISO', w / 2, 100, 80, '#f4ecd8'); txt(g, 'TOQUE DE QUEDA', w / 2, 250, 38, '#2a2020'); txt(g, '21:00', w / 2, 330, 90, '#2a2020'); g.fillStyle = 'rgba(80,60,40,.25)'; g.fillRect(0, h - 90, w, 90); }),
     };
@@ -205,8 +205,8 @@ const W2 = (() => {
 
   // ---------- ambientes (color según la emoción) ----------
   const MOODS = {
-    calle: { sun: '#fff0d0', sunI: 1.8, dir: [.45, .7, .55], hemi: '#dfe8ff', ground: '#8a6a48', hemiI: .8, fog: '#dfe6ee', fogD: .004, top: '#2f78e0', hor: '#cfe6ff', bloom: .16, tint: [1.03, 1.0, .95], sat: 1.22 },
-    calleTensa: { sun: '#ffe8c8', sunI: 1.6, dir: [.45, .7, .55], hemi: '#d8e0f0', ground: '#7a5a40', hemiI: .7, fog: '#d8dce4', fogD: .006, top: '#3a7ad0', hor: '#d8e6f4', bloom: .14, tint: [1.0, .97, .95], sat: 1.1 },
+    calle: { sun: '#ffe2b8', sunI: 1.8, dir: [.45, .7, .55], hemi: '#f0e0c8', ground: '#6a4a30', hemiI: .65, fog: '#c8b49a', fogD: .006, top: '#4a78c8', hor: '#d8c8b0', bloom: .14, tint: [1.0, .88, .76], sat: 1.08 },
+    calleTensa: { sun: '#ffdcb0', sunI: 1.7, dir: [.45, .7, .55], hemi: '#e8d8c0', ground: '#5a3e2a', hemiI: .6, fog: '#c0aa90', fogD: .007, top: '#4a74c0', hor: '#d0c0a8', bloom: .12, tint: [.98, .86, .74], sat: 1.08 },
     papel: { sun: '#ffffff', sunI: 2.0, dir: [.3, .8, .6], hemi: '#ffffff', ground: '#d8d0c0', hemiI: 1.0, fog: '#f4efe2', fogD: 0, top: '#f4efe2', hor: '#f4efe2', bloom: .05, tint: [1.0, 1.0, 1.0], sat: 1.15 },
     jardin: { sun: '#fff4d0', sunI: 1.7, dir: [-.4, .7, .5], hemi: '#d8ecff', ground: '#4caf3a', hemiI: .9, fog: '#e8f0e0', fogD: .002, top: '#3fa0f0', hor: '#bfe4ff', bloom: .2, tint: [1.0, 1.0, 1.0], sat: 1.2 },
     establo: { sun: '#fff4e0', sunI: 1.6, dir: [.5, .7, .6], hemi: '#eaf2ff', ground: '#7a5a38', hemiI: .7, fog: '#e8dcc4', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .18, tint: [1.0, 1.0, 1.0], sat: 1.25 },

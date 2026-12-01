@@ -1,6 +1,6 @@
 // 80 · El cañón curvo: soldados (escuadra aliada, verde oliva) y el ametrallador enemigo (gris). Cuerpo = la prenda (BODY_MIL), casco de acero
 // asentado en la cabeza (ala a la altura de la frente, lección del sombrero que levita). Sin insignias ni símbolos reales.
-const OLIVA = ['#7a8a52', '#64743e', '#4c5a2e', '#2e3a1a', '#a4b47a', '#d4e0a8'];
+const OLIVA = ['#7e7e42', '#6a6a34', '#525228', '#343414', '#a4a466', '#d4d4a0'];
 const GRIS = ['#8a9098', '#6e747e', '#545a64', '#343840', '#b4bac4', '#dde2ea'];
 function casco(id, c, enemigo) {
   const [c0, c1, c2, c3] = c;

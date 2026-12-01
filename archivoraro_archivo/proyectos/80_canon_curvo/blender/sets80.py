@@ -20,8 +20,8 @@ def SG(site, c, size, m, origin):
     SG_N[0] += 1; o = OB(f'{site}_sg{SG_N[0]}', .004); o.box(c, size, M[m]); o.finish(origin=origin); return o
 random.seed(80)
 P = dict(black='#26222c', iron='#3a3644', steel='#7a7e88', steeld='#4a4e58', wood='#8a5a34', woodd='#5a3a22', woodl='#b88a58', beam='#6a4426',
-         glassw='#3a4a5a', fencew='#c8b8a0', fencew2='#a89880', shutterb='#3a6aa8', redl='#d8504a', winframe='#e8e0cc', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
-         leaf='#3f9a3a', leafd='#2a7a2c', white='#f4f2ea', bucket='#8a8e96', canvas='#8a7a52', red='#b8342c', rope='#c8a878', stone='#a89a88', soot='#3a3430')
+         glassw='#3a4a5a', fencew='#c8b8a0', fencew2='#a89880', shutterb='#6a7a8c', redl='#a8443a', winframe='#d8c8a8', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
+         leaf='#3f9a3a', leafd='#2a7a2c', white='#f4f2ea', bucket='#8a8e96', canvas='#8a7a52', red='#8a3026', rope='#c8a878', stone='#a89a88', soot='#3a3430')
 M = {k: mat(k, v) for k, v in P.items()}
 PAINT = ['sign', 'brick', 'brickhit', 'cobble', 'plaster', 'plaster2', 'plaster3', 'sandbag', 'crate', 'rooftile', 'grass', 'siding', 'dirt', 'poster', 'sky_ruin']
 for n in PAINT: M[n] = mat(n, '#ffffff')
@@ -81,8 +81,8 @@ for row in range(3):
         N.box((NX + math.sin(a) * r, .17 + row * .3, NZ + math.cos(a) * r), (.66, .32, .42), M['sandbag'], ry=a)
 N.finish(origin=O0)
 CH = OB('street_chair', .06)
-CH.box((NX, .3, NZ - .3), (1.0, .4, .9), M['red']); CH.box((NX, .85, NZ - .7), (1.0, 1.0, .25), M['red']); [CH.box((NX + sd * .5, .6, NZ - .35), (.2, .6, .9), M['red']) for sd in (-1, 1)]
-CH.box((NX, .52, NZ - .3), (.8, .1, .7), M['redl'])
+CH.box((NX, .3, NZ - .35), (.8, .4, .7), M['red']); CH.box((NX, .78, NZ - .68), (.8, .86, .2), M['red']); [CH.box((NX + sd * .4, .55, NZ - .38), (.16, .5, .7), M['red']) for sd in (-1, 1)]
+CH.box((NX, .52, NZ - .33), (.62, .1, .55), M['redl'])
 CH.finish(origin=O0)
 G_ = OB('street_mg', .008)
 mx, mz = NX - .9, NZ + .7; dx, dz = (0 - mx), (0 - mz); L = math.hypot(dx, dz); ux, uz = dx / L, dz / L

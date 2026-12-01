@@ -42,11 +42,11 @@ window.ANIM = {
   // el impacto en el nido: destello en el casco, el casco sale volando, cae de espaldas por encima del sillón y la taza vuela (§5)
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calle');
     const k = t / 2.0; cam(V3(5.6, 1.6 + k * .15, -25.5 - k * 1.2), V3(6.0, 2.6, -40.0), 40);
-    const hit = .45, f = clamp((t - hit) / .5), H = P3b(6.0, 1.72, -36.25);
-    const g = Pj('ametrallador2d', 6.0, -36.3, t < hit ? 'confiado' : 'platos', t < hit ? { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } } : { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, t < hit ? {} : { hat: null }, {}, -.25);
-    if (f > 0) { const piv = P3b(6.0, .55, -36.4), ang = -105 * EO(f); g[1] = `<g transform="translate(0,${(-60 * Math.sin(f * Math.PI)).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
-    const cy = P3b(6.0, .84, -33.75).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
-    if (t > hit) { const u = t - hit, he = P3D.helmet(P3D.MAT.grey, 1, true); he.position.set(6.0 + u * .9, 1.75 + u * 3.2 - u * u * 4.2, -36.25 + u * .4); he.rotation.set(u * 9, u * 4, u * 7); inScene(he);
+    const hit = .45, f = clamp((t - hit) / .5), H = P3b(6.0, 2.3, -36.25);
+    const g = Pj('ametrallador2d', 6.0, -36.3, t < hit ? 'confiado' : 'platos', t < hit ? { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } } : { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, t < hit ? {} : { hat: null }, {}, .42);
+    if (f > 0) { const piv = P3b(6.0, 1.15, -36.4), ang = -105 * EO(f); g[1] = `<g transform="translate(0,${(-60 * Math.sin(f * Math.PI)).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
+    const cy = P3b(6.0, 1.36, -33.8).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
+    if (t > hit) { const u = t - hit, he = P3D.helmet(P3D.MAT.grey, 1, true); he.position.set(6.0 + u * .9, 2.35 + u * 3.2 - u * u * 4.2, -36.25 + u * .4); he.rotation.set(u * 9, u * 4, u * 7); inScene(he);
       const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); mg.position.set(5.75 - u * 1.1, 1.2 + u * 2.6 - u * u * 4.5, -36.0 + u * .3); mg.rotation.set(u * 6, 0, u * 8); inScene(mg); }
     for (let i = 0; i < 26; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.008, .008, .04, 8), P3D.MAT.brass, false); c.position.set(4.8 + hs(i, 41) * 2.6, .02, -34.6 + hs(i, 42) * 1.6); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
     return out([g], streak(H, (t - hit) / .25, H.s * 4) + spark2d(H, (t - hit) / .3, H.s * 4, 12, 9)); },
