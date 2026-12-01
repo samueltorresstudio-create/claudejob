@@ -32,20 +32,21 @@ window.ANIM = {
     return out(L, spark2d(HP, (t - hit) / .35, s, 14, 5) + streak(HP, (t - hit) / .2, s * .6) + (t > hit + .1 ? wisp(HP, s * .45, t - hit) : '')); },
   // el disparo desde la esquina: fogonazo, humo y retroceso
   disparo: t => { CUR = 'ad'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calle');
-    const k = t / 1.8; cam(V3(1.45 + k * .15, 1.32, 4.6 - k * .4), V3(-.3, 1.3, .1), 36);
+    const k = t / 1.8; cam(V3(.85 + k * .1, 1.4, 3.6 - k * .3), V3(-.35, 1.2, .5), 38);
     const fire = .7, rec = t > fire ? Math.exp(-(t - fire) * 9) * .05 : 0;
-    const L = [Pj('soldado2d', -.55, .72, t < fire + .2 ? 'concentrado' : 'feliz', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })];
-    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1 }); r.position.set(-.62 - rec, 1.25, .48); r.rotation.x = -Math.PI / 2; r.scale.setScalar(.85); const mi = r.getObjectByName('mirror'); mi.rotation.x = Math.PI / 2; inScene(r);
-    r.updateMatrixWorld(true); const tip = r.localToWorld(r.userData.tip.clone()), dir = V3(0, 0, -1);
-    flash3(tip.clone().addScaledVector(dir, .05), (t - fire) / .12, .4); smoke3(tip, dir, (t - fire) / .9, 8, 3, .1);
+    const L = [Pj('soldado2d', -.6, .85, t < fire + .2 ? 'concentrado' : 'feliz', { L: { d: [160, 250], out: 'down', front: 1 }, R: { d: [40, 300], out: 'down', front: 1 } })];
+    const e = lastPJ(), hd = e.hands[1] || e.hands[0], P = P3D.atScreen(hd[0], hd[1], e.d - .1);
+    const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.copy(P); r.quaternion.copy(W.camera.quaternion); r.rotateY(-.35); r.rotateX(Math.PI / 2); r.translateX(.1 - rec); r.scale.setScalar(.8);
+    r.getObjectByName('mirror').rotation.x = -Math.PI / 2; P3D.front(r); r.updateMatrixWorld(true); const tip = r.localToWorld(r.userData.tip.clone()), dir = tip.clone().sub(r.localToWorld(r.userData.tip.clone().sub(r.userData.tipDir))).normalize();
+    flash3(tip.clone().addScaledVector(dir, .05), (t - fire) / .12, .45); smoke3(tip, dir, (t - fire) / .9, 10, 3, .16);
     return out(L); },
   // el impacto en el nido: destello en el casco, el casco sale volando, cae de espaldas por encima del sillón y la taza vuela (§5)
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'nido');
     const k = t / 2.0; cam(V3(5.75, 2.6 - k * .1, -31.6 - k * .4), V3(5.55, 1.3, -36.4), 44);
     const hit = .45, f = clamp((t - hit) / .5), H = P3b(6.0, 2.15, -36.25);
     const g = Pj('ametrallador2d', 6.0, -36.3, t < hit ? 'confiado' : 'platos', t < hit ? { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } } : { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, t < hit ? {} : { hat: null }, {}, .34);
-    if (f > 0) { const piv = P3b(6.0, .75, -36.4), ang = -105 * EO(f); g[1] = `<g transform="translate(0,${(-60 * Math.sin(f * Math.PI)).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
     const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
+    if (f > 0) { const piv = P3b(6.0, 1.25, -36.4), ang = 160 * EO(f); g[1] = `<g transform="translate(0,${(-90 * EO(f) - 50 * Math.sin(f * Math.PI)).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
     if (t > hit) { const u = t - hit, he = P3D.helmet(P3D.MAT.grey, 1, true); he.position.set(6.0 + u * .9, 2.2 + u * 3.2 - u * u * 4.2, -36.25 + u * .4); he.rotation.set(u * 9, u * 4, u * 7); inScene(he);
       const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); mg.position.set(5.75 - u * 1.1, 1.2 + u * 2.6 - u * u * 4.5, -36.0 + u * .3); mg.rotation.set(u * 6, 0, u * 8); inScene(mg); }
     for (let i = 0; i < 26; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.008, .008, .04, 8), P3D.MAT.brass, false); c.position.set(4.8 + hs(i, 41) * 2.6, .02, -34.6 + hs(i, 42) * 1.6); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }

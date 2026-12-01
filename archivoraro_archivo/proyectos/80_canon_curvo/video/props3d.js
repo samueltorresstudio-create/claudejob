@@ -103,17 +103,31 @@ window.P3D = (() => {
     return G; }
   function stick(len = 1.3) { return mesh(new T.CylinderGeometry(.012, .014, len, 8), MAT.stickM); }
   // ---------- AMETRALLADORA en trípode: cajón, camisa de refrigeración con agujeros, cañón, anillo de mira, asas, cinta de balas ----------
-  function mg() { const G = new T.Group(); G.name = 'mg';
-    const MG1 = M('#8c929c', .35, .5), MG2 = M('#5c626c', .4, .5); const box = mesh(new T.BoxGeometry(.38, .15, .13), MG1); G.add(box); const lid = mesh(new T.BoxGeometry(.2, .02, .12), MG2); lid.position.set(-.04, .085, 0); G.add(lid);
-    const jk = mesh(new T.CylinderGeometry(.046, .046, .5, 24), MG1); jk.rotation.z = Math.PI / 2; jk.position.x = .44; G.add(jk);
-    for (let i = 0; i < 7; i++) for (const a of [0, 1.2, -1.2]) { const h = new T.Mesh(new T.CircleGeometry(.011, 10), MAT.black); h.position.set(.24 + i * .065, Math.sin(a) * .047, Math.cos(a) * .047); h.lookAt(h.position.clone().add(V3(0, Math.sin(a), Math.cos(a)))); G.add(h); }
-    const br = mesh(new T.CylinderGeometry(.013, .013, .18, 10), MAT.steel); br.rotation.z = Math.PI / 2; br.position.x = .78; G.add(br);
-    const ring = mesh(new T.TorusGeometry(.05, .007, 8, 24), MAT.steel); ring.rotation.y = Math.PI / 2; ring.position.set(.62, .1, 0); G.add(ring); const post = mesh(new T.BoxGeometry(.01, .06, .01), MAT.steel); post.position.set(.62, .06, 0); G.add(post);
-    const grip = mesh(new T.BoxGeometry(.05, .12, .04), MAT.woodD); grip.position.set(-.2, -.07, 0); grip.rotation.z = -.3; G.add(grip);
-    const tray = mesh(new T.BoxGeometry(.12, .1, .1), MAT.oliveD); tray.position.set(.02, -.1, .14); G.add(tray);
-    for (let i = 0; i < 14; i++) { const b = mesh(new T.CylinderGeometry(.008, .008, .07, 8), MAT.brass, false); b.position.set(.02 - i * .012, -.04 - i * .022, .1 + Math.sin(i * .5) * .03); b.rotation.x = Math.PI / 2; G.add(b); }
-    for (const a of [0, 2.1, 4.2]) { const l = mesh(new T.CylinderGeometry(.012, .012, .8, 8), MAT.steel); l.position.set(Math.cos(a) * .2, -.36, Math.sin(a) * .2); l.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); G.add(l); }
-    return G; }
+  // ametralladora como la de la referencia (tipo Browning en trípode bajo): cajón con tapa y alza, camisa del cañón agujereada en filas,
+  // manguito en la boca con punto de mira, empuñadura de madera, manivela con bola, asa cuadrada, trípode de tres patas largas y finas
+  function mg() { const G = new T.Group(); G.name = 'mg'; const A = M('#8e949e', .32, .55), B = M('#5e646e', .38, .5), H = M('#1a1a1e', .6);
+    const rc = mesh(new T.BoxGeometry(.32, .11, .095), A); rc.position.set(0, .06, 0); G.add(rc);
+    const cov = mesh(new T.BoxGeometry(.24, .025, .1), B); cov.position.set(-.02, .125, 0); G.add(cov);
+    const rs = mesh(new T.BoxGeometry(.025, .05, .03), B); rs.position.set(-.1, .16, 0); G.add(rs); const rsn = mesh(new T.BoxGeometry(.008, .02, .032), H); rsn.position.set(-.1, .19, 0); G.add(rsn);
+    const back = mesh(new T.BoxGeometry(.03, .12, .1), B); back.position.set(-.175, .05, 0); G.add(back);
+    const grip = mesh(new T.CylinderGeometry(.022, .026, .14, 12), MAT.woodD); grip.position.set(-.21, -.03, 0); grip.rotation.z = .5; G.add(grip);
+    const knobRod = mesh(new T.CylinderGeometry(.008, .008, .09, 8), B); knobRod.rotation.x = Math.PI / 2; knobRod.position.set(-.06, .06, .09); G.add(knobRod);
+    const knob = mesh(new T.SphereGeometry(.028, 14, 10), MAT.black); knob.position.set(-.06, .06, .14); G.add(knob);
+    const hdl = mesh(new T.BoxGeometry(.09, .05, .05), B); hdl.position.set(-.05, .07, -.08); G.add(hdl);
+    const jk = mesh(new T.CylinderGeometry(.032, .032, .5, 24), A); jk.rotation.z = Math.PI / 2; jk.position.set(.41, .055, 0); G.add(jk);
+    for (let i = 0; i < 9; i++) for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + (i % 2) * .5, h = new T.Mesh(new T.CircleGeometry(.0085, 10), H); h.position.set(.2 + i * .05, .055 + Math.sin(a) * .0325, Math.cos(a) * .0325); h.lookAt(h.position.clone().add(V3(0, Math.sin(a), Math.cos(a)))); G.add(h); }
+    const mz = mesh(new T.CylinderGeometry(.036, .036, .06, 20), B); mz.rotation.z = Math.PI / 2; mz.position.set(.69, .055, 0); G.add(mz);
+    const bore = new T.Mesh(new T.CircleGeometry(.03, 24), new T.MeshBasicMaterial({ map: boreTex })); bore.position.set(.721, .055, 0); bore.rotation.y = Math.PI / 2; G.add(bore);
+    const fsp = mesh(new T.BoxGeometry(.01, .04, .01), B); fsp.position.set(.64, .1, 0); G.add(fsp);
+    const pin = mesh(new T.CylinderGeometry(.018, .022, .12, 10), B); pin.position.set(.02, -.05, 0); G.add(pin);
+    const head = mesh(new T.CylinderGeometry(.04, .04, .03, 14), B); head.position.set(.02, -.11, 0); G.add(head);
+    for (const [ax, az, len, tilt] of [[.5, .45, .7, .9], [.5, -.45, .7, .9], [-.9, 0, .78, .95]]) { const dir = V3(ax, 0, az).normalize(), L = len, p0 = V3(.02, -.11, 0), p1 = p0.clone().add(dir.clone().multiplyScalar(Math.sin(tilt) * L)).add(V3(0, -Math.cos(tilt) * L, 0));
+      const lg = mesh(new T.CylinderGeometry(.011, .009, L, 8), A); lg.position.copy(p0).add(p1).multiplyScalar(.5); lg.quaternion.setFromUnitVectors(V3(0, 1, 0), p1.clone().sub(p0).normalize()); G.add(lg);
+      const ft = mesh(new T.BoxGeometry(.05, .012, .03), B); ft.position.copy(p1); G.add(ft); }
+    const beltC = new T.CatmullRomCurve3([V3(0, .05, -.06), V3(.02, -.02, -.15), V3(.05, -.12, -.2), V3(.1, -.18, -.18)]);
+    for (let i = 0; i <= 12; i++) { const c = mesh(new T.CylinderGeometry(.008, .008, .05, 8), MAT.brass, false); c.position.copy(beltC.getPoint(i / 12)); c.rotation.set(0, 0, Math.PI / 2); G.add(c);
+      const tip = mesh(new T.ConeGeometry(.008, .02, 8), MAT.brass, false); tip.position.copy(c.position).add(V3(.035, 0, 0)); tip.rotation.z = -Math.PI / 2; G.add(tip); }
+    G.userData.muzzle = V3(.72, .055, 0); return G; }
   // ---------- SACOS mullidos (como almohadas) ----------
   const bagGeo = (() => { const g = new T.SphereGeometry(.5, 24, 12); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, Math.sign(x) * Math.pow(Math.abs(x) * 2, .35) * .5 * .66, y * .3, Math.sign(z) * Math.pow(Math.abs(z) * 2, .45) * .5 * .4); } g.computeVertexNormals(); return g; })();
   function bags(cx, cz, R = 2.2, rows = 3, n = 11, span = 2.7, face = 0, bagMat) { const G = new T.Group(); G.name = 'bags';

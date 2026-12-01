@@ -44,12 +44,12 @@ function soldadoC2d(o = {}) { return soldier(o, { id: 'sc', top: OLIVA, bodyIn: 
 // ametrallador enemigo: gris, casco de faldón
 function ametrallador2d(o = {}) {
   // cuerpo en forma de HUEVO/PERA (como el de la referencia): estrecho arriba, muy ancho y redondo abajo; botones en el centro y dos bolsillos bajos
-  const EGG = 'M595,1030 C770,1030 905,1180 960,1390 C1010,1590 985,1760 880,1835 C800,1890 700,1900 595,1900 C490,1900 390,1890 310,1835 C205,1760 180,1590 230,1390 C285,1180 420,1030 595,1030Z';
+  const EGG = SCP('M595,1030 C770,1030 905,1180 960,1390 C1010,1590 985,1760 880,1835 C800,1890 700,1900 595,1900 C490,1900 390,1890 310,1835 C205,1760 180,1590 230,1390 C285,1180 420,1030 595,1030Z', 1.3, 1);
   const inside = id => `${[1230, 1340, 1450, 1560, 1670].map(y => `<circle cx="595" cy="${y}" r="15" fill="#c8ccd4" stroke="${TK}" stroke-width="6"/>`).join('')}
-    ${[-1, 1].map(sd => `<path d="M${595 + sd * 130},1640 L${595 + sd * 290},1640 L${595 + sd * 280},1770 L${595 + sd * 140},1770Z" fill="${GRIS[1]}" stroke="${TK}" stroke-width="8"/><path d="M${595 + sd * 130},1640 L${595 + sd * 290},1640 L${595 + sd * 285},1690 L${595 + sd * 135},1690Z" fill="${GRIS[2]}" stroke="${TK}" stroke-width="6"/>`).join('')}
+    ${[-1, 1].map(sd => `<path d="M${595 + sd * 160},1640 L${595 + sd * 360},1640 L${595 + sd * 350},1770 L${595 + sd * 170},1770Z" fill="${GRIS[1]}" stroke="${TK}" stroke-width="8"/><path d="M${595 + sd * 160},1640 L${595 + sd * 360},1640 L${595 + sd * 355},1690 L${595 + sd * 165},1690Z" fill="${GRIS[2]}" stroke="${TK}" stroke-width="6"/>`).join('')}
     <path d="M380,1200 L520,1200 L520,1280 L380,1280Z M670,1200 L810,1200 L810,1280 L670,1280Z" fill="${GRIS[1]}" stroke="${TK}" stroke-width="7"/>`;
-  return soldier(o, { id: 'am', sx: 1.7, sy: 1.0, top: GRIS, bodyRaw: EGG, edgeRaw: 'M940,1400 C990,1600 960,1790 600,1890', legsRaw: legsAt(500, 690, 1880), bodyIn: inside,
-    armL: 'M250,1330 C200,1460 185,1600 180,1720', handL: [180, 1730], armR: 'M940,1330 C990,1460 1005,1600 1010,1720', handR: [1010, 1730],
+  return soldier(o, { id: 'am', sx: 1.7, sy: 1.0, top: GRIS, bodyRaw: EGG, edgeRaw: SCP('M940,1400 C990,1600 960,1790 600,1890', 1.3, 1), legsRaw: legsAt(480, 710, 1880), bodyIn: inside,
+    armL: 'M150,1330 C100,1460 85,1600 80,1720', handL: [80, 1730], armR: 'M1040,1330 C1090,1460 1105,1600 1110,1720', handR: [1110, 1730],
     faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40'), hat: id => casco(id, GRIS, true) });
 }
 // ---------- objetos: fusil (recto → curvo, k = 0..1), espejito con el ametrallador reflejado, casco en un palo (con agujero) ----------
