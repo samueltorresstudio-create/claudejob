@@ -43,7 +43,7 @@ function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top:
 function soldadoC2d(o = {}) { return soldier(o, { id: 'sc', top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => `<g opacity=".35">${[...Array(40)].map((_, i) => `<circle cx="${430 + (i * 53) % 340}" cy="${1010 + (i * 29) % 90}" r="6" fill="#2a1c18"/>`).join('')}</g>`, hat: id => casco(id, OLIVA) }); }
 // ametrallador enemigo: gris, casco de faldón
 function ametrallador2d(o = {}) {
-  return soldier(o, { id: 'am', sx: 1.45, sy: 1.02, top: GRIS, bodyIn: MIL_IN(GRIS), faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40'), hat: id => casco(id, GRIS, true) });
+  return soldier(o, { id: 'am', sx: 1.7, sy: 1.0, top: GRIS, bodyIn: MIL_IN(GRIS), faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40'), hat: id => casco(id, GRIS, true) });
 }
 // ---------- objetos: fusil (recto → curvo, k = 0..1), espejito con el ametrallador reflejado, casco en un palo (con agujero) ----------
 function rifleSVG(k = 0, espejo = 0) {

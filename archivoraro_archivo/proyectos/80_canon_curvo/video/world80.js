@@ -207,6 +207,7 @@ const W2 = (() => {
   const MOODS = {
     calle: { sun: '#ffe2b8', sunI: 1.8, dir: [.45, .7, .55], hemi: '#f0e0c8', ground: '#6a4a30', hemiI: .65, fog: '#c8b49a', fogD: .006, top: '#4a78c8', hor: '#d8c8b0', bloom: .14, tint: [1.0, .88, .76], sat: 1.08 },
     calleTensa: { sun: '#ffdcb0', sunI: 1.7, dir: [.45, .7, .55], hemi: '#e8d8c0', ground: '#5a3e2a', hemiI: .6, fog: '#c0aa90', fogD: .007, top: '#4a74c0', hor: '#d0c0a8', bloom: .12, tint: [.98, .86, .74], sat: 1.08 },
+    nido: { sun: '#ffe6c0', sunI: 2.6, dir: [-.55, .75, .45], hemi: '#d8c8b0', ground: '#4a3424', hemiI: .45, fog: '#c8b49a', fogD: .004, top: '#4a78c8', hor: '#d8c8b0', bloom: .12, tint: [1.0, .9, .78], sat: 1.12 },
     papel: { sun: '#ffffff', sunI: 2.0, dir: [.3, .8, .6], hemi: '#ffffff', ground: '#d8d0c0', hemiI: 1.0, fog: '#f4efe2', fogD: 0, top: '#f4efe2', hor: '#f4efe2', bloom: .05, tint: [1.0, 1.0, 1.0], sat: 1.15 },
     jardin: { sun: '#fff4d0', sunI: 1.7, dir: [-.4, .7, .5], hemi: '#d8ecff', ground: '#4caf3a', hemiI: .9, fog: '#e8f0e0', fogD: .002, top: '#3fa0f0', hor: '#bfe4ff', bloom: .2, tint: [1.0, 1.0, 1.0], sat: 1.2 },
     establo: { sun: '#fff4e0', sunI: 1.6, dir: [.5, .7, .6], hemi: '#eaf2ff', ground: '#7a5a38', hemiI: .7, fog: '#e8dcc4', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .18, tint: [1.0, 1.0, 1.0], sat: 1.25 },

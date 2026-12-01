@@ -104,9 +104,9 @@ window.P3D = (() => {
   function stick(len = 1.3) { return mesh(new T.CylinderGeometry(.012, .014, len, 8), MAT.stickM); }
   // ---------- AMETRALLADORA en trípode: cajón, camisa de refrigeración con agujeros, cañón, anillo de mira, asas, cinta de balas ----------
   function mg() { const G = new T.Group(); G.name = 'mg';
-    const box = mesh(new T.BoxGeometry(.38, .14, .12), MAT.greyD); G.add(box);
-    const jk = mesh(new T.CylinderGeometry(.042, .042, .5, 20), MAT.steel); jk.rotation.z = Math.PI / 2; jk.position.x = .44; G.add(jk);
-    for (let i = 0; i < 6; i++) { const h = new T.Mesh(new T.CircleGeometry(.012, 10), MAT.black); h.position.set(.26 + i * .07, 0, .043); G.add(h); }
+    const MG1 = M('#8c929c', .35, .5), MG2 = M('#5c626c', .4, .5); const box = mesh(new T.BoxGeometry(.38, .15, .13), MG1); G.add(box); const lid = mesh(new T.BoxGeometry(.2, .02, .12), MG2); lid.position.set(-.04, .085, 0); G.add(lid);
+    const jk = mesh(new T.CylinderGeometry(.046, .046, .5, 24), MG1); jk.rotation.z = Math.PI / 2; jk.position.x = .44; G.add(jk);
+    for (let i = 0; i < 7; i++) for (const a of [0, 1.2, -1.2]) { const h = new T.Mesh(new T.CircleGeometry(.011, 10), MAT.black); h.position.set(.24 + i * .065, Math.sin(a) * .047, Math.cos(a) * .047); h.lookAt(h.position.clone().add(V3(0, Math.sin(a), Math.cos(a)))); G.add(h); }
     const br = mesh(new T.CylinderGeometry(.013, .013, .18, 10), MAT.steel); br.rotation.z = Math.PI / 2; br.position.x = .78; G.add(br);
     const ring = mesh(new T.TorusGeometry(.05, .007, 8, 24), MAT.steel); ring.rotation.y = Math.PI / 2; ring.position.set(.62, .1, 0); G.add(ring); const post = mesh(new T.BoxGeometry(.01, .06, .01), MAT.steel); post.position.set(.62, .06, 0); G.add(post);
     const grip = mesh(new T.BoxGeometry(.05, .12, .04), MAT.woodD); grip.position.set(-.2, -.07, 0); grip.rotation.z = -.3; G.add(grip);
@@ -125,6 +125,15 @@ window.P3D = (() => {
     for (let r = 0; r < rows; r++) { const n = Math.max(1, Math.floor((x1 - x0) / w) - (r > rows - 2 ? 1 : 0)), off = (r % 2) * w / 2 + (r > rows - 2 ? w / 2 : 0);
       for (let k = 0; k < n; k++) { const b = mesh(bagGeo, bagMat); b.position.set(x0 + w / 2 + off + k * w, (.16 + r * .28) * sc, z + (r % 2 ? .03 : 0)); b.rotation.set(0, (k % 3 - 1) * .05, (k % 2 ? .04 : -.03)); b.scale.set(sc, 1.05 * sc, 1.1 * sc); G.add(b); } }
     G.rotation.y = ry; return G; }
+  // sillón de orejas granate, redondeado (§4)
+  function armchair() { const G = new T.Group(), V = M('#7e2c22', .75), V2 = M('#9a3a2c', .7), rb = (w, h, d, r = .06) => new T.CapsuleGeometry(r, 1, 4, 10);
+    const seat = mesh(new T.BoxGeometry(.7, .2, .62), V2); seat.position.set(0, .42, 0); G.add(seat);
+    const base = mesh(new T.BoxGeometry(.78, .32, .66), V); base.position.set(0, .18, .0); G.add(base);
+    const back = mesh(new T.CapsuleGeometry(.36, .55, 8, 16), V); back.scale.set(1.1, 1, .35); back.position.set(0, .95, -.3); G.add(back);
+    for (const sd of [-1, 1]) { const arm = mesh(new T.CapsuleGeometry(.1, .5, 6, 12), V2); arm.rotation.x = Math.PI / 2; arm.position.set(sd * .4, .62, .02); G.add(arm);
+      const wing = mesh(new T.CapsuleGeometry(.12, .3, 6, 12), V); wing.scale.set(.6, 1, .9); wing.position.set(sd * .4, 1.1, -.22); G.add(wing);
+      for (const z of [-.25, .25]) { const lg = mesh(new T.CylinderGeometry(.03, .022, .1, 8), MAT.woodD); lg.position.set(sd * .33, .02, z); G.add(lg); } }
+    return G; }
   // ---------- MANGUERA: tubo que sigue una curva; chorro de agua con gotas ----------
   function hose(points) { const c = new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)), false, 'centripetal'); const m = mesh(new T.TubeGeometry(c, 120, .022, 12, false), MAT.hose); m.userData.curve = c; return m; }
   function water(from, dir, n = 40, speed = 2.4, grav = 4) { const G = new T.Group(), g = new T.SphereGeometry(.018, 8, 6), mt = M('#bfe8ff', .1, 0, { transparent: true, opacity: .85 });
@@ -142,5 +151,5 @@ window.P3D = (() => {
   function clearFront() { for (let i = FRONT.children.length - 1; i >= 0; i--) { const o = FRONT.children[i]; if (o.userData.prop) FRONT.remove(o); } }
   function front(o) { o.userData.prop = 1; FRONT.add(o); return o; }
   function renderFront() { R2.render(FRONT, W2.camera); }
-  return { MAT, bagWall, rifle, setBend, mirror, helmet, stick, mg, bags, hose, water, paperSet, atScreen, front, clearFront, renderFront, FRONT, R2, ink, mesh };
+  return { MAT, bagWall, armchair, rifle, setBend, mirror, helmet, stick, mg, bags, hose, water, paperSet, atScreen, front, clearFront, renderFront, FRONT, R2, ink, mesh };
 })();
