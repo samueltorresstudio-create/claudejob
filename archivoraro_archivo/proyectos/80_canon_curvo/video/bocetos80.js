@@ -29,26 +29,26 @@ window.propTest = () => { CUR = 'pt'; P3D.clearFront(); clearScene(); setup(1, '
 const SHOTS = [
   // 1 · 0.0 · cuerpo entero: el cañón ya doblado apuntando al suelo; archivador y cajas a la izquierda, muro detrás
   () => { setup(1, 'street', 'calle'); cam(V3(-4.0, 1.15, 4.9), V3(-4.95, .95, 1.4), 36);
-    const L = [Pj('soldado2d', -4.85, 1.5, 'concentrado', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, ang: -8 }); return out(L); },
+    const L = [Pj('soldado2d', -4.85, 1.5, 'concentrado', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); return out(L); },
   // 2 · 1.3 · el sargento le agarra del cuello: los dos de cuerpo casi entero
   () => { setup(1, 'street', 'calle'); cam(V3(-4.6, 1.25, 4.8), V3(-4.95, 1.1, 1.3), 36);
-    const L = [Pj('soldado2d', -5.4, 1.45, 'sudor', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, ang: -10 }); L.push(Pj('sargento2d', -4.55, 1.6, 'enfadado', { L: { d: [-430, -160], hand: 'open', out: 'up', front: 1 }, R: { d: [40, 300] } })); return out(L); },
+    const L = [Pj('soldado2d', -5.4, 1.45, 'sudor', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); L.push(Pj('sargento2d', -4.55, 1.6, 'enfadado', { L: { d: [-430, -160], hand: 'open', out: 'up', front: 1 }, R: { d: [40, 300] } })); return out(L); },
   // 3 · 2.0 · inserto: la ametralladora revienta el muro junto a la esquina; la plaza a la derecha
   () => { setup(2, 'street', 'calle'); cam(V3(1.1, 1.8, -3.4), V3(-1.3, 1.95, -.1), 34); brickBurst(-.9, 2.1, -.32, 16, 11, -1); const C = P3b(-.9, 2.1, -.32);
     return out([], sparks(C, C.s, 12, 4) + hole(C, C.s, 22)); },
   // 4 · 3.0 · más abierto: la escuadra pegada al muro, cajas «FUSILES», la sartén y la pala colgadas
   () => { setup(3, 'street', 'calle'); cam(V3(-4.1, 1.35, 6.6), V3(-5.3, 1.35, .6), 38);
-    const L = [Pj('soldado2d', -5.7, 1.35, 'dientes', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, ang: -8 });
+    const L = [Pj('soldado2d', -5.7, 1.35, 'dientes', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 });
     L.push(Pj('sargento2d', -4.85, 1.65, 'enfadado', 'jarras'), Pj('soldadoB2d', -6.35, 1.0, 'sorpresa', 'reposo'), Pj('soldadoC2d', -4.05, 1.05, 'preocupado', 'cruzado'), Pj('soldadoB2d', -3.45, .85, 'sudor', 'reposo')); return out(L); },
   // 5 · 4.7 · primer plano: le engancha el espejito al cañón (la cabeza arriba a la derecha, el espejo abajo a la izquierda)
   () => { setup(4, 'street', 'calle'); cam(V3(-4.75, 1.55, 2.85), V3(-4.95, 1.25, 1.4), 34);
-    const L = [Pj('soldado2d', -4.6, 1.45, 'concentrado', { L: { d: [-150, 160], out: 'down', front: 1 }, R: { d: [-40, 210], out: 'down', front: 1 } })]; holdRifle({ bend: 0, mirror: 1, ang: 172, yaw: 25, sc: 1.05 }); return out(L); },
+    const L = [Pj('soldado2d', -4.6, 1.45, 'concentrado', { L: { d: [-150, 160], out: 'down', front: 1 }, R: { d: [-40, 210], out: 'down', front: 1 } })]; (() => { const r = P3D.rifle({ bend: 0, mirror: 1 }); r.position.set(-4.55, 1.02, 1.95); r.rotation.y = Math.PI - .35; r.rotation.z = .08; r.scale.setScalar(.9); P3D.front(r); })(); return out(L); },
   // 6 · 6.3 · plano alto: los que asomaron por la esquina caen en la plaza; cascos por el suelo
-  () => { setup(5, 'street', 'calleTensa'); cam(V3(2.2, 3.6, 5.6), V3(.6, .5, -4.5), 40);
+  () => { setup(5, 'street', 'calleTensa'); cam(V3(1.25, 4.2, 3.4), V3(.3, 0, -3.2), 44);
     groundHelmet(1.4, -.5, 1, .4); groundHelmet(2.6, -3.4, 2, 1.2); groundHelmet(1.1, -4.6, 0, 2.2, -.4);
     return out([Pj('soldadoC2d', .8, -.7, 'platos', { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }), tumbado('soldadoB2d', 2.0, -2.2, -80), tumbado('soldado2d', .6, -3.4, 85)], sparks(P3b(.9, 1.6, -.6), .45, 10, 7)); },
   // 7 · 7.3 · la cara del muro que da a la plaza: rayas de la cuenta y monigote; cascos agujereados en los adoquines
-  () => { setup(5, 'street', 'calleTensa'); cam(V3(1.9, 2.6, -4.4), V3(-.6, .9, -1.0), 38); const T0 = P3b(-1.9, 2.35, -.33), s = T0.s;
+  () => { setup(5, 'street', 'calleTensa'); cam(V3(1.7, 1.75, -3.5), V3(-1.0, 1.0, -.5), 40); const T0 = P3b(-1.9, 2.35, -.33), s = T0.s;
     const marks = [...Array(9)].map((_, i) => `<path d="M${(T0.x - i * 24 * s * 4 - (i === 4 ? 0 : 0)).toFixed(0)},${T0.y.toFixed(0)} l${(i === 4 ? -140 * s * 4 : 0).toFixed(0)},${(100 * s * 4).toFixed(0)}" stroke="#f4ecd8" stroke-width="${(8 * s * 4).toFixed(1)}" stroke-linecap="round"/>`).join('');
     const stick = P3b(-3.1, 2.45, -.33); const ss = stick.s * 4;
     const fig = `<g stroke="#f4ecd8" stroke-width="${(7 * ss).toFixed(1)}" fill="none" stroke-linecap="round"><circle cx="${stick.x.toFixed(0)}" cy="${stick.y.toFixed(0)}" r="${(14 * ss).toFixed(0)}"/><path d="M${stick.x.toFixed(0)},${(stick.y + 14 * ss).toFixed(0)} l0,${(50 * ss).toFixed(0)} m-${(24 * ss).toFixed(0)},-${(30 * ss).toFixed(0)} l${(48 * ss).toFixed(0)},0 m-${(24 * ss).toFixed(0)},${(30 * ss).toFixed(0)} l-${(20 * ss).toFixed(0)},${(40 * ss).toFixed(0)} m${(20 * ss).toFixed(0)},-${(40 * ss).toFixed(0)} l${(20 * ss).toFixed(0)},${(40 * ss).toFixed(0)}"/></g>`;
@@ -56,20 +56,20 @@ const SHOTS = [
     return out([tumbado('soldadoC2d', -.2, -2.6, 80)], marks + fig); },
   // 8 · 9.7 · la ametralladora se come el muro: agujeros con luz, ladrillos volando, la escuadra a lo largo del muro
   () => { setup(6, 'street', 'calleTensa'); cam(V3(.6, 1.7, 6.8), V3(-4.4, 1.5, .2), 40); const s = P3b(-3, 1, .4).s; brickBurst(-2.2, 2.5, .32, 12, 21, 1); brickBurst(-3.9, 2.9, .32, 8, 23, 1);
-    const L = [Pj('soldadoB2d', -2.2, .75, 'platos', { L: { d: [150, -380], hand: 'open' }, R: { d: [150, -380], hand: 'open' } }), Pj('sargento2d', -3.3, .8, 'sudor', 'cruzado'), Pj('soldado2d', -4.5, .75, 'concentrado', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, ang: -8 });
+    const L = [Pj('soldadoB2d', -2.2, .75, 'platos', { L: { d: [150, -380], hand: 'open' }, R: { d: [150, -380], hand: 'open' } }), Pj('sargento2d', -3.3, .8, 'sudor', 'cruzado'), Pj('soldado2d', -4.5, .75, 'concentrado', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 });
     L.push(Pj('soldadoC2d', -5.6, .8, 'preocupado', 'tapaBoca'), tumbado('soldadoB2d', -1.2, 2.0, -84));
     return out(L, [[-1.8, 2.6], [-2.7, 2.2], [-3.9, 2.9], [-2.4, 3.3]].map(([x, y], i) => hole(P3b(x, y, .32), s, 26 - i * 3)).join('')); },
   // 9 · 13.3 · el ametrallador sentado en su sillón tras los sacos, con su café; la ametralladora humeando a un lado
-  () => { setup(7, 'street', 'calle'); cam(V3(6.1, 1.35, -32.4), V3(6.0, 1.05, -36.4), 38);
-    const cy = P3b(6.0, .98, -33.9).y, g = Pj('ametrallador2d', 6.0, -36.3, 'confiado', { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } }, {}, {}, -.25);
+  () => { setup(7, 'street', 'calle'); cam(V3(6.0, 1.45, -31.6), V3(6.0, .95, -36.3), 40);
+    const cy = P3b(6.0, .84, -33.75).y, g = Pj('ametrallador2d', 6.0, -36.3, 'confiado', { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } }, {}, {}, -.25);
     g[1] = `<defs><clipPath id="cb9"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cb9)">${g[1]}</g>`;
     return out([g],
       `<g opacity=".7">${[0, 1, 2].map(i => `<path d="M${330 + i * 30},${980 - i * 10} c-30,-60 30,-90 0,-160" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('')}</g>`); },
   // 10 · 14.0 · por encima del hombro del ametrallador: la ametralladora apunta a la esquina del muro, al fondo
-  () => { setup(7, 'street', 'calle'); cam(V3(6.95, 1.85, -38.6), V3(1.2, 1.2, 0), 34);
+  () => { setup(7, 'street', 'calle'); cam(V3(6.0, 1.85, -38.6), V3(.6, 1.3, 0), 34);
     return out([Pj('ametralladorBack2d', 6.1, -36.6, 'serio', null, {}, { parcial: true, life: false }, -.25)]); },
   // 11 · 14.7 · punto de vista del ametrallador: la ametralladora en primer plano apuntando al borde del muro
-  () => { setup(7, 'street', 'calle'); cam(V3(4.55, 1.62, -36.35), V3(0, 1.9, 0), 22);
+  () => { setup(7, 'street', 'calle'); cam(V3(5.13, 1.52, -36.12), V3(0, 1.7, 0), 24);
     return out([]); },
   // 12 · 16.0 · el sargento (sin casco) asoma su casco en un palo por la esquina; la plaza a la derecha
   () => { setup(8, 'street', 'calleTensa'); cam(V3(2.3, 1.5, 6.8), V3(-.5, 1.6, -1.5), 36);
@@ -81,10 +81,10 @@ const SHOTS = [
     return out([Pj('sargento2d', -1.3, .9, 'platos', 'reposo', { hat: cascoAgujero })]); },
   // 14 · 19.3 · el del fusil doblado se pega al borde del muro; la plaza asoma a la derecha
   () => { setup(9, 'street', 'calle'); cam(V3(1.6, 1.3, 5.2), V3(-.6, 1.2, .0), 36);
-    const L = [Pj('soldado2d', -.5, .75, 'confiado', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, ang: -8 }); L.push(Pj('soldadoB2d', -1.5, 1.1, 'sorpresa', 'reposo'), Pj('sargento2d', -2.4, 1.0, 'sudor', 'cruzado')); return out(L); },
+    const L = [Pj('soldado2d', -.5, .75, 'confiado', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); L.push(Pj('soldadoB2d', -1.5, 1.1, 'sorpresa', 'reposo'), Pj('sargento2d', -2.4, 1.0, 'sudor', 'cruzado')); return out(L); },
   // 15 · 20.7 · papel: la boca del cañón vista de frente, grande y con volumen («es solo un tubo»)
-  () => { setup(9, 'garden', 'papel'); W.site('none'); cam(V3(2000.0, .62, .62), V3(2000.0, .6, 0), 34);
-    const r = P3D.rifle({ bend: 0 }); r.position.set(2000.0 - .66, .6, -.15); r.rotation.y = -Math.PI / 2 + .12; inScene(r); return ''; },
+  () => { setup(9, 'garden', 'papel'); W.site('none'); cam(V3(2000.45, 1.25, 5.0), V3(2000.0, .9, 2.4), 40);
+    const r = P3D.rifle({ bend: 0 }); r.scale.setScalar(20); r.position.set(2000.0, .9, 2.5 - 13.4); r.rotation.y = -Math.PI / 2; inScene(r); return ''; },
   // 16 · 21.0 · el jardín: el vecino del sombrero de paja dobla la manguera y el agua sale hacia donde apunta
   () => { setup(10, 'garden', 'jardin'); cam(V3(999.9, 1.3, 3.0), V3(999.6, 1.1, -2.2), 36);
     const L = [Pj('civil2d', 999.4, -1.4, 'picaro', { L: { d: [-120, 80], hand: 'fist', out: 'down', front: 1 }, R: { d: [260, 200], hand: 'fist', out: 'down', front: 1 } })], e = lastPJ(), [A, B] = e.hands;
@@ -92,14 +92,14 @@ const SHOTS = [
     const pts = [[998.5, .03, -.2], [998.8, .05, -.6], [a.x - .1, a.y - .3, a.z + .05], [a.x, a.y, a.z], [(a.x + b.x) / 2, Math.max(a.y, b.y) + .35, (a.z + b.z) / 2], [b.x, b.y, b.z], [b.x + .06, b.y - .1, b.z]];
     P3D.front(P3D.hose(pts)); P3D.front(P3D.water([b.x + .06, b.y - .12, b.z], [.25, -.6, .3], 40, 2.2, 5)); return out(L); },
   // 17 · 22.7 · papel: corte del cañón doblado; la bala sigue la curva y sale hacia donde apunta la punta
-  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.1, .75, 1.25), V3(2000.1, .62, 0), 36);
-    const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.set(1999.7, .5, 0); r.rotation.z = Math.PI; r.rotation.x = Math.PI; inScene(r);
-    const bl = P3D.mesh(new THREE.CapsuleGeometry(.009, .02, 6, 10), P3D.MAT.brass); bl.position.set(2000.18, .44, .03); bl.rotation.z = .8; inScene(bl);
-    for (let i = 0; i < 5; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .04, 8), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); d.position.set(2000.2, .62 + i * .07, 0); inScene(d); }
-    const cn = new THREE.Mesh(new THREE.ConeGeometry(.02, .05, 16), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); cn.position.set(2000.2, .99, 0); inScene(cn); return ''; },
+  () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.05, .62, 1.55), V3(2000.05, .62, 0), 36);
+    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1 }); r.position.set(1999.75, .5, 0); inScene(r); const bm = r.userData.barrel; bm.material = bm.material.clone(); bm.material.transparent = true; bm.material.opacity = .4; bm.material.depthWrite = false;
+    const bl = P3D.mesh(new THREE.CapsuleGeometry(.009, .02, 6, 10), P3D.MAT.brass); bl.position.set(2000.24, .58, 0); bl.rotation.z = 0; inScene(bl);
+    for (let i = 0; i < 5; i++) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .04, 8), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); d.position.set(2000.25, .72 + i * .07, 0); inScene(d); }
+    const cn = new THREE.Mesh(new THREE.ConeGeometry(.02, .05, 16), new THREE.MeshBasicMaterial({ color: '#d83a2c' })); cn.position.set(2000.25, 1.09, 0); inScene(cn); return ''; },
   // 18 · 24.0 · desde la plaza, bajo: por la esquina solo asoma la punta curva con el espejito
-  () => { setup(11, 'street', 'calleTensa'); cam(V3(1.4, .9, -2.6), V3(-.4, 1.5, .1), 36);
-    const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.set(-.45, 1.45, -.38); r.rotation.y = Math.PI / 2; r.rotateX(Math.PI / 2); inScene(r); return ''; },
+  () => { setup(11, 'street', 'calleTensa'); cam(V3(.75, 1.2, -1.35), V3(-.25, 1.5, .0), 36);
+    const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, len: 1.1 }); r.position.set(-.47, 1.45, .4); r.rotation.x = -Math.PI / 2; const mi = r.getObjectByName('mirror'), tp = r.userData.tip, td = r.userData.tipDir; mi.position.set(tp.x - .36 - td.x * .16, tp.y - td.y * .16, 0); mi.rotation.x = Math.PI / 2; inScene(r); return ''; },
   // 19 · 25.7 · el espejito: dentro, la plaza y el ametrallador pequeño, todavía esperando una cabeza
   () => { setup(11, 'street', 'calle'); cam(V3(.3, 1.5, -.6), V3(5.5, 2.6, -36.0), 26);
     const L = [Pj('ametrallador2d', 6.0, -36.3, 'serio', 'reposo', {}, { parcial: true }, -.25)];
@@ -111,7 +111,7 @@ const SHOTS = [
     return out([Pj('ametrallador2d', 6.0, -36.3, 'platos', { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, { hat: null }, {}, -.25)], sparks(H, H.s * .6, 14, 9) + `<circle cx="${H.x.toFixed(0)}" cy="${H.y.toFixed(0)}" r="${(260 * H.s).toFixed(0)}" fill="none" stroke="#ffffff" stroke-width="6"/>`); },
   // 21 · 28.3 · el soldado, de rodillas para arriba, sonriendo con su fusil doblado
   () => { setup(13, 'street', 'calle'); cam(V3(-4.5, 1.3, 4.4), V3(-4.95, 1.15, 1.4), 34);
-    const L = [Pj('soldado2d', -4.95, 1.45, 'risa', { L: { d: [190, 200], out: 'down', front: 1 }, R: { d: [300, 170], out: 'down', front: 1 } })]; holdRifle({ bend: 1, mirror: 1, ang: -6 }); return out(L); },
+    const L = [Pj('soldado2d', -4.95, 1.45, 'risa', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 }); return out(L); },
 ];
 
 // objetos 3D del decorado puestos por cada plano (se quitan al cambiar de plano)
