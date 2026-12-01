@@ -3,7 +3,7 @@
 Object.assign(TINT, { calle: '1.0 0 0 0 .0  0 .92 0 0 0  0 0 .8 0 0  0 0 0 1 0', calleTensa: '.98 0 0 0 0  0 .9 0 0 0  0 0 .78 0 0  0 0 0 1 0', jardin: TINT.prado });
 Object.assign(RIM, { calle: ['#fff0d0', 1, .7, '#a8c0ff', .3], calleTensa: ['#ffe8c8', 1, .6, '#a8c0ff', .3], jardin: RIM.prado });
 const SXY = { civil2d: [.95, 1], soldado2d: [.82, 1.04], sargento2d: [1.16, 1], soldadoB2d: [.9, .9], soldadoC2d: [1, 1], ametrallador2d: [1.7, 1.0] };
-for (const [fn, [sx, sy]] of Object.entries(SXY)) { const f = (x, y) => `M${(595 + (x - 595) * sx).toFixed(1)},${(1066 + (y - 1066) * sy).toFixed(1)}`; SHO[fn] = { armL: f(305, 1250), armR: f(885, 1250) }; }
+for (const [fn, [sx, sy]] of Object.entries(SXY)) { if (fn === 'ametrallador2d') { SHO[fn] = { armL: 'M250,1330', armR: 'M940,1330' }; continue; } const f = (x, y) => `M${(595 + (x - 595) * sx).toFixed(1)},${(1066 + (y - 1066) * sy).toFixed(1)}`; SHO[fn] = { armL: f(305, 1250), armR: f(885, 1250) }; }
 const P3b = (x, y, z) => { const a = W.proj(V3(x, y, z)); return { x: a.x, y: a.y, s: a.ppm / 900, ok: a.ok }; };
 const Pj = (fn, x, z, face, act, o = {}, op = {}, y = 0) => pj(fn, V3(x, y, z), face, fn === 'ametrallador2d' ? 1.7 : 1.75, Object.assign({ act: act ? [[0, act]] : null, at: 1, o, life: { seed: x * 7 + z } }, op));
 // personaje tumbado en el suelo (abatido, como en la referencia): se gira el dibujo alrededor de los pies
