@@ -1,13 +1,13 @@
 // Personajes propios con EXACTAMENTE el mismo acabado que el tendero (tendero2d.js): mismo cuerpo, cabeza, contorno, sombras,
 // cejas gruesas en bloque, ojos de párpado con media pupila, sombrero 3D sombreado. Requiere tendero2d.js (TD_BODY, TD_CROWN, TD_BRIM).
-const TK = '#1e1313';
+const TK = '#0e0c10';   // 01-12-2026: contorno negro (el usuario, referencia del cañón curvo)
 // contorno exterior de la silueta: más grueso abajo a la derecha, borde suave (como la referencia)
 function pjOutline(id, svg) {
   return `<defs><filter id="${id}OL" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d1"/><feOffset in="d1" dx="3" dy="5" result="o1"/>
-    <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d2"/><feMerge result="m"><feMergeNode in="o1"/><feMergeNode in="d2"/></feMerge>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d1"/><feOffset in="d1" dx="3" dy="5" result="o1"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d2"/><feMerge result="m"><feMergeNode in="o1"/><feMergeNode in="d2"/></feMerge>
     <feComponentTransfer in="m" result="mk"><feFuncA type="linear" slope="3"/></feComponentTransfer>
-    <feFlood flood-color="#1a0f10"/><feComposite in2="mk" operator="in" result="ol"/><feGaussianBlur in="ol" stdDeviation=".9" result="olb"/>
+    <feFlood flood-color="#050507"/><feComposite in2="mk" operator="in" result="ol"/><feGaussianBlur in="ol" stdDeviation=".9" result="olb"/>
     <feMerge><feMergeNode in="olb"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#${id}OL)">${svg}</g>`;
 }
 function pjT(o) {

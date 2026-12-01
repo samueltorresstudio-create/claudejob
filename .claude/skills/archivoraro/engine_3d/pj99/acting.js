@@ -114,5 +114,5 @@ window.ACT = (() => {
     if (op.shake) cur.body.head = [cur.body.head[0] + Math.sin(t * 40) * op.shake, cur.body.head[1] + Math.abs(Math.sin(t * 22)) * op.shake * 2, cur.body.head[2] + Math.sin(t * 31) * op.shake * .4];
     const jump = op.jump ? Math.max(0, Math.sin(clamp((t - cur._t0) / (op.jumpT || .5)) * Math.PI)) * op.jump : 0;
     return { arms: { L: cur.L, R: cur.R }, lean: cur.body.lean, squash: cur.body.sq + (op.jump ? (jump > 0 ? -.06 : 0) : 0), head: cur.body.head, jump }; }
-  return { POSES, resolve, play, drawArm, shoulder, hand, prop, elbow, backOut };
+  return { POSES, resolve, play, drawArm, shoulder, hand, prop, elbow, backOut, PROP };   // PROP: cada proyecto puede añadir objetos (ACT.PROP.nombre = s => svg)
 })();
