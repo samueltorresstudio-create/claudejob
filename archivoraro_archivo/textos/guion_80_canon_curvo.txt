@@ -1,0 +1,22 @@
+80 · EL CAÑÓN CURVO — guion v1 (01-12-2026). Idea de la referencia del usuario (soldado que dobla el cañón para disparar desde la esquina), con texto PROPIO en español.
+Historia inventada (fábula) inspirada en un invento real: los cañones curvos con visor de espejo de la Segunda Guerra Mundial. No presentarla como un hecho concreto.
+≈ 190 palabras ≈ 62–66 s. Sin bucle (el usuario no lo quiere).
+
+PARA ELEVENLABS (etiquetas solo en 3 líneas):
+Este soldado está doblando el cañón del único fusil que le queda a su escuadra.
+[angry] El sargento lo agarra del cuello: «¿Estás loco? ¡Es el último fusil que tenemos!»
+Pero él ni levanta la vista. Le engancha un espejito al cañón… y dice: «Llévame a esa esquina».
+Al otro lado de esa esquina hay una ametralladora.
+Y todo el que ha asomado la cabeza… no ha llegado ni a apuntar.
+Mientras tanto, la ametralladora se está comiendo la pared, ladrillo a ladrillo.
+Y al fondo de la calle, el ametrallador está teniendo el día más fácil de su guerra.
+Solo tiene que apuntar al borde de esa pared… y esperar a que salga una cabeza.
+El sargento prueba: asoma su casco en un palo… y vuelve con dos agujeros.
+Entonces el del fusil doblado se pega al borde de la pared.
+Verás: el cañón de un fusil es solo un tubo… como una manguera.
+Lo doblas como quieras, y lo que sale, sale hacia donde apunta la punta.
+Así que lo único que asoma por la esquina… es la punta del cañón.
+Y en el espejito ve al ametrallador… todavía esperando una cabeza.
+Aprieta el gatillo… y el casco del ametrallador sale volando.
+[deadpan] Y el sargento, que hace un minuto quería matarlo…
+[deadpan] [slowly] ahora le pide que le doble… el suyo.
