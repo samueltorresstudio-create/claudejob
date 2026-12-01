@@ -23,13 +23,13 @@ window.ANIM_D = { palo: 2.2, disparo: 1.8, impacto: 2.0 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
-    const k = t / 2.2; cam(V3(2.3 - k * .3, 1.5, 6.8 - k * .7), V3(-.4, 1.65, -1.5), 36);
+    const k = t / 2.2; cam(V3(1.7 - k * .15, 1.45, 4.9 - k * .5), V3(-.25, 1.85, -1.2), 38);
     const hit = 1.0, kick = t > hit ? Math.exp(-(t - hit) * 7) * Math.sin((t - hit) * 30) : 0, out_ = EO(t / .7);
     const L = [Pj('sargento2d', -.55, .9, t < hit ? 'sudor' : 'platos', { R: { d: [260, -300], hand: 'fist', out: 'down', front: 1 }, L: { d: [180, -200], hand: 'fist', out: 'down', front: 1 } }, { hat: null })], e = lastPJ(), A = e.hands[1] || e.hands[0];
     const P = P3D.atScreen(A[0], A[1], e.d - .08), Q = V3(-.2 + 1.15 * out_, 2.6 + kick * .08, .02), st = P3D.stick(P.distanceTo(Q)); st.position.copy(P).add(Q).multiplyScalar(.5); st.quaternion.setFromUnitVectors(V3(0, 1, 0), Q.clone().sub(P).normalize()); P3D.front(st);
     const h = P3D.helmet(P3D.MAT.olive, 1); h.position.copy(Q).add(V3(0, .05, 0)); h.rotation.set(0, -.6, -.3 + kick * .6); h.traverse(o => { if (o.material && o.material.map && o.geometry.type === 'PlaneGeometry') o.visible = t > hit; }); P3D.front(h);
-    const HP = P3b(Q.x + .02, Q.y + .14, Q.z + .1), s = HP.s * 4;
-    return out(L, spark2d(HP, (t - hit) / .35, s, 14, 5) + streak(HP, (t - hit) / .2, s * .6) + (t > hit + .1 ? wisp(HP, s * .9, t - hit) : '')); },
+    const HP = P3b(Q.x + .02, Q.y + .12, Q.z + .12), s = HP.s * 4;
+    return out(L, spark2d(HP, (t - hit) / .35, s, 14, 5) + streak(HP, (t - hit) / .2, s * .6) + (t > hit + .1 ? wisp(HP, s * .45, t - hit) : '')); },
   // el disparo desde la esquina: fogonazo, humo y retroceso
   disparo: t => { CUR = 'ad'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calle');
     const k = t / 1.8; cam(V3(1.45 + k * .15, 1.32, 4.6 - k * .4), V3(-.3, 1.3, .1), 36);

@@ -62,8 +62,8 @@ const SHOTS = [
     L.push(Pj('soldadoC2d', -5.6, .8, 'preocupado', 'tapaBoca'), tumbado('soldadoB2d', -1.2, 2.0, -84));
     return out(L, [[-1.8, 2.6], [-2.7, 2.2], [-3.9, 2.9], [-2.4, 3.3]].map(([x, y], i) => hole(P3b(x, y, .32), s, 26 - i * 3)).join('')); },
   // 9 · 13.3 · el ametrallador sentado en su sillón tras los sacos, con su café; la ametralladora humeando a un lado
-  () => { setup(7, 'street', 'calle'); cam(V3(8.2, 2.45, -31.6), V3(5.9, .95, -36.3), 38);
-    const cy = P3b(6.0, .95, -34.6).y, g = Pj('ametrallador2d', 6.0, -36.3, 'confiado', { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } }, {}, {}, .05);
+  () => { setup(7, 'street', 'calle'); cam(V3(6.1, 2.75, -32.3), V3(5.95, 1.05, -36.4), 42); { const am = new THREE.Group(), bx = P3D.mesh(new THREE.BoxGeometry(.22, .18, .14), P3D.MAT.olive); am.add(bx); am.position.set(5.95, 1.28, -35.05); inScene(am); smoke3(V3(5.05, 1.5, -34.6), V3(-.2, 1, 0), .55, 6, 7, .07); }
+    const cy = P3b(6.0, 1.16, -35.3).y, g = Pj('ametrallador2d', 6.0, -36.3, 'confiado', { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .9, front: 1 } }, {}, {}, .4);
     g[1] = `<defs><clipPath id="cb9"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cb9)">${g[1]}</g>`;
     return out([g],
       `<g opacity=".7">${[0, 1, 2].map(i => `<path d="M${330 + i * 30},${980 - i * 10} c-30,-60 30,-90 0,-160" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"/>`).join('')}</g>`); },
@@ -134,7 +134,7 @@ function groundHelmet(x, z, holes = 1, ry = 0, tilt = .3) { const h = P3D.helmet
 // nido permanente: sacos mullidos 3D y ametralladora 3D (sustituyen a los de Blender)
 const BAGM = new THREE.MeshStandardMaterial({ color: '#c8b080', roughness: .9 });
 if (W.G.street_nest) W.G.street_nest.visible = false; if (W.G.street_mg) W.G.street_mg.visible = false;
-{ const B = P3D.bags(6, -36.1, 1.5, 3, 9, 2.7, 0, BAGM); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.35); MG.position.set(5.35, 1.3, -35.45); MG.lookAt(0, 1.25, 0); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; }
+{ const B = new THREE.Group(); B.add(P3D.bagWall(4.5, 7.6, -35.3, 5, 0, BAGM, .72)); const BL = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BL.position.set(4.4, 0, -35.5); BL.rotation.y = -1.2; B.add(BL); const BR2 = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BR2.position.set(7.7, 0, -35.4); BR2.rotation.y = -1.95; B.add(BR2); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.35); MG.position.set(5.48, 1.42, -35.3); MG.lookAt(3.5, 1.3, -31.5); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; }
 
 window.boceto = i => { CUR = 'b' + i; window.__T = 1; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); const svg = SHOTS[i](); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };
 window.NB = SHOTS.length;

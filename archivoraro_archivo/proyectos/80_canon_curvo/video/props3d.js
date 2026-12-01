@@ -120,6 +120,11 @@ window.P3D = (() => {
     for (let r = 0; r < rows; r++) for (let k = 0; k < n; k++) { const a = face - span / 2 + k * span / (n - 1) + (r % 2) * span / (n - 1) / 2; if (r % 2 && k === n - 1) continue;
       const b = mesh(bagGeo, bagMat); b.position.set(cx + Math.sin(a) * R, .15 + r * .27, cz + Math.cos(a) * R); b.rotation.y = a; b.rotation.z = (k % 3 - 1) * .04; G.add(b); }
     return G; }
+  // muro recto de sacos en pirámide (como el del nido de la referencia): filas escalonadas, cada saco algo girado
+  function bagWall(x0, x1, z, rows = 4, ry = 0, bagMat, sc = 1) { const G = new T.Group(), w = .62 * sc; G.name = 'bagwall';
+    for (let r = 0; r < rows; r++) { const n = Math.max(1, Math.floor((x1 - x0) / w) - (r > rows - 2 ? 1 : 0)), off = (r % 2) * w / 2 + (r > rows - 2 ? w / 2 : 0);
+      for (let k = 0; k < n; k++) { const b = mesh(bagGeo, bagMat); b.position.set(x0 + w / 2 + off + k * w, (.16 + r * .28) * sc, z + (r % 2 ? .03 : 0)); b.rotation.set(0, (k % 3 - 1) * .05, (k % 2 ? .04 : -.03)); b.scale.set(sc, 1.05 * sc, 1.1 * sc); G.add(b); } }
+    G.rotation.y = ry; return G; }
   // ---------- MANGUERA: tubo que sigue una curva; chorro de agua con gotas ----------
   function hose(points) { const c = new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p)), false, 'centripetal'); const m = mesh(new T.TubeGeometry(c, 120, .022, 12, false), MAT.hose); m.userData.curve = c; return m; }
   function water(from, dir, n = 40, speed = 2.4, grav = 4) { const G = new T.Group(), g = new T.SphereGeometry(.018, 8, 6), mt = M('#bfe8ff', .1, 0, { transparent: true, opacity: .85 });
@@ -137,5 +142,5 @@ window.P3D = (() => {
   function clearFront() { for (let i = FRONT.children.length - 1; i >= 0; i--) { const o = FRONT.children[i]; if (o.userData.prop) FRONT.remove(o); } }
   function front(o) { o.userData.prop = 1; FRONT.add(o); return o; }
   function renderFront() { R2.render(FRONT, W2.camera); }
-  return { MAT, rifle, setBend, mirror, helmet, stick, mg, bags, hose, water, paperSet, atScreen, front, clearFront, renderFront, FRONT, R2, ink, mesh };
+  return { MAT, bagWall, rifle, setBend, mirror, helmet, stick, mg, bags, hose, water, paperSet, atScreen, front, clearFront, renderFront, FRONT, R2, ink, mesh };
 })();
