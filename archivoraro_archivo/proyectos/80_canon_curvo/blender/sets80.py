@@ -20,87 +20,78 @@ def SG(site, c, size, m, origin):
     SG_N[0] += 1; o = OB(f'{site}_sg{SG_N[0]}', .004); o.box(c, size, M[m]); o.finish(origin=origin); return o
 random.seed(80)
 P = dict(black='#26222c', iron='#3a3644', steel='#7a7e88', steeld='#4a4e58', wood='#8a5a34', woodd='#5a3a22', woodl='#b88a58', beam='#6a4426',
-         glassw='#3a4a5a', winframe='#e8e0cc', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
+         glassw='#3a4a5a', fencew='#c8b8a0', fencew2='#a89880', shutterb='#3a6aa8', redl='#d8504a', winframe='#e8e0cc', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
          leaf='#3f9a3a', leafd='#2a7a2c', white='#f4f2ea', bucket='#8a8e96', canvas='#8a7a52', red='#b8342c', rope='#c8a878', stone='#a89a88', soot='#3a3430')
 M = {k: mat(k, v) for k, v in P.items()}
-PAINT = ['brick', 'brickhit', 'cobble', 'plaster', 'plaster2', 'plaster3', 'sandbag', 'crate', 'rooftile', 'grass', 'siding', 'dirt', 'poster', 'sky_ruin']
+PAINT = ['sign', 'brick', 'brickhit', 'cobble', 'plaster', 'plaster2', 'plaster3', 'sandbag', 'crate', 'rooftile', 'grass', 'siding', 'dirt', 'poster', 'sky_ruin']
 for n in PAINT: M[n] = mat(n, '#ffffff')
 
-# ================================================= CALLE (x = 0) =================================================
+# ================================================= CALLE (x = 0) — copia de la referencia =================================================
+# MURO largo de ladrillo a lo largo de x (−16..0) en z = 0, 4,6 m de alto y con el borde roto: la ESQUINA es su final (x = 0).
+# Lado de los soldados: z > 0, suelo de TIERRA. Al otro lado (z < 0 y x > 0): PLAZA de adoquines; al fondo (z ≈ −46) fachadas beis con persianas azules.
+# NIDO en (6, −36): media luna de sacos mirando a la esquina, sillón rojo, ametralladora en trípode, mesita con taza.
 O0 = (0, 0, 0)
-F = OB('street_floor', 0); F.box((5, -.1, 0), (90, .2, 9), M['cobble']); F.box((0, -.1, 9.5), (4.2, .2, 10.2), M['cobble']); F.finish(origin=O0)
-S = OB('street', .015)
-# callejón: dos edificios de ladrillo y una tapia al fondo
-S.box((5.5, 3.6, 9.3), (7, 7.2, 9.6), M['brick'])            # edificio de la ESQUINA (derecha del callejón)
-S.box((-5.5, 3.6, 9.3), (7, 7.2, 9.6), M['brick'])           # izquierda
-S.box((0, 1.6, 14.6), (4.4, 3.2, .4), M['brick'])            # tapia del fondo
-S.box((0, 1.1, 14.36), (1.2, 2.2, .1), M['woodd'])           # puerta de la tapia
-for x in (-5.5, 5.5): S.box((x, 7.35, 9.3), (7.3, .3, 9.9), M['stone'])   # cornisas
-# canto de la esquina: piedras de sillería y la zona de ladrillo picado por las balas (textura propia)
-for k in range(9): S.box((2.0, .25 + k * .78, 4.62 if k % 2 else 4.7), (.36, .38, .5 if k % 2 else .36), M['stone'])
-SG('street', (2.18, 1.9, 6.2), (.04, 3.6, 3.0), 'brickhit', O0)
-SG('street', (2.9, 1.9, 4.38), (1.6, 3.6, .04), 'brickhit', O0)
-# ventanas tapiadas con tablas en el callejón
-for sd in (-1, 1):
-    for z in (7.5, 11.5):
-        for y in (1.7, 4.8):
-            S.box((sd * 2.02, y, z), (.06, 1.3, .9), M['woodd']); [S.box((sd * 2.06, y - .45 + j * .3, z), (.04, .18, 1.05), M['woodl'], rx=.08 * (j % 2 - .5)) for j in range(4)]
-# fachadas de la calle mayor: lado cercano (z 4.5..10) y lado lejano (z −4.5..−12), casas de 2–3 plantas con ventanas, persianas y balcones
-def fachada(x0, x1, zf, side, h, mat_):
-    S.box(((x0 + x1) / 2, h / 2, zf + side * 3), (x1 - x0, h, 6), M[mat_])
-    S.box(((x0 + x1) / 2, h + .15, zf + side * 3), (x1 - x0 + .2, .3, 6.2), M['stone'])
-    S.box(((x0 + x1) / 2, h + 1.0, zf + side * 3.6), (x1 - x0 + .2, .12, 5.0), M['rooftile'], rx=side * .5)
-    n = max(1, int((x1 - x0) / 2.2))
+F = OB('street_floor', 0); F.box((5, -.12, -20), (70, .2, 70), M['cobble']); F.finish(origin=O0)
+FD = OB('street_dirt', 0); FD.box((-10.5, -.05, 5.5), (21, .1, 10.4), M['dirt']); FD.finish(origin=O0)
+S = OB('street', .02)
+S.box((-8, 2.3, 0), (16, 4.6, .6), M['brick'])                                   # el muro
+for k, (x, h) in enumerate(((-.35, 3.6), (-.15, 2.9), (-.6, 4.1))):              # final roto: ladrillos escalonados
+    S.box((x, h + .2, 0), (.5, .4, .62), M['brick'], rz=.1 * (k - 1))
+for i in range(14): S.box((-15.5 + i * 1.12 + random.uniform(-.2, .2), 4.6 + random.uniform(-.25, .05), 0), (random.uniform(.6, 1.1), random.uniform(.15, .45), .62), M['brick'])
+SG('street', (-6, 2.2, .32), (9, 4.0, .02), 'brickhit', O0)                     # cara de los soldados picada por las balas
+SG('street', (-2, 2.0, -.32), (4, 3.6, .02), 'brickhit', O0)                     # cara de la plaza junto a la esquina
+# lado de los soldados: pila de cajas «FUSILES», archivador de madera, sartén, pala y cartel colgados
+for i, (x, y, z, w, h, d) in enumerate(((-7.0, .35, .9, 1.1, .7, .8), (-7.0, 1.05, .9, 1.1, .7, .8), (-7.05, 1.75, .9, 1.0, .7, .78), (-5.9, .35, .95, .9, .7, .8), (-5.9, 1.05, .95, .9, .7, .8))):
+    C = OB(f'street_crate{i}', .02); C.box((x, y, z), (w, h, d), M['crate']); C.finish(origin=O0)
+A = OB('street_cabinet', .015); A.box((-4.8, .85, .75), (.75, 1.7, .7), M['wood'])
+for k in range(4): A.box((-4.8, .3 + k * .42, 1.1), (.62, .34, .04), M['woodl']); A.box((-4.8, .38 + k * .42, 1.13), (.22, .05, .05), M['iron'])
+A.finish(origin=O0)
+SG('street', (-6.4, 3.0, .34), (1.1, .75, .03), 'sign', O0)
+S.cyl((-3.9, 3.3, .36), (-3.9, 3.0, .36), .015, M['iron'], 6); S.cyl((-3.9, 2.75, .38), (-3.9, 2.73, .38), .26, M['black'], 18); S.box((-3.9, 2.42, .38), (.06, .4, .04), M['black'])
+S.box((-8.6, 2.4, .36), (.08, 1.3, .05), M['wood']); S.box((-8.6, 1.65, .37), (.32, .42, .03), M['steel'])
+# plaza: fachadas al fondo y a los lados (beis, persianas azules), muros en ruinas y cascotes
+def fachada(x0, x1, zf, side, h, mat_, axis='z'):
+    cx = (x0 + x1) / 2
+    if axis == 'z': S.box((cx, h / 2, zf + side * 3), (x1 - x0, h, 6), M[mat_]); S.box((cx, h + .2, zf + side * 3), (x1 - x0 + .3, .4, 6.3), M['stone'])
+    else: S.box((zf + side * 3, h / 2, cx), (6, h, x1 - x0), M[mat_]); S.box((zf + side * 3, h + .2, cx), (6.3, .4, x1 - x0 + .3), M['stone'])
+    n = max(1, int((x1 - x0) / 2.4))
     for i in range(n):
-        x = x0 + (i + .5) * (x1 - x0) / n
+        u = x0 + (i + .5) * (x1 - x0) / n
         for fl in range(int(h // 3)):
-            y = 1.7 + fl * 3
-            if fl == 0 and i % 3 == 1:
-                S.box((x, 1.1, zf - side * .02), (1.1, 2.2, .1), M['woodd']); continue
-            S.box((x, y, zf - side * .02), (1.0, 1.4, .08), M['glassw']); S.box((x, y, zf - side * .04), (1.16, 1.56, .04), M['winframe'])
-            sh = M['shutter'] if (i + fl) % 2 else M['shutter2']
-            for sx in (-1, 1): S.box((x + sx * .78, y, zf - side * .08), (.5, 1.5, .05), sh, ry=sx * side * .25)
-            if fl == 1 and i % 2 == 0:
-                S.box((x, y - .85, zf - side * .45), (1.5, .1, .9), M['stone']); [S.box((x - .7 + j * .2, y - .5, zf - side * .88), (.04, .7, .04), M['iron']) for j in range(8)]
-fachada(9.0, 40, 4.5, 1, 9.0, 'plaster'); fachada(-30, -9.0, 4.5, 1, 9.0, 'plaster2')
-fachada(-30, -6, -4.5, -1, 9.0, 'plaster3'); fachada(-6, 8, -4.5, -1, 6.0, 'plaster'); fachada(8, 24, -4.5, -1, 9.0, 'plaster2'); fachada(24, 42, -4.5, -1, 6.0, 'plaster3')
-# casa en ruinas al otro lado (agujero de obús): muro roto y vigas
-S.box((1, 6.6, -4.9), (5.0, 1.4, .3), M['soot']); [S.box((-.5 + k * 1.2, 6.1 + (k % 2) * .4, -6), (.2, .2, 3), M['beam'], rx=.3 * (k % 2 - .5)) for k in range(3)]
-# cascotes y ladrillos por el suelo, farolas, un cartel en la pared
-for i in range(70):
-    x = random.uniform(-14, 30); z = random.choice([random.uniform(-4.2, -3.2), random.uniform(3.2, 4.2), random.uniform(-3, 3)]) if i % 4 else random.uniform(-4, 4)
-    if abs(x - 1) < 1.6 and z > 2: continue
-    S.box((x, .07, z), (.24, .12, .12), M['brick'], ry=random.uniform(0, 3))
-for x, z in ((-2.5, -3.2), (6, 3.4), (14, -3.6), (22, 3.6)):
-    S.box((x, .25, z), (1.4, .5, .9), M['stone'], ry=random.uniform(0, 1)); S.box((x + .3, .55, z + .1), (.7, .3, .5), M['brick'], ry=.5)
-for x, z in ((-8, 3.9), (12, 3.9), (26, -3.9)):
-    S.cyl((x, 0, z), (x, 4.2, z), .07, M['iron'], 10); S.cyl((x, 4.2, z), (x, 4.2, z - .6 * (1 if z > 0 else -1)), .05, M['iron'], 8); S.box((x, 4.0, z - .65 * (1 if z > 0 else -1)), (.35, .4, .35), M['iron'])
-SG('street', (-11.5, 2.2, 4.42), (1.6, 2.2, .04), 'poster', O0)
-# atrezo del callejón: cajas de fusiles, barril, sacos, cubo, pala colgada
-for i, (x, y, z) in enumerate(((-1.45, .3, 7.0), (-1.45, .3, 7.9), (-1.45, .85, 7.45), (-1.5, .3, 11.0))):
-    C = OB(f'street_crate{i}', .02); C.box((x, y, z), (.8, .55, .85), M['crate'], ry=.05 * i); C.finish(origin=O0)
-S.cyl((1.5, 0, 12.2), (1.5, .95, 12.2), .32, M['woodd'], 16); S.torus((1.5, .2, 12.2), .33, .02, M['iron'], 16); S.torus((1.5, .75, 12.2), .33, .02, M['iron'], 16)
-S.cyl((-1.4, 0, 9.4), (-1.4, .35, 9.4), .2, M['bucket'], 14, r1=.24)
-S.box((-1.93, 1.6, 10.2), (.04, 1.1, .2), M['wood']); S.box((-1.93, 1.0, 10.2), (.04, .3, .28), M['steel'])
-SB = OB('street_sbalcove', .03)
-for k in range(5): SB.box((1.5, .16 + (k // 3) * .3, 8.6 + (k % 3) * .55), (.5, .3, .55), M['sandbag'])
-SB.finish(origin=O0)
+            y = 1.8 + fl * 3
+            P_ = (lambda a, b, c: (a, b, c)) if axis == 'z' else (lambda a, b, c: (c, b, a))
+            sz = (lambda a, b, c: (a, b, c)) if axis == 'z' else (lambda a, b, c: (c, b, a))
+            if fl == 0 and i % 3 == 1: S.box(P_(u, 1.2, zf - side * .03), sz(1.2, 2.4, .1), M['woodd']); continue
+            S.box(P_(u, y, zf - side * .03), sz(1.0, 1.5, .08), M['glassw']); S.box(P_(u, y, zf - side * .05), sz(1.18, 1.68, .04), M['winframe'])
+            for sx in (-1, 1): S.box(P_(u + sx * .8, y, zf - side * .1), sz(.5, 1.6, .05), M['shutterb'])
+fachada(-30, 40, -46, -1, 12.0, 'plaster'); fachada(-34, 6, 22, 1, 12.0, 'plaster2'); fachada(6, 40, 16, 1, 9.0, 'plaster3'); fachada(-44, -8, 26, 1, 9.0, 'plaster2', axis='x'); fachada(-44, -10, -24, -1, 9.0, 'plaster3', axis='x')
+for x, z, w, h in ((12, -30, 6, 2.4), (-6, -33, 5, 1.8), (16, -20, 4, 1.4)):
+    S.box((x, h / 2, z), (w, h, .5), M['brick'], ry=.2); [S.box((x - w / 2 + j * .9, h + random.uniform(-.3, .2), z), (.8, .4, .52), M['brick'], ry=.2) for j in range(int(w / .9))]
+for i in range(90):
+    x = random.uniform(-14, 22); z = random.uniform(-40, -1)
+    S.box((x, .07, z), (.26, .12, .13), M['brick'], ry=random.uniform(0, 3))
+for x, z in ((3, -8), (-4, -15), (9, -22)): S.box((x, .25, z), (1.2, .5, .8), M['stone'], ry=random.uniform(0, 1))
 S.finish(origin=O0)
-# ---------- nido de la ametralladora al fondo de la calle (x = 32): sacos en media luna, ametralladora en trípode, cajas de munición ----------
-NX = 32.
-N = OB('street_nest', .04)
+# ---------- nido (6, −36) ----------
+NX, NZ = 6., -36.
+N = OB('street_nest', .05)
 for row in range(3):
-    for k in range(9):
-        a = -1.25 + k * (2.5 / 8) + (row % 2) * .14; r = 1.7
-        N.box((NX + math.cos(a + math.pi) * r * .9, .18 + row * .3, math.sin(a) * r), (.62, .3, .4), M['sandbag'], ry=-a)
-N.box((NX + .9, .2, 1.4), (.5, .3, .3), M['woodd']); N.box((NX + .9, .2, -1.4), (.5, .3, .3), M['woodd'])
+    for k in range(11):
+        a = -1.35 + k * (2.7 / 10) + (row % 2) * .12; r = 2.3
+        N.box((NX + math.sin(a) * r, .17 + row * .3, NZ + math.cos(a) * r), (.66, .32, .42), M['sandbag'], ry=a)
 N.finish(origin=O0)
-G_ = OB('street_mg', .006)
-G_.box((NX - .9, 1.12, 0), (.9, .2, .2), M['steeld']); G_.cyl((NX - 1.3, 1.14, 0), (NX - 2.3, 1.14, 0), .05, M['steeld'], 12); G_.cyl((NX - 1.35, 1.14, 0), (NX - 2.0, 1.14, 0), .085, M['steel'], 14)
-G_.box((NX - .3, 1.08, 0), (.45, .22, .14), M['wood']); G_.box((NX - .85, 1.0, .18), (.22, .2, .14), M['canvas'])
-for a in (0, 2.1, 4.2): G_.cyl((NX - .9, 1.0, 0), (NX - .9 + math.cos(a) * .55, .0, math.sin(a) * .55), .025, M['iron'], 8)
+CH = OB('street_chair', .06)
+CH.box((NX, .3, NZ - .3), (1.0, .4, .9), M['red']); CH.box((NX, .85, NZ - .7), (1.0, 1.0, .25), M['red']); [CH.box((NX + sd * .5, .6, NZ - .35), (.2, .6, .9), M['red']) for sd in (-1, 1)]
+CH.box((NX, .52, NZ - .3), (.8, .1, .7), M['redl'])
+CH.finish(origin=O0)
+G_ = OB('street_mg', .008)
+mx, mz = NX - .9, NZ + .7; dx, dz = (0 - mx), (0 - mz); L = math.hypot(dx, dz); ux, uz = dx / L, dz / L
+G_.box((mx, 1.12, mz), (.18, .2, .9), M['steeld'], ry=math.atan2(ux, uz))
+G_.cyl((mx + ux * .45, 1.14, mz + uz * .45), (mx + ux * 1.35, 1.14, mz + uz * 1.35), .05, M['steeld'], 12); G_.cyl((mx + ux * .45, 1.14, mz + uz * .45), (mx + ux * 1.05, 1.14, mz + uz * 1.05), .085, M['steel'], 14)
+for a in (0, 2.1, 4.2): G_.cyl((mx, 1.0, mz), (mx + math.cos(a) * .6, 0, mz + math.sin(a) * .6), .025, M['iron'], 8)
+G_.box((mx + .3, .9, mz - .2), (.3, .2, .2), M['woodd'])
+G_.box((NX + .9, .45, NZ + .2), (.5, .9, .5), M['woodd']); G_.cyl((NX + .9, .9, NZ + .2), (NX + .9, 1.02, NZ + .2), .06, M['white'], 12)
 G_.finish(origin=O0)
-
 # ================================================= JARDÍN (x = 1000): valla blanca, pared de la casa, manguera =================================================
 GX = 1000.
 GF = OB('garden_floor', 0); GF.box((GX, -.1, 0), (30, .2, 24), M['grass']); GF.finish(origin=(GX, 0, 0))
@@ -108,8 +99,8 @@ Gd = OB('garden', .012)
 Gd.box((GX, 2.2, -6), (16, 4.4, .3), M['siding']); Gd.box((GX + 2, 2.2, -5.82), (1.4, 1.5, .06), M['glassw']); Gd.box((GX + 2, 2.2, -5.8), (1.6, 1.7, .04), M['white'])
 Gd.finish(origin=(GX, 0, 0))
 V_ = OB('garden_fence', .01)
-for i in range(30): V_.box((GX - 7 + i * .48, .8, -2.5), (.18, 1.6, .04), M['white'])
-V_.box((GX, .45, -2.46), (14.6, .12, .04), M['white']); V_.box((GX, 1.25, -2.46), (14.6, .12, .04), M['white'])
+for i in range(72): V_.box((GX - 7 + i * .2, .95, -2.5), (.19, 1.9 + (i % 3) * .04, .04), M['fencew'])
+V_.box((GX, .45, -2.56), (14.6, .12, .04), M['fencew2']); V_.box((GX, 1.45, -2.56), (14.6, .12, .04), M['fencew2'])
 V_.finish(origin=(GX, 0, 0))
 B_ = OB('garden_bush', 0)
 for x, z, r in ((GX - 4, -3.4, .9), (GX + 4.5, -3.6, 1.0), (GX + 3.6, -3.2, .7)): B_.ico((x, r * .8, z), r, M['leaf'], sub=2); B_.ico((x + .4, r * .6, z + .3), r * .7, M['leafd'], sub=2)
@@ -120,7 +111,7 @@ pts = [(GX - 2.5 + t * 3.2, .05, -2.0 + math.sin(t * 5) * .6 + t * 1.5) for t in
 for a, b in zip(pts, pts[1:]): H_.cyl(a, b, .045, M['greend'], 10)
 H_.finish(origin=(GX, 0, 0))
 
-lay = dict(sites=dict(street=[0, 0], garden=[GX, 0]), corner=[2.0, 4.5], nest=[NX, 0])
+lay = dict(sites=dict(street=[0, 0], garden=[GX, 0]), corner=[0, 0], nest=[NX, NZ])
 json.dump(lay, open(os.path.join(OUT, 'layout.json'), 'w'))
 kw = dict(filepath=os.path.join(OUT, 'sets80.glb'), export_format='GLB', export_apply=True)
 try: bpy.ops.export_scene.gltf(**kw, export_vertex_color='ACTIVE', export_all_vertex_colors=False)

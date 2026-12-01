@@ -33,7 +33,7 @@ const W2 = (() => {
 
   // ---------- materiales de tebeo + materiales que brillan ----------
   const MATS = {}, SIGN = {};
-  const PAINTED = /^(brick|brickhit|cobble|plaster|plaster2|plaster3|sandbag|crate|rooftile|grass|siding|dirt|poster)$/;
+  const PAINTED = /^(sign|brick|brickhit|cobble|plaster|plaster2|plaster3|sandbag|crate|rooftile|grass|siding|dirt|poster)$/;
   const TILE = { brickhit: 1.4, brick: 1.4, cobble: 1.5, plaster: 3, plaster2: 3, plaster3: 3, sandbag: .7, rooftile: 1.2, grass: 3, siding: 1.5, dirt: 3 };
   const GLOW = /^(lamp)$/;
   function toon(m) { if (MATS[m.name]) return MATS[m.name]; let o;
@@ -107,19 +107,19 @@ const W2 = (() => {
   function paintSigns() {
     const brickTex = (g, w, h, hits) => { const rn = rn0(hits ? 17 : 5); g.fillStyle = '#d8c8b0'; g.fillRect(0, 0, w, h); const rows = 10, bh = h / rows, bw = w / 4;
       for (let r = 0; r < rows; r++) for (let c = -1; c < 5; c++) { const x = c * bw + (r % 2) * bw / 2, y = r * bh, k = rn();
-        g.fillStyle = ['#b4472e', '#a33e28', '#c45636', '#9a3a26', '#b85a3a', '#8e3424'][Math.floor(k * 6)]; g.fillRect(x + 5, y + 5, bw - 10, bh - 10);
+        g.fillStyle = ['#c8643a', '#b8582e', '#d4703e', '#a84e2a', '#c06a40', '#b45c34'][Math.floor(k * 6)]; g.fillRect(x + 5, y + 5, bw - 10, bh - 10);
         g.fillStyle = 'rgba(255,220,180,.18)'; g.fillRect(x + 5, y + 5, bw - 10, 6); g.fillStyle = 'rgba(40,10,0,.25)'; g.fillRect(x + 5, y + bh - 11, bw - 10, 6);
-        if (rn() < .12) { g.fillStyle = 'rgba(230,200,170,.55)'; g.beginPath(); g.moveTo(x + 10 + rn() * 40, y + 6); g.lineTo(x + 60 + rn() * 40, y + 6); g.lineTo(x + 40 + rn() * 30, y + 26); g.fill(); } }
+        if (rn() < .04) { g.fillStyle = 'rgba(200,160,130,.4)'; g.beginPath(); g.moveTo(x + 10 + rn() * 40, y + 6); g.lineTo(x + 60 + rn() * 40, y + 6); g.lineTo(x + 40 + rn() * 30, y + 26); g.fill(); } }
       speck(g, w, h, 900, ['rgba(60,20,10,.25)', 'rgba(255,230,200,.18)'], .6, 2, rn);
       const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(30,20,20,.12)'); gr.addColorStop(1, 'rgba(30,20,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      if (hits) for (let i = 0; i < 26; i++) { const x = 60 + rn() * (w - 120), y = 60 + rn() * (h - 120), r = 10 + rn() * 14;
-        g.fillStyle = 'rgba(230,200,170,.85)'; g.beginPath(); for (let j = 0; j < 9; j++) { const a = j / 9 * 7, rr = r * (1.8 + rn() * 1.2); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill();
+      if (hits) for (let i = 0; i < 4; i++) { const x = 60 + rn() * (w - 120), y = 60 + rn() * (h - 120), r = 5 + rn() * 5;
+        g.fillStyle = 'rgba(200,150,120,.6)'; g.beginPath(); for (let j = 0; j < 9; j++) { const a = j / 9 * 7, rr = r * (1.4 + rn() * .6); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill();
         g.fillStyle = '#1e1414'; g.beginPath(); g.arc(x, y, r * .7, 0, 7); g.fill(); g.strokeStyle = 'rgba(30,20,20,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rn() - .5) * 90, y + (rn() - .5) * 90); g.stroke(); } };
     const plasterTex = (base, sd) => (g, w, h) => { const rn = rn0(sd); g.fillStyle = base; g.fillRect(0, 0, w, h); speck(g, w, h, 1600, ['rgba(120,90,60,.12)', 'rgba(255,250,240,.16)'], 1, 5, rn);
       for (let i = 0; i < 5; i++) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(90,70,50,.0)'); gr.addColorStop(1, 'rgba(90,70,50,.18)'); g.fillStyle = gr; g.fillRect(rn() * w, rn() * h * .5, 30 + rn() * 60, h); }
-      for (let i = 0; i < 3; i++) { const x = rn() * (w - 140), y = rn() * (h - 100); g.fillStyle = '#a84a32'; g.beginPath(); g.moveTo(x, y + 20); g.lineTo(x + 90 + rn() * 40, y); g.lineTo(x + 130, y + 70); g.lineTo(x + 30, y + 90); g.fill();
+      for (let i = 0; i < 0; i++) { const x = rn() * (w - 140), y = rn() * (h - 100); g.fillStyle = '#a84a32'; g.beginPath(); g.moveTo(x, y + 20); g.lineTo(x + 90 + rn() * 40, y); g.lineTo(x + 130, y + 70); g.lineTo(x + 30, y + 90); g.fill();
         g.strokeStyle = '#d8c8b0'; g.lineWidth = 3; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(x + 10, y + 22 + k * 18); g.lineTo(x + 120, y + 12 + k * 18); g.stroke(); } }
-      g.strokeStyle = 'rgba(60,40,30,.5)'; g.lineWidth = 2.5; for (let i = 0; i < 6; i++) { let x = rn() * w, y = rn() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rn() - .5) * 50; y += 15 + rn() * 25; g.lineTo(x, y); } g.stroke(); } };
+      g.strokeStyle = 'rgba(60,40,30,.5)'; g.lineWidth = 2.5; for (let i = 0; i < 0; i++) { let x = rn() * w, y = rn() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rn() - .5) * 50; y += 15 + rn() * 25; g.lineTo(x, y); } g.stroke(); } };
     const S = {
       brick: tex(512, 512, (g, w, h) => brickTex(g, w, h, 0)),
       brickhit: tex(512, 512, (g, w, h) => brickTex(g, w, h, 1)),
@@ -136,8 +136,9 @@ const W2 = (() => {
         txt(g, 'FUSILES', w / 2, h * .45, 96, 'rgba(30,20,10,.85)', null, 0, 900); txt(g, 'CAL. 7,92 · 10 UD', w / 2, h * .66, 40, 'rgba(30,20,10,.75)', null, 0, 800); }),
       rooftile: tex(256, 256, (g, w, h) => { g.fillStyle = '#7a3420'; g.fillRect(0, 0, w, h); for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.fillStyle = (r + c) % 3 ? '#b4583a' : '#a44c30'; g.beginPath(); g.ellipse(c * w / 4 + (r % 2) * w / 8, r * h / 4 + h / 6, w / 9, h / 7, 0, 0, Math.PI); g.fill(); } }),
       grass: tex(512, 512, (g, w, h) => { const rn = rn0(21); g.fillStyle = '#5aae3e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { g.strokeStyle = ['#4a9a34', '#6ac24a', '#3e8a2c', '#7ad05a'][i % 4]; g.lineWidth = 2; const x = rn() * w, y = rn() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rn() - .5) * 8, y - 8 - rn() * 10); g.stroke(); } }),
-      siding: tex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#7a9ac8' : '#7090c0'; g.fillRect(0, i * h / 8, w, h / 8); g.fillStyle = 'rgba(20,30,60,.35)'; g.fillRect(0, (i + 1) * h / 8 - 5, w, 5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, i * h / 8, w, 3); } }),
+      siding: tex(256, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#a8b8c8' : '#9eaec0'; g.fillRect(0, i * h / 8, w, h / 8); g.fillStyle = 'rgba(20,30,60,.35)'; g.fillRect(0, (i + 1) * h / 8 - 5, w, 5); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0, i * h / 8, w, 3); } }),
       dirt: tex(512, 512, (g, w, h) => { const rn = rn0(23); g.fillStyle = '#b08a5a'; g.fillRect(0, 0, w, h); speck(g, w, h, 2000, ['rgba(90,60,30,.25)', 'rgba(230,200,150,.25)'], 1, 4, rn); }),
+      sign: cv(512, 340, (g, w, h) => { g.fillStyle = '#e8dcbc'; g.fillRect(0, 0, w, h); speck(g, w, h, 500, ['rgba(120,90,50,.25)'], 1, 3, rn0(31)); g.strokeStyle = '#3a2a1a'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20); txt(g, 'FUSILES', w / 2, h / 2, 120, '#2a1c12', null, 0, 900, 'Inter'); }),
       poster: cv(360, 500, (g, w, h) => { g.fillStyle = '#e8dcb8'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8342c'; g.fillRect(20, 20, w - 40, 160); txt(g, 'AVISO', w / 2, 100, 80, '#f4ecd8'); txt(g, 'TOQUE DE QUEDA', w / 2, 250, 38, '#2a2020'); txt(g, '21:00', w / 2, 330, 90, '#2a2020'); g.fillStyle = 'rgba(80,60,40,.25)'; g.fillRect(0, h - 90, w, 90); }),
     };
     for (const k in S) if (SIGN[k]) { SIGN[k].map = S[k]; SIGN[k].needsUpdate = true; }
@@ -186,6 +187,9 @@ const W2 = (() => {
     motes('street', 4, 6, 10, 14, 3.5, 260, '#fff0d0', .05);
     motes('street', 18, 0, 30, 8, 5, 300, '#ffe8c0', .07);
     { const n = 5; for (let i = 0; i < n; i++) { const m = new T.Mesh(new T.SphereGeometry(1, 16, 12), new T.MeshBasicMaterial({ map: dotTex, color: '#8a7a6a', transparent: true, opacity: .0, depthWrite: false, fog: true })); m.userData.smoke = i; m.visible = false; SITES.street.add(m); } }
+    { const smk = new T.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const rn = rn0(77);
+        for (let i = 0; i < 40; i++) { const x = 128 + (rn() - .5) * 120, y = 128 + (rn() - .5) * 150, r = 30 + rn() * 50, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(70,62,58,.55)'); gr.addColorStop(1, 'rgba(70,62,58,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); } return c; })());
+      [[-12, 16, -70, 16], [14, 19, -75, 20], [30, 13, -60, 12], [-28, 12, -40, 12]].forEach(([x, y, z, sc]) => { const sp = new T.Sprite(new T.SpriteMaterial({ map: smk, transparent: true, depthWrite: false, fog: false })); sp.position.set(x, y, z); sp.scale.set(sc, sc * 1.6, 1); SITES.street.add(sp); }); }
     motes('garden', 1000, -2, 12, 8, 2.5, 100, '#ffffff', .05);
     addLights(); }
   const SNOW = [], STOVE = []; let STOVE_ON = 1;
@@ -201,8 +205,9 @@ const W2 = (() => {
 
   // ---------- ambientes (color según la emoción) ----------
   const MOODS = {
-    calle: { sun: '#ffe2b0', sunI: 1.7, dir: [.55, .6, .55], hemi: '#dfe8ff', ground: '#8a6a48', hemiI: .75, fog: '#e8d8c0', fogD: .006, top: '#4a86d0', hor: '#f0d8b8', bloom: .16, tint: [1.03, 1.0, .95], sat: 1.22 },
-    calleTensa: { sun: '#ffc890', sunI: 1.4, dir: [.55, .6, .55], hemi: '#c8d0e8', ground: '#6a4a38', hemiI: .6, fog: '#d8c0a0', fogD: .01, top: '#5a7ab0', hor: '#e8c098', bloom: .14, tint: [1.0, .97, .95], sat: 1.1 },
+    calle: { sun: '#fff0d0', sunI: 1.8, dir: [.45, .7, .55], hemi: '#dfe8ff', ground: '#8a6a48', hemiI: .8, fog: '#dfe6ee', fogD: .004, top: '#2f78e0', hor: '#cfe6ff', bloom: .16, tint: [1.03, 1.0, .95], sat: 1.22 },
+    calleTensa: { sun: '#ffe8c8', sunI: 1.6, dir: [.45, .7, .55], hemi: '#d8e0f0', ground: '#7a5a40', hemiI: .7, fog: '#d8dce4', fogD: .006, top: '#3a7ad0', hor: '#d8e6f4', bloom: .14, tint: [1.0, .97, .95], sat: 1.1 },
+    papel: { sun: '#ffffff', sunI: 2.0, dir: [.3, .8, .6], hemi: '#ffffff', ground: '#d8d0c0', hemiI: 1.0, fog: '#f4efe2', fogD: 0, top: '#f4efe2', hor: '#f4efe2', bloom: .05, tint: [1.0, 1.0, 1.0], sat: 1.15 },
     jardin: { sun: '#fff4d0', sunI: 1.7, dir: [-.4, .7, .5], hemi: '#d8ecff', ground: '#4caf3a', hemiI: .9, fog: '#e8f0e0', fogD: .002, top: '#3fa0f0', hor: '#bfe4ff', bloom: .2, tint: [1.0, 1.0, 1.0], sat: 1.2 },
     establo: { sun: '#fff4e0', sunI: 1.6, dir: [.5, .7, .6], hemi: '#eaf2ff', ground: '#7a5a38', hemiI: .7, fog: '#e8dcc4', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .18, tint: [1.0, 1.0, 1.0], sat: 1.25 },
     establo27: { sun: '#ffb870', sunI: 2.0, dir: [.5, .7, .6], hemi: '#ffd8b0', ground: '#7a4a6a', hemiI: .8, fog: '#e0c090', fogD: 0, top: '#8d98a8', hor: '#d4dae2', bloom: .35, tint: [1.14, 1.0, .82], sat: 1.32 },

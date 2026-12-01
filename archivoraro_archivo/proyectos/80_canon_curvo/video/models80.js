@@ -50,14 +50,14 @@ function rifleSVG(k = 0, espejo = 0) {
   const a = 82 * k * Math.PI / 180, R = 150, x0 = 330;                       // el cañón se dobla 82° hacia abajo a partir de x0
   const cx = x0, cy = R, ex = cx + R * Math.sin(a), ey = cy - R * Math.cos(a), tx = ex + 260 * Math.cos(a), ty = ey + 260 * Math.sin(a);
   const barrel = `M120,-8 L${x0},-8 A${R},${R} 0 0 1 ${ex.toFixed(1)},${ey.toFixed(1)} L${tx.toFixed(1)},${ty.toFixed(1)}`;
-  let s = `<path d="${barrel}" stroke="${TK}" stroke-width="40" fill="none" stroke-linecap="round"/><path d="${barrel}" stroke="#6a6e78" stroke-width="24" fill="none" stroke-linecap="round"/>
+  let s = `<path d="${barrel}" stroke="${TK}" stroke-width="50" fill="none" stroke-linecap="round"/><path d="${barrel}" stroke="#4e525c" stroke-width="32" fill="none" stroke-linecap="round"/><path d="${barrel}" stroke="#8a8e98" stroke-width="8" fill="none" stroke-linecap="round" transform="translate(0,-8)" opacity=".7"/>
     <path d="M130,-14 L${x0 - 10},-14" stroke="#c4c8d2" stroke-width="6" stroke-linecap="round" opacity=".8"/>
     <path d="M-420,6 C-430,-40 -400,-60 -360,-52 L-80,-30 L150,-30 L150,34 L-60,30 C-160,60 -300,80 -400,64 C-430,58 -428,30 -420,6Z" fill="#9a6230" stroke="${TK}" stroke-width="12" stroke-linejoin="round"/>
     <path d="M-380,-30 L-100,-12" stroke="#c88a50" stroke-width="10" stroke-linecap="round" opacity=".7"/>
     <rect x="-60" y="-52" width="150" height="40" rx="8" fill="#50545e" stroke="${TK}" stroke-width="9"/><path d="M40,-52 L60,-84 L84,-84" stroke="${TK}" stroke-width="12" fill="none" stroke-linecap="round"/>
     <path d="M-40,30 C-40,70 -10,80 10,74" stroke="${TK}" stroke-width="10" fill="none"/>`;
-  if (espejo) s += `<path d="M${x0 - 20},-10 L${x0 - 20},-120" stroke="${TK}" stroke-width="12"/><g transform="translate(${x0 - 20},-170)"><circle r="62" fill="#c8d6e4" stroke="${TK}" stroke-width="12"/>
-    <circle r="40" fill="#9aa8b8"/><circle cx="-4" cy="4" r="18" fill="#8a9098" stroke="${TK}" stroke-width="5"/><path d="M-30,-26 L-8,-40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></g>`;
+  if (espejo) s += `<path d="M${x0 - 20},-10 L${x0 - 20},-120" stroke="${TK}" stroke-width="12"/><g transform="translate(${x0 - 20},-170)"><circle r="70" fill="#d8dde6" stroke="${TK}" stroke-width="12"/><circle r="54" fill="#a8c4dc" stroke="#6a7080" stroke-width="6"/>
+    <circle cx="-4" cy="4" r="18" fill="#8a9098" stroke="${TK}" stroke-width="5"/><rect x="-14" y="56" width="28" height="40" fill="#5a5e68" stroke="${TK}" stroke-width="8"/><path d="M-30,-26 L-8,-40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></g>`;
   return s;
 }
 function cascoPalo(agujero = 0) {
@@ -71,3 +71,25 @@ if (window.ACT && ACT.PROP) {
   ACT.PROP.rifle = ACT.PROP.rifle0; ACT.PROP.rifleCurvo = s => `<g transform="scale(${s})">${rifleSVG(1, 1)}</g>`;
   ACT.PROP.cascoPalo = s => `<g transform="scale(${s})">${cascoPalo(0)}</g>`; ACT.PROP.cascoPaloAgujero = s => `<g transform="scale(${s})">${cascoPalo(1)}</g>`;
 }
+// ---------- extras de la copia de la referencia: taza con vaho, sombrero de paja, fusil con espejo más parecido ----------
+if (window.ACT && ACT.PROP) {
+  ACT.PROP.mug = s => `<g transform="scale(${s})"><rect x="-55" y="-70" width="110" height="120" rx="14" fill="#f4f2ea" stroke="${TK}" stroke-width="12"/><path d="M55,-40 C110,-40 110,30 55,30" stroke="${TK}" stroke-width="12" fill="none"/><rect x="-42" y="-60" width="84" height="18" fill="#6a3a1a"/></g>`;
+  for (let i = 0; i <= 10; i++) ACT.PROP['rifleE' + i] = s => `<g transform="scale(${s})">${rifleSVG(i / 10, 1)}</g>`;
+}
+const STRAW = id => `<path d="M120,600 C200,560 990,560 1070,600 C1100,640 1000,660 595,660 C190,660 90,640 120,600Z" fill="#e8c870" stroke="${TK}" stroke-width="14"/><path d="M300,600 C300,420 420,360 595,360 C770,360 890,420 890,600Z" fill="#f0d488" stroke="${TK}" stroke-width="14"/><path d="M300,560 C460,590 730,590 890,560 L890,600 C730,625 460,625 300,600Z" fill="#b8342c" stroke="${TK}" stroke-width="10"/>`;
+// civil del jardín (camisa blanca, tirantes) y casco con agujero puesto en la cabeza
+function civil2d(o = {}) { const C = ['#f4f2ea', '#e4e0d4', '#c8c2b4', '#8a8478', '#ffffff', '#ffffff'];
+  return soldier(o, { id: 'ci', sx: .95, top: C, bodyIn: id => `<path d="M450,1100 L470,1850 M740,1100 L720,1850" stroke="#3a4a7a" stroke-width="26"/>${[1300, 1450, 1600].map(y => `<circle cx="595" cy="${y}" r="12" fill="#c8c2b4" stroke="${TK}" stroke-width="5"/>`).join('')}`, hat: STRAW }); }
+const cascoAgujero = id => casco(id, OLIVA) + `<circle cx="470" cy="470" r="44" fill="#120e0c" stroke="#d8c8a8" stroke-width="10"/><path d="M470,420 c-40,-80 50,-120 0,-220" stroke="#e8e8e8" stroke-width="22" fill="none" opacity=".7" stroke-linecap="round"/>`;
+// la ametralladora vista desde detrás (punto de vista del ametrallador)
+const mgRear = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-60,-40 L60,-40 L80,600 L-80,600Z" fill="#4a4e58" stroke="${TK}" stroke-width="16"/><rect x="-150" y="80" width="300" height="200" rx="30" fill="#5a5e68" stroke="${TK}" stroke-width="16"/>
+  <circle cx="0" cy="-90" r="80" fill="none" stroke="${TK}" stroke-width="34"/><circle cx="0" cy="-90" r="80" fill="none" stroke="#6a6e78" stroke-width="16"/><path d="M0,-170 L0,-40" stroke="${TK}" stroke-width="14"/>
+  <path d="M-150,200 C-300,220 -380,320 -420,520" stroke="#b8942c" stroke-width="60" fill="none" stroke-dasharray="26 10"/><path d="M-120,600 L-300,900 M120,600 L300,900" stroke="${TK}" stroke-width="30"/></g>`;
+// el ametrallador visto de espaldas (para el plano por encima del hombro): nuca, casco de faldón y cuerpo gris, sin cara
+function ametralladorBack2d(o = {}) { const id = o.id || 'amb', sx = 1.45, sy = 1.02, body = SCP(BODY_MIL, sx, sy);
+  const svg = `<defs><radialGradient id="${id}Bd" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="${GRIS[0]}"/><stop offset="1" stop-color="${GRIS[3]}"/></radialGradient><radialGradient id="${id}Hd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f4dcc4"/><stop offset="1" stop-color="#c8a888"/></radialGradient></defs>
+    <path d="${legsAt(480, 710, 1066 + 774 * sy)}" stroke="${TK}" stroke-width="30" stroke-linecap="round"/><path d="${body}" fill="url(#${id}Bd)" stroke="${TK}" stroke-width="16"/>
+    <path d="${SCP('M330,1600 L860,1600 L856,1662 L334,1662Z', sx, sy)}" fill="#3a3430" stroke="${TK}" stroke-width="8"/>
+    <circle cx="595" cy="775" r="350" fill="url(#${id}Hd)" stroke="${TK}" stroke-width="16"/><path d="M430,1010 C520,1060 670,1060 760,1010" stroke="#b89878" stroke-width="12" fill="none"/>
+    ${casco(id, GRIS, true)}`;
+  return pjOutline(id, svg); }
