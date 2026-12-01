@@ -120,3 +120,14 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - Calle: «bolas» flotantes (humo hecho con esferas). Nunca más.
 - Al ver el resultado: «quiero que lo hagas a la primera en cada vídeo» → `primera_vez.md`.
 - s. 13,5 (CON VOZ, 30-11): hueco negro entre pared y tejado al FINAL del empujón de «la misma pared». El auditor solo fotografiaba la mitad del plano → ahora hace 3 fotos por plano (inicio, mitad, final).
+
+## 80 · Copiar la referencia del cañón curvo (01-12-2026)
+- Hice «mi versión» en lugar de copiarla («eso no se parece nada al vídeo»). Después, objetos demasiado básicos:
+  - el rifle «parece una tubería»;
+  - la manguera era «una línea verde»;
+  - el agujero del casco era «una pegatina»;
+  - los ladrillos, feos;
+  - las animaciones, pobres;
+  - el ametrallador, «más cuadrado que gordo»;
+  - la ametralladora, «súper básica».
+- Regla para siempre: `copiar_referencia.md`. Ficha de cada objeto, modelado con el detalle de la referencia, efectos con física y comparación lado a lado (también medida) antes de enseñar nada.
