@@ -40,14 +40,14 @@ const SHOTS = [
     const L = [Pj('soldado2d', -4.85, 1.5, 'concentrado', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); return out(L); },
   // 2 · 1.3 · el sargento le agarra del cuello: los dos de cuerpo casi entero
   () => { setup(1, 'street', 'calle'); cam(V3(-4.45, 1.25, 6.2), V3(-4.95, 1.1, 1.3), 36);
-    const L = [Pj('soldado2d', -5.4, 1.45, 'sudor', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); L.push(Pj('sargento2d', -4.55, 1.6, 'enfadado', { L: { d: [-430, -160], hand: 'open', out: 'up', front: 1 }, R: { d: [40, 300] } })); return out(L); },
+    const L = [Pj('soldado2d', -5.4, 1.45, 'sudor', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 }); L.push(Pj('sargento2d', -4.55, 1.6, 'enfadado', { L: { d: [-430, -160], hand: 'open', out: 'up', front: 1 }, R: { d: [300, -260], hand: 'fist', out: 'up' } }, { rage: 1, talk: .9 })); return out(L); },
   // 3 · 2.0 · inserto: la ametralladora revienta el muro junto a la esquina; la plaza a la derecha
   () => { setup(2, 'street', 'calle'); cam(V3(1.1, 1.8, -3.4), V3(-1.3, 1.95, -.1), 34); brickBurst(-.9, 2.1, -.32, 16, 11, -1); const C = P3b(-.9, 2.1, -.32);
     return out([], sparks(C, C.s, 12, 4) + hole(C, C.s, 22)); },
   // 4 · 3.0 · más abierto: la escuadra pegada al muro, cajas «FUSILES», la sartén y la pala colgadas
-  () => { setup(3, 'street', 'calle'); cam(V3(-3.9, 1.4, 8.0), V3(-5.3, 1.3, .6), 38);
+  () => { setup(3, 'street', 'calle'); cam(V3(-3.6, 1.4, 8.0), V3(-4.85, 1.3, .6), 38);
     const L = [Pj('soldado2d', -5.7, 1.35, 'dientes', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, flip: true, sc: .74, ang: 4 });
-    L.push(Pj('sargento2d', -4.85, 1.65, 'enfadado', 'jarras'), Pj('soldadoB2d', -6.35, 1.0, 'sorpresa', 'reposo'), Pj('soldadoC2d', -4.05, 1.05, 'preocupado', 'cruzado'), Pj('soldadoB2d', -3.45, .85, 'sudor', 'reposo')); return out(L); },
+    L.push(Pj('soldadoB2d', -6.35, 1.0, 'sorpresa', 'reposo'), Pj('soldadoC2d', -3.4, .95, 'preocupado', 'cruzado'), Pj('soldadoB2d', -2.85, .8, 'sudor', 'reposo'), Pj('sargento2d', -4.45, 1.65, 'enfadado', { R: { d: [500, -560], hand: 'point', front: 1, out: 'down' }, L: { d: [120, -380], hand: 'open', out: 'out' } }, { rage: 1, talk: 1 }, { body: { lean: 5 } })); return out(L); },
   // 5 · 4.7 · primer plano: le engancha el espejito al cañón (la cabeza arriba a la derecha, el espejo abajo a la izquierda)
   () => { setup(4, 'street', 'calle'); cam(V3(-4.6, 1.5, 3.45), V3(-4.68, 1.22, 1.4), 34);
     const L = [Pj('soldado2d', -4.6, 1.45, 'sonrisa', { L: { d: [-150, 160], out: 'down', front: 1 }, R: { d: [-40, 210], out: 'down', front: 1 } }, { look: [-24, 26] })]; (() => { const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.set(-4.48, 1.1, 1.8); r.rotation.y = Math.PI - .5; r.rotation.z = .04; const mi = r.getObjectByName('mirror'); mi.rotation.x = -.9; P3D.front(r); r.updateMatrixWorld(true); const hd = mi.userData.head; hd.lookAt(W.camera.position.clone().add(V3(.25, .1, 0))); })(); return out(L); },

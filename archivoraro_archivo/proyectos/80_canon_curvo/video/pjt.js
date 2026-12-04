@@ -13,7 +13,7 @@ function pjOutline(id, svg) {
 function pjT(o) {
   const id = o.id, f = o.face || 'serio', K = TK, c = o.top; // c = [luz, medio, sombra, borde, brillo, filo]
   let s = `<defs>
-  <radialGradient id="${id}H" cx=".46" cy=".36" r=".66">${((o.rage && f === 'enfadado') ? ['#9a4ad0', '#8436c0', '#7028a8', '#561c86'] : (o.skin || ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'])).map((c, i) => `<stop offset="${[0, .45, .8, 1][i]}" stop-color="${c}"/>`).join('')}</radialGradient>
+  <radialGradient id="${id}H" cx=".46" cy=".36" r=".66">${((o.rage && f === 'enfadado') ? ['#ff8a74', '#f2604c', '#dc4232', '#b02a22'] : (o.skin || ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'])).map((c, i) => `<stop offset="${[0, .45, .8, 1][i]}" stop-color="${c}"/>`).join('')}</radialGradient>
   <radialGradient id="${id}B" cx=".28" cy=".3" r=".95"><stop offset="0" stop-color="${c[0]}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".7" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient>
   <radialGradient id="${id}Hat" cx=".28" cy=".25" r=".95"><stop offset="0" stop-color="${o.hatC[0]}"/><stop offset=".4" stop-color="${o.hatC[1]}"/><stop offset=".75" stop-color="${o.hatC[2]}"/><stop offset="1" stop-color="${o.hatC[3]}"/></radialGradient>
   <linearGradient id="${id}Tri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e8"/><stop offset=".55" stop-color="#f2e9dc"/><stop offset="1" stop-color="#cfc6ba"/></linearGradient>
