@@ -37,26 +37,32 @@ window.ANIM = {
     // v3 (04-12, «parece un PNG quieto»): actuación completa. Entra de lado andando, se asoma a la esquina, tiembla al apuntar,
     // el retroceso lo echa atrás (cabeza y casco con latigazo), se relaja y da un saltito contento.
     const DUR = ANIM_D.disparo, fire = 1.3, dt = t - fire, k = t / DUR, rec = dt > 0 ? Math.exp(-dt * 10) * Math.sin(Math.min(dt * 30, Math.PI)) * .05 : 0, shk = dt > 0 ? Math.exp(-dt * 12) * .015 : 0;
-    cam(V3(1.45 - k * .2 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.7 - k * .6), V3(-.5, 1.12, .0), 34);
-    const wk = clamp(t / .62), xs = -.78 + (.45) * (1 - Math.pow(1 - wk, 2)), D = window.DV || {};
-    const G = (dx = 0, dy = 0) => ({ L: { d: [120 + dx, 330 + dy], out: 'down', front: 1 }, R: { d: [-60 + dx, 360 + dy], out: 'down', front: 1 } });
+    cam(V3(1.4 - k * .2 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.7 - k * .6), V3(-.55, 1.12, .0), 34);
+    const D = window.DV || {}, wk = clamp(t / .62), xs = (D.x0 ?? -.8) + ((D.x1 ?? -.5) - (D.x0 ?? -.8)) * (1 - Math.pow(1 - wk, 2));
+    let aR = [0, 0]; const gL = D.gL || [-110, 330], gR = D.gR || [300, 330], G = (dx = 0, dy = 0) => ({ L: { d: [gL[0] - dx, gL[1] + dy], out: 'down', front: 1 }, R: { d: [gR[0] + dx + aR[0], gR[1] + dy + aR[1]], out: 'down', front: 1 } });
     const P_ = (g, body) => Object.assign(g, { body });
-    const act = [[0, P_(G(), { lean: -3, sq: 0, head: [0, 0, -2] })],
-      [.62, P_(G(10, -10), { lean: 5, sq: .03, head: [22, 10, 6] }), { dur: .35 }],
-      [1.0, P_(G(20, -20), { lean: 7, sq: .06, head: [30, 18, 8] }), { dur: .25, shake: 2.2 }],
-      [fire, P_(G(-70, -30), { lean: -9, sq: -.08, head: [-24, -30, -12] }), { dur: .14 }],
-      [fire + .35, P_(G(0, 0), { lean: 1, sq: .03, head: [8, 4, 3] }), { dur: .4 }],
-      [fire + .85, P_(G(0, -10), { lean: -2, sq: 0, head: [0, -8, -5] }), { dur: .3, jump: 46, jumpT: .38 }]];
+    // cabeza casi quieta (el usuario: «cómo mueve la cabeza es raro»): solo el cuerpo se inclina; la cabeza acompaña unos pocos px
+    const mkAct = () => [[0, P_(G(), { lean: -2, sq: 0, head: [0, 0, 0] })],
+      [.62, P_(G(10, 0), { lean: 3, sq: .02, head: [4, 2, 1] }), { dur: .35 }],
+      [1.0, P_(G(15, 0), { lean: 4, sq: .04, head: [6, 4, 1.5] }), { dur: .25, shake: .8 }],
+      [fire, P_(G(-50, -10), { lean: -4, sq: -.05, head: [-3, -4, -1] }), { dur: .14 }],
+      [fire + .35, P_(G(0, 0), { lean: 1, sq: .02, head: [0, 0, 0] }), { dur: .4 }],
+      [fire + .85, P_(G(0, 0), { lean: -1, sq: 0, head: [0, -4, 0] }), { dur: .3, jump: 40, jumpT: .38 }]];
     const faces = [[0, 'confiado'], [.62, 'concentrado'], [fire, 'sorpresa'], [fire + .3, 'sonrisa'], [fire + .85, 'feliz']];
     const walk = t < .7 ? { ph: t * 10, amp: .55 * (1 - clamp((t - .45) / .25)) } : null;
-    const L = [Pj('soldado2d', xs - rec * .5, .75, 'confiado', null, {}, { act, at: t, faces, walk, life: { seed: 4, look: t < .3 ? [6, 0] : [26, 3] } })];
-    const r = holdRifle({ bend: 1, mirror: 1, flip: D.flip ?? false, sc: .74, ang: 0, yaw: D.yaw ?? 20, roll: D.roll ?? -90 }); r.translateX(-rec);
+    let L, r;
+    // 3 pasadas: la mano delantera se recoloca hasta caer justo bajo el guardamanos del fusil (si no, flota encima o debajo)
+    for (let it = 0; it < 3; it++) { P3D.clearFront(); PJN = 0; window.__PJ2 = [];
+    L = [Pj('soldado2d', xs - rec * .5, .75, 'confiado', null, {}, { act: mkAct(), at: t, faces, walk, life: { seed: 4, look: t < .3 ? [6, 0] : [20, 3], lookAmp: .3 } })];
+    r = holdRifle({ hand: D.hand ?? 'L', bend: D.bend ?? .5, mirror: 1, flip: D.flip ?? false, sc: D.sc ?? .8, ang: D.ang ?? 0, yaw: D.yaw ?? 0, roll: D.roll ?? 0 }); r.translateX((D.tx ?? .24) - rec); r.updateMatrixWorld(true);
+      const e = lastPJ(), sc = e.head[2] / 375, FE = r.localToWorld(V3(D.fe ?? .27, -.02, 0)), Fs = P3b(FE.x, FE.y, FE.z); aR = [aR[0] + (Fs.x - e.handsX[1][0]) / sc, aR[1] + (Fs.y - e.handsX[1][1]) / sc]; if (D.dbg) console.error(JSON.stringify([it, e.hands, [Fs.x, Fs.y], sc, aR])); }
     const mi = r.getObjectByName('mirror'); if (mi && D.mx != null) mi.rotation.x = D.mx;
     r.updateMatrixWorld(true); const elb = r.localToWorld(V3(r.userData.at, .03, 0)), EB = P3b(elb.x, elb.y, elb.z);
     // la esquina del muro (x = 0,01, cara en z = −0,3): todo lo que el fusil tenga más allá queda escondido detrás de ella
     const A = P3b(.01, 3.4, -.3), B = P3b(.01, -.3, -.3), xa = A.x + (B.x - A.x) * (0 - A.y) / (B.y - A.y), xb = A.x + (B.x - A.x) * (1920 - A.y) / (B.y - A.y);
-    document.getElementById('gl2').style.clipPath = `polygon(0px 0px, ${xa.toFixed(0)}px 0px, ${xb.toFixed(0)}px 1920px, 0px 1920px)`;
-    const ex = xa + (xb - xa) * EB.y / 1920, S = { x: ex + 40 * EB.s, y: EB.y - 10 * EB.s, s: EB.s * 1.7 };
+    if (D.clip) document.getElementById('gl2').style.clipPath = `polygon(0px 0px, ${xa.toFixed(0)}px 0px, ${xb.toFixed(0)}px 1920px, 0px 1920px)`;
+    const TP = r.localToWorld(r.userData.tip.clone()), TS = P3b(TP.x, TP.y, TP.z), S = { x: TS.x, y: TS.y, s: EB.s * 1.5 };
+    if (dt > 0 && dt < .12) flash3(TP, dt / .12, .22);
     let fx = '';
     if (dt > 0) { for (let n = 0; n < 3; n++) { const q = clamp((dt - n * .08) / 1.0); if (q <= 0) continue; const s = S.s * (1 + q * 1.6), y0 = S.y - q * 260 * S.s, x0 = S.x + Math.sin(q * 5 + n) * 30 * S.s + n * 22 * S.s;
         fx += `<path d="M${x0.toFixed(0)},${y0.toFixed(0)} c${(-40 * s).toFixed(0)},${(-30 * s).toFixed(0)} ${(30 * s).toFixed(0)},${(-80 * s).toFixed(0)} ${(-6 * s).toFixed(0)},${(-120 * s).toFixed(0)} c${(-30 * s).toFixed(0)},${(-32 * s).toFixed(0)} ${(24 * s).toFixed(0)},${(-70 * s).toFixed(0)} ${(4 * s).toFixed(0)},${(-100 * s).toFixed(0)}" stroke="#d8d6d2" stroke-width="${(34 * s * (1 - q * .4)).toFixed(1)}" fill="none" stroke-linecap="round" opacity="${(.9 * (1 - q)).toFixed(2)}"/>`; }

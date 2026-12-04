@@ -61,8 +61,12 @@ function pj(fn, F, face, h = 1.75, op = {}) { const a = W.proj(F), b = W.proj(V3
     const lh = o.head || [0, 0, 0]; o.head = [lh[0] * .3 + A.head[0], lh[1] * .3 + A.head[1], lh[2] * .3 + A.head[2]]; delete o.armA; }
   { const isCow = fn === 'vaca2d', up = !isCow, mir = x => op.flip ? 1190 - x : x, hc = isCow ? scr(F, h, 595, 900, false) : scr(F, h, mir(590), 775 + (o.head ? o.head[1] : 0));
     const hands = o.arms ? ['L', 'R'].filter(k => o.arms[k]).map(k => { const q = scr(F, h, mir(o.arms[k].h[0]), o.arms[k].h[1] - (o.jump || 0)); return [Math.round(q.x), Math.round(q.y - (o.jump || 0) * q.s)]; }) : [];
+    // handsX: la mano donde de verdad se dibuja (con inclinación, aplastamiento, respiración, salto y paso), para agarrar objetos 3D sin que floten
+    const handsX = o.arms && !isCow ? ['L', 'R'].filter(k => o.arms[k]).map(k => { const W8 = o.walk, wa = W8 ? (W8.amp ?? 1) : 0, wph = W8 ? W8.ph : 0, BOBx = -wa * 26 * Math.abs(Math.sin(wph)), SW = wa * 2.2 * Math.sin(wph);
+      let x = o.arms[k].h[0], y = o.arms[k].h[1]; y = 2000 + (y - 2000) * (1 + (o.breath || 0)); const an = (SW + (o.lean || 0)) * Math.PI / 180, dx = x - 595, dy = y - 2000; x = 595 + dx * Math.cos(an) - dy * Math.sin(an); y = 2000 + dx * Math.sin(an) + dy * Math.cos(an);
+      y += -(o.legX ?? (window.PJ_LEG ?? 380)) + BOBx; const SQ = o.squash || 0; x = 595 + (x - 595) * (1 + SQ * .6); y = 2100 + (y - 2100) * (1 - SQ) - (o.jump || 0); const q = scr(F, h, mir(x), y, false); return [Math.round(q.x), Math.round(q.y)]; }) : null;
     const hw = (isCow ? (o.q34 ? 640 : 470) : 330) * s, hy = Math.round(hc.y - (o.jump || 0) * hc.s), hr = Math.round((isCow ? 330 : 375) * hc.s);
-    (window.__PJ2 = window.__PJ2 || []).push({ fn, head: [Math.round(hc.x), hy, hr], hands, crowd: !!op.crowd, bg: !!op.bg, parcial: !!op.parcial, d: +a.d.toFixed(2), box: [Math.round(a.x - hw), hy - hr, Math.round(a.x + hw), Math.round(a.y)] }); }
+    (window.__PJ2 = window.__PJ2 || []).push({ fn, head: [Math.round(hc.x), hy, hr], hands, handsX, crowd: !!op.crowd, bg: !!op.bg, parcial: !!op.parcial, d: +a.d.toFixed(2), box: [Math.round(a.x - hw), hy - hr, Math.round(a.x + hw), Math.round(a.y)] }); }
   const svg = window[fn](o), fl = op.flip ? 'translate(1190,0) scale(-1,1)' : '';
   const [rc, rs, ra, bc, ba] = RIM[MOOD] || RIM.establo, k = 1 / s, dx = (rs * 11 * k * .9).toFixed(1), dy = (-6 * k * .9).toFixed(1);
   return [F, `<defs><filter id="rf${CUR}${i}" x="${o.q34 ? -75 : -15}%" y="-15%" width="${o.q34 ? 250 : 130}%" height="130%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="${TINT[MOOD] || TINT.establo}" result="t"/>

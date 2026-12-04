@@ -177,3 +177,6 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 ## 80 · «Parece un PNG quieto» (04-12-2026)
 - Una animación corta con el personaje con brazos fijos y solo `life` (respiración y mirada leves) parece una pegatina. Usa siempre una pista `op.act` (ACT.play) con `op.at = t`, más `faces`, `walk` y `life.look`: entrada andando, anticipación (inclinarse y aplastarse), temblor al apuntar (`shake`), latigazo en el golpe (lean −9 y cabeza hacia atrás, con dur .14), asentamiento y saltito (`jump`).
 - El contorno «tembloroso» (`WOBBLE` 11, desplazamiento a 8 fps) queda raro en vídeo aunque guste en una foto: dejarlo en 4.
+- (04-12, 2.ª vuelta) «El rifle no parece un rifle ni está doblado»: el fusil se veía desde arriba (roll −90) y la curva quedaba de canto o tapada por la esquina. El fusil curvo se enseña SIEMPRE de lado (roll 0, yaw 0), entero en el plano, con la curva hacia abajo (bend .5 = 45°) y el espejo arriba; nada de esconder la curva tras el muro.
+- «Cómo mueve la cabeza es raro»: la cabeza casi quieta (head ≤ 6 px, giro ≤ 2°); la actuación va en el cuerpo (lean ≤ 4–6, squash, saltito).
+- La mano que sujeta un objeto 3D se coloca con `handsX` (sc_head: posición real con inclinación, aplastamiento, paso y salto) en 3 pasadas, para que agarre el guardamanos y no flote.
