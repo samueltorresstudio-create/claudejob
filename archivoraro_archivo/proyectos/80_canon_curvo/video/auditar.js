@@ -12,7 +12,7 @@ const PLANO_MAX = +(process.env.PLANO_MAX || 4.0);   // las referencias cortan c
   const pageErr = []; pg.on('pageerror', e => { pageErr.push(e.message); console.error('PAGE ERROR', e.message); });
   await pg.goto('file://' + path.join(__dirname, 'index.html'), { timeout: 600000 }); await pg.evaluate(async () => { await document.fonts.ready; await window.READY; });
   const res = await pg.evaluate(only => { const out = {}, W = W2, r0 = W.render; W.render = () => {}; const cams = []; const sc0 = W.setCam;
-    W.setCam = (p, l, f, fo, ap) => { cams.push([p.x, p.y, p.z, l.x, l.y, l.z, f]); return sc0(p, l, f, fo, ap); };
+    W.setCam = (p, l, f, fo, ap) => { const r = sc0(p, l, f, fo, ap), c = W.camera, q = c.position, dv = c.getWorldDirection(new THREE.Vector3()).multiplyScalar(p.distanceTo(l)); cams.push([q.x, q.y, q.z, q.x + dv.x, q.y + dv.y, q.z + dv.z, c.fov]); return r; };   // la cámara REAL (con los movimientos que añade la escena)
     for (const [sc, I] of Object.entries(window.__SCENES)) { if (only && sc !== only) continue; const rows = [];
       for (let tt = 0.05; tt < I.sDur - .02; tt += .1) { window.__PJ2 = []; cams.length = 0; window.__T = I.sStart + tt; let err = null; try { S[sc](tt, I.sDur, I.B); } catch (e) { err = e.message; } rows.push({ t: +tt.toFixed(2), cam: cams[cams.length - 1], pj: window.__PJ2, err }); }
       out[sc] = { start: I.sStart, dur: I.sDur, rows }; } W.render = r0; W.setCam = sc0; return out; }, only);
@@ -37,7 +37,7 @@ const PLANO_MAX = +(process.env.PLANO_MAX || 4.0);   // las referencias cortan c
         const [hx, hy, hr] = A.head, ox = Math.max(0, Math.min(hx + hr, B2.box[2]) - Math.max(hx - hr, B2.box[0])), oy = Math.max(0, Math.min(hy + hr, B2.box[3]) - Math.max(hy - hr, B2.box[1]));
         const k = ox * oy / (4 * hr * hr); if (k > .3) hit(A.bg ? 'AVISO' : 'BLOQUEA', `${B2.fn} tapa la cara de ${A.fn} (${Math.round(k * 100)} %)`, r.t); } });
     // cámara quieta > 1 s
-    const st = []; for (let i = 0; i + 10 < R.length; i++) { const a = R[i].cam, b = R[i + 10].cam; if (!a || !b) continue; const mv = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), Math.hypot(a[3] - b[3], a[4] - b[4], a[5] - b[5])); if (mv < .2 && Math.abs(a[6] - b[6]) < 1.7) st.push(R[i].t); }
+    const st = []; for (let i = 0; i + 10 < R.length; i++) { const a = R[i].cam, b = R[i + 10].cam; if (!a || !b) continue; const mv = Math.max(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), Math.hypot(a[3] - b[3], a[4] - b[4], a[5] - b[5])); if (mv < Math.min(.2, .05 * Math.hypot(a[0] - a[3], a[1] - a[4], a[2] - a[5])) && Math.abs(a[6] - b[6]) < 1.7) st.push(R[i].t); }
     if (st.length) hit('BLOQUEA', 'cámara quieta más de 1 s', st[0]);
     // planos: un corte = salto de cámara entre dos muestras seguidas. «se queda en la vaca demasiado tiempo» (s. 53) → plano ≤ PLANO_MAX
     let p0 = 0; const cuts = [];

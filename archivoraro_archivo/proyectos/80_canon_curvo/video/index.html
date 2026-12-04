@@ -4,17 +4,18 @@
 <body><div id="stage">
 <canvas id="gl" width="1080" height="1920"></canvas>
 <svg id="fx" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<canvas id="gl2" width="1080" height="1920"></canvas>
 </div>
 <svg id="cap" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
 <script src="three_post.js"></script>
 <script src="util3d.js"></script>
-<script src="glb_SITIO.js"></script>
-<script src="world_SITIO.js"></script>
-<script src="tendero2d.js"></script><script src="pjt.js"></script><script src="models.js"></script><script src="models_PROYECTO.js"></script>
-<script src="followcam.js"></script><script src="life.js"></script><script src="acting.js"></script>
-<script src="voice.js"></script>
+<script src="glb80.js"></script>
+<script src="world80.js"></script><script src="props3d.js"></script><script src="rifle3d.js"></script><script src="mg3d.js"></script>
+<script src="tendero2d.js"></script><script src="pjt.js"></script><script src="models.js"></script>
+<script src="followcam.js"></script><script src="life.js"></script><script src="acting.js"></script><script src="models80.js"></script>
+<script src="voice80.js"></script>
 <script>
 const _load = s => new Promise((ok, ko) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = ko; document.body.appendChild(e); });
-window.READY = W2.READY_W.then(() => _load('sc.js')).then(() => _load('core3d.js'));
+window.READY = W2.READY_W.then(() => _load('sc_head.js')).then(() => _load('bocetos80.js')).then(() => _load("anim80.js")).then(() => _load("sc80.js")).then(() => _load("core3d.js"));
 </script>
 </body></html>

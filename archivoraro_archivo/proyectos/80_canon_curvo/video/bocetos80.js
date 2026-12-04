@@ -32,7 +32,7 @@ function mirrorShot(o) {
     <path d="M${(cx - 300 * k).toFixed(0)},${(cy + 500 * k).toFixed(0)} L${(cx + 120 * k).toFixed(0)},${(cy - 560 * k).toFixed(0)} L${(cx + 260 * k).toFixed(0)},${(cy - 560 * k).toFixed(0)} L${(cx - 160 * k).toFixed(0)},${(cy + 500 * k).toFixed(0)}Z" fill="#ffffff" opacity=".13"/></g>`;
 }
 const P3b = (x, y, z) => { const a = W.proj(V3(x, y, z)); return { x: a.x, y: a.y, s: a.ppm / 900, ok: a.ok }; };
-const Pj = (fn, x, z, face, act, o = {}, op = {}, y = 0) => pj(fn, V3(x, y, z), face, fn === 'ametrallador2d' ? 1.7 : 1.75, Object.assign({ act: act ? [[0, act]] : null, at: 1, o, life: { seed: x * 7 + z } }, op));
+const Pj = (fn, x, z, face, act, o = {}, op = {}, y = 0) => pj(fn, V3(x, y, z), face, fn === 'ametrallador2d' ? 1.7 : 1.75, Object.assign({ act: act ? [[0, act]] : null, at: 1, o, life: Object.assign({ seed: x * 7 + z }, (window.LIFEX || {})[fn]) }, op));
 // personaje tumbado en el suelo (abatido, como en la referencia): se gira el dibujo alrededor de los pies
 const tumbado = (fn, x, z, ang = -82, o = {}) => { const r = pj(fn, V3(x, 0, z), 'platos', 1.75, { o: Object.assign({ hat: null }, o), life: false, at: 1 }); const F = W.proj(V3(x, 0, z)); return [r[0], `<g transform="rotate(${ang},${F.x.toFixed(0)},${F.y.toFixed(0)})">${r[1]}</g>`]; };
 const cascoSuelo = (x, z, hole, rot = 0) => { const P = P3b(x, .12, z); return `<g transform="translate(${P.x.toFixed(0)},${P.y.toFixed(0)}) rotate(${rot}) scale(${(P.s * .95).toFixed(3)}) translate(0,560)">${cascoPalo(hole).replace(/<path d="M0,0 L0,-520"[^>]*\/>/g, '')}</g>`; };

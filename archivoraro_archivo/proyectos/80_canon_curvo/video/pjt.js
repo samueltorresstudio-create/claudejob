@@ -101,7 +101,7 @@ function faceBig(f, o, id) {
   // [párpado superior 0..1, párpado inclinado (ceño), radio, pupila, cejas]
   const E = { serio: [.18, 0, 67, 34, 'flat'], concentrado: [.5, 0, 66, 33, 'flat'], confiado: [.48, 0, 66, 33, 'raise'], aburrido: [.58, 0, 66, 33, 'flat'], picaro: [.45, 0, 66, 33, 'raise'],
     feliz: [0, 0, 69, 34, 'up'], sonrisa: [0, 0, 70, 35, 'up'], risa: [0, 0, 72, 36, 'up'], lagrimas: [0, 0, 70, 35, 'up'], dientes: [0, 0, 72, 36, 'up'], sorpresa: [0, 0, 75, 37, 'high'], platos: [0, 0, 78, 39, 'high'], sorpresaBoca: [0, 0, 75, 37, 'high'],
-    enfadado: [.16, .55, 69, 34, 'angry'], preocupado: [.05, -.3, 69, 34, 'worry'], sudor: [.04, -.3, 70, 35, 'worry'], tristeza: [.2, -.5, 67, 34, 'worry'], duda: [.25, 0, 67, 34, 'one'], guino: [0, 0, 69, 34, 'raise'] }[F0] || [.18, 0, 67, 34, 'flat'];
+    enfadado: [.16, .55, 69, 34, 'angry'], preocupado: [.05, -.3, 69, 34, 'worry'], sudor: [.04, -.3, 70, 35, 'worry'], tristeza: [.2, -.5, 67, 34, 'worry'], duda: [.25, 0, 67, 34, 'one'], guino: [0, 0, 69, 34, 'raise'], ko: [0, 0, 67, 34, 'none'] }[F0] || [.18, 0, 67, 34, 'flat'];
   // FACE_V (04-12, «muy infantil»): 'B' ojos más pequeños y trazo fino; 'C' ojos de punto negro (como el soldado de la ref. al disparar)
   const FV = window.FACE_V || 'A', A2 = FV === 'A2', EK = FV === 'B' ? .74 : FV === 'C' ? .5 : A2 ? .9 : 1, LW = FV === 'A' ? 1 : A2 ? .85 : .72;
   const [lid0, tilt, R0, PR0, bw] = E, R = R0 * EK, PR = FV === 'B' ? R * .52 : A2 ? R * .47 : PR0 * EK, lid = blk ? 1 : (lid0 < .08 ? 0 : lid0);
@@ -112,6 +112,7 @@ function faceBig(f, o, id) {
     const ly0 = yT - ti, ly1 = yT + ti, xi = side < 0 ? cx + R : cx - R, xo = side < 0 ? cx - R : cx + R;
     const sd0 = [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0), BO = Math.floor((window.__T || 0) * 8), sz = 1 + side * .05 * (sd0 % 2 ? 1 : -1), Rr = R * sz;
     const RX = Rr * (/^(sorpresa|platos|sorpresaBoca)$/.test(F0) ? .88 : .96), ppx = cx + px * (RX - PR - 8), ppy = EY + py * (R - PR - 8);
+    if (F0 === 'ko') { const r = R * .62; return `<path d="M${cx - r},${EY - r} L${cx + r},${EY + r} M${cx + r},${EY - r} L${cx - r},${EY + r}" stroke="${K}" stroke-width="20" stroke-linecap="round"/>`; }   // ojos en X (abatido, como la ref.)
     if (F0 === 'enfadado') { const d = -side; return `<path d="M${cx - d * 50},${EY - 16} L${cx + d * 34},${EY + 16} L${cx - d * 50},${EY + 48}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + `<path d="M${cx + d * 52},${EY - 30} L${cx - d * 66},${EY - 74}" stroke="${BR}" stroke-width="32" stroke-linecap="round"/>`; }
     let e = `<defs><clipPath id="${cid}"><path d="M${cx - R - 30},${EY + R + 30} L${cx - R - 30},${side < 0 ? (lidV ? ly1 : EY - R - 30) : (lidV ? ly0 : EY - R - 30)} L${cx + R + 30},${side < 0 ? (lidV ? ly0 : EY - R - 30) : (lidV ? ly1 : EY - R - 30)} L${cx + R + 30},${EY + R + 30}Z"/></clipPath></defs>`;
     e += `<g clip-path="url(#${cid})">${(() => { const sE = sd0 + side * 3.1 + BO * 7.7, dE = wobP(cx, EY, RX, Rr, sE, .05), dP = wobP(ppx, ppy, PR * 1.02, PR * .96, sE + 2, .07, 9);
