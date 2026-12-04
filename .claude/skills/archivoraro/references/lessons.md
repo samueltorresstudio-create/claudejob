@@ -173,3 +173,7 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - el fusil va a la cadera y el codo del cañón queda justo en el borde del muro;
   - lo que pasa de la esquina se esconde con `clip-path` sobre la capa delantera (`#gl2`), con la línea de la esquina proyectada;
   - al disparar: retroceso, sacudida de cámara, bocanada con contorno y humo gris rizado que sube por detrás de la esquina; él sonríe.
+
+## 80 · «Parece un PNG quieto» (04-12-2026)
+- Una animación corta con el personaje con brazos fijos y solo `life` (respiración y mirada leves) parece una pegatina. Usa siempre una pista `op.act` (ACT.play) con `op.at = t`, más `faces`, `walk` y `life.look`: entrada andando, anticipación (inclinarse y aplastarse), temblor al apuntar (`shake`), latigazo en el golpe (lean −9 y cabeza hacia atrás, con dur .14), asentamiento y saltito (`jump`).
+- El contorno «tembloroso» (`WOBBLE` 11, desplazamiento a 8 fps) queda raro en vídeo aunque guste en una foto: dejarlo en 4.

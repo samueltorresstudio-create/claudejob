@@ -19,7 +19,7 @@ const wisp = (P, s, t, n = 2) => [...Array(n)].map((_, i) => { const ph = (t * .
 const spark2d = (P, k, s, n = 12, seed = 3) => { if (k <= 0 || k >= 1) return ''; return [...Array(n)].map((_, i) => { const a = hs(i, seed) * 6.283, r0 = 20 * s + EO(k) * (60 + hs(i, seed + 1) * 160) * s, r1 = r0 + (40 + hs(i, seed + 2) * 50) * s * (1 - k);
   return `<path d="M${(P.x + Math.cos(a) * r0).toFixed(0)},${(P.y + Math.sin(a) * r0).toFixed(0)} L${(P.x + Math.cos(a) * r1).toFixed(0)},${(P.y + Math.sin(a) * r1).toFixed(0)}" stroke="${i % 3 ? '#ffe27a' : '#ffffff'}" stroke-width="${(7 * s).toFixed(1)}" stroke-linecap="round" opacity="${(1 - k).toFixed(2)}"/>`; }).join(''); };
 const streak = (P, k, s) => k > 0 && k < 1 ? `<ellipse cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" rx="${(420 * s * (1 - k * .5)).toFixed(0)}" ry="${(10 * s).toFixed(1)}" fill="#fff6c8" opacity="${(1 - k).toFixed(2)}"/><circle cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" r="${(60 * s * (1 + k)).toFixed(0)}" fill="#ffd040" opacity="${(.8 * (1 - k)).toFixed(2)}"/>` : '';
-window.ANIM_D = { palo: 2.2, disparo: 1.8, impacto: 2.0 };
+window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 2.0 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
@@ -34,11 +34,22 @@ window.ANIM = {
   // el disparo (copia de la ref. 80–81): junto a la esquina, fusil a la cadera, el cañón doblado se mete por detrás del borde del muro;
   // aprieta el gatillo → retroceso, sacudida y humo gris rizado que sube por detrás de la esquina; él sonríe
   disparo: t => { CUR = 'ad'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calle');
-    const k = t / 1.8, fire = .8, dt = t - fire, rec = dt > 0 ? Math.exp(-dt * 10) * Math.sin(Math.min(dt * 30, Math.PI)) * .05 : 0, shk = dt > 0 ? Math.exp(-dt * 12) * .015 : 0;
-    // mismo encuadre que el plano 14 (la esquina a la derecha, la plaza asomando), acercándose despacio
-    cam(V3(1.45 - k * .15 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.6 - k * .5), V3(-.5, 1.12, .0), 34);
-    const face = dt < -.25 ? 'confiado' : dt < .05 ? 'concentrado' : 'sonrisa', D = window.DV || {};
-    const L = [Pj('soldado2d', -.33 - rec * .5, .75, face, { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } }, {}, { life: { seed: 4 } })];
+    // v3 (04-12, «parece un PNG quieto»): actuación completa. Entra de lado andando, se asoma a la esquina, tiembla al apuntar,
+    // el retroceso lo echa atrás (cabeza y casco con latigazo), se relaja y da un saltito contento.
+    const DUR = ANIM_D.disparo, fire = 1.3, dt = t - fire, k = t / DUR, rec = dt > 0 ? Math.exp(-dt * 10) * Math.sin(Math.min(dt * 30, Math.PI)) * .05 : 0, shk = dt > 0 ? Math.exp(-dt * 12) * .015 : 0;
+    cam(V3(1.45 - k * .2 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.7 - k * .6), V3(-.5, 1.12, .0), 34);
+    const wk = clamp(t / .62), xs = -.78 + (.45) * (1 - Math.pow(1 - wk, 2)), D = window.DV || {};
+    const G = (dx = 0, dy = 0) => ({ L: { d: [120 + dx, 330 + dy], out: 'down', front: 1 }, R: { d: [-60 + dx, 360 + dy], out: 'down', front: 1 } });
+    const P_ = (g, body) => Object.assign(g, { body });
+    const act = [[0, P_(G(), { lean: -3, sq: 0, head: [0, 0, -2] })],
+      [.62, P_(G(10, -10), { lean: 5, sq: .03, head: [22, 10, 6] }), { dur: .35 }],
+      [1.0, P_(G(20, -20), { lean: 7, sq: .06, head: [30, 18, 8] }), { dur: .25, shake: 2.2 }],
+      [fire, P_(G(-70, -30), { lean: -9, sq: -.08, head: [-24, -30, -12] }), { dur: .14 }],
+      [fire + .35, P_(G(0, 0), { lean: 1, sq: .03, head: [8, 4, 3] }), { dur: .4 }],
+      [fire + .85, P_(G(0, -10), { lean: -2, sq: 0, head: [0, -8, -5] }), { dur: .3, jump: 46, jumpT: .38 }]];
+    const faces = [[0, 'confiado'], [.62, 'concentrado'], [fire, 'sorpresa'], [fire + .3, 'sonrisa'], [fire + .85, 'feliz']];
+    const walk = t < .7 ? { ph: t * 10, amp: .55 * (1 - clamp((t - .45) / .25)) } : null;
+    const L = [Pj('soldado2d', xs - rec * .5, .75, 'confiado', null, {}, { act, at: t, faces, walk, life: { seed: 4, look: t < .3 ? [6, 0] : [26, 3] } })];
     const r = holdRifle({ bend: 1, mirror: 1, flip: D.flip ?? false, sc: .74, ang: 0, yaw: D.yaw ?? 20, roll: D.roll ?? -90 }); r.translateX(-rec);
     const mi = r.getObjectByName('mirror'); if (mi && D.mx != null) mi.rotation.x = D.mx;
     r.updateMatrixWorld(true); const elb = r.localToWorld(V3(r.userData.at, .03, 0)), EB = P3b(elb.x, elb.y, elb.z);
