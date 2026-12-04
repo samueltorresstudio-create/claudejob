@@ -5,7 +5,7 @@ window.CFG = { capY: 1365, capSize: 92, transDefault: 'cut', flash: false, blurC
 // diálogos (segundos absolutos de la voz): el sargento grita en p04–p05; el soldado contesta en p08 y p11
 const TALK_SAR = [[6.88, 8.85], [9.16, 11.62]], TALK_SOL1 = [[17.74, 18.95]], TALK_SOL2 = [[27.44, 28.72]];
 const SOLR = { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } };
-const GRAB = { L: { d: [-430, -160], hand: 'open', out: 'up', front: 1 }, R: { d: [300, -260], hand: 'fist', out: 'up' } };
+const GRAB = { L: { d: [-700, -110], hand: 'open', out: 'up', front: 1 }, R: { d: [300, -260], hand: 'fist', out: 'up' } };
 // ---------- cámara en movimiento: sobre el encuadre del boceto (que queda en la mitad del plano) se acerca, gira, sube y se desplaza ----------
 { const _s = W2.setCam.bind(W2); W2.setCam = (p, l, f, fo, ap) => { const C = window.CAMX;
   if (C) { const u = C.k - .5, d = p.clone().sub(l), a = (C.orbit || 0) * u, c = Math.cos(a), s = Math.sin(a);

@@ -203,4 +203,5 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Caras copiadas de la referencia: ojos y contorno a mano alzada con temblor, cabeza blanca, enfado en «> <» y bigote plano. Ver `lessons.md`.
   - También: fusil cel con espejo, ametralladora nueva (`mg3d.js`), casco con dos agujeros, ametrallador sentado tras los sacos y manguera doblada.
   - Estándar de producción obligatorio en `references/estandar.md`.
-  - Guion v3 (04-12-2026): traducción FIEL de la voz de la referencia, pedida por el usuario (la v2 propia queda descartada). Falta el MP3 → animación, sonido y render (en la nube: su app de Windows no tiene Remote Control).
+  - Guion v3 (04-12-2026): traducción FIEL de la voz de la referencia, pedida por el usuario (la v2 propia queda descartada).
+  - MP3 del usuario recibido (`video/voz80.mp3`, 83,2 s). `sc80.js` tiene 34 planos cortados en las pausas de la voz, copiados plano a plano de la referencia tras su queja («cada movimiento y escena igual»). Auditor a 0 BLOQUEA, sonido en `audio.py` y render en la nube (su app de Windows no tiene Remote Control). Si quiere renderizar en su PC: `video/RENDER_LOCAL.md` y `render_con_voz.bat`.

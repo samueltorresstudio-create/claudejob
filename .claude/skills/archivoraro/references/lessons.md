@@ -214,3 +214,9 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 ## Guion de una referencia (80, 04-12-2026)
 - El usuario preguntó «¿has copiado el guion del otro vídeo?» y lo tomé como queja: reescribí un guion propio. Lo que quería era justo eso: **el mismo guion de su vídeo de referencia, traducido al español**. Si pide copiar una referencia, se copia también el TEXTO (traducción fiel). Ante una frase ambigua, pregunta antes de rehacer.
 - Para sacar el texto de la referencia: faster-whisper `medium` (pásale el audio como array de `soundfile`, porque con la ruta da error con av). Ojo con los bucles: la última frase cortada es el principio de la primera.
+- «Los militares que han disparado están fatal; tiene que ser igual que en el vídeo, cada movimiento y cada escena» (04-12):
+  - Si hay referencia, haz primero la lista de planos de la referencia (segundo → qué se ve, quién se mueve y cómo) y copia cada plano: encuadre, acción y orden.
+  - Un muñeco 2D que cae NO se gira en la pantalla sin más (quedaba flotando, con las piernas como palillos). Se tumba en el PLANO DEL SUELO: `layPj(r, F, k, dx, dz)` en `sc80.js` proyecta la dirección de la caída con la cámara y aplica el escorzo.
+  - Los abatidos llevan ojos en X (cara `ko` en `pjt.js`), sin casco, y el casco al lado. Así son en la referencia.
+  - El polvo de los impactos son manchas blandas difuminadas (`dustB`), no círculos con borde (se veían como pompas grises).
+  - Al reescribir bloques de escenas con un script, comprueba que no se borren funciones auxiliares que vivían entre dos escenas (se perdieron `gunner`, `nestProps`, `steamFx` y `mgWisp`). Haz `node --check` y luego un render de prueba, no solo el check.

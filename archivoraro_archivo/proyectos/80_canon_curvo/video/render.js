@@ -44,7 +44,7 @@ async function openPage(browser) {
       while (true) {
         let i; if (LIST) { if (li >= LIST.length) break; i = LIST[li++]; } else { i = next++; if (i >= R1) break; }
         await page.evaluate(t => window.render(t), i / FPS);
-        await page.screenshot({ timeout: 300000, path: path.join(out, `f${String(i).padStart(5, '0')}.png`) });
+        if (process.env.JPG) await page.screenshot({ timeout: 300000, type: 'jpeg', quality: 95, path: path.join(out, `f${String(i).padStart(5, '0')}.jpg`) }); else await page.screenshot({ timeout: 300000, path: path.join(out, `f${String(i).padStart(5, '0')}.png`) });
         if (++done % 100 === 0) console.log(`${done}/${N}`);
       }
     }));
