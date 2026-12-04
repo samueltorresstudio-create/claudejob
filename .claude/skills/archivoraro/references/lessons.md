@@ -154,3 +154,9 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - El bigote del sargento es plano, ancho y GRUESO, no el de morsa rizado.
 - Ningún casco tapa las cejas ni la parte de arriba de los ojos: si las tapa, se sube el casco de ese personaje.
 - La cara de enfado es roja (`rage`), no morada.
+- Ojos de la referencia = trazo a mano alzada, nunca círculos perfectos:
+  - contorno irregular de baja frecuencia (`wobP`) con grosor variable;
+  - un ojo algo más grande que el otro;
+  - pupila irregular, la mitad del ojo, sin brillo;
+  - el trazo «tiembla» 8 veces por segundo (boil) para que tenga vida propia.
+- Cabeza blanca y lisa y sin luz de borde (RIM/TINT a cero en el 80): el halo gris claro parecía un fallo.

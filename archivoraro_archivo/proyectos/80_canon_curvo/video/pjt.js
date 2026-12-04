@@ -85,6 +85,14 @@ function pjT(o) {
 // cara con el mismo dibujo que el tendero: cejas en bloque, ojos de párpado + media pupila; boca rellena con contorno si no hay bigote
 // ---------- CARA GRANDE (estilo de la referencia del 80): ojos blancos enormes casi pegados con pupila negra grande que mira,
 // cejas cortas gruesas y bocas anchas: sonrisa en media luna negra, risa con rejilla de dientes, grito con lengua ----------
+// trazo a mano alzada (referencia: ojos irregulares, «con vida propia»): contorno que tiembla 8 veces por segundo
+function wobP(cx, cy, rx, ry, seed, amp = .045, n = 12) {
+  const h = k => { const x = Math.sin(seed * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }, P = [];
+  const f1 = h(1) * 6.3, f2 = h(2) * 6.3, f3 = h(3) * 6.3; n = 16; for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, f = 1 + amp * (Math.sin(2 * a + f1) * .55 + Math.sin(3 * a + f2) * .35 + Math.sin(a + f3) * .25); P.push([cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]); }
+  let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`; }
+  return d + 'Z'; }
 function faceBig(f, o, id) {
   // CARA GRANDE v1 (la que eligió el usuario el 01-12-2026): ojos blancos enormes redondos con pupila negra grande que mira y brillo,
   // cejas cortas gruesas y bocas anchas: sonrisa en media luna negra, risa con rejilla de dientes, grito con lengua
@@ -94,16 +102,18 @@ function faceBig(f, o, id) {
   const E = { serio: [.18, 0, 67, 34, 'flat'], concentrado: [.5, 0, 66, 33, 'flat'], confiado: [.48, 0, 66, 33, 'raise'], aburrido: [.58, 0, 66, 33, 'flat'], picaro: [.45, 0, 66, 33, 'raise'],
     feliz: [0, 0, 69, 34, 'up'], sonrisa: [0, 0, 70, 35, 'up'], risa: [0, 0, 72, 36, 'up'], lagrimas: [0, 0, 70, 35, 'up'], dientes: [0, 0, 72, 36, 'up'], sorpresa: [0, 0, 75, 37, 'high'], platos: [0, 0, 78, 39, 'high'], sorpresaBoca: [0, 0, 75, 37, 'high'],
     enfadado: [.16, .55, 69, 34, 'angry'], preocupado: [.05, -.3, 69, 34, 'worry'], sudor: [.04, -.3, 70, 35, 'worry'], tristeza: [.2, -.5, 67, 34, 'worry'], duda: [.25, 0, 67, 34, 'one'], guino: [0, 0, 69, 34, 'raise'] }[F0] || [.18, 0, 67, 34, 'flat'];
-  const [lid0, tilt, R, PR, bw] = E, lid = blk ? 1 : lid0;
+  const [lid0, tilt, R, PR, bw] = E, lid = blk ? 1 : (lid0 < .08 ? 0 : lid0);
   const px = Math.max(-1, Math.min(1, lk[0] / 26)), py = Math.max(-1, Math.min(1, lk[1] / 26 + .18));
   const eye = (cx, side, closed, lidV) => {
     if (closed) return `<path d="M${cx - R + 8},${EY + 6} Q${cx},${EY + (F0 === 'guino' ? -40 : 18)} ${cx + R - 8},${EY + 6}" stroke="${K}" stroke-width="20" fill="none" stroke-linecap="round"/>`;
     const cid = `${id}E${side < 0 ? 'l' : 'r'}`, yT = EY - R + 2 * R * lidV, ti = tilt * 46 * side * -1;
     const ly0 = yT - ti, ly1 = yT + ti, xi = side < 0 ? cx + R : cx - R, xo = side < 0 ? cx - R : cx + R;
-    const RX = R * (/^(sorpresa|platos|sorpresaBoca)$/.test(F0) ? .88 : 1), ppx = cx + px * (RX - PR - 8), ppy = EY + py * (R - PR - 8);
+    const sd0 = [...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0), BO = Math.floor((window.__T || 0) * 8), sz = 1 + side * .05 * (sd0 % 2 ? 1 : -1), Rr = R * sz;
+    const RX = Rr * (/^(sorpresa|platos|sorpresaBoca)$/.test(F0) ? .88 : .96), ppx = cx + px * (RX - PR - 8), ppy = EY + py * (R - PR - 8);
     if (F0 === 'enfadado') { const d = -side; return `<path d="M${cx - d * 50},${EY - 16} L${cx + d * 34},${EY + 16} L${cx - d * 50},${EY + 48}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + `<path d="M${cx + d * 52},${EY - 30} L${cx - d * 66},${EY - 74}" stroke="${BR}" stroke-width="32" stroke-linecap="round"/>`; }
     let e = `<defs><clipPath id="${cid}"><path d="M${cx - R - 30},${EY + R + 30} L${cx - R - 30},${side < 0 ? (lidV ? ly1 : EY - R - 30) : (lidV ? ly0 : EY - R - 30)} L${cx + R + 30},${side < 0 ? (lidV ? ly0 : EY - R - 30) : (lidV ? ly1 : EY - R - 30)} L${cx + R + 30},${EY + R + 30}Z"/></clipPath></defs>`;
-    e += `<g clip-path="url(#${cid})"><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="#fbfaf6"/><circle cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="${PR}" fill="${K}"/><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="none" stroke="${K}" stroke-width="17"/></g>`;
+    e += `<g clip-path="url(#${cid})">${(() => { const sE = sd0 + side * 3.1 + BO * 7.7, dE = wobP(cx, EY, RX, Rr, sE, .05), dP = wobP(ppx, ppy, PR * 1.02, PR * .96, sE + 2, .07, 9);
+      return `<path d="${dE}" fill="#fbfaf6"/><path d="${dP}" fill="${K}"/><path d="${dE}" fill="none" stroke="${K}" stroke-width="${(15 + (sE % 3)).toFixed(1)}" stroke-linejoin="round"/><path d="${wobP(cx + 3, EY + 3, RX, Rr, sE, .05)}" fill="none" stroke="${K}" stroke-width="7" stroke-dasharray="${(Rr * 2.4).toFixed(0)} ${(Rr * 4).toFixed(0)}" stroke-dashoffset="${(-Rr * .3).toFixed(0)}"/>`; })()}</g>`;
     if (lidV > .02) { const yA = side < 0 ? ly1 : ly0, yB = side < 0 ? ly0 : ly1;
       const yc = (yA + yB) / 2, hw = Math.sqrt(Math.max(0, R * R - (yc - EY) * (yc - EY))) + 6; e += `<path d="M${cx - hw},${yA + (yB - yA) * (.5 - hw / (2 * R))} L${cx + hw},${yA + (yB - yA) * (.5 + hw / (2 * R))}" stroke="${K}" stroke-width="17" stroke-linecap="round"/>`; }
     return e; };
