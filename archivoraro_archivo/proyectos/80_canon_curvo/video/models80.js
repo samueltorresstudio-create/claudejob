@@ -36,7 +36,7 @@ function soldado2d(o = {}) {
 function sargento2d(o = {}) {
   const C = ['#5e6c3e', '#4c5830', '#3a4424', '#222a12', '#8a9a62', '#b8c48e'];
   return soldier(o, { id: 'sa', sx: 1.16, sy: 1.0, top: C, brow: '#1a1210', bodyIn: MIL_IN(C, [0, 1, 2].map(k => `<path d="M440,${1420 + k * 34} L500,${1390 + k * 34} L560,${1420 + k * 34}" stroke="#e8c860" stroke-width="16" fill="none" stroke-linejoin="round"/>`).join('')),
-    mustache: 1, faceTop: id => mustache(id, MUST.morsa, '#3a2a20', '#6a5040'), hat: id => casco(id, C) });
+    mustache: 1, faceTop: id => mustache(id, 'M462,930 C530,914 660,914 728,930 C776,942 800,986 808,1062 C784,1070 758,1068 742,1056 C732,1034 716,1026 694,1026 L496,1026 C474,1026 458,1034 448,1056 C432,1068 406,1070 382,1062 C390,986 414,942 462,930Z', '#5a3a26', '#7a5236'), hat: id => `<g transform="translate(0,-62)">${casco(id, C)}</g>` });
 }
 // escuadra: dos más, con gafas o con barba de varios días
 function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => glasses('#3a2a20', 96), hat: id => casco(id, OLIVA) }); }
