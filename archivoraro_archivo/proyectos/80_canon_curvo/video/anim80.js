@@ -1,6 +1,6 @@
 // Animaciones de prueba del 80 (ANALISIS_REF §3 y §5): el casco del palo agujereado, el disparo desde la esquina y el impacto en el nido.
 // window.ANIM[nombre](t) dibuja el fotograma del segundo t. Duraciones en ANIM_D.
-const EO = k => 1 - Math.pow(1 - clamp(k), 3), EI = k => Math.pow(clamp(k), 2);
+const EO = k => 1 - Math.pow(1 - clamp(k), 3), EI = k => Math.pow(clamp(k), 2); const EIO = k => { k = clamp(k); return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
 const starTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
   gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(.18, 'rgba(255,230,120,1)'); gr.addColorStop(.45, 'rgba(255,170,40,.6)'); gr.addColorStop(1, 'rgba(255,140,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.fillStyle = 'rgba(255,250,210,1)'; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, r = i % 2 ? 70 : 125; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(a - .12) * 30, 128 + Math.sin(a - .12) * 30); g.lineTo(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); g.lineTo(128 + Math.cos(a + .12) * 30, 128 + Math.sin(a + .12) * 30); g.fill(); }
@@ -21,7 +21,7 @@ const spark2d = (P, k, s, n = 12, seed = 3) => { if (k <= 0 || k >= 1) return ''
 // destello del impacto como la referencia: estrella pequeña de 8 puntas + raya horizontal fina tipo reflejo de lente (no un círculo)
 const streak = (P, k, s) => { if (k <= 0 || k >= 1) return ''; const R = 95 * s * (1 - k * .5), r = 16 * s, pts = [...Array(16)].map((_, i) => { const a = i / 16 * 6.283 + .2, rr = i % 2 ? r : R * (i % 4 ? .55 : 1); return (P.x + Math.cos(a) * rr).toFixed(0) + ',' + (P.y + Math.sin(a) * rr).toFixed(0); }).join(' ');
   return `<g opacity="${(1 - k * k).toFixed(2)}"><ellipse cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" rx="${(380 * s * (1 - k * .4)).toFixed(0)}" ry="${(5 * s).toFixed(1)}" fill="#fff6c8"/><polygon points="${pts}" fill="#ffc83a"/><circle cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" r="${(r * 1.1).toFixed(1)}" fill="#fffbe8"/></g>`; };
-window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 2.0 };
+window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 2.2 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
@@ -78,18 +78,41 @@ window.ANIM = {
       pts.forEach(p => { const w = r.localToWorld(p); const q = P3b(w.x + .2, .005, w.z + .18); sh.push(`${q.x.toFixed(0)},${q.y.toFixed(0)}`); }); }
     const shadow = `<defs><filter id="rsh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="${(3 * EB.s * 4).toFixed(1)}"/></filter></defs><polyline points="${sh.join(' ')}" fill="none" stroke="#2a1a14" stroke-width="${(22 * EB.s * 4).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#rsh)"/>`;
     return out(L, fx, shadow); },
-  // el impacto en el nido: destello en el casco, el casco sale volando, cae de espaldas por encima del sillón y la taza vuela (§5)
+  // v3 (04-12, «cómo se cae es una basura»): copia fotograma a fotograma de la ref. 27,07–27,84 s.
+  // 0–.55 FRONTAL: destello (estrella + raya) en el casco, el casco salta, chispas blancas. CORTE a plano LATERAL: el sillón de lado,
+  // él cae DE ESPALDAS por encima del respaldo y queda tumbado (cabeza colgando a la derecha, piernas de sentado apuntando ARRIBA y pataleando);
+  // el casco sube, cae sobre los sacos, rebota al suelo y se queda boca arriba; la taza vuela, la ametralladora se levanta, casquillos por el suelo.
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'nido');
-    const k = t / 2.0; cam(V3(5.75, 2.6 - k * .1, -31.6 - k * .4), V3(5.55, 1.3, -36.4), 44);
-    const hit = .45, f = clamp((t - hit) / .5), H = P3b(6.0, 2.15, -36.25);
-    const g = Pj('ametrallador2d', 6.0, -36.3, t < hit ? 'confiado' : 'platos', t < hit ? { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } } : { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, t < hit ? {} : { hat: null }, {}, .34);
-    // v2 (04-12, ref. h_27.4): cae DE ESPALDAS por encima del respaldo: sube, gira ~100° (cabeza a la derecha, piernas arriba a la izquierda) y queda tumbado sobre el sillón
-    if (f > 0) { const piv = P3b(6.0, 1.5, -36.45), px = piv.s * 4, ang = 100 * EO(f); g[1] = `<g transform="translate(${(-30 * px * EO(f)).toFixed(0)},${(-55 * px * EO(f) - 110 * px * Math.sin(f * Math.PI)).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
-    const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
-    if (t > hit) { const u = t - hit, he = P3D.helmet(P3D.MAT.grey, 1, true); he.position.set(6.0 + u * .9, 2.2 + u * 3.2 - u * u * 4.2, -36.25 + u * .4); he.rotation.set(u * 9, u * 4, u * 7); inScene(he);
-      const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); mg.position.set(5.75 - u * 1.1, 1.2 + u * 2.6 - u * u * 4.5, -36.0 + u * .3); mg.rotation.set(u * 6, 0, u * 8); inScene(mg); }
-    for (let i = 0; i < 26; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.008, .008, .04, 8), P3D.MAT.brass, false); c.position.set(4.8 + hs(i, 41) * 2.6, .02, -34.6 + hs(i, 42) * 1.6); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
-    return out([g], streak(H, (t - hit) / .25, H.s * 4) + spark2d(H, (t - hit) / .3, H.s * 4, 12, 9)); },
+    const IV = window.IV || {}, hit = .3, cut = IV.cut ?? .55, M3 = window.MG3; M3.userData.q0 = M3.userData.q0 || M3.quaternion.clone(); M3.quaternion.copy(M3.userData.q0);
+    // casco: trayectoria por tramos (tiempo global)
+    const KH = [[hit, 6.0, 2.15, -36.3], [.62, 6.25, 3.15, -35.9], [.86, 7.0, 1.02, -34.75], [.96, 7.25, 1.35, -34.55], [1.12, 7.5, .13, -34.3], [1.3, 7.62, .2, -34.2], [1.42, 7.7, .13, -34.15], [9, 7.72, .13, -34.14]];
+    const hpos = tt => { for (let i = 0; i < KH.length - 1; i++) if (tt <= KH[i + 1][0]) { const [t0, ...p0] = KH[i], [t1, ...p1] = KH[i + 1], f = (tt - t0) / (t1 - t0), e = i === 0 ? Math.sin(f * Math.PI / 2) : i === 1 || i === 3 || i === 5 ? f * f : f; return p0.map((v, j) => v + (p1[j] - v) * e); } return KH[KH.length - 1].slice(1); };
+    for (let i = 0; i < 46; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.009, .009, .045, 8), P3D.MAT.brass, false); c.position.set(5.0 + hs(i, 41) * 3.4, .02, -35.0 + hs(i, 42) * 1.9); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
+    if (window.CHR3) CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.0), 1.3);
+    if (t < cut) {   // ---------- frontal ----------
+      const k = t / cut; cam(V3(5.75, 2.55, -31.7 - k * .3), V3(5.55, 1.3, -36.4), 44);
+      const f = clamp((t - hit) / (cut - hit)), H = P3b(6.0, 2.15, -36.25);
+      const g = Pj('ametrallador2d', 6.0, -36.3, t < hit ? 'confiado' : 'platos', t < hit ? { L: { d: [-180, 160], out: 'down' }, R: { d: [-60, -40], prop: 'mug', ps: .8, front: 1 } } : { L: { d: [-260, -300], hand: 'open' }, R: { d: [260, -300], hand: 'open' } }, t < hit ? {} : { hat: null }, {}, .34);
+      if (f > 0) { const piv = P3b(6.0, 1.3, -36.4); g[1] = `<g transform="translate(0,${(-60 * piv.s * 4 * Math.sin(f * Math.PI * .5)).toFixed(0)}) rotate(${(-8 * f).toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
+      const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
+      if (t > hit) { const he = P3D.helmet(P3D.MAT.grey, 1, true), [x, y, z] = hpos(t); he.position.set(x, y, z); he.rotation.set((t - hit) * 9, 0, (t - hit) * 6); inScene(he); }
+      const sp = t > hit + .08 ? [...Array(10)].map((_, i) => { const a = i / 10 * 6.283 + .3, r0 = (90 + f * 60) * H.s * 4, r1 = r0 + 70 * H.s * 4 * (1 - f); return `<path d="M${(H.x + Math.cos(a) * r0).toFixed(0)},${(H.y + Math.sin(a) * r0).toFixed(0)} L${(H.x + Math.cos(a) * r1).toFixed(0)},${(H.y + Math.sin(a) * r1).toFixed(0)}" stroke="#ffffff" stroke-width="${(5 * H.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
+      return out([g], streak(H, (t - hit) / .22, H.s * 4) + sp); }
+    // ---------- lateral ----------
+    const u = t - cut, cf = EIO(clamp(u / 1.1)), cp = IV.cp || [10.6, 2.2, -32.0], ct0 = IV.ct || [6.0, 1.3, -36.8], ct1 = IV.ct1 || [6.5, .95, -36.0];
+    cam(V3(cp[0] + cf * .3, cp[1] - cf * .35, cp[2] + cf * .25), V3(...ct0.map((v, j) => v + (ct1[j] - v) * cf)), IV.fov ?? 42);
+    { const fu = EO(clamp(u / .3)); M3.rotateZ(.55 * fu - .08 * Math.sin(clamp(u / .5) * Math.PI)); }
+    const he = P3D.helmet(P3D.MAT.grey, 1, true), [hx, hy, hz] = hpos(t), land = clamp((t - 1.12) / .3); he.position.set(hx, hy, hz); he.rotation.set((1 - land) * (t - hit) * 9 + land * .0, land * 2.2, (1 - land) * (t - hit) * 6); if (t > 1.12) he.rotation.set(Math.sin((t - 1.12) * 18) * .25 * Math.exp(-(t - 1.12) * 6), 2.2, 0); inScene(he);
+    { const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); const w = u + .25; mg.position.set(6.3 - w * .2, 1.2 + w * 2.4 - w * w * 2.2, -36.1 - w * .9); mg.rotation.set(w * 5, 0, w * 7); inScene(mg); }
+    // el ametrallador: sentado de perfil al principio, cae de espaldas (giro horario = cabeza a la derecha) por encima del respaldo
+    const fa = clamp(u / (IV.fd ?? .32)), ang = (IV.a0 ?? 18) + ((IV.a1 ?? 96) - (IV.a0 ?? 18)) * EO(fa) + (fa >= 1 ? Math.sin((u - (IV.fd ?? .32)) * 14) * 4 * Math.exp(-(u - .32) * 5) : 0);
+    const g = Pj('ametrallador2d', IV.px ?? 6.0, IV.pz ?? -36.4, 'platos', { L: { d: [-300, -120], hand: 'open' }, R: { d: [300, -200], hand: 'open' } }, { hat: null, legs: null }, {}, IV.py ?? .45);
+    const piv = P3b(IV.px ?? 6.0, IV.hy ?? .95, IV.pz ?? -36.4), px = piv.s * 4, lift = (IV.lift ?? 110) * px * Math.sin(fa * Math.PI) + (IV.rest ?? 130) * px * EO(fa);
+    const hx0 = piv.x, hy0 = piv.y + (IV.hip ?? 40) * px; // sin piernas extra: como en la referencia, el sillón las tapa
+    g[1] = `<g transform="translate(${((IV.dx ?? 40) * px * EO(fa)).toFixed(0)},${(-lift).toFixed(0)}) rotate(${ang.toFixed(1)},${hx0.toFixed(0)},${hy0.toFixed(0)})">${g[1]}</g>`;
+    const smk = [0, 1, 2, 3].map(i => { const v = clamp((u - i * .05) / 1.2), c = P3b(6.0 + i * .2 - .3, 2.2 + v * 1.4, -36.4); return v > 0 && v < 1 ? `<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${((40 + v * 120) * c.s * 4).toFixed(0)}" fill="#d8d4cc" opacity="${(.55 * (1 - v)).toFixed(2)}"/>` : ''; }).join('');
+    const HP = P3b(...hpos(t)), sp2 = u < .25 ? [...Array(8)].map((_, i) => { const a = i / 8 * 6.283, f = u / .25, r0 = (60 + f * 120) * HP.s * 4, r1 = r0 + 60 * HP.s * 4; return `<path d="M${(HP.x + Math.cos(a) * r0).toFixed(0)},${(HP.y + Math.sin(a) * r0).toFixed(0)} L${(HP.x + Math.cos(a) * r1).toFixed(0)},${(HP.y + Math.sin(a) * r1).toFixed(0)}" stroke="#fff" stroke-width="${(5 * HP.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
+    return out([g], smk + sp2); },
 };
 window.animFrame = (name, t) => { ANIM[name](t); };
 window.animFrameRender = (name, t) => { document.getElementById('gl2').style.clipPath = ''; const svg = ANIM[name](t); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };

@@ -193,3 +193,7 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - **Yeso**: crema liso con manchas suaves; las rayas verticales parecen cartón.
 - **Adoquín**: piezas rectangulares gris claro a matajunta con junta gris media (no negra). Montones de cascotes = sacos con ladrillos encima.
 - **Cielo** azul con nubes blancas y columnas de humo (base oscura y estrecha que sube y se abre); el tinte cálido no debe volverlo marrón.
+
+## 80 · Caída del ametrallador: simple y sin cambiar al personaje
+- Nunca le cambies el aspecto a un personaje en mitad de una acción (le puse de golpe piernas gordas con pantalón y zapatos y el usuario lo vio «rarísimo»). Si en la referencia no se ven las piernas, no las dibujes: el sillón las tapa.
+- Copia la referencia y no compliques: frontal (impacto, casco sale volando) → corte a lateral → cae de espaldas sobre el sillón, cabeza asomando a la derecha, casco rebota hasta el suelo.
