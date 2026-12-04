@@ -37,8 +37,9 @@ window.ANIM = {
     // v3 (04-12, «parece un PNG quieto»): actuación completa. Entra de lado andando, se asoma a la esquina, tiembla al apuntar,
     // el retroceso lo echa atrás (cabeza y casco con latigazo), se relaja y da un saltito contento.
     const DUR = ANIM_D.disparo, fire = 1.3, dt = t - fire, k = t / DUR, rec = dt > 0 ? Math.exp(-dt * 10) * Math.sin(Math.min(dt * 30, Math.PI)) * .05 : 0, shk = dt > 0 ? Math.exp(-dt * 12) * .015 : 0;
-    cam(V3(1.4 - k * .2 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.7 - k * .6), V3(-.55, 1.12, .0), 34);
-    const D = window.DV || {}, wk = clamp(t / .62), xs = (D.x0 ?? -.8) + ((D.x1 ?? -.5) - (D.x0 ?? -.8)) * (1 - Math.pow(1 - wk, 2));
+    
+    const D = window.DV || {}; { const cp = D.cp || [.9, 3.3, 3.3], ct = D.ct || [-.35, .75, -.3]; cam(V3(cp[0] - k * .15 + Math.sin(t * 90) * shk, cp[1] - k * .15 + Math.cos(t * 77) * shk, cp[2] - k * .4), V3(...ct), D.fov ?? 42); }
+    const wk = clamp(t / .62), xs = (D.x0 ?? -.7) + ((D.x1 ?? -.35) - (D.x0 ?? -.7)) * (1 - Math.pow(1 - wk, 2));
     let aR = [0, 0]; const gL = D.gL || [-110, 330], gR = D.gR || [300, 330], G = (dx = 0, dy = 0) => ({ L: { d: [gL[0] - dx, gL[1] + dy], out: 'down', front: 1 }, R: { d: [gR[0] + dx + aR[0], gR[1] + dy + aR[1]], out: 'down', front: 1 } });
     const P_ = (g, body) => Object.assign(g, { body });
     // cabeza casi quieta (el usuario: «cómo mueve la cabeza es raro»): solo el cuerpo se inclina; la cabeza acompaña unos pocos px
@@ -54,7 +55,7 @@ window.ANIM = {
     // 3 pasadas: la mano delantera se recoloca hasta caer justo bajo el guardamanos del fusil (si no, flota encima o debajo)
     for (let it = 0; it < 3; it++) { P3D.clearFront(); PJN = 0; window.__PJ2 = [];
     L = [Pj('soldado2d', xs - rec * .5, .75, 'confiado', null, {}, { act: mkAct(), at: t, faces, walk, life: { seed: 4, look: t < .3 ? [6, 0] : [20, 3], lookAmp: .3 } })];
-    r = holdRifle({ hand: D.hand ?? 'L', bend: D.bend ?? .5, mirror: 1, flip: D.flip ?? false, sc: D.sc ?? .8, ang: D.ang ?? 0, yaw: D.yaw ?? 0, roll: D.roll ?? 0 }); r.translateX((D.tx ?? .24) - rec); r.updateMatrixWorld(true);
+    r = holdRifle({ hand: D.hand ?? 'L', side: D.side ?? 1, world: D.world ?? 1, bend: D.bend ?? 1, mirror: 1, flip: D.flip ?? false, sc: D.sc ?? .8, ang: D.ang ?? 0, yaw: D.yaw ?? 0, roll: D.roll ?? 0 }); r.translateX((D.tx ?? .24) - rec); r.updateMatrixWorld(true);
       const e = lastPJ(), sc = e.head[2] / 375, FE = r.localToWorld(V3(D.fe ?? .27, -.02, 0)), Fs = P3b(FE.x, FE.y, FE.z); aR = [aR[0] + (Fs.x - e.handsX[1][0]) / sc, aR[1] + (Fs.y - e.handsX[1][1]) / sc]; if (D.dbg) console.error(JSON.stringify([it, e.hands, [Fs.x, Fs.y], sc, aR])); }
     const mi = r.getObjectByName('mirror'); if (mi && D.mx != null) mi.rotation.x = D.mx;
     r.updateMatrixWorld(true); const elb = r.localToWorld(V3(r.userData.at, .03, 0)), EB = P3b(elb.x, elb.y, elb.z);
@@ -67,7 +68,14 @@ window.ANIM = {
     if (dt > 0) { for (let n = 0; n < 3; n++) { const q = clamp((dt - n * .08) / 1.0); if (q <= 0) continue; const s = S.s * (1 + q * 1.6), y0 = S.y - q * 260 * S.s, x0 = S.x + Math.sin(q * 5 + n) * 30 * S.s + n * 22 * S.s;
         fx += `<path d="M${x0.toFixed(0)},${y0.toFixed(0)} c${(-40 * s).toFixed(0)},${(-30 * s).toFixed(0)} ${(30 * s).toFixed(0)},${(-80 * s).toFixed(0)} ${(-6 * s).toFixed(0)},${(-120 * s).toFixed(0)} c${(-30 * s).toFixed(0)},${(-32 * s).toFixed(0)} ${(24 * s).toFixed(0)},${(-70 * s).toFixed(0)} ${(4 * s).toFixed(0)},${(-100 * s).toFixed(0)}" stroke="#d8d6d2" stroke-width="${(34 * s * (1 - q * .4)).toFixed(1)}" fill="none" stroke-linecap="round" opacity="${(.9 * (1 - q)).toFixed(2)}"/>`; }
       const pq = clamp(dt / .5); if (pq < 1) fx += [0, 1, 2, 3, 4].map(n => { const a = n * 1.3, rr = (40 + n * 9) * S.s * (.4 + EO(pq)); return `<circle cx="${(S.x + Math.cos(a) * rr * .8).toFixed(0)}" cy="${(S.y - EO(pq) * 60 * S.s + Math.sin(a) * rr * .5).toFixed(0)}" r="${(rr * .8).toFixed(0)}" fill="#f2f0ec" stroke="#1b1a33" stroke-width="${(6 * S.s).toFixed(1)}" opacity="${(1 - pq).toFixed(2)}"/>`; }).join(''); }
-    return out(L, fx); },
+    // sombra del fusil en el suelo (deja claro que el cañón gira en horizontal, paralelo al suelo, rodeando la esquina)
+    const sh = []; { const R0 = .102, a = Math.PI / 2 * (D.bend ?? 1), at = r.userData.at || .52, rest = .95 - (at + .02) - R0 * a, pts = [];
+      for (let i = 0; i <= 8; i++) pts.push(V3(-.66 + (at + .66) * i / 8, 0, 0));
+      for (let i = 1; i <= 10; i++) { const q = a * i / 10; pts.push(V3(at + R0 * Math.sin(q), 0, -R0 * (1 - Math.cos(q)))); }
+      const e0 = pts[pts.length - 1]; for (let i = 1; i <= 6; i++) pts.push(V3(e0.x + Math.cos(a) * rest * i / 6, 0, e0.z - Math.sin(a) * rest * i / 6));
+      pts.forEach(p => { const w = r.localToWorld(p); const q = P3b(w.x + .2, .005, w.z + .18); sh.push(`${q.x.toFixed(0)},${q.y.toFixed(0)}`); }); }
+    const shadow = `<defs><filter id="rsh" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="${(3 * EB.s * 4).toFixed(1)}"/></filter></defs><polyline points="${sh.join(' ')}" fill="none" stroke="#2a1a14" stroke-width="${(22 * EB.s * 4).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#rsh)"/>`;
+    return out(L, fx, shadow); },
   // el impacto en el nido: destello en el casco, el casco sale volando, cae de espaldas por encima del sillón y la taza vuela (§5)
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'nido');
     const k = t / 2.0; cam(V3(5.75, 2.6 - k * .1, -31.6 - k * .4), V3(5.55, 1.3, -36.4), 44);

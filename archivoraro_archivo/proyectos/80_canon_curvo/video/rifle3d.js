@@ -93,10 +93,11 @@
     // UV de la veta a lo largo del fusil
     const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + .7) * 1.0, (p.getY(i) + .12) * 2.2 + p.getZ(i) * 3); return g; }
   const BY = .03, BR = .0135, ELB = .034;
-  function barrelCurve(bend, len = .95, at = .52, up = 1) { const a = bend * Math.PI / 2, Pt = [], x0 = -.02;
+  // side: el codo gira en horizontal (hacia −Z local, rodeando una esquina) en vez de hacia abajo; el fusil sigue derecho
+  function barrelCurve(bend, len = .95, at = .52, up = 1, side = 0) { const a = bend * Math.PI / 2, Pt = [], x0 = -.02, R = side ? ELB * 3 : ELB;
     for (let i = 0; i <= 14; i++) Pt.push(V3(x0 + (at - x0) * i / 14, BY, 0));
-    for (let i = 1; i <= 24; i++) { const t = a * i / 24; Pt.push(V3(at + ELB * Math.sin(t), BY - up * ELB * (1 - Math.cos(t)), 0)); }
-    const ex = Pt[Pt.length - 1].clone(), dir = V3(Math.cos(a), -up * Math.sin(a), 0), rest = Math.max(.05, len - (at - x0) - ELB * a);
+    for (let i = 1; i <= 24; i++) { const t = a * i / 24, o = R * (1 - Math.cos(t)); Pt.push(side ? V3(at + R * Math.sin(t), BY, -side * o) : V3(at + R * Math.sin(t), BY - up * o, 0)); }
+    const ex = Pt[Pt.length - 1].clone(), dir = side ? V3(Math.cos(a), 0, -side * Math.sin(a)) : V3(Math.cos(a), -up * Math.sin(a), 0), rest = Math.max(.05, len - (at - x0) - R * a);
     for (let i = 1; i <= 16; i++) Pt.push(ex.clone().addScaledVector(dir, rest * i / 16));
     return new T.CatmullRomCurve3(Pt, false, 'centripetal', .5); }
   const add = (G, m, x, y, z, rx = 0, ry = 0, rz = 0) => { m.position.set(x, y, z); m.rotation.set(rx, ry, rz); G.add(m); return m; };
@@ -157,7 +158,7 @@
     add(LG, mk(new T.CylinderGeometry(.0058, .0058, .026, 14), S), 0, -.005, -(BR * 1.42 + .011), Math.PI / 2, 0, 0);
     add(LG, mk(rbox(.012, .016, .006, .0015), SD), 0, -.005, -(BR * 1.42 + .026));
     if (o.mirror) { const mi = mirror(o.mirrorMap); mi.position.x = AT - .52; G.add(mi); }
-    G.userData.len = o.len || .95; G.userData.up = o.up ? -1 : 1; G.userData.cut = !!o.cut; G.userData.dark = !!o.dark; G.userData.cutR = o.cutR || 1; setBend(G, o.bend || 0); return G; }
+    G.userData.len = o.len || .95; G.userData.side = o.side || 0; G.userData.up = o.up ? -1 : 1; G.userData.cut = !!o.cut; G.userData.dark = !!o.dark; G.userData.cutR = o.cutR || 1; setBend(G, o.bend || 0); return G; }
   const HATCH = canvasTex(64, 64, (g, w) => { g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, w); g.strokeStyle = '#3a3a52'; g.lineWidth = 3; for (let i = -2; i < 4; i++) { g.beginPath(); g.moveTo(i * 22, w); g.lineTo(i * 22 + w, 0); g.stroke(); } }, true);
   const HATCHM = new T.MeshBasicMaterial({ map: HATCH, side: T.DoubleSide });
   function halfTube(curve, r0, r1, n = 160, m = 16) { const Z = V3(0, 0, 1), out = [], inn = [], cut = [], uvc = [];
@@ -172,15 +173,15 @@
     const lw = .0016, edge = []; for (let i = 0; i < n; i++) { const u0 = i / n, u1 = (i + 1) / n; [[r1, 0], [r0, 0], [r1, m], [r0, m]].forEach(([r, k]) => { const a0 = ring(u0, r, k), a1 = ring(u1, r, k), d0 = ring(u0, r + (r === r1 ? -lw : lw), k), d1 = ring(u1, r + (r === r1 ? -lw : lw), k); quad(edge, a0, a1, d1, d0); }); }
     const em = new T.Mesh(geo(edge), new T.MeshBasicMaterial({ color: '#16162a', side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); em.position.z = .0003; G.add(em); return G; }
   const darken = G => G.traverse(m => { if (m.material === C.steel || m.material === C.blued) m.material = C.darkS; else if (m.material === C.steelD) m.material = C.darkSD; });
-  function setBend(G, bend) { const bar = G.userData.barrel, up = G.userData.up || 1, AT = G.userData.at || .52, c = barrelCurve(bend, G.userData.len || .95, AT, up);
+  function setBend(G, bend) { const bar = G.userData.barrel, up = G.userData.up || 1, AT = G.userData.at || .52, c = barrelCurve(bend, G.userData.len || .95, AT, up, G.userData.side || 0);
     bar.geometry.dispose(); bar.geometry = new T.TubeGeometry(c, 160, BR, 24, false); bar.children[0].geometry = hull(bar.geometry);
     const J = G.userData.joints; while (J.children.length) J.remove(J.children[0]);
-    const L = c.getLength(), sA = AT + .02, sE = sA + ELB * bend * Math.PI / 2, ring = (d, r, len, m) => { const u = Math.min(.985, d / L), p = c.getPointAt(u), t = c.getTangentAt(u), j = mk(collar(r, len), m); j.position.copy(p); j.quaternion.setFromUnitVectors(V3(0, 1, 0), t); J.add(j); };
+    const L = c.getLength(), sA = AT + .02, sE = sA + (G.userData.side ? ELB * 3 : ELB) * bend * Math.PI / 2, ring = (d, r, len, m) => { const u = Math.min(.985, d / L), p = c.getPointAt(u), t = c.getTangentAt(u), j = mk(collar(r, len), m); j.position.copy(p); j.quaternion.setFromUnitVectors(V3(0, 1, 0), t); J.add(j); };
     // anillas como en la referencia: una a la entrada del codo, otra a la salida, un manguito largo y anillas cada vez más juntas hacia la boca
     if (AT >= .5) ring(.46, BR * 1.22, .012, C.steelD);
     if (bend > .05) { ring(sA - .006, BR * 1.24, .012, C.steelD); ring(sE + .014, BR * 1.24, .012, C.steelD); const rest = L - sE - .06; if (rest > .12 && !G.userData.cut) { ring(sE + .03 + rest * .3, BR * 1.2, .07, C.steel); ring(sE + .03 + rest * .3 + .05, BR * 1.24, .01, C.steelD); ring(sE + .03 + rest * .62, BR * 1.22, .03, C.steel); ring(sE + .03 + rest * .82, BR * 1.24, .012, C.steelD); } }
     else for (let d = .62; d < L - .08; d += .1) ring(d, BR * 1.16, .01, C.steelD);
-    const p = c.getPoint(1), t = c.getTangent(1).normalize(), MZ = G.userData.sight, under = new T.Vector3().crossVectors(t, V3(0, 0, 1)).multiplyScalar(up).normalize();
+    const p = c.getPoint(1), t = c.getTangent(1).normalize(), MZ = G.userData.sight, under = G.userData.side ? V3(0, -1, 0) : new T.Vector3().crossVectors(t, V3(0, 0, 1)).multiplyScalar(up).normalize();
     // grupo de la boca: Y = eje del cañón, -Z local = «abajo» original del cañón (resalte), +Z = «arriba» (punto de mira)
     const upv = under.clone().negate(), m = new T.Matrix4().makeBasis(new T.Vector3().crossVectors(t, upv).normalize(), t, upv); MZ.quaternion.setFromRotationMatrix(m); MZ.position.copy(p).addScaledVector(t, -.024);
     if (G.userData.cut) { if (G.userData.cutG) G.remove(G.userData.cutG); const f = G.userData.cutR || 1, cg = halfTube(c, BR * 1.05 * f / 1.9, BR * f); cg.position.z = .0005; cg.position.y = (f - 1) * BR * .8; G.add(cg); G.userData.cutG = cg; bar.visible = false; J.visible = false; MZ.visible = false; }

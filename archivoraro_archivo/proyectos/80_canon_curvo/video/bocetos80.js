@@ -166,7 +166,7 @@ const clearScene = () => { while (SCN.length) W.scene.remove(SCN.pop()); };
 const lastPJ = () => window.__PJ2[window.__PJ2.length - 1];
 // fusil 3D en la mano (capa delantera): ang = giro en el plano de la pantalla (grados), yaw = giro hacia/desde cámara
 function holdRifle(o = {}) { const e = lastPJ(), hd = e.hands[o.hand === 'L' ? 0 : 1] || e.hands[0]; const P = P3D.atScreen(hd[0], hd[1], e.d - .08);
-  const r = P3D.rifle({ bend: o.bend ?? 0, mirror: o.mirror }); r.position.copy(P); r.quaternion.copy(W.camera.quaternion); if (o.flip) r.rotateY(Math.PI); r.rotateZ((o.ang || 0) * Math.PI / 180); r.rotateY((o.yaw || 0) * Math.PI / 180); r.rotateX((o.roll || 0) * Math.PI / 180);
+  const r = P3D.rifle({ bend: o.bend ?? 0, mirror: o.mirror, side: o.side }); r.position.copy(P); if (o.world) r.quaternion.set(0, 0, 0, 1); else r.quaternion.copy(W.camera.quaternion); if (o.flip) r.rotateY(Math.PI); r.rotateZ((o.ang || 0) * Math.PI / 180); r.rotateY((o.yaw || 0) * Math.PI / 180); r.rotateX((o.roll || 0) * Math.PI / 180);
   r.translateX(.12); r.scale.setScalar(o.sc || 1); return P3D.front(r); }
 // ladrillos 3D que saltan de un impacto
 const BRK = new THREE.MeshStandardMaterial({ color: '#c06a40', roughness: .8 });
