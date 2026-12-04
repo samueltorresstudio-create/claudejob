@@ -144,3 +144,9 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 ## 80 · Personaje sentado tras sacos
 - Sentado = `legs: null` + bajar `y` hasta que la barriga apoye en el cojín + clipPath a la altura de la parte de arriba de los sacos. Nunca dejar piernas colgando ni dibujadas por delante de los sacos.
 - Los objetos 3D que están «detrás» de los sacos (la ametralladora y su trípode) van con la z detrás del frente de los sacos, no delante.
+
+## 80 · Expresiones raras (el usuario, 04-12-2026)
+- Ceño: párpado poco caído (lid ≤ .2, tilt ≤ .55) y la ceja tocando solo el borde de arriba del ojo. Si el párpado inclinado corta medio ojo, la cara sale rara.
+- Pupilas grandes siempre (≥ 28–34). Las pupilas diminutas en un ojo enorme dan cara de loco.
+- Con bigote, la boca va DEBAJO del bigote (translate 58) y el grito se ve abierto, nunca tapado.
+- La cara de enfado es roja (`rage`), no morada.

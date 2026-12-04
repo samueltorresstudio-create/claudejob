@@ -92,8 +92,8 @@ function faceBig(f, o, id) {
   let s = '';
   // [párpado superior 0..1, párpado inclinado (ceño), radio, pupila, cejas]
   const E = { serio: [.18, 0, 86, 34, 'flat'], concentrado: [.5, 0, 84, 34, 'flat'], confiado: [.48, 0, 84, 34, 'raise'], aburrido: [.58, 0, 84, 32, 'flat'], picaro: [.45, 0, 84, 34, 'raise'],
-    feliz: [0, 0, 88, 34, 'up'], sonrisa: [0, 0, 90, 34, 'up'], risa: [0, 0, 92, 30, 'up'], lagrimas: [0, 0, 90, 30, 'up'], dientes: [0, 0, 92, 26, 'up'], sorpresa: [0, 0, 96, 24, 'high'], platos: [0, 0, 100, 22, 'high'], sorpresaBoca: [0, 0, 96, 24, 'high'],
-    enfadado: [.42, .9, 84, 30, 'angry'], preocupado: [.12, -.6, 88, 30, 'worry'], sudor: [.1, -.6, 90, 28, 'worry'], tristeza: [.3, -.8, 86, 30, 'worry'], duda: [.25, 0, 86, 32, 'one'], guino: [0, 0, 88, 32, 'raise'] }[F0] || [.18, 0, 86, 34, 'flat'];
+    feliz: [0, 0, 88, 34, 'up'], sonrisa: [0, 0, 90, 34, 'up'], risa: [0, 0, 92, 30, 'up'], lagrimas: [0, 0, 90, 30, 'up'], dientes: [0, 0, 92, 32, 'up'], sorpresa: [0, 0, 96, 30, 'high'], platos: [0, 0, 100, 28, 'high'], sorpresaBoca: [0, 0, 96, 30, 'high'],
+    enfadado: [.16, .55, 88, 34, 'angry'], preocupado: [.05, -.3, 88, 32, 'worry'], sudor: [.04, -.3, 90, 32, 'worry'], tristeza: [.2, -.5, 86, 32, 'worry'], duda: [.25, 0, 86, 32, 'one'], guino: [0, 0, 88, 32, 'raise'] }[F0] || [.18, 0, 86, 34, 'flat'];
   const [lid0, tilt, R, PR, bw] = E, lid = blk ? 1 : lid0;
   const px = Math.max(-1, Math.min(1, lk[0] / 26)), py = Math.max(-1, Math.min(1, lk[1] / 26 + .18));
   const eye = (cx, side, closed, lidV) => {
@@ -110,7 +110,7 @@ function faceBig(f, o, id) {
   const closedAll = blk || F0 === 'risa' && o.squint;
   s += eye(EX[0], -1, closedAll, lid) + eye(EX[1], 1, closedAll || F0 === 'guino', F0 === 'picaro' ? lid * .3 : lid);
   const by = EY - R - 34, brow = (cx, side) => { const t = { flat: [0, 0], up: [-16, -10], high: [-38, -8], raise: side > 0 ? [-30, -12] : [0, 0], one: side > 0 ? [-34, -14] : [4, 4], angry: [26, -26], worry: [-6, 24] }[bw] || [0, 0];
-    const yIn = by + t[0] + (bw === 'angry' ? 30 : bw === 'worry' ? -18 : 0), yOut = by + t[0] + (bw === 'angry' ? -6 : bw === 'worry' ? 16 : 0), xIn = cx - side * 22, xOut = cx + side * 70;
+    const yIn = by + t[0] + (bw === 'angry' ? 14 : bw === 'worry' ? -18 : 0), yOut = by + t[0] + (bw === 'angry' ? -8 : bw === 'worry' ? 16 : 0), xIn = cx - side * 22, xOut = cx + side * 70;
     return `<path d="M${xIn},${yIn} Q${(xIn + xOut) / 2},${Math.min(yIn, yOut) - 16} ${xOut},${yOut}" stroke="${BR}" stroke-width="${o.browThin ? 13 : 19}" fill="none" stroke-linecap="round"/>`; };
   s += brow(EX[0], -1) + brow(EX[1], 1);
   if (o.freckles) s += [[360, 950], [392, 978], [422, 948], [790, 950], [820, 978], [760, 972]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#b8704a" opacity=".7"/>`).join('');
@@ -128,13 +128,13 @@ function faceBig(f, o, id) {
     sorpresa: `<ellipse cx="590" cy="${MY + 20}" rx="30" ry="38" fill="#4a1418" stroke="${K}" stroke-width="13"/><ellipse cx="590" cy="${MY + 40}" rx="16" ry="10" fill="#d04a54"/>`,
     platos: `<ellipse cx="590" cy="${MY + 22}" rx="34" ry="44" fill="#4a1418" stroke="${K}" stroke-width="13"/><ellipse cx="590" cy="${MY + 46}" rx="18" ry="11" fill="#d04a54"/>`,
     sorpresaBoca: `<ellipse cx="590" cy="${MY + 20}" rx="30" ry="38" fill="#4a1418" stroke="${K}" stroke-width="13"/>`,
-    enfadado: o.mustache ? grin(96, 50, 6) : shout(96, 92), preocupado: `<path d="M540,${MY + 14} Q565,${MY - 8} 590,${MY + 8} Q615,${MY + 24} 640,${MY + 2}" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/>`,
+    enfadado: shout(96, 92), preocupado: `<path d="M540,${MY + 14} Q565,${MY - 8} 590,${MY + 8} Q615,${MY + 24} 640,${MY + 2}" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/>`,
     sudor: grin(104, 50), tristeza: `<path d="M548,${MY + 26} Q590,${MY - 14} 632,${MY + 26}" stroke="${K}" stroke-width="16" fill="none" stroke-linecap="round"/>`,
     duda: `<path d="M552,${MY + 10} Q590,${MY + 8} 634,${MY - 14}" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/>`, guino: smile(70, 60, 8) };
   let m = MOUTH[F0] || MOUTH.serio;
   if (TKv > 0 && !/^(sonrisa|risa|lagrimas|feliz|dientes|sorpresa|platos|sorpresaBoca|enfadado)$/.test(F0)) m = shout(56, 30 + 60 * TKv);
   else if (TKv > 0) m = `<g transform="translate(590,${MY}) scale(1,${(.6 + .6 * TKv).toFixed(3)}) translate(-590,-${MY})">${m}</g>`;
-  s += m;
+  s += o.mustache ? `<g transform="translate(0,58)">${m}</g>` : m;
   if (F0 === 'lagrimas') { const T = (o.tearT || 0); [[410, 900, -1], [780, 900, 1]].forEach(([x, y, sd]) => { for (let k = 0; k < 3; k++) { const ph = (T * 1.6 + k / 3) % 1; s += `<ellipse cx="${(x + sd * ph * 170).toFixed(0)}" cy="${(y - 40 + ph * ph * 260 - ph * 120).toFixed(0)}" rx="${(16 - ph * 6).toFixed(0)}" ry="${(24 - ph * 8).toFixed(0)}" fill="#8fd8ff" stroke="${K}" stroke-width="6" opacity="${(1 - ph * .6).toFixed(2)}"/>`; } }); }
   if (F0 === 'sudor') s += `<path d="M905,640 C930,690 955,720 955,748 C955,776 932,792 905,792 C878,792 856,776 856,748 C856,720 880,690 905,640Z" fill="#8fd8ff" stroke="${K}" stroke-width="9"/><path d="M880,740 C882,760 892,772 905,774" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   return s;
