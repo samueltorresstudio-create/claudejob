@@ -195,3 +195,10 @@ El usuario pidió: cámara dinámica SIEMPRE (prioridad absoluta, nada quieto �
 ## 29-11-2026 · A LA PRIMERA
 El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo que quiero es que lo hagas a la primera en cada vídeo». Desde el 80 es obligatorio `.claude/skills/archivoraro/references/primera_vez.md`: método v2 (`scripts/new_v2.sh`), auditor `node auditar.js` con 0 BLOQUEA y revisión a ojo escrita antes de enseñar nada.
 - **79 · Vacas con gafas VR**: ENTREGADO CON VOZ el 30-11-2026 (69,7 s; voz de ElevenLabs con pausas recortadas, música nueva acústica más suave y baja, efectos). Portada y textos en `textos/publicar_79_vacas.txt`. Listo para publicar.
+
+- **80 · El cañón curvo** (copia en nuestro estilo de la referencia del fusil doblado con espejo; fábula, no hecho real):
+  - Bocetos v3 de los 21 planos enviados el 04-12-2026 (`proyectos/80_canon_curvo/bocetos_80_v3.jpg`).
+  - Caras copiadas de la referencia: ojos y contorno a mano alzada con temblor, cabeza blanca, enfado en «> <» y bigote plano. Ver `lessons.md`.
+  - También: fusil cel con espejo, ametralladora nueva (`mg3d.js`), casco con dos agujeros, ametrallador sentado tras los sacos y manguera doblada.
+  - Estándar de producción obligatorio en `references/estandar.md`.
+  - Falta: que el usuario apruebe `textos/guion_80_canon_curvo.txt` y pase el MP3 → animación con personajes vivos, cámara en movimiento, sonido y render.

@@ -107,8 +107,8 @@ const SHOTS = [
   () => { setup(10, 'garden', 'jardin'); cam(V3(999.9, 1.3, 3.0), V3(999.6, 1.1, -2.2), 36);
     const L = [Pj('civil2d', 999.4, -1.4, 'picaro', { L: { d: [-120, 80], hand: 'fist', out: 'down', front: 1 }, R: { d: [260, 200], hand: 'fist', out: 'down', front: 1 } })], e = lastPJ(), [A, B] = e.hands;
     const a = P3D.atScreen(A[0], A[1], e.d - .1), b = P3D.atScreen(B[0], B[1], e.d - .1);
-    const pts = [[998.5, .03, -.2], [998.8, .05, -.6], [a.x - .1, a.y - .3, a.z + .05], [a.x, a.y, a.z], [(a.x + b.x) / 2, Math.max(a.y, b.y) + .35, (a.z + b.z) / 2], [b.x, b.y, b.z], [b.x + .06, b.y - .1, b.z]];
-    P3D.front(P3D.hose(pts)); P3D.front(P3D.water([b.x + .06, b.y - .12, b.z], [.25, -.6, .3], 40, 2.2, 5)); return out(L); },
+    const pts = [[998.5, .03, -.2], [998.8, .05, -.6], [a.x - .1, a.y - .3, a.z + .05], [a.x, a.y, a.z], [(a.x + b.x) / 2, Math.min(a.y, b.y) - .12, (a.z + b.z) / 2 + .14], [b.x, b.y, b.z], [b.x + .1, b.y + .01, b.z + .03]];
+    { const HC = new THREE.CatmullRomCurve3(pts.map(p => V3(...p)), false, 'centripetal'); window.HOSEM = window.HOSEM || P3D.toon('#46b04e', { mid: '#2e8a3a', dark: '#175a26', sP: 60, sT: .5 }); P3D.front(P3D.inkMesh(new THREE.TubeGeometry(HC, 140, .026, 14, false), HOSEM)); } P3D.front(P3D.water([b.x + .12, b.y + .01, b.z + .03], [.9, .25, .35], 46, 2.6, 4)); return out(L); },
   // 17 · 22.7 · papel: corte del cañón doblado; la bala sigue la curva y sale hacia donde apunta la punta
   () => { setup(10, 'garden', 'papel'); W.site('none'); cam(V3(2000.02, .58, 1.85), V3(2000.02, .53, 0), 36);
     const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, cut: 1, dark: 1, sling: false, at: .44, len: .62, cutR: 2.6 }); r.position.set(1999.8, .57, 0); const mi = r.getObjectByName('mirror'); mi.scale.setScalar(.5); mi.position.set(.44 - .1 - .235, .03 + .032, 0); mi.userData.head.rotation.y = 0; inScene(r); const pp = W2.scene.getObjectByName('paper'); if (pp) pp.children[2].visible = false;
@@ -155,7 +155,7 @@ function groundHelmet(x, z, holes = 1, ry = 0, tilt = .3) { const h = P3D.helmet
 // nido permanente: sacos mullidos 3D y ametralladora 3D (sustituyen a los de Blender)
 const BAGM = new THREE.MeshStandardMaterial({ color: '#c8b080', roughness: .9 });
 if (W.G.street_nest) W.G.street_nest.visible = false; if (W.G.street_chair) W.G.street_chair.visible = false; if (W.G.street_mg) W.G.street_mg.visible = false;
-{ const B = new THREE.Group(); B.add(P3D.bagWall(4.5, 7.6, -35.3, 5, 0, BAGM, .72)); const BL = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BL.position.set(4.4, 0, -35.5); BL.rotation.y = -1.2; B.add(BL); const BR2 = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BR2.position.set(7.7, 0, -35.4); BR2.rotation.y = -1.95; B.add(BR2); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.05); MG.position.set(5.2, 1.66, -35.7); MG.lookAt(1.5, 1.66, -25); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; const CHR = P3D.armchair(); CHR.scale.setScalar(1.3); CHR.position.set(6.0, 0, -36.45); W.SITES.street.add(CHR); }
+{ const B = new THREE.Group(); B.add(P3D.bagWall(4.5, 7.6, -35.3, 5, 0, BAGM, .72)); const BL = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BL.position.set(4.4, 0, -35.5); BL.rotation.y = -1.2; B.add(BL); const BR2 = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BR2.position.set(7.7, 0, -35.4); BR2.rotation.y = -1.95; B.add(BR2); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.05); MG.position.set(5.2, 1.66, -35.7); MG.lookAt(-.7, 1.66, -.3); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; const CHR = P3D.armchair(); CHR.scale.setScalar(1.3); CHR.position.set(6.0, 0, -36.45); W.SITES.street.add(CHR); }
 
 window.boceto = i => { CUR = 'b' + i; window.__T = 1; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); const svg = SHOTS[i](); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };
 window.NB = SHOTS.length;

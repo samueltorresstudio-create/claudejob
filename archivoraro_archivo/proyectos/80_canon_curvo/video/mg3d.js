@@ -15,15 +15,15 @@
   function mg() {
     const G = new T.Group(); G.name = 'mg';
     // cajón y tapa con rendijas
-    add(G, mk(P.rbox(.32, .11, .1, .008), gun), 0, .06, 0);
-    add(G, mk(P.rbox(.25, .03, .108, .006), gunD), -.015, .128, 0);
-    for (let i = 0; i < 5; i++) add(G, new T.Mesh(new T.BoxGeometry(.008, .004, .07), hole), -.1 + i * .035, .144, 0);
+    add(G, mk(P.rbox(.32, .11, .076, .008), gun), 0, .06, 0);
+    add(G, mk(P.rbox(.25, .03, .084, .006), gunD), -.015, .128, 0);
+    for (let i = 0; i < 5; i++) add(G, new T.Mesh(new T.BoxGeometry(.008, .004, .055), hole), -.1 + i * .035, .144, 0);
     // alza de dos escalones con muesca
-    add(G, mk(P.rbox(.04, .03, .06, .004), gunD), -.11, .158, 0);
+    add(G, mk(P.rbox(.04, .03, .05, .004), gunD), -.11, .158, 0);
     add(G, mk(P.rbox(.022, .04, .03, .003), gunD), -.11, .19, 0);
     add(G, new T.Mesh(new T.BoxGeometry(.024, .012, .008), hole), -.11, .206, 0);
     // placa trasera con ventana marrón y empuñadura de madera con aro gris
-    add(G, mk(P.rbox(.03, .14, .112, .006), gunD), -.172, .05, 0);
+    add(G, mk(P.rbox(.03, .14, .086, .006), gunD), -.172, .05, 0);
     add(G, mk(P.rbox(.008, .04, .056, .003), C.leather), -.189, .075, 0);
     add(G, mk(new T.CylinderGeometry(.034, .03, .13, 20), C.leather), -.25, .0, 0, 0, 0, Math.PI / 2 - .25);
     add(G, mk(P.collar(.036, .022), gun), -.318, -.018, 0, 0, 0, Math.PI / 2 - .25);
