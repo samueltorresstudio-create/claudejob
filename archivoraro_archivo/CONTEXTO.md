@@ -203,4 +203,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Caras copiadas de la referencia: ojos y contorno a mano alzada con temblor, cabeza blanca, enfado en «> <» y bigote plano. Ver `lessons.md`.
   - También: fusil cel con espejo, ametralladora nueva (`mg3d.js`), casco con dos agujeros, ametrallador sentado tras los sacos y manguera doblada.
   - Estándar de producción obligatorio en `references/estandar.md`.
-  - Guion v2 PROPIO (04-12-2026): la v1 era casi una traducción de la voz de la referencia y el usuario lo vio. Falta: que apruebe `textos/guion_80_canon_curvo.txt` y pase el MP3 → animación, sonido y render (en la nube: su app de Windows no tiene Remote Control).
+  - Guion v3 (04-12-2026): traducción FIEL de la voz de la referencia, pedida por el usuario (la v2 propia queda descartada). Falta el MP3 → animación, sonido y render (en la nube: su app de Windows no tiene Remote Control).
