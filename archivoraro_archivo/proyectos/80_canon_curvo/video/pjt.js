@@ -103,8 +103,8 @@ function faceBig(f, o, id) {
     feliz: [0, 0, 69, 34, 'up'], sonrisa: [0, 0, 70, 35, 'up'], risa: [0, 0, 72, 36, 'up'], lagrimas: [0, 0, 70, 35, 'up'], dientes: [0, 0, 72, 36, 'up'], sorpresa: [0, 0, 75, 37, 'high'], platos: [0, 0, 78, 39, 'high'], sorpresaBoca: [0, 0, 75, 37, 'high'],
     enfadado: [.16, .55, 69, 34, 'angry'], preocupado: [.05, -.3, 69, 34, 'worry'], sudor: [.04, -.3, 70, 35, 'worry'], tristeza: [.2, -.5, 67, 34, 'worry'], duda: [.25, 0, 67, 34, 'one'], guino: [0, 0, 69, 34, 'raise'] }[F0] || [.18, 0, 67, 34, 'flat'];
   // FACE_V (04-12, «muy infantil»): 'B' ojos más pequeños y trazo fino; 'C' ojos de punto negro (como el soldado de la ref. al disparar)
-  const FV = window.FACE_V || 'A', EK = FV === 'B' ? .74 : FV === 'C' ? .5 : 1, LW = FV === 'A' ? 1 : .72;
-  const [lid0, tilt, R0, PR0, bw] = E, R = R0 * EK, PR = FV === 'B' ? R * .52 : PR0 * EK, lid = blk ? 1 : (lid0 < .08 ? 0 : lid0);
+  const FV = window.FACE_V || 'A', A2 = FV === 'A2', EK = FV === 'B' ? .74 : FV === 'C' ? .5 : A2 ? .9 : 1, LW = FV === 'A' ? 1 : A2 ? .85 : .72;
+  const [lid0, tilt, R0, PR0, bw] = E, R = R0 * EK, PR = FV === 'B' ? R * .52 : A2 ? R * .47 : PR0 * EK, lid = blk ? 1 : (lid0 < .08 ? 0 : lid0);
   const px = Math.max(-1, Math.min(1, lk[0] / 26)), py = Math.max(-1, Math.min(1, lk[1] / 26 + .18));
   const eye = (cx, side, closed, lidV) => {
     if (closed) return `<path d="M${cx - R + 8},${EY + 6} Q${cx},${EY + (F0 === 'guino' ? -40 : 18)} ${cx + R - 8},${EY + 6}" stroke="${K}" stroke-width="20" fill="none" stroke-linecap="round"/>`;
@@ -116,6 +116,7 @@ function faceBig(f, o, id) {
     let e = `<defs><clipPath id="${cid}"><path d="M${cx - R - 30},${EY + R + 30} L${cx - R - 30},${side < 0 ? (lidV ? ly1 : EY - R - 30) : (lidV ? ly0 : EY - R - 30)} L${cx + R + 30},${side < 0 ? (lidV ? ly0 : EY - R - 30) : (lidV ? ly1 : EY - R - 30)} L${cx + R + 30},${EY + R + 30}Z"/></clipPath></defs>`;
     e += `<g clip-path="url(#${cid})">${(() => { const sE = sd0 + side * 3.1 + BO * 7.7, dE = wobP(cx, EY, RX, Rr, sE, .05), dP = wobP(ppx, ppy, PR * 1.02, PR * .96, sE + 2, .07, 9);
       if (FV === 'C') return `<path d="${wobP(cx + px * 6, EY + py * 6, RX * .62, Rr * .95, sE, .05)}" fill="${K}"/><ellipse cx="${(cx - 6 + px * 6).toFixed(1)}" cy="${(EY - Rr * .45).toFixed(1)}" rx="5" ry="7" fill="#fbfaf6" opacity=".85"/>`;
+      if (A2) return `<path d="${dE}" fill="#fbfaf6"/><path d="${wobP(cx, EY + Rr * .55, RX * .8, Rr * .3, sE + 5, .04)}" fill="#e6e1d8" opacity=".55"/><path d="${dP}" fill="${K}"/><circle cx="${(ppx - PR * .38).toFixed(1)}" cy="${(ppy - PR * .4).toFixed(1)}" r="${(PR * .22).toFixed(1)}" fill="#fbfaf6"/><path d="${dE}" fill="none" stroke="${K}" stroke-width="${(13 + (sE % 2)).toFixed(1)}" stroke-linejoin="round"/>`;
       return `<path d="${dE}" fill="#fbfaf6"/><path d="${dP}" fill="${K}"/><path d="${dE}" fill="none" stroke="${K}" stroke-width="${((15 + (sE % 3)) * LW).toFixed(1)}" stroke-linejoin="round"/>` + (FV === 'A' ? `<path d="${wobP(cx + 3, EY + 3, RX, Rr, sE, .05)}" fill="none" stroke="${K}" stroke-width="7" stroke-dasharray="${(Rr * 2.4).toFixed(0)} ${(Rr * 4).toFixed(0)}" stroke-dashoffset="${(-Rr * .3).toFixed(0)}"/>` : ''); })()}</g>`;
     if (lidV > .02) { const yA = side < 0 ? ly1 : ly0, yB = side < 0 ? ly0 : ly1;
       const yc = (yA + yB) / 2, hw = Math.sqrt(Math.max(0, R * R - (yc - EY) * (yc - EY))) + 6; e += `<path d="M${cx - hw},${yA + (yB - yA) * (.5 - hw / (2 * R))} L${cx + hw},${yA + (yB - yA) * (.5 + hw / (2 * R))}" stroke="${K}" stroke-width="${(17 * LW).toFixed(1)}" stroke-linecap="round"/>`; }
@@ -124,6 +125,7 @@ function faceBig(f, o, id) {
   s += eye(EX[0], -1, closedAll, lid) + eye(EX[1], 1, closedAll || F0 === 'guino', F0 === 'picaro' ? lid * .3 : lid);
   const by = EY - R - (FV === 'A' ? 34 : 40), brow = (cx, side) => { const t = { flat: [0, 0], up: [-16, -10], high: [-38, -8], raise: side > 0 ? [-30, -12] : [0, 0], one: side > 0 ? [-34, -14] : [4, 4], angry: [26, -26], worry: [-6, 24] }[bw] || [0, 0];
     const yIn = by + t[0] + (bw === 'angry' ? 14 : bw === 'worry' ? -18 : 0), yOut = by + t[0] + (bw === 'angry' ? -8 : bw === 'worry' ? 16 : 0), xIn = cx - side * 22, xOut = cx + side * 70;
+    if (A2) { const mx = (xIn + xOut) / 2, my = Math.min(yIn, yOut) - 16, w = o.browThin ? 7 : 10; return `<path d="M${xIn},${yIn} Q${mx},${my - w} ${xOut},${yOut} Q${mx},${my + w * 1.3} ${xIn},${yIn}Z" fill="${BR}" stroke="${BR}" stroke-width="7" stroke-linejoin="round"/>`; }
     return `<path d="M${xIn},${yIn} Q${(xIn + xOut) / 2},${Math.min(yIn, yOut) - 16} ${xOut},${yOut}" stroke="${BR}" stroke-width="${((o.browThin ? 13 : 19) * LW).toFixed(1)}" fill="none" stroke-linecap="round"/>`; };
   if (bw !== 'angry') s += brow(EX[0], -1) + brow(EX[1], 1);
   if (o.freckles && 0) s += [[360, 950], [392, 978], [422, 948], [790, 950], [820, 978], [760, 972]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#b8704a" opacity=".7"/>`).join('');
@@ -144,7 +146,9 @@ function faceBig(f, o, id) {
     enfadado: o.mustache ? grin(44, 40, 4) : shout(96, 92), preocupado: `<path d="M540,${MY + 14} Q565,${MY - 8} 590,${MY + 8} Q615,${MY + 24} 640,${MY + 2}" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/>`,
     sudor: grin(104, 50), tristeza: `<path d="M548,${MY + 26} Q590,${MY - 14} 632,${MY + 26}" stroke="${K}" stroke-width="16" fill="none" stroke-linecap="round"/>`,
     duda: `<path d="M552,${MY + 10} Q590,${MY + 8} 634,${MY - 14}" stroke="${K}" stroke-width="15" fill="none" stroke-linecap="round"/>`, guino: smile(70, 60, 8) };
-  if (FV !== 'A') { MOUTH.concentrado = `<path d="M556,${MY} L626,${MY + 2}" stroke="${K}" stroke-width="${(15 * LW).toFixed(1)}" stroke-linecap="round"/>`; MOUTH.feliz = smile(70, 56, 4); MOUTH.sonrisa = smile(54, 44, 6); MOUTH.dientes = grin(80, 44); MOUTH.risa = grin(96, 64, -6); }
+  const grin2 = (w, h, dy = 0) => grin(w, h, dy).replace(/stroke-width="8"\/>/, 'stroke-width="5"/>').replace(/stroke-width="15" stroke-linejoin/, 'stroke-width="12" stroke-linejoin');
+  if (A2) { MOUTH.concentrado = `<path d="M560,${MY + 2} Q590,${MY - 4} 624,${MY + 6}" stroke="${K}" stroke-width="13" fill="none" stroke-linecap="round"/>`; MOUTH.feliz = grin2(92, 56); MOUTH.risa = grin2(118, 80, -6); MOUTH.dientes = grin2(108, 50); MOUTH.sudor = grin2(86, 42); MOUTH.sonrisa = smile(58, 50, 6); }
+  else if (FV !== 'A') { MOUTH.concentrado = `<path d="M556,${MY} L626,${MY + 2}" stroke="${K}" stroke-width="${(15 * LW).toFixed(1)}" stroke-linecap="round"/>`; MOUTH.feliz = smile(70, 56, 4); MOUTH.sonrisa = smile(54, 44, 6); MOUTH.dientes = grin(80, 44); MOUTH.risa = grin(96, 64, -6); }
   let m = MOUTH[F0] || MOUTH.serio;
   if (TKv > 0 && !/^(sonrisa|risa|lagrimas|feliz|dientes|sorpresa|platos|sorpresaBoca|enfadado)$/.test(F0)) m = shout(56, 30 + 60 * TKv);
   else if (TKv > 0) m = `<g transform="translate(590,${MY}) scale(1,${(.6 + .6 * TKv).toFixed(3)}) translate(-590,-${MY})">${m}</g>`;

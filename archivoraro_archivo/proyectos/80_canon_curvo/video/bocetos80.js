@@ -3,7 +3,7 @@
 // window.REF_T = segundos de la grabación de la referencia (a 2×) con los que se compara cada boceto.
 Object.assign(TINT, { calle: '1.0 0 0 0 .0  0 .92 0 0 0  0 0 .8 0 0  0 0 0 1 0', calleTensa: '.98 0 0 0 0  0 .9 0 0 0  0 0 .78 0 0  0 0 0 1 0', jardin: TINT.prado });
 Object.assign(RIM, { calle: ['#fff0d0', 1, .7, '#a8c0ff', .3], calleTensa: ['#ffe8c8', 1, .6, '#a8c0ff', .3], jardin: RIM.prado });
-window.WOBBLE = 4; Object.values(RIM).forEach(r => { r[2] = 0; r[4] = 0; }); Object.keys(TINT).forEach(k => { TINT[k] = '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'; });
+window.WOBBLE = 4; window.FACE_V = window.FACE_V || "A2"; Object.values(RIM).forEach(r => { r[2] = 0; r[4] = 0; }); Object.keys(TINT).forEach(k => { TINT[k] = '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'; });
 const SXY = { civil2d: [.95, 1], soldado2d: [.82, 1.04], sargento2d: [1.16, 1], soldadoB2d: [.9, .9], soldadoC2d: [1, 1], ametrallador2d: [1.7, 1.0] };
 for (const [fn, [sx, sy]] of Object.entries(SXY)) { if (fn === 'ametrallador2d') { SHO[fn] = { armL: 'M150,1330', armR: 'M1040,1330' }; continue; } const f = (x, y) => `M${(595 + (x - 595) * sx).toFixed(1)},${(1066 + (y - 1066) * sy).toFixed(1)}`; SHO[fn] = { armL: f(305, 1250), armR: f(885, 1250) }; }
 // plano del espejo: 1) render desde el espejo hacia el nido (con el ametrallador) → imagen; 2) vista del soldado mirando el espejo;
