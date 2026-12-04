@@ -73,7 +73,7 @@ const SHOTS = [
     const MGp = window.MG3; MGp.updateMatrixWorld(true); const muz = MGp.localToWorld(V3(.72, .055, 0)), side = MGp.localToWorld(V3(.1, -.18, -.18));
     const belt = new THREE.CatmullRomCurve3([side, V3((side.x + 5.5) / 2, side.y - .1, (side.z - 35.05) / 2), V3(5.5, 1.42, -35.05)]); for (let i = 0; i <= 16; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.012, .012, .06, 8), P3D.MAT.brass, false); c.position.copy(belt.getPoint(i / 16)); c.rotation.set(Math.PI / 2, 0, i * .2); inScene(c); }
     for (let i = 0; i < 4; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.01, .01, .045, 8), P3D.MAT.brass, false); c.position.set(5.3 + i * .4, .03, -34.2 + (i % 2) * .5); c.rotation.set(Math.PI / 2, i, 0); inScene(c); }
-    const g = Pj('ametrallador2d', 6.0, -36.25, 'confiado', { L: { d: [-120, -300], prop: 'mug', ps: 1.0, front: 1, out: 'out' }, R: { d: [380, -40], hand: 'fist', prop: 'baton', ps: 1.6, front: 1 } }, {}, {}, .34);
+    const g = Pj('ametrallador2d', 6.0, -36.25, 'confiado', { L: { d: [-120, -300], prop: 'mug', ps: 1.0, front: 1, out: 'out' }, R: { d: [380, -40], hand: 'fist', prop: 'baton', ps: 1.6, front: 1 } }, { legs: null }, {}, .17);
     const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cb9b"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cb9b)">${g[1]}</g>`;
     const M0 = P3b(muz.x, muz.y, muz.z), S0 = P3b(6.0, 1.16, -35.9), mugP = window.__PJ2[window.__PJ2.length - 1].hands[0] || [430, 900];
     const wisps = [0, 1, 2].map(i => `<path d="M${(M0.x + i * 10).toFixed(0)},${(M0.y - 10).toFixed(0)} c-40,-50 40,-90 0,-150 c-34,-40 30,-80 4,-130" stroke="#f0eee8" stroke-width="${16 - i * 4}" fill="none" stroke-linecap="round" opacity="${.85 - i * .2}"/>`).join('');
@@ -127,7 +127,9 @@ const SHOTS = [
   // 20 · 27.0 · plano general del nido: la bala da en el casco del ametrallador, que salta
   () => { setup(12, 'street', 'calle'); cam(V3(5.6, 1.6, -25.5), V3(6.0, 3.0, -40.0), 40); const H = P3b(6.0, 1.75, -36.2);
     const hf = P3D.helmet(P3D.MAT.grey, 1, true); hf.position.set(6.25, 2.45, -36.0); hf.rotation.set(.6, .4, .9); inScene(hf);
-    return out([Pj('ametrallador2d', 6.0, -36.3, 'platos', { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, { hat: null }, {}, .42)], sparks(H, H.s * .6, 14, 9) + `<circle cx="${H.x.toFixed(0)}" cy="${H.y.toFixed(0)}" r="${(260 * H.s).toFixed(0)}" fill="none" stroke="#ffffff" stroke-width="6"/>`); },
+    const g = Pj('ametrallador2d', 6.0, -36.3, 'platos', { L: { d: [-200, -380], hand: 'open' }, R: { d: [200, -380], hand: 'open' } }, { hat: null, legs: null }, {}, .3);
+    const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cb20"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cb20)">${g[1]}</g>`;
+    return out([g], sparks(H, H.s * .6, 14, 9) + `<circle cx="${H.x.toFixed(0)}" cy="${H.y.toFixed(0)}" r="${(260 * H.s).toFixed(0)}" fill="none" stroke="#ffffff" stroke-width="6"/>`); },
   // 21 · 28.3 · el soldado, de rodillas para arriba, sonriendo con su fusil doblado
   () => { setup(13, 'street', 'calle'); cam(V3(-4.35, 1.3, 5.6), V3(-4.95, 1.15, 1.4), 34);
     const L = [Pj('soldado2d', -4.95, 1.45, 'risa', { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } })]; holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 }); return out(L); },
@@ -151,7 +153,7 @@ function groundHelmet(x, z, holes = 1, ry = 0, tilt = .3) { const h = P3D.helmet
 // nido permanente: sacos mullidos 3D y ametralladora 3D (sustituyen a los de Blender)
 const BAGM = new THREE.MeshStandardMaterial({ color: '#c8b080', roughness: .9 });
 if (W.G.street_nest) W.G.street_nest.visible = false; if (W.G.street_chair) W.G.street_chair.visible = false; if (W.G.street_mg) W.G.street_mg.visible = false;
-{ const B = new THREE.Group(); B.add(P3D.bagWall(4.5, 7.6, -35.3, 5, 0, BAGM, .72)); const BL = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BL.position.set(4.4, 0, -35.5); BL.rotation.y = -1.2; B.add(BL); const BR2 = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BR2.position.set(7.7, 0, -35.4); BR2.rotation.y = -1.95; B.add(BR2); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.05); MG.position.set(5.2, 1.66, -35.15); MG.lookAt(1.5, 1.66, -25); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; const CHR = P3D.armchair(); CHR.scale.setScalar(1.3); CHR.position.set(6.0, 0, -36.45); W.SITES.street.add(CHR); }
+{ const B = new THREE.Group(); B.add(P3D.bagWall(4.5, 7.6, -35.3, 5, 0, BAGM, .72)); const BL = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BL.position.set(4.4, 0, -35.5); BL.rotation.y = -1.2; B.add(BL); const BR2 = P3D.bagWall(0, 1.9, 0, 4, 0, BAGM, .72); BR2.position.set(7.7, 0, -35.4); BR2.rotation.y = -1.95; B.add(BR2); W.SITES.street.add(B); const MG = P3D.mg(); MG.scale.setScalar(1.05); MG.position.set(5.2, 1.66, -35.7); MG.lookAt(1.5, 1.66, -25); MG.rotateY(-Math.PI / 2); W.SITES.street.add(MG); window.MG3 = MG; const CHR = P3D.armchair(); CHR.scale.setScalar(1.3); CHR.position.set(6.0, 0, -36.45); W.SITES.street.add(CHR); }
 
 window.boceto = i => { CUR = 'b' + i; window.__T = 1; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); const svg = SHOTS[i](); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };
 window.NB = SHOTS.length;

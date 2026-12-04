@@ -140,3 +140,7 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - risa con rejilla de dientes;
   - piel de siempre.
 - La versión «medida» (óvalos en 3/4, cara desplazada, cabeza blanca, sargento morado) le pareció rara: no volver a ella.
+
+## 80 · Personaje sentado tras sacos
+- Sentado = `legs: null` + bajar `y` hasta que la barriga apoye en el cojín + clipPath a la altura de la parte de arriba de los sacos. Nunca dejar piernas colgando ni dibujadas por delante de los sacos.
+- Los objetos 3D que están «detrás» de los sacos (la ametralladora y su trípode) van con la z detrás del frente de los sacos, no delante.
