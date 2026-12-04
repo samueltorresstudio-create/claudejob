@@ -185,3 +185,11 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - Las caras actuales del 80 (ojos irregulares a mano con vida, bocas de la referencia) le ENCANTAN: no tocarlas.
 - (04-12) Caras «muy infantiles» → eligió la A (ojos grandes blancos con pupila) pero mejor hecha: `FACE_V = 'A2'` (por defecto en el 80): ojos ×.9 con contorno limpio de un trazo, pupila SOLO negra (sin brillo, lo pidió) y sombra suave abajo, cejas afiladas rellenas, sin lengua fuera, dientes con líneas finas y sonrisas más estrechas. Descartadas B (ojos pequeños) y C (ojos de punto).
 - (04-12) «Los ladrillos y el suelo parecen un PNG raro»: las texturas pintadas planas (rectángulos de color) no valen en primer plano. Ladrillo, adoquín y tierra van con RELIEVE: mapa de alturas dibujado a la vez que el color → mapa de normales (`H2N` en world80.js), 1024 px, colores apagados, aristas gastadas; el suelo de calle, adoquín pequeño grisáceo como la referencia.
+
+### 80 · Marca de bala y decorado copiados de la referencia (04-12, «la tuya es muy rara y mala»)
+- **Marca de bala**: NADA de hexágono con contorno negro y «cielo» dentro. Como la referencia: halo de hollín gris difuso, desconchón irregular color ladrillo claro, cráter más oscuro, agujero negro pequeño, 3–4 grietas finas; chispas cortas y finas + nube de polvo.
+- **Ladrillo**: naranja vivo (no marrón oscuro), **junta clara gris-beige**, ladrillos de largo desigual, manchas de hollín grandes y difusas, agujeros pequeños repartidos. Textura 2048 a 3 m para que no se note la repetición. Puntos del mapa de alturas muy suaves (de cerca salen cráteres).
+- **Ventanas**: geometría de verdad (Blender `ventana()`): marco crema con cruz de 6 cristales, cristal oscuro con 1–2 reflejos, alféizar y dintel de piedra, contraventanas de **lamas** gris azulado abiertas a ángulos distintos, alguna entornada, colgando de una bisagra o arrancada. Nunca cajas planas.
+- **Yeso**: crema liso con manchas suaves; las rayas verticales parecen cartón.
+- **Adoquín**: piezas rectangulares gris claro a matajunta con junta gris media (no negra). Montones de cascotes = sacos con ladrillos encima.
+- **Cielo** azul con nubes blancas y columnas de humo (base oscura y estrecha que sube y se abre); el tinte cálido no debe volverlo marrón.

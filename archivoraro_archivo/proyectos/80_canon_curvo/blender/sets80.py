@@ -20,10 +20,10 @@ def SG(site, c, size, m, origin):
     SG_N[0] += 1; o = OB(f'{site}_sg{SG_N[0]}', .004); o.box(c, size, M[m]); o.finish(origin=origin); return o
 random.seed(80)
 P = dict(black='#26222c', iron='#3a3644', steel='#7a7e88', steeld='#4a4e58', wood='#8a5a34', woodd='#5a3a22', woodl='#b88a58', beam='#6a4426',
-         glassw='#3a4a5a', fencew='#c8b8a0', fencew2='#a89880', shutterb='#6a7a8c', redl='#a8443a', winframe='#d8c8a8', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
+         glassw='#38444f', glassh='#6c7c8a', fencew='#c8b8a0', fencew2='#a89880', shutterb='#5e6e80', redl='#a8443a', winframe='#d8c8a8', shutter='#4a6a5a', shutter2='#8a4a3a', lamp='#fff2c0', rubber='#2a2630', green='#3aa04a', greend='#2a7a34',
          leaf='#3f9a3a', leafd='#2a7a2c', white='#f4f2ea', bucket='#8a8e96', canvas='#8a7a52', red='#8a3026', rope='#c8a878', stone='#a89a88', soot='#3a3430')
 M = {k: mat(k, v) for k, v in P.items()}
-PAINT = ['sign', 'brick', 'brickhit', 'cobble', 'plaster', 'plaster2', 'plaster3', 'sandbag', 'crate', 'rooftile', 'grass', 'siding', 'dirt', 'poster', 'sky_ruin']
+PAINT = ['shutter', 'sign', 'brick', 'brickhit', 'cobble', 'plaster', 'plaster2', 'plaster3', 'sandbag', 'crate', 'rooftile', 'grass', 'siding', 'dirt', 'poster', 'sky_ruin']
 for n in PAINT: M[n] = mat(n, '#ffffff')
 
 # ================================================= CALLE (x = 0) — copia de la referencia =================================================
@@ -50,6 +50,39 @@ SG('street', (-6.4, 3.0, .34), (1.1, .75, .03), 'sign', O0)
 S.cyl((-3.9, 3.3, .36), (-3.9, 3.0, .36), .015, M['iron'], 6); S.cyl((-3.9, 2.75, .38), (-3.9, 2.73, .38), .26, M['black'], 18); S.box((-3.9, 2.42, .38), (.06, .4, .04), M['black'])
 S.box((-8.6, 2.4, .36), (.08, 1.3, .05), M['wood']); S.box((-8.6, 1.65, .37), (.32, .42, .03), M['steel'])
 # plaza: fachadas al fondo y a los lados (beis, persianas azules), muros en ruinas y cascotes
+# VENTANA como la referencia (04-12): marco crema con cruz (6 cristales), cristal oscuro, alféizar y dintel de piedra,
+# dos contraventanas de lamas gris azulado abiertas a ángulos distintos; alguna entornada, alguna colgando de una bisagra o caída.
+WN = OB('street_win', 0)
+def ventana(u, y, zf, side, axis):
+    n = -side; W_, H_ = 1.0, 1.5
+    def bx(a, yy, b, sa, sy, sb, m, ry=0., rz=0.):
+        if axis == 'z': WN.box((u + a, yy, zf + n * b), (sa, sy, sb), m, ry=ry, rz=rz)
+        else: WN.box((zf + n * b, yy, u + a), (sb, sy, sa), m, ry=ry, rz=rz)
+    bx(0, y, .01, W_, H_, .04, M['glassw'])
+    for sa in (-1, 1): bx(sa * (W_ / 2 + .03), y, .05, .08, H_ + .14, .08, M['winframe'])
+    for sy in (-1, 1): bx(0, y + sy * (H_ / 2 + .03), .05, W_ + .14, .08, .08, M['winframe'])
+    bx(0, y, .045, .05, H_, .05, M['winframe']); bx(0, y + H_ / 6, .045, W_, .05, .05, M['winframe']); bx(0, y - H_ / 6, .045, W_, .05, .05, M['winframe'])
+    bx(.18, y + .3, .035, .06, .5, .01, M['glassh'], rz=.5); bx(-.25, y - .35, .035, .04, .35, .01, M['glassh'], rz=.5)
+    bx(0, y - H_ / 2 - .12, .1, W_ + .4, .1, .22, M['stone']); bx(0, y + H_ / 2 + .14, .05, W_ + .3, .14, .1, M['stone'])
+    sw = W_ / 2 + .04
+    for sx in (-1, 1):
+        r = random.random()
+        if r < .06: continue                                    # contraventana arrancada
+        th = random.uniform(.02, .12) if r < .7 else random.uniform(.6, 1.3)
+        tilt = random.uniform(.25, .45) * sx if r > .93 else 0.  # colgando de una bisagra
+        hx = sx * (W_ / 2 + .1)
+        # dirección de la contraventana (a lo largo, fuera) y ry en coordenadas de three
+        da, db = math.cos(th) * sx, math.sin(th)
+        dx, dz = (da, db * n) if axis == 'z' else (db * n, da)
+        ry = math.atan2(-dz, dx)
+        lz = (math.sin(ry), math.cos(ry)); lx = (math.cos(ry), -math.sin(ry))
+        hx0, hz0 = (u + hx, zf + n * .08) if axis == 'z' else (zf + n * .08, u + hx)
+        dy = -abs(tilt) * .25
+        def sb(l, yy, sz_, m, off=0.):
+            WN.box((hx0 + lx[0] * l + lz[0] * off, y + yy + dy, hz0 + lx[1] * l + lz[1] * off), sz_, m, ry=ry, rz=tilt)
+        sb(sw / 2, 0, (sw, H_ + .1, .04), M['shutter'])
+        for yy in (-(H_ + .1) / 2 + .05, 0, (H_ + .1) / 2 - .05): sb(sw / 2, yy, (sw, .08, .06), M['shutterb'])
+        for l in (.04, sw - .04): sb(l, 0, (.08, H_ + .1, .06), M['shutterb'])
 def fachada(x0, x1, zf, side, h, mat_, axis='z'):
     cx = (x0 + x1) / 2
     if axis == 'z': S.box((cx, h / 2, zf + side * 3), (x1 - x0, h, 6), M[mat_]); S.box((cx, h + .2, zf + side * 3), (x1 - x0 + .3, .4, 6.3), M['stone'])
@@ -62,14 +95,21 @@ def fachada(x0, x1, zf, side, h, mat_, axis='z'):
             P_ = (lambda a, b, c: (a, b, c)) if axis == 'z' else (lambda a, b, c: (c, b, a))
             sz = (lambda a, b, c: (a, b, c)) if axis == 'z' else (lambda a, b, c: (c, b, a))
             if fl == 0 and i % 3 == 1: S.box(P_(u, 1.2, zf - side * .03), sz(1.2, 2.4, .1), M['woodd']); continue
-            S.box(P_(u, y, zf - side * .03), sz(1.0, 1.5, .08), M['glassw']); S.box(P_(u, y, zf - side * .05), sz(1.18, 1.68, .04), M['winframe'])
-            for sx in (-1, 1): S.box(P_(u + sx * .8, y, zf - side * .1), sz(.5, 1.6, .05), M['shutterb'])
+            ventana(u, y, zf, side, axis)
 fachada(-30, 40, -46, -1, 12.0, 'plaster'); fachada(-34, 6, 22, 1, 12.0, 'plaster2'); fachada(6, 40, 16, 1, 9.0, 'plaster3'); fachada(-44, -8, 26, 1, 9.0, 'plaster2', axis='x'); fachada(-44, -10, -24, -1, 9.0, 'plaster3', axis='x')
+WN.finish(origin=O0)
 for x, z, w, h in ((12, -30, 6, 2.4), (-6, -33, 5, 1.8), (16, -20, 4, 1.4)):
     S.box((x, h / 2, z), (w, h, .5), M['brick'], ry=.2); [S.box((x - w / 2 + j * .9, h + random.uniform(-.3, .2), z), (.8, .4, .52), M['brick'], ry=.2) for j in range(int(w / .9))]
 for i in range(90):
     x = random.uniform(-14, 22); z = random.uniform(-40, -1)
     S.box((x, .07, z), (.26, .12, .13), M['brick'], ry=random.uniform(0, 3))
+RB = OB('street_rubble', .03)
+for x, z in ((4.5, -6), (-3, -12), (10, -14), (-8, -20), (15, -9), (2, -26), (-1, -4.5)):
+    for k in range(random.randint(1, 2)): RB.ico((x + k * .5, .18, z + k * .2), .42, M['sandbag'], sc=(1.1, .45, .75), sub=2)
+    for k in range(random.randint(7, 12)):
+        a = random.uniform(0, 6.3); r = random.uniform(0, .45)
+        RB.box((x + math.cos(a) * r, .3 + random.uniform(0, .2), z + math.sin(a) * r * .7), (.26, .1, .13), M['brick'], ry=random.uniform(0, 3), rx=random.uniform(-.4, .4), rz=random.uniform(-.4, .4))
+RB.finish(origin=O0)
 for x, z in ((3, -8), (-4, -15), (9, -22)): S.box((x, .25, z), (1.2, .5, .8), M['stone'], ry=random.uniform(0, 1))
 S.finish(origin=O0)
 # ---------- nido (6, −36) ----------
