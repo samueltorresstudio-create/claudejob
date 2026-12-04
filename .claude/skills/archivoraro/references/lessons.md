@@ -159,4 +159,5 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - un ojo algo más grande que el otro;
   - pupila irregular, la mitad del ojo, sin brillo;
   - el trazo «tiembla» 8 veces por segundo (boil) para que tenga vida propia.
+- Boca y contorno igual de irregulares: filtro de temblor (feTurbulence + feDisplacementMap, `window.WOBBLE` ≈ 11, semilla cambia 8 veces por segundo) sobre todo el personaje en `sc_head.js`.
 - Cabeza blanca y lisa y sin luz de borde (RIM/TINT a cero en el 80): el halo gris claro parecía un fallo.
