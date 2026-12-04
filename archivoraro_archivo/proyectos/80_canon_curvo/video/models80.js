@@ -71,7 +71,7 @@ function cascoPalo(agujero = 0) {
   return `<path d="M0,0 L0,-520" stroke="#7a5030" stroke-width="26" stroke-linecap="round"/><path d="M0,0 L0,-520" stroke="${TK}" stroke-width="38" stroke-linecap="round" opacity=".0"/>
     <g transform="translate(0,-560)"><path d="M-170,40 C-170,-80 -90,-140 0,-140 C90,-140 170,-80 170,40 C200,46 210,62 200,72 C100,90 -100,90 -200,72 C-210,62 -200,46 -170,40Z" fill="#64743e" stroke="${TK}" stroke-width="13"/>
     <path d="M-110,-70 C-70,-110 -20,-120 30,-118" stroke="#d4e0a8" stroke-width="14" fill="none" opacity=".5" stroke-linecap="round"/>
-    ${agujero ? `<circle cx="30" cy="-40" r="24" fill="#120e0c" stroke="#3a3a3a" stroke-width="6"/><circle cx="-60" cy="-10" r="18" fill="#120e0c" stroke="#3a3a3a" stroke-width="5"/>` : ''}</g>`;
+    ${agujero ? balaHole(30, -40, 22, .3) + balaHole(-70, -10, 17, 1.1, 0) : ''}</g>`;
 }
 if (window.ACT && ACT.PROP) {
   for (let i = 0; i <= 10; i++) ACT.PROP['rifle' + i] = s => `<g transform="scale(${s})">${rifleSVG(i / 10)}</g>`;
@@ -87,7 +87,14 @@ const STRAW = id => `<path d="M120,600 C200,560 990,560 1070,600 C1100,640 1000,
 // civil del jardín (camisa blanca, tirantes) y casco con agujero puesto en la cabeza
 function civil2d(o = {}) { const C = ['#f4f2ea', '#e4e0d4', '#c8c2b4', '#8a8478', '#ffffff', '#ffffff'];
   return soldier(o, { id: 'ci', sx: .95, top: C, bodyIn: id => `<path d="M450,1100 L470,1850 M740,1100 L720,1850" stroke="#3a4a7a" stroke-width="26"/>${[1300, 1450, 1600].map(y => `<circle cx="595" cy="${y}" r="12" fill="#c8c2b4" stroke="${TK}" stroke-width="5"/>`).join('')}`, hat: STRAW }); }
-const cascoAgujero = id => casco(id, OLIVA) + `<circle cx="470" cy="470" r="44" fill="#120e0c" stroke="#d8c8a8" stroke-width="10"/><path d="M470,420 c-40,-80 50,-120 0,-220" stroke="#e8e8e8" stroke-width="22" fill="none" opacity=".7" stroke-linecap="round"/>`;
+// agujero de bala de verdad: chapa rota con pétalos doblados hacia fuera, abolladura y humo
+const balaHole = (cx, cy, r, rot = 0, smoke = 1) => { let pet = '', hole = '';
+  for (let i = 0; i < 7; i++) { const a = rot + i * 2 * Math.PI / 7, a1 = a - .4, a2 = a + .4, L = r * (1.7 + (i % 3) * .2);
+    pet += `<path d="M${(cx + Math.cos(a1) * r * .8).toFixed(1)},${(cy + Math.sin(a1) * r * .8).toFixed(1)} L${(cx + Math.cos(a) * L).toFixed(1)},${(cy + Math.sin(a) * L).toFixed(1)} L${(cx + Math.cos(a2) * r * .8).toFixed(1)},${(cy + Math.sin(a2) * r * .8).toFixed(1)}Z" fill="${i % 2 ? '#9aaa68' : '#c2d08e'}" stroke="${TK}" stroke-width="4" stroke-linejoin="round"/>`;
+    hole += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r * (i % 2 ? .78 : 1)).toFixed(1)},${(cy + Math.sin(a) * r * (i % 2 ? .78 : 1)).toFixed(1)} `; }
+  return `<ellipse cx="${cx}" cy="${cy + 4}" rx="${r * 2.1}" ry="${r * 1.8}" fill="#3a4424" opacity=".35"/>` + pet + `<path d="${hole}Z" fill="#0c0a08" stroke="${TK}" stroke-width="7"/><path d="M${cx - r * .5},${cy - r * .55} q${r * .4},-${r * .25} ${r * .9},0" stroke="#e8e0c0" stroke-width="5" fill="none" opacity=".8"/>` +
+    (smoke ? `<path d="M${cx},${cy - r} c-36,-60 40,-100 0,-180 c-26,-40 24,-70 4,-110" stroke="#ecebe6" stroke-width="18" fill="none" opacity=".6" stroke-linecap="round"/>` : ''); };
+const cascoAgujero = id => casco(id, OLIVA) + balaHole(450, 480, 34, .3) + balaHole(760, 420, 28, 1.1);
 // la ametralladora vista desde detrás (punto de vista del ametrallador)
 const mgRear = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-60,-40 L60,-40 L80,600 L-80,600Z" fill="#4a4e58" stroke="${TK}" stroke-width="16"/><rect x="-150" y="80" width="300" height="200" rx="30" fill="#5a5e68" stroke="${TK}" stroke-width="16"/>
   <circle cx="0" cy="-90" r="80" fill="none" stroke="${TK}" stroke-width="34"/><circle cx="0" cy="-90" r="80" fill="none" stroke="#6a6e78" stroke-width="16"/><path d="M0,-170 L0,-40" stroke="${TK}" stroke-width="14"/>
