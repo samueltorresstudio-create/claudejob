@@ -197,7 +197,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - **79 · Vacas con gafas VR**: ENTREGADO CON VOZ el 30-11-2026 (69,7 s; voz de ElevenLabs con pausas recortadas, música nueva acústica más suave y baja, efectos). Portada y textos en `textos/publicar_79_vacas.txt`. Listo para publicar.
 
 - **80 · El cañón curvo** (copia en nuestro estilo de la referencia del fusil doblado con espejo; fábula, no hecho real):
-  - Bocetos v3 de los 21 planos enviados el 04-12-2026 (`proyectos/80_canon_curvo/bocetos_80_v3.jpg`).
+  - Bocetos v4 de los 21 planos (04-12-2026, `proyectos/80_canon_curvo/bocetos_80_v4.jpg`): caras A2, fusil gordo, ladrillo/adoquín/tierra/yeso con relieve.
+  - Animación del disparo aprobada a medias («mejorable»): `video/anim/disparo.mp4` (actuación con pista `act`, cañón doblado en HORIZONTAL rodeando la esquina, cámara alta, sombra en L). También `palo.mp4` e `impacto.mp4` re-renderizados con todo lo nuevo.
+  - Preferencias del 04-12: caras A2 (ojos grandes con pupila SOLO negra, sin lengua, dientes finos); fusil gordo y oscuro (no de juguete); el cañón nunca apunta al suelo; cabeza casi quieta, la actuación va en el cuerpo; nada de texturas planas.
   - Caras copiadas de la referencia: ojos y contorno a mano alzada con temblor, cabeza blanca, enfado en «> <» y bigote plano. Ver `lessons.md`.
   - También: fusil cel con espejo, ametralladora nueva (`mg3d.js`), casco con dos agujeros, ametrallador sentado tras los sacos y manguera doblada.
   - Estándar de producción obligatorio en `references/estandar.md`.

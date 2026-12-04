@@ -182,7 +182,14 @@ const W2 = (() => {
       for (let i = 0; i < 900; i++) { const x = rn() * w, y = rn() * h, r = 2 + rn() * 7; g.fillStyle = ['#8e7258', '#a08466', '#6e5844', '#c2a482'][i % 4]; g.beginPath(); g.ellipse(x, y, r, r * .75, rn() * 3, 0, 7); g.fill(); gh.fillStyle = '#fff'; gh.beginPath(); gh.arc(x, y, r * .8, 0, 7); gh.fill(); }
       speck(g, w, h, 5000, ['rgba(70,45,25,.3)', 'rgba(250,230,200,.25)'], .5, 1.8, rn); gh.filter = 'blur(2px)'; gh.drawImage(gh.canvas, 0, 0); });
     { const [bc, bh] = brick2(0), [hc, hh] = brick2(1), [cc, ch] = cobble2(), [dc, dh] = dirt2(); S.brick = bc; S.brickhit = hc; S.cobble = cc; S.dirt = dc;
-      const NM = { brick: H2N(bh, 4), brickhit: H2N(hh, 4), cobble: H2N(ch, 3), dirt: H2N(dh, 2.5) };
+      // yeso: relieve de enlucido (manchas suaves, grietas finas y desconchones)
+      const plasterH = sd => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), rn = rn0(sd + 40); g.fillStyle = '#808080'; g.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 260; i++) { g.fillStyle = rn() < .5 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.08)'; g.beginPath(); g.ellipse(rn() * 512, rn() * 512, 8 + rn() * 40, 6 + rn() * 30, rn() * 3, 0, 7); g.fill(); }
+        speck(g, 512, 512, 4000, ['rgba(0,0,0,.25)', 'rgba(255,255,255,.25)'], .5, 1.6, rn);
+        g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 1.5; for (let i = 0; i < 6; i++) { let x = rn() * 512, y = rn() * 512; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rn() - .5) * 40; y += 8 + rn() * 20; g.lineTo(x, y); } g.stroke(); }
+        for (let i = 0; i < 4; i++) { g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); const x = rn() * 512, y = rn() * 512; for (let j = 0; j < 9; j++) { const a = j / 9 * 7, r = 10 + rn() * 22; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * .7); } g.fill(); }
+        const c2 = document.createElement('canvas'); c2.width = c2.height = 512; const g2 = c2.getContext('2d'); g2.filter = 'blur(1.5px)'; g2.drawImage(c, 0, 0); return c2; };
+      const NM = { brick: H2N(bh, 4), brickhit: H2N(hh, 4), cobble: H2N(ch, 3), dirt: H2N(dh, 2.5), plaster: H2N(plasterH(1), 3), plaster2: H2N(plasterH(2), 3), plaster3: H2N(plasterH(3), 3) };
       for (const k in NM) if (SIGN[k]) { SIGN[k].normalMap = NM[k]; SIGN[k].normalScale = new T.Vector2(1.6, 1.6); SIGN[k].roughness = .85; } }
     for (const k in S) if (SIGN[k]) { SIGN[k].map = S[k]; SIGN[k].needsUpdate = true; }
   }

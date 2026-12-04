@@ -3,6 +3,7 @@
 // window.REF_T = segundos de la grabación de la referencia (a 2×) con los que se compara cada boceto.
 Object.assign(TINT, { calle: '1.0 0 0 0 .0  0 .92 0 0 0  0 0 .8 0 0  0 0 0 1 0', calleTensa: '.98 0 0 0 0  0 .9 0 0 0  0 0 .78 0 0  0 0 0 1 0', jardin: TINT.prado });
 Object.assign(RIM, { calle: ['#fff0d0', 1, .7, '#a8c0ff', .3], calleTensa: ['#ffe8c8', 1, .6, '#a8c0ff', .3], jardin: RIM.prado });
+window.RREST = window.RREST || { side: -1, world: 1, yaw: 35 };   // 04-12: el fusil en reposo nunca apunta al suelo: codo en horizontal
 window.WOBBLE = 4; window.FACE_V = window.FACE_V || "A2"; Object.values(RIM).forEach(r => { r[2] = 0; r[4] = 0; }); Object.keys(TINT).forEach(k => { TINT[k] = '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'; });
 const SXY = { civil2d: [.95, 1], soldado2d: [.82, 1.04], sargento2d: [1.16, 1], soldadoB2d: [.9, .9], soldadoC2d: [1, 1], ametrallador2d: [1.7, 1.0] };
 for (const [fn, [sx, sy]] of Object.entries(SXY)) { if (fn === 'ametrallador2d') { SHO[fn] = { armL: 'M150,1330', armR: 'M1040,1330' }; continue; } const f = (x, y) => `M${(595 + (x - 595) * sx).toFixed(1)},${(1066 + (y - 1066) * sy).toFixed(1)}`; SHO[fn] = { armL: f(305, 1250), armR: f(885, 1250) }; }
@@ -166,6 +167,8 @@ const clearScene = () => { while (SCN.length) W.scene.remove(SCN.pop()); };
 const lastPJ = () => window.__PJ2[window.__PJ2.length - 1];
 // fusil 3D en la mano (capa delantera): ang = giro en el plano de la pantalla (grados), yaw = giro hacia/desde cámara
 function holdRifle(o = {}) { const e = lastPJ(), hd = e.hands[o.hand === 'L' ? 0 : 1] || e.hands[0]; const P = P3D.atScreen(hd[0], hd[1], e.d - .08);
+  if (window.RREST && o.bend && o.side === undefined && o.flip) Object.assign(o, window.RREST);
+  if (o.fat === undefined) { o.fat = 1.7; o.thick = o.thick || [1.3, 1.45]; }   // fusil gordo de dibujo en todos los planos (04-12)
   const r = P3D.rifle({ bend: o.bend ?? 0, mirror: o.mirror, side: o.side, fat: o.fat }); r.position.copy(P); if (o.world) r.quaternion.set(0, 0, 0, 1); else r.quaternion.copy(W.camera.quaternion); if (o.flip) r.rotateY(Math.PI); r.rotateZ((o.ang || 0) * Math.PI / 180); r.rotateY((o.yaw || 0) * Math.PI / 180); r.rotateX((o.roll || 0) * Math.PI / 180);
   r.translateX(.12); r.scale.setScalar(o.sc || 1);
   // thick = [ky, kz]: fusil «de dibujo» más gordo (el usuario: «parece de juguete, muy fino»); el espejo se compensa para seguir redondo
