@@ -210,3 +210,7 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - sube la cámara lo justo para que lo volcado se vea por encima de los sacos.
 - Un personaje en equilibrio sobre un único punto (el borde del respaldo) LEE COMO FLOTANDO aunque matemáticamente toque. Tiene que apoyarse en una superficie amplia.
 - No escales en un solo eje un objeto que luego gira (el sillón a 1,3/1,0/1,3): se ve aplastado y deforma el giro.
+
+## Guion copiado de la referencia (80, 04-12-2026)
+- El guion v1 del 80 era casi una traducción frase a frase de la voz del vídeo de referencia, y el usuario lo vio («Has copiado el guion del otro vídeo»). Copiar la referencia vale para los PLANOS, nunca para el TEXTO.
+- Antes de dar un guion inspirado en una referencia, transcribe su voz (faster-whisper; pásale el audio como array de `soundfile`, porque la ruta da error con av) y compara: ninguna frase traducida, otra explicación, otro gancho y otro final.

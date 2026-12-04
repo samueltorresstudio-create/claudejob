@@ -1,22 +1,23 @@
-80 · EL CAÑÓN CURVO — guion v1 (01-12-2026). Idea de la referencia del usuario (soldado que dobla el cañón para disparar desde la esquina), con texto PROPIO en español.
-Historia inventada (fábula) inspirada en un invento real: los cañones curvos con visor de espejo de la Segunda Guerra Mundial. No presentarla como un hecho concreto.
-≈ 190 palabras ≈ 62–66 s. Sin bucle (el usuario no lo quiere).
+80 · EL CAÑÓN CURVO — guion v2 (04-12-2026), TEXTO PROPIO.
+La v1 era casi una traducción de la voz de la referencia (comprobado transcribiéndola con Whisper) → descartada.
+Mismos planos (ya animados), frases nuevas, otro gancho, otra explicación y otro final.
+Historia inventada (fábula); el invento es real: cañón curvo «Krummlauf» con visor de espejos para el StG 44, Alemania, Segunda Guerra Mundial (Wikipedia «Krummlauf»; Sandboxx; Panzerworld). No dar cifras de vida del cañón: las fuentes no coinciden.
+≈ 195 palabras ≈ 62–66 s. 3 etiquetas.
 
-PARA ELEVENLABS (etiquetas solo en 3 líneas):
-Este soldado está doblando el cañón del único fusil que le queda a su escuadra.
-[angry] El sargento lo agarra del cuello: «¿Estás loco? ¡Es el último fusil que tenemos!»
-Pero él ni levanta la vista. Le engancha un espejito al cañón… y dice: «Llévame a esa esquina».
-Al otro lado de esa esquina hay una ametralladora.
-Y todo el que ha asomado la cabeza… no ha llegado ni a apuntar.
-Mientras tanto, la ametralladora se está comiendo la pared, ladrillo a ladrillo.
-Y al fondo de la calle, el ametrallador está teniendo el día más fácil de su guerra.
-Solo tiene que apuntar al borde de esa pared… y esperar a que salga una cabeza.
-El sargento prueba: asoma su casco en un palo… y vuelve con dos agujeros.
-Entonces el del fusil doblado se pega al borde de la pared.
-Verás: el cañón de un fusil es solo un tubo… como una manguera.
-Lo doblas como quieras, y lo que sale, sale hacia donde apunta la punta.
-Así que lo único que asoma por la esquina… es la punta del cañón.
-Y en el espejito ve al ametrallador… todavía esperando una cabeza.
-Aprieta el gatillo… y el casco del ametrallador sale volando.
-[deadpan] Y el sargento, que hace un minuto quería matarlo…
-[deadpan] [slowly] ahora le pide que le doble… el suyo.
+PARA ELEVENLABS:
+¿Cómo le disparas a alguien… sin asomar ni la nariz?
+Este soldado lo sabe, aunque su sargento cree que está loco.
+[angry] «¡Suelta eso! ¡Es el único fusil que nos queda!»
+Porque está torciendo el cañón hasta dejarlo mirando al suelo. Y le pega un espejito.
+A la vuelta de la esquina hay un nido de sacos con una ametralladora.
+Cada cabeza que asoma, la ametralladora la encuentra.
+Y el muro que los tapa pierde un ladrillo cada pocos segundos.
+Allí, el ametrallador vigila el borde del muro desde un sillón, con su café.
+El sargento lo comprueba: saca su casco en un palo… y vuelve con dos agujeros.
+Ahora le toca al del fusil torcido. Se pega a la pared sin asomar nada.
+El truco: dentro del cañón, la bala va por donde vaya el tubo. Si el tubo dobla la esquina… la bala también.
+Por la esquina solo asoma la punta, y el espejito para ver.
+En el reflejo, el ametrallador sigue esperando una cabeza que nunca va a salir.
+Un disparo. El casco sale volando… y el sillón se va de espaldas con él dentro.
+[deadpan] Esta historia es inventada. Pero el fusil no.
+[slowly] Los alemanes lo fabricaron de verdad y lo llamaron Krummlauf… cañón torcido.
