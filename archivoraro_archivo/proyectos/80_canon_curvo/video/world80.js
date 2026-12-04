@@ -34,7 +34,7 @@ const W2 = (() => {
   // ---------- materiales de tebeo + materiales que brillan ----------
   const MATS = {}, SIGN = {};
   const PAINTED = /^(sign|brick|brickhit|cobble|plaster|plaster2|plaster3|sandbag|crate|rooftile|grass|siding|dirt|poster)$/;
-  const TILE = { brickhit: 1.5, brick: 1.5, cobble: 1.4, plaster: 3, plaster2: 3, plaster3: 3, sandbag: .7, rooftile: 1.2, grass: 3, siding: 1.5, dirt: 3 };
+  const TILE = { brickhit: 1.5, brick: 1.5, cobble: 1.1, plaster: 3, plaster2: 3, plaster3: 3, sandbag: .7, rooftile: 1.2, grass: 3, siding: 1.5, dirt: 3 };
   const GLOW = /^(lamp)$/;
   function toon(m) { if (MATS[m.name]) return MATS[m.name]; let o;
     if (GLOW.test(m.name)) { o = new T.MeshBasicMaterial({ color: m.color.clone(), fog: m.name === 'snow' }); o.name = m.name; if (PAINTED.test(m.name)) { o.color.set('#ffffff'); SIGN[m.name] = o; } return (MATS[m.name] = o); }
@@ -141,6 +141,49 @@ const W2 = (() => {
       sign: cv(512, 340, (g, w, h) => { g.fillStyle = '#e8dcbc'; g.fillRect(0, 0, w, h); speck(g, w, h, 500, ['rgba(120,90,50,.25)'], 1, 3, rn0(31)); g.strokeStyle = '#3a2a1a'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20); txt(g, 'FUSILES', w / 2, h / 2, 120, '#2a1c12', null, 0, 900, 'Inter'); }),
       poster: cv(360, 500, (g, w, h) => { g.fillStyle = '#e8dcb8'; g.fillRect(0, 0, w, h); g.fillStyle = '#b8342c'; g.fillRect(20, 20, w - 40, 160); txt(g, 'AVISO', w / 2, 100, 80, '#f4ecd8'); txt(g, 'TOQUE DE QUEDA', w / 2, 250, 38, '#2a2020'); txt(g, '21:00', w / 2, 330, 90, '#2a2020'); g.fillStyle = 'rgba(80,60,40,.25)'; g.fillRect(0, h - 90, w, 90); }),
     };
+    // v2 (04-12, «los ladrillos y el suelo parecen un PNG raro»): ladrillo y adoquín con RELIEVE (mapa de normales sacado de un mapa de alturas
+    // dibujado a la vez que el color), más resolución, colores apagados como la referencia, aristas gastadas y adoquines pequeños grisáceos.
+    const H2N = (hc, k = 3) => { const w = hc.width, h = hc.height, src = hc.getContext('2d').getImageData(0, 0, w, h).data, c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'), out = g.createImageData(w, h), d = out.data, H = (x, y) => src[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const nx = -(H(x + 1, y) - H(x - 1, y)) * k, ny = (H(x, y + 1) - H(x, y - 1)) * k, l = Math.hypot(nx, ny, 1), i = (y * w + x) * 4;
+        d[i] = (nx / l * .5 + .5) * 255; d[i + 1] = (ny / l * .5 + .5) * 255; d[i + 2] = (1 / l * .5 + .5) * 255; d[i + 3] = 255; }
+      g.putImageData(out, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 16; return t; };
+    const pair = (w, h, f) => { const c = document.createElement('canvas'), hc = document.createElement('canvas'); c.width = hc.width = w; c.height = hc.height = h; f(c.getContext('2d'), hc.getContext('2d'), w, h); return [REP(c), hc]; };
+    const chip = (g, x, y, bw, bh, r, rn) => { g.beginPath(); const n = 22; for (let i = 0; i < n; i++) { const t = i / n, side = Math.floor(t * 4), u = t * 4 - side, j = (rn() - .5) * 3 + (rn() < .06 ? -rn() * 9 : 0);
+        const [px, py] = side === 0 ? [x + u * bw, y - j] : side === 1 ? [x + bw + j, y + u * bh] : side === 2 ? [x + bw - u * bw, y + bh + j] : [x - j, y + bh - u * bh]; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.closePath(); };
+    const brick2 = hits => pair(1024, 1024, (g, gh, w, h) => { const rn = rn0(hits ? 17 : 5), rows = 8, bh = h / rows, bw = w / 3, M = 9;
+      g.fillStyle = '#4a3a30'; g.fillRect(0, 0, w, h); speck(g, w, h, 6000, ['rgba(30,20,15,.35)', 'rgba(140,120,100,.25)'], .6, 2.2, rn);
+      gh.fillStyle = '#000'; gh.fillRect(0, 0, w, h);
+      for (let r = 0; r < rows; r++) for (let c = -1; c < 4; c++) { const x = c * bw + (r % 2) * bw / 2 + M, y = r * bh + M, ww = bw - 2 * M, hh = bh - 2 * M, k = rn();
+        const base = ['#9a4a32', '#8a3f2c', '#a85638', '#7c3626', '#9c5240', '#ae6446', '#74321f', '#934634'][Math.floor(k * 8)];
+        g.save(); chip(g, x, y, ww, hh, 0, rn); g.clip(); g.fillStyle = base; g.fillRect(x - 10, y - 10, ww + 20, hh + 20);
+        const gr = g.createLinearGradient(x, y, x, y + hh); gr.addColorStop(0, 'rgba(255,215,180,.16)'); gr.addColorStop(.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(40,10,5,.22)'); g.fillStyle = gr; g.fillRect(x, y, ww, hh);
+        for (let i = 0; i < 5; i++) { g.fillStyle = rn() < .5 ? 'rgba(60,20,10,.12)' : 'rgba(255,200,160,.1)'; g.beginPath(); g.ellipse(x + rn() * ww, y + rn() * hh, 20 + rn() * 50, 8 + rn() * 16, 0, 0, 7); g.fill(); }
+        speck(g, w, h, 0, [], 0, 0, rn); for (let i = 0; i < 70; i++) { g.fillStyle = rn() < .5 ? 'rgba(40,15,5,.35)' : 'rgba(255,220,190,.25)'; g.fillRect(x + rn() * ww, y + rn() * hh, 1 + rn() * 2.5, 1 + rn() * 2.5); }
+        g.restore();
+        gh.save(); gh.filter = 'blur(4px)'; chip(gh, x + 2, y + 2, ww - 4, hh - 4, 0, rn); gh.fillStyle = '#fff'; gh.fill(); gh.restore();
+        gh.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 30; i++) { gh.beginPath(); gh.arc(x + rn() * ww, y + rn() * hh, 1 + rn() * 3, 0, 7); gh.fill(); } }
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(30,20,20,.1)'); gr.addColorStop(1, 'rgba(30,20,20,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      if (hits) for (let i = 0; i < 4; i++) { const x = 120 + rn() * (w - 240), y = 120 + rn() * (h - 240), r = 10 + rn() * 10;
+        g.fillStyle = 'rgba(200,150,120,.6)'; g.beginPath(); for (let j = 0; j < 9; j++) { const a = j / 9 * 7, rr = r * (1.4 + rn() * .6); g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill();
+        g.fillStyle = '#1e1414'; g.beginPath(); g.arc(x, y, r * .7, 0, 7); g.fill(); gh.fillStyle = '#000'; gh.beginPath(); gh.arc(x, y, r * 1.2, 0, 7); gh.fill(); } });
+    const cobble2 = () => pair(1024, 1024, (g, gh, w, h) => { const rn = rn0(9), rows = 16, bh = h / rows;
+      g.fillStyle = '#2e2620'; g.fillRect(0, 0, w, h); gh.fillStyle = '#000'; gh.fillRect(0, 0, w, h);
+      for (let r = 0; r < rows; r++) { let x = -rn() * 60; while (x < w) { const bw = 70 + rn() * 50, y = r * bh + 5, hh = bh - 10, ww = bw - 9, k = rn();
+          const base = ['#8a8276', '#9a9184', '#7c7468', '#a49a8a', '#857a6a', '#968a78'][Math.floor(k * 6)];
+          for (const ox of [0, -w]) { if (x + ox + ww < 0) continue; g.save(); g.beginPath(); g.roundRect(x + ox, y, ww, hh, 14); g.clip(); g.fillStyle = base; g.fillRect(x + ox, y, ww, hh);
+            const gr = g.createRadialGradient(x + ox + ww * .4, y + hh * .35, 2, x + ox + ww * .5, y + hh * .5, ww * .7); gr.addColorStop(0, 'rgba(255,250,235,.22)'); gr.addColorStop(1, 'rgba(30,20,10,.3)'); g.fillStyle = gr; g.fillRect(x + ox, y, ww, hh);
+            for (let i = 0; i < 40; i++) { g.fillStyle = rn() < .5 ? 'rgba(40,30,20,.3)' : 'rgba(255,245,225,.22)'; g.fillRect(x + ox + rn() * ww, y + rn() * hh, 1 + rn() * 2, 1 + rn() * 2); } g.restore();
+            gh.save(); gh.filter = 'blur(6px)'; gh.beginPath(); gh.roundRect(x + ox + 3, y + 3, ww - 6, hh - 6, 16); gh.fillStyle = '#d8d8d8'; gh.fill(); gh.filter = 'blur(10px)'; gh.beginPath(); gh.ellipse(x + ox + ww / 2, y + hh / 2, ww * .3, hh * .25, 0, 0, 7); gh.fillStyle = '#fff'; gh.fill(); gh.restore(); }
+          x += bw; } }
+      for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(40,30,20,.12)'; g.beginPath(); g.ellipse(rn() * w, rn() * h, 40 + rn() * 90, 20 + rn() * 50, rn() * 3, 0, 7); g.fill(); } });
+    const dirt2 = () => pair(1024, 1024, (g, gh, w, h) => { const rn = rn0(23); g.fillStyle = '#b48a62'; g.fillRect(0, 0, w, h); gh.fillStyle = '#808080'; gh.fillRect(0, 0, w, h);
+      for (let i = 0; i < 60; i++) { g.fillStyle = rn() < .5 ? 'rgba(90,60,35,.12)' : 'rgba(235,205,160,.12)'; g.beginPath(); g.ellipse(rn() * w, rn() * h, 40 + rn() * 120, 30 + rn() * 80, rn() * 3, 0, 7); g.fill(); }
+      for (let i = 0; i < 900; i++) { const x = rn() * w, y = rn() * h, r = 2 + rn() * 7; g.fillStyle = ['#8e7258', '#a08466', '#6e5844', '#c2a482'][i % 4]; g.beginPath(); g.ellipse(x, y, r, r * .75, rn() * 3, 0, 7); g.fill(); gh.fillStyle = '#fff'; gh.beginPath(); gh.arc(x, y, r * .8, 0, 7); gh.fill(); }
+      speck(g, w, h, 5000, ['rgba(70,45,25,.3)', 'rgba(250,230,200,.25)'], .5, 1.8, rn); gh.filter = 'blur(2px)'; gh.drawImage(gh.canvas, 0, 0); });
+    { const [bc, bh] = brick2(0), [hc, hh] = brick2(1), [cc, ch] = cobble2(), [dc, dh] = dirt2(); S.brick = bc; S.brickhit = hc; S.cobble = cc; S.dirt = dc;
+      const NM = { brick: H2N(bh, 4), brickhit: H2N(hh, 4), cobble: H2N(ch, 3), dirt: H2N(dh, 2.5) };
+      for (const k in NM) if (SIGN[k]) { SIGN[k].normalMap = NM[k]; SIGN[k].normalScale = new T.Vector2(1.6, 1.6); SIGN[k].roughness = .85; } }
     for (const k in S) if (SIGN[k]) { SIGN[k].map = S[k]; SIGN[k].needsUpdate = true; }
   }
 
