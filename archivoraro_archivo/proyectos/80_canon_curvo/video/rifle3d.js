@@ -142,9 +142,9 @@
       const bu = sc.getPointAt(.3), bt = sc.getTangentAt(.3), bk = add(G, mk(bandG(.006, .03), S), bu.x, bu.y, bu.z, 0, Math.PI / 2, 0); bk.scale.set(.2, 1, 1); bk.rotateOnWorldAxis(V3(0, 0, 1), Math.atan2(bt.y, bt.x) + Math.PI / 2);
       const kp = sc.getPointAt(.18); add(G, mk(rbox(.012, .03, .009, .002), C.leather), kp.x, kp.y, kp.z, 0, 0, Math.atan2(sc.getTangentAt(.18).y, sc.getTangentAt(.18).x)); }
     // cañón (se reconstruye al doblar), juntas y boca
-    const bar = mk(new T.TubeGeometry(barrelCurve(o.bend || 0), 160, BR, 24, false), S); bar.name = 'barrel'; G.add(bar); G.userData.barrel = bar;
+    const br = BR * (o.fat || 1); G.userData.br = br; const bar = mk(new T.TubeGeometry(barrelCurve(o.bend || 0), 160, br, 24, false), o.fat ? C.darkS : S); bar.name = 'barrel'; G.add(bar); G.userData.barrel = bar;
     const J = new T.Group(); G.add(J); G.userData.joints = J;
-    const MZ = new T.Group(); G.add(MZ); G.userData.sight = MZ;
+    const MZ = new T.Group(); G.add(MZ); G.userData.sight = MZ; MZ.scale.setScalar(o.fat || 1);
     add(MZ, mk(collar(BR * 1.5, .05, .1), C.blued), 0, -.0, 0);                          // casquillo grueso de la boca (eje Y del grupo = eje del cañón)
     add(MZ, mk(collar(BR * 1.18, .014), SD), 0, -.033, 0);
     { const tub = new T.Mesh(new T.CylinderGeometry(BR * .8, BR * .8, .05, 32, 1, true), C.boreW); tub.position.y = .0; MZ.add(tub);
@@ -174,13 +174,13 @@
     const em = new T.Mesh(geo(edge), new T.MeshBasicMaterial({ color: '#16162a', side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); em.position.z = .0003; G.add(em); return G; }
   const darken = G => G.traverse(m => { if (m.material === C.steel || m.material === C.blued) m.material = C.darkS; else if (m.material === C.steelD) m.material = C.darkSD; });
   function setBend(G, bend) { const bar = G.userData.barrel, up = G.userData.up || 1, AT = G.userData.at || .52, c = barrelCurve(bend, G.userData.len || .95, AT, up, G.userData.side || 0);
-    bar.geometry.dispose(); bar.geometry = new T.TubeGeometry(c, 160, BR, 24, false); bar.children[0].geometry = hull(bar.geometry);
+    bar.geometry.dispose(); bar.geometry = new T.TubeGeometry(c, 160, G.userData.br || BR, 24, false); bar.children[0].geometry = hull(bar.geometry);
     const J = G.userData.joints; while (J.children.length) J.remove(J.children[0]);
     const L = c.getLength(), sA = AT + .02, sE = sA + (G.userData.side ? ELB * 3 : ELB) * bend * Math.PI / 2, ring = (d, r, len, m) => { const u = Math.min(.985, d / L), p = c.getPointAt(u), t = c.getTangentAt(u), j = mk(collar(r, len), m); j.position.copy(p); j.quaternion.setFromUnitVectors(V3(0, 1, 0), t); J.add(j); };
     // anillas como en la referencia: una a la entrada del codo, otra a la salida, un manguito largo y anillas cada vez más juntas hacia la boca
-    if (AT >= .5) ring(.46, BR * 1.22, .012, C.steelD);
-    if (bend > .05) { ring(sA - .006, BR * 1.24, .012, C.steelD); ring(sE + .014, BR * 1.24, .012, C.steelD); const rest = L - sE - .06; if (rest > .12 && !G.userData.cut) { ring(sE + .03 + rest * .3, BR * 1.2, .07, C.steel); ring(sE + .03 + rest * .3 + .05, BR * 1.24, .01, C.steelD); ring(sE + .03 + rest * .62, BR * 1.22, .03, C.steel); ring(sE + .03 + rest * .82, BR * 1.24, .012, C.steelD); } }
-    else for (let d = .62; d < L - .08; d += .1) ring(d, BR * 1.16, .01, C.steelD);
+    if (AT >= .5) ring(.46, (G.userData.br || BR) * 1.22, .012, C.steelD);
+    if (bend > .05) { ring(sA - .006, (G.userData.br || BR) * 1.24, .012, C.steelD); ring(sE + .014, (G.userData.br || BR) * 1.24, .012, C.steelD); const rest = L - sE - .06; if (rest > .12 && !G.userData.cut) { ring(sE + .03 + rest * .3, (G.userData.br || BR) * 1.2, .07, C.steel); ring(sE + .03 + rest * .3 + .05, (G.userData.br || BR) * 1.24, .01, C.steelD); ring(sE + .03 + rest * .62, (G.userData.br || BR) * 1.22, .03, C.steel); ring(sE + .03 + rest * .82, (G.userData.br || BR) * 1.24, .012, C.steelD); } }
+    else for (let d = .62; d < L - .08; d += .1) ring(d, (G.userData.br || BR) * 1.16, .01, C.steelD);
     const p = c.getPoint(1), t = c.getTangent(1).normalize(), MZ = G.userData.sight, under = G.userData.side ? V3(0, -1, 0) : new T.Vector3().crossVectors(t, V3(0, 0, 1)).multiplyScalar(up).normalize();
     // grupo de la boca: Y = eje del cañón, -Z local = «abajo» original del cañón (resalte), +Z = «arriba» (punto de mira)
     const upv = under.clone().negate(), m = new T.Matrix4().makeBasis(new T.Vector3().crossVectors(t, upv).normalize(), t, upv); MZ.quaternion.setFromRotationMatrix(m); MZ.position.copy(p).addScaledVector(t, -.024);
