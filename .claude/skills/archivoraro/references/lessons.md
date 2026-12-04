@@ -204,3 +204,9 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - La oclusión se hace con la silueta del objeto (respaldo y brazos) y solo cuando el personaje ya está detrás.
 - Los objetos 3D que pasan por delante del personaje 2D (el casco) van en la capa delantera (`P3D.front`); si no, el SVG los tapa.
 - Revisa siempre con un agente revisor que compare fotograma a fotograma con la referencia antes de entregar (el usuario lo pidió). Cosas que encontró: un objeto que salta de forma al aterrizar porque la rotación no era continua, una mano suelta sin brazo, un giro de 90° en un solo fotograma (faltan intermedios), chispas encima de los ojos que parecen un cambio de cara y finales quietos demasiado largos.
+- (v7, «¿no ves que está flotando el gordo?») En la referencia el SILLÓN VUELCA HACIA ATRÁS con él dentro; él no salta por encima del respaldo. Mira siempre los fotogramas clave AMPLIADOS a resolución completa antes de decidir la física. La solución robusta es un cuerpo rígido:
+  - el objeto 3D gira sobre su arista de apoyo, con gravedad (ángulo ∝ t²) y rebote al chocar;
+  - el personaje 2D va pegado a un punto fijo del objeto girado, así que no puede flotar ni atravesarlo;
+  - sube la cámara lo justo para que lo volcado se vea por encima de los sacos.
+- Un personaje en equilibrio sobre un único punto (el borde del respaldo) LEE COMO FLOTANDO aunque matemáticamente toque. Tiene que apoyarse en una superficie amplia.
+- No escales en un solo eje un objeto que luego gira (el sillón a 1,3/1,0/1,3): se ve aplastado y deforma el giro.

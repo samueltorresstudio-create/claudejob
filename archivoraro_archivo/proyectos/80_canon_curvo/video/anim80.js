@@ -88,13 +88,13 @@ window.ANIM = {
     // queda boca abajo con las piernas asomando por arriba y la cabeza colgando a la derecha; el casco va en la capa delantera (nunca detrás de él),
     // ápice corto, cae delante de los sacos y se balancea sin saltos de forma.
     const IV = window.IV || {}, hit = .3, cut = IV.cut ?? .42, M3 = window.MG3; M3.userData.q0 = M3.userData.q0 || M3.quaternion.clone(); M3.quaternion.copy(M3.userData.q0);
-    const KH = IV.KH || [[hit, 6.0, 2.42, -36.3], [.45, 5.8, 2.85, -35.9], [.62, 5.55, 1.4, -35.0], [.74, 5.5, .12, -34.4], [.81, 5.49, .19, -34.36], [.87, 5.48, .12, -34.33], [9, 5.48, .12, -34.33]], TL = KH[3][0];
+    const KH = IV.KH || [[hit, 6.0, 2.42, -36.3], [.45, 5.55, 2.85, -35.9], [.62, 5.2, 1.4, -35.0], [.74, 5.32, .12, -34.4], [.81, 5.35, .19, -34.36], [.87, 5.37, .12, -34.33], [9, 5.37, .12, -34.33]], TL = KH[3][0];
     const hpos = tt => { for (let i = 0; i < KH.length - 1; i++) if (tt <= KH[i + 1][0]) { const [t0, ...p0] = KH[i], [t1, ...p1] = KH[i + 1], f = (tt - t0) / (t1 - t0), e = i === 0 || i === 3 ? 1 - (1 - f) * (1 - f) : f * f; return p0.map((v, j) => v + (p1[j] - v) * e); } return KH[KH.length - 1].slice(1); };
     const HRY = IV.hry ?? -.42, helmetAt = tt => { const he = P3D.helmet(P3D.MAT.grey, 1, true), [x, y, z] = hpos(tt); he.position.set(x, y, z);
       if (tt < TL) { const r = TL - tt; he.rotation.set(.3 + r * 11, HRY + r * 2, r * 7); } else { const w = tt - TL, d = Math.exp(-w * 3.5); he.rotation.set(.3 + Math.sin(w * 14) * .42 * d, HRY, Math.sin(w * 14 + 1.2) * .16 * d); }
       P3D.front(he); return [x, y, z]; };
     for (let i = 0; i < 46; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.009, .009, .045, 8), P3D.MAT.brass, false); c.position.set(4.6 + hs(i, 41) * 3.0, .02, -35.0 + hs(i, 42) * 1.6); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
-    if (window.CHR3) { CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.0), 1.3); CHR3.rotation.set(0, 0, 0); CHR3.position.copy(CHR3.userData.p0); }
+    if (window.CHR3) { CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.3), 1.3); CHR3.rotation.set(0, 0, 0); CHR3.position.copy(CHR3.userData.p0); }
     if (t < cut) {   // ---------- frontal ----------
       const k = t / cut; cam(V3(5.75, 2.55, -31.7 - k * .2), V3(5.55, 1.3, -36.4), 44);
       const on = t >= hit, f = clamp((t - hit) / (cut - hit)), H = P3b(6.0, 2.15, -36.25);
@@ -107,25 +107,25 @@ window.ANIM = {
       return out([g], (on ? streak(H, (t - hit) / .2 + .02, H.s * 4) : '') + sp); }
     // ---------- plano 2 ----------
     const u = t - cut, shk = Math.exp(-u * 9) * .03, tilt = EIO(clamp((u - (IV.tw ?? .12)) / (IV.td ?? .45)));
-    const cp0 = IV.cp || [5.85, 2.3, -30.0], cp1 = IV.cp1 || [5.85, 2.0, -30.0], ct0 = IV.ct || [6.0, 1.25, -36.4], ct1 = IV.ct1 || [5.85, .6, -35.0];
+    const cp0 = IV.cp || [5.8, 2.9, -30.6], cp1 = IV.cp1 || [5.8, 2.6, -30.6], ct0 = IV.ct || [6.0, 1.1, -36.4], ct1 = IV.ct1 || [5.7, .4, -35.0];
     cam(V3(...cp0.map((v, j) => v + (cp1[j] - v) * tilt)).add(V3(Math.sin(t * 90) * shk, Math.cos(t * 77) * shk, 0)), V3(...ct0.map((v, j) => v + (ct1[j] - v) * tilt)), IV.fov ?? 40);
     { const fu = EO(clamp(u / .3)); M3.rotateZ(.55 * fu - .08 * Math.sin(clamp(u / .5) * Math.PI)); }
     helmetAt(t);
     // la taza: parábola con gravedad y se queda en el suelo
-    { const w = u + .1, x = 6.4 + w * .9, y = Math.max(.05, 1.4 + w * 2.8 - 4.9 * w * w), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); cup.position.set(x, y, -36.0); cup.rotation.set(y > .05 ? w * 5 : Math.PI / 2, 0, y > .05 ? w * 7 : .4); inScene(cup); }
+    { const w = u + .1, x = 6.4 + w * .9, y = Math.max(.05, 1.4 + w * 1.4 - 4.9 * w * w), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); cup.position.set(x, y, -36.0); cup.rotation.set(y > .05 ? w * 5 : Math.PI / 2, 0, y > .05 ? w * 7 : .4); inScene(cup); }
     // él (v7, copia de la ref. r18–r25): el SILLÓN SE VUELCA HACIA ATRÁS con él dentro (giro sobre la arista trasera de abajo, con gravedad)
     // y rebota al dar contra el suelo; él va pegado al sillón (su centro es un punto fijo del sillón), así que no puede flotar ni atravesarlo,
     // y a la vez rueda en pantalla hasta quedar tumbado con la cabeza a la derecha, como en la referencia.
     const PX = IV.px ?? 6.0, PZ = IV.pz ?? -36.4, dmp = Math.exp(-u * 2.5), fl = Math.sin(u * 30) * dmp, fl2 = Math.sin(u * 25 + 1) * dmp, D2R = Math.PI / 180;
-    const T1 = IV.tf ?? .24, q = clamp(u / T1), b1 = (IV.b1 ?? 72) * D2R, a1 = (IV.a1 ?? 80) * D2R, w = u - T1;
+    const T1 = IV.tf ?? .2, q = clamp(u / T1), b1 = (IV.b1 ?? 72) * D2R, a1 = (IV.a1 ?? 100) * D2R, w = u - T1;
     const bounce = w > 0 ? Math.abs(Math.sin(w * 16)) * Math.exp(-w * 8) : 0;
     const beta = q < 1 ? b1 * (.06 + .94 * q * q) : b1 * (1 - .1 * bounce), alpha = (IV.a0 ?? 14) * D2R * (1 - q) + a1 * (q < 1 ? q * q : 1 - .08 * bounce);
     CHR3.updateMatrixWorld(true); const bb0 = new THREE.Box3().setFromObject(CHR3), Pv = V3(CHR3.userData.p0.x, 0, bb0.min.z), XA = V3(1, 0, 0);
     CHR3.position.copy(Pv).add(CHR3.userData.p0.clone().sub(Pv).applyAxisAngle(XA, -beta)); CHR3.rotation.set(-beta, 0, 0); CHR3.updateMatrixWorld(true);
     if (w > 0 && w < .3) { const dust = Math.exp(-w * 6); smoke3(V3(PX, .15, bb0.min.z + .2), V3(0, .3, 1).normalize(), w / .5, 6, 11, .1 * (.5 + dust)); }
-    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-420 + fl * 60, -120 + fl2 * 160], hand: 'open' }, R: { d: [420 + fl2 * 60, -160 + fl * 160], hand: 'open' } }, { hat: null }, {}, IV.py ?? .45);
+    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-230 + fl * 70, -430 + fl2 * 90], hand: 'open' }, R: { d: [230 + fl2 * 70, -450 + fl * 90], hand: 'open' } }, { hat: null, legs: null }, {}, IV.py ?? .45);
     const B = P3b(PX, .95, PZ), hr = lastPJ().head[2], CO = 1.19 * hr, yc = .95 + CO / (B.s * 900);
-    const Q = Pv.clone().add(V3(PX, yc, PZ).sub(Pv).applyAxisAngle(XA, -beta)), QS = P3b(Q.x, Q.y, Q.z), C0x = B.x, C0y = B.y - CO;
+    const Q = Pv.clone().add(V3(PX + (IV.qx ?? -.2), yc, PZ).sub(Pv).applyAxisAngle(XA, -beta)), QS = P3b(Q.x, Q.y, Q.z), C0x = B.x, C0y = B.y - CO;
     g[1] = `<g transform="translate(${(QS.x - C0x).toFixed(1)},${(QS.y - C0y).toFixed(1)}) rotate(${(alpha / D2R).toFixed(2)},${C0x.toFixed(1)},${C0y.toFixed(1)})">${g[1]}</g>`;
     const sy = P3b(PX, IV.sky ?? 1.12, IV.skz ?? -34.95).y;
     g[1] = `<defs><clipPath id="cbi2"><rect width="1080" height="${sy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi2)">${g[1]}</g>`;
