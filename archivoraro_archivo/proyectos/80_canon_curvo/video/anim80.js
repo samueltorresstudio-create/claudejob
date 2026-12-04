@@ -94,7 +94,7 @@ window.ANIM = {
       if (tt < TL) { const r = TL - tt; he.rotation.set(.3 + r * 11, HRY + r * 2, r * 7); } else { const w = tt - TL, d = Math.exp(-w * 3.5); he.rotation.set(.3 + Math.sin(w * 14) * .42 * d, HRY, Math.sin(w * 14 + 1.2) * .16 * d); }
       P3D.front(he); return [x, y, z]; };
     for (let i = 0; i < 46; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.009, .009, .045, 8), P3D.MAT.brass, false); c.position.set(4.6 + hs(i, 41) * 3.0, .02, -35.0 + hs(i, 42) * 1.6); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
-    if (window.CHR3) CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.0), 1.3);
+    if (window.CHR3) { CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.0), 1.3); CHR3.rotation.set(0, 0, 0); CHR3.position.copy(CHR3.userData.p0); }
     if (t < cut) {   // ---------- frontal ----------
       const k = t / cut; cam(V3(5.75, 2.55, -31.7 - k * .2), V3(5.55, 1.3, -36.4), 44);
       const on = t >= hit, f = clamp((t - hit) / (cut - hit)), H = P3b(6.0, 2.15, -36.25);
@@ -107,32 +107,28 @@ window.ANIM = {
       return out([g], (on ? streak(H, (t - hit) / .2 + .02, H.s * 4) : '') + sp); }
     // ---------- plano 2 ----------
     const u = t - cut, shk = Math.exp(-u * 9) * .03, tilt = EIO(clamp((u - (IV.tw ?? .12)) / (IV.td ?? .45)));
-    const cp0 = IV.cp || [5.85, 1.75, -29.8], cp1 = IV.cp1 || [5.85, 1.45, -29.8], ct0 = IV.ct || [6.0, 1.45, -36.4], ct1 = IV.ct1 || [5.85, .8, -35.0];
+    const cp0 = IV.cp || [5.85, 2.3, -30.0], cp1 = IV.cp1 || [5.85, 2.0, -30.0], ct0 = IV.ct || [6.0, 1.25, -36.4], ct1 = IV.ct1 || [5.85, .6, -35.0];
     cam(V3(...cp0.map((v, j) => v + (cp1[j] - v) * tilt)).add(V3(Math.sin(t * 90) * shk, Math.cos(t * 77) * shk, 0)), V3(...ct0.map((v, j) => v + (ct1[j] - v) * tilt)), IV.fov ?? 40);
     { const fu = EO(clamp(u / .3)); M3.rotateZ(.55 * fu - .08 * Math.sin(clamp(u / .5) * Math.PI)); }
     helmetAt(t);
     // la taza: parábola con gravedad y se queda en el suelo
     { const w = u + .1, x = 6.4 + w * .9, y = Math.max(.05, 1.4 + w * 2.8 - 4.9 * w * w), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); cup.position.set(x, y, -36.0); cup.rotation.set(y > .05 ? w * 5 : Math.PI / 2, 0, y > .05 ? w * 7 : .4); inScene(cup); }
-    // él: huevo (semiejes a, b; centro 1,19·r sobre la base; cabeza a 2,92·r). A: se levanta girando hasta tocar el borde del respaldo.
-    // B: gira por encima del borde sin despegarse (punto más bajo del huevo girado = borde) hasta quedar boca abajo detrás; rebote pequeño.
-    const PX = IV.px ?? 6.0, PZ = IV.pz ?? -36.4, dmp = Math.exp(-u * 2.5), fl = Math.sin(u * 30) * dmp, fl2 = Math.sin(u * 25 + 1) * dmp;
-    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-460 + fl * 60, 120 + fl2 * 110], hand: 'open' }, R: { d: [460 + fl2 * 60, 80 + fl * 110], hand: 'open' } }, { hat: null }, {}, IV.py ?? .45);
-    const B = P3b(PX, .95, PZ), hr = lastPJ().head[2], A_ = 1.35 * hr, B_ = 1.17 * hr, CO = 1.19 * hr, hE = th => Math.sqrt((A_ * Math.sin(th)) ** 2 + (B_ * Math.cos(th)) ** 2);
-    CHR3.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(CHR3), zb = bb.min.z + .15, yTop = P3b(PX, bb.max.y, zb).y;
-    const bk = [bb.min.x + (IV.bi ?? .2), bb.max.x - (IV.bi ?? .2)].map(x => P3b(x, bb.max.y, zb).x), cR = P3b(bb.max.x, bb.max.y, zb).x, cL = P3b(bb.min.x, .72, bb.max.z).x, yArm = P3b(PX, .72, bb.max.z - .1).y;
-    const D2R = Math.PI / 180, th0 = (IV.a0 ?? 20) * D2R, thA = (IV.am ?? 55) * D2R, th1 = (IV.a1 ?? 130) * D2R, uA = IV.ua ?? .08, uB = IV.ub ?? .27;
-    const Cx0 = B.x, Cy0 = B.y - CO, Xf = cR + (IV.hx ?? .75) * hr - 1.73 * Math.sin(th1) * hr, sink = (IV.sink ?? .25) * B_;
-    let th, Cx, Cy, behind;
-    if (u < uA) { const q = EO(u / uA); th = th0 + (thA - th0) * q; Cx = Cx0 + (Xf - Cx0) * .3 * q; Cy = Cy0 + (Math.min(yTop - hE(th), Cy0) - Cy0) * q; behind = false; }
-    else if (u < uB) { const q = EIO((u - uA) / (uB - uA)); th = thA + (th1 - thA) * q; Cx = Cx0 + (Xf - Cx0) * (.3 + .7 * q); Cy = yTop - hE(th) + sink * q * q; behind = true; }
-    else { const w = u - uB, bo = Math.exp(-w * 7); th = th1 + Math.sin(w * 18) * 5 * D2R * bo; Cx = Xf; Cy = yTop - hE(th) + sink - Math.abs(Math.sin(w * 14)) * .1 * B_ * bo; behind = true; }
-    const Crx = B.x + CO * Math.sin(th), Cry = B.y - CO * Math.cos(th);
-    g[1] = `<g transform="translate(${(Cx - Crx).toFixed(1)},${(Cy - Cry).toFixed(1)}) rotate(${(th / D2R).toFixed(2)},${B.x.toFixed(1)},${B.y.toFixed(1)})">${g[1]}</g>`;
-    // tapan: los sacos siempre; el sillón (respaldo + brazos) cuando ya está detrás
-    const sy = P3b(PX, IV.sky ?? 1.15, -35.25).y;
-    const cd = `M0,0 H1080 V${sy.toFixed(0)} H0 Z` + (behind ? ` M${bk[0].toFixed(0)},${yTop.toFixed(0)} H${bk[1].toFixed(0)} V${yArm.toFixed(0)} H${(cR + 4).toFixed(0)} V${sy.toFixed(0)} H${(cL - 4).toFixed(0)} V${yArm.toFixed(0)} H${bk[0].toFixed(0)} Z` : '');
-    g[1] = `<defs><clipPath id="cbi2"><path d="${cd}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#cbi2)">${g[1]}</g>`;
-    if (IV.dbg) g[1] += `<path d="${cd}" fill="none" stroke="red" stroke-width="3"/>`;
+    // él (v7, copia de la ref. r18–r25): el SILLÓN SE VUELCA HACIA ATRÁS con él dentro (giro sobre la arista trasera de abajo, con gravedad)
+    // y rebota al dar contra el suelo; él va pegado al sillón (su centro es un punto fijo del sillón), así que no puede flotar ni atravesarlo,
+    // y a la vez rueda en pantalla hasta quedar tumbado con la cabeza a la derecha, como en la referencia.
+    const PX = IV.px ?? 6.0, PZ = IV.pz ?? -36.4, dmp = Math.exp(-u * 2.5), fl = Math.sin(u * 30) * dmp, fl2 = Math.sin(u * 25 + 1) * dmp, D2R = Math.PI / 180;
+    const T1 = IV.tf ?? .24, q = clamp(u / T1), b1 = (IV.b1 ?? 72) * D2R, a1 = (IV.a1 ?? 80) * D2R, w = u - T1;
+    const bounce = w > 0 ? Math.abs(Math.sin(w * 16)) * Math.exp(-w * 8) : 0;
+    const beta = q < 1 ? b1 * (.06 + .94 * q * q) : b1 * (1 - .1 * bounce), alpha = (IV.a0 ?? 14) * D2R * (1 - q) + a1 * (q < 1 ? q * q : 1 - .08 * bounce);
+    CHR3.updateMatrixWorld(true); const bb0 = new THREE.Box3().setFromObject(CHR3), Pv = V3(CHR3.userData.p0.x, 0, bb0.min.z), XA = V3(1, 0, 0);
+    CHR3.position.copy(Pv).add(CHR3.userData.p0.clone().sub(Pv).applyAxisAngle(XA, -beta)); CHR3.rotation.set(-beta, 0, 0); CHR3.updateMatrixWorld(true);
+    if (w > 0 && w < .3) { const dust = Math.exp(-w * 6); smoke3(V3(PX, .15, bb0.min.z + .2), V3(0, .3, 1).normalize(), w / .5, 6, 11, .1 * (.5 + dust)); }
+    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-420 + fl * 60, -120 + fl2 * 160], hand: 'open' }, R: { d: [420 + fl2 * 60, -160 + fl * 160], hand: 'open' } }, { hat: null }, {}, IV.py ?? .45);
+    const B = P3b(PX, .95, PZ), hr = lastPJ().head[2], CO = 1.19 * hr, yc = .95 + CO / (B.s * 900);
+    const Q = Pv.clone().add(V3(PX, yc, PZ).sub(Pv).applyAxisAngle(XA, -beta)), QS = P3b(Q.x, Q.y, Q.z), C0x = B.x, C0y = B.y - CO;
+    g[1] = `<g transform="translate(${(QS.x - C0x).toFixed(1)},${(QS.y - C0y).toFixed(1)}) rotate(${(alpha / D2R).toFixed(2)},${C0x.toFixed(1)},${C0y.toFixed(1)})">${g[1]}</g>`;
+    const sy = P3b(PX, IV.sky ?? 1.12, IV.skz ?? -34.95).y;
+    g[1] = `<defs><clipPath id="cbi2"><rect width="1080" height="${sy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi2)">${g[1]}</g>`;
     smoke3(V3(6.05, 2.1, -36.3), V3(.3, 1, .2).normalize(), u / 1.1 + .15, 8, 7, .16);
     const HP = P3b(...hpos(t)), sp2 = u < .2 ? [...Array(10)].map((_, i) => { const a = i / 10 * 6.283 + .4, f = u / .2, r0 = (70 + f * 140) * HP.s * 4, r1 = r0 + 70 * HP.s * 4 * (1 - f); return `<path d="M${(HP.x + Math.cos(a) * r0).toFixed(0)},${(HP.y + Math.sin(a) * r0).toFixed(0)} L${(HP.x + Math.cos(a) * r1).toFixed(0)},${(HP.y + Math.sin(a) * r1).toFixed(0)}" stroke="${i % 3 ? '#ffe27a' : '#fff'}" stroke-width="${(5 * HP.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
     return out([g], sp2); },
