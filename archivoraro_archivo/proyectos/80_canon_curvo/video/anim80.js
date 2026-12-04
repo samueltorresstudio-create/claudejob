@@ -21,7 +21,7 @@ const spark2d = (P, k, s, n = 12, seed = 3) => { if (k <= 0 || k >= 1) return ''
 // destello del impacto como la referencia: estrella pequeña de 8 puntas + raya horizontal fina tipo reflejo de lente (no un círculo)
 const streak = (P, k, s) => { if (k <= 0 || k >= 1) return ''; const R = 95 * s * (1 - k * .5), r = 16 * s, pts = [...Array(16)].map((_, i) => { const a = i / 16 * 6.283 + .2, rr = i % 2 ? r : R * (i % 4 ? .55 : 1); return (P.x + Math.cos(a) * rr).toFixed(0) + ',' + (P.y + Math.sin(a) * rr).toFixed(0); }).join(' ');
   return `<g opacity="${(1 - k * k).toFixed(2)}"><ellipse cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" rx="${(380 * s * (1 - k * .4)).toFixed(0)}" ry="${(5 * s).toFixed(1)}" fill="#fff6c8"/><polygon points="${pts}" fill="#ffc83a"/><circle cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" r="${(r * 1.1).toFixed(1)}" fill="#fffbe8"/></g>`; };
-window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 1.6 };
+window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 1.4 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
@@ -88,7 +88,7 @@ window.ANIM = {
     // queda boca abajo con las piernas asomando por arriba y la cabeza colgando a la derecha; el casco va en la capa delantera (nunca detrás de él),
     // ápice corto, cae delante de los sacos y se balancea sin saltos de forma.
     const IV = window.IV || {}, hit = .3, cut = IV.cut ?? .42, M3 = window.MG3; M3.userData.q0 = M3.userData.q0 || M3.quaternion.clone(); M3.quaternion.copy(M3.userData.q0);
-    const KH = IV.KH || [[hit, 6.0, 2.42, -36.3], [.45, 5.98, 2.85, -35.9], [.62, 5.85, 1.4, -35.0], [.74, 5.8, .12, -34.4], [.81, 5.79, .19, -34.36], [.87, 5.78, .12, -34.33], [9, 5.78, .12, -34.33]], TL = KH[3][0];
+    const KH = IV.KH || [[hit, 6.0, 2.42, -36.3], [.45, 5.8, 2.85, -35.9], [.62, 5.55, 1.4, -35.0], [.74, 5.5, .12, -34.4], [.81, 5.49, .19, -34.36], [.87, 5.48, .12, -34.33], [9, 5.48, .12, -34.33]], TL = KH[3][0];
     const hpos = tt => { for (let i = 0; i < KH.length - 1; i++) if (tt <= KH[i + 1][0]) { const [t0, ...p0] = KH[i], [t1, ...p1] = KH[i + 1], f = (tt - t0) / (t1 - t0), e = i === 0 || i === 3 ? 1 - (1 - f) * (1 - f) : f * f; return p0.map((v, j) => v + (p1[j] - v) * e); } return KH[KH.length - 1].slice(1); };
     const HRY = IV.hry ?? -.42, helmetAt = tt => { const he = P3D.helmet(P3D.MAT.grey, 1, true), [x, y, z] = hpos(tt); he.position.set(x, y, z);
       if (tt < TL) { const r = TL - tt; he.rotation.set(.3 + r * 11, HRY + r * 2, r * 7); } else { const w = tt - TL, d = Math.exp(-w * 3.5); he.rotation.set(.3 + Math.sin(w * 14) * .42 * d, HRY, Math.sin(w * 14 + 1.2) * .16 * d); }
@@ -103,11 +103,11 @@ window.ANIM = {
       if (on) { const piv = P3b(6.0, 1.3, -36.4), rk = Math.sin(clamp(f * 1.6) * Math.PI / 2); g[1] = `<g transform="translate(0,${(14 * piv.s * 4 * rk).toFixed(0)}) rotate(${(-9 * rk).toFixed(1)},${piv.x.toFixed(0)},${piv.y.toFixed(0)})">${g[1]}</g>`; }
       const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cbi"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cbi)">${g[1]}</g>`;
       if (on) helmetAt(t);
-      const sp = on ? [...Array(10)].map((_, i) => { const a = i / 10 * 6.283 + .3, r0 = (90 + f * 60) * H.s * 4, r1 = r0 + 70 * H.s * 4 * (1 - f); return `<path d="M${(H.x + Math.cos(a) * r0).toFixed(0)},${(H.y + Math.sin(a) * r0).toFixed(0)} L${(H.x + Math.cos(a) * r1).toFixed(0)},${(H.y + Math.sin(a) * r1).toFixed(0)}" stroke="#ffffff" stroke-width="${(5 * H.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
+      const sp = on ? [...Array(9)].map((_, i) => { const a = Math.PI * (1.05 + i / 8 * .9), r0 = (90 + f * 60) * H.s * 4, r1 = r0 + 70 * H.s * 4 * (1 - f); return `<path d="M${(H.x + Math.cos(a) * r0).toFixed(0)},${(H.y + Math.sin(a) * r0).toFixed(0)} L${(H.x + Math.cos(a) * r1).toFixed(0)},${(H.y + Math.sin(a) * r1).toFixed(0)}" stroke="#ffffff" stroke-width="${(5 * H.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
       return out([g], (on ? streak(H, (t - hit) / .2 + .02, H.s * 4) : '') + sp); }
     // ---------- plano 2 ----------
     const u = t - cut, shk = Math.exp(-u * 9) * .03, tilt = EIO(clamp((u - (IV.tw ?? .12)) / (IV.td ?? .45)));
-    const cp0 = IV.cp || [5.7, 1.75, -29.8], cp1 = IV.cp1 || [5.7, 1.45, -29.8], ct0 = IV.ct || [6.0, 1.45, -36.4], ct1 = IV.ct1 || [5.95, .8, -35.0];
+    const cp0 = IV.cp || [5.85, 1.75, -29.8], cp1 = IV.cp1 || [5.85, 1.45, -29.8], ct0 = IV.ct || [6.0, 1.45, -36.4], ct1 = IV.ct1 || [5.85, .8, -35.0];
     cam(V3(...cp0.map((v, j) => v + (cp1[j] - v) * tilt)).add(V3(Math.sin(t * 90) * shk, Math.cos(t * 77) * shk, 0)), V3(...ct0.map((v, j) => v + (ct1[j] - v) * tilt)), IV.fov ?? 40);
     { const fu = EO(clamp(u / .3)); M3.rotateZ(.55 * fu - .08 * Math.sin(clamp(u / .5) * Math.PI)); }
     helmetAt(t);
@@ -116,11 +116,11 @@ window.ANIM = {
     // él: huevo (semiejes a, b; centro 1,19·r sobre la base; cabeza a 2,92·r). A: se levanta girando hasta tocar el borde del respaldo.
     // B: gira por encima del borde sin despegarse (punto más bajo del huevo girado = borde) hasta quedar boca abajo detrás; rebote pequeño.
     const PX = IV.px ?? 6.0, PZ = IV.pz ?? -36.4, dmp = Math.exp(-u * 2.5), fl = Math.sin(u * 30) * dmp, fl2 = Math.sin(u * 25 + 1) * dmp;
-    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-300 + fl * 80, 230 + fl2 * 120], hand: 'open' }, R: { d: [300 + fl2 * 80, 200 + fl * 120], hand: 'open' } }, { hat: null }, {}, IV.py ?? .45);
+    const g = Pj('ametrallador2d', PX, PZ, 'platos', { L: { d: [-460 + fl * 60, 120 + fl2 * 110], hand: 'open' }, R: { d: [460 + fl2 * 60, 80 + fl * 110], hand: 'open' } }, { hat: null }, {}, IV.py ?? .45);
     const B = P3b(PX, .95, PZ), hr = lastPJ().head[2], A_ = 1.35 * hr, B_ = 1.17 * hr, CO = 1.19 * hr, hE = th => Math.sqrt((A_ * Math.sin(th)) ** 2 + (B_ * Math.cos(th)) ** 2);
     CHR3.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(CHR3), zb = bb.min.z + .15, yTop = P3b(PX, bb.max.y, zb).y;
     const bk = [bb.min.x + (IV.bi ?? .2), bb.max.x - (IV.bi ?? .2)].map(x => P3b(x, bb.max.y, zb).x), cR = P3b(bb.max.x, bb.max.y, zb).x, cL = P3b(bb.min.x, .72, bb.max.z).x, yArm = P3b(PX, .72, bb.max.z - .1).y;
-    const D2R = Math.PI / 180, th0 = (IV.a0 ?? 20) * D2R, thA = (IV.am ?? 60) * D2R, th1 = (IV.a1 ?? 130) * D2R, uA = IV.ua ?? .07, uB = IV.ub ?? .17;
+    const D2R = Math.PI / 180, th0 = (IV.a0 ?? 20) * D2R, thA = (IV.am ?? 55) * D2R, th1 = (IV.a1 ?? 130) * D2R, uA = IV.ua ?? .08, uB = IV.ub ?? .27;
     const Cx0 = B.x, Cy0 = B.y - CO, Xf = cR + (IV.hx ?? .75) * hr - 1.73 * Math.sin(th1) * hr, sink = (IV.sink ?? .25) * B_;
     let th, Cx, Cy, behind;
     if (u < uA) { const q = EO(u / uA); th = th0 + (thA - th0) * q; Cx = Cx0 + (Xf - Cx0) * .3 * q; Cy = Cy0 + (Math.min(yTop - hE(th), Cy0) - Cy0) * q; behind = false; }
