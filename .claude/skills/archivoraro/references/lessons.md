@@ -197,3 +197,6 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 ## 80 · Caída del ametrallador: simple y sin cambiar al personaje
 - Nunca le cambies el aspecto a un personaje en mitad de una acción (le puse de golpe piernas gordas con pantalón y zapatos y el usuario lo vio «rarísimo»). Si en la referencia no se ven las piernas, no las dibujes: el sillón las tapa.
 - Copia la referencia y no compliques: frontal (impacto, casco sale volando) → corte a lateral → cae de espaldas sobre el sillón, cabeza asomando a la derecha, casco rebota hasta el suelo.
+- (v4) Analiza la referencia a resolución completa y fotograma a fotograma, no con miniaturas. El segundo plano NO era lateral: es bajo y casi frontal (sacos de lado a lado, ametralladora a la izquierda, sillón en el centro). Cae de espaldas en unos 4 fotogramas y queda tumbado sobre el respaldo, con la cabeza asomando a la derecha. Luego la cámara BAJA siguiendo el casco hasta el suelo, delante de los sacos, donde se balancea y se para.
+- La oclusión del respaldo, en la parte 2D, se recorta solo dentro de la anchura del respaldo; si no, la cabeza queda cortada en el aire.
+- Prioridad del usuario: la máxima calidad en las animaciones de movimiento y en los escenarios 3D.

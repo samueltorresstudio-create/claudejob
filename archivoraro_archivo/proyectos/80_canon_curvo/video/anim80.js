@@ -21,7 +21,7 @@ const spark2d = (P, k, s, n = 12, seed = 3) => { if (k <= 0 || k >= 1) return ''
 // destello del impacto como la referencia: estrella pequeña de 8 puntas + raya horizontal fina tipo reflejo de lente (no un círculo)
 const streak = (P, k, s) => { if (k <= 0 || k >= 1) return ''; const R = 95 * s * (1 - k * .5), r = 16 * s, pts = [...Array(16)].map((_, i) => { const a = i / 16 * 6.283 + .2, rr = i % 2 ? r : R * (i % 4 ? .55 : 1); return (P.x + Math.cos(a) * rr).toFixed(0) + ',' + (P.y + Math.sin(a) * rr).toFixed(0); }).join(' ');
   return `<g opacity="${(1 - k * k).toFixed(2)}"><ellipse cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" rx="${(380 * s * (1 - k * .4)).toFixed(0)}" ry="${(5 * s).toFixed(1)}" fill="#fff6c8"/><polygon points="${pts}" fill="#ffc83a"/><circle cx="${P.x.toFixed(0)}" cy="${P.y.toFixed(0)}" r="${(r * 1.1).toFixed(1)}" fill="#fffbe8"/></g>`; };
-window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 2.2 };
+window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 2.0 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
@@ -85,7 +85,7 @@ window.ANIM = {
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'nido');
     const IV = window.IV || {}, hit = .3, cut = IV.cut ?? .55, M3 = window.MG3; M3.userData.q0 = M3.userData.q0 || M3.quaternion.clone(); M3.quaternion.copy(M3.userData.q0);
     // casco: trayectoria por tramos (tiempo global)
-    const KH = [[hit, 6.0, 2.15, -36.3], [.62, 6.25, 3.15, -35.9], [.86, 7.0, 1.02, -34.75], [.96, 7.25, 1.35, -34.55], [1.12, 7.5, .13, -34.3], [1.3, 7.62, .2, -34.2], [1.42, 7.7, .13, -34.15], [9, 7.72, .13, -34.14]];
+    const KH = IV.KH || [[hit, 6.0, 2.15, -36.3], [.68, 6.15, 3.0, -35.7], [.92, 6.25, 1.3, -35.0], [1.0, 6.3, 1.5, -34.75], [1.12, 6.35, .12, -34.2], [1.22, 6.37, .22, -34.1], [1.3, 6.38, .12, -34.05], [9, 6.38, .12, -34.05]];
     const hpos = tt => { for (let i = 0; i < KH.length - 1; i++) if (tt <= KH[i + 1][0]) { const [t0, ...p0] = KH[i], [t1, ...p1] = KH[i + 1], f = (tt - t0) / (t1 - t0), e = i === 0 ? Math.sin(f * Math.PI / 2) : i === 1 || i === 3 || i === 5 ? f * f : f; return p0.map((v, j) => v + (p1[j] - v) * e); } return KH[KH.length - 1].slice(1); };
     for (let i = 0; i < 46; i++) { const c = P3D.mesh(new THREE.CylinderGeometry(.009, .009, .045, 8), P3D.MAT.brass, false); c.position.set(5.0 + hs(i, 41) * 3.4, .02, -35.0 + hs(i, 42) * 1.9); c.rotation.set(Math.PI / 2, hs(i, 43) * 6, 0); inScene(c); }
     if (window.CHR3) CHR3.scale.set(1.3, t < cut ? 1.3 : (IV.chy ?? 1.0), 1.3);
@@ -98,20 +98,29 @@ window.ANIM = {
       if (t > hit) { const he = P3D.helmet(P3D.MAT.grey, 1, true), [x, y, z] = hpos(t); he.position.set(x, y, z); he.rotation.set((t - hit) * 9, 0, (t - hit) * 6); inScene(he); }
       const sp = t > hit + .08 ? [...Array(10)].map((_, i) => { const a = i / 10 * 6.283 + .3, r0 = (90 + f * 60) * H.s * 4, r1 = r0 + 70 * H.s * 4 * (1 - f); return `<path d="M${(H.x + Math.cos(a) * r0).toFixed(0)},${(H.y + Math.sin(a) * r0).toFixed(0)} L${(H.x + Math.cos(a) * r1).toFixed(0)},${(H.y + Math.sin(a) * r1).toFixed(0)}" stroke="#ffffff" stroke-width="${(5 * H.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
       return out([g], streak(H, (t - hit) / .22, H.s * 4) + sp); }
-    // ---------- lateral ----------
-    const u = t - cut, cf = EIO(clamp(u / 1.1)), cp = IV.cp || [10.6, 2.2, -32.0], ct0 = IV.ct || [6.0, 1.3, -36.8], ct1 = IV.ct1 || [6.5, .95, -36.0];
-    cam(V3(cp[0] + cf * .3, cp[1] - cf * .35, cp[2] + cf * .25), V3(...ct0.map((v, j) => v + (ct1[j] - v) * cf)), IV.fov ?? 42);
+    // ---------- plano 2 (copia de la ref. 27,2–27,9): bajo y casi frontal, sacos de lado a lado, ametralladora a la izquierda, sillón en el centro.
+    // Cae DE ESPALDAS en 4 fotogramas y queda detrás del respaldo (la cabeza asoma a la derecha); la cámara BAJA siguiendo el casco
+    // hasta el suelo delante de los sacos, donde se balancea y se para.
+    const u = t - cut, shk = Math.exp(-u * 9) * .03, tilt = EIO(clamp((u - (IV.tw ?? .15)) / (IV.td ?? .55)));
+    const cp0 = IV.cp || [5.0, 1.7, -30.0], cp1 = IV.cp1 || [5.1, 1.4, -30.2], ct0 = IV.ct || [6.15, 1.5, -36.4], ct1 = IV.ct1 || [6.3, 1.0, -34.8];
+    cam(V3(...cp0.map((v, j) => v + (cp1[j] - v) * tilt)).add(V3(Math.sin(t * 90) * shk, Math.cos(t * 77) * shk, 0)), V3(...ct0.map((v, j) => v + (ct1[j] - v) * tilt)), IV.fov ?? 38);
     { const fu = EO(clamp(u / .3)); M3.rotateZ(.55 * fu - .08 * Math.sin(clamp(u / .5) * Math.PI)); }
-    const he = P3D.helmet(P3D.MAT.grey, 1, true), [hx, hy, hz] = hpos(t), land = clamp((t - 1.12) / .3); he.position.set(hx, hy, hz); he.rotation.set((1 - land) * (t - hit) * 9 + land * .0, land * 2.2, (1 - land) * (t - hit) * 6); if (t > 1.12) he.rotation.set(Math.sin((t - 1.12) * 18) * .25 * Math.exp(-(t - 1.12) * 6), 2.2, 0); inScene(he);
-    { const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); const w = u + .25; mg.position.set(6.3 - w * .2, 1.2 + w * 2.4 - w * w * 2.2, -36.1 - w * .9); mg.rotation.set(w * 5, 0, w * 7); inScene(mg); }
-    // el ametrallador: sentado de perfil al principio, cae de espaldas (giro horario = cabeza a la derecha) por encima del respaldo
-    const fa = clamp(u / (IV.fd ?? .32)), ang = (IV.a0 ?? 18) + ((IV.a1 ?? 96) - (IV.a0 ?? 18)) * EO(fa) + (fa >= 1 ? Math.sin((u - (IV.fd ?? .32)) * 14) * 4 * Math.exp(-(u - .32) * 5) : 0);
-    const g = Pj('ametrallador2d', IV.px ?? 6.0, IV.pz ?? -36.4, 'platos', { L: { d: [-300, -120], hand: 'open' }, R: { d: [300, -200], hand: 'open' } }, { hat: null, legs: null }, {}, IV.py ?? .45);
-    const piv = P3b(IV.px ?? 6.0, IV.hy ?? .95, IV.pz ?? -36.4), px = piv.s * 4, lift = (IV.lift ?? 110) * px * Math.sin(fa * Math.PI) + (IV.rest ?? 130) * px * EO(fa);
-    const hx0 = piv.x, hy0 = piv.y + (IV.hip ?? 40) * px; // sin piernas extra: como en la referencia, el sillón las tapa
-    g[1] = `<g transform="translate(${((IV.dx ?? 40) * px * EO(fa)).toFixed(0)},${(-lift).toFixed(0)}) rotate(${ang.toFixed(1)},${hx0.toFixed(0)},${hy0.toFixed(0)})">${g[1]}</g>`;
-    const smk = [0, 1, 2, 3].map(i => { const v = clamp((u - i * .05) / 1.2), c = P3b(6.0 + i * .2 - .3, 2.2 + v * 1.4, -36.4); return v > 0 && v < 1 ? `<circle cx="${c.x.toFixed(0)}" cy="${c.y.toFixed(0)}" r="${((40 + v * 120) * c.s * 4).toFixed(0)}" fill="#d8d4cc" opacity="${(.55 * (1 - v)).toFixed(2)}"/>` : ''; }).join('');
-    const HP = P3b(...hpos(t)), sp2 = u < .25 ? [...Array(8)].map((_, i) => { const a = i / 8 * 6.283, f = u / .25, r0 = (60 + f * 120) * HP.s * 4, r1 = r0 + 60 * HP.s * 4; return `<path d="M${(HP.x + Math.cos(a) * r0).toFixed(0)},${(HP.y + Math.sin(a) * r0).toFixed(0)} L${(HP.x + Math.cos(a) * r1).toFixed(0)},${(HP.y + Math.sin(a) * r1).toFixed(0)}" stroke="#fff" stroke-width="${(5 * HP.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
+    const he = P3D.helmet(P3D.MAT.grey, 1, true), [hx, hy, hz] = hpos(t); he.position.set(hx, hy, hz);
+    if (t < KH[4][0]) he.rotation.set((t - hit) * 9, 0, (t - hit) * 6); else { const w = t - KH[4][0]; he.rotation.set(.35 + Math.sin(w * 13) * .4 * Math.exp(-w * 2.6), 1.9, Math.sin(w * 13 + 1) * .15 * Math.exp(-w * 2.6)); } inScene(he);
+    { const mg = new THREE.Group(), cup = P3D.mesh(new THREE.CylinderGeometry(.045, .04, .09, 16), new THREE.MeshStandardMaterial({ color: '#f4f2ea', roughness: .4 })); mg.add(cup); const w = u + .1; mg.position.set(6.4 + w * 1.1, 1.4 + w * 2.6 - w * w * 2.4, -36.2); mg.rotation.set(w * 5, 0, w * 7); inScene(mg); }
+    // él: giro horario (cabeza a la derecha) muy rápido, sube un poco y se va detrás del respaldo; rebote pequeño al quedar tumbado
+    const fd = IV.fd ?? .15, fa = clamp(u / fd), ang = (IV.a0 ?? 22) + ((IV.a1 ?? 80) - (IV.a0 ?? 22)) * EO(fa) + (fa >= 1 ? Math.sin((u - fd) * 16) * 5 * Math.exp(-(u - fd) * 6) : 0);
+    const g = Pj('ametrallador2d', IV.px ?? 6.0, IV.pz ?? -36.4, 'platos', { L: { d: [-300, -160], hand: 'open' }, R: { d: [300, -240], hand: 'open' } }, { hat: null, legs: null }, {}, IV.py ?? .45);
+    const piv = P3b(IV.px ?? 6.0, IV.hy ?? .95, IV.pz ?? -36.4), px = piv.s * 4, lift = (IV.lift ?? 90) * px * Math.sin(fa * Math.PI) + (IV.rest ?? 175) * px * EO(fa);
+    g[1] = `<g transform="translate(${((IV.dx ?? -110) * px * EO(fa)).toFixed(0)},${(-lift).toFixed(0)}) rotate(${ang.toFixed(1)},${piv.x.toFixed(0)},${(piv.y + 40 * px).toFixed(0)})">${g[1]}</g>`;
+    // tapado por los sacos y, cuando ya ha caído detrás, por el respaldo
+    const bb = new THREE.Box3().setFromObject(CHR3), sy = P3b(6.0, IV.sky ?? 1.15, -35.25).y, cy = P3b(6.0, bb.max.y + (IV.cyo ?? 0), bb.min.z + .15).y, behind = fa > (IV.cf ?? .55);
+    // el respaldo solo tapa dentro de su anchura (si no, la cabeza que asoma a la derecha queda cortada en el aire)
+    const xs = [bb.min.x, bb.max.x].flatMap(x => [bb.min.z, bb.max.z].map(z => P3b(x, bb.max.y, z).x)), cx0 = Math.min(...xs), cx1 = cx0 + (Math.max(...xs) - cx0) * (IV.cw ?? .6);
+    const cd = `M0,0 H1080 V${sy.toFixed(0)} H0 Z` + (behind ? ` M${cx0.toFixed(0)},${cy.toFixed(0)} H${cx1.toFixed(0)} V${sy.toFixed(0)} H${cx0.toFixed(0)} Z` : '');
+    g[1] = `<defs><clipPath id="cbi2"><path d="${cd}" clip-rule="evenodd"/></clipPath></defs><g clip-path="url(#cbi2)">${g[1]}</g>`;
+    const HP = P3b(hx, hy, hz), smk = ''; smoke3(V3(6.05, 2.1, -36.3), V3(.3, 1, .2).normalize(), u / .9 + .1, 8, 7, .16);
+    const sp2 = u < .22 ? [...Array(10)].map((_, i) => { const a = i / 10 * 6.283 + .4, f = u / .22, r0 = (70 + f * 140) * HP.s * 4, r1 = r0 + 70 * HP.s * 4 * (1 - f); return `<path d="M${(HP.x + Math.cos(a) * r0).toFixed(0)},${(HP.y + Math.sin(a) * r0).toFixed(0)} L${(HP.x + Math.cos(a) * r1).toFixed(0)},${(HP.y + Math.sin(a) * r1).toFixed(0)}" stroke="${i % 3 ? '#ffe27a' : '#fff'}" stroke-width="${(5 * HP.s * 4).toFixed(1)}" stroke-linecap="round" opacity="${(1 - f).toFixed(2)}"/>`; }).join('') : '';
     return out([g], smk + sp2); },
 };
 window.animFrame = (name, t) => { ANIM[name](t); };
