@@ -86,7 +86,7 @@ const SHOTS = [
     // de espaldas y pegado a cámara solo se le ve el casco y el hombro, cortados por la izquierda (como en la referencia)
     const back = `<g transform="translate(-360,600) scale(.6)">${ametralladorBack2d({ id: 'amb10' })}</g>`; return back; },
   // 11 · 14.7 · punto de vista del ametrallador: la ametralladora en primer plano apuntando al borde del muro
-  () => { setup(7, 'street', 'nido'); { const M3 = window.MG3; M3.updateMatrixWorld(true); cam(M3.localToWorld(V3(-.62, .2, 0)), M3.localToWorld(V3(6, .25, 0)), 34); }
+  () => { setup(7, 'street', 'nido'); { const M3 = window.MG3; M3.updateMatrixWorld(true); cam(M3.localToWorld(V3(-.86, .3, .07)), M3.localToWorld(V3(5, -.62, .05)), 36); }
     return ''; },
   // 12 · 16.0 · el sargento (sin casco) asoma su casco en un palo por la esquina; la plaza a la derecha
   () => { setup(8, 'street', 'calleTensa'); cam(V3(2.3, 1.5, 6.8), V3(-.5, 1.6, -1.5), 36);
