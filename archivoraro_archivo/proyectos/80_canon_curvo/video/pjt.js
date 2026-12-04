@@ -13,7 +13,7 @@ function pjOutline(id, svg) {
 function pjT(o) {
   const id = o.id, f = o.face || 'serio', K = TK, c = o.top; // c = [luz, medio, sombra, borde, brillo, filo]
   let s = `<defs>
-  <radialGradient id="${id}H" cx=".46" cy=".36" r=".66">${((o.rage && f === 'enfadado') ? ['#ff8a74', '#f2604c', '#dc4232', '#b02a22'] : (o.skin || ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'])).map((c, i) => `<stop offset="${[0, .45, .8, 1][i]}" stop-color="${c}"/>`).join('')}</radialGradient>
+  <radialGradient id="${id}H" cx=".46" cy=".36" r=".66">${((o.rage && f === 'enfadado') ? ['#f4604c', '#ee5644', '#e44c3a', '#cc3e2e'] : (o.skin || ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'])).map((c, i) => `<stop offset="${[0, .45, .8, 1][i]}" stop-color="${c}"/>`).join('')}</radialGradient>
   <radialGradient id="${id}B" cx=".28" cy=".3" r=".95"><stop offset="0" stop-color="${c[0]}"/><stop offset=".35" stop-color="${c[1]}"/><stop offset=".7" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient>
   <radialGradient id="${id}Hat" cx=".28" cy=".25" r=".95"><stop offset="0" stop-color="${o.hatC[0]}"/><stop offset=".4" stop-color="${o.hatC[1]}"/><stop offset=".75" stop-color="${o.hatC[2]}"/><stop offset="1" stop-color="${o.hatC[3]}"/></radialGradient>
   <linearGradient id="${id}Tri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4e8"/><stop offset=".55" stop-color="#f2e9dc"/><stop offset="1" stop-color="#cfc6ba"/></linearGradient>
@@ -72,8 +72,8 @@ function pjT(o) {
   <path d="M940,620 A375,375 0 0 1 440,1118" stroke="${K}" stroke-width="10" fill="none" transform="translate(3,5)" stroke-linecap="round"/>
   <path d="M955,820 A375,375 0 0 1 560,1148" stroke="${K}" stroke-width="12" fill="none" transform="translate(5,8)" stroke-linecap="round"/>
   <path d="M300,520 A375,375 0 0 1 560,402" stroke="#4a3a36" stroke-width="5" fill="none" opacity=".5" transform="translate(4,4)"/>`;
-  s += faceT(f, o, id);
-  if (o.faceTop) s += o.faceTop(id, f);
+  { const lk = o.look || [0, 0], fdx = o.bigEyes ? Math.max(-60, Math.min(60, lk[0] * 2.4)) : 0, FT = o.bigEyes ? `translate(${fdx.toFixed(1)},18) translate(595,900) scale(1.16) translate(-595,-900)` : '';
+    s += `<g transform="${FT}">` + faceT(f, o, id) + (o.faceTop ? o.faceTop(id, f) : '') + '</g>'; }
   if (o.hat) s += o.hat(id);
   if (HD) s += '</g>';
   const defs0 = s.slice(0, s.indexOf('</defs>') + 7), body0 = s.slice(s.indexOf('</defs>') + 7);
@@ -88,22 +88,22 @@ function pjT(o) {
 function faceBig(f, o, id) {
   // CARA GRANDE v1 (la que eligió el usuario el 01-12-2026): ojos blancos enormes redondos con pupila negra grande que mira y brillo,
   // cejas cortas gruesas y bocas anchas: sonrisa en media luna negra, risa con rejilla de dientes, grito con lengua
-  const K = TK, BR = o.brow || K, F0 = f, lk = o.look || [0, 0], blk = (o.blink || 0) > .5, EX = [516, 674], EY = 852;
+  const K = TK, BR = o.brow || K, F0 = f, lk = o.look || [0, 0], blk = (o.blink || 0) > .5, EX = [521, 669], EY = 862;
   let s = '';
   // [párpado superior 0..1, párpado inclinado (ceño), radio, pupila, cejas]
-  const E = { serio: [.18, 0, 86, 36, 'flat'], concentrado: [.5, 0, 84, 35, 'flat'], confiado: [.48, 0, 84, 35, 'raise'], aburrido: [.58, 0, 84, 35, 'flat'], picaro: [.45, 0, 84, 35, 'raise'],
-    feliz: [0, 0, 88, 36, 'up'], sonrisa: [0, 0, 90, 37, 'up'], risa: [0, 0, 92, 38, 'up'], lagrimas: [0, 0, 90, 37, 'up'], dientes: [0, 0, 92, 38, 'up'], sorpresa: [0, 0, 96, 40, 'high'], platos: [0, 0, 100, 42, 'high'], sorpresaBoca: [0, 0, 96, 40, 'high'],
-    enfadado: [.16, .55, 88, 36, 'angry'], preocupado: [.05, -.3, 88, 36, 'worry'], sudor: [.04, -.3, 90, 37, 'worry'], tristeza: [.2, -.5, 86, 36, 'worry'], duda: [.25, 0, 86, 36, 'one'], guino: [0, 0, 88, 36, 'raise'] }[F0] || [.18, 0, 86, 34, 'flat'];
+  const E = { serio: [.18, 0, 67, 34, 'flat'], concentrado: [.5, 0, 66, 33, 'flat'], confiado: [.48, 0, 66, 33, 'raise'], aburrido: [.58, 0, 66, 33, 'flat'], picaro: [.45, 0, 66, 33, 'raise'],
+    feliz: [0, 0, 69, 34, 'up'], sonrisa: [0, 0, 70, 35, 'up'], risa: [0, 0, 72, 36, 'up'], lagrimas: [0, 0, 70, 35, 'up'], dientes: [0, 0, 72, 36, 'up'], sorpresa: [0, 0, 75, 37, 'high'], platos: [0, 0, 78, 39, 'high'], sorpresaBoca: [0, 0, 75, 37, 'high'],
+    enfadado: [.16, .55, 69, 34, 'angry'], preocupado: [.05, -.3, 69, 34, 'worry'], sudor: [.04, -.3, 70, 35, 'worry'], tristeza: [.2, -.5, 67, 34, 'worry'], duda: [.25, 0, 67, 34, 'one'], guino: [0, 0, 69, 34, 'raise'] }[F0] || [.18, 0, 67, 34, 'flat'];
   const [lid0, tilt, R, PR, bw] = E, lid = blk ? 1 : lid0;
   const px = Math.max(-1, Math.min(1, lk[0] / 26)), py = Math.max(-1, Math.min(1, lk[1] / 26 + .18));
   const eye = (cx, side, closed, lidV) => {
     if (closed) return `<path d="M${cx - R + 8},${EY + 6} Q${cx},${EY + (F0 === 'guino' ? -40 : 18)} ${cx + R - 8},${EY + 6}" stroke="${K}" stroke-width="20" fill="none" stroke-linecap="round"/>`;
     const cid = `${id}E${side < 0 ? 'l' : 'r'}`, yT = EY - R + 2 * R * lidV, ti = tilt * 46 * side * -1;
     const ly0 = yT - ti, ly1 = yT + ti, xi = side < 0 ? cx + R : cx - R, xo = side < 0 ? cx - R : cx + R;
-    const RX = R * (/^(sorpresa|platos|sorpresaBoca)$/.test(F0) ? .76 : .9), ppx = cx + px * (RX - PR - 8), ppy = EY + py * (R - PR - 8);
-    if (F0 === 'enfadado') { const d = -side; return `<path d="M${cx - d * 38},${EY - 14} L${cx + d * 26},${EY + 12} L${cx - d * 38},${EY + 38}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + `<path d="M${cx + d * 46},${EY - 34} L${cx - d * 56},${EY - 66}" stroke="${BR}" stroke-width="26" stroke-linecap="round"/>`; }
+    const RX = R * (/^(sorpresa|platos|sorpresaBoca)$/.test(F0) ? .88 : 1), ppx = cx + px * (RX - PR - 8), ppy = EY + py * (R - PR - 8);
+    if (F0 === 'enfadado') { const d = -side; return `<path d="M${cx - d * 50},${EY - 16} L${cx + d * 34},${EY + 16} L${cx - d * 50},${EY + 48}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + `<path d="M${cx + d * 52},${EY - 30} L${cx - d * 66},${EY - 74}" stroke="${BR}" stroke-width="32" stroke-linecap="round"/>`; }
     let e = `<defs><clipPath id="${cid}"><path d="M${cx - R - 30},${EY + R + 30} L${cx - R - 30},${side < 0 ? (lidV ? ly1 : EY - R - 30) : (lidV ? ly0 : EY - R - 30)} L${cx + R + 30},${side < 0 ? (lidV ? ly0 : EY - R - 30) : (lidV ? ly1 : EY - R - 30)} L${cx + R + 30},${EY + R + 30}Z"/></clipPath></defs>`;
-    e += `<g clip-path="url(#${cid})"><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="#fbfaf6"/><circle cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="${PR}" fill="${K}"/><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="none" stroke="${K}" stroke-width="15"/></g>`;
+    e += `<g clip-path="url(#${cid})"><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="#fbfaf6"/><circle cx="${ppx.toFixed(1)}" cy="${ppy.toFixed(1)}" r="${PR}" fill="${K}"/><ellipse cx="${cx}" cy="${EY}" rx="${RX}" ry="${R}" fill="none" stroke="${K}" stroke-width="17"/></g>`;
     if (lidV > .02) { const yA = side < 0 ? ly1 : ly0, yB = side < 0 ? ly0 : ly1;
       const yc = (yA + yB) / 2, hw = Math.sqrt(Math.max(0, R * R - (yc - EY) * (yc - EY))) + 6; e += `<path d="M${cx - hw},${yA + (yB - yA) * (.5 - hw / (2 * R))} L${cx + hw},${yA + (yB - yA) * (.5 + hw / (2 * R))}" stroke="${K}" stroke-width="17" stroke-linecap="round"/>`; }
     return e; };
@@ -134,7 +134,7 @@ function faceBig(f, o, id) {
   let m = MOUTH[F0] || MOUTH.serio;
   if (TKv > 0 && !/^(sonrisa|risa|lagrimas|feliz|dientes|sorpresa|platos|sorpresaBoca|enfadado)$/.test(F0)) m = shout(56, 30 + 60 * TKv);
   else if (TKv > 0) m = `<g transform="translate(590,${MY}) scale(1,${(.6 + .6 * TKv).toFixed(3)}) translate(-590,-${MY})">${m}</g>`;
-  s += o.mustache ? `<g transform="translate(0,62)">${m}</g>` : m;
+  s += o.mustache ? `<g transform="translate(0,24)">${m}</g>` : m;
   if (F0 === 'lagrimas') { const T = (o.tearT || 0); [[410, 900, -1], [780, 900, 1]].forEach(([x, y, sd]) => { for (let k = 0; k < 3; k++) { const ph = (T * 1.6 + k / 3) % 1; s += `<ellipse cx="${(x + sd * ph * 170).toFixed(0)}" cy="${(y - 40 + ph * ph * 260 - ph * 120).toFixed(0)}" rx="${(16 - ph * 6).toFixed(0)}" ry="${(24 - ph * 8).toFixed(0)}" fill="#8fd8ff" stroke="${K}" stroke-width="6" opacity="${(1 - ph * .6).toFixed(2)}"/>`; } }); }
   if (F0 === 'sudor') s += `<path d="M905,640 C930,690 955,720 955,748 C955,776 932,792 905,792 C878,792 856,776 856,748 C856,720 880,690 905,640Z" fill="#8fd8ff" stroke="${K}" stroke-width="9"/><path d="M880,740 C882,760 892,772 905,774" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   return s;

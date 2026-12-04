@@ -25,7 +25,7 @@ function soldier(o, def) {
   const sx = def.sx || 1, sy = def.sy || 1, yb = 1066 + (1840 - 1066) * sy, wrap = f => f ? (id => `<g transform="translate(595,1066) scale(${sx},${sy}) translate(-595,-1066)">${f(id)}</g>`) : f;
   const A = Object.fromEntries(Object.entries(ARMS_MIL).map(([k, v]) => [k, typeof v === 'string' ? SCP(v, sx, sy) : [595 + (v[0] - 595) * sx, 1066 + (v[1] - 1066) * sy]]));
   const lx = 80 * Math.min(1.5, sx);
-  return pjT(Object.assign({ hatC: (def.top || OLIVA).slice(0, 4), gloves: '#f4f0e8', brow: '#1a1416', bigEyes: true }, A, def,
+  return pjT(Object.assign({ hatC: (def.top || OLIVA).slice(0, 4), gloves: '#f4f0e8', brow: '#1a1416', bigEyes: true, skin: ['#fdfbf6', '#f6f2ea', '#ebe5da', '#d9d1c4'] }, A, def,
     def.bodyRaw ? { bodyPath: def.bodyRaw, bodyEdge: def.edgeRaw, legs: def.legsRaw, bodyIn: def.bodyIn } : { bodyPath: SCP(BODY_MIL, sx, sy), bodyEdge: SCP('M892,1300 C890,1520 860,1760 600,1852', sx, sy), legs: legsAt(595 - lx, 595 + lx, yb), bodyIn: wrap(def.bodyIn) }, o)); }
 // protagonista: joven, casco algo ladeado, sin bigote, pecas
 function soldado2d(o = {}) {
@@ -36,7 +36,7 @@ function soldado2d(o = {}) {
 function sargento2d(o = {}) {
   const C = ['#5e6c3e', '#4c5830', '#3a4424', '#222a12', '#8a9a62', '#b8c48e'];
   return soldier(o, { id: 'sa', sx: 1.16, sy: 1.0, top: C, brow: '#1a1210', bodyIn: MIL_IN(C, [0, 1, 2].map(k => `<path d="M440,${1420 + k * 34} L500,${1390 + k * 34} L560,${1420 + k * 34}" stroke="#e8c860" stroke-width="16" fill="none" stroke-linejoin="round"/>`).join('')),
-    mustache: 1, faceTop: id => mustache(id, 'M462,930 C530,914 660,914 728,930 C776,942 800,986 808,1062 C784,1070 758,1068 742,1056 C732,1034 716,1026 694,1026 L496,1026 C474,1026 458,1034 448,1056 C432,1068 406,1070 382,1062 C390,986 414,942 462,930Z', '#5a3a26', '#7a5236'), hat: id => `<g transform="translate(0,-62)">${casco(id, C)}</g>` });
+    mustache: 1, faceTop: id => mustache(id, 'M500,934 C556,922 634,922 690,934 C726,948 756,966 774,988 C778,998 772,1004 762,1004 C700,1002 646,996 595,992 C544,996 490,1002 428,1004 C418,1004 412,998 416,988 C434,966 464,948 500,934Z', '#5a3a26', '#7a5236'), hat: id => `<g transform="translate(0,-22)">${casco(id, C)}</g>` });
 }
 // escuadra: dos más, con gafas o con barba de varios días
 function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => glasses('#3a2a20', 96), hat: id => casco(id, OLIVA) }); }
