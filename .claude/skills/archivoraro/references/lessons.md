@@ -161,3 +161,15 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - el trazo «tiembla» 8 veces por segundo (boil) para que tenga vida propia.
 - Boca y contorno igual de irregulares: filtro de temblor (feTurbulence + feDisplacementMap, `window.WOBBLE` ≈ 11, semilla cambia 8 veces por segundo) sobre todo el personaje en `sc_head.js`.
 - Cabeza blanca y lisa y sin luz de borde (RIM/TINT a cero en el 80): el halo gris claro parecía un fallo.
+
+## 80 · Espejo y disparo (el usuario: «el espejo y la animación de disparo»)
+- Espejo = aro de cromo en 3D (capa delantera) con un reflejo REAL:
+  - se renderiza desde el espejo hacia lo que refleja, con los personajes 2D;
+  - se recorta con la silueta proyectada del cristal y se da la vuelta;
+  - un brillo diagonal encima.
+  - Nunca un óvalo plano con un marco dibujado (`mirrorShot` en `bocetos80.js`).
+  - Lo que se ve dentro del reflejo cumple las mismas reglas: el ametrallador sentado y detrás de los sacos.
+- Disparo desde la esquina:
+  - el fusil va a la cadera y el codo del cañón queda justo en el borde del muro;
+  - lo que pasa de la esquina se esconde con `clip-path` sobre la capa delantera (`#gl2`), con la línea de la esquina proyectada;
+  - al disparar: retroceso, sacudida de cámara, bocanada con contorno y humo gris rizado que sube por detrás de la esquina; él sonríe.

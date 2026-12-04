@@ -31,15 +31,26 @@ window.ANIM = {
     const HP = P3b(Q.x + .02, Q.y + .12, Q.z + .12), s = HP.s * 4;
     return out(L, spark2d(HP, (t - hit) / .35, s, 14, 5) + streak(HP, (t - hit) / .2, s * .6) + (t > hit + .1 ? wisp(HP, s * .45, t - hit) : '')); },
   // el disparo desde la esquina: fogonazo, humo y retroceso
+  // el disparo (copia de la ref. 80–81): junto a la esquina, fusil a la cadera, el cañón doblado se mete por detrás del borde del muro;
+  // aprieta el gatillo → retroceso, sacudida y humo gris rizado que sube por detrás de la esquina; él sonríe
   disparo: t => { CUR = 'ad'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calle');
-    const k = t / 1.8; cam(V3(.85 + k * .1, 1.4, 3.6 - k * .3), V3(-.35, 1.2, .5), 38);
-    const fire = .7, rec = t > fire ? Math.exp(-(t - fire) * 9) * .05 : 0;
-    const L = [Pj('soldado2d', -.6, .85, t < fire + .2 ? 'concentrado' : 'feliz', { L: { d: [160, 250], out: 'down', front: 1 }, R: { d: [40, 300], out: 'down', front: 1 } })];
-    const e = lastPJ(), hd = e.hands[1] || e.hands[0], P = P3D.atScreen(hd[0], hd[1], e.d - .1);
-    const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.copy(P); r.quaternion.copy(W.camera.quaternion); r.rotateY(-.35); r.rotateX(Math.PI / 2); r.translateX(.1 - rec); r.scale.setScalar(.8);
-    r.getObjectByName('mirror').rotation.x = -Math.PI / 2; P3D.front(r); r.updateMatrixWorld(true); const tip = r.localToWorld(r.userData.tip.clone()), dir = tip.clone().sub(r.localToWorld(r.userData.tip.clone().sub(r.userData.tipDir))).normalize();
-    flash3(tip.clone().addScaledVector(dir, .05), (t - fire) / .12, .45); smoke3(tip, dir, (t - fire) / .9, 10, 3, .16);
-    return out(L); },
+    const k = t / 1.8, fire = .8, dt = t - fire, rec = dt > 0 ? Math.exp(-dt * 10) * Math.sin(Math.min(dt * 30, Math.PI)) * .05 : 0, shk = dt > 0 ? Math.exp(-dt * 12) * .015 : 0;
+    // mismo encuadre que el plano 14 (la esquina a la derecha, la plaza asomando), acercándose despacio
+    cam(V3(1.45 - k * .15 + Math.sin(t * 90) * shk, 1.3 + Math.cos(t * 77) * shk, 4.6 - k * .5), V3(-.5, 1.12, .0), 34);
+    const face = dt < -.25 ? 'confiado' : dt < .05 ? 'concentrado' : 'sonrisa', D = window.DV || {};
+    const L = [Pj('soldado2d', -.33 - rec * .5, .75, face, { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } }, {}, { life: { seed: 4 } })];
+    const r = holdRifle({ bend: 1, mirror: 1, flip: D.flip ?? false, sc: .74, ang: 0, yaw: D.yaw ?? 20, roll: D.roll ?? -90 }); r.translateX(-rec);
+    const mi = r.getObjectByName('mirror'); if (mi && D.mx != null) mi.rotation.x = D.mx;
+    r.updateMatrixWorld(true); const elb = r.localToWorld(V3(r.userData.at, .03, 0)), EB = P3b(elb.x, elb.y, elb.z);
+    // la esquina del muro (x = 0,01, cara en z = −0,3): todo lo que el fusil tenga más allá queda escondido detrás de ella
+    const A = P3b(.01, 3.4, -.3), B = P3b(.01, -.3, -.3), xa = A.x + (B.x - A.x) * (0 - A.y) / (B.y - A.y), xb = A.x + (B.x - A.x) * (1920 - A.y) / (B.y - A.y);
+    document.getElementById('gl2').style.clipPath = `polygon(0px 0px, ${xa.toFixed(0)}px 0px, ${xb.toFixed(0)}px 1920px, 0px 1920px)`;
+    const ex = xa + (xb - xa) * EB.y / 1920, S = { x: ex + 40 * EB.s, y: EB.y - 10 * EB.s, s: EB.s * 1.7 };
+    let fx = '';
+    if (dt > 0) { for (let n = 0; n < 3; n++) { const q = clamp((dt - n * .08) / 1.0); if (q <= 0) continue; const s = S.s * (1 + q * 1.6), y0 = S.y - q * 260 * S.s, x0 = S.x + Math.sin(q * 5 + n) * 30 * S.s + n * 22 * S.s;
+        fx += `<path d="M${x0.toFixed(0)},${y0.toFixed(0)} c${(-40 * s).toFixed(0)},${(-30 * s).toFixed(0)} ${(30 * s).toFixed(0)},${(-80 * s).toFixed(0)} ${(-6 * s).toFixed(0)},${(-120 * s).toFixed(0)} c${(-30 * s).toFixed(0)},${(-32 * s).toFixed(0)} ${(24 * s).toFixed(0)},${(-70 * s).toFixed(0)} ${(4 * s).toFixed(0)},${(-100 * s).toFixed(0)}" stroke="#d8d6d2" stroke-width="${(34 * s * (1 - q * .4)).toFixed(1)}" fill="none" stroke-linecap="round" opacity="${(.9 * (1 - q)).toFixed(2)}"/>`; }
+      const pq = clamp(dt / .5); if (pq < 1) fx += [0, 1, 2, 3, 4].map(n => { const a = n * 1.3, rr = (40 + n * 9) * S.s * (.4 + EO(pq)); return `<circle cx="${(S.x + Math.cos(a) * rr * .8).toFixed(0)}" cy="${(S.y - EO(pq) * 60 * S.s + Math.sin(a) * rr * .5).toFixed(0)}" r="${(rr * .8).toFixed(0)}" fill="#f2f0ec" stroke="#1b1a33" stroke-width="${(6 * S.s).toFixed(1)}" opacity="${(1 - pq).toFixed(2)}"/>`; }).join(''); }
+    return out(L, fx); },
   // el impacto en el nido: destello en el casco, el casco sale volando, cae de espaldas por encima del sillón y la taza vuela (§5)
   impacto: t => { CUR = 'ai'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'nido');
     const k = t / 2.0; cam(V3(5.75, 2.6 - k * .1, -31.6 - k * .4), V3(5.55, 1.3, -36.4), 44);
@@ -53,4 +64,4 @@ window.ANIM = {
     return out([g], streak(H, (t - hit) / .25, H.s * 4) + spark2d(H, (t - hit) / .3, H.s * 4, 12, 9)); },
 };
 window.animFrame = (name, t) => { ANIM[name](t); };
-window.animFrameRender = (name, t) => { const svg = ANIM[name](t); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };
+window.animFrameRender = (name, t) => { document.getElementById('gl2').style.clipPath = ''; const svg = ANIM[name](t); document.getElementById('fx').innerHTML = svg; W.render(); P3D.renderFront(); };

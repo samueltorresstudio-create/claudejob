@@ -6,6 +6,30 @@ Object.assign(RIM, { calle: ['#fff0d0', 1, .7, '#a8c0ff', .3], calleTensa: ['#ff
 window.WOBBLE = 11; Object.values(RIM).forEach(r => { r[2] = 0; r[4] = 0; }); Object.keys(TINT).forEach(k => { TINT[k] = '1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0'; });
 const SXY = { civil2d: [.95, 1], soldado2d: [.82, 1.04], sargento2d: [1.16, 1], soldadoB2d: [.9, .9], soldadoC2d: [1, 1], ametrallador2d: [1.7, 1.0] };
 for (const [fn, [sx, sy]] of Object.entries(SXY)) { if (fn === 'ametrallador2d') { SHO[fn] = { armL: 'M150,1330', armR: 'M1040,1330' }; continue; } const f = (x, y) => `M${(595 + (x - 595) * sx).toFixed(1)},${(1066 + (y - 1066) * sy).toFixed(1)}`; SHO[fn] = { armL: f(305, 1250), armR: f(885, 1250) }; }
+// plano del espejo: 1) render desde el espejo hacia el nido (con el ametrallador) → imagen; 2) vista del soldado mirando el espejo;
+// el reflejo se recorta con la silueta proyectada del cristal y se da la vuelta (es un espejo); el aro de cromo va en la capa delantera.
+function mirrorShot(o) {
+  const Pm = V3(...(o.pm || [.2, 1.24, -.46])), Cm = V3(...(o.cm || [.07, 1.46, .02])), Nest = V3(5.9, 1.5, -36.2);
+  const n = Cm.clone().sub(Pm).normalize().add(Nest.clone().sub(Pm).normalize().multiplyScalar(.6)).normalize();
+  cam(Pm, Nest, o.rf || 22); const gg = Pj('ametrallador2d', 6.0, -36.25, o.gface || 'confiado', 'reposo', { legs: null }, {}, .17), gcy = P3b(6.0, 1.15, -35.25).y; gg[1] = `<defs><clipPath id="gc${CUR}"><rect width="1080" height="${gcy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#gc${CUR})">${gg[1]}</g>`; const refl = out([gg]);
+  W.render(); const url = document.getElementById('gl').toDataURL('image/jpeg', .92);
+  cam(Cm, o.look ? V3(...o.look) : Pm.clone().add(V3(0, -.03, 0)), o.fov || 40);
+  const G = new THREE.Group(); G.position.copy(Pm); G.lookAt(Pm.clone().add(n)); const C = P3D.TOON, R = .07;
+  const ring = P3D.inkMesh(new THREE.TorusGeometry(R, .011, 18, 64), C.chrome); G.add(ring);
+  const lip = P3D.inkMesh(new THREE.TorusGeometry(R - .009, .004, 10, 64), C.steel, false); lip.position.z = .004; G.add(lip);
+  const cup = P3D.inkMesh(new THREE.SphereGeometry(R + .006, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), C.steelD); cup.rotation.x = -Math.PI / 2; cup.scale.z = .35; cup.position.z = -.006;
+  const st = P3D.inkMesh(new THREE.CylinderGeometry(.007, .007, .09, 10), C.steel); st.position.set(0, -R - .045, -.01); G.add(st);
+  const bl = P3D.inkMesh(new THREE.SphereGeometry(.014, 14, 10), C.chrome); bl.position.set(0, -R - .012, -.01); G.add(bl);
+  P3D.front(G); G.updateMatrixWorld(true);
+  const tipW = G.localToWorld(V3(0, -R - .09, -.01)), bc = new THREE.CatmullRomCurve3([V3(-.3, tipW.y - .05, -.05), V3(-.02, tipW.y - .04, -.2), V3(tipW.x - .06, tipW.y - .02, tipW.z + .08), V3(tipW.x, tipW.y, tipW.z)]);
+  P3D.front(P3D.inkMesh(new THREE.TubeGeometry(bc, 60, .0135, 14, false), C.blued));
+  const pts = [...Array(64)].map((_, k) => { const a = k / 64 * Math.PI * 2, q = G.localToWorld(V3(Math.cos(a) * (R - .006), Math.sin(a) * (R - .006), .002)), s = P3b(q.x, q.y, q.z); return [s.x, s.y]; });
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, k = (Math.max(...xs) - Math.min(...xs)) / (o.zoom || 760);
+  const id = 'mr' + CUR;
+  return `<defs><clipPath id="${id}"><polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/></clipPath></defs><g clip-path="url(#${id})">
+    <g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${(-k).toFixed(4)},${k.toFixed(4)}) translate(-540,-960)"><image href="${url}" x="0" y="0" width="1080" height="1920"/>${refl}</g>
+    <path d="M${(cx - 300 * k).toFixed(0)},${(cy + 500 * k).toFixed(0)} L${(cx + 120 * k).toFixed(0)},${(cy - 560 * k).toFixed(0)} L${(cx + 260 * k).toFixed(0)},${(cy - 560 * k).toFixed(0)} L${(cx - 160 * k).toFixed(0)},${(cy + 500 * k).toFixed(0)}Z" fill="#ffffff" opacity=".13"/></g>`;
+}
 const P3b = (x, y, z) => { const a = W.proj(V3(x, y, z)); return { x: a.x, y: a.y, s: a.ppm / 900, ok: a.ok }; };
 const Pj = (fn, x, z, face, act, o = {}, op = {}, y = 0) => pj(fn, V3(x, y, z), face, fn === 'ametrallador2d' ? 1.7 : 1.75, Object.assign({ act: act ? [[0, act]] : null, at: 1, o, life: { seed: x * 7 + z } }, op));
 // personaje tumbado en el suelo (abatido, como en la referencia): se gira el dibujo alrededor de los pies
@@ -121,11 +145,8 @@ const SHOTS = [
   // 18 · 24.0 · desde la plaza, bajo: por la esquina solo asoma la punta curva con el espejito
   () => { setup(11, 'street', 'calleTensa'); cam(V3(-.1, 1.22, -1.0), V3(.2, 1.47, .05), 40);
     const r = P3D.rifle({ bend: 1, mirror: 1, up: 1, len: 1.4 }); r.position.set(-.4, 1.45, .55); r.rotation.x = -Math.PI / 2; const mi = r.getObjectByName('mirror'); mi.rotation.x = Math.PI / 2; mi.userData.head.rotation.y = -Math.PI * .35; inScene(r); return ''; },
-  // 19 · 25.7 · el espejito: dentro, la plaza y el ametrallador pequeño, todavía esperando una cabeza
-  () => { setup(11, 'street', 'calle'); cam(V3(.3, 1.5, -.6), V3(5.5, 2.6, -36.0), 26);
-    const L = [Pj('ametrallador2d', 6.0, -36.3, 'serio', 'reposo', {}, { parcial: true }, -.25)];
-    return out(L, `<defs><mask id="mm"><rect width="1080" height="1920" fill="#fff"/><ellipse cx="560" cy="960" rx="420" ry="620" transform="rotate(-8,560,960)" fill="#000"/></mask></defs><rect width="1080" height="1920" fill="#7a3e2c" mask="url(#mm)"/>
-      <ellipse cx="560" cy="960" rx="420" ry="620" transform="rotate(-8,560,960)" fill="none" stroke="#0e0c10" stroke-width="80"/><ellipse cx="560" cy="960" rx="420" ry="620" transform="rotate(-8,560,960)" fill="none" stroke="#d8dde6" stroke-width="52"/><ellipse cx="560" cy="960" rx="408" ry="606" transform="rotate(-8,560,960)" fill="none" stroke="#ffffff" stroke-width="8" opacity=".7"/>`); },
+  // 19 · 25.7 · el espejito (copia de la ref. 76–77): aro de cromo en 3D junto a la esquina; dentro, el reflejo REAL de la plaza con el ametrallador esperando
+  () => { setup(11, 'street', 'calle'); return mirrorShot({}); },
   // 20 · 27.0 · plano general del nido: la bala da en el casco del ametrallador, que salta
   () => { setup(12, 'street', 'calle'); cam(V3(5.6, 1.6, -25.5), V3(6.0, 3.0, -40.0), 40); const H = P3b(6.0, 1.75, -36.2);
     const hf = P3D.helmet(P3D.MAT.grey, 1, true); hf.position.set(6.25, 2.45, -36.0); hf.rotation.set(.6, .4, .9); inScene(hf);
