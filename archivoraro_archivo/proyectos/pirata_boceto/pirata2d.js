@@ -43,3 +43,26 @@ function pirata2d(o = {}) {
   return extra + soldier(o, { id: o.id || 'pir', sx: 1.1, sy: 1.02, top: NAVY, brow: '#1a1214', bodyIn: casaca,
     faceTop: () => barba() + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id)}</g>` });
 }
+// ---- LUZ v2 (el usuario, 05-12: «lo que los diferencia es la intensidad de colores e iluminación», ref. de los piratas) ----
+// sol cálido arriba-izquierda; media cara y medio cuerpo en sombra violeta (multiplicar), borde de luz cálida en el lado iluminado,
+// rebote frío de cielo abajo-derecha y colores más saturados
+const NAVY2 = ['#4a6ad8', '#3050b8', '#1e3488', '#0e1a4a', '#8aa8ff', '#c4d4ff'];
+const luzCabeza = () => `<defs><radialGradient id="lzH" cx=".3" cy=".25" r=".95"><stop offset=".34" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#7a5ad0" stop-opacity=".7"/><stop offset="1" stop-color="#2a1a80" stop-opacity=".95"/></radialGradient>
+  <radialGradient id="lzW" cx=".25" cy=".2" r=".6"><stop offset="0" stop-color="#ffcf70" stop-opacity=".8"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+  <g style="mix-blend-mode:multiply"><circle cx="590" cy="775" r="376" fill="url(#lzH)"/></g>
+  <g style="mix-blend-mode:screen"><circle cx="590" cy="775" r="376" fill="url(#lzW)"/></g>
+  <path d="M300,560 A370,370 0 0 0 250,900" stroke="#fff4c8" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>
+  <path d="M880,980 A370,370 0 0 1 760,1110" stroke="#8ad0ff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".7"/>`;
+const luzCuerpo = () => `<defs><linearGradient id="lzB" x1="0" y1="0" x2="1" y2=".35"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#5a3ab0" stop-opacity=".65"/><stop offset="1" stop-color="#20104a" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="lzB2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd070" stop-opacity=".75"/><stop offset=".3" stop-color="#ffe0a0" stop-opacity="0"/></linearGradient></defs>
+  <g style="mix-blend-mode:multiply"><rect x="200" y="1000" width="800" height="900" fill="url(#lzB)"/></g><g style="mix-blend-mode:screen"><rect x="200" y="1000" width="800" height="900" fill="url(#lzB2)"/></g>
+  <path d="M318,1150 C300,1350 310,1560 350,1730" stroke="#fff0c0" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85"/>`;
+const casaca2 = () => casaca().replace(/#b02a2a/g, '#e8202a').replace(/#9a2222/g, '#c01420').replace(/#e05050/g, '#ff7060').replace(/#d8b040/g, '#ffc828').replace(/#4a3020/g, '#6a3a18') + luzCuerpo();
+function pirata2dLuz(o = {}) {
+  const ID = o.id || 'pirL', OUT = `<circle cx="590" cy="775" r="375" fill="none" stroke="${TK}" stroke-width="20"/>`;
+  const extra = `<defs><radialGradient id="pirBtn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#d09a10"/></radialGradient></defs>`;
+  const sv = soldier(o, { id: ID, sx: 1.1, sy: 1.02, top: NAVY2, brow: '#1a1214', bodyIn: casaca2,
+    faceTop: () => barba() + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id).replace(/#d8b040/g, '#ffc828')}<path d="M330,470 C400,380 480,350 560,345" stroke="#fff0c0" stroke-width="12" fill="none" stroke-linecap="round" opacity=".55"/></g>` });
+  // la luz de la cabeza va ENCIMA de la cara (ojos, barba y parche también se oscurecen) y recortada al círculo de la cabeza, justo antes de su contorno
+  const i = sv.lastIndexOf(OUT); return extra + (i < 0 ? sv : sv.slice(0, i) + `<g clip-path="url(#${ID}Hc)">${luzCabeza()}</g>` + sv.slice(i));
+}
