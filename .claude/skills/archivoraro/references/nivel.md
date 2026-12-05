@@ -8,6 +8,8 @@ Repásala al escribir el guion (bloques 1, 3 y 4) y al montar (bloques 2, 5 y 6)
 - **Nada quieto más de 2–3 s**: cada 2–3 s cambia el plano, entra un enfoque, aparece un objeto o un rótulo. En la lista de planos, marca qué pasa en cada tramo de 3 s.
 - **Final en bucle** cuando se pueda: la última imagen o frase enlaza con la primera (misma imagen, misma pregunta), para que el vídeo se repita sin salto visible.
 
+**Los 4 controles del 80 (05-12-2026, obligatorios en cada plano y cada guion):** 1) nadie quieto más de 1–2 s; 2) ningún objeto suelto ni borde raro (manos, armas, esquinas, ventanas, capas); 3) sin tramos muertos ni repeticiones; 4) cierre seco que conecte con el principio. Detalle en `lessons.md`, «Mapa de fallos del vídeo final».
+
 ## 2. Decorados con detalles (siempre, en todas las escenas)
 - **Ninguna pared vacía, nunca.** Cada decorado lleva al menos 5–6 detalles: cuadros o fotos, estante con libros y planta, reloj, calendario, póster, enchufe e interruptor, radiador, perchero, lámpara, alfombra, planta en el suelo. Interiores con `decorWall()`; exteriores con farolas, árboles, toldos, carteles, contenedores, bancos, coches aparcados, ventanas con cortinas y macetas.
 - **Suelo con textura** (tarima, baldosas, asfalto con marcas), **rodapié**, **sombra en las esquinas** (`dCorner`) y **luz** (rayo de ventana, lámpara, velas).

@@ -250,3 +250,20 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - **Para previsualizar**: cargar la página tarda ~2 min. Agrupa muchos tiempos y variables en una sola carga con `shot_m.js` ('VAR=json@t1,t2' …), no un proceso por plano.
 - **«Target crashed» siempre en el mismo fotograma (80, p10)** no es mala suerte: ese fotograma es demasiado caro de componer. Era la suma de muchas nubes de polvo con `feGaussianBlur` sobre el WebGL. Ninguna mitad de la capa SVG se caía sola. Usa degradados radiales en vez de desenfoque y libera las geometrías al limpiar la escena (`clearScene`/`clearFront` con `geometry.dispose()`). Para acotarlo, renderiza ese fotograma solo y ve quitando capas (sin fx, sin gl, mitades de la capa fx).
 - **Antes de culpar a la escena, mira `df -h /tmp`.** En el 80 v3, la mayoría de las caídas venían del disco lleno: el scratchpad tenía 14 GB de fotogramas viejos y entornos. Además, los fotogramas hechos con el disco casi lleno salieron sin texturas (el muro se veía negro) aunque no fallaron. Borra los fotogramas de versiones anteriores en cuanto ya no hagan falta, y después de cada render busca fotogramas negros o mucho más oscuros que sus vecinos. Usa 1 pestaña (`full 1`) en tandas de 120 fotogramas: con 2 pestañas a la vez, Chromium se cae más.
+
+## 80 · Mapa de fallos del vídeo final que pasó el usuario (05-12-2026) — NO REPETIR
+El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra», 67 s) tramo a tramo. Fallos, por tiempo y zona del encuadre:
+- **0:02–0:05 y 0:20–0:30, soldados pegados al muro:** cuerpos rígidos y esperas largas en pose recta, sin mover cuerpo ni piernas.
+- **0:03–0:15, sargento en el centro del plano:** cambia de aspecto (cara morada ↔ normal con bigote) sin un gag claro que lo justifique, y el plano se alarga. Un cambio de cara tiene que ser un remate, no un vaivén.
+- **0:07–0:09 y 0:28–0:30, encuentro de personaje, fusil y borde del muro:** cañón doblado y personajes forzados, pegados o rígidos contra la pared o el cuerpo. Deja aire entre el arma, el cuerpo y los ladrillos, y que el fusil se sujete con una pose natural.
+- **0:20–0:47, todo el bloque central:** se cae el ritmo. Situaciones y poses repetidas (la escuadra contra el muro una y otra vez) y cortes lentos. Cada plano debe aportar algo nuevo; si repite, se acorta o se quita.
+- **0:32–0:34, sillón rojo y sacos:** elementos sueltos o mal integrados (una mano o detalle flotando junto al sillón, un ladrillo delante de los sacos).
+- **0:58, la punta del cañón asomando por la esquina:** encaja de golpe y poco natural. Tiene que deslizarse con suavidad y tocar el borde de los ladrillos de forma creíble.
+- **0:59–1:02, la lupa/espejo y la ventana:** bordes de capa poco limpios y un trozo de arma raro cerca de la ventana. Revisa siempre los bordes de los recortes 2D sobre el 3D.
+- **1:03–1:06, el cierre:** flojo y alargado, sin remate seco ni bucle. El último golpe va en seco y se corta a negro enseguida (o se engancha con el principio).
+
+### Los 4 controles obligatorios antes de dar por bueno un plano o un guion
+1. **Nadie quieto como una estatua más de 1–2 s:** siempre hay movimiento de cuerpo, cambio de peso o reacción (también los secundarios del fondo).
+2. **Ningún objeto suelto ni borde raro** en esquinas, manos, armas, ventanas o capas. Mira las manos, los bordes de los recortes y lo que toca la pared, fotograma a fotograma.
+3. **Sin tramos muertos ni repeticiones** que estiren el chiste: si dos planos cuentan lo mismo, sobra uno.
+4. **Cierre seco** que golpee y conecte rápido con el principio.
