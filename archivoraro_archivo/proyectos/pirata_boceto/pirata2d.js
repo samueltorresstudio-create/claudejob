@@ -41,7 +41,7 @@ const casaca = () => `<path d="M480,1066 L595,1380 L710,1066Z" fill="#f2ede2" st
 function pirata2d(o = {}) {
   const extra = `<defs><radialGradient id="pirBtn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4d470"/><stop offset="1" stop-color="#a8801c"/></radialGradient></defs>`;
   return extra + soldier(o, { id: o.id || 'pir', sx: 1.1, sy: 1.02, top: NAVY, brow: '#1a1214', bodyIn: casaca,
-    faceTop: () => barba() + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id)}</g>` });
+    faceTop: () => (o.sinBarba ? "" : barba()) + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id)}</g>` });
 }
 // ---- LUZ v2 (el usuario, 05-12: «lo que los diferencia es la intensidad de colores e iluminación», ref. de los piratas) ----
 // sol cálido arriba-izquierda; media cara y medio cuerpo en sombra violeta (multiplicar), borde de luz cálida en el lado iluminado,
@@ -62,7 +62,7 @@ function pirata2dLuz(o = {}) {
   const ID = o.id || 'pirL', OUT = `<circle cx="590" cy="775" r="375" fill="none" stroke="${TK}" stroke-width="20"/>`;
   const extra = `<defs><radialGradient id="pirBtn" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#d09a10"/></radialGradient></defs>`;
   const sv = soldier(o, { id: ID, sx: 1.1, sy: 1.02, top: NAVY2, brow: '#1a1214', bodyIn: casaca2,
-    faceTop: () => barba() + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id).replace(/#d8b040/g, '#ffc828')}<path d="M330,470 C400,380 480,350 560,345" stroke="#fff0c0" stroke-width="12" fill="none" stroke-linecap="round" opacity=".55"/></g>` });
+    faceTop: () => (o.sinBarba ? "" : barba()) + (o.sinParche ? '' : parche()), hat: id => `<g transform="translate(0,-20)">${tricornio(id).replace(/#d8b040/g, '#ffc828')}<path d="M330,470 C400,380 480,350 560,345" stroke="#fff0c0" stroke-width="12" fill="none" stroke-linecap="round" opacity=".55"/></g>` });
   // la luz de la cabeza va ENCIMA de la cara (ojos, barba y parche también se oscurecen) y recortada al círculo de la cabeza, justo antes de su contorno
   const i = sv.lastIndexOf(OUT); return extra + (i < 0 ? sv : sv.slice(0, i) + `<g clip-path="url(#${ID}Hc)">${luzCabeza()}</g>` + sv.slice(i));
 }
