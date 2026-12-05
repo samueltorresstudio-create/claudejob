@@ -1,68 +1,82 @@
-// CARAS «REF» (05-12-2026): las 12 expresiones del protagonista de la referencia de los piratas (ref_piratas_queso.md §9).
-// Ojos de punto negro sin blanco (salvo el susto), CEJAS GRUESAS que cargan la emoción, boca diminuta u omitida, siempre asimétricas.
-// Cárgalo DESPUÉS de pjt.js: envuelve faceT, así que cualquier personaje pjT acepta face:'chulo', 'decidido', etc.
-// Opciones que respeta: look [dx,dy] (mueve pupilas), blink (0/1), talk (0–1, abre una «o»), brow (color de cejas).
-const CARAS_REF = ['decidido', 'contento', 'chulo', 'susto', 'ahogo', 'deadpan', 'rabia', 'silbar', 'paz', 'grito', 'presion', 'fija'];
+// CARAS «REF» v3 (05-12-2026): copiadas de las referencias de @claudeguyo (ref_piratas_queso.md §9 y ref_cebras.md §1).
+// v1 y v2 «no se parecen nada» (el usuario): eran líneas de grosor constante con puntas redondas, tipo emoji.
+// En la referencia TODO es trazo de pincel: gordo en el centro y afilado en los extremos (cejas en forma de hoja,
+// párpados afilados, `> <` en cuña). Las pupilas son óvalos verticales que cuelgan de un párpado más ancho que ellas,
+// y las bocas son formas rellenas.
+// Medidas sacadas de los fotogramas, en % del radio de la cabeza (r = 375; centro 590,775): ojos a x = ±30, párpado y = −8,
+// pupila 13×22, cejas y = −27 (largo 22, grosor 9), boca y = +30.
+// Cárgalo DESPUÉS de pjt.js; envuelve faceT, así que cualquier pjT acepta estas caras:
+//   decidido, contento, chulo, susto, ahogo, deadpan, rabia, silbar, paz, grito, presion, fija, grunon
+// Opciones: look [dx,dy], blink, talk (0–1), brow (color), bigote:true (bigote grande en W), lunar:true (lunar de lágrima en la mejilla).
+const CARAS_REF = ['decidido', 'contento', 'chulo', 'susto', 'ahogo', 'deadpan', 'rabia', 'silbar', 'paz', 'grito', 'presion', 'fija', 'grunon'];
 function faceRef(f, o, id) {
-  const K = TK, BR = o.brow || K, EX = [521, 669], EY = 862, MY = 944, lk = o.look || [0, 0];
-  const px = Math.max(-1, Math.min(1, lk[0] / 26)) * 14, py = Math.max(-1, Math.min(1, lk[1] / 26)) * 10;
-  const ln = (d, w = 20, c = K) => `<path d="${d}" stroke="${c}" stroke-width="${(w * .82).toFixed(1)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const dot = (cx, cy, rx = 21, ry = 28) => `<ellipse cx="${(cx + px).toFixed(1)}" cy="${(cy + py).toFixed(1)}" rx="${rx}" ry="${ry}" fill="${K}"/>`;
-  // ceja: side -1 = la de la izquierda de pantalla; yi/yo = desplazamiento del extremo interior/exterior; w grosor
-  const brow = (side, yi, yo, w = 30, dx = 0) => { const cx = EX[side < 0 ? 0 : 1], by = EY - 74, xi = cx - side * 26 + dx * -side, xo = cx + side * 56;
-    return ln(`M${xi},${by + yi} Q${(xi + xo) / 2},${Math.min(by + yi, by + yo) - 12} ${xo},${by + yo}`, w, BR); };
-  const chev = side => { const cx = EX[side < 0 ? 0 : 1], d = -side;   // «>» «<» apuntando al centro
-    return ln(`M${cx - d * 34},${EY - 30} L${cx + d * 26},${EY + 2} L${cx - d * 34},${EY + 34}`, 20); };
-  const lidHalf = (side, cut = .5, rx = 22, ry = 30) => { const cx = EX[side < 0 ? 0 : 1], yL = EY - ry + 2 * ry * cut, c = `${id}Rl${side < 0 ? 'l' : 'r'}`;   // pupila cortada por un párpado recto
-    return `<defs><clipPath id="${c}"><rect x="${cx - 80}" y="${yL}" width="160" height="200"/></clipPath></defs><g clip-path="url(#${c})">${dot(cx, EY + 6, rx, ry)}</g>` + ln(`M${cx - 40},${yL} L${cx + 40},${yL}`, 16); };
-  const closedLine = side => { const cx = EX[side < 0 ? 0 : 1]; return ln(`M${cx - 36},${EY + 4} L${cx + 36},${EY + 4}`, 18); };
-  const blink = (o.blink || 0) > .5;
-  const eyesOpen = (a, b) => blink ? closedLine(-1) + closedLine(1) : a + b;
-  const oMouth = (r = 15, dx = 0) => `<ellipse cx="${595 + dx}" cy="${MY + 10}" rx="${r}" ry="${(r * (1.15 + (o.talk || 0) * 1.6)).toFixed(1)}" fill="${K}"/>`;
-  const talkM = (o.talk || 0) > .05 ? oMouth(14 + 10 * o.talk) : '';
+  const K = TK, BR = o.brow || K, U = 3.75, X = x => 590 + x * U, Y = y => 775 + (y + (o.faceDy ?? 8)) * U, lk = o.look || [0, 0];
+  const lx = Math.max(-1, Math.min(1, lk[0] / 26)) * 4, ly = Math.max(-1, Math.min(1, lk[1] / 26)) * 3;
+  const fx = v => v.toFixed(1);
+  // trazo de pincel: curva cuadrática p0→c→p1 con grosor w·perfil(t); perfil por defecto gordo al centro y afilado en las puntas
+  const brush = (p0, c, p1, w, prof = t => .22 + .78 * Math.sin(Math.PI * t), col = K) => {
+    const N = 18, L = [], R = [];
+    for (let i = 0; i <= N; i++) { const t = i / N, a = 1 - t;
+      const x = a * a * p0[0] + 2 * a * t * c[0] + t * t * p1[0], y = a * a * p0[1] + 2 * a * t * c[1] + t * t * p1[1];
+      let dx = 2 * a * (c[0] - p0[0]) + 2 * t * (p1[0] - c[0]), dy = 2 * a * (c[1] - p0[1]) + 2 * t * (p1[1] - c[1]); const l = Math.hypot(dx, dy) || 1;
+      const hw = w * U * prof(t) / 2, nx = -dy / l * hw, ny = dx / l * hw; L.push([X(x) + nx, Y(y) + ny]); R.push([X(x) - nx, Y(y) - ny]); }
+    const P = L.concat(R.reverse()); return `<path d="M${P.map(p => fx(p[0]) + ',' + fx(p[1])).join(' L')}Z" fill="${col}" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`; };
+  const EXs = [-30, 30], ex = s => EXs[s < 0 ? 0 : 1];
+  // ceja (hoja gruesa): yIn/yOut = altura del extremo interior/exterior; arch = curvatura (+ hacia arriba)
+  const brow = (s, yIn, yOut, w = 9, arch = 3, len = 11, dx = 0) => { const e = ex(s) + dx * s, xi = e - s * len, xo = e + s * len;
+    return brush([xi, yIn], [(xi + xo) / 2, (yIn + yOut) / 2 - arch], [xo, yOut], w, t => .45 + .55 * Math.sin(Math.PI * t), BR); };
+  // ojo de párpado: línea afilada ancha + pupila ovalada colgando; cut = parte de la pupila tapada (0 = entera, .5 = media)
+  const lidEye = (s, cut = .35, tilt = 0, pdx = 0) => { const e = ex(s), yl = -8, py = yl + 11 - 22 * cut + 11 * cut * 0, cx = e + pdx + lx, cid = `${id}R${s < 0 ? 'l' : 'r'}`;
+    const ry = 11, cy = yl + ry * (1 - 2 * cut) + ly;
+    return `<defs><clipPath id="${cid}"><rect x="${fx(X(e - 20))}" y="${fx(Y(yl))}" width="${fx(40 * U)}" height="${fx(40 * U)}"/></clipPath></defs>`
+      + `<g clip-path="url(#${cid})"><ellipse cx="${fx(X(cx))}" cy="${fx(Y(cy + ry * 0))}" rx="${fx(6.6 * U)}" ry="${fx(ry * U)}" fill="${K}"/></g>`
+      + brush([e - 13, yl + tilt * s], [e, yl - 1], [e + 13, yl - tilt * s], 5.5, t => .3 + .7 * Math.sin(Math.PI * t)); };
+  const ovalEye = (s, rx = 5.5, ry = 8.5, rot = 0) => `<ellipse cx="${fx(X(ex(s) + lx))}" cy="${fx(Y(1 + ly))}" rx="${fx(rx * U)}" ry="${fx(ry * U)}" fill="${K}" transform="rotate(${rot * s},${fx(X(ex(s)))},${fx(Y(1))})"/>`;
+  const dash = s => brush([ex(s) - 11, 0], [ex(s), -.5], [ex(s) + 11, 0], 6.5, t => .4 + .6 * Math.sin(Math.PI * t));
+  // `> <` en cuña: gordo en los extremos de fuera, afilado en la punta que mira al centro
+  const chev = s => { const e = ex(s), tip = [e - s * 9, 1], a = [e + s * 11, -9], b = [e + s * 11, 11];
+    return brush(a, [(a[0] + tip[0]) / 2, (a[1] + tip[1]) / 2], tip, 7, t => 1 - .75 * t) + brush(b, [(b[0] + tip[0]) / 2, (b[1] + tip[1]) / 2], tip, 7, t => 1 - .75 * t); };
+  const arcUp = s => brush([ex(s) - 12, 3], [ex(s), -15], [ex(s) + 12, 3], 6, t => .35 + .65 * Math.sin(Math.PI * t));
+  const arcDown = s => brush([ex(s) - 11, -3], [ex(s), 9], [ex(s) + 11, -3], 5.5, t => .35 + .65 * Math.sin(Math.PI * t));
+  const blink = (o.blink || 0) > .5, T = o.talk || 0;
+  const eyes = (a, b) => blink ? dash(-1) + dash(1) : a + b;
+  const pth = (d, fill = K, sw = 0) => `<path d="${d}" fill="${fill}"${sw ? ` stroke="${K}" stroke-width="${sw}" stroke-linejoin="round"` : ''}/>`;
+  const P = (x, y) => `${fx(X(x))},${fx(Y(y))}`;
+  // bocas
+  const oMouth = (rx = 5, ry = 7, dx = 0, dy = 34) => `<ellipse cx="${fx(X(dx))}" cy="${fx(Y(dy))}" rx="${fx(rx * U)}" ry="${fx(ry * (1 + T * 1.2) * U)}" fill="#2a0c10" stroke="${K}" stroke-width="10"/>`;
+  const smirk = () => brush([-7, 31], [4, 35], [13, 26], 4.2, t => .3 + .7 * Math.sin(Math.PI * t));
+  const smallSmile = () => brush([-9, 30], [0, 36], [9, 30], 4, t => .3 + .7 * Math.sin(Math.PI * t));
+  const frown = (w = 13, h = 9, dy = 34) => brush([-w, dy + h * .5], [0, dy - h * 1.4], [w, dy + h * .5], 6.5, t => .35 + .65 * Math.sin(Math.PI * t));
+  const grin = (w = 17, h = 15, dy = 26, tilt = -2) => { const top = `M${P(-w, dy - tilt)} L${P(w, dy + tilt)}`, d = `${top} C${P(w + 1, dy + h)} ${P(-w - 1, dy + h + 1)} ${P(-w, dy - tilt)}Z`, cid = `${id}Rg`;
+    return `<defs><clipPath id="${cid}"><path d="${d}"/></clipPath></defs>` + pth(d, '#2a0c10') + `<g clip-path="url(#${cid})"><rect x="${fx(X(-w - 2))}" y="${fx(Y(dy - 4))}" width="${fx((2 * w + 4) * U)}" height="${fx(8 * U)}" fill="#fbfaf2"/>`
+      + [-.5, 0, .5].map(k => `<path d="M${P(k * w, dy - 4)} L${P(k * w, dy + 4)}" stroke="${K}" stroke-width="7"/>`).join('') + `<ellipse cx="${fx(X(0))}" cy="${fx(Y(dy + h * .85))}" rx="${fx(w * .55 * U)}" ry="${fx(h * .3 * U)}" fill="#d04a54"/></g>` + pth(d, 'none', 12); };
+  const teeth = (w = 14, h = 12, dy = 30) => `<rect x="${fx(X(-w))}" y="${fx(Y(dy - h / 2))}" width="${fx(2 * w * U)}" height="${fx(h * (1 + T * .5) * U)}" rx="${fx(3 * U)}" fill="#fbfaf2" stroke="${K}" stroke-width="12"/>`
+      + `<path d="M${P(-w, dy)} L${P(w, dy)} M${P(-w / 3, dy - h / 2)} L${P(-w / 3, dy + h / 2)} M${P(w / 3, dy - h / 2)} L${P(w / 3, dy + h / 2)}" stroke="${K}" stroke-width="7"/>`;
+  const talkM = T > .05 ? oMouth(5 + 3 * T, 5) : '';
   let s = '', dust = '';
   switch (f) {
-    case 'decidido':   // 1 · ojos > < apretados, cejas en V, sin boca
-      s = chev(-1) + chev(1) + brow(-1, 34, -26, 34) + brow(1, 34, -26, 34) + talkM; break;
-    case 'contento':   // 2 · ojos en arco ^ ^, cejas arqueadas arriba, sonrisa pequeña
-      s = [-1, 1].map(sd => { const cx = EX[sd < 0 ? 0 : 1]; return ln(`M${cx - 38},${EY + 14} Q${cx},${EY - 40} ${cx + 38},${EY + 14}`, 19); }).join('')
-        + brow(-1, -14, -6, 26) + brow(1, -14, -6, 26) + (`<path d="M548,${MY - 6} L642,${MY - 6} C640,${MY + 40} 618,${MY + 56} 595,${MY + 56} C572,${MY + 56} 550,${MY + 40} 548,${MY - 6}Z" fill="#2a0c10" stroke="${K}" stroke-width="10" stroke-linejoin="round"/><path d="M554,${MY} L636,${MY} L632,${MY + 12} L558,${MY + 12}Z" fill="#fbfaf6"/>`); break;
-    case 'chulo':      // 3 · CARA POR DEFECTO: párpado recto a media altura, una ceja alzada, media sonrisa ladeada
-      s = eyesOpen(lidHalf(-1, .42), lidHalf(1, .34)) + brow(-1, 6, 4, 28) + brow(1, -30, -14, 28)
-        + (talkM || ln(`M566,${MY + 10} Q614,${MY + 22} 648,${MY - 12}`, 15)); break;
-    case 'susto':      // 4 · ojos de gafas (círculo blanco + punto), uno más grande; cejas altas; boca «O»
-      s = (blink ? closedLine(-1) + closedLine(1) : [[-1, 46], [1, 58]].map(([sd, r]) => { const cx = EX[sd < 0 ? 0 : 1] + sd * 6;
-        return `<circle cx="${cx}" cy="${EY}" r="${r}" fill="#fbfaf6" stroke="${K}" stroke-width="13"/><circle cx="${(cx + px * .6).toFixed(1)}" cy="${(EY + py * .6).toFixed(1)}" r="12" fill="${K}"/>`; }).join(''))
-        + brow(-1, -40, -30, 22) + brow(1, -52, -40, 22) + oMouth(22); break;
-    case 'ahogo':      // 5 · ojos > <, cejas fruncidas; polvo gris y grietas en la cara (o.sinPolvo para quitarlo)
-      dust = (o.sinPolvo ? '' : `<defs><clipPath id="${id}Rc"><circle cx="591" cy="777" r="318"/></clipPath></defs><g clip-path="url(#${id}Rc)"><g opacity=".55"><ellipse cx="560" cy="930" rx="230" ry="150" fill="#8a8690"/><ellipse cx="700" cy="1010" rx="150" ry="90" fill="#7a7680"/></g>`
-        + ln('M430,800 L470,840 L455,880 M760,760 L730,800 L748,830 M650,1060 L680,1040', 7, '#4a4650') + '</g>');
-      s = chev(-1) + chev(1) + brow(-1, 26, -10, 30) + brow(1, 26, -10, 30) + talkM; break;
-    case 'deadpan':    // 6 · dos rayas gruesas, cejas rectas, sin boca
-      s = [-1, 1].map(sd => { const cx = EX[sd < 0 ? 0 : 1]; return ln(`M${cx - 38},${EY + 2} L${cx + 38},${EY + 2}`, 24); }).join('')
-        + brow(-1, 0, 0, 26) + brow(1, 0, 0, 26) + talkM; break;
-    case 'rabia':      // 7 · puntos pequeños, cejas en V, boca en rejilla de dientes
-      s = eyesOpen(dot(EX[0], EY + 6, 15, 20), dot(EX[1], EY + 6, 15, 20)) + brow(-1, 30, -24, 32) + brow(1, 30, -24, 32)
-        + `<rect x="538" y="${MY - 16}" width="114" height="${(52 + (o.talk || 0) * 30).toFixed(0)}" rx="16" fill="#fbfaf6" stroke="${K}" stroke-width="12"/>`
-        + ln(`M538,${MY + 10 + (o.talk || 0) * 15} L652,${MY + 10 + (o.talk || 0) * 15} M576,${MY - 16} L576,${MY + 36 + (o.talk || 0) * 30} M614,${MY - 16} L614,${MY + 36 + (o.talk || 0) * 30}`, 7); break;
-    case 'silbar':     // 8 · ojos medio cerrados, cejas rectas un poco altas, boca «o» pequeña
-      s = eyesOpen(lidHalf(-1, .5), lidHalf(1, .5)) + brow(-1, -16, -12, 24) + brow(1, -20, -14, 24) + oMouth(13, 18); break;
-    case 'paz':        // 9 · ojos cerrados hacia abajo, cejas relajadas, sonrisa
-      s = [-1, 1].map(sd => { const cx = EX[sd < 0 ? 0 : 1]; return ln(`M${cx - 38},${EY - 2} Q${cx},${EY + 30} ${cx + 38},${EY - 2}`, 18); }).join('')
-        + brow(-1, -18, -2, 24) + brow(1, -18, -2, 24) + (talkM || ln(`M562,${MY - 2} Q595,${MY + 26} 628,${MY - 2}`, 14)); break;
-    case 'grito':      // 10 · puntos, cejas en V, boca negra grande abierta con lengua
-      { const h = 96 + (o.talk || 0) * 30; s = eyesOpen(dot(EX[0], EY + 4, 16, 21), dot(EX[1], EY + 4, 16, 21)) + brow(-1, 34, -26, 34) + brow(1, 34, -26, 34)
-        + `<path d="M520,${MY - 20} C560,${MY - 34} 630,${MY - 34} 670,${MY - 20} C676,${MY + h * .8} 640,${MY + h} 595,${MY + h} C550,${MY + h} 514,${MY + h * .8} 520,${MY - 20}Z" fill="#2a0c10" stroke="${K}" stroke-width="14" stroke-linejoin="round"/>`
-        + `<path d="M548,${MY + h * .82} C570,${MY + h * .55} 620,${MY + h * .55} 642,${MY + h * .82} C620,${MY + h * .97} 570,${MY + h * .97} 548,${MY + h * .82}Z" fill="#d04a54"/>`; } break;
-    case 'presion':    // 11 · ojos > <, cejas casi juntas muy en V, boca pequeña hacia abajo
-      s = chev(-1) + chev(1) + brow(-1, 46, -30, 36, 14) + brow(1, 46, -30, 36, 14) + (talkM || ln(`M568,${MY + 16} Q595,${MY - 4} 622,${MY + 16}`, 14)); break;
-    case 'fija':       // 12 · párpado bajo, pupilas a un lado (o.look manda), una sola ceja baja
-      { const sx = lk[0] ? 0 : 12; s = eyesOpen(lidHalf(-1, .56), lidHalf(1, .56)).replace(/<ellipse cx="([\d.]+)"/g, (m, x) => `<ellipse cx="${(+x + sx).toFixed(1)}"`)
-        + brow(-1, 2, 2, 26) + brow(1, 22, 6, 30) + talkM; } break;
+    case 'decidido': s = chev(-1) + chev(1) + brow(-1, -19, -29, 10, 2) + brow(1, -19, -29, 10, 2) + talkM; break;
+    case 'contento': s = arcUp(-1) + arcUp(1) + brow(-1, -30, -31, 8, 4) + brow(1, -30, -31, 8, 4) + grin(); break;
+    case 'chulo': s = eyes(lidEye(-1, .38, 1), lidEye(1, .3, -1)) + brow(1, -29, -33, 8, 3) + (T > .05 ? talkM : smirk()); break;
+    case 'susto': s = (blink ? dash(-1) + dash(1) : [[-1, 22], [1, 25]].map(([sd, r]) => { const cx = ex(sd) + sd * 2;
+        return `<circle cx="${fx(X(cx))}" cy="${fx(Y(2))}" r="${fx(r * U)}" fill="#fbfaf2" stroke="${K}" stroke-width="${fx(6 * U)}"/><circle cx="${fx(X(cx - sd * 4 + lx * 1.5))}" cy="${fx(Y(4 + ly * 1.5))}" r="${fx(8.5 * U)}" fill="${K}"/>`; }).join(''))
+        + brow(-1, -30, -34, 7, 3) + brow(1, -33, -37, 7, 3) + oMouth(6, 8, 0, 38); break;
+    case 'ahogo': dust = o.sinPolvo ? '' : `<defs><clipPath id="${id}Rc"><circle cx="590" cy="775" r="368"/></clipPath></defs><g clip-path="url(#${id}Rc)" opacity=".55"><ellipse cx="560" cy="860" rx="250" ry="170" fill="#8a8690"/><ellipse cx="720" cy="950" rx="170" ry="100" fill="#7a7680"/></g>`;
+      s = chev(-1) + chev(1) + brow(-1, -18, -27, 10, 1) + brow(1, -18, -27, 10, 1) + talkM; break;
+    case 'deadpan': s = dash(-1) + dash(1) + brow(-1, -19, -20, 9, 0) + brow(1, -19, -20, 9, 0) + (talkM || brush([-7, 33], [0, 32.5], [7, 33], 4.5)); break;
+    case 'rabia': s = eyes(ovalEye(-1, 5, 7.5, -20), ovalEye(1, 5, 7.5, -20)) + brow(-1, -10, -27, 12, -1, 13, -3) + brow(1, -10, -27, 12, -1, 13, -3) + teeth(); break;
+    case 'silbar': s = eyes(lidEye(-1, .5), lidEye(1, .5)) + brow(-1, -28, -28, 8, 2) + brow(1, -30, -30, 8, 2) + oMouth(4, 5, 7, 33); break;
+    case 'paz': s = arcDown(-1) + arcDown(1) + brow(-1, -27, -26, 8, 3) + brow(1, -27, -26, 8, 3) + (talkM || smallSmile()); break;
+    case 'grito': s = eyes(ovalEye(-1, 5, 7.5, -15), ovalEye(1, 5, 7.5, -15)) + brow(-1, -11, -28, 12, -1, 13, -3) + brow(1, -11, -28, 12, -1, 13, -3) + grin(19, 26 + T * 6, 22, 0); break;
+    case 'presion': s = chev(-1) + chev(1) + brow(-1, -12, -29, 12, -1, 13, -4) + brow(1, -12, -29, 12, -1, 13, -4) + (talkM || frown(7, 5, 34)); break;
+    case 'fija': s = eyes(lidEye(-1, .55, 0, 4), lidEye(1, .55, 0, 4)) + brow(-1, -20, -21, 8, 0) + brow(1, -17, -23, 9, -1) + talkM; break;
+    case 'grunon': s = eyes(ovalEye(-1, 5, 8, -10), ovalEye(1, 5, 8, -10)) + brow(-1, -15, -26, 11, -1) + brow(1, -15, -26, 11, -1) + (o.bigote ? '' : frown()) ; break;
   }
-  // v2 (05-12, «no se parecen nada»): en la referencia los rasgos son ~1,7× más grandes, más separados (ojos a ~1/3 del ancho de la cabeza) y de trazo grueso
-  const KS = o.refScale || 1.7, sc = `translate(595,872) scale(${KS}) translate(-595,-872)`;
-  const out = dust + `<g transform="${sc}">${s}</g>`;
-  return o.bigEyes ? out : `<g transform="translate(595,900) scale(1.16) translate(-595,-900)">${out}</g>`;
+  if (o.bigote) s += pth(`M${P(0, 19)} C${P(-6, 14)} ${P(-16, 14)} ${P(-24, 22)} C${P(-28, 27)} ${P(-30, 34)} ${P(-24, 37)} C${P(-20, 30)} ${P(-12, 28)} ${P(-4, 31)} L${P(0, 29)} L${P(4, 31)} C${P(12, 28)} ${P(20, 30)} ${P(24, 37)} C${P(30, 34)} ${P(28, 27)} ${P(24, 22)} C${P(16, 14)} ${P(6, 14)} ${P(0, 19)}Z`)
+    + (f === 'grunon' ? frown(11, 7, 41) : '');
+  if (o.lunar) s += pth(`M${P(-44, 22)} C${P(-41, 26)} ${P(-40, 29)} ${P(-42, 31)} C${P(-44, 33)} ${P(-47, 31)} ${P(-46, 28)} C${P(-45, 26)} ${P(-44, 24)} ${P(-44, 22)}Z`);
+  const out = dust + s;
+  // pjt dibuja faceT dentro de FT (bigEyes: escala 1,16 y +18 px): se deshace para que las medidas sean las de la cabeza
+  return o.bigEyes ? `<g transform="translate(595,900) scale(${(1 / 1.16).toFixed(4)}) translate(-595,-900) translate(0,-18)">${out}</g>` : out;
 }
 (function () { const prev = faceT; faceT = function (f, o, id) { return CARAS_REF.includes(f) ? faceRef(f, o, id) : prev(f, o, id); }; })();

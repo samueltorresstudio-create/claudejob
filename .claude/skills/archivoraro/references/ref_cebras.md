@@ -87,3 +87,19 @@ Comparando con nuestro motor, fallaban **las proporciones y la luz, no el tipo d
 5. En la explicación, cambiar de técnica: diagrama de mapa o plano 2D de dibujos.
 6. Insertos «desde dentro» (mira, periscopio, prismáticos) como ancla repetida.
 7. Cierre en bucle: el que se burlaba, convertido.
+
+## 7. Caras v3: por qué v1 y v2 no se parecían «ni un 1 %» (el usuario, 05-12-2026)
+El fallo no era el tipo de expresión ni el tamaño, sino **el trazo**. Nuestras caras eran líneas de grosor constante con puntas redondas, tipo emoji. En la referencia:
+- **Todo es pincel:** cada trazo es gordo en el centro y afilado en las puntas.
+  - Cejas: hojas o judías negras, gruesas.
+  - Párpados: rayas afiladas, más anchas que la pupila.
+  - `> <`: cuñas gordas por fuera y en punta hacia el centro.
+- **Pupilas como óvalos verticales** (más altos que anchos) que cuelgan de la raya del párpado, sin blanco.
+- **Bocas rellenas:**
+  - sonrisa abierta en D con una fila de dientes arriba;
+  - rejilla de dientes;
+  - arco grueso hacia abajo (gruñón);
+  - sonrisa ladeada afilada.
+- **Medidas** (en % del radio de la cabeza): ojos a ±30; párpado a −8; pupila de 13×22; cejas a −27, de largo 22 y grosor 9; boca a +30. La cara entera baja un 8 % (`faceDy`) para que el sombrero no tape las cejas.
+- **Extras de la referencia:** `bigote:true` (bigote grande en W del almirante o el soldado), `lunar:true` (lunar de lágrima del pintor) y la cara `grunon`.
+- **Archivo:** `engine_3d/pj99/caras_ref.js` v3, con la función `brush()`, que hace el trazo de pincel. Comparación con la referencia: `proyectos/pirata_boceto/caras_ref_vs_motor.jpg`.
