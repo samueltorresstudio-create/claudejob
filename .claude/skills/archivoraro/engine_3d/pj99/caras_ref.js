@@ -1,4 +1,5 @@
 // CARAS «REF» v3 (05-12-2026): copiadas de las referencias de @claudeguyo (ref_piratas_queso.md §9 y ref_cebras.md §1).
+// AVISO (05-12-2026): el usuario prefiere las caras del vídeo 80 (faceBig, bigEyes:true). Este archivo NO se carga por defecto; ver lessons.md.
 // v1 y v2 «no se parecen nada» (el usuario): eran líneas de grosor constante con puntas redondas, tipo emoji.
 // En la referencia TODO es trazo de pincel: gordo en el centro y afilado en los extremos (cejas en forma de hoja,
 // párpados afilados, `> <` en cuña). Las pupilas son óvalos verticales que cuelgan de un párpado más ancho que ellas,

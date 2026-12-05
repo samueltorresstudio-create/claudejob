@@ -267,3 +267,9 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 2. **Ningún objeto suelto ni borde raro** en esquinas, manos, armas, ventanas o capas. Mira las manos, los bordes de los recortes y lo que toca la pared, fotograma a fotograma.
 3. **Sin tramos muertos ni repeticiones** que estiren el chiste: si dos planos cuentan lo mismo, sobra uno.
 4. **Cierre seco** que golpee y conecte rápido con el principio.
+
+## Caras: las del 80 (fusil curvo) mandan (el usuario, 05-12-2026)
+- Probé a copiar las caras de las referencias de @claudeguyo (`caras_ref.js` v1–v3: ojos de punto, cejas de pincel). El usuario: «están muchísimo mejor las expresiones faciales del vídeo del rifle».
+- **Por defecto, usar las caras del 80:** `faceBig` en `pjt.js` (`bigEyes: true`) y sus expresiones (serio, confiado, feliz, risa, sorpresa, platos, enfadado, esfuerzo, preocupado, ko…).
+- `caras_ref.js` se queda solo como opción y no se carga en los vídeos salvo que el usuario lo pida.
+- De las referencias se copian la historia, los planos, la luz, el contorno y el ritmo, **no las caras**.

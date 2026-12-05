@@ -128,7 +128,7 @@ Grabación de pantalla a 2×: 40,4 s de archivo son unos 80 s reales. **Todos lo
   - Sin `OL_PX`, todo queda como antes.
   - Prueba: `proyectos/pirata_boceto/hoja_contorno.html`.
 
-## 9. Catálogo completo de expresiones (162 fotogramas a 4 fps, revisión 05-12-2026)
+## 9. Catálogo completo de expresiones (OJO: para dibujar, el usuario prefiere las caras del 80 — ver lessons.md) (162 fotogramas a 4 fps, revisión 05-12-2026)
 **Rasgos fijos de las caras:** no tienen nariz ni pestañas. Los ojos son puntos u óvalos negros sin blanco, salvo en el susto. Las **cejas son gruesas, separadas del ojo y son lo que más actúa**. La boca es diminuta y baja, y muchas veces no aparece. La mitad inferior de la cara tiene un degradado azul o violeta. Las caras son muy **asimétricas** (una ceja arriba, un ojo más grande que el otro).
 
 **Protagonista (gorra roja): 12 expresiones**
