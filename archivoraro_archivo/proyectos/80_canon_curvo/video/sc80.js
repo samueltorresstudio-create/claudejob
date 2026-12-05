@@ -271,7 +271,7 @@ SCN80('p23', null, (t, D) => { setup(T_(), 'street', 'calle'); const Q = window.
   const L = squad23(); L.push(sneak(x, t)); holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 }); return out(L); });
 // 24 · «hasta el mismísimo borde de la pared.» — como la ref. (18,7–19,8): llega al borde y la cámara gira hacia la derecha: aparece la calle de la ametralladora
 SCN80('p24', null, (t, D) => { setup(T_(), 'street', 'calle'); const Q = window.D24 || {}, w = EIO(t / (Q.wt ?? 1.1)), k = EIO((t - (Q.p0 ?? .5)) / (Q.pd ?? 1.6)), x = (Q.x0 ?? -1.05) + (Q.dx ?? .55) * w;
-  const xc = -1.61 + (x + 1.05) * .55; cam(V3(xc + (Q.cx ?? 1.15) + (Q.pcx ?? .35) * k, Q.cy ?? .15, (Q.cz ?? 2.9) + (Q.pcz ?? .3) * k), V3(xc + (Q.tx ?? -.35) + (Q.ptx ?? .75) * k, (Q.ty ?? 1.55) - (Q.pty ?? .3) * k, (Q.tz ?? .2) - (Q.ptz ?? .8) * k), (Q.f ?? 60) - 2 * k);
+  const xc = -1.61 + (x + 1.05) * .55; cam(V3(xc + (Q.cx ?? 1.15) + (Q.pcx ?? .6) * k, Q.cy ?? .15, (Q.cz ?? 2.9) + (Q.pcz ?? .3) * k), V3(xc + (Q.tx ?? -.35) + (Q.ptx ?? 1.5) * k, (Q.ty ?? 1.55) - (Q.pty ?? .3) * k, (Q.tz ?? .2) - (Q.ptz ?? .8) * k), (Q.f ?? 60) - 2 * k);
   const L = squad23(); L.push(Pj('soldado2d', x, .62, 'confiado', SOLR, {}, { life: { seed: 1, look: [.75, 0] }, walk: w < .95 ? { ph: t * 6.5, amp: 1.35 * (1 - w) } : null })); holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 }); return out(L); });
 // 25 · «Verás, el cañón de un fusil es solo un tubo,» — en el papel: la boca del cañón de frente, girando despacio
 SCN80('p25', { dolly: .25 }, (t) => { setup(T_(), 'garden', 'papel'); W.site('none'); const K = 3, ax = .62;
@@ -317,7 +317,7 @@ SCN80('p28', { dolly: .3, orbit: .15 }, (t, D) => { setup(T_(), 'garden', 'papel
 // 29 · «Así que lo único que asoma por fuera de los ladrillos» — desde la plaza, a ras de suelo: la punta va asomando por la esquina
 // v3 (05-12) como la ref. (23,3–24,2): grúa alta por detrás de la escuadra; baja hacia la esquina mientras él, agachado, saca el cañón doblado por el borde
 SCN80('p29', null, (t, D) => { setup(T_(), 'street', 'calleTensa'); const Q = window.D29 || {}, k = EIO(t / D);
-  const P0 = Q.p0 || [1.9, 5.4, 4.4], P1 = Q.p1 || [.95, 2.5, 2.7], L0 = Q.l0 || [-.3, .5, -2.2], L1 = Q.l1 || [-.1, 1.0, .1], lp = (A, B) => V3(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k);
+  const P0 = Q.p0 || [1.5, 4.3, 3.7], P1 = Q.p1 || [.95, 2.5, 2.7], L0 = Q.l0 || [-.7, .6, -.7], L1 = Q.l1 || [-.1, 1.0, .1], lp = (A, B) => V3(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k);
   cam(lp(P0, P1), lp(L0, L1), (Q.f0 ?? 46) - ((Q.f0 ?? 46) - (Q.f1 ?? 40)) * k);
   const L = [Pj('soldadoC2d', -1.75, .62, 'preocupado', 'encorvado', {}, { life: { seed: 4, look: [.7, .2] } }), Pj('sargento2d', -1.15, .62, 'sudor', 'encorvado', {}, { life: { seed: 2, look: [.8, .2] } }),
     Pj('soldado2d', Q.sx ?? -.62, .66, 'concentrado', SOLR, { lean: 8 }, { life: { seed: 1, look: [.8, .3] } })];

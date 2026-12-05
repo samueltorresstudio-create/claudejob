@@ -228,3 +228,23 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - **Comprueba que la acción se vea.** «Lo agarra del cuello» se tradujo en manos al aire: el sargento mira a la izquierda y la `d` del brazo va espejada, así que para alcanzar a la izquierda hace falta `d` positiva.
 - **«Solo asoma la punta»** significa que no debe asomar la madera del fusil: mira la frase, ajusta la posición y vuelve a revisar el fotograma.
 - Si el render se cae («Target crashed»), reanúdalo desde los fotogramas que faltan con `FRAMES=lista.json`, dentro de un bucle de reintentos. No vuelvas a empezar.
+
+### 80 v3 · Lo que pidió el usuario tras ver el vídeo (05-12)
+- **Duración: si pide 60–70 s, cúmplelo.** El 80 salió de 1:24. Se arregla sin tocar la animación: `acortar80.py` encoge las pausas (0,14 s dentro de la frase y 0,20 s en los cortes), acelera la voz con rubberband conservando los formantes y escribe `tmap80.js`, una tabla de tiempo nuevo a tiempo viejo por plano. El envoltorio `SCN80` pasa a cada plano su tiempo «largo», así que cada acción sigue cayendo en su palabra. En `audio.py`, `A('p04', x)` convierte al tiempo nuevo los efectos escritos en tiempo largo.
+- **«La cámara se mueve demasiado lenta»**: los movimientos de cámara van ×1,5 (`CAMK`). Ningún plano puede quedarse con la cámara quieta.
+- **Plano «bugueado» que no para de moverse**: nada de bamboleo ni temblor continuo en un punto de vista. Usa un empuje limpio y continuo hacia el objetivo.
+- **El casco que asoma se salía del cuadro**: abre el plano hasta que el objeto de la frase y su impacto quepan enteros. Compruébalo en el fotograma del impacto.
+- **«Que lo doble él solo, no mágicamente»**: una acción física la hace el personaje con el cuerpo (lo lanza, lo coge, sube la rodilla y empuja con las dos manos), copiando la referencia fotograma a fotograma.
+- **Cara de esfuerzo** (copiada de la referencia):
+  - Ojos de punto negro y dientes apretados en un cuadrado con rejilla. Nada de sonrisa.
+  - SIN ponerse rojo.
+  - Lleva la banda marrón de sombra en la cara y gotas de sudor.
+- **«No estás viendo cada frame»**: la referencia grabada en bucle tenía el plano del doblado AL FINAL de la grabación. Saca TODOS los fotogramas de la referencia, incluido el final, y haz una hoja de comparación por escena: 5 de la referencia encima de 5 nuestros. Así se ven las diferencias de encuadre (diagonal o frontal, contrapicado, grúa alta) y de acción.
+- **«Cada escena que esté mal, cópiala»**: en el 80 se rehicieron como la referencia:
+  - p04: dos-planos, luego el muro y luego la esquina vista desde la calle.
+  - p07: la mano engancha el espejo y en él aparece el sargento.
+  - p12–p15: diagonal a lo largo del muro.
+  - p23/p24: contrapicado, y luego un giro que descubre la calle.
+  - p27: el vecino de la tumbona, mojado.
+  - p29: grúa alta.
+- **Para previsualizar**: cargar la página tarda ~2 min. Agrupa muchos tiempos y variables en una sola carga con `shot_m.js` ('VAR=json@t1,t2' …), no un proceso por plano.
