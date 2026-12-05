@@ -182,7 +182,9 @@ const SHOTS = [
 
 // objetos 3D del decorado puestos por cada plano (se quitan al cambiar de plano)
 const SCN = []; const inScene = o => { o.userData.prop = 1; W.scene.add(o); SCN.push(o); return o; };
-const clearScene = () => { while (SCN.length) W.scene.remove(SCN.pop()); };
+// 05-12: además de quitar, LIBERA las geometrías (si no, la memoria gráfica crece en cada fotograma y Chromium se cae: «Target crashed»)
+const disposeObj = o => o.traverse(c => { if (c.geometry) c.geometry.dispose(); });
+const clearScene = () => { while (SCN.length) { const o = SCN.pop(); W.scene.remove(o); disposeObj(o); } };
 
 // ---------- ayudas 3D ----------
 const lastPJ = () => window.__PJ2[window.__PJ2.length - 1];

@@ -166,7 +166,7 @@ window.P3D = (() => {
   // ---------- colocar un objeto en la mano: punto de pantalla + profundidad del personaje → mundo ----------
   function atScreen(x, y, d) { const cam = W2.camera, ndc = new T.Vector3(x / W * 2 - 1, 1 - y / H * 2, .5).unproject(cam), dir = ndc.sub(cam.position).normalize();
     const fwd = new T.Vector3(); cam.getWorldDirection(fwd); return cam.position.clone().addScaledVector(dir, d / dir.dot(fwd)); }
-  function clearFront() { for (let i = FRONT.children.length - 1; i >= 0; i--) { const o = FRONT.children[i]; if (o.userData.prop) FRONT.remove(o); } }
+  function clearFront() { for (let i = FRONT.children.length - 1; i >= 0; i--) { const o = FRONT.children[i]; if (o.userData.prop) { FRONT.remove(o); o.traverse(c => { if (c.geometry) c.geometry.dispose(); }); } } }   // libera la memoria gráfica
   function front(o) { o.userData.prop = 1; FRONT.add(o); return o; }
   function renderFront() { R2.render(FRONT, W2.camera); }
   return { MAT, bagWall, armchair, rifle, setBend, mirror, helmet, stick, mg, bags, hose, water, paperSet, atScreen, front, clearFront, renderFront, FRONT, R2, ink, mesh };

@@ -248,3 +248,4 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - p27: el vecino de la tumbona, mojado.
   - p29: grúa alta.
 - **Para previsualizar**: cargar la página tarda ~2 min. Agrupa muchos tiempos y variables en una sola carga con `shot_m.js` ('VAR=json@t1,t2' …), no un proceso por plano.
+- **«Target crashed» siempre en el mismo fotograma (80, p10)** no es mala suerte: ese fotograma es demasiado caro de componer. Era la suma de muchas nubes de polvo con `feGaussianBlur` sobre el WebGL. Ninguna mitad de la capa SVG se caía sola. Usa degradados radiales en vez de desenfoque y libera las geometrías al limpiar la escena (`clearScene`/`clearFront` con `geometry.dispose()`). Para acotarlo, renderiza ese fotograma solo y ve quitando capas (sin fx, sin gl, mitades de la capa fx).
