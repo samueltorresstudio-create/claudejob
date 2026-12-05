@@ -12,3 +12,5 @@ render.log
 narration.wav
 auditoria/*.png
 auditoria/fotos/
+render_r*.log
+resume.log
