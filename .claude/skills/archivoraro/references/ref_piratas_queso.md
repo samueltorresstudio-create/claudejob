@@ -127,3 +127,39 @@ Grabación de pantalla a 2×: 40,4 s de archivo son unos 80 s reales. **Todos lo
   - `window.OL_MOOD = { bodega: [.55, '#3a2c5a'], … }` lo hace más fino y lo aclara en los ambientes oscuros.
   - Sin `OL_PX`, todo queda como antes.
   - Prueba: `proyectos/pirata_boceto/hoja_contorno.html`.
+
+## 9. Catálogo completo de expresiones (162 fotogramas a 4 fps, revisión 05-12-2026)
+**Rasgos fijos de las caras:** no tienen nariz ni pestañas. Los ojos son puntos u óvalos negros sin blanco, salvo en el susto. Las **cejas son gruesas, separadas del ojo y son lo que más actúa**. La boca es diminuta y baja, y muchas veces no aparece. La mitad inferior de la cara tiene un degradado azul o violeta. Las caras son muy **asimétricas** (una ceja arriba, un ojo más grande que el otro).
+
+**Protagonista (gorra roja): 12 expresiones**
+
+| # | Nombre | Ojos | Cejas | Boca | Cuándo |
+|---|---|---|---|---|---|
+| 1 | Decidido | `> <` apretados | V muy marcada | ninguna | gancho «he loaded» (0–3 s), primer plano «drop of» (41 s) |
+| 2 | Feliz | arcos `^ ^` | arqueadas arriba | sonrisa pequeña | sacando el queso de la cocina (11–12 s) |
+| 3 | **Chulo (su cara por defecto)** | párpado recto a media altura sobre la pupila | una ceja alzada | media sonrisa ladeada | delante del capitán, «the ship», antorcha, final con el sombrero (≈35 % de sus planos) |
+| 4 | Susto | dos círculos blancos con punto, uno más grande | altas | «O» | tropiezo y caída (16 s, 19 s) |
+| 5 | Ahogo | `> <` con la cara gris de polvo y grietas | fruncidas | ninguna | soplar el queso (20–21 s) |
+| 6 | Deadpan | dos rayas horizontales gruesas | rectas | ninguna | tras el polvo (21,5 s) |
+| 7 | Rabia contenida | puntos pequeños | V | **rejilla de dientes** | «into every cannon» (23 s) |
+| 8 | Silbar o despreocupado | medio cerrados | rectas | «o» pequeña negra | «and», «every cannon» (22 s, 24 s) |
+| 9 | Paz | arcos hacia abajo (cerrados) | relajadas | sonrisa | abrazado al candado (27 s) |
+| 10 | Grito | puntos | V | boca negra grande abierta | antes del manotazo (30,5 s) |
+| 11 | Esfuerzo con presión | `> <` | V gruesa, casi juntas | pequeña hacia abajo | bajo el abrigo-paraguas (41–42 s) |
+| 12 | Mirada fija | párpado bajo y pupila mirando a un lado | una sola ceja baja | ninguna | «watches» con la antorcha (49 s) |
+
+**Secundarios: cada uno tiene UNA cara base que exagera**
+- **Capitán:** cejas gruesas en V, bigote, boca en arco hacia abajo y cara gris de viejo. Solo cambia una vez: ojos cerrados de placer al beber (31–32 s), que es el chiste.
+- **Marinero de la boina azul:** primero ojos cerrados y feliz, luego párpados caídos de recelo y por último mirada de reojo (29–30 s). Son tres caras en 1,5 s: la reacción se ve en el secundario.
+- **Tripulación con miedo:** ojos como gafas (círculos blancos con punto) y boca «o»; siempre hay uno con los ojos apretados `> <` (42 s, 77 s).
+- **Marineros levantando la caja:** ojos `> <` y boca abierta gritando (esfuerzo, 56 s).
+- **Enemigos:** cejas en V maliciosas, una sonrisa enseñando los dientes y otra ceja alzada (51–53 s). Al final, todos con ojos de gafas y boca «O» enorme (77 s).
+
+**Reglas que se sacan de aquí**
+1. **Las cejas cargan la emoción.** Con los ojos solo cambia entre `> <`, arcos, puntos, rayas y gafas, pero las cejas tienen grosor y ángulo exagerado.
+2. **El protagonista tiene cara por defecto «chulo»** y solo la pierde en los golpes (susto, polvo, grito). Luego vuelve a ella.
+3. **Asimetría siempre:** ceja alzada, ojo más grande, sonrisa ladeada. Nunca una cara simétrica neutra.
+4. **La boca es opcional:** en la mitad de los planos no hay boca. Si aparece, es pequeña («o», rejilla, arco) salvo en el grito.
+5. **En un plano a dos, las caras son opuestas** (chulo frente a enfadado, feliz frente a recelo).
+6. **La cara cambia en el fotograma del golpe de voz** y se mantiene 1–2 s. El secundario puede cambiar tres veces seguidas para hacer de reacción.
+7. **El primer plano se reserva para la emoción fuerte** (decidido, polvo, presión): la cabeza ocupa más de la mitad de la pantalla y las cejas se ven enormes.
