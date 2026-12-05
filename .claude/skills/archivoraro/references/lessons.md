@@ -33,6 +33,21 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
 - Amarillo sobre pared clara no se ve.
 - Escenas nocturnas: oscuras pero legibles (`dark` .4–.5 con hueco de luz en los personajes).
 
+## Cámara y animación (28-11-2026, tras el 78)
+
+- «La cámara permanecía quieta demasiado tiempo»: el 78 tenía 16,8 s de cámara parada y personajes recortados en casi todas las escenas. Cada plano se mueve (zoom, trucking, grúa, órbita, seguimiento) y se audita con `check_cam` antes de renderizar. Ver `camara_animacion.md`.
+- **Nunca recortar personajes** (cabeza, brazos, manos, piernas): la cámara se calcula desde las posiciones de los personajes (`followcam.js`), no a mano, y anticipa su movimiento.
+- Personajes rígidos: parpadeo, mirada, cabeza, respiración, gestos y labial con las palabras (`life.js`); andar con fase ligada a la distancia.
+
+- (28-11-2026) **Cámara quieta como mucho 1 s.** Todo lo que dice el guion se ve; algo pasa siempre. 4 revisores Sonnet (luces, cámara, personajes/escenarios, lógica/bugs) antes de enseñar guion y vídeo.
+
+## Guiones (28-11-2026)
+
+- **El gancho SIEMPRE empieza con la acción rara, dicha en una frase completa y con su resultado**: «Le pusieron gafas de realidad virtual a estas vacas… y empezaron a dar más leche», «Este hombre se metió en una caja… y se mandó por correo», «Un hombre lleva treinta años perdiendo al póker… a propósito». NO frases telegráficas («Gafas de realidad virtual… para vacas.» / «Turquía. Invierno.») ni ganchos de ambiente que escondan la acción («Estas vacas están pastando en un prado de verano…»): el usuario los rechazó los dos.
+- **No explicar la duda nada más plantearla**: si la 1.ª frase abre la pregunta («¿por qué gafas a unas vacas?»), la 2.ª NO puede dar la razón («es invierno…»). La razón se guarda hasta el 60–70 %; antes van la pregunta agrandada, la prueba y el que se ríe. Y en imagen tampoco se enseña la respuesta antes de tiempo.
+- **El gancho NO lleva el resultado**: «Le pusieron gafas a estas vacas… y empezaron a dar más leche» ya cuenta el final. El gancho es la acción rara + algo que agrande la duda («…y no es ninguna broma»); el resultado se descubre en pantalla a mitad (la pizarra: 27) y el porqué al 60–70 %.
+- **Céntrate en la idea**: nada de nombres propios ni de cómo se enteró el protagonista («vio un vídeo de Rusia») si no aportan; el contexto que explica el plan («Resulta que en invierno pasan meses encerradas…») SÍ va al principio, como en las referencias. Molde de `referencias/shorts_2026-11-24/ANALISIS.md` §1: acción absurda → «Resulta que…» → el plan → broma del secundario → prueba → resultado → por qué funciona → remate. **Sin bucle** (el usuario, 28-11-2026: «lo del bucle no hace falta»): el vídeo acaba en el remate.
+
 ## Duración y formato
 
 - YouTube: más de 60 s, siempre (59,3 s no valió).
@@ -81,3 +96,157 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - **lo que queda bajo el agua no se dibuja** (nada de piernas fantasma transparentes);
   - el bostezo tiene que quedar **por encima** de la línea del agua.
 - Personaje «normalito»: añade un objeto que le dé identidad cultural (carriel, sombrero vueltiao, canalete).
+
+## 79 · Comparado con las referencias de 15 M (28-11-2026)
+- **«Muy malo» comparado con naranjas/caballos.** Causa: personajes diminutos en plano general, cámara de frente a la pared, mitad inferior de suelo vacío, nadie hace nada con las manos, luz beige y apagada, todo en el mismo establo. Arreglo: **plano medio o medio-general**, con el protagonista ocupando el 40–60 % del alto; cámara a la altura del pecho y en diagonal (3/4) para que el fondo tenga profundidad; contorno de tinta también en el decorado; luz de sol fuerte y colores saturados.
+- **NO hacer la vaca en 3D**: la de Blender salió «feísima». Las vacas son SIEMPRE el dibujo `vaca2d` aprobado, pero grandes y cerca de cámara, no en fila al fondo.
+- **Método v2 del 79 (28-11-2026), para los próximos vídeos:**
+  - Plan plano a plano revisado por los 4 agentes en 2 vueltas, más bocetos revisados otra vez antes del render.
+  - Las referencias van grabadas a 2× → cortan cada 3,5 s reales; unos 28 planos en 70 s y una acción por palabra con carga.
+  - Cámara calculada desde los personajes: protagonista en PM (de la cadera a la cabeza), secundarios con solo la cabeza dentro. Auditor `check2.js`: cabeza y manos dentro, cara fuera del subtítulo, cámara ≤1 s quieta.
+  - Actuación con `acting.js`: brazos con codo, poses con nombre y caras nuevas; labial con cualquier cara.
+  - El usuario quitó la nube de pensamiento («queda muy mal»): las ideas se cuentan con gestos, nunca con bocadillos.
+- **Render en el PC del usuario: la fuente Inter va DENTRO del proyecto** (`fonts/*.otf` + `@font-face` en index.html). Sin eso, Windows pone una fuente con serifa en los subtítulos y en los letreros (28-11-2026).
+- Establo largo: las lámparas cuelgan sobre el eje central → cámara y personaje desplazados 1 m del eje (si no, sale un cono verde gigante). El fondo del tejado se tapa con niebla. Transición «glide» entre sitios = fotograma negro → usar corte.
+
+## 79 · Lo que tuvo que corregir el usuario (29-11-2026). Desde ahora lo detecta `auditar.js` o la revisión a ojo de `primera_vez.md`
+- s. 15–17: «la leche rara y la cara de la vaca bugeada». Los objetos llevan su forma real (chorro fino y cubo) y las caras son solo las aprobadas.
+- s. 20: «el fondo se queda en negro»; era la cámara dentro de una casa. Ahora → foto por plano con % de negro.
+- s. 22–27: «pierde el interés, visualmente es mala»; la calle estaba vacía y el pienso eran manchas. Ahora → detalles al fondo en todos los planos, objetos con su forma real y algo nuevo a mitad de cada plano.
+- s. 37: «las vacas se cortan». Ahora → cuerpo cortado por un lado.
+- s. 38: «el vecino tapa al granjero». Ahora → cara tapada más del 30 %. El auditor encontró otro caso que se nos pasó a los dos: el plano 3, el de la burla en la nieve.
+- s. 49: la nube de pensamiento. No se vuelve a usar.
+- s. 53: la lengua y «la cámara se queda en la vaca demasiado tiempo». No hay lengua, y el plano dura 4 s como máximo.
+- Calle: «bolas» flotantes (humo hecho con esferas). Nunca más.
+- Al ver el resultado: «quiero que lo hagas a la primera en cada vídeo» → `primera_vez.md`.
+- s. 13,5 (CON VOZ, 30-11): hueco negro entre pared y tejado al FINAL del empujón de «la misma pared». El auditor solo fotografiaba la mitad del plano → ahora hace 3 fotos por plano (inicio, mitad, final).
+
+## 80 · Copiar la referencia del cañón curvo (01-12-2026)
+- Hice «mi versión» en lugar de copiarla («eso no se parece nada al vídeo»). Después, objetos demasiado básicos:
+  - el rifle «parece una tubería»;
+  - la manguera era «una línea verde»;
+  - el agujero del casco era «una pegatina»;
+  - los ladrillos, feos;
+  - las animaciones, pobres;
+  - el ametrallador, «más cuadrado que gordo»;
+  - la ametralladora, «súper básica».
+- Regla para siempre: `copiar_referencia.md`. Ficha de cada objeto, modelado con el detalle de la referencia, efectos con física y comparación lado a lado (también medida) antes de enseñar nada.
+
+### 80 · Caras: la versión buena es la «cara grande v1»
+- El usuario eligió la PRIMERA versión de ojos grandes (`faceBig` en `pjt.js`, opción `bigEyes: true`):
+  - ojos redondos blancos grandes (r≈86) simétricos, con una pupila negra grande que mira y un brillo blanco;
+  - cejas cortas y gruesas;
+  - sonrisa en media luna;
+  - risa con rejilla de dientes;
+  - piel de siempre.
+- La versión «medida» (óvalos en 3/4, cara desplazada, cabeza blanca, sargento morado) le pareció rara: no volver a ella.
+
+## 80 · Personaje sentado tras sacos
+- Sentado = `legs: null` + bajar `y` hasta que la barriga apoye en el cojín + clipPath a la altura de la parte de arriba de los sacos. Nunca dejar piernas colgando ni dibujadas por delante de los sacos.
+- Los objetos 3D que están «detrás» de los sacos (la ametralladora y su trípode) van con la z detrás del frente de los sacos, no delante.
+
+## 80 · Expresiones raras (el usuario, 04-12-2026)
+- Copia EXACTA de la referencia (2.º intento, «siguen rarísimos»):
+  - ojos ovalados casi pegados;
+  - pupila negra grande (≈ .42 R), sin brillo ni sombra;
+  - sin pecas.
+- Enfadado = ojos cerrados en «> <» con cejas gruesas en diagonal justo encima, sin blanco del ojo. Debajo del bigote solo asoma una boquita de dientes.
+- El bigote del sargento es plano, ancho y GRUESO, no el de morsa rizado.
+- Ningún casco tapa las cejas ni la parte de arriba de los ojos: si las tapa, se sube el casco de ese personaje.
+- La cara de enfado es roja (`rage`), no morada.
+- Ojos de la referencia = trazo a mano alzada, nunca círculos perfectos:
+  - contorno irregular de baja frecuencia (`wobP`) con grosor variable;
+  - un ojo algo más grande que el otro;
+  - pupila irregular, la mitad del ojo, sin brillo;
+  - el trazo «tiembla» 8 veces por segundo (boil) para que tenga vida propia.
+- Boca y contorno igual de irregulares: filtro de temblor (feTurbulence + feDisplacementMap, `window.WOBBLE` ≈ 11, semilla cambia 8 veces por segundo) sobre todo el personaje en `sc_head.js`.
+- Cabeza blanca y lisa y sin luz de borde (RIM/TINT a cero en el 80): el halo gris claro parecía un fallo.
+
+## 80 · Espejo y disparo (el usuario: «el espejo y la animación de disparo»)
+- Espejo = aro de cromo en 3D (capa delantera) con un reflejo REAL:
+  - se renderiza desde el espejo hacia lo que refleja, con los personajes 2D;
+  - se recorta con la silueta proyectada del cristal y se da la vuelta;
+  - un brillo diagonal encima.
+  - Nunca un óvalo plano con un marco dibujado (`mirrorShot` en `bocetos80.js`).
+  - Lo que se ve dentro del reflejo cumple las mismas reglas: el ametrallador sentado y detrás de los sacos.
+- Disparo desde la esquina:
+  - el fusil va a la cadera y el codo del cañón queda justo en el borde del muro;
+  - lo que pasa de la esquina se esconde con `clip-path` sobre la capa delantera (`#gl2`), con la línea de la esquina proyectada;
+  - al disparar: retroceso, sacudida de cámara, bocanada con contorno y humo gris rizado que sube por detrás de la esquina; él sonríe.
+
+## 80 · «Parece un PNG quieto» (04-12-2026)
+- Una animación corta con el personaje con brazos fijos y solo `life` (respiración y mirada leves) parece una pegatina. Usa siempre una pista `op.act` (ACT.play) con `op.at = t`, más `faces`, `walk` y `life.look`: entrada andando, anticipación (inclinarse y aplastarse), temblor al apuntar (`shake`), latigazo en el golpe (lean −9 y cabeza hacia atrás, con dur .14), asentamiento y saltito (`jump`).
+- El contorno «tembloroso» (`WOBBLE` 11, desplazamiento a 8 fps) queda raro en vídeo aunque guste en una foto: dejarlo en 4.
+- (04-12, 2.ª vuelta) «El rifle no parece un rifle ni está doblado»: el fusil se veía desde arriba (roll −90) y la curva quedaba de canto o tapada por la esquina. El fusil curvo se enseña SIEMPRE de lado (roll 0, yaw 0), entero en el plano, con la curva hacia abajo (bend .5 = 45°) y el espejo arriba; nada de esconder la curva tras el muro.
+- «Cómo mueve la cabeza es raro»: la cabeza casi quieta (head ≤ 6 px, giro ≤ 2°); la actuación va en el cuerpo (lean ≤ 4–6, squash, saltito).
+- La mano que sujeta un objeto 3D se coloca con `handsX` (sc_head: posición real con inclinación, aplastamiento, paso y salto) en 3 pasadas, para que agarre el guardamanos y no flote.
+- (04-12, 3.ª vuelta) «¡Apunta al suelo!»: el cañón curvo NUNCA se dobla hacia abajo en el plano; el codo gira en HORIZONTAL rodeando la esquina (`P3D.rifle({ side: 1 })`, `holdRifle({ world: 1 })`: fusil paralelo a la pared, codo hacia la calle). Cámara algo alta (que se vea el suelo) y la sombra del fusil en L en el suelo, para que se lea que es horizontal. Visto de frente, un giro hacia el fondo parece que apunta al cielo: evitarlo.
+- (04-12) «El rifle parece de juguete, muy fino»: en planos de dibujo el fusil va gordo como en la referencia: `holdRifle({ fat: 1.7, thick: [1.3, 1.45] })` (cañón 1,7× y gris pavonado oscuro, madera y cajón más gruesos; el espejo se compensa). Gris claro = plástico.
+- Las caras actuales del 80 (ojos irregulares a mano con vida, bocas de la referencia) le ENCANTAN: no tocarlas.
+- (04-12) Caras «muy infantiles» → eligió la A (ojos grandes blancos con pupila) pero mejor hecha: `FACE_V = 'A2'` (por defecto en el 80): ojos ×.9 con contorno limpio de un trazo, pupila SOLO negra (sin brillo, lo pidió) y sombra suave abajo, cejas afiladas rellenas, sin lengua fuera, dientes con líneas finas y sonrisas más estrechas. Descartadas B (ojos pequeños) y C (ojos de punto).
+- (04-12) «Los ladrillos y el suelo parecen un PNG raro»: las texturas pintadas planas (rectángulos de color) no valen en primer plano. Ladrillo, adoquín y tierra van con RELIEVE: mapa de alturas dibujado a la vez que el color → mapa de normales (`H2N` en world80.js), 1024 px, colores apagados, aristas gastadas; el suelo de calle, adoquín pequeño grisáceo como la referencia.
+
+### 80 · Marca de bala y decorado copiados de la referencia (04-12, «la tuya es muy rara y mala»)
+- **Marca de bala**: NADA de hexágono con contorno negro y «cielo» dentro. Como la referencia: halo de hollín gris difuso, desconchón irregular color ladrillo claro, cráter más oscuro, agujero negro pequeño, 3–4 grietas finas; chispas cortas y finas + nube de polvo.
+- **Ladrillo**: naranja vivo (no marrón oscuro), **junta clara gris-beige**, ladrillos de largo desigual, manchas de hollín grandes y difusas, agujeros pequeños repartidos. Textura 2048 a 3 m para que no se note la repetición. Puntos del mapa de alturas muy suaves (de cerca salen cráteres).
+- **Ventanas**: geometría de verdad (Blender `ventana()`): marco crema con cruz de 6 cristales, cristal oscuro con 1–2 reflejos, alféizar y dintel de piedra, contraventanas de **lamas** gris azulado abiertas a ángulos distintos, alguna entornada, colgando de una bisagra o arrancada. Nunca cajas planas.
+- **Yeso**: crema liso con manchas suaves; las rayas verticales parecen cartón.
+- **Adoquín**: piezas rectangulares gris claro a matajunta con junta gris media (no negra). Montones de cascotes = sacos con ladrillos encima.
+- **Cielo** azul con nubes blancas y columnas de humo (base oscura y estrecha que sube y se abre); el tinte cálido no debe volverlo marrón.
+
+## 80 · Caída del ametrallador: simple y sin cambiar al personaje
+- Nunca le cambies el aspecto a un personaje en mitad de una acción (le puse de golpe piernas gordas con pantalón y zapatos y el usuario lo vio «rarísimo»). Si en la referencia no se ven las piernas, no las dibujes: el sillón las tapa.
+- Copia la referencia y no compliques: frontal (impacto, casco sale volando) → corte a lateral → cae de espaldas sobre el sillón, cabeza asomando a la derecha, casco rebota hasta el suelo.
+- (v4) Analiza la referencia a resolución completa y fotograma a fotograma, no con miniaturas. El segundo plano NO era lateral: es bajo y casi frontal (sacos de lado a lado, ametralladora a la izquierda, sillón en el centro). Cae de espaldas en unos 4 fotogramas y queda tumbado sobre el respaldo, con la cabeza asomando a la derecha. Luego la cámara BAJA siguiendo el casco hasta el suelo, delante de los sacos, donde se balancea y se para.
+- La oclusión del respaldo, en la parte 2D, se recorta solo dentro de la anchura del respaldo; si no, la cabeza queda cortada en el aire.
+- Prioridad del usuario: la máxima calidad en las animaciones de movimiento y en los escenarios 3D.
+- (v6, «se queda flotando, traspasa el sofá») Para que un personaje 2D caiga sobre un objeto 3D sin flotar ni atravesarlo, hay que calcular el contacto. Se modela el cuerpo como un óvalo (huevo) y, en cada fotograma, el punto más bajo del óvalo girado se pone en la línea del borde del objeto (`hE(θ)`). Mide el borde con `Box3.setFromObject` después de `updateMatrixWorld(true)`, porque si no se usa la escala vieja.
+- La oclusión se hace con la silueta del objeto (respaldo y brazos) y solo cuando el personaje ya está detrás.
+- Los objetos 3D que pasan por delante del personaje 2D (el casco) van en la capa delantera (`P3D.front`); si no, el SVG los tapa.
+- Revisa siempre con un agente revisor que compare fotograma a fotograma con la referencia antes de entregar (el usuario lo pidió). Cosas que encontró: un objeto que salta de forma al aterrizar porque la rotación no era continua, una mano suelta sin brazo, un giro de 90° en un solo fotograma (faltan intermedios), chispas encima de los ojos que parecen un cambio de cara y finales quietos demasiado largos.
+- (v7, «¿no ves que está flotando el gordo?») En la referencia el SILLÓN VUELCA HACIA ATRÁS con él dentro; él no salta por encima del respaldo. Mira siempre los fotogramas clave AMPLIADOS a resolución completa antes de decidir la física. La solución robusta es un cuerpo rígido:
+  - el objeto 3D gira sobre su arista de apoyo, con gravedad (ángulo ∝ t²) y rebote al chocar;
+  - el personaje 2D va pegado a un punto fijo del objeto girado, así que no puede flotar ni atravesarlo;
+  - sube la cámara lo justo para que lo volcado se vea por encima de los sacos.
+- Un personaje en equilibrio sobre un único punto (el borde del respaldo) LEE COMO FLOTANDO aunque matemáticamente toque. Tiene que apoyarse en una superficie amplia.
+- No escales en un solo eje un objeto que luego gira (el sillón a 1,3/1,0/1,3): se ve aplastado y deforma el giro.
+
+## Guion de una referencia (80, 04-12-2026)
+- El usuario preguntó «¿has copiado el guion del otro vídeo?» y lo tomé como queja: reescribí un guion propio. Lo que quería era justo eso: **el mismo guion de su vídeo de referencia, traducido al español**. Si pide copiar una referencia, se copia también el TEXTO (traducción fiel). Ante una frase ambigua, pregunta antes de rehacer.
+- Para sacar el texto de la referencia: faster-whisper `medium` (pásale el audio como array de `soundfile`, porque con la ruta da error con av). Ojo con los bucles: la última frase cortada es el principio de la primera.
+- «Los militares que han disparado están fatal; tiene que ser igual que en el vídeo, cada movimiento y cada escena» (04-12):
+  - Si hay referencia, haz primero la lista de planos de la referencia (segundo → qué se ve, quién se mueve y cómo) y copia cada plano: encuadre, acción y orden.
+  - Un muñeco 2D que cae NO se gira en la pantalla sin más (quedaba flotando, con las piernas como palillos). Se tumba en el PLANO DEL SUELO: `layPj(r, F, k, dx, dz)` en `sc80.js` proyecta la dirección de la caída con la cámara y aplica el escorzo.
+  - Los abatidos llevan ojos en X (cara `ko` en `pjt.js`), sin casco, y el casco al lado. Así son en la referencia.
+  - El polvo de los impactos son manchas blandas difuminadas (`dustB`), no círculos con borde (se veían como pompas grises).
+  - Al reescribir bloques de escenas con un script, comprueba que no se borren funciones auxiliares que vivían entre dos escenas (se perdieron `gunner`, `nestProps`, `steamFx` y `mgWisp`). Haz `node --check` y luego un render de prueba, no solo el check.
+
+### 80 · Lo que encontró la revisión con agentes del render final (05-12)
+- **Un muerto no puede volver a salir vivo.** El de gafas moría en el plano 13 y seguía andando en el 14 y el 15, al lado de su propio cadáver. Repasa quién muere en cada plano y quítalo de los siguientes.
+- Los muertos de los planos de «todos los que se asomaron antes» van con soldados anónimos (`soldadoD2d` y `soldadoE2d`), nunca con caras de la escuadra protagonista.
+- **Los subtítulos largos se salían de la pantalla** («ESCUADRA ARRASTRÁNDOSE»). Ahora `core3d.js` encoge solo los grupos de 17 o más caracteres. Mira siempre los grupos más largos.
+- **Comprueba que la acción se vea.** «Lo agarra del cuello» se tradujo en manos al aire: el sargento mira a la izquierda y la `d` del brazo va espejada, así que para alcanzar a la izquierda hace falta `d` positiva.
+- **«Solo asoma la punta»** significa que no debe asomar la madera del fusil: mira la frase, ajusta la posición y vuelve a revisar el fotograma.
+- Si el render se cae («Target crashed»), reanúdalo desde los fotogramas que faltan con `FRAMES=lista.json`, dentro de un bucle de reintentos. No vuelvas a empezar.
+
+### 80 v3 · Lo que pidió el usuario tras ver el vídeo (05-12)
+- **Duración: si pide 60–70 s, cúmplelo.** El 80 salió de 1:24. Se arregla sin tocar la animación: `acortar80.py` encoge las pausas (0,14 s dentro de la frase y 0,20 s en los cortes), acelera la voz con rubberband conservando los formantes y escribe `tmap80.js`, una tabla de tiempo nuevo a tiempo viejo por plano. El envoltorio `SCN80` pasa a cada plano su tiempo «largo», así que cada acción sigue cayendo en su palabra. En `audio.py`, `A('p04', x)` convierte al tiempo nuevo los efectos escritos en tiempo largo.
+- **«La cámara se mueve demasiado lenta»**: los movimientos de cámara van ×1,5 (`CAMK`). Ningún plano puede quedarse con la cámara quieta.
+- **Plano «bugueado» que no para de moverse**: nada de bamboleo ni temblor continuo en un punto de vista. Usa un empuje limpio y continuo hacia el objetivo.
+- **El casco que asoma se salía del cuadro**: abre el plano hasta que el objeto de la frase y su impacto quepan enteros. Compruébalo en el fotograma del impacto.
+- **«Que lo doble él solo, no mágicamente»**: una acción física la hace el personaje con el cuerpo (lo lanza, lo coge, sube la rodilla y empuja con las dos manos), copiando la referencia fotograma a fotograma.
+- **Cara de esfuerzo** (copiada de la referencia):
+  - Ojos de punto negro y dientes apretados en un cuadrado con rejilla. Nada de sonrisa.
+  - SIN ponerse rojo.
+  - Lleva la banda marrón de sombra en la cara y gotas de sudor.
+- **«No estás viendo cada frame»**: la referencia grabada en bucle tenía el plano del doblado AL FINAL de la grabación. Saca TODOS los fotogramas de la referencia, incluido el final, y haz una hoja de comparación por escena: 5 de la referencia encima de 5 nuestros. Así se ven las diferencias de encuadre (diagonal o frontal, contrapicado, grúa alta) y de acción.
+- **«Cada escena que esté mal, cópiala»**: en el 80 se rehicieron como la referencia:
+  - p04: dos-planos, luego el muro y luego la esquina vista desde la calle.
+  - p07: la mano engancha el espejo y en él aparece el sargento.
+  - p12–p15: diagonal a lo largo del muro.
+  - p23/p24: contrapicado, y luego un giro que descubre la calle.
+  - p27: el vecino de la tumbona, mojado.
+  - p29: grúa alta.
+- **Para previsualizar**: cargar la página tarda ~2 min. Agrupa muchos tiempos y variables en una sola carga con `shot_m.js` ('VAR=json@t1,t2' …), no un proceso por plano.
+- **«Target crashed» siempre en el mismo fotograma (80, p10)** no es mala suerte: ese fotograma es demasiado caro de componer. Era la suma de muchas nubes de polvo con `feGaussianBlur` sobre el WebGL. Ninguna mitad de la capa SVG se caía sola. Usa degradados radiales en vez de desenfoque y libera las geometrías al limpiar la escena (`clearScene`/`clearFront` con `geometry.dispose()`). Para acotarlo, renderiza ese fotograma solo y ve quitando capas (sin fx, sin gl, mitades de la capa fx).
+- **Antes de culpar a la escena, mira `df -h /tmp`.** En el 80 v3, la mayoría de las caídas venían del disco lleno: el scratchpad tenía 14 GB de fotogramas viejos y entornos. Además, los fotogramas hechos con el disco casi lleno salieron sin texturas (el muro se veía negro) aunque no fallaron. Borra los fotogramas de versiones anteriores en cuanto ya no hagan falta, y después de cada render busca fotogramas negros o mucho más oscuros que sus vecinos. Usa 1 pestaña (`full 1`) en tandas de 120 fotogramas: con 2 pestañas a la vez, Chromium se cae más.

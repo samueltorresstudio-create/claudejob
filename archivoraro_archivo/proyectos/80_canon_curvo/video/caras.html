@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#b8643c}</style></head><body><svg id="s" width="2400" height="1100" viewBox="0 0 2400 1100"></svg>
+<script src="tendero2d.js"></script><script src="pjt.js"></script><script src="models.js"></script><script src="acting.js"></script><script src="models80.js"></script>
+<script>const C=[['soldado2d',['concentrado','feliz','risa','dientes','sudor','confiado']],['sargento2d',['enfadado','platos','sudor','serio','preocupado','feliz']],['soldadoB2d',['sorpresa','platos','sudor','feliz','serio','risa']],['ametrallador2d',['confiado','serio','platos','risa','enfadado','aburrido']]];
+let h='';C.forEach(([f,E],r)=>E.forEach((e,c)=>{h+=`<svg x="${c*400}" y="${r*275}" width="400" height="275" viewBox="170 380 860 590">${window[f]({face:e,id:f+r+c,look:e==='concentrado'?[-10,14]:[0,0]})}</svg>`;}));
+document.getElementById('s').innerHTML=h;</script></body></html>
