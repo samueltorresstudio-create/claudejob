@@ -76,7 +76,7 @@ window.render = function (T) {
   // aparece el grupo entero cuando empieza su primera palabra y se queda hasta el siguiente grupo
   let gi = -1; for (let i = 0; i < GROUPS.length; i++) if (T >= GROUPS[i].t - .02) gi = i;
   let c = ''; const G = GROUPS[gi], GN = GROUPS[gi + 1];
-  if (G && (!GN || T < GN.t) && T < G.end + .35) { const k = clamp((T - G.t) / .1), sc = 1.08 - .08 * eOut(k), fs = CFG.capSize || 92;
+  if (G && (!GN || T < GN.t) && T < G.end + .35) { const k = clamp((T - G.t) / .1), sc = 1.08 - .08 * eOut(k), fs0 = CFG.capSize || 92, fs = G.txt.length >= 17 ? Math.min(fs0, 960 / (G.txt.length * .74)) : fs0;
     c = `<g transform="translate(540,${CFG.capY || 1365}) scale(${sc.toFixed(3)})"><text x="0" y="0" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${fs}" letter-spacing="-1" fill="#ffffff" stroke="#0e0c12" stroke-width="${(fs * .2).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" style="filter:drop-shadow(0 5px 3px rgba(0,0,0,.45))">${G.txt}</text></g>`; }
   capEl.innerHTML = c;
 };

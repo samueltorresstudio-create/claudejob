@@ -25,7 +25,7 @@ window.ANIM_D = { palo: 2.2, disparo: 2.8, impacto: 1.4 };
 window.ANIM = {
   // el sargento asoma el casco en el palo; le dan: chispas, tirón y agujero humeante (ANALISIS_REF §3)
   palo: t => { CUR = 'ap'; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.__T = t; setup(t, 'street', 'calleTensa');
-    const k = t / 2.2; cam(V3(1.7 - k * .15, 1.45, 4.9 - k * .5), V3(-.25, 1.85, -1.2), 38);
+    const k = t / 2.2; cam(V3(1.7 - k * .15, 1.45, 4.9 - k * .5), V3(-.25, 1.85, -1.2), 47);
     const hit = 1.0, kick = t > hit ? Math.exp(-(t - hit) * 7) * Math.sin((t - hit) * 30) : 0, out_ = EO(t / .7);
     const L = [Pj('sargento2d', -.55, .9, t < hit ? 'sudor' : 'platos', { R: { d: [260, -300], hand: 'fist', out: 'down', front: 1 }, L: { d: [180, -200], hand: 'fist', out: 'down', front: 1 } }, { hat: null })], e = lastPJ(), A = e.hands[1] || e.hands[0];
     const P = P3D.atScreen(A[0], A[1], e.d - .08), Q = V3(-.2 + 1.15 * out_, 2.6 + kick * .08, .02), st = P3D.stick(P.distanceTo(Q)); st.position.copy(P).add(Q).multiplyScalar(.5); st.quaternion.setFromUnitVectors(V3(0, 1, 0), Q.clone().sub(P).normalize()); P3D.front(st);

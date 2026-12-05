@@ -5,7 +5,7 @@ window.CFG = { capY: 1365, capSize: 92, transDefault: 'cut', flash: false, blurC
 // diálogos (segundos absolutos de la voz): el sargento grita en p04–p05; el soldado contesta en p08 y p11
 const TALK_SAR = [[6.88, 8.85], [9.16, 11.62]], TALK_SOL1 = [[17.74, 18.95]], TALK_SOL2 = [[27.44, 28.72]];
 const SOLR = { L: { d: [120, 330], out: 'down', front: 1 }, R: { d: [-60, 360], out: 'down', front: 1 } };
-const GRAB = { L: { d: [-700, -110], hand: 'open', out: 'up', front: 1 }, R: { d: [300, -260], hand: 'fist', out: 'up' } };
+const GRAB = { L: { d: [620, -150], hand: 'open', out: 'up', front: 1 }, R: { d: [300, -260], hand: 'fist', out: 'up' } };
 // ---------- cámara en movimiento: sobre el encuadre del boceto (que queda en la mitad del plano) se acerca, gira, sube y se desplaza ----------
 { const _s = W2.setCam.bind(W2); W2.setCam = (p, l, f, fo, ap) => { const C = window.CAMX;
   if (C) { const u = C.k - .5, d = p.clone().sub(l), a = (C.orbit || 0) * u, c = Math.cos(a), s = Math.sin(a);
@@ -98,8 +98,8 @@ const leaner = (t, th, x0, x1, z, seed, fn, dx = -.5, dz = 1) => { const hit = t
     fx = spark2d(H, w / .3, H.s * 4, 14, seed) + streak(H, w / .2, H.s * 3) + dustB(H.x, H.y, 90 * H.s * 4, w / .9, seed, '235,230,220'); }
   return [hit ? layPj(g, F, EIO(k) * 1.0, dx, dz) : g, fx]; };
 SCN80('p09', { dolly: .12, orbit: .1 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(-2.3, 3.9, 6.0), V3(1.3, .3, -.9), 48);
-  groundHelmet(2.2, -1.6, 2, 1.2); groundHelmet(.9, -1.9, 1, 2.2, -.4); const C1 = muerto('soldadoC2d', 1.2, 1.2, -.6, 1, 1.9, 1.3), C2 = muerto('soldadoB2d', 2.4, -.8, -.4, 1, 3.0, -.5);
-  const A = leaner(t, .85, -.55, .55, .75, 5, 'soldadoC2d'), Bq = t > 1.3 ? leaner(t - 1.3, .85, -.9, .45, 1.25, 6, 'soldadoB2d') : [Pj('soldadoB2d', -.9, 1.25, 'sudor', 'reposo', {}, { life: { seed: 6, look: [.7, 0] } }), ''];
+  groundHelmet(2.2, -1.6, 2, 1.2); groundHelmet(.9, -1.9, 1, 2.2, -.4); const C1 = muerto('soldadoD2d', 1.2, 1.2, -.6, 1, 1.9, 1.3), C2 = muerto('soldadoE2d', 2.4, -.8, -.4, 1, 3.0, -.5);
+  const A = leaner(t, .85, -.55, .55, .75, 5, 'soldadoD2d'), Bq = t > 1.3 ? leaner(t - 1.3, .85, -.9, .45, 1.25, 6, 'soldadoE2d') : [Pj('soldadoE2d', -.9, 1.25, 'sudor', 'reposo', {}, { life: { seed: 6, look: [.7, 0] } }), ''];
   const L = [A[0], Bq[0], Pj('sargento2d', -.75, .3, 'sudor', 'cruzado', {}, { life: { seed: 2, look: [.7, -.1] } }), C1, C2]; return out(L, A[1] + Bq[1]); });
 // 10 · «se llevaron un tiro antes de poder ni apuntar.» — como la ref. (7,2–7,9): a ras de los adoquines, la cuenta en tiza y el monigote en el muro,
 // cascos agujereados por todo el suelo y las ráfagas que siguen mordiendo el borde de arriba
@@ -109,7 +109,7 @@ SCN80('p10', t => ({ dolly: .2, orbit: .1, shake: shk(t, H10, .015) }), (t) => {
   const st = P3b(-2.45, 2.25, -.33), q = st.s * 4;
   const fig = `<g stroke="#f4ecd8" stroke-width="${(7 * q).toFixed(1)}" fill="none" stroke-linecap="round"><circle cx="${st.x.toFixed(0)}" cy="${st.y.toFixed(0)}" r="${(14 * q).toFixed(0)}"/><path d="M${st.x.toFixed(0)},${(st.y + 14 * q).toFixed(0)} l0,${(50 * q).toFixed(0)} m-${(24 * q).toFixed(0)},-${(30 * q).toFixed(0)} l${(48 * q).toFixed(0)},0 m-${(24 * q).toFixed(0)},${(30 * q).toFixed(0)} l-${(20 * q).toFixed(0)},${(40 * q).toFixed(0)} m${(20 * q).toFixed(0)},-${(40 * q).toFixed(0)} l${(20 * q).toFixed(0)},${(40 * q).toFixed(0)}"/></g>`;
   [[-1.2, -1.0, .3], [-.6, -1.5, 1.5], [-1.6, -1.9, 2.6], [-.2, -1.1, 4], [-1.0, -2.3, 5], [-.1, -2.0, 3.3], [-.5, -2.7, .9], [-.05, -3.05, 2.0], [-.75, -3.2, 4.4], [-1.3, -2.8, 5.5]].forEach(([x, z, r], i) => groundHelmet(x, z, 1 + i % 2, r));
-  const L = [muerto('soldadoB2d', .55, -1.3, .9, -.2), muerto('soldadoC2d', .75, -2.4, .9, .3)];
+  const L = [muerto('soldadoE2d', .55, -1.3, .9, -.2), muerto('soldadoD2d', .75, -2.4, .9, .3)];
   return out(L, marks + fig + hits(H10, t, -.33, -1, 61)); });
 // 11 · «Y lo único que le contesta es: yo no voy a asomarme.» — como la ref. (8,1–8,8): los dos; él lo dice tan tranquilo y el sargento se queda de piedra
 SCN80('p11', { dolly: .15, orbit: .12 }, (t) => { setup(T_(), 'street', 'calle'); cam(V3(-5.2, 1.35, 6.4), V3(-4.98, 1.2, 1.4), 35);
@@ -135,11 +135,11 @@ const sidle = (fn, x, z, face, t, seed, pose = 'encorvado') => Pj(fn, x, z, face
 SCN80('p14', { dolly: .1, pan: .25 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(.4, 1.7, 7.6), V3(-3.8, 1.0, .5), 42); const go = clamp((t - .5) / .4), v = .3 * Math.max(0, t - .5);
   const L = [Pj('sargento2d', -2.85 + v, .8, 'serio', t < .5 ? { L: { d: [-10, 470] }, R: { d: [320, -420], hand: 'open', out: 'down' } } : 'encorvado', {}, { life: { seed: 2, look: [.8, 0] }, walk: go > 0 ? { ph: t * 9, amp: .6 * go } : null }),
     sidle('soldado2d', -3.45 + v, .8, 'concentrado', t, 1, SOLR)]; holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 });
-  L.push(sidle('soldadoB2d', -4.4 + v, .85, 'sudor', t, 3), sidle('soldadoC2d', -5.35 + v, .85, 'preocupado', t, 4), muerto('soldadoB2d', -4.4, 3.2, 1, .3, -2.6, 3.3)); return out(L); });
+  L.push(sidle('soldadoC2d', -5.35 + v, .85, 'preocupado', t, 4), muerto('soldadoB2d', -4.4, 3.2, 1, .3, -2.6, 3.3)); return out(L); });
 // 15 · «arrastrándose hasta la esquina.» — siguen agachados a lo largo del muro hasta la esquina (la ref. no los tumba: van encogidos, pegados al muro)
 SCN80('p15', { dolly: .1, pan: .2 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(1.2, 1.8, 8.0), V3(-2.3, .95, .5), 42); const v = .3 * t;
   const L = [sidle('sargento2d', -1.7 + v, .8, 'serio', t, 2), sidle('soldado2d', -2.5 + v, .8, 'concentrado', t, 1, SOLR)]; holdRifle({ bend: 1, mirror: 1, flip: true, sc: .74, ang: 4 });
-  L.push(sidle('soldadoB2d', -3.3 + v, .85, 'sudor', t, 3), sidle('soldadoC2d', -3.85 + v, .85, 'preocupado', t, 4)); return out(L); });
+  L.push(sidle('soldadoC2d', -3.85 + v, .85, 'preocupado', t, 4)); return out(L); });
 // ametrallador en su sillón tras los sacos (como el boceto 9), con opciones de cara y de taza
 const gunner = (face, o = {}) => { const g = Pj('ametrallador2d', 6.0, -36.25, face, { L: o.L || { d: [-120, -300], prop: 'mug', ps: 1.0, front: 1, out: 'out' }, R: o.R || { d: [300, -60], hand: 'fist', prop: 'baton', ps: 1.6, front: 1 } }, { legs: null }, { life: { seed: 6, look: o.look || [-.5, .2] } }, .17);
   const cy = P3b(6.0, 1.15, -35.25).y; g[1] = `<defs><clipPath id="cb${CUR}"><rect width="1080" height="${cy.toFixed(0)}"/></clipPath></defs><g clip-path="url(#cb${CUR})">${g[1]}</g>`; return g; };
@@ -178,7 +178,7 @@ SCN80('p20', { dolly: .09, orbit: .12 }, (t, D) => { setup(T_(), 'street', 'call
   st.position.copy(P).add(Q).multiplyScalar(.5); st.quaternion.setFromUnitVectors(V3(0, 1, 0), Q.clone().sub(P).normalize()); P3D.front(st);
   const h = P3D.helmet(P3D.MAT.olive, 0); h.position.copy(Q).add(V3(0, .05, 0)); h.rotation.z = -.3; P3D.front(h); return out(L); });
 // 21 · «en un palo y vuelve con» — le dan al casco (animación del palo, el impacto cae en «palo»)
-SCN80('p21', { off: .45 }, (t) => { const v = ANIM.palo(t + .24); (window.__PJ2 || []).forEach(q => q.parcial = true); return v; });   // el palo sale del cuadro hacia la esquina a propósito
+SCN80('p21', { off: .55 }, (t) => { const v = ANIM.palo(t + .24); (window.__PJ2 || []).forEach(q => q.parcial = true); return v; });   // el palo sale del cuadro hacia la esquina a propósito
 // 22 · «un agujero de lado a lado.» — el casco vuelve agujereado por los dos lados, humeando; el sargento con los ojos como platos
 SCN80('p22', { dolly: .22, orbit: .08 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(-1.6, 1.55, 3.1), V3(-1.3, 1.38, .6), 32);
   return out([Pj('sargento2d', -1.3, .9, 'platos', 'reposo', { hat: cascoAgujero }, { life: { seed: 2, look: [0, -.6] }, parcial: true })]); });
@@ -221,10 +221,10 @@ SCN80('p28', { dolly: .3, orbit: .15 }, (t, D) => { setup(T_(), 'garden', 'papel
   return arr; });   // flecha roja discontinua desde la punta, como la ref.
 // 29 · «Así que lo único que asoma por fuera de los ladrillos» — desde la plaza, a ras de suelo: la punta va asomando por la esquina
 SCN80('p29', { dolly: .1, orbit: .1 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(D18.cx ?? 1.7, D18.cy ?? .6, D18.cz ?? -1.7), V3(D18.tx ?? 0, D18.ty ?? 1.25, D18.tz ?? .25), 40);
-  const r = P3D.rifle({ bend: 1, mirror: 1, side: 1, fat: 1.7 }); r.position.set((D18.rx ?? -.3) - .55 * (1 - EO((t - .2) / 1.5)), D18.ry ?? 1.3, D18.rz ?? .4); r.scale.setScalar(.9); inScene(r); return ''; });
+  const r = P3D.rifle({ bend: 1, mirror: 1, side: 1, fat: 1.7 }); r.position.set((D18.rx ?? -.44) - .55 * (1 - EO((t - .2) / 1.5)), D18.ry ?? 1.3, D18.rz ?? .4); r.scale.setScalar(.9); inScene(r); return ''; });
 // 30 · «es la punta del cañón.» — más cerca: la punta y el espejito, nada más
 SCN80('p30', { dolly: .2, orbit: -.12 }, (t) => { setup(T_(), 'street', 'calleTensa'); cam(V3(1.05, .95, -.95), V3(-.05, 1.3, .3), 36);
-  const r = P3D.rifle({ bend: 1, mirror: 1, side: 1, fat: 1.7 }); r.position.set(D18.rx ?? -.3, D18.ry ?? 1.3, D18.rz ?? .4); r.scale.setScalar(.9); inScene(r); return ''; });
+  const r = P3D.rifle({ bend: 1, mirror: 1, side: 1, fat: 1.7 }); r.position.set(D18.rx ?? -.5, D18.ry ?? 1.3, D18.rz ?? .4); r.scale.setScalar(.9); inScene(r); return ''; });
 // 31 · «Y en el espejito se ve al ametrallador,» — el reflejo de verdad: el nido al fondo de la plaza
 SCN80('p31', null, (t, D) => { setup(T_(), 'street', 'calle'); const k = t / D; return mirrorShot({ cm: [.07 + .05 * k, 1.46 + .02 * k, .02 + .1 * (1 - k)] }); });
 // 32 · «todavía esperando una cabeza.» — como la ref. (25,9–26,3): dentro del espejo, el nido al fondo de la plaza y el ametrallador esperando (imagen girada, es un reflejo)

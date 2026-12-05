@@ -40,6 +40,9 @@ function sargento2d(o = {}) {
 }
 // escuadra: dos más, con gafas o con barba de varios días
 function soldadoB2d(o = {}) { return soldier(o, { id: 'sb', sx: .9, sy: .9, top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => glasses('#3a2a20', 96), hat: id => casco(id, OLIVA) }); }
+// soldados anónimos (los que se asomaron antes; no son de la escuadra protagonista)
+function soldadoD2d(o = {}) { return soldier(o, { id: 'sd', sx: .96, sy: .97, top: OLIVA, bodyIn: MIL_IN(OLIVA), hat: id => casco(id, ['#74784a', '#60643a', '#4a4e2c', '#2e3218']) }); }
+function soldadoE2d(o = {}) { return soldier(o, { id: 'se', sx: 1.06, sy: .93, top: OLIVA, bodyIn: MIL_IN(OLIVA), hat: id => casco(id, OLIVA) }); }
 function soldadoC2d(o = {}) { return soldier(o, { id: 'sc', top: OLIVA, bodyIn: MIL_IN(OLIVA), faceTop: () => `<g opacity=".35">${[...Array(40)].map((_, i) => `<circle cx="${430 + (i * 53) % 340}" cy="${1010 + (i * 29) % 90}" r="6" fill="#2a1c18"/>`).join('')}</g>`, hat: id => casco(id, OLIVA) }); }
 // ametrallador enemigo: gris, casco de faldón
 function ametrallador2d(o = {}) {

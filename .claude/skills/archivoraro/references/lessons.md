@@ -220,3 +220,11 @@ Revisa esta lista con la hoja de contacto delante antes de entregar cualquier v�
   - Los abatidos llevan ojos en X (cara `ko` en `pjt.js`), sin casco, y el casco al lado. Así son en la referencia.
   - El polvo de los impactos son manchas blandas difuminadas (`dustB`), no círculos con borde (se veían como pompas grises).
   - Al reescribir bloques de escenas con un script, comprueba que no se borren funciones auxiliares que vivían entre dos escenas (se perdieron `gunner`, `nestProps`, `steamFx` y `mgWisp`). Haz `node --check` y luego un render de prueba, no solo el check.
+
+### 80 · Lo que encontró la revisión con agentes del render final (05-12)
+- **Un muerto no puede volver a salir vivo.** El de gafas moría en el plano 13 y seguía andando en el 14 y el 15, al lado de su propio cadáver. Repasa quién muere en cada plano y quítalo de los siguientes.
+- Los muertos de los planos de «todos los que se asomaron antes» van con soldados anónimos (`soldadoD2d` y `soldadoE2d`), nunca con caras de la escuadra protagonista.
+- **Los subtítulos largos se salían de la pantalla** («ESCUADRA ARRASTRÁNDOSE»). Ahora `core3d.js` encoge solo los grupos de 17 o más caracteres. Mira siempre los grupos más largos.
+- **Comprueba que la acción se vea.** «Lo agarra del cuello» se tradujo en manos al aire: el sargento mira a la izquierda y la `d` del brazo va espejada, así que para alcanzar a la izquierda hace falta `d` positiva.
+- **«Solo asoma la punta»** significa que no debe asomar la madera del fusil: mira la frase, ajusta la posición y vuelve a revisar el fotograma.
+- Si el render se cae («Target crashed»), reanúdalo desde los fotogramas que faltan con `FRAMES=lista.json`, dentro de un bucle de reintentos. No vuelvas a empezar.
