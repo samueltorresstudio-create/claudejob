@@ -141,14 +141,15 @@ SCN80('p07', { dolly: .12, orbit: -.12 }, (t) => { setup(T_(), 'street', 'calle'
   const r = P3D.rifle({ bend: 1, mirror: 1 }); r.position.set(-4.48, 1.1, 1.8); r.rotation.y = Math.PI - .5; r.rotation.z = .04; const mi = r.getObjectByName('mirror'); mi.rotation.x = -.9 - (1 - k) * 2.0 + sn; P3D.front(r); r.updateMatrixWorld(true);
   mi.userData.head.lookAt(W.camera.position.clone().add(V3(.25, .1, 0))); mi.updateMatrixWorld(true); const mp = mi.userData.head.getWorldPosition(V3(0, 0, 0)), M = P3b(mp.x, mp.y, mp.z), R = .053 * M.s * 900;
   // la mano que lo engancha (va por encima del fusil) y se retira tras el clic
-  const ho = EIO((t - tc - .15) / .35), f2 = document.getElementById('fx2'); if (f2 && ho < 1) f2.innerHTML = fist2d(M.x + 10 + 160 * ho, M.y + R * .9 + 60 * ho, R / 34 * 1.1, 15);
+  const ho = EIO((t - tc - .15) / .35), f2 = document.getElementById('fx2'); if (f2 && ho < 1) f2.innerHTML += fist2d(M.x + 10 + 160 * ho, M.y + R * .9 + 60 * ho, R / 34 * 1.1, 15);
   // reflejo: el sargento morado, furioso, dentro del cristal
   const rf = EO((t - tc - .1) / .3); let refl = ''; if (rf > 0) { const fr = R * .78; refl = `<defs><clipPath id="mr07"><circle cx="${M.x.toFixed(1)}" cy="${M.y.toFixed(1)}" r="${(R * .92).toFixed(1)}"/></clipPath></defs><g clip-path="url(#mr07)" opacity="${rf.toFixed(2)}">`
     + `<circle cx="${M.x.toFixed(1)}" cy="${M.y.toFixed(1)}" r="${R.toFixed(1)}" fill="#c9b79a"/><g transform="translate(${M.x.toFixed(1)},${(M.y + fr * .15).toFixed(1)}) scale(${(fr / 100).toFixed(3)})">`
     + `<path d="M-95,-30 C-95,-110 95,-110 95,-30 L98,-20 L-98,-20Z" fill="#5f7034" stroke="#1c1c34" stroke-width="9"/><circle r="78" cy="20" fill="#9a58cc" stroke="#1c1c34" stroke-width="9"/>`
     + `<path d="M-50,-8 L-14,8 M50,-8 L14,8" stroke="#1c1c34" stroke-width="12" stroke-linecap="round"/><circle cx="-26" cy="18" r="7" fill="#1c1c34"/><circle cx="26" cy="18" r="7" fill="#1c1c34"/>`
     + `<path d="M-46,42 Q0,22 46,42 L40,54 Q0,40 -40,54Z" fill="#5a3a22"/><rect x="-26" y="56" width="52" height="20" rx="4" fill="#fff" stroke="#1c1c34" stroke-width="6"/></g></g>`; }
-  return out(L, refl + spark2d(M, (t - tc) / .3, M.s * 2.5, 10, 4)); });
+  if (f2 && refl) f2.innerHTML = refl + f2.innerHTML;   // por encima del fusil 3D (gl2): si no, el cristal lo tapa
+  return out(L, spark2d(M, (t - tc) / .3, M.s * 2.5, 10, 4)); });
 // 8 · «Llévame a esa esquina.» — como la ref. (5,2–5,7): los dos; él se lo dice muy tranquilo y al sargento se le quedan los ojos como platos
 SCN80('p08', { dolly: .16, orbit: -.12 }, (t) => { setup(T_(), 'street', 'calle'); cam(V3(-4.9, 1.3, 6.5), V3(-4.98, 1.15, 1.4), 36);
   window.LIFEX = { soldado2d: { seed: 1, talk: TALK_SOL1, look: [.6, -.1] }, sargento2d: { seed: 2, look: [-.7, 0] } };
@@ -295,7 +296,7 @@ const tumbona = (x, z) => { const A = P3b(x - .32, .05, z), B = P3b(x + .32, .05
 SCN80('p27', null, (t, D) => { const Q = window.D27 || {}, k = EIO((t - D * (Q.k0 ?? .42)) / (D * .4)), nx = Q.nx ?? 1001.35, nz = Q.nz ?? -1.25;
   const c = [V3(1000.4 + (Q.cx ?? .9) * k, 1.25, 2.4 + (Q.cz ?? -.1) * k), V3(999.7 + (Q.tx ?? 1.35) * k, 1.1 - .15 * k, -1.6 + (Q.tz ?? .2) * k), 36];
   const wet = clamp((t - D * .62) / .2);
-  window.HOSEX = () => { const g = Pj('civil2d', nx, nz, wet > 0 ? 'enfadado' : 'aburrido', { L: { d: [-60, 120], out: 'down' }, R: { d: [60, 120], out: 'down' } }, { legs: null, mustache: 1 }, { life: { seed: 9, look: wet > 0 ? [-.6, -.3] : [0, .2] } }, Q.ny ?? -.42);
+  window.HOSEX = () => { const g = Pj('civil2d', nx, nz, wet > 0 ? 'platos' : 'aburrido', { L: { d: [-60, 120], out: 'down' }, R: { d: [60, 120], out: 'down' } }, { legs: null, mustache: 1, hat: null, faceTop: id => mustache(id, MUST.fino, '#2a2420', '#5a4a40') }, { life: { seed: 9, look: wet > 0 ? [-.6, -.3] : [0, .2] } }, Q.ny ?? -.42);
     const T0 = P3b(nx, .05, nz), drops = wet > 0 ? [...Array(14)].map((_, i) => { const ph = (T_() * 2.2 + i * .13) % 1, H = P3b(nx - .3 + hs(i, 3) * .6, 1.3 - ph * 1.2, nz + .1); return `<ellipse cx="${H.x.toFixed(0)}" cy="${H.y.toFixed(0)}" rx="7" ry="13" fill="#bfe8ff" stroke="#6aa8d8" stroke-width="3" opacity="${(.9 * (1 - ph)).toFixed(2)}"/>`; }).join('') : '';
     return [[V3(nx, 0, nz - .4), tumbona(nx, nz)], g, [V3(nx, 0, nz + .6), drops]]; };
   try { return hoseShot(t, c, true, k > 0 ? Math.sin(t * 3.4) * (1 - k) + (Q.aim ?? .1) * k : undefined); } finally { window.HOSEX = null; } });
