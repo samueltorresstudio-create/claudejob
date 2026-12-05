@@ -17,10 +17,10 @@ const GRAB = { L: { d: [620, -150], hand: 'open', out: 'up', front: 1 }, R: { d:
   return _s(p, l, f, fo, ap); }; }
 const RESET80 = () => { if (window.CHR3) { CHR3.visible = true; CHR3.scale.setScalar(1.3); CHR3.rotation.set(0, 0, 0); CHR3.position.copy(CHR3.userData.p0); }
   if (window.MG3 && MG3.userData.q0) MG3.quaternion.copy(MG3.userData.q0); const g2 = document.getElementById('gl2'); if (g2) g2.style.clipPath = '';
-  const fl = window.MIRRORED ? 'scaleX(-1)' : ''; ['gl', 'gl2', 'fx'].forEach(id => { const e = document.getElementById(id); if (e) e.style.transform = fl; }); window.MIRRORED = 0; };
+  const fl = ''; ['gl', 'gl2', 'fx'].forEach(id => { const e = document.getElementById(id); if (e) e.style.transform = fl; }); window.MIRRORED = 0; };
 const SCN80 = (name, cx, fn) => { S[name] = (t, D, B) => { RESET80(); CUR = name; PJN = 0; window.__PJ2 = []; P3D.clearFront(); clearScene(); window.LIFEX = {};
   const k = clamp(t / D); window.CAMX = cx ? Object.assign({ k: k * .75 + ss(k) * .25 }, typeof cx === 'function' ? cx(t, D) : cx) : null;
-  let svg = ''; try { svg = fn(t, D, B) || ''; } finally { window.CAMX = null; } W.render(); P3D.renderFront(); return svg; }; };
+  let svg = ''; try { svg = fn(t, D, B) || ''; } finally { window.CAMX = null; } if (window.MIRRORED) ['gl', 'gl2', 'fx'].forEach(id => { const e = document.getElementById(id); if (e) e.style.transform = 'scaleX(-1)'; }); W.render(); P3D.renderFront(); return svg; }; };
 const shk = (t, H, a = .03) => H.reduce((m, h) => { const k = t - h[0]; return k > 0 && k < .3 ? Math.max(m, (1 - k / .3) * a) : m; }, 0);
 // ladrillos que saltan de un impacto, con gravedad (se quedan en el suelo)
 const burst = (x, y, z, k, seed, side, n = 10) => { if (k <= 0) return; const q = Math.min(k, 1.4);
