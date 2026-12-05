@@ -1,0 +1,120 @@
+# Análisis de referencia: «Why Pirates Carried Cheese» (@claudeguyo, 05-12-2026)
+
+Grabación de pantalla a 2×: 40,4 s de archivo son unos 80 s reales. **Todos los tiempos de este documento son reales.** Se miraron 160 fotogramas (uno cada 0,5 s), detalles a resolución completa y la transcripción de la voz.
+
+## 0. Resumen en cifras
+- **Duración:** unos 80 s. **Planos:** más de 55, es decir, **un plano nuevo cada 1–1,5 s**. Ningún plano dura más de 3 s salvo el diálogo con el capitán (unos 4 s, y aun así con la cámara moviéndose).
+- **Cámara siempre en marcha:** solo el 7 % de los fotogramas es casi idéntico al anterior. Después de la intro no hay ni un tramo de 2 s sin movimiento.
+- **Voz en off rápida, unas 3 palabras/s**, con subtítulo de una palabra en el centro. Cada sustantivo de la frase tiene su propio plano.
+- **Estructura:** premisa absurda (0 s) → «se pone más raro» (16 s) → preparación con gags (17–42 s) → tensión que se estira (43–53 s) → clímax (54–68 s) → explicación con remate (68–77 s) → gag final y bucle (77–80 s).
+
+## 1. Traducción visual del guion
+**Regla de oro: cada frase se ve literalmente, en el mismo instante en que se dice.**
+
+| Lo que dice la voz | Cómo se ve |
+|---|---|
+| «cargó su cañón con queso» (0 s) | Primer plano del queso entrando en la boca del cañón. El primer fotograma ya es la idea absurda. |
+| «se acercan buques enemigos» | Contrapicado de varios barcos con calaveras que van llenando el plano. |
+| «todos cogen su espada» | Un barrido rápido de espadas desenvainadas, y una espada que pasa volando por delante de la cámara y hace de cortinilla al siguiente plano. |
+| «él saca queso rodando de la cocina» | La rueda de queso rueda sola hasta sus pies (con la forma de «comecocos»). |
+| «¿estamos peleando o haciéndoles un sándwich?» | Plano a dos: el capitán con el ceño fruncido y él con los ojos cerrados de felicidad. El chiste es el contraste de caras. |
+| «se pone más raro» | Él se cae por la escalera de espaldas (golpe físico = giro de la historia). |
+| «el queso más viejo, cubierto de polvo» | Le sopla y una nube de polvo gris le tapa la cara: «viejo» convertido en una acción. |
+| «una caja que nadie puede tocar» | Primer plano de un candado gordo. Un objeto = una regla. |
+| «le da un manotazo tan fuerte que lo oye todo el barco» | Grietas radiales en la cubierta con astillas y destello amarillo; corte al capitán y al cocinero en otras partes del barco, que se giran. |
+| «como un paraguas humano» | Picado cenital: él tumbado encima de la caja con el abrigo rojo extendido y la ola rompiendo. |
+| «una gota de agua y estamos muertos» | Gota en primer plano y caras de pánico de la tripulación. |
+| «hasta que les ve los dientes» | Primer plano de la tripulación enemiga enseñando los dientes. |
+| «las chispas recorren todos los cañones a la vez» | Una cadena de chispas que corre por la mecha de cañón en cañón, con la cámara siguiéndola. |
+| «tan duro como una piedra» | Plano macro de la textura agrietada del queso, que choca contra la bandera enemiga y la rompe. |
+| «ni uno falla» | Caras de susto del enemigo, el sombrero de paja flotando en el agua y él con ese sombrero puesto como trofeo. |
+
+- **Lo abstracto se vuelve objeto o acción:** «viejo» = polvo; «prohibido» = candado; «fuerte» = grietas en el suelo; «proteger» = tumbarse encima; «duro» = rompe algo.
+- **Las reacciones cuentan la historia:** cuando el protagonista hace algo raro, el siguiente plano es otro personaje reaccionando (capitán, tripulación, enemigo).
+- **Compases de 4–5 s:** acción rara → reacción → siguiente acción rara. Cada compás cierra con un gag o una imagen potente.
+- **Remate visual sin palabras:** el sombrero de paja que acaba llevando él (un premio que nadie menciona).
+
+## 2. Expresiones y lenguaje corporal
+- **Las caras son 4–5 trazos:**
+  - ojos en línea curva (feliz o chulo);
+  - ojos redondos con pupila (susto);
+  - cejas muy inclinadas (enfado);
+  - boca en rejilla de dientes (rabia o esfuerzo);
+  - boca en «O» pequeña (sorpresa).
+- **La expresión cambia en el mismo fotograma del golpe de la voz**, nunca a medias.
+- **Contraste como motor del humor:** el protagonista siempre tranquilo (ojos entornados, media sonrisa) mientras todos gritan. Solo pierde la calma en el plano del polvo.
+- **Sombreado en la cara:** la cabeza blanca recibe la luz de la escena. Tiene media cara en sombra (violeta o azul) y un borde de luz, nunca blanco plano. De noche la cara se vuelve azul y en la cocina, marrón.
+- **Cuerpos:**
+  - piernas finas y largas que se doblan mucho (zancadas, caídas de espaldas);
+  - brazos de una línea que se estiran hasta el objeto;
+  - torso-prenda que se inclina con el peso.
+- **Exageración en los golpes:** en el manotazo, el otro personaje sale despedido de lado con el cuerpo estirado. En la caída por la escalera, el cuerpo entero queda boca abajo.
+- **Grupos:** la tripulación aparece apiñada, cabezas pegadas, cada uno con una cara distinta (pánico, risa, ojos cerrados). Nunca hay dos caras iguales en el mismo plano.
+
+## 3. Movimiento, física y fluidez
+- **Fluidez:** cámara y objetos 3D a la velocidad completa del vídeo (fluido, no stop-motion). Los personajes 2D se mueven por poses claras: pocas poses, pero bien marcadas y con transición rápida.
+- **Timing:**
+  - acercamientos rápidos que frenan al final (ease-out);
+  - las acciones fuertes llegan en 2–4 fotogramas y se quedan en pose;
+  - nada se mueve a velocidad constante y lenta.
+- **Transiciones dentro de la acción:**
+  - un objeto que pasa por delante de la cámara (espada, polvo, humo, abrigo rojo);
+  - destello blanco en el disparo;
+  - ola que tapa el plano.
+- **Peso:**
+  - el queso grande lo levantan tres marineros encorvados;
+  - el cañón retrocede y sacude la cámara;
+  - las ruedas de queso dan vueltas y rebotan;
+  - las olas inclinan todo el barco y la cámara se inclina con él.
+- **Impactos de cómic:** grietas radiales en el suelo, astillas, nubes de humo dibujadas (bolas blancas con contorno), chispas en estrella y fotogramas casi blancos (sobreexposición) en la explosión.
+
+## 4. Iluminación y sombras
+- **Día en cubierta:** sol cálido alto y lateral, cielo azul saturado con nubes de dibujo. Sombras proyectadas duras en la cubierta y relleno frío desde el cielo.
+- **Interiores (cocina, bodega):** fondo marrón oscuro, una sola luz cálida (farol o ventana) y viñeta fuerte. Media cara en sombra: dramatismo con poco.
+- **Noche de tormenta:** ambiente azul violeta, faroles naranjas como puntos de luz cálida, ola blanca y contraste alto.
+- **Explosiones:** el destello amarillo blanco ilumina todo (la luz de la explosión pinta personajes y madera), con bloom y luego humo gris.
+- **Luz como símbolo:** la caja prohibida brilla en dorado al abrirse (tesoro); de noche, el abrigo rojo destaca como la única mancha cálida.
+- **Integración:** los personajes 2D llevan la luz y el color de cada sitio (cara azul de noche, cálida de día) y una sombra en el suelo.
+
+## 5. Composición y cámara
+- **Variedad de planos por compás:** general de situación (barcos), plano medio (diálogo), primer plano (reacción), detalle (candado, gota, queso en la boca del cañón) y macro (textura del queso).
+- **Ángulos:**
+  - contrapicado para los barcos y el queso volando (amenaza o épica);
+  - picado cenital para el «paraguas humano»;
+  - planos inclinados (holandeses) en la batalla.
+- **Cámara:**
+  - acercamientos rápidos al objeto clave;
+  - paneos siguiendo la acción (cadena de chispas);
+  - sacudida en cada golpe y disparo;
+  - órbitas cortas;
+  - la cámara sigue al queso por el aire.
+- **Formato vertical:** el personaje o el objeto clave siempre en el centro, a la altura del subtítulo o justo encima. Objetos en primer plano a los lados (cañón, farol, borde de la caja) enmarcan y dan profundidad.
+- **Subtítulo:** una palabra, blanca con contorno negro, cursiva gruesa, siempre en el centro de la pantalla, encima de la acción.
+
+## 6. Escenarios
+- **Todo en 3D:** barco completo con tablones con veta, barandillas, cañones con ruedas, cajas, cuerdas y mástiles. Mar con shader de dibujo (turquesa con espuma blanca) y cielo pintado.
+- **Profundidad:** desenfoque del fondo en los primeros planos, primer plano oscuro que enmarca y varios barcos a distancias distintas.
+- **Paleta:**
+  - madera marrón y naranja, cielo y mar turquesa;
+  - rojo del protagonista (gorra y abrigo) y amarillo del queso;
+  - **el protagonista y el queso son los únicos colores saturados cálidos**, así que siempre destacan sobre la madera.
+- **Personajes 2D con contorno negro grueso sobre 3D sombreado suave:** se leen al instante aunque el fondo esté muy cargado.
+
+## 7. Ritmo y retención
+- **Primer segundo:** la idea absurda ya se ve (queso en el cañón) y la voz la dice en la primera frase. Sin presentación.
+- **Pregunta implícita:** «¿por qué queso?». La respuesta se guarda hasta el segundo 68; por el camino, cada gag añade más misterio (polvo, candado, paraguas).
+- **Escalones:** «se pone más raro» (16 s), «esa noche» (33 s), «a la mañana siguiente» (43 s), «¡FUEGO!» (64 s). Cada salto de tiempo cambia la luz por completo (día, interior, noche, amanecer, explosión), y eso renueva la vista.
+- **Tensión estirada:** «más cerca y más cerca» con planos alternos de barco enemigo y protagonista impasible, cada vez más ajustados.
+- **Final:** remate visual (sombrero de paja) y la última palabra («he…») enlaza con la primera frase del vídeo. **Bucle perfecto.**
+
+## Conclusiones prácticas para nuestro motor
+1. **Un plano por sustantivo:** al planificar, subraya cada sustantivo o verbo fuerte de la voz y dale su plano de 1–1,5 s. Media de plano: 1,3 s; máximo 3 s.
+2. **Lo abstracto pasa por un objeto:** antes de animar, escribe «palabra → objeto o acción» (viejo = polvo, prohibido = candado, fuerte = grietas).
+3. **Acción rara → reacción → siguiente:** después de cada acción del protagonista, un plano corto de otro personaje reaccionando.
+4. **Protagonista tranquilo, mundo histérico:** fija una cara por defecto para el protagonista y haz que los demás exageren.
+5. **Cámara nunca quieta:** `dolly`/`orbit` mínimos en todos los planos, sacudida en cada golpe y planos inclinados en la acción.
+6. **Transiciones con objetos:** espada, humo o tela que tapa la cámara para cortar dentro de la acción; destello blanco de 2–3 fotogramas en las explosiones.
+7. **Cada salto de tiempo cambia la luz:** día cálido, interior oscuro con una luz, noche azul con faroles, explosión amarilla. Y la cara del personaje toma ese color.
+8. **Impactos de cómic:** grietas radiales, astillas, humo dibujado con contorno y chispas en estrella.
+9. **Ángulos variados:** contrapicado para la amenaza, cenital para el gag, macro para el objeto clave. Al menos un plano «raro» cada 10 s.
+10. **Final con remate visual y bucle:** la última palabra engancha con la primera, y un premio o gag sin palabras cierra.

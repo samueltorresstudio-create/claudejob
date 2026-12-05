@@ -38,6 +38,7 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 - `references/engine.md` — cómo funciona el motor, `script.json`, `scenes_p.js`, todas las opciones de personajes, helpers y atrezo.
 - `references/sound.md` — `audio.py`: API del mezclador, estructura de la banda sonora y recetas de efectos.
 - `references/nivel.md` — **lista para subir el nivel**: retención (primer fotograma con acción, nada quieto más de 3 s), enfoques, acting, partículas, historia sin desviarse, voz, sonido y publicación. Repásala con cada guion y cada montaje.
+- `references/ref_piratas_queso.md` — **análisis de la referencia de los piratas y el queso** (05-12-2026): un plano por sustantivo (1–1,5 s), lo abstracto convertido en objeto, acción → reacción, luz que cambia con cada salto de tiempo, impactos de cómic, bucle final. Repásalo al hacer la lista de planos.
 - `references/lessons.md` — **lista de errores que el usuario ya detectó**. Repásala siempre antes de entregar.
 - `references/sucesos.md` — **estilo SUCESOS** para historias reales de una parte: motor en canvas (`engine_sucesos/`), personajes sin rostro, texturas pintadas, física en las caídas. Úsalo siempre para ese tipo de vídeo.
 - `references/publishing.md` — portada rápida, títulos y descripciones, nombres de archivo.
