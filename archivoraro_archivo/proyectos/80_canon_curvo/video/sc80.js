@@ -47,7 +47,9 @@ const layPj = (r, F, k, dx = 0, dz = 1) => { const n = Math.hypot(dx, dz) || 1, 
   const kk = clamp(k), deg = da * kk * 180 / Math.PI, base = (a0 * 180 / Math.PI + 90), sy = 1 + (Math.max(.3, L1 / L0) - 1) * kk, sx = 1 - .12 * kk;
   return [r[0], `<g transform="translate(${P.x.toFixed(1)},${P.y.toFixed(1)}) rotate(${(deg + base).toFixed(2)}) scale(${sx.toFixed(3)},${sy.toFixed(3)}) rotate(${(-base).toFixed(2)}) translate(${(-P.x).toFixed(1)},${(-P.y).toFixed(1)})">${r[1]}</g>`]; };
 // soldado abatido tendido en los adoquines, ojos en X, sin casco (el casco va al lado)
-const muerto = (fn, x, z, dx, dz, hx, hz) => { const r = Pj(fn, x, z, 'ko', { L: { d: [-230, -300], hand: 'open' }, R: { d: [230, -330], hand: 'open' } }, { hat: null }, { life: false, parcial: true });
+const muerto = (fn, x, z, dx, dz, hx, hz) => { { const a = W.proj(V3(x, 0, z)), b = W.proj(V3(x + dx * 1.7, 0, z + dz * 1.7)), off = p => !p.ok || p.x < -500 || p.x > 1580 || p.y < -400 || p.y > 2400;
+    if (off(a) && off(b)) { if (hx !== undefined) groundHelmet(hx, hz, 1, hz * 3); return [V3(x, 0, z), '']; } }   /* fuera de cuadro o detrás de la cámara: no se dibuja (sus filtros gigantes tumbaban Chromium) */
+  const r = Pj(fn, x, z, 'ko', { L: { d: [-230, -300], hand: 'open' }, R: { d: [230, -330], hand: 'open' } }, { hat: null }, { life: false, parcial: true });
   if (hx !== undefined) groundHelmet(hx, hz, 1, hz * 3); return layPj(r, V3(x, 0, z), 1, dx, dz); };
 // polvo del ladrillo (no círculos con borde): manchas blandas que se abren y suben
 const dustB = (x, y, r, k, seed = 1, col = '216,196,168') => { if (k <= 0 || k >= 1) return ''; r = Math.min(r, 420); const gid = 'dsg' + col.replace(/,/g, '_'); let o = `<defs><radialGradient id="${gid}"><stop offset="0" stop-color="rgb(${col})" stop-opacity="1"/><stop offset=".55" stop-color="rgb(${col})" stop-opacity=".7"/><stop offset="1" stop-color="rgb(${col})" stop-opacity="0"/></radialGradient></defs>`;   /* 05-12: degradado en vez de feGaussianBlur (el desenfoque de muchas nubes tumbaba Chromium: «Target crashed») */

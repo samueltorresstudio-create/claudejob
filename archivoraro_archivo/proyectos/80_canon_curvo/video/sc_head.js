@@ -47,7 +47,7 @@ function cowLife(T, seed, o = {}) { const still = o.still; const per = 3 + (seed
   return Object.assign({ chew: still ? 0 : Math.sin(T * 5.2 + seed) * .9, tail: still ? 0 : Math.sin(T * 1.4 + seed * 2) * 16 + Math.sin(T * 3.1 + seed) * 5, earL: still ? 0 : Math.sin(T * .9 + seed) * 7 + (ph < .25 ? 14 : 0),
     earR: still ? 0 : Math.sin(T * 1.1 + seed * 3) * 7, breath: (Math.sin(T * 1.6 + seed) + 1) / 2, blink: (T + seed * .7) % 3.7 < .14 ? 1 : 0, screen: T * 1.4 + seed }, o); }
 // personaje en el 3D: pies en F, altura del dibujo h; op: { o: opciones del modelo, life: {seed, words|talk, walk, look, gest}, cow: {…}, flip, op }
-function pj(fn, F, face, h = 1.75, op = {}) { const a = W.proj(F), b = W.proj(V3(F.x, F.y + h, F.z)); if (!a.ok || a.d < .4) return [F, ''];
+function pj(fn, F, face, h = 1.75, op = {}) { const a = W.proj(F), b = W.proj(V3(F.x, F.y + h, F.z)); if (!a.ok || a.d < .4 || Math.abs(a.y - b.y) > 7000) return [F, ''];
   const s = (a.y - b.y) / (1700 + PJ_LEGX), i = PJN++, T = window.__T || 0;
   if (op.crowd) { const hw = 470 * s, inside = Math.min(a.x - hw, 1080 - a.x - hw); if (inside < 0) { op.op = Math.max(0, 1 + inside / 140); if (op.op <= 0) return [F, '']; } }
   if (!(op.crowd && op.op < 1)) (window.__PJ = window.__PJ || []).push({ fn, face, x: a.x, y: a.y, h: (a.y - b.y) * (fn === 'vaca2d' ? .78 / 1.12 : 1), pt: !!(op.o && (op.o.hold || op.o.slap)), d: a.d });
