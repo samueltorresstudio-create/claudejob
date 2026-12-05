@@ -2,10 +2,18 @@
 // cejas gruesas en bloque, ojos de párpado con media pupila, sombrero 3D sombreado. Requiere tendero2d.js (TD_BODY, TD_CROWN, TD_BRIM).
 const TK = '#0e0c10';   // 01-12-2026: contorno negro (el usuario, referencia del cañón curvo)
 // contorno exterior de la silueta: más grueso abajo a la derecha, borde suave (como la referencia)
+// CONTORNO SEGÚN EL PLANO (el usuario, 05-12-2026, ref. de los piratas): el grosor es casi constante EN PANTALLA, así que en primer plano
+// se ve finísimo y en plano general más gordo; con poca luz casi desaparece. window.OLK = factor que aplica pj() (1 = como antes).
+const OLK = () => window.OLK ?? 1;
+function olFix(svg, f, col) {   // escala el grosor de todos los trazos de contorno (color TK) y, si se pide, los aclara (escenas oscuras)
+  if (f === 1 && !col) return svg;
+  return svg.replace(/<[^<>]*stroke="#0e0c10"[^<>]*>/g, tag => { tag = tag.replace(/stroke-width="([\d.]+)"/, (m, w) => `stroke-width="${Math.max(1.2, +w * f).toFixed(1)}"`); return col ? tag.replace('stroke="#0e0c10"', `stroke="${col}"`) : tag; });
+}
 function pjOutline(id, svg) {
+  const k = OLK();
   return `<defs><filter id="${id}OL" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d1"/><feOffset in="d1" dx="3" dy="5" result="o1"/>
-    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d2"/><feMerge result="m"><feMergeNode in="o1"/><feMergeNode in="d2"/></feMerge>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="${(10 * k).toFixed(1)}" result="d1"/><feOffset in="d1" dx="${(3 * k).toFixed(1)}" dy="${(5 * k).toFixed(1)}" result="o1"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="${(7 * k).toFixed(1)}" result="d2"/><feMerge result="m"><feMergeNode in="o1"/><feMergeNode in="d2"/></feMerge>
     <feComponentTransfer in="m" result="mk"><feFuncA type="linear" slope="3"/></feComponentTransfer>
     <feFlood flood-color="#050507"/><feComposite in2="mk" operator="in" result="ol"/><feGaussianBlur in="ol" stdDeviation=".9" result="olb"/>
     <feMerge><feMergeNode in="olb"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#${id}OL)">${svg}</g>`;

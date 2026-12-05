@@ -118,3 +118,12 @@ Grabación de pantalla a 2×: 40,4 s de archivo son unos 80 s reales. **Todos lo
 8. **Impactos de cómic:** grietas radiales, astillas, humo dibujado con contorno y chispas en estrella.
 9. **Ángulos variados:** contrapicado para la amenaza, cenital para el gag, macro para el objeto clave. Al menos un plano «raro» cada 10 s.
 10. **Final con remate visual y bucle:** la última palabra engancha con la primera, y un premio o gag sin palabras cierra.
+
+## 8. Contorno según el plano y la luz (el usuario, 05-12-2026)
+- **El grosor del contorno es casi constante EN PANTALLA:** unos 6 px (a 1080 de ancho) en la cabeza. En primer plano se ve finísimo, casi nada; en plano general, más gordo. El nuestro antes crecía con el personaje (rotulador gordo en los primeros planos).
+- **Con poca luz el contorno casi desaparece:** más fino y de un color oscuro de la escena (violeta o marrón), y manda la luz de borde. A pleno sol es negro y se ve bien.
+- **En el motor (80, `pjt.js` + `sc_head.js`):**
+  - `window.OL_PX = 6` activa el contorno de grosor constante en pantalla. El factor es `OL_PX / (20·s)`, limitado entre 0,22 y 1,6, y se aplica a todos los trazos de color `TK` y a la silueta (`pjOutline`).
+  - `window.OL_MOOD = { bodega: [.55, '#3a2c5a'], … }` lo hace más fino y lo aclara en los ambientes oscuros.
+  - Sin `OL_PX`, todo queda como antes.
+  - Prueba: `proyectos/pirata_boceto/hoja_contorno.html`.

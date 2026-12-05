@@ -67,7 +67,9 @@ function pj(fn, F, face, h = 1.75, op = {}) { const a = W.proj(F), b = W.proj(V3
       y += -(o.legX ?? (window.PJ_LEG ?? 380)) + BOBx; const SQ = o.squash || 0; x = 595 + (x - 595) * (1 + SQ * .6); y = 2100 + (y - 2100) * (1 - SQ) - (o.jump || 0); const q = scr(F, h, mir(x), y, false); return [Math.round(q.x), Math.round(q.y)]; }) : null;
     const hw = (isCow ? (o.q34 ? 640 : 470) : 330) * s, hy = Math.round(hc.y - (o.jump || 0) * hc.s), hr = Math.round((isCow ? 330 : 375) * hc.s);
     (window.__PJ2 = window.__PJ2 || []).push({ fn, head: [Math.round(hc.x), hy, hr], hands, handsX, crowd: !!op.crowd, bg: !!op.bg, parcial: !!op.parcial, d: +a.d.toFixed(2), box: [Math.round(a.x - hw), hy - hr, Math.round(a.x + hw), Math.round(a.y)] }); }
-  const svg = window[fn](o), fl = op.flip ? 'translate(1190,0) scale(-1,1)' : '';
+  // contorno con grosor casi constante en pantalla (≈ OL_PX px el contorno de la cabeza, que mide 20 unidades) y más tenue en las escenas oscuras
+  const olM = (window.OL_MOOD || {})[MOOD] || [1, null], olf = window.OL_PX ? Math.min(1.6, Math.max(.22, window.OL_PX / (20 * s))) * olM[0] : 1;
+  window.OLK = olf; const svg = olFix(window[fn](o), olf, olM[1]), fl = op.flip ? 'translate(1190,0) scale(-1,1)' : ''; window.OLK = 1;
   const [rc, rs, ra, bc, ba] = RIM[MOOD] || RIM.establo, k = 1 / s, dx = (rs * 11 * k * .9).toFixed(1), dy = (-6 * k * .9).toFixed(1);
   return [F, `<defs><filter id="rf${CUR}${i}" x="${o.q34 ? -75 : -15}%" y="-15%" width="${o.q34 ? 250 : 130}%" height="130%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" type="matrix" values="${TINT[MOOD] || TINT.establo}" result="t"/>
     <feOffset in="SourceAlpha" dx="${dx}" dy="${dy}" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="e1"/><feGaussianBlur in="e1" stdDeviation="${(1.8 * k).toFixed(1)}" result="b1"/><feFlood flood-color="${rc}" flood-opacity="${ra}"/><feComposite in2="b1" operator="in" result="r1"/><feComposite in="r1" in2="SourceAlpha" operator="in" result="r2"/>
