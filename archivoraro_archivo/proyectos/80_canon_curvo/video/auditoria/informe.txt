@@ -32,5 +32,6 @@ OK      p31  2.5 s, 1 planos
 OK      p32  2.3 s, 1 planos
 OK      p33  1.9 s, 1 planos
 OK      p34  3.3 s, 2 planos
+AVISO   p34  plano 47 (t 83.80): fondo liso en el 100 % de la mitad de arriba (pared sin detalles)
 
 Auditoría automática limpia. Ahora toca la revisión a ojo (primera_vez.md §5).
