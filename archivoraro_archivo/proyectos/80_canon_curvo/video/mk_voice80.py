@@ -3,7 +3,7 @@
 import json
 W = json.load(open('voz80_words.json'))
 CUTS = [0, 7, 12, 21, 30, 41, 47, 56, 60, 73, 82, 94, 103, 112, 121, 125, 131, 142, 151, 158, 170, 176, 182, 189, 196, 206, 209, 215, 225, 236, 241, 249, 253, 259]
-TOTAL, TAIL = 84.0, .55
+TOTAL, TAIL = json.load(open('tmap80.json'))['total'] if __import__('os').path.exists('tmap80.json') else 84.0, .55
 starts = [0.0] + [round(W[i][0] - .08, 2) for i in CUTS[1:]]
 S, B = [], []
 for k, i0 in enumerate(CUTS):

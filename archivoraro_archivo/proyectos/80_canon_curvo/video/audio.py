@@ -27,6 +27,14 @@ def W(sc, word, nth=0):
 S = {b['sc']: b['start'] for b in reversed(m.beats)}
 E = {b['sc']: b['start'] + b['d'] for b in m.beats}
 
+# v3 (05-12): la voz va acortada (acortar80.py). Los planos conservan su tiempo «largo» (tabla TMAP), así que cada efecto
+# escrito en tiempo largo del plano se pasa al tiempo nuevo con la tabla inversa: A('p04', .86) = segundo real del vídeo
+TMAP = json.loads(re.search(r'window\.TMAP=(\{.*\});?', open(os.path.join(HERE, 'tmap80.js'), encoding='utf8').read(), re.S).group(1))
+def A(sc, x):
+    M = TMAP.get(sc)
+    if not M: return S[sc] + x
+    v = np.array(M['v']); return S[sc] + float(np.interp(x, v, np.arange(len(v)) * M['dt']))
+
 # ---------------- música ----------------
 def pluck(f, d=.35):
     n = int(d * SR); p = max(2, int(SR / f)); buf = rng.uniform(-1, 1, p); out = np.zeros(n)
@@ -97,7 +105,7 @@ music(S['p16'], S['p20'], 1.0)                      # el ametrallador tan tranqu
 music(S['p20'], S['p25'], .65, mel=False)
 music(S['p25'], S['p29'], 1.0, drum=False)          # la explicación de la manguera: ligera
 music(S['p29'], S['p33'], .55, mel=False)
-music(S['p34'] + .6, CUT, .9)
+music(A('p34', .6), CUT, .9)
 
 # ambiente: viento de ciudad en ruinas y tiros lejanos
 for a, b in [(0, S['p25']), (S['p29'], CUT)]:
@@ -107,63 +115,65 @@ for k in range(10):
     if tt < S['p25']: crack(tt, .03, rng.uniform(-.6, .6))
 
 H = lambda name: [float(x) for x in re.findall(r'\[([\d.]+),', re.search(r'const ' + name + r' = \[(.*?)\];', open(os.path.join(HERE, 'sc80.js'), encoding='utf8').read()).group(1))]
-# p01: el fusil cae en sus manos y lo dobla
-whoosh(.0, .06, .45); clank(.5, .14); creak(.9, 1.5, .09)
-for k in range(3): m.add(m.hit(160, 90, .12, .08), 1.1 + k * .45, .05)   # esfuerzo
-creak(S['p02'] + .1, .4, .04)
+# p01: lo lanza al aire, lo coge, sube la rodilla y lo dobla a empujones (cara de esfuerzo)
+whoosh(A('p01', .2), .07, .5); clank(A('p01', .76), .15)
+for a, b in [[1.22, 1.56], [1.68, 1.98], [2.06, 2.34]]:
+    m.add(m.hit(150, 85, .14, .1), A('p01', a), .07); creak(A('p01', a + .03), A('p01', b) - A('p01', a), .1)   # gruñido y crujido del metal
+creak(A('p02', .1), .4, .04)
 # p03: entra el sargento y lo agarra del cuello
-steps(S['p03'], S['p03'] + .6, .2, .05); m.add(m.noise(.15, 300, 3000, .005, .1), S['p03'] + .72, .1); whoosh(S['p03'] + .6, .04, .2)
+steps(S['p03'], A('p03', .6), .2, .05); m.add(m.noise(.15, 300, 3000, .005, .1), A('p03', .72), .1); whoosh(A('p03', .6), .04, .2)
 # p04: ráfagas en el muro
-for th in H('H04'): crack(S['p04'] + th - .02, .12); brick(S['p04'] + th, .16)
-burst(S['p04'] + .05, S['p04'] + 2.0, .05, 9)
+for th in H('H04'): crack(A('p04', th - .02), .12); brick(A('p04', th), .16)
+burst(A('p04', .84), A('p04', 2.2), .06, 10)
+for b in (1.5, 1.72, 1.95): crack(A('p04', b), .16); brick(A('p04', b + .02), .2)
 # p07: el espejo encaja con un clic
-whoosh(S['p07'] + .2, .03, .3); click(S['p07'] + .7, .14)
+whoosh(A('p07', .2), .03, .3); click(A('p07', .7), .14)
 # p09: los que se asoman: tiro, casco que salta, caída
 for th in (.85, 2.15):
-    crack(S['p09'] + th, .3, .3); ping(S['p09'] + th + .01, .08); clank(S['p09'] + th + .35, .07); thud(S['p09'] + th + .42, .2)
-steps(S['p09'], S['p09'] + .8, .22, .035)
+    crack(A('p09', th), .3, .3); ping(A('p09', th + .01), .08); clank(A('p09', th + .35), .07); thud(A('p09', th + .42), .2)
+steps(S['p09'], A('p09', .8), .22, .035)
 # p10: siguen mordiendo el muro
-for th in H('H10'): crack(S['p10'] + th - .02, .1); brick(S['p10'] + th, .13)
+for th in H('H10'): crack(A('p10', th - .02), .1); brick(A('p10', th), .13)
 # p12–p13: la pared se deshace ladrillo a ladrillo
-for th in H('H12'): crack(S['p12'] + th - .02, .12); brick(S['p12'] + th, .16)
-for th in H('H13'): crack(S['p13'] + th - .02, .12); brick(S['p13'] + th, .18)
-crack(S['p13'] + 2.36, .28); thud(S['p13'] + 2.36 + .42, .22)
+for th in H('H12'): crack(A('p12', th - .02), .12); brick(A('p12', th), .16)
+for th in H('H13'): crack(A('p13', th - .02), .12); brick(A('p13', th), .18)
+crack(A('p13', 2.36), .28); thud(A('p13', 2.36 + .42), .22)
 # p14–p15: van agachados pegados al muro
-steps(S['p14'] + .5, E['p15'], .18, .03); scrape(S['p14'] + .5, E['p15'], .012)
+steps(A('p14', .5), E['p15'], .18, .03); scrape(A('p14', .5), E['p15'], .012)
 # p16: la cámara vuela calle abajo
 whoosh(S['p16'] - .05, .09, .7)
 # p17: ráfagas sin soltar el café
-burst(S['p17'] + .15, S['p17'] + .95, .1, 11, .3); burst(S['p17'] + 2.6, S['p17'] + 3.3, .1, 11, .3); slurp(S['p17'] + 1.1, .05)
+burst(A('p17', .15), A('p17', .95), .1, 11, .3); burst(A('p17', 2.6), A('p17', 3.3), .1, 11, .3); slurp(A('p17', 1.1), .05)
 # p19: asoma un casco en un palo
-whoosh(E['p19'] - .75, .03, .3)
+whoosh(A('p19', TMAP['p19']['Do'] - .75), .03, .3)
 # p20: el sargento sube el casco en el palo
-scrape(S['p20'] + .2, S['p20'] + 1.8, .015)
+scrape(A('p20', .2), A('p20', 1.8), .015)
 # p21: le dan al casco
-tP = S['p21'] + .76; crack(tP - .01, .3); ping(tP, .16); clank(tP + .05, .08)
+tP = A('p21', .76); crack(tP - .01, .3); ping(tP, .16); clank(tP + .05, .08)
 # p22: el casco humea por los dos agujeros
-hiss(S['p22'], E['p22'], .01); ding(S['p22'] + .15, .03, 1760)
+hiss(S['p22'], E['p22'], .01); ding(A('p22', .15), .03, 1760)
 # p23–p24: se desliza por la pared
-scrape(S['p23'] + .1, E['p23'] - .1, .03); steps(S['p23'], E['p23'] - .2, .25, .025)
+scrape(A('p23', .1), E['p23'] - .1, .03); steps(S['p23'], E['p23'] - .2, .25, .025)
 # p25: el papel / el tubo
 whoosh(S['p25'] - .05, .06, .5)
 # p26–p27: la manguera
-water(S['p26'] + .1, E['p27'], .03)
+water(A('p26', .1), E['p27'], .03)
 # p28: la bala recorre la curva y sale por la punta
-x = t(1.9); sw = np.sin(2 * np.pi * np.cumsum(500 + 900 * x / 1.9) / SR) * np.clip(x / .05, 0, 1) * np.clip((1.9 - x) / .1, 0, 1)
-m.add(m.band(sw + .3 * rng.uniform(-1, 1, len(x)), 300, 4000), S['p28'] + .35, .035); whoosh(S['p28'] + 2.25, .07, .35)
+d28 = A('p28', 2.25) - A('p28', .35); x = t(d28); sw = np.sin(2 * np.pi * np.cumsum(500 + 900 * x / d28) / SR) * np.clip(x / .05, 0, 1) * np.clip((d28 - x) / .1, 0, 1)
+m.add(m.band(sw + .3 * rng.uniform(-1, 1, len(x)), 300, 4000), A('p28', .35), .035); whoosh(A('p28', 2.25), .07, .35)
 # p29–p30: la punta asoma por la esquina
-scrape(S['p29'] + .3, S['p29'] + 1.6, .015)
+scrape(A('p29', .3), A('p29', 1.6), .015)
 # p31–p32: el reflejo en el espejito
-ding(S['p31'] + .2, .04, 3136); ding(S['p32'] + .2, .025, 2637)
+ding(A('p31', .2), .04, 3136); ding(A('p32', .2), .025, 2637)
 # p33: aprieta el gatillo
-tG = S['p33'] + 1.21; click(tG - .12, .1); crack(tG, .5); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tG + .05, .1)
+tG = A('p33', 1.21); click(tG - .12, .1); crack(tG, .5); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tG + .05, .1)
 # p34: impacto en la cabeza y el sillón vuelca
-ping(S['p34'] + .3, .14); thud(S['p34'] + 1.05, .26); clank(S['p34'] + 1.1, .08); m.add(m.noise(.5, 150, 1500, .01, .4), S['p34'] + 1.08, .08)
+ping(A('p34', .3), .14); thud(A('p34', 1.05), .26); clank(A('p34', 1.1), .08); m.add(m.noise(.5, 150, 1500, .01, .4), A('p34', 1.08), .08)
 
 # ---------------- mezcla con la voz ----------------
 import soundfile as sf, wave
 nw = os.path.join(HERE, 'narration.wav')
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(HERE, 'voz80.mp3'), '-ac', '1', '-ar', str(SR), nw], check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', os.path.join(HERE, 'voz80_corta.wav'), '-ac', '1', '-ar', str(SR), nw], check=True)
 nar, nsr = sf.read(nw); assert nsr == SR
 nar = nar[:m.N] if len(nar) >= m.N else np.pad(nar, (0, m.N - len(nar)))
 k = int(.2 * SR); env = np.convolve(np.abs(nar), np.ones(k) / k, 'same'); env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1)
