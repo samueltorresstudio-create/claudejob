@@ -164,7 +164,7 @@ Grabación de pantalla a 2×: 40,4 s de archivo son unos 80 s reales. **Todos lo
 6. **La cara cambia en el fotograma del golpe de voz** y se mantiene 1–2 s. El secundario puede cambiar tres veces seguidas para hacer de reacción.
 7. **El primer plano se reserva para la emoción fuerte** (decidido, polvo, presión): la cabeza ocupa más de la mitad de la pantalla y las cejas se ven enormes.
 
-**En el motor (las 12 ya existen):** `engine_3d/pj99/caras_ref.js` (copia en `80_canon_curvo/video/`). Cárgalo después de `pjt.js` y `face:` acepta `decidido, contento, chulo, susto, ahogo, deadpan, rabia, silbar, paz, grito, presion, fija`.
+**En el motor (las 12 ya existen; v2 con proporciones de `ref_cebras.md`: rasgos ×1,7, ojos a ⅓ de la cabeza, cejas pegadas, cabeza crema sin violeta de día):** `engine_3d/pj99/caras_ref.js` (copia en `80_canon_curvo/video/`). Cárgalo después de `pjt.js` y `face:` acepta `decidido, contento, chulo, susto, ahogo, deadpan, rabia, silbar, paz, grito, presion, fija`.
 - Respeta `look` (en `fija` manda hacia dónde mira), `blink`, `talk` (abre una «o» o agranda la boca) y `brow` (color de las cejas). `ahogo` lleva polvo gris y grietas; se quitan con `sinPolvo:true`.
 - Funciona con y sin `bigEyes`. Hoja de prueba: `proyectos/pirata_boceto/hoja_caras.html` → `pirata_caras.png`.
 - Uso: el protagonista va en `chulo` por defecto. Cambia la cara justo en el golpe de voz y vuelve a `chulo` después del golpe.
