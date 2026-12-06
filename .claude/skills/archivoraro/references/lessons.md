@@ -268,8 +268,14 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 3. **Sin tramos muertos ni repeticiones** que estiren el chiste: si dos planos cuentan lo mismo, sobra uno.
 4. **Cierre seco** que golpee y conecte rápido con el principio.
 
-## Caras: las del 80 (fusil curvo) mandan (el usuario, 05-12-2026)
-- Probé a copiar las caras de las referencias de @claudeguyo (`caras_ref.js` v1–v3: ojos de punto, cejas de pincel). El usuario: «están muchísimo mejor las expresiones faciales del vídeo del rifle».
-- **Por defecto, usar las caras del 80:** `faceBig` en `pjt.js` (`bigEyes: true`) y sus expresiones (serio, confiado, feliz, risa, sorpresa, platos, enfadado, esfuerzo, preocupado, ko…).
-- `caras_ref.js` se queda solo como opción y no se carga en los vídeos salvo que el usuario lo pida.
-- De las referencias se copian la historia, los planos, la luz, el contorno y el ritmo, **no las caras**.
+## Caras: se copian las de la gorra roja «C» de las referencias (el usuario, 05–06-12-2026)
+- El usuario comparó la «rabia» de la referencia con la nuestra: «esto no se parece a esto». Después dio la orden de copiar EXACTAMENTE las caras del personaje de la gorra «C» → `continuidad_facial.md` (regla absoluta).
+- Fallos de v1–v3: cejas cortas y planas, ojos pequeños, boca de dientes blanca y diminuta, cara sin la luz azul de abajo y simetría de plantilla.
+- **v4 (`caras_ref.js`):**
+  - cejas largas y arqueadas, de pincel;
+  - pupila en D bajo un párpado ancho;
+  - ojo de rabia en almendra;
+  - boca de rabia negra con dientes blancos;
+  - rasgos ×1,3;
+  - azul de cielo abajo (`cieloCara:false` en interiores).
+- **Pendiente:** fichas calcadas con asimetrías.

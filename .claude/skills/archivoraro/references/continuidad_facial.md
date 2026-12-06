@@ -1,0 +1,46 @@
+# Continuidad facial: las caras del personaje de la gorra roja con la «C» (orden del usuario, 06-12-2026)
+
+**Regla absoluta:** todas las caras de nuestros personajes copian EXACTAMENTE las del protagonista de la gorra roja con la «C» de las referencias de @claudeguyo («Why Pirates Carried Cheese», «Why Warships Were Painted Like Zebras»; vídeos a ×2). Fotogramas en `scratchpad/expr/` y `ref2/`. Las referencias escritas están en `ref_piratas_queso.md` §9 y `ref_cebras.md` §1 y §7.
+
+## 1. Tamaños, proporciones y asimetría
+- **Nada de simetría perfecta ni de plantillas geométricas.** Si en la referencia un ojo es más grande, está más alto o más cerrado que el otro, se copia así.
+- **Cejas:** mismo grosor (de pincel, gordas en el centro), curvatura, inclinación y desfase que en la referencia, también cuando se cruzan, se fruncen o las roza o corta el flequillo o el borde de la gorra.
+- **Bocas:** mismo tamaño, forma y sitio.
+  - Rejilla de dientes: caja negra con dientes blancos irregulares en dos filas.
+  - «O»: óvalo negro vertical.
+  - Sonrisas: curva afilada, a menudo ladeada.
+  - Sonrisa abierta: D negra con dientes arriba.
+
+## 2. Ojos cerrados y detalles «raros» sin suavizar
+- Los ojos cerrados se copian con su forma irregular: achatada, desplazada, de distinto largo o mezclada con sombra o pelo. **Nunca** arcos limpios y simétricos de tabla.
+- Se conservan las sombras de la cara: media cara violeta en interiores, mitad baja azul claro de día, contraste. También los pequeños desajustes que hacen la cara viva.
+
+## 3. Pegada al movimiento
+- Cada expresión va unida a la acción del cuerpo en ese plano (golpe, reacción, giro, cambio rápido). Nada de cara congelada sobre un cuerpo rígido.
+- El cambio de cara cae en el fotograma del golpe de voz o de la acción y va acompañado de cabeza o cuerpo (sacudida, inclinación, rebote).
+
+## 4. Catálogo de la gorra «C» (de los fotogramas)
+
+| Expresión | Ojos | Cejas | Boca | Fotograma |
+|---|---|---|---|---|
+| **Decidido** | Cuñas `> <` hechas de 2–3 trazos que convergen, el izquierdo algo más largo | Gruesas, en V fuerte, la interior casi tocando el ojo | Ninguna | piratas t≈2,5 s (f6) |
+| **Contento** | Arcos `^ ^` gruesos y desiguales, el derecho algo más alto | Arcos altos y largos, separados | Sonrisa pequeña afilada, un poco ladeada | piratas f24–25 |
+| **Chulo (por defecto)** | Párpado recto grueso y pupila en D colgando; el ojo derecho más tapado | Arcos largos; una más alta | Media sonrisa ladeada, corta | piratas f40, cebras f47, f89 |
+| **Rabia** | Almendra negra cortada por un párpado inclinado, el de la derecha más estrecho | Gruesas y curvas, cayendo en picado hacia el centro, desiguales | Caja negra redondeada con dos filas de dientes blancos irregulares, tan ancha como la separación de los ojos | piratas f47 (t≈23 s) |
+| **Paz / ojos cerrados** | Dos rayas gruesas inclinadas hacia fuera y hacia abajo, de largo distinto | Arcos relajados | Sonrisa pequeña | piratas f56 |
+| **Silbar** | Párpado y pupila en D | Arcos | «O» negra vertical pequeña | piratas f45 |
+| **Deadpan** | Rayas gruesas un poco curvas; las cejas casi tapadas por el flequillo | — | Raya mínima | piratas f44, cebras f139 |
+| **Ahogo / presión** | `> <` con la cara en sombra y polvo | V gruesa casi junta, rozando el flequillo | Ninguna o raya | piratas f41–42, f83 |
+| **Susto** | Un ojo de gafas grande (círculo blanco y punto) y el otro más pequeño o tapado por el pelo | Altas | «O» | piratas f39 |
+| **Grito** | Puntos | V | Boca negra abierta grande | piratas f62 |
+
+## 5. Cómo se hace en el motor
+- `engine_3d/pj99/caras_ref.js` (v4, trazo de pincel). Ver `lessons.md`.
+- **Pendiente (siguiente paso):** pasar cada expresión a una **ficha calcada del fotograma** con sus asimetrías (posición, tamaño y ángulo de cada rasgo por separado), en vez de generarla con parámetros simétricos.
+- **Antes de usar una cara en un vídeo:** hoja con la referencia arriba y lo nuestro abajo, expresión por expresión.
+
+## 6. En cada plano de un guion o lista de planos
+Para cada plano se indica:
+- la expresión exacta del catálogo;
+- cómo quedan ojos, cejas y boca (asimetrías incluidas);
+- el movimiento de cuerpo y cabeza que la acompaña, y en qué palabra o fotograma cambia.
