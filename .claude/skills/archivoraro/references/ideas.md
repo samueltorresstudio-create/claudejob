@@ -168,3 +168,9 @@ Frases reales, tal cual: «Gambling is illegal in Japan. Yet there's a gambling 
 6. **Final**: o termina justo en la explicación, con frase rotunda, o con **una frase de diálogo que da la vuelta** (la madre). Sin moraleja ni epílogo.
 7. Números exactos y redondos para la imagen: 47 arañazos, 30 segundos, tres estados, cinco pavos.
 8. Visual: primer plano con acción (una bala volando a cámara lenta), caídas cómicas a cámara lenta en la tierra, primerísimos planos de manos y objetos, vista aérea que se abre para mostrar el sitio entero.
+
+## Frase de gancho estilo «fusil curvo / queso / barco cebra / cárcel rosa» (usuario, 06-12-2026)
+Como la referencia: «Dobló el cañón de un fusil nuevecito… hasta que apuntó al suelo.»
+- Empieza **en mitad de la acción absurda**, en pasado y en tercera persona: «Este soldado…», «Este general…», «Este capitán…» o directamente el verbo («Dobló…», «Pintó…»).
+- **Sin fecha, sin país, sin nombre y sin explicar**: solo la imagen ilógica. Puntos suspensivos y un remate que la hace más absurda.
+- La 2.ª frase es **la reacción**: alguien le grita o se ríe y dice por qué es una locura (con el peligro concreto). La explicación llega al final.
