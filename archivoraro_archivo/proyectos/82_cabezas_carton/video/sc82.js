@@ -72,7 +72,7 @@
     // 3 · el sargento llega andando de frente y le arranca la cabeza; grita la frase
     { n: 'sargento', at: () => LT(1).t0 - .1,
       cam: (t, T) => { const a = tw(1, 'nos'); const c = t < a ? path(t, T.t0, a, [[5.6, 1.55, .6], [5.2, 1.5, .5]], [[-1.0, 1.05, 0], [-1.1, 1.1, -0.05]], [42, 40])
-        : path(t, a, T.t1, [[5.2, 1.5, .5], [2.6, 1.6, .05]], [[-1.1, 1.1, -0.05], [-1.2, 1.5, -0.35]], [40, 38], 'out'); return shake(P(c, { mood: 'noche' }), t, tw(1, 'arranca') + .15, .05); },
+        : path(t, a, T.t1, [[5.2, 1.5, .5], [3.4, 1.55, .15]], [[-1.1, 1.1, -0.05], [-1.3, 1.35, -0.1]], [40, 38], 'out'); return shake(P(c, { mood: 'noche' }), t, tw(1, 'arranca') + .15, .05); },
       chars: (t, T) => { const ta = tw(1, 'arranca'), w = u01(t, T.t0, ta - .1), we = E.out(w), x = lerp(-2.4, -1.05, we), wk = w < 1 ? walkF(t * 9.5, 1 - w * .4) : null;
         const grab = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]), rab = (t * 5 | 0) % 2 ? 'k_rabia' : 'k_rabia2';
         const sar = P({ who: 'sar', id: 's', foot: [x, FY, -0.6], face: tk > 0 ? rab : 'k_rabia2', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || {},
@@ -84,7 +84,7 @@
         return held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: false, cap: 0, bags: 0 }), 590, ch.who === 'sar' ? 1130 : 775, HEADH / 1.6, -12 + sh, off); } },
     // 4 · ni levanta la vista; recupera la cabeza sin mirar y suelta la frase
     { n: 'vista', at: () => LT(2).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.3, 1.5, .45], [2.7, 1.45, .38]], [[-1.4, 1.2, .05], [-1.45, 1.22, .08]], [40, 38]), { mood: 'noche' }),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[4.2, 1.5, .25], [3.7, 1.45, .2]], [[-1.4, 1.15, -0.1], [-1.4, 1.18, -0.08]], [42, 40]), { mood: 'noche' }),
       chars: (t, T) => { const tq = tw(2, 'quiere'), take = E.inOut(u01(t, T.t0 + .5, T.t0 + 1.2)), up = E.out(u01(t, tq - .25, tq + .1)), tk = talk(t, [[2, 'quiere']]);
         const tit = P({ who: 'tit', id: 't', foot: [-1.7, FY, 0.5], face: up > .5 ? 'k_decidido2' : 'k_deadpan', talk: tk, blink: blink(t, 1), look: [lerp(0, 16, up), lerp(18, -4, up)] }, life(t, 1),
           { head: [0, lerp(14, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 300, Math.sin(take * Math.PI)), lerp(150, -200, Math.sin(take * Math.PI))], hand: 'open' }, R: { d: [120, 150], hand: 'open' } }   : { L: { d: [-170, -60], hand: 'open', front: 1 }, R: { d: [-170, -60], hand: 'open', front: 1 } } });
@@ -124,7 +124,7 @@
       cam: (t, T) => P(path(t, T.t0, T.t1, [[3.2, 1.45, -0.15], [2.7, 1.45, -0.2]], [[-0.8, 1.35, -0.55], [-0.8, 1.38, -0.55]], [40, 37]), { mood: 'dia' }),
       chars: (t, T) => { const lg = Math.abs(Math.sin(t * 9));
         return [P({ who: 'gor', id: 'g', foot: STEP, face: 'k_contento', talk: talk(t, [[6, null]]), blink: blink(t, 3), look: [12, 0], lean: 3 * lg, head: [0, 2 * lg, -4] }, life(t, 3), { pose: { L: { d: [-60, 300], hand: 'open' }, R: { d: [-260, -260 - 30 * lg], hand: 'open' } } }),
-          P({ who: 'baj', id: 'b', foot: [-2.6, FY, 0.45], face: 'k_contento', talk: .3 + .6 * Math.abs(Math.sin(t * 10)), lean: -4, head: [0, 3 * lg, -6], look: [-10, 0] }, { pose: arms([60, 300], [-60, 300]) })]; } },
+          P({ who: 'baj', id: 'b', foot: [-3.4, FY, 0.05], face: 'k_contento', talk: .3 + .6 * Math.abs(Math.sin(t * 10)), lean: -4, head: [0, 3 * lg, -6], look: [-10, 0] }, { pose: arms([60, 300], [-60, 300]) })]; } },
     // 9 · al otro lado: el francotirador, tranquilo, al pie del árbol (cámara que gira a su alrededor)
     { n: 'sniper', at: () => LT(7).t0 - .1,
       cam: (t, T) => P(path(t, T.t0, tw(7, 'mirar'), [[9.6, 3.6, -38.6], [8.8, 3.3, -39.4], [7.6, 3.1, -40.2]], [[5.6, 3.3, -46], [5.9, 3.0, -46], [6.1, 2.95, -46]], [40, 36]), { mood: 'tarde' }),
@@ -188,14 +188,14 @@
         if (u < 1) o += `<circle cx="${x}" cy="${y}" r="12" fill="#ffd23a" stroke="#1a1210" stroke-width="5"/>`; return o; } },
     // 17 · mete la varilla por los dos agujeros y pone el ojo detrás
     { n: 'varilla', at: () => LT(13).t0 - .1,
-      cam: (t, T) => { const to = tw(13, 'ojo'); return P(path(t, T.t0, T.t1, [[4.6, 1.6, .6], [3.3, 1.55, .3], [2.4, 1.5, .05]], [[-0.5, 1.35, -0.2], [-0.4, 1.3, -0.25], [-0.3, 1.32, -0.3]], [40, 34]), { mood: 'tarde' }); },
+      cam: (t, T) => { const to = tw(13, 'ojo'); return P(path(t, T.t0, T.t1, [[4.8, 1.6, .5], [4.1, 1.55, .25], [3.7, 1.5, .05]], [[-0.4, 1.35, -0.35], [-0.3, 1.33, -0.4], [-0.2, 1.33, -0.45]], [40, 37]), { mood: 'tarde' }); },
       chars: (t, T) => { const to = tw(13, 'ojo'), e = E.inOut(u01(t, to - .3, to + .2));
-        const tit = P({ who: 'tit', id: 't', foot: [-0.2, FY, -0.35], face: e > .5 ? 'k_chulo' : 'k_abiertos2', look: [-30 * e, -10], head: [0, 0, -10 * e], lean: -4 * e, blink: e > .5 ? 0 : blink(t, 1) }, { pose: { L: { d: [-220, -230], hand: 'fist' }, R: { d: [-420, -300], hand: 'fist' } } });
-        return [tit, { svg: head({ id: 'h', face: 'k_chulo', holes: 1, stick: false, cap: 0, bags: 1 }), id: 'hh', foot: [0.05, 1.0, -0.3], pivot: [590, 1130], H: HEADH, rot: -8 }]; },
-      fx: (t, T, cam, C) => { const hd = C[1], [x, y] = pt(cam, hd, 520, 640), [x2, y2] = pt(cam, hd, 640, 860), dx = x - x2, dy = y - y2, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-        const tm = tw(13, 'mete'), ta = tw(13, 'apunta'), r = E.out(u01(t, tm, tm + .8)), ext = E.inOut(u01(t, ta - .1, ta + .9)), a0 = -260 - 500 * (1 - r), a1 = 420 - 500 * (1 - r);
+        const tit = P({ who: 'tit', id: 't', foot: [-0.2, FY, -0.1], face: e > .5 ? 'k_chulo' : 'k_abiertos2', look: [30 * e, -10], head: [0, 0, -10 * e], lean: -4 * e, blink: e > .5 ? 0 : blink(t, 1) }, { pose: { L: { d: [-220, -230], hand: 'fist' }, R: { d: [-420, -300], hand: 'fist' } } });
+        return [tit, { svg: head({ id: 'h', face: 'k_chulo', holes: 1, stick: false, cap: 0, bags: 1 }, -1), id: 'hh', foot: [-0.05, 1.52, -0.55], pivot: [590, 1130], H: HEADH, rot: 52 }]; },
+      fx: (t, T, cam, C) => { const hd = C[1], [x, y] = pt(cam, hd, 660, 640), [x2, y2] = pt(cam, hd, 540, 860), dx = x - x2, dy = y - y2, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        const tm = tw(13, 'mete'), ta = tw(13, 'apunta'), r = E.out(u01(t, tm, tm + .8)), ext = E.inOut(u01(t, ta - .1, ta + .9)), a0 = -330 - 400 * (1 - r), a1 = 150 - 400 * (1 - r);
         let o = `<path d="M${x2 + ux * a0},${y2 + uy * a0} L${x + ux * a1},${y + uy * a1}" stroke="#1a1210" stroke-width="22" stroke-linecap="round"/><path d="M${x2 + ux * a0},${y2 + uy * a0} L${x + ux * a1},${y + uy * a1}" stroke="#b9a07a" stroke-width="10" stroke-linecap="round"/>`;
-        if (ext > 0) o += `<path d="M${x + ux * 440},${y + uy * 440} L${x + ux * (440 + 1100 * ext)},${y + uy * (440 + 1100 * ext)}" stroke="#fff3b0" stroke-width="8" stroke-dasharray="26 22" stroke-linecap="round"/>`;
+        if (ext > 0) o += `<path d="M${x + ux * 170},${y + uy * 170} L${x + ux * (170 + 1100 * ext)},${y + uy * (170 + 1100 * ext)}" stroke="#fff3b0" stroke-width="8" stroke-dasharray="26 22" stroke-linecap="round"/>`;
         return o; } },
     // 18 · por la línea hasta el árbol roto… brilla una mira
     { n: 'pov', at: () => LT(14).t0 - .1,
