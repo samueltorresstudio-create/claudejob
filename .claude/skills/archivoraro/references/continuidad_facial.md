@@ -50,3 +50,11 @@ Para cada plano se indica:
 - Script: `calco/trace.py` (black-hat + umbral dentro de 0,84 r, límites verticales por fotograma para quitar pelo, gorra y rótulos; `heads.json` = círculo de cada cabeza en el fotograma nativo 384×832).
 - Comparación: `proyectos/pirata_boceto/caras_calco_vs_ref.jpg`.
 - Huecos: «decidido» (p6) sin boca (tapada por el botón de play) y «presión» (p83) sin boca (tapada por el rótulo); en p41, p44 y p83 entran puntas del flequillo pegadas a las cejas, como en la referencia.
+
+### Añadidas (06-12-2026): dientes apretados y ojos abiertos
+Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s):
+- **Rabia con dientes apretados** (n338, n348; n360 = la misma de cerca gritando): cejas gruesas en V, una más alta y larga; ojos en almendra negra cortada por párpado inclinado, el de un lado más estrecho; boca = caja negra redondeada con dientes blancos en rejilla (fila arriba y abajo), ancha como la separación de los ojos, a +0,45 r. Cuerpo: carga el queso en el cañón con un golpe seco, el cuerpo echado hacia delante.
+- **Esfuerzo con dientes apretados** (n340, n350): igual boca de rejilla, pero ojos cerrados como rayas rectas (una con cuña `>`), cejas en V apretadas. Cuerpo: empujando o levantando peso.
+- **Ojos abiertos** (n256, n252): dos puntos negros grandes, algo ovalados y de tamaño distinto, sin cejas visibles (tapadas por el flequillo), sonrisa pequeña ladeada. Cuerpo: mira algo con interés, cabeza un poco girada.
+- **Ojos de susto** (n288): un ojo grande de gafas (círculo blanco con borde negro grueso y pupila pequeña) y el otro tapado a medias por el pelo; boca «O» negra alargada; cara en sombra. Cuerpo: le golpea el queso en la cara, cabeza echada hacia atrás.
+- Comparación: `proyectos/pirata_boceto/caras_calco_dientes_ojos.jpg`. Ojo: en el catálogo anterior «rabia» (p47) es en realidad un chulo con cejas en V; la rabia de verdad es la de los dientes.
