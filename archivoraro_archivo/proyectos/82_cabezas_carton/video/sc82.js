@@ -73,9 +73,9 @@
     { n: 'sargento', at: () => LT(1).t0 - .1,
       cam: (t, T) => { const a = tw(1, 'nos'); const c = t < a ? path(t, T.t0, a, [[5.6, 1.55, .6], [5.2, 1.5, .5]], [[-1.0, 1.05, 0], [-1.1, 1.1, -0.05]], [42, 40])
         : path(t, a, T.t1, [[5.2, 1.5, .5], [2.6, 1.6, .05]], [[-1.1, 1.1, -0.05], [-1.2, 1.5, -0.35]], [40, 38], 'out'); return shake(P(c, { mood: 'noche' }), t, tw(1, 'arranca') + .15, .05); },
-      chars: (t, T) => { const ta = tw(1, 'arranca'), w = u01(t, T.t0, ta - .1), we = E.out(w), x = lerp(-3.2, -1.05, we), wk = w < 1 ? walkF(t * 9.5, 1 - w * .4) : null;
+      chars: (t, T) => { const ta = tw(1, 'arranca'), w = u01(t, T.t0, ta - .1), we = E.out(w), x = lerp(-2.4, -1.05, we), wk = w < 1 ? walkF(t * 9.5, 1 - w * .4) : null;
         const grab = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]), rab = (t * 5 | 0) % 2 ? 'k_rabia' : 'k_rabia2';
-        const sar = P({ who: 'sar', id: 's', foot: [x, FY, -0.45], face: tk > 0 ? rab : 'k_rabia2', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || {},
+        const sar = P({ who: 'sar', id: 's', foot: [x, FY, -0.6], face: tk > 0 ? rab : 'k_rabia2', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || {},
           { lean: (wk ? wk.lean : 0) - 5 * grab, rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, 120, grab), lerp(400, -650, grab)], hand: grab > .5 ? 'fist' : 'open' }, R: { d: [-260 * grab, lerp(470, -90, grab)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: [-1.7, FY, 0.5], face: grab > .3 ? 'k_deadpan' : 'k_decidido2', look: [grab > .3 ? 14 : -4, grab > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { pose: grab < .3 ? { L: { d: [-170, -60], hand: 'open', front: 1 }, R: { d: [-170, -60], hand: 'open', front: 1 } } : arms([-120, 150], [120, 150]) });
@@ -89,7 +89,7 @@
         const tit = P({ who: 'tit', id: 't', foot: [-1.7, FY, 0.5], face: up > .5 ? 'k_decidido2' : 'k_deadpan', talk: tk, blink: blink(t, 1), look: [lerp(0, 16, up), lerp(18, -4, up)] }, life(t, 1),
           { head: [0, lerp(14, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 300, Math.sin(take * Math.PI)), lerp(150, -200, Math.sin(take * Math.PI))], hand: 'open' }, R: { d: [120, 150], hand: 'open' } }   : { L: { d: [-170, -60], hand: 'open', front: 1 }, R: { d: [-170, -60], hand: 'open', front: 1 } } });
         const sur = t > tw(2, 'dar') ? 'k_sorpresa2' : 'k_rabia2';
-        const sar = P({ who: 'sar', id: 's', foot: [-1.05, FY, -0.45], face: sur, blink: blink(t, 2), look: [-14, 6] }, life(t, 2), { pose: { L: { d: [lerp(120, -10, take), lerp(-650, 470, take)], hand: 'fist' }, R: { d: [-120, 300], hand: 'open' } } });
+        const sar = P({ who: 'sar', id: 's', foot: [-1.05, FY, -0.6], face: sur, blink: blink(t, 2), look: [-14, 6] }, life(t, 2), { pose: { L: { d: [lerp(120, -10, take), lerp(-650, 470, take)], hand: 'fist' }, R: { d: [-120, 300], hand: 'open' } } });
         const L = [sar, tit]; L.held = take < .5 ? [sar, 'L', 1, [0, 0]] : [tit, 'L', 1, [115, -40]]; return L; },
       fx: (t, T, cam, C) => { const [ch, side, , off] = C.held; return held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: false, cap: 0, bags: 0 }), 590, ch.who === 'sar' ? 1130 : 775, HEADH / 1.6, -12, off); } },
     // 5 · primer plano de la cabeza: gorra, ojeras y cigarro
