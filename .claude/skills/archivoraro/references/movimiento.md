@@ -60,3 +60,33 @@ Conclusión: en la referencia **siempre** se mueve algo, unas 4–5 veces más q
   - los fotogramas casi quietos tienen que ser menos del 15 %.
   - Si no, no se entrega.
 - **Personajes:** el objetivo es el cuerpo en 3D (three.js o Blender) con la cara calcada como textura que gira con la cabeza. Hasta tenerlo, los pjT 2D llevan siempre idle y giro falso a 3/4.
+
+## 4. Velocidad de cámara medida (06-12-2026)
+Medida sobre el fondo y sin el subtítulo, en 11 planos limpios de los piratas, en **tiempo real** (corregido el ×2). Script: `engine_3d/pj99/calco/camshots.py`.
+- **deriva**: cuánto se desplaza la imagen, en % del ancho de pantalla por segundo.
+- **zoom**: cuánto crece la imagen, en % por segundo (negativo = se aleja).
+- **giro**: en grados por segundo.
+
+| Tipo de plano (ejemplo) | Dura | Deriva %/s | Zoom %/s | Giro °/s |
+|---|---|---|---|---|
+| **Tranquilo**: diálogo, primer plano (capitán, paraguas, marinero) | 1,5–1,8 s | **0,5–2** | **+1 a +2,5** | 0–0,5 |
+| **Énfasis**: empuje a la cara (protagonista «watches») | 0,9 s | 5 | **+10** | 3 |
+| **Órbita o alejamiento**: grupo, bandera (marineros con el queso, bandera) | 1,3–2 s | **11** | −11 a +4 | **2–9** |
+| **Acercamiento a un grupo** (tripulación enemiga) | 1 s | 4 | **+27** | 3,5 |
+| **Seguimiento o barrido**: objeto que sale disparado (cañón, queso volando) | 0,7–1 s | **50–80** (picos de 95) | −11 a −20 | 9–10 |
+
+**Nuestro 80** (mismas medidas): deriva de unos 7 %/s, zoom de unos 8 %/s, acercando en el 84 % de los planos, picos de solo 16 %/s y casi sin giro.
+
+**Conclusión:** nuestra cámara no es lenta ni rápida. Es **siempre igual**: el mismo empuje medio en todos los planos. La referencia, en cambio, alterna:
+1. Planos de diálogo casi quietos (deriva y zoom de 1–2 %/s; el movimiento lo ponen los personajes).
+2. Empujes fuertes de +10 a +27 %/s en el momento clave.
+3. Órbitas con giro de 2–9 °/s y alejamientos (el 40 % de los planos se aleja o gira, no solo se acerca).
+4. Seguimientos rápidos de 50–95 %/s cuando algo sale disparado, con desenfoque de movimiento.
+
+**Reglas de cámara:**
+- Cada plano lleva uno de esos 4 tipos según lo que pase, nunca el mismo tipo en 3 planos seguidos.
+- **Diálogo**: cámara casi quieta, 1–2 %/s, y que se muevan los personajes.
+- **Momento clave**: empuje de +10 a +25 %/s durante 0,6–1 s.
+- **Grupo o decorado**: órbita de 3–8 °/s o alejamiento.
+- **Objeto que vuela, explosión o golpe**: seguimiento de 50–90 %/s con desenfoque de movimiento.
+- Siempre con aceleración y frenada suaves al empezar y terminar.
