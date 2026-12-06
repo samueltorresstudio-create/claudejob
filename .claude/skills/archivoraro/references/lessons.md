@@ -331,3 +331,4 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Guerra = barro, sin flores ni matas** en tierra de nadie.
 - **Ninguna cara igual más de 2 s**: `vary()` en sc82 alterna cada 1,7 s con una cara parecida (ALT). Las caras de cartón no cambian (están pintadas).
 - Si el guion dice «le pone X», se ve una mano poniéndolo, no X apareciendo solo.
+- **Contraplano**: si el objeto (cabeza) queda más cerca de cámara que el personaje, su mano queda tapada; dibuja el puño delante en el fx.

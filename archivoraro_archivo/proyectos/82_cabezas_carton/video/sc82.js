@@ -113,21 +113,23 @@
     // 5 · primer plano de la cabeza: gorra, ojeras y cigarro
     { n: 'gorra', at: () => LT(3).t0 - .1,
       // plano abierto: el soldado entero le pone la gorra, le pinta las ojeras y le mete el cigarro con SU mano
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.3, 1.28, .44], [3.0, 1.26, .43]], [[-1.32, .9, .27], [-1.34, .9, .28]], [39, 37], 'lin'), { mood: 'noche' }),
-      chars: (t, T) => { const tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), cp = E.back(u01(t, tg - .1, tg + .3)), cg = E.out(u01(t, tc - .2, tc + .2));
-        const tit = P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: t > tc + .5 ? 'k_contento' : 'k_decidido2', lean: -4, look: [-18, 10], blink: blink(t, 1) }, life(t, 1, .6),
-          { pose: { L: { d: [60, 380], hand: 'fist', front: 1 }, R: { d: [-60, 300], hand: 'open' } } });
-        return [tit, { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: cp, bags: E.inOut(u01(t, to - .1, to + .35)), cig: t > tc - .2 ? 1 : 0, cigIn: cg }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, cp, cg }]; },
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[-5.3, 1.2, .1], [-5.0, 1.2, .12]], [[-1.2, 1.05, .2], [-1.22, 1.05, .2]], [42, 40], 'lin'), { mood: 'noche' }),
+      chars: (t, T) => { const tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), cp = E.out(u01(t, tg - .9, tg + .3)), cg = E.out(u01(t, tc - .2, tc + .2));
+        const tit = P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: t > tc + .5 ? 'k_contento' : 'k_decidido2', lean: -4, look: [18, 10], blink: blink(t, 1) }, life(t, 1, .6),
+          { pose: { R: { d: [60, 380], hand: 'fist', front: 1 }, L: { d: [-60, 300], hand: 'open' } } });
+        return [tit, { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: cp, bags: E.inOut(u01(t, to - .1, to + .35)), cig: t > tc - .2 ? 1 : 0, cigIn: cg }, -1), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, cp, cg }]; },
       fx: (t, T, cam, C) => { const ti = C[0], h = C[1], tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), rest = [60, 380];
         const env = (a0, a1, b0, b1) => E.inOut(u01(t, a0, a1)) * (1 - E.inOut(u01(t, b0, b1)));
-        const eCap = env(tg - .6, tg - .15, tg + .35, tg + .7), eBr = env(to - .7, to - .25, to + .35, to + .7), eCg = env(tc - .6, tc - .2, tc + .3, tc + .7);
+        const eCap = (t < tg - .55 ? E.inOut(u01(t, tg - .9, tg - .55)) : 1) * (1 - E.inOut(u01(t, tg + .35, tg + .7))), eBr = env(to - .7, to - .25, to + .35, to + .7), eCg = env(tc - .6, tc - .2, tc + .3, tc + .7);
         let tgt = null, w = 0, o = '';
-        if (eCap > 0) { const [x, y] = pt(cam, h, 600, 420 - (1 - h.cp) * 500); tgt = [x + 10, y + 5]; w = eCap; }
-        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 470 + 130 * Math.sin(t * 9), 915), L = 520 * S, ang = 12 * Math.PI / 180; tgt = [x + L * Math.cos(ang), y + L * Math.sin(ang)]; w = eBr;
+        if (eCap > 0) { const [x, y] = pt(cam, h, 580, 420 - (1 - h.cp) * 500); tgt = [x + 10, y + 5]; w = eCap; }
+        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 710 - 130 * Math.sin(t * 9), 915), L = 520 * S, ang = 168 * Math.PI / 180; tgt = [x + L * Math.cos(ang), y + L * Math.sin(ang)]; w = eBr;
           const ex = x + L * 1.3 * Math.cos(ang), ey = y + L * 1.3 * Math.sin(ang), bw = Math.max(5, 60 * S);
           o = `<g stroke-linecap="round" opacity="${cl(eBr * 3).toFixed(2)}"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${bw * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${bw}"/><path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${bw * 1.2}"/></g>`; }
-        else if (eCg > 0) { const [x, y] = pt(cam, h, 640 + 200 + (1 - h.cg) * 420, 985); tgt = [x + 8, y]; w = eCg; }
-        if (tgt) { const d = reach(cam, ti, 'L', tgt[0], tgt[1]); ti.pose.L.d = [lerp(rest[0], d[0], w), lerp(rest[1], d[1], w)]; }
+        else if (eCg > 0) { const [x, y] = pt(cam, h, 1180 - (640 + 200 + (1 - h.cg) * 420), 985); tgt = [x - 8, y]; w = eCg; }
+        if (tgt) { const d = reach(cam, ti, 'R', tgt[0], tgt[1]); ti.pose.R.d = [lerp(rest[0], d[0], w), lerp(rest[1], d[1], w)]; }
+        // en este contraplano la cabeza de cartón está más cerca que el soldado: el puño se dibuja delante
+        if (tgt && w > .05) { const hh = hand(ti, 'R'), q = pt(cam, ti, hh[0], hh[1]), r = 46 * q[2]; o += `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(1)}" fill="#f2d9c4" stroke="#1a1210" stroke-width="${(9 * q[2] + 3).toFixed(1)}" opacity="${cl(w * 4).toFixed(2)}"/>`; }
         return o; } },
     // 6 · le clava el palo y se guarda la varilla
     { n: 'palo', at: () => LT(4).t0 - .1,
