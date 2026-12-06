@@ -188,5 +188,5 @@ Transcripciones en `archivoraro_archivo/referencias/guiones_ref_dic/`. Son 200�
 9. **Resultado en una acción**: el disparo, el torpedo que pasa de largo, el guardia flaco que gana el pulso.
 10. **«Verás:»** («You see,») + **una comparación de andar por casa**: el cañón es una manguera; atrapar una mosca que hace zigzag; el queso seco es como una piedra. Una o dos frases, no más.
 11. **Remate con escala o giro**: «más de 4.000 barcos pintados… y nadie volvió a llamarlo circo»; la cárcel rosa: «solo funciona 15 minutos; si te pasas, hace lo contrario».
-12. **Bucle**: la última frase se corta a media palabra y es la primera del vídeo («He bent the barrel of a brand-» → «new rifle…»).
+12. **Bucle** en las referencias (la última frase se corta y enlaza con la primera). **El usuario NO lo quiere: la frase del gancho va entera al principio y sin bucle**, como en el 80 y el 82.
 13. **Estilo**: presente narrativo después del gancho, frases cortas, mucho diálogo directo, cifras exactas, cero fechas y cero lecciones de historia. Lo real se queda en el mecanismo; los personajes y las anécdotas son fábula.
