@@ -133,7 +133,7 @@
         return o; } },
     // 6 · le clava el palo y se guarda la varilla
     { n: 'palo', at: () => LT(4).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.9, 1.45, .45], [3.3, 1.4, .38]], [[-1.2, 1.2, .2], [-1.2, 1.25, .2]], [40, 37]), { mood: 'noche' }),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.9, 1.45, .45], [3.4, 1.4, .38]], [[-1.2, 1.2, .5], [-1.2, 1.25, .5]], [42, 40]), { mood: 'noche' }),
       chars: (t, T) => { const tp = tw(4, 'palo'), tv = tw(4, 'varilla'), g = E.back(u01(t, tp - .1, tp + .35)), v = u01(t, tv - .2, tv + .6), pk = E.inOut(u01(t, tv + .5, tv + 1.1));
         const tit = P({ who: 'tit', id: 't', foot: [-1.2, FY, 0.25], face: 'k_decidido2', blink: blink(t, 1), look: [t < tv ? -10 : 10, t < tv ? -12 : 6] }, life(t, 1),
           { pose: { L: { d: [150, lerp(-60, -260, g)], hand: 'fist' }, R: { d: pk > 0 ? [lerp(-60, -200, pk), lerp(-120, -150, pk)] : [lerp(-10, -60, v), lerp(470, -120, E.out(v))], hand: 'fist' } } });
@@ -153,7 +153,7 @@
       fx: (t, T, cam, C) => held(cam, C[0], 'L', head({ id: 'h', face: 'k_chulo', stick: 700, cap: 1, bags: 1, cig: 1 }), 590, 1130 + 700 * .85, HEADH / 1.6, 0, [-40, 0]) },
     // 8 · el gordo: «Oye, titiritero, ¿le ponemos también nombre?»
     { n: 'nombre', at: () => LT(6).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.2, 1.45, -0.15], [2.7, 1.45, -0.2]], [[-0.8, 1.35, -0.55], [-0.8, 1.38, -0.55]], [40, 37]), { mood: 'dia' }),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.2, 1.45, -0.15], [2.8, 1.45, -0.2]], [[-0.8, 1.35, -0.3], [-0.8, 1.38, -0.3]], [42, 39]), { mood: 'dia' }),
       chars: (t, T) => { const lg = Math.abs(Math.sin(t * 9));
         return [P({ who: 'gor', id: 'g', foot: STEP, face: 'k_contento', talk: talk(t, [[6, null]]), blink: blink(t, 3), look: [12, 0], lean: 3 * lg, head: [0, 2 * lg, -4] }, life(t, 3), { pose: { L: { d: [-60, 300], hand: 'open' }, R: { d: [-260, -260 - 30 * lg], hand: 'open' } } }),
           P({ who: 'baj', id: 'b', foot: [-3.4, FY, 0.05], face: 'k_contento', talk: .3 + .6 * Math.abs(Math.sin(t * 10)), lean: -4, head: [0, 3 * lg, -6], look: [-10, 0] }, { pose: arms([60, 300], [-60, 300]) })]; } },
@@ -164,17 +164,23 @@
       fx: (t, T, cam, C) => sniperGun(cam, C[0]) },
     // 10 · por la mira: el borde de la trinchera… y esperar
     { n: 'mira', at: () => tw(7, 'mirar'),
-      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.45, 3.35, -45.7], l: [lerp(.6, -1.0, u), 2.9 + .03 * Math.sin(t * 1.3), lerp(-1.3, -1.2, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
+      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.45, 3.35, -45.7], l: [lerp(.6, -1.0, u), 2.9 + .07 * Math.sin(t * 1.3) + .03 * Math.sin(t * 3.1), lerp(-1.3, -1.2, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
       chars: () => [], fx: () => SCOPE },
     // 11 · enciende el cigarro y levanta la cabeza despacito
     { n: 'levanta', at: () => LT(8).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, tw(8, 'humo'), [[5.2, 1.0, .6], [4.6, 1.05, .55]], [[-0.6, 2.0, -0.9], [-0.6, 2.25, -0.9]], [46, 43]), { mood: 'tarde' }),
+      cam: (t, T) => P(path(t, T.t0, tw(8, 'humo'), [[4.4, 1.15, .45], [4.0, 1.2, .4]], [[-0.6, 1.85, -0.7], [-0.6, 2.15, -0.75]], [44, 41]), { mood: 'tarde' }),
       chars: (t, T) => { const tl = tw(8, 'levanta'), r = E.inOut(u01(t, tl - .1, tw(8, 'humo') + .4));
-        return [P({ who: 'tit', id: 't', foot: [-0.35, .47, -0.72], face: r > 0 ? 'k_esfuerzo2' : 'k_decidido2', look: [-8, -14], blink: blink(t, 1), head: [0, 0, -6] }, life(t, 1, .5),
+        return [P({ who: 'tit', id: 't', foot: [-0.35, .47, -0.3], face: r > 0 ? 'k_esfuerzo2' : 'k_decidido2', look: [-8, -14], blink: blink(t, 1), head: [0, 0, -6] }, life(t, 1, .5),
           { pose: { L: { d: [lerp(-120, -220, r), lerp(-200, -520, r)], hand: 'fist' }, R: { d: [lerp(-40, -120, r), lerp(-160, -480, r)], hand: 'fist' } } }),
           { svg: head({ id: 'h', face: 'k_chulo', cig: 2, smoke: t * .45, stick: 1800, cap: 1, bags: 1 }), id: 'hh', foot: [-0.65, lerp(1.2, 1.6, r), -0.85], pivot: [590, 2930], H: HEADH }]; },
-      fx: (t, T, cam, C) => { const te = tw(8, 'enciende'), a = u01(t, te - .2, te) * (1 - u01(t, te + .7, te + .9)); if (a <= 0) return ''; const [x, y] = pt(cam, C[1], 840, 990);
-        return `<g opacity="${a}"><path d="M${x - 40},${y + 30} L${x + 6},${y - 4}" stroke="#d8b070" stroke-width="9" stroke-linecap="round"/><path d="M${x + 6},${y - 4} c-10,-14 -4,-30 6,-40 c4,14 14,22 6,40z" fill="#ffb02a" stroke="#1a1210" stroke-width="4"/></g>`; } },
+      fx: (t, T, cam, C) => { const te = tw(8, 'enciende'), w = E.inOut(u01(t, te - .6, te - .2)) * (1 - E.inOut(u01(t, te + .6, te + 1.0))); if (w <= 0) return '';
+        const ti = C[0], [x, y, S] = pt(cam, C[1], 840, 990), k = S * 4.5, mx = x + 70 * k, my = y + 30 * k;          // la cerilla en la mano del soldado, la llama en la punta del cigarro
+        const d = reach(cam, ti, 'R', mx + 30 * k, my + 10 * k), rest = ti.pose.R.d; ti.pose.R.d = [lerp(rest[0], d[0], w), lerp(rest[1], d[1], w)];
+        const lit = u01(t, te - .1, te + .1), fl = 1 + .15 * Math.sin(t * 40), g = lit * (1 - u01(t, te + .1, te + .5));
+        return `<g opacity="${cl(w * 3).toFixed(2)}"><circle cx="${x}" cy="${y}" r="${(60 * k * g).toFixed(1)}" fill="#ffd060" opacity="${(.55 * g).toFixed(2)}"/>
+          <path d="M${mx + 30 * k},${my + 10 * k} L${x + 6 * k},${y}" stroke="#1a1210" stroke-width="${(8 * k).toFixed(1)}" stroke-linecap="round"/><path d="M${mx + 30 * k},${my + 10 * k} L${x + 6 * k},${y}" stroke="#e8c890" stroke-width="${(5 * k).toFixed(1)}" stroke-linecap="round"/>
+          <g transform="translate(${x + 4 * k},${y}) scale(${(k * fl).toFixed(3)})"><path d="M0,0 c-14,-16 -6,-36 6,-48 c6,18 18,26 8,48z" fill="#ffb02a" stroke="#1a1210" stroke-width="3"/><path d="M3,-4 c-5,-8 -2,-18 3,-24 c3,9 8,14 3,24z" fill="#fff2b0"/></g>
+          <circle cx="${mx + 30 * k}" cy="${my + 10 * k}" r="${(16 * k).toFixed(1)}" fill="#f2d9c4" stroke="#1a1210" stroke-width="${(3 * k).toFixed(1)}"/></g>`; } },
     // 12 · por la mira: asoma una cabeza con gorra y humo… el francotirador la tiene
     { n: 'mira2', at: () => tw(8, 'humo'),
       cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.45, 3.35, -45.7], l: [lerp(-1.0, -0.62, u), lerp(2.9, 2.55, u), lerp(-1.2, -0.9, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
@@ -197,12 +203,15 @@
     { n: 'sonrie', at: () => LT(10).t0 - .1,
       cam: (t, T) => P(path(t, T.t0, T.t1, [[8.4, 3.3, -40.6], [8.0, 3.2, -41.2]], [[6.4, 3.15, -46], [6.4, 3.1, -46]], [34, 31]), { mood: 'tarde' }),
       chars: (t, T) => [sniper(t, { face: t > tw(10, 'sonrie') - .1 ? 'k_contento' : 'k_chulo', pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120 + (t > tw(10, 'recarga') ? 120 * Math.sin(u01(t, tw(10, 'recarga'), tw(10, 'recarga') + .5) * Math.PI) : 0), -150], hand: 'fist' } } })],
-      fx: (t, T, cam, C) => { const tr = tw(10, 'recarga'); return sniperGun(cam, C[0], 40 * Math.sin(u01(t, tr, tr + .5) * Math.PI)); } },
+      fx: (t, T, cam, C) => { const tr = tw(10, 'recarga'), q = u01(t, tr + .15, tr + .75); let o = sniperGun(cam, C[0], 40 * Math.sin(u01(t, tr, tr + .5) * Math.PI));
+        if (q > 0 && q < 1) { const [x, y, S] = pt(cam, C[0], 600, 740), k = S * 4, cx = x + 260 * k * q, cy = y - 300 * k * q + 520 * k * q * q;   // el casquillo salta del cerrojo
+          o += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${(q * 720).toFixed(0)}) scale(${k.toFixed(3)})"><rect x="-22" y="-8" width="44" height="16" rx="4" fill="#e0b040" stroke="#1a1210" stroke-width="4"/><rect x="-22" y="-8" width="10" height="16" fill="#b08020"/></g>`; }
+        return o; } },
     // 15 · la cabeza en las manos: agujero en la frente… y otro en la nuca
     { n: 'agujeros', at: () => LT(11).t0 - .1,
       cam: (t, T) => { const tf = tw(11, 'frente'); return P(path(t, T.t0, T.t1, [[3.0, 1.3, .3], [2.6, 1.28, .24]], [[-0.7, 1.2, 0.1], [-0.7, 1.2, 0.08]], [40, 38]), { mood: 'tarde' }); },
       chars: (t, T) => { const tn = tw(11, 'nuca'), fl = u01(t, tn - .45, tn - .05), sx = fl < .5 ? 1 - 2 * fl : -(2 * fl - 1);
-        const tit = P({ who: 'tit', id: 't', foot: [-1.1, FY, 0.25], face: 'k_abiertos2', blink: blink(t, 1), look: [-6, 10] }, life(t, 1, .5), { pose: { L: { d: [-190, -80], hand: 'open', front: 1 }, R: { d: [-190, -80], hand: 'open', front: 1 } } });
+        const tit = P({ who: 'tit', id: 't', foot: [-1.1, FY, 0.25], face: 'k_abiertos2', blink: blink(t, 1), look: [-6, 10] }, life(t, 1, .5), { pose: { L: { d: [-190, 60], hand: 'open', front: 1 }, R: { d: [-190, 60], hand: 'open', front: 1 } } });
         const L = [tit]; L.hd = head({ id: 'h', face: 'k_chulo', holes: 1, stick: false, cap: 0, bags: 1, back: fl >= .5 }, Math.max(.02, Math.abs(sx))); return L; },
       fx: (t, T, cam, C) => { let o = held(cam, C[0], 'L', C.hd, 590, 775, HEADH / 1.6 * 1.05, 0, [100, -60]); const tf = tw(11, 'frente'), tn = tw(11, 'nuca');
         const ring = (tt, x, y) => { const a = u01(t, tt, tt + .25) * (1 - u01(t, tt + 1.0, tt + 1.3)); if (a <= 0) return ''; const h = hand(C[0], 'L'), [px, py, S] = pt(cam, C[0], h[0] + 100 + (x - 590) * HEADH / 1.6 * 1.05, h[1] - 60 + (y - 775) * HEADH / 1.6 * 1.05);
@@ -258,7 +267,7 @@
       fx: (t, T, cam, C) => { const lo = E.inOut(u01(t, T.t0, T.t0 + .8)); return gun(cam, C[0], [lerp(640, 520, lo), lerp(760, 1150, lo)], lerp(-4, 70, lo), 1.25) + black(u01(t, G.LINES[15].t1 + .25, G.LINES[15].t1 + .9)); } },
   ];
   // momentos de cada plano (se recalculan cuando cambian las palabras)
-  const ALT = { k_decidido2: 'k_decidido', k_decidido: 'k_decidido2', k_deadpan: 'k_paz', k_paz: 'k_deadpan', k_chulo: 'k_chulo2', k_chulo2: 'k_chulo', k_contento: 'k_abiertos2', k_abiertos2: 'k_abiertos', k_abiertos: 'k_abiertos2',
+  const ALT = { k_decidido2: 'k_decidido', k_decidido: 'k_decidido2', k_deadpan: 'k_paz', k_paz: 'k_deadpan', k_chulo: 'k_chulo2', k_chulo2: 'k_chulo', k_contento: 'k_chulo2', k_abiertos2: 'k_sorpresa2', k_abiertos: 'k_sorpresa',
     k_sorpresa2: 'k_sorpresa', k_sorpresa: 'k_sorpresa2', k_grito: 'k_rabia', k_esfuerzo2: 'k_esfuerzo', k_esfuerzo: 'k_esfuerzo2', k_presion: 'k_esfuerzo' };
   function vary(s) { const f0 = s.chars; s.chars = (t, T) => { const C = f0(t, T); C.forEach((c, i) => { if (!c || !c.who || !c.face || !ALT[c.face]) return; const w = Math.floor((t - T.t0) / 1.7 + i * .5);
       if (w % 2) c.face = ALT[c.face]; }); return C; }; }
