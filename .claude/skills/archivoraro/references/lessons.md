@@ -284,3 +284,8 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - El usuario: «Muy bien, me gustan mucho esta vez» con el boceto `proyectos/pirata_boceto/boceto_5caras.jpg`.
 - A partir de ahora, en todos los personajes pjT se usan las caras calcadas de `caras_calco.js` (`k_*`), no las paramétricas v4. Cada expresión va con su gesto de cuerpo.
 - Nunca la de ojo negro (n288).
+
+## Personajes: usar SIEMPRE los aprobados (dic 2026)
+- No rehacer los personajes desde cero en otro motor (pasó con el queso: se modelaron muñecos 3D nuevos y el usuario se enfadó).
+- Los personajes son los del boceto aprobado: `pjT` + `cuerpos.js` (normal, gordo, flaco, bajito, pera, fortachón) + caras `k_*` de `caras_calco.js` + sombra 0.3.
+- En escenas 3D, el decorado va en three.js y los personajes aprobados se meten tal cual (SVG del motor renderizado y animado por pose), no se sustituyen.
