@@ -289,3 +289,4 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - No rehacer los personajes desde cero en otro motor (pasó con el queso: se modelaron muñecos 3D nuevos y el usuario se enfadó).
 - Los personajes son los del boceto aprobado: `pjT` + `cuerpos.js` (normal, gordo, flaco, bajito, pera, fortachón) + caras `k_*` de `caras_calco.js` + sombra 0.3.
 - En escenas 3D, el decorado va en three.js y los personajes aprobados se meten tal cual (SVG del motor renderizado y animado por pose), no se sustituyen.
+- Prueba `pirata_boceto/pj3d_prueba.jpg` (boceto 2D pasado a 3D con textura de frente) RECHAZADA: «así no es». Los personajes del vídeo de referencia tienen cuerpo cilíndrico estrecho (mitad del ancho de la cabeza), chaleco abierto con camisa, fajín con nudo colgando, pantalón azul hasta la rodilla y luz mate. Copiar la construcción del vídeo, no la del boceto plano. Motor de prueba en `engine_3d/pj3d/` (solo cabeza/cara/IK aprovechables).
