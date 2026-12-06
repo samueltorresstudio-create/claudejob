@@ -1,0 +1,79 @@
+/home/user/claudejob/archivoraro_archivo/proyectos/82_cabezas_carton/blender/trinchera82.py:14: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True; MATS[name] = m; return m
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+13:43:08 | INFO: Starting glTF 2.0 export
+13:43:08 | INFO: Extracting primitive: alambradas
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: amapolas
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: arbol0
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol1
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol2
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol3
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol4
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol5
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: arbol_sniper
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: bandera
+13:43:08 | INFO: Primitives created: 4
+13:43:08 | INFO: Extracting primitive: behind
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: cables
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: campo
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: charcos
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: colinas
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: copas
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: cortina
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: duck
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: dugout
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: enemigo
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: farol
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: farol_luz
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: firestep
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: globos
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: llama
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: loophole
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: matas
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: nomansland
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: postes
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: props
+13:43:08 | INFO: Primitives created: 7
+13:43:08 | INFO: Extracting primitive: pueblo
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: revest
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: sandbags
+13:43:08 | INFO: Primitives created: 2
+13:43:08 | INFO: Extracting primitive: tallos
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Extracting primitive: troncos
+13:43:08 | INFO: Primitives created: 1
+13:43:08 | INFO: Finished glTF 2.0 export in 0.5189530849456787 s
+
+OK
+DONE

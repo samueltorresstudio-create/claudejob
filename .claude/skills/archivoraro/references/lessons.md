@@ -301,3 +301,12 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
   - `k_decidido` **NO TIENE BOCA**: no usarla sola o añadirle boca.
   - `k_sorpresa` en el capitán parece **triste** (cejas caídas por fuera). Para sorpresa, las cejas deben ir altas y arqueadas y la boca en «O» redonda. Hay que hacer una cara de sorpresa nueva y comprobarla de cerca antes de usarla.
 - Antes de entregar una escena de acción, compararla fotograma a fotograma **con la referencia** (poses clave lado a lado), no solo buscar fallos técnicos.
+
+## 82 · Trinchera y bocetos (06-12-2026)
+- Decorado «feo y raro» → estilo de las referencias de trincheras: zigzag, madera naranja con postes redondos, sacos gordos redondos, tarimas, farolillos, tierra con manchas de hierba suaves (colores por vértice, no por cara), amapolas, globos cautivos, pueblo con campanario, humo; toon de 3 tonos + contorno de tinta (casco invertido) + cielo pintado con nubes; ambientes día / atardecer rosa / noche con luna.
+- Personajes gigantes: cámara a 5–7 m y personajes de 1,6 m en una trinchera de 2,2 m (como la referencia).
+- Bigote y gafas van con la cara: se colocan según los ojos y la boca de CADA cara de calco y se desplazan con la mirada (calcoGeom en chars82.js). Con gafas, usar caras con los ojos separados de las cejas (k_chulo), no k_chulo2.
+- Nadie superpuesto ni cortado en el borde: repartir a cada lado de la trinchera (z ±0,5) y a distinta profundidad; un personaje 2D nunca detrás de un objeto 3D (se dibuja encima).
+- Piernas: de pie, sin legIK raro; solo la pose B para agacharse.
+- Francotirador: al pie del árbol, no subido encima. Fusiles dibujados aparte con ángulo explícito a la altura de la cara.
+- Plano de mira: ocultar matas/amapolas/alambre y adelgazar el contorno (con zoom la tinta sale enorme).

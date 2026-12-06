@@ -1,0 +1,223 @@
+# 82 · Las cabezas de cartón — trinchera 1.ª GM en ESTILO DIBUJO ANIMADO (v3).
+# Referencias del usuario (06-12-2026): trinchera en zigzag con madera naranja y postes, sacos redondos, tarimas, farolillos,
+# tierra marrón con manchas de hierba, amapolas, globos cautivos, pueblo con campanario, humo; contorno de tinta y luz de atardecer.
+# Coordenadas three.js: x a lo largo de la trinchera, y arriba, z hacia la cámara. Suelo y=0, terreno G=2.2.
+# BAHÍA PRINCIPAL: x de -16 a 9, centro z=0, parapeto (enemigo) en z=-1, pared de atrás z=+1. Enemigo hacia -z.
+# ÁRBOL ROTO del francotirador en (5, G, -46). Línea enemiga z≈-78.
+import bpy, bmesh, math, random, os
+from mathutils import Matrix, Vector
+OUT = os.path.dirname(os.path.abspath(__file__))
+bpy.ops.wm.read_factory_settings(use_empty=True)
+MATS = {}
+def mat(name):
+    if name in MATS: return MATS[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; MATS[name] = m; return m
+exec(open(os.path.join(OUT, 'obj_base.py')).read())
+random.seed(82)
+G = 2.2; HW = 1.0   # semiancho de la trinchera
+def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
+M = {k: mat(k) for k in ['grass', 'dirt', 'mudwall', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'tree', 'water', 'canvas',
+                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr']}
+def ell(o, c, sc, ry, m, seg=14, rings=8):   # elipsoide girado (sacos)
+    res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
+    o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
+PATH = [(-40, -4), (-27, -4), (-21, 0), (9, 0), (14, 4), (26, 4), (31, 0), (46, 0)]
+SEGS = list(zip(PATH[:-1], PATH[1:]))
+def dseg(x, z):
+    best = 1e9
+    for (a, b) in SEGS:
+        ax, az = a; bx, bz = b; dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz
+        t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / L2)); best = min(best, math.hypot(x - ax - t * dx, z - az - t * dz))
+    return best
+CR = [(-9, -14, 2.6, .8), (12, -20, 3.2, .9), (-3, -27, 2.2, .6), (20, -10, 2.0, .5), (-18, -33, 3.5, 1.0), (9, -36, 2.4, .7), (-26, -13, 2.4, .6), (26, -30, 3, .8), (-12, 9, 2, .5), (6, 11, 1.8, .45)]
+def noise(x, z): return math.sin(x * .41 + 1.3) * math.sin(z * .53 - .7) + .6 * math.sin(x * .97 + z * .61) + .4 * math.sin(x * 1.9 - z * 1.3)
+def hgt(x, z, carve=True):
+    y = G + .16 * math.sin(x * .35 + z * .21) * math.sin(z * .4) + .05 * math.sin(x * 1.3 + z * .9)
+    for (cx, cz, r, d) in CR:
+        q = math.hypot(x - cx, z - cz) / r
+        if q < 1.4: y += -d * max(0, 1 - q * q) ** 1.5 + .3 * d * math.exp(-((q - 1.05) / .18) ** 2)
+    d = dseg(x, z)
+    if d < 2.6: y = G + (y - G) * max(0, (d - 1.25) / 1.35)      # borde llano junto a la trinchera
+    if carve and d < HW + .12: y = 0 if d < HW else G * (d - HW) / .12
+    return y
+def grid(name, x0, x1, z0, z1, n, m, carve):
+    bm = bmesh.new(); vs = []
+    for j in range(m + 1):
+        row = []
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n; z = z0 + (z1 - z0) * j / m; row.append(bm.verts.new((x, hgt(x, z, carve), z)))
+        vs.append(row)
+    for j in range(m):
+        for i in range(n):
+            f = bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1], vs[j + 1][i])); c = f.calc_center_median()
+            dirt = c.y < G - .25 or noise(c.x, c.z) > .35 or any(math.hypot(c.x - a, c.z - b) < r for (a, b, r, _) in CR)
+            f.material_index = 1 if dirt else 0
+    bmesh.ops.transform(bm, matrix=Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))), verts=bm.verts)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(M['grass']); me.materials.append(M['dirt'])
+    for p in me.polygons: p.use_smooth = True
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
+grid('campo', -46, 52, -10, 10, 520, 110, True)
+grid('nomansland', -90, 90, -100, -10, 120, 70, False)
+grid('behind', -90, 90, 10, 50, 120, 30, False)
+w = OB('charcos', 0)
+for (cx, cz, r, d) in CR[:6]: w.cyl((cx, G - d * .62, cz), (cx, G - d * .6, cz), r * .45, M['water'], seg=20)
+w.finish()
+# ---------------- la trinchera a lo largo del camino ----------------
+rv = OB('revest', .03); pst = OB('postes', 0); sb = OB('sandbags', 0, smooth=True); db = OB('duck', .015); fs = OB('firestep', .03)
+for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
+    dx, dz = bx - ax, bz - az; L = math.hypot(dx, dz); ux, uz = dx / L, dz / L; ry = math.atan2(-uz, ux)
+    nx, nz = -uz, ux                       # normal izquierda; el lado del enemigo es el de z negativa
+    if nz > 0: nx, nz = -nx, -nz           # (nx,nz) apunta al enemigo
+    main = (ax, az) == (-21, 0)
+    P = lambda t, off: (ax + ux * t + nx * off, az + uz * t + nz * off)
+    for side in (1, -1):                   # 1 = parapeto, -1 = parados
+        off = side * HW
+        t = .8
+        while t < L - .2:                  # postes redondos
+            x, z = P(t, off - side * .09); pst.cyl((x, -.05, z), (x, G + .14, z), .09, M['post'], seg=12); pst.sph((x, G + .14, z), .09, M['post'], sc=(1, .5, 1), seg=12, rings=6); t += 1.6
+        for k in range(7):                 # tablas anchas
+            y = .17 + k * .3; t = 0
+            while t < L - .05:
+                l = min(3.2, L - t); x, z = P(t + l / 2, off - side * .025)
+                rv.box((x, y + random.uniform(-.015, .015), z), (l - .03, .27, .06), M['plank'], ry=ry, rz=random.uniform(-.012, .012)); t += l
+        rows = 3 if side == 1 else 2       # sacos gordos y redondos
+        for row in range(rows):
+            t = (.31 if row % 2 else 0)
+            while t < L:
+                for dd in ((.27, .62) if (side == 1 and row < 2) else (.27,)):
+                    x, z = P(t, off + side * dd); ell(sb, (x, G + .11 + row * .2, z), (.33, .125, .2), ry + random.uniform(-.06, .06), M['sandbag' if random.random() < .75 else 'sandbag2'])
+                t += .62
+    t = .1                                  # tarimas
+    while t < L - .1:
+        x, z = P(t + .1, 0); db.box((x, .11, z), (.17, .045, .78), M['duck'], ry=ry + math.pi / 2 + random.uniform(-.03, .03)); t += .22
+    for o2 in (-.26, .26):
+        x, z = P(L / 2, o2); db.box((x, .06, z), (L, .06, .09), M['post'], ry=ry)
+    if main:                                # escalón de tiro en la bahía principal
+        x, z = P(L / 2, .78); fs.box((x, .23, z), (L, .46, .42), M['dirt'], ry=ry)
+        t = 0
+        while t < L - .1:
+            x, z = P(t + 1, .78); fs.box((x, .47, z), (1.94, .06, .44), M['duck'], ry=ry); t += 2
+for o in (rv, pst, sb, db, fs): o.finish()
+# matas de hierba y amapolas
+tf = OB('matas', 0); pp = OB('amapolas', 0, smooth=True); stl = OB('tallos', 0)
+def tuft(x, y, z, s=1.):
+    for k in range(5):
+        a = k / 5 * 6.28 + random.uniform(0, 1); L = random.uniform(.16, .3) * s
+        tf.cyl((x, y - .02, z), (x + .07 * s * math.cos(a), y + L, z + .07 * s * math.sin(a)), .035 * s, M['tuft'], seg=5, r1=.002)
+def poppy(x, y, z, s=1.):
+    h = random.uniform(.25, .45) * s; stl.cyl((x, y - .02, z), (x, y + h, z), .012 * s, M['tuft'], seg=4)
+    pp.sph((x, y + h, z), .07 * s, M['poppy'], sc=(1, .55, 1), seg=10, rings=6); pp.sph((x, y + h + .03 * s, z), .022 * s, M['dark'], seg=6, rings=4)
+for i in range(1400):
+    x = random.uniform(-45, 50); z = random.uniform(-45, 25); d = dseg(x, z)
+    if d < 1.7 or any(math.hypot(x - c[0], z - c[1]) < c[2] for c in CR): continue
+    if abs(x - 5) < 2.5 and abs(z + 46) < 2.5: continue
+    if random.random() < .5: tuft(x, hgt(x, z), z, random.uniform(.9, 1.8))
+    elif random.random() < .55: poppy(x, hgt(x, z), z, random.uniform(1, 2.0))
+for i in range(160):                       # matas en los bordes de la bahía
+    x = random.uniform(-20, 8); z = random.choice([-1, 1]) * random.uniform(1.75, 2.3); tuft(x, hgt(x, z), z, random.uniform(.8, 1.3))
+tf.finish(); pp.finish(); stl.finish()
+# aspillera con chapa en el parapeto de la bahía principal
+lp = OB('loophole', .02); lp.box((1.5, G + .4, -1.12), (.46, .3, .08), M['rust']); lp.box((1.5, G + .4, -1.08), (.14, .08, .1), M['dark']); lp.finish()
+# alambre de espino enrollado encima del parapeto (como la referencia del atardecer)
+wr = OB('alambradas', .005)
+for x in range(-20, 9):
+    wr.torus((x + .5, G + .36, -3.1), .38, .012, M['wire'], seg=14, axis='X')
+for x in range(-30, 31, 4):                # postes y alambre en tierra de nadie
+    xx = x + random.uniform(-.3, .3); zz = -6.5; y0 = hgt(xx, zz)
+    wr.cyl((xx, y0 - .2, zz), (xx + random.uniform(-.15, .15), y0 + 1.1, zz), .06, M['post'], seg=8)
+    for dy in (.4, .8): wr.cyl((xx, y0 + dy, zz), (xx + 4, hgt(xx + 4, zz) + dy, zz), .012, M['wire'], seg=5)
+    for k in range(4): wr.torus((xx + .5 + k, y0 + .4, zz - .4), .4, .012, M['wire'], seg=12, axis='X')
+wr.finish()
+# ---------------- refugio, atrezo, farolillos ----------------
+dg = OB('dugout', .03)
+dg.box((-4, .95, 1.02), (1.1, 1.9, .2), M['dark'])
+dg.cyl((-4.62, 0, .93), (-4.62, 1.95, .93), .09, M['post'], seg=12); dg.cyl((-3.38, 0, .93), (-3.38, 1.95, .93), .09, M['post'], seg=12)
+dg.box((-4, 1.98, .93), (1.45, .2, .22), M['post']); dg.finish()
+cv = OB('cortina', .01); cv.box((-4.2, 1.0, .9), (.55, 1.75, .03), M['canvas'], rz=.03); cv.finish()
+pr = OB('props', .03)
+for (x, z, r) in [(-1.6, .55, .2), (-1.0, .62, -.3), (2.8, .6, .1), (-8.5, .6, .4)]:
+    pr.box((x, .3, z), (.62, .34, .34), M['crate'], ry=r); pr.box((x, .48, z), (.64, .04, .36), M['post'], ry=r)
+pr.cyl((-1.6, .5, .55), (-1.6, .52, .55), .16, M['tin'], seg=16)
+pr.cyl((-1.55, .52, .55), (-1.55, .7, .55), .035, M['candle'], seg=12)
+pr.cyl((3.6, 0, .7), (3.6, .36, .7), .17, M['tin'], seg=16, r1=.2)
+pr.cyl((-6.2, 0, .7), (-6.2, .32, .7), .16, M['rust'], seg=16)
+pr.cyl((-6.2, .32, .7), (-6.2, .5, .7), .03, M['post'], seg=8)        # pala en el bidón
+pr.box((-6.2, .62, .7), (.2, .26, .03), M['metal'])
+for x in [5.0, 5.35, 5.7]:
+    pr.cyl((x, .1, .85), (x + .1, 1.35, .95), .03, M['post'], seg=8); pr.cyl((x + .1, 1.35, .95), (x + .12, 1.55, .96), .014, M['metal'], seg=8)
+pr.cyl((-7, 1.4, -1.0), (-7, 2.9, -1.0), .05, M['metal'], seg=10); pr.box((-7, 2.95, -1.0), (.12, .16, .14), M['metal'])
+for x in [-11, 7.2]:
+    for k in range(4): pr.torus((x + k * .14, .35, .72), .3, .018, M['wire'], seg=16, axis='X')
+pr.finish()
+fl = OB('llama', 0, smooth=True); fl.sph((-1.55, .77, .55), .035, M['flame'], sc=(1, 1.8, 1)); fl.finish()
+LANT = [(-2.6, .86), (4.2, .86), (-9.6, .86), (-14.5, -.86)]
+fa = OB('farol', .01); fg = OB('farol_luz', .01)
+for (x, z) in LANT:
+    fa.box((x, 1.86, z), (.18, .04, .18), M['metal']); fa.box((x, 1.6, z), (.18, .04, .18), M['metal'])
+    for sx in (-1, 1):
+        for sz in (-1, 1): fa.cyl((x + sx * .08, 1.6, z + sz * .08), (x + sx * .08, 1.86, z + sz * .08), .012, M['metal'], seg=5)
+    fa.cyl((x, 1.88, z), (x, 1.98, z), .015, M['metal'], seg=5); fg.box((x, 1.73, z), (.13, .2, .13), M['flame'])
+fa.finish(); fg.finish()
+# ---------------- árbol roto del francotirador ----------------
+def dead_tree(name, base, h, br, seed, big=False):
+    random.seed(seed); t = OB(name, .03); x, z = base; y0 = hgt(x, z) - .3; rb = .75 if big else .32
+    t.cyl((x, y0, z), (x + .25, y0 + h * .55, z + .1), rb, M['tree'], seg=14, r1=rb * .72)
+    t.cyl((x + .25, y0 + h * .55, z + .1), (x + .05, y0 + h, z + .15), rb * .72, M['tree'], seg=14, r1=rb * .5)
+    top = (x + .05, y0 + h, z + .15)
+    for k in range(6):
+        a = k / 6 * 6.28; t.cyl(top, (top[0] + rb * .45 * math.cos(a), top[1] + random.uniform(.35, .9), top[2] + rb * .45 * math.sin(a)), rb * .2, M['tree'], seg=6, r1=.02)
+    for k in range(4):
+        a = k / 4 * 6.28 + .4; t.cyl((x, y0 + .4, z), (x + rb * 2 * math.cos(a), y0 + .2, z + rb * 2 * math.sin(a)), rb * .35, M['tree'], seg=8, r1=.05)
+    for (fy, ang, L) in br:
+        p0 = (x + .1, y0 + fy, z + .05); p1 = (p0[0] + L * math.cos(ang), p0[1] + L * .55, p0[2] + L * .35 * math.sin(ang * 1.7))
+        t.cyl(p0, p1, rb * .3, M['tree'], seg=10, r1=rb * .14); t.cyl(p1, (p1[0] + L * .45 * math.cos(ang + .7), p1[1] + L * .4, p1[2]), rb * .14, M['tree'], seg=8, r1=.02)
+    t.finish()
+dead_tree('arbol_sniper', (5, -46), 7.5, [(4.3, 2.6, 2.4), (4.7, .3, 2.6), (5.9, 1.9, 1.8), (3.0, -2.6, 1.5)], 7, big=True)
+for i, (x, z, h) in enumerate([(-14, -30, 3.5), (22, -38, 4), (-30, -55, 5), (32, -60, 5.5), (-36, -20, 3), (18, 14, 3.2)]):
+    dead_tree(f'arbol{i}', (x, z), h, [(h * .6, random.uniform(0, 6), 1.2), (h * .75, random.uniform(0, 6), .9)], 20 + i)
+# ---------------- fondo de cuento: colinas, árboles de copa redonda, pueblo con campanario ----------------
+hl = OB('colinas', 0, smooth=True)
+for i in range(14):
+    x = -130 + i * 20 + random.uniform(-5, 5); hl.sph((x, G - 5, -125 - random.uniform(0, 30)), 1, M['hill' if i % 2 else 'hill2'], sc=(random.uniform(18, 28), random.uniform(9, 15), 14), seg=24, rings=12)
+for i in range(9):
+    x = -110 + i * 28 + random.uniform(-6, 6); hl.sph((x, G - 3, 70 + random.uniform(0, 20)), 1, M['hill2'], sc=(24, random.uniform(8, 12), 14), seg=24, rings=12)
+hl.finish()
+lv = OB('copas', 0, smooth=True); tk = OB('troncos', .02)
+def puffy_tree(x, z, s):
+    y = hgt(x, z, False); tk.cyl((x, y - .3, z), (x, y + 2.2 * s, z), .22 * s, M['tree'], seg=8, r1=.16 * s)
+    for (dx, dy, dz, r) in [(0, 3.0, 0, 1.3), (-.9, 2.5, .2, .95), (.9, 2.6, -.2, 1.0), (.2, 3.7, .3, .9), (-.3, 2.4, .8, .8)]:
+        lv.sph((x + dx * s, y + dy * s, z + dz * s), r * s, M['leaf' if dy > 2.55 else 'leaf2'], seg=14, rings=9)
+for (x, z, s) in [(-40, -92, 2.2), (-22, -95, 1.8), (30, -92, 2.4), (48, -88, 1.9), (-58, -84, 2.0), (66, -95, 2.2), (-10, 30, 1.6), (22, 34, 1.9), (-30, 26, 1.5), (40, 28, 1.7)]:
+    puffy_tree(x, z, s)
+lv.finish(); tk.finish()
+vil = OB('pueblo', .05)
+def house(x, z, w, d, h, ry=0):
+    y = hgt(x, z, False) - .2; vil.box((x, y + h / 2, z), (w, h, d), M['wall'], ry=ry)
+    vs = vil.prism([(-w / 2 - .25, 0), (w / 2 + .25, 0), (0, h * .6)], -d / 2 - .25, d / 2 + .25, M['roof'])
+    bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
+for (x, z, w, d, h, ry) in [(-36, 34, 4, 3, 2.6, .2), (-30, 38, 3.4, 3, 2.2, -.1), (-42, 40, 3.6, 3.2, 2.4, .4), (30, -100, 5, 4, 3.5, .1), (37, -104, 4, 4, 3, -.2), (24, -106, 4.5, 4, 3.2, .3)]:
+    house(x, z, w, d, h, ry)
+cx, cz = -24, 42; y = hgt(cx, cz, False) - .2           # campanario detrás (el pueblo propio)
+vil.box((cx, y + 4, cz), (2.4, 8, 2.4), M['wall']); vil.cyl((cx, y + 8, cz), (cx, y + 11.5, cz), 1.9, M['roof'], seg=4, r1=.02)
+cx, cz = 33, -108; y = hgt(cx, cz, False) - .2          # campanario al fondo (el pueblo enemigo)
+vil.box((cx, y + 5, cz), (3, 10, 3), M['wall']); vil.cyl((cx, y + 10, cz), (cx, y + 14, cz), 2.3, M['roof'], seg=4, r1=.02)
+vil.finish()
+# ---------------- globos cautivos ----------------
+bl = OB('globos', 0, smooth=True); bt = OB('cables', 0)
+for (x, y, z, s) in [(-30, 32, -95, 1.4), (26, 26, -110, 1.1), (-60, 22, 60, 1.0), (55, 30, 50, 1.2)]:
+    ell(bl, (x, y, z), (4.2 * s, 1.5 * s, 1.5 * s), .3, M['balloon'], seg=20, rings=10)
+    for a in (0, 2.1, 4.2): ell(bl, (x - 3.6 * s * math.cos(.3), y + .4 * s * math.cos(a), z + 3.6 * s * math.sin(.3) + .4 * s * math.sin(a)), (.9 * s, .7 * s, .7 * s), .3, M['balloon'], seg=10, rings=6)
+    bt.cyl((x, y - 1.6 * s, z), (x + 2, hgt(x + 2, z, False), z), .04, M['wire'], seg=4)
+bl.finish(); bt.finish()
+# banderita en la trinchera propia (como la referencia)
+fg2 = OB('bandera', .005)
+fg2.cyl((-15.2, G - .1, 1.7), (-15.2, G + 1.6, 1.7), .025, M['post'], seg=6)
+for k, m in enumerate(['flagb', 'flagw', 'flagr']): fg2.box((-15.2 + .12 + k * .2, G + 1.4, 1.7), (.2, .34, .02), M[m])
+fg2.finish()
+# ---------------- línea enemiga al fondo ----------------
+en = OB('enemigo', 0, smooth=True)
+for i in range(150): ell(en, (-45 + i * .6, G + .12 + (i % 3) * .18, -78 + random.uniform(-.2, .2)), (.34, .13, .21), 0, M['sandbag2'], seg=10, rings=6)
+en.finish()
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera82.glb'), export_format='GLB', export_apply=True)
+print('OK')
