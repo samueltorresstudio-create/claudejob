@@ -51,7 +51,7 @@ function pjT(o) {
     const bodyPt = (x, y) => { const yl = y + LEG, dx = x - 595, dy = yl - 2000; return [595 + dx * Math.cos(A) - dy * Math.sin(A) + HX, 2000 + dx * Math.sin(A) + dy * Math.cos(A) - LEG + BOB + HY]; };
     const legs = [[n[0], n[1], n[2], n[3], IK.L || [0, 0], -1], [n[4], n[5], n[6], n[7], IK.R || [0, 0], 1]].map(([hx, hy, fx, fy, d, sd]) => {
       const H = bodyPt(hx, hy), Fp = [fx + d[0], fy + d[1]], seg = Math.hypot(fx - hx, fy - hy) / 2 * 1.02, dd = Math.hypot(Fp[0] - H[0], Fp[1] - H[1]) || 1;
-      const ks = IK.knee === 'L' ? -1 : IK.knee === 'R' ? 1 : sd, ux = (Fp[0] - H[0]) / dd, uy = (Fp[1] - H[1]) / dd, hgt = dd < 2 * seg ? Math.sqrt(seg * seg - dd * dd / 4) : 0;
+      const ks = IK.knee === 'L' ? -1 : IK.knee === 'R' ? 1 : sd, ux = (Fp[0] - H[0]) / dd, uy = (Fp[1] - H[1]) / dd, hgt = (dd < 2 * seg ? Math.sqrt(seg * seg - dd * dd / 4) : 0) * (IK.kneeOut ?? 1);   // kneeOut < 1: rodilla hacia delante (escorzo), no abierta en O
       let px = -uy, py = ux; if (px * ks < 0) { px = -px; py = -py; }
       const mx = (H[0] + Fp[0]) / 2, my = (H[1] + Fp[1]) / 2, kx = mx + px * hgt, ky = my + py * hgt, cx = 2 * kx - mx, cy = 2 * ky - my;
       return { d: `M${H[0].toFixed(1)},${H[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${Fp[0].toFixed(1)},${Fp[1].toFixed(1)}`, F: Fp }; });

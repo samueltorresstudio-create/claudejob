@@ -13,6 +13,7 @@ legIK: { hip:[dx,dy], L:[dx,dy], R:[dx,dy], rotL, rotR, knee:'out'|'L'|'R' }
 ```
 
 - `hip`: mueve la cadera, y con ella el cuerpo. `dy > 0` agacha.
+- `kneeOut`: cuánto se abren las rodillas. **Para agacharse usa `kneeOut:.3`, pies a ±45 y `hip` unos 190 (pose A de `prueba_agachado.png`).** Con la rodilla abierta del todo sale una «O» de rana que el usuario rechazó.
 - `L` y `R`: mueven cada pie respecto a su sitio. `dy < 0` lo levanta.
 - `rotL` y `rotR`: giran cada zapato.
 - `knee`: hacia dónde dobla la rodilla.

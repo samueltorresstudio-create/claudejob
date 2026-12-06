@@ -30,14 +30,14 @@
     if (t < t0) return null;
     if (t < tj) { // ANTICIPACIÓN: baja la cadera (rodillas fuera), brazos atrás y abajo, cabeza baja
       const a = E.inOut(cl((t - t0) / (tj - t0 - .06))), push = cl((t - (tj - .06)) / .06);
-      return { phase: 'anticip', legIK: { hip: [0, lerp(220 * a, -60, push)] }, squash: .12 * a * (1 - push) - .05 * push, head: [0, 30 * a, -6 * a], pose: arms([lerp(-10, 260, a), lerp(470, 200 * (1 - push) - 420 * push, a)]) }; }
+      return { phase: 'anticip', legIK: { hip: [0, lerp(190 * a, -60, push)], L: [-45 * a, 0], R: [45 * a, 0], kneeOut: .3 }, squash: .12 * a * (1 - push) - .05 * push, head: [0, 30 * a, -6 * a], pose: arms([lerp(-10, 260, a), lerp(470, 200 * (1 - push) - 420 * push, a)]) }; }
     if (t < tl) { // EN EL AIRE: se estira al despegar, recoge (bolita) en el pico, se vuelve a estirar para caer
       const u = (t - tj) / (tl - tj), tuck = Math.sin(cl((u - .05) / .85) * Math.PI) ** .8, legs = lerp(0, 1, tuck);
       return { phase: 'air', u, shadow: false, noShadow: true, spin: flip * E.inOut(cl((u - .06) / .86)), legIK: { hip: [0, -40 * (1 - tuck)], L: [55 * legs, -480 * legs], R: [-55 * legs, -480 * legs], rotL: -35 * legs, rotR: 35 * legs },
         squash: -.08 * (1 - tuck) * (u < .25 ? 1 : 0), head: [0, 30 * tuck, -10 * tuck], pose: arms([lerp(240, 130, tuck), lerp(-430, 230, tuck)]) }; }
     const u = t - tl; // ATERRIZAJE: amortigua con las rodillas, rebota un poco y se recupera (con algo de exceso)
     const sink = u < .08 ? u / .08 : Math.exp(-(u - .08) * 5.5) * Math.cos((u - .08) * 11), rec = E.out(cl((u - .1) / .35));
-    return { phase: 'land', legIK: { hip: [0, 230 * sink], L: [-70 * (1 - rec * .6), 0], R: [70 * (1 - rec * .6), 0] }, squash: .14 * Math.max(0, sink), head: [0, 25 * sink + spring(t, tl + .05, -14, 1.6, 4), 0],
+    return { phase: 'land', legIK: { hip: [0, 190 * sink], L: [-45 * (1 - rec * .6), 0], R: [45 * (1 - rec * .6), 0], kneeOut: .3 }, squash: .14 * Math.max(0, sink), head: [0, 25 * sink + spring(t, tl + .05, -14, 1.6, 4), 0],
       pose: arms([lerp(330, 260, rec), lerp(-60, -420, rec)]) };
   }
   // EQUILIBRIO sobre algo que rueda o se mueve: cadera que se desplaza, pies que corrigen (uno se levanta), brazos que compensan, cabeza a la contra con retraso.
