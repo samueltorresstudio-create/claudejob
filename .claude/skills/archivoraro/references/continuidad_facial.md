@@ -44,3 +44,9 @@ Para cada plano se indica:
 - la expresión exacta del catálogo;
 - cómo quedan ojos, cejas y boca (asimetrías incluidas);
 - el movimiento de cuerpo y cabeza que la acompaña, y en qué palabra o fotograma cambia.
+
+## 7. Fichas calcadas (06-12-2026)
+- Calco directo de los fotogramas de la gorra «C» (vídeo de los piratas): `engine_3d/pj99/calco/caras_calco.json`, rasgos en coordenadas de cabeza (centro 590,775; r 375), `fill-rule="evenodd"` (los dientes y brillos son huecos).
+- Script: `calco/trace.py` (black-hat + umbral dentro de 0,84 r, límites verticales por fotograma para quitar pelo, gorra y rótulos; `heads.json` = círculo de cada cabeza en el fotograma nativo 384×832).
+- Comparación: `proyectos/pirata_boceto/caras_calco_vs_ref.jpg`.
+- Huecos: «decidido» (p6) sin boca (tapada por el botón de play) y «presión» (p83) sin boca (tapada por el rótulo); en p41, p44 y p83 entran puntas del flequillo pegadas a las cejas, como en la referencia.
