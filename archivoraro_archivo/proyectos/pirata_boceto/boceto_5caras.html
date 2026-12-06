@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#1d1410;width:2500px;font-family:Inter,sans-serif}#w{display:grid;grid-template-columns:repeat(5,500px)}
+.c{position:relative;height:1500px;background:linear-gradient(#3aa8e0,#9adcf4 640px,#b87436 640px,#8a5226 1000px,#1d1410 1000px)}.c b{position:absolute;left:0;right:0;top:900px;text-align:center;color:#fff;font:800 40px Inter;text-shadow:0 3px 6px #000}.c i{position:absolute;left:0;right:0;top:952px;text-align:center;color:#ffe9b0;font:600 22px Inter;text-shadow:0 2px 4px #000}
+.z{position:absolute;left:0;top:1000px;width:500px;height:500px;border-top:6px solid #1d1410;overflow:hidden;background:#9adcf4;box-shadow:0 4px 10px #0008}</style></head><body><div id="w"></div>
+<script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="pirata2d.js"></script><script src="../80_canon_curvo/video/caras_ref.js"></script><script src="../80_canon_curvo/video/caras_calco.js"></script>
+<script>
+const L=[
+ ['k_rabia','ENFADADO','dientes apretados · puño adelante',{L:{d:[-10,470]},R:{d:[400,60]},body:{lean:-4,sq:.04,head:[0,8,-4]}},[0,0]],
+ ['k_sorpresa','SORPRENDIDO','boca en «O» · manos abiertas, se echa atrás',{L:{d:[230,-120],hand:'open',out:'down'},R:{d:[230,-120],hand:'open',out:'down'},body:{lean:3,sq:-.04,head:[0,-10,3]}},[0,0]],
+ ['k_contento','FELIZ','ojos ^ ^ · saluda dando un saltito',{L:{d:[-10,470]},R:{d:[300,-500],hand:'open'},body:{lean:-2,sq:-.05,head:[0,-8,-5]}},[0,0]],
+ ['k_esfuerzo','ESFUERZO','ojos cerrados y dientes · empuja con todo',{L:{d:[470,-60],hand:'open'},R:{d:[-60,-80],hand:'open',front:1,out:'down'},body:{lean:4,sq:.06,head:[0,14,6]}},[14,0]],
+ ['k_chulo','CHULO','párpado caído · brazos cruzados',{L:{d:[-420,170],front:1,out:'down'},R:{d:[-400,150],front:1,out:'down'},body:{lean:1,head:[0,0,-4]}},[8,0]],
+];
+document.getElementById('w').innerHTML=L.map(([f,t,d,pose,look],i)=>{
+  const base={id:'k'+i};const P=ACT.play(base,[[0,pose]],1);
+  const o=Object.assign({face:f,id:'k'+i,sinParche:true,sinBarba:true,hatDy:-165,look},P);
+  const s=pirata2d(o);
+  return `<div class="c"><svg width="500" height="1000" viewBox="20 -260 1150 2300">${s}</svg><div class="z"><svg width="500" height="500" class="zz">${pirata2d(Object.assign({},o,{id:'z'+i}))}</svg></div><b>${t}</b><i>${d}</i></div>`}).join('');
+document.querySelectorAll('.c').forEach(c=>{const s=c.querySelector(':scope>svg'),h=s.querySelector('[clip-path*="Hc"]'),m=s.getScreenCTM().inverse().multiply(h.getScreenCTM()),p=new DOMPoint(590,775).matrixTransform(m),z=c.querySelector('.zz');z.setAttribute('viewBox',`${p.x-470} ${p.y-520} 940 940`);});
+</script></body></html>
