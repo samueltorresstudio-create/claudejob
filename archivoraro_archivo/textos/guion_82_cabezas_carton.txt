@@ -1,0 +1,38 @@
+82 · LAS CABEZAS DE CARTÓN — guion v1 (06-12-2026)
+Fórmula «parece ilógico, se ríen de él… y funciona» (como el fusil curvo). Gancho en plena acción absurda, sin fecha ni país.
+Base real (IWM; Hesketh-Prichard, escuela de francotiradores británica, 1.ª Guerra Mundial): cabezas de papel maché pintadas por artistas,
+a veces con cigarrillo; el francotirador dispara, la cabeza «cae», y con los agujeros de entrada y salida se calcula desde dónde disparó.
+≈ 240 palabras ≈ 60–65 s con ritmo rápido.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+
+PARA ELEVENLABS:
+Este soldado se pasó la noche pintándole la cara a una cabeza de cartón… y luego le puso un cigarro en la boca.
+[angry] Su sargento se la arranca de las manos: «¡Hay un francotirador ahí fuera que ya se ha llevado a cinco, y tú jugando a las muñecas!»
+Pero él ni se inmuta. Le pega un palo por debajo… y le enciende el cigarro.
+El sargento le recuerda que a todo el que asoma la cabeza por esa trinchera le meten un tiro antes de parpadear.
+Y él solo contesta: «Por eso no voy a asomar la mía».
+Al otro lado, el francotirador lleva horas tumbado, sin moverse, mirando el borde de la trinchera.
+Solo tiene que esperar a que salga una cabeza.
+Así que el soldado levanta despacito la de cartón… con el humo del cigarro subiendo.
+Y ¡pam! La cabeza sale volando hacia atrás. Y el soldado hasta grita, para que se lo crea.
+[whispers] El francotirador sonríe… y recarga.
+Pero el soldado ya está mirando la cabeza. Tiene un agujero delante… y otro detrás.
+Verás: una bala va en línea recta.
+Así que si miras por los dos agujeros, como por el cañón de un fusil… ves justo el sitio desde donde la dispararon.
+Él mete un palito por los agujeros, pone el ojo detrás… y al final de la línea hay un árbol destrozado, a cuatrocientos metros.
+Y entre las ramas… brilla una mira.
+[deadpan] Así que el sargento le pasa el fusil… y el francotirador ya no vuelve a recargar.
+Y lo más loco: en la Primera Guerra Mundial, estas cabezas existieron de verdad.
+
+RESUMEN (5 líneas):
+1. Gancho: un soldado maquilla una cabeza de cartón y le pone un cigarro; el sargento le grita que hay un francotirador.
+2. Él dice que no va a asomar su cabeza; vemos al francotirador esperando cabezas.
+3. Levanta la cabeza de cartón con el cigarro humeando; el francotirador la revienta y el soldado grita para engañarle.
+4. Explicación: la bala va recta; mirando por el agujero de entrada y el de salida se ve de dónde vino.
+5. Línea hasta un árbol a 400 m, brillo de la mira, el sargento dispara. Cierre: existieron de verdad.
+
+REVISIÓN DE LÓGICA:
+- El francotirador no ve que es cartón: está lejos, la cabeza sale despacio, con humo y gorra; al recibir el tiro cae y suena un grito.
+- Entrada delante y salida detrás: la bala atraviesa el cartón; alinear los dos agujeros apunta al tirador (lo que hacían de verdad, con un periscopio o una varilla).
+- Quien dispara al final es el sargento (el que se burlaba): cierre del arco. No se ve sangre ni muerte explícita («ya no vuelve a recargar»).
+- «Cinco» y «cuatrocientos metros» son de la fábula, no datos históricos.
