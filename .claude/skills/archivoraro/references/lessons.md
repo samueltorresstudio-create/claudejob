@@ -279,3 +279,8 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
   - rasgos ×1,3;
   - azul de cielo abajo (`cieloCara:false` en interiores).
 - **Pendiente:** fichas calcadas con asimetrías.
+
+## Caras calcadas: APROBADAS (06-12-2026)
+- El usuario: «Muy bien, me gustan mucho esta vez» con el boceto `proyectos/pirata_boceto/boceto_5caras.jpg`.
+- A partir de ahora, en todos los personajes pjT se usan las caras calcadas de `caras_calco.js` (`k_*`), no las paramétricas v4. Cada expresión va con su gesto de cuerpo.
+- Nunca la de ojo negro (n288).
