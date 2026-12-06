@@ -25,9 +25,12 @@ if sys.argv[1] == 'check':
         print(f, round(d, 2), 's', 'MAL:' if bad else 'OK', bad if bad else '', '| empieza', round(W[0][0], 2) if W else '-', '| acaba', round(W[-1][1], 2) if W else '-')
     sys.exit()
 # join
-pick = [int(x) for x in sys.argv[2].split(',')]; GAP = .32; out = []; sr = 24000; offs = []; t = 0.0
+pick = [int(x) for x in sys.argv[2].split(',')]; GAP = float(os.environ.get('GAP', .32)); TEMPO = os.environ.get('TEMPO'); out = []; sr = 24000; offs = []; t = 0.0
 for i, k in enumerate(pick):
-    a, sr = sf.read(f'{VZ}/b{i}_{k}.wav'); a = a if a.ndim == 1 else a.mean(1)
+    src = f'{VZ}/b{i}_{k}.wav'
+    if TEMPO:
+        tmp = HERE + f'/_t{i}.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', f'atempo={TEMPO}', tmp], check=True); src = tmp
+    a, sr = sf.read(src); a = a if a.ndim == 1 else a.mean(1)
     # recorta silencio de los bordes (umbral suave) dejando 60 ms
     e = np.abs(a) > .01; i0 = max(0, np.argmax(e) - int(.06 * sr)); i1 = min(len(a), len(a) - np.argmax(e[::-1]) + int(.12 * sr)); a = a[i0:i1]
     if i: out.append(np.zeros(int(GAP * sr))); t += GAP

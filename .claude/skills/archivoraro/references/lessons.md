@@ -321,3 +321,9 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Plano subjetivo desde la trinchera: esconder sacos, postes, revestimiento y alambradas (la cámara queda dentro de ellos).
 - **Subtítulos SIEMPRE blancos con borde negro (como en el 80), nunca amarillos** (usuario, 06-12-2026). Una palabra, Inter 900, a 2/3 de la pantalla.
 - **Personaje 2D junto a un objeto 3D alto (árbol, poste)**: el 2D siempre se pinta delante, así que si queda encima del tronco parece pegado o «superpuesto». Ponerlo AL LADO (separación lateral > radio del tronco + medio cuerpo) y elegir cámaras desde las que el tronco quede a un lado, nunca detrás de él. Comprobarlo en TODOS los planos donde sale.
+
+### 82 · Duración, pintar y suelo (06-12-2026)
+- **Duración 61–70 s SIEMPRE** en YouTube. Si la voz sale larga, acelera los bloques (`TEMPO=1.22 GAP=.14 mk82.py join`) antes de renderizar; nunca entregar 84 s.
+- **Lo que dice el guion tiene que pasar en pantalla**: «pintándole la cara» = primer plano del pincel pintando trazo a trazo (`paintFace(face, r)` en chars82.js: ojo, ojo, cejas, boca, con la punta siguiendo el trazo).
+- **Disco lleno = fotogramas negros** (la captura falla y el fondo sale negro). Mira `df` antes de un render largo y borra frames viejos.
+- **Personaje junto a un árbol 3D**: el pie a la altura real del terreno (imprime `hgt()` en Blender) y con detalles alrededor (nido de sacos, matas, amapolas, ramas caídas). Nada de suelo liso vacío en primer plano.

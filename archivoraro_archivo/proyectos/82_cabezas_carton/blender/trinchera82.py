@@ -29,7 +29,7 @@ def dseg(x, z):
         ax, az = a; bx, bz = b; dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz
         t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / L2)); best = min(best, math.hypot(x - ax - t * dx, z - az - t * dz))
     return best
-CR = [(-9, -14, 2.6, .8), (12, -20, 3.2, .9), (-3, -27, 2.2, .6), (20, -10, 2.0, .5), (-18, -33, 3.5, 1.0), (9, -36, 2.4, .7), (-26, -13, 2.4, .6), (26, -30, 3, .8), (-12, 9, 2, .5), (6, 11, 1.8, .45)]
+CR = [(1.2, -42.5, 1.6, .5), (10.5, -43.5, 1.9, .6), (-3.5, -48, 2.2, .6), (-9, -14, 2.6, .8), (12, -20, 3.2, .9), (-3, -27, 2.2, .6), (20, -10, 2.0, .5), (-18, -33, 3.5, 1.0), (9, -36, 2.4, .7), (-26, -13, 2.4, .6), (26, -30, 3, .8), (-12, 9, 2, .5), (6, 11, 1.8, .45)]
 def noise(x, z): return math.sin(x * .41 + 1.3) * math.sin(z * .53 - .7) + .6 * math.sin(x * .97 + z * .61) + .4 * math.sin(x * 1.9 - z * 1.3)
 def hgt(x, z, carve=True):
     y = G + .16 * math.sin(x * .35 + z * .21) * math.sin(z * .4) + .05 * math.sin(x * 1.3 + z * .9)
@@ -58,7 +58,7 @@ def grid(name, x0, x1, z0, z1, n, m, carve):
     for p in me.polygons: p.use_smooth = True
     bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
 grid('campo', -46, 52, -10, 10, 520, 110, True)
-grid('nomansland', -90, 90, -100, -10, 120, 70, False)
+grid('nomansland', -90, 90, -100, -10, 300, 150, False)
 grid('behind', -90, 90, 10, 50, 120, 30, False)
 w = OB('charcos', 0)
 for (cx, cz, r, d) in CR[:6]: w.cyl((cx, G - d * .62, cz), (cx, G - d * .6, cz), r * .45, M['water'], seg=20)
@@ -219,5 +219,62 @@ fg2.finish()
 en = OB('enemigo', 0, smooth=True)
 for i in range(150): ell(en, (-45 + i * .6, G + .12 + (i % 3) * .18, -78 + random.uniform(-.2, .2)), (.34, .13, .21), 0, M['sandbag2'], seg=10, rings=6)
 en.finish()
+
+# ---------------- detalles alrededor del árbol del francotirador y al fondo (v4, 06-12-2026) ----------------
+SX, SZ = 6.55, -46.0
+print('SUELO_SNIPER', round(hgt(SX, SZ), 3), 'BASE_ARBOL', round(hgt(5, -46), 3))
+random.seed(821)
+tf = OB('matas2', 0); pp = OB('amapolas2', 0, smooth=True); stl = OB('tallos2', 0)
+for i in range(900):                         # matas y amapolas alrededor del árbol (sin tocar el tronco ni el sitio del tirador)
+    x = random.uniform(-6, 18); z = random.uniform(-54, -36)
+    if math.hypot(x - 5, z + 46) < 1.3 or math.hypot(x - SX, z - SZ) < .7 or any(math.hypot(x - c[0], z - c[1]) < c[2] * .8 for c in CR): continue
+    if random.random() < .6: tuft(x, hgt(x, z), z, random.uniform(.8, 1.6))
+    else: poppy(x, hgt(x, z), z, random.uniform(.9, 1.7))
+tf.finish(); pp.finish(); stl.finish()
+nd = OB('nido', 0, smooth=True)              # nido de sacos a los lados y detrás del tirador (no delante: la cámara le ve)
+for k in range(9):
+    a = -.2 + k * .33; x = SX + 1.05 * math.cos(a); z = SZ - 1.05 * math.sin(a)
+    for row in range(2 if k % 3 else 3): ell(nd, (x, hgt(x, z) + .1 + row * .19, z), (.3, .12, .19), -a + math.pi / 2, M['sandbag' if (k + row) % 3 else 'sandbag2'])
+nd.finish()
+dt = OB('restos', .02)
+for (x, z, L, a, r) in [(8.6, -44.2, 2.6, .5, .13), (2.6, -44.6, 2.0, -.8, .1), (9.3, -48.6, 1.6, 1.9, .09), (3.4, -49.5, 2.3, 2.6, .12)]:   # ramas caídas
+    y = hgt(x, z) + r * .6; dt.cyl((x - L / 2 * math.cos(a), y, z - L / 2 * math.sin(a)), (x + L / 2 * math.cos(a), y + .05, z + L / 2 * math.sin(a)), r, M['tree'], seg=8, r1=r * .5)
+for (x, z, h, r) in [(12.5, -40.5, .7, .28), (-1.5, -45.0, .5, .32), (14.5, -50.0, 1.1, .3), (0.5, -52.5, .8, .26), (-6, -40, .9, .3), (18, -44, .6, .34)]:   # tocones astillados
+    y = hgt(x, z) - .2; dt.cyl((x, y, z), (x, y + h, z), r, M['tree'], seg=10, r1=r * .8)
+    for k in range(4): a = k * 1.6; dt.cyl((x + r * .6 * math.cos(a), y + h - .05, z + r * .6 * math.sin(a)), (x + r * .5 * math.cos(a), y + h + random.uniform(.15, .35), z + r * .5 * math.sin(a)), r * .25, M['tree'], seg=5, r1=.01)
+for (x, z, ry) in [(9.0, -46.6, .4), (4.0, -42.0, -.3)]:   # cajas de munición
+    dt.box((x, hgt(x, z) + .15, z), (.55, .3, .32), M['crate'], ry=ry)
+# rueda de carro rota y casco tirado
+x, z = 11.8, -47.2; y = hgt(x, z); dt.torus((x, y + .15, z), .55, .06, M['post'], seg=20, axis='X')
+for k in range(5): a = k * 1.25; dt.cyl((x, y + .15, z), (x + .5 * math.cos(a), y + .15 + .05, z + .5 * math.sin(a)), .03, M['post'], seg=5)
+x, z = 3.2, -45.4; dt.sph((x, hgt(x, z) + .05, z), .2, M['metal'], sc=(1, .55, 1.15), seg=12, rings=6)
+dt.finish()
+wr2 = OB('alambradas2', .005)               # alambrada en zigzag delante del árbol, a lo ancho
+for x in range(-14, 26, 3):
+    zz = -41.0 + (1.2 if (x // 3) % 2 else 0); y0 = hgt(x, zz)
+    wr2.cyl((x, y0 - .2, zz), (x + random.uniform(-.2, .2), y0 + .95, zz), .055, M['post'], seg=8)
+    for dy in (.35, .75): wr2.cyl((x, y0 + dy, zz), (x + 3, hgt(x + 3, -41.0 + (0 if (x // 3) % 2 else 1.2)) + dy, -41.0 + (0 if (x // 3) % 2 else 1.2)), .012, M['wire'], seg=5)
+wr2.finish()
+rb = OB('granja', .04)                       # granja en ruinas a media distancia (muros rotos de ladrillo y tejado hundido)
+for (x, z, w, h, ry) in [(-12, -60, 5, 2.6, .2), (-9.6, -62.3, 4, 1.8, 1.77), (-14.4, -62, 3, 1.2, 1.77), (-12.5, -64.2, 4.6, 2.1, .2)]:
+    y = hgt(x, z, False); 
+    for k in range(5):
+        hh = h * random.uniform(.55, 1); rb.box((x + (k - 2) * w / 5 * math.cos(ry), y + hh / 2, z - (k - 2) * w / 5 * math.sin(ry)), (w / 5 - .04, hh, .35), M['wall'], ry=ry)
+y = hgt(-12, -62, False); rb.box((-12, y + 1.3, -62), (4.2, .12, 3.4), M['roof'], ry=.2, rz=.35)
+for k in range(30): x = -12 + random.uniform(-4, 4); z = -62 + random.uniform(-3.5, 3.5); rb.box((x, hgt(x, z, False) + .08, z), (.35, .16, .22), M['wall'], ry=random.uniform(0, 3))
+x, z = 20, -66; y = hgt(x, z, False)        # molino roto
+rb.cyl((x, y - .2, z), (x, y + 6, z), 1.5, M['wall'], seg=12, r1=1.1); rb.cyl((x, y + 6, z), (x, y + 7.4, z), 1.25, M['roof'], seg=12, r1=.05)
+for k in range(3): a = k * 2.1 + .5; rb.box((x + 2.2 * math.cos(a), y + 5.5 + 2.2 * math.sin(a), z + 1.4), (.35, 4.2, .08), M['post'], rz=a - math.pi / 2)
+rb.finish()
+tp = OB('trinchera_extra', .02)              # más vida en la trinchera: abrigos colgados, cubos, letrero, latas, mochilas
+for (x, z) in [(-5.2, .86), (-5.6, .86), (1.0, .86)]:
+    tp.box((x, 1.45, z), (.32, .7, .08), M['canvas']); tp.cyl((x, 1.82, z + .02), (x, 1.86, z + .1), .02, M['metal'], seg=5)
+for (x, z) in [(-3.0, .62), (6.2, .62), (-12.5, .6)]:
+    tp.cyl((x, 0, z), (x, .3, z), .14, M['metal'], seg=14, r1=.17)
+tp.box((-0.5, 1.75, .93), (.9, .32, .04), M['plank']); tp.box((-0.5, 1.75, .91), (.75, .06, .02), M['dark'])
+for (x, z) in [(2.0, .7), (-7.4, .68), (-9.0, .66)]:
+    ell(tp, (x, .28, z), (.25, .2, .17), .3, M['canvas'])
+for k in range(8): x = random.uniform(-14, 8); tp.cyl((x, .12, random.uniform(-.3, .3)), (x, .2, random.uniform(-.3, .3)), .05, M['tin'], seg=8)
+tp.finish()
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera82.glb'), export_format='GLB', export_apply=True)
 print('OK')

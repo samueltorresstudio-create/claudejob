@@ -52,7 +52,7 @@
     <circle cx="540" cy="900" r="440" fill="none" stroke="#000" stroke-width="40" opacity=".35"/>
     <path d="M70,900 H460 M620,900 H1010 M540,430 V820 M540,980 V1370" stroke="#111" stroke-width="7"/><circle cx="540" cy="900" r="6" fill="#c0281c"/>`;
   // puntos fijos del mundo
-  const CRATE = [-1.6, .5, .5], TREE_SCOPE = [6.3, 2.95, -46.0], SNIP = [6.55, 2.25, -46.0];   // al LADO del tronco (r .75 en 5,−46), nunca delante ni encima
+  const CRATE = [-1.6, .5, .5], TREE_SCOPE = [6.3, 2.95, -46.0], SNIP = [6.55, 2.09, -46.0];   // al LADO del tronco (r .75 en 5,−46), nunca delante ni encima
   const sniper = (t, o = {}) => P({ who: 'fra', id: 'fr', foot: SNIP, face: 'k_chulo', look: [-22, 4], head: [-6, 0, 4], legIK: CROUCH, blink: blink(t, 5), pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120, -150], hand: 'fist' } } }, o);
   const sniperGun = (cam, c, kick = 0, ang = 180) => gun(cam, c, [540, 760], ang, 1.3, kick);
 
@@ -63,7 +63,20 @@
       chars: (t, T) => { const st = Math.sin(t * 6.5), u = u01(t, T.t0, T.t1);
         return [P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: 'k_decidido2', lean: -6 + st * 1.5, head: [-4 + st * 2, 8, -8], look: [-16, 8 + st * 2], blink: blink(t, 1),
           pose: { L: { d: [260 + 45 * st, -120 + 50 * Math.sin(t * 3.2)], hand: 'fist', prop: 'pincel', ps: 1.2, pr: -60, front: 1 }, R: { d: [-60, 300], hand: 'open' } } }),
-          { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, paint: .35 + .65 * u }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH }]; } },
+          { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: .12 * u }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH }]; } },
+    // 1b · PRIMER PLANO: el pincel pinta la cara de verdad, trazo a trazo (ojo, ojo, cejas, boca)
+    { n: 'pintaC', at: () => tw(0, 'pintandole'),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[0.05, 1.05, .66], [-0.15, 1.02, .62]], [[-1.6, .84, .5], [-1.6, .85, .5]], [38, 35], 'lin'), { mood: 'noche' }),
+      chars: (t, T) => { const r = .12 + .88 * E.inOut(u01(t, T.t0 + .05, T.t1 - .3));
+        return [{ svg: head({ id: 'hc', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: r }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, rv: r }]; },
+      fx: (t, T, cam, C) => { const h = C[0], tp = paintFace('k_chulo', h.rv, 'x').tip, [x, y, S] = pt(cam, h, tp[0], tp[1] + 12), a = -38 + 6 * Math.sin(t * 7), L = 620;
+        const ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), dx = -sa, dy = ca;   // el mango sale hacia abajo a la derecha
+        const hx = x + dx * L * .55, hy = y + dy * L * .55;
+        return `<g stroke="#1a1210" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M${hx + dx * 60},${hy + dy * 60} L${hx + dx * 900},${hy + dy * 900}" stroke-width="250"/><path d="M${hx + dx * 60},${hy + dy * 60} L${hx + dx * 900},${hy + dy * 900}" stroke="#6b6a3c" stroke-width="226"/>
+          <path d="M${x},${y} L${hx + dx * 200},${hy + dy * 200}" stroke-width="46"/><path d="M${x + dx * 70},${y + dy * 70} L${hx + dx * 200},${hy + dy * 200}" stroke="#a87a4a" stroke-width="32"/>
+          <path d="M${x + dx * 8},${y + dy * 8} L${x + dx * 70},${y + dy * 70}" stroke-width="40"/><path d="M${x + dx * 10},${y + dy * 10} L${x + dx * 68},${y + dy * 68}" stroke="#2a1c18" stroke-width="28"/>
+          <circle cx="${hx}" cy="${hy}" r="78" fill="#f2d9c4" stroke-width="12"/><path d="M${hx - 40},${hy - 30} q30,-20 60,0" fill="none" stroke-width="8"/></g>`; } },
     // 2 · el francotirador en su árbol, de noche: brillo de la mira
     { n: 'arbolN', at: () => tw(0, 'francotirador'),
       cam: (t, T) => P(path(t, T.t0, T.t1, [[9.0, 3.5, -38.5], [8.4, 3.3, -39.6]], [[5.6, 3.2, -46], [5.8, 3.0, -46]], [38, 34]), { mood: 'noche' }),

@@ -55,6 +55,16 @@ const CAST82 = {
 };
 // ---------- LA CABEZA DE CARTÓN (papel maché pintado) ----------
 // face: cara de calco pintada; cig: cigarro (0/1) con brasa; smoke: fase del humo; holes: 0 nada, 1 agujero en la frente; back: vista de la nuca (con su agujero)
+
+// ---------- cara que se va pintando (06-12-2026, vídeo 82): r 0..1, trazo a trazo con barrido; devuelve svg y punta del pincel ----------
+function paintFace(face, r, id) { const S = CARAS_CALCO[face].split(/(?=M)/), info = S.map(q => { const n = q.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; });
+  const my = Math.max(...info.map(o => o.y1)), ord = info.map((o, i) => i).sort((a, b) => { const A = info[a], B = info[b], ma = A.y1 > my - 60, mb = B.y1 > my - 60; if (ma !== mb) return ma ? 1 : -1; const ba = A.y1 < 760, bb = B.y1 < 760; if (ba !== bb) return ba ? 1 : -1; return A.x0 - B.x0; });
+  const n = ord.length, k = Math.min(n - 1, Math.floor(r * n)), f = Math.min(1, r * n - k); let svg = '', tip = null;
+  ord.forEach((i, j) => { const o = info[i]; if (j < k || (j === k && f >= 1)) svg += `<path d="${S[i]}" fill="#2a1c18" fill-rule="evenodd" opacity=".92"/>`;
+    else if (j === k && f > 0) { const x = o.x0 - 10 + (o.x1 - o.x0 + 20) * f; svg += `<clipPath id="${id}pc${j}"><rect x="${o.x0 - 20}" y="${o.y0 - 20}" width="${(x - o.x0 + 20).toFixed(1)}" height="${o.y1 - o.y0 + 40}"/></clipPath><path d="${S[i]}" clip-path="url(#${id}pc${j})" fill="#2a1c18" fill-rule="evenodd" opacity=".92"/>`;
+      tip = [x, (o.y0 + o.y1) / 2 + Math.sin(f * 9) * (o.y1 - o.y0) * .3]; } });
+  if (!tip) { const o = info[ord[Math.min(n - 1, k)]]; tip = r >= 1 ? [o.x1 + 40, o.y1 + 30] : [o.x0, (o.y0 + o.y1) / 2]; }
+  return { svg, tip }; }
 function cabezaCarton(o = {}) { const id = o.id || 'cc', R = 375, sm = o.smoke || 0;
   let s = `<defs><radialGradient id="${id}P" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#f2e2c0"/><stop offset=".6" stop-color="#e0c89c"/><stop offset="1" stop-color="#b89a6c"/></radialGradient>
    <clipPath id="${id}Hc"><circle cx="590" cy="775" r="${R}"/></clipPath></defs>
@@ -63,7 +73,8 @@ function cabezaCarton(o = {}) { const id = o.id || 'cc', R = 375, sm = o.smoke |
    <text x="380" y="1040" font-family="serif" font-size="52" fill="#6a5a44" opacity=".45" transform="rotate(-12,380,1040)">DAILY · 1915</text></g>`;
   if (!o.back) {
     s += `<path d="M430,905 Q505,935 575,905 M615,905 Q690,935 760,905" stroke="#8a7a8a" stroke-width="16" fill="none" opacity="${(.75 * (o.bags ?? 1)).toFixed(2)}" stroke-linecap="round"/>`;   // ojeras pintadas
-    s += `<path d="${CARAS_CALCO[o.face || 'k_chulo']}" fill="#2a1c18" fill-rule="evenodd" opacity="${(.92 * (o.paint ?? 1)).toFixed(2)}"/>`;
+    if (o.reveal != null) s += paintFace(o.face || 'k_chulo', o.reveal, id).svg;
+    else s += `<path d="${CARAS_CALCO[o.face || 'k_chulo']}" fill="#2a1c18" fill-rule="evenodd" opacity="${(.92 * (o.paint ?? 1)).toFixed(2)}"/>`;
     if (o.cig) s += `<g transform="translate(${(640 + (1 - (o.cigIn ?? 1)) * 420).toFixed(1)},985) rotate(12)" opacity="${Math.min(1, (o.cigIn ?? 1) * 4).toFixed(2)}"><rect x="0" y="-11" width="190" height="22" rx="6" fill="#f6f2ea" stroke="${TKc}" stroke-width="6"/><rect x="0" y="-11" width="40" height="22" fill="#d8a860" stroke="${TKc}" stroke-width="6"/>
       <circle cx="190" cy="0" r="${o.cig > 1 ? 15 : 12}" fill="#ff7a28"/><circle cx="192" cy="-2" r="6" fill="#ffe0a0"/></g>`;
     if (o.holes) s += `<g transform="translate(520,640)"><circle r="34" fill="#1a120c"/><circle r="34" fill="none" stroke="#8a6a40" stroke-width="10" stroke-dasharray="10 8"/>${[...Array(8)].map((_, i) => `<path d="M${Math.cos(i * .8) * 34},${Math.sin(i * .8) * 34} l${Math.cos(i * .8) * 30},${Math.sin(i * .8) * 30}" stroke="#a88a5a" stroke-width="8"/>`).join('')}</g>`;
