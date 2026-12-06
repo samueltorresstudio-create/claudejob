@@ -1,3 +1,31 @@
+82 · LAS CABEZAS DE CARTÓN — guion v2 (06-12-2026), rehecho con el análisis de los 4 guiones de referencia
+(gancho del acto absurdo + peligro, burla con chiste, frase misteriosa, «y se pone más raro» con detalles que se pagan al final,
+mote, punto de vista del enemigo, «Verás:» + comparación de casa, remate y BUCLE). ≈ 215 palabras ≈ 60–65 s.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+
+PARA ELEVENLABS (v2):
+…cara a una cabeza de cartón, con un francotirador apuntando a su trinchera.
+[angry] Su sargento se la arranca de las manos: «¿Nos están cazando como a conejos… y tú haciendo marionetas?»
+Pero él ni levanta la vista. Solo dice: «Quiere una cabeza. Pues le vamos a dar una».
+Y se pone más raro. Le pone la gorra de un compañero… le pinta hasta las ojeras… y le mete un cigarro en la boca.
+Le clava un palo por debajo… y se guarda en el bolsillo una varilla larga y muy recta.
+Desde ese día, la trinchera entera le llama «el titiritero».
+«Oye, titiritero, ¿le ponemos también nombre?»
+Mientras, al otro lado, el francotirador está teniendo la guerra más fácil del mundo: solo tiene que mirar el borde de la trinchera… y esperar.
+Así que el titiritero enciende el cigarro y levanta la cabeza despacito, con el humo subiendo.
+¡Pam! La cabeza sale volando hacia atrás… y él grita como si le hubieran dado a él.
+[whispers] El francotirador sonríe… y recarga.
+Pero el titiritero ya tiene la cabeza en las manos: un agujero en la frente… y otro en la nuca.
+Verás: una bala va recta, como un hilo tenso.
+Así que mete la varilla por los dos agujeros, pone el ojo detrás… y la varilla apunta justo al sitio de donde salió.
+Y al final de la línea, entre las ramas de un árbol roto… brilla una mira.
+[deadpan] El sargento le pide el fusil… y el francotirador ya no vuelve a recargar.
+Por eso este soldado se pasó la noche pintándole la
+
+(BUCLE: el vídeo empieza en «…cara a una cabeza de cartón»; la última frase se corta en «pintándole la» y enlaza con el principio.
+La varilla del bolsillo se paga al final. El que se burlaba es quien dispara.)
+
+---------------------------------------------------------------- v1 (descartada) ----------------------------------------------------------------
 82 · LAS CABEZAS DE CARTÓN — guion v1 (06-12-2026)
 Fórmula «parece ilógico, se ríen de él… y funciona» (como el fusil curvo). Gancho en plena acción absurda, sin fecha ni país.
 Base real (IWM; Hesketh-Prichard, escuela de francotiradores británica, 1.ª Guerra Mundial): cabezas de papel maché pintadas por artistas,
