@@ -319,3 +319,5 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Andar HACIA la cámara: sin abrir las piernas a los lados (eso es andar de perfil); cadera que sube y baja, pies que se levantan por turnos, rot ±2° (`walkF`).
 - Objeto en un palo sujeto por un personaje que está DELANTE: el personaje lo tapa si el palo es corto. Palo largo (1800) para que la cabeza asome por encima del casco.
 - Plano subjetivo desde la trinchera: esconder sacos, postes, revestimiento y alambradas (la cámara queda dentro de ellos).
+- **Subtítulos SIEMPRE blancos con borde negro (como en el 80), nunca amarillos** (usuario, 06-12-2026). Una palabra, Inter 900, a 2/3 de la pantalla.
+- **Personaje 2D junto a un objeto 3D alto (árbol, poste)**: el 2D siempre se pinta delante, así que si queda encima del tronco parece pegado o «superpuesto». Ponerlo AL LADO (separación lateral > radio del tronco + medio cuerpo) y elegir cámaras desde las que el tronco quede a un lado, nunca detrás de él. Comprobarlo en TODOS los planos donde sale.

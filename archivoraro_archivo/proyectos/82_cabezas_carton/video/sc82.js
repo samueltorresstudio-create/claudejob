@@ -52,7 +52,7 @@
     <circle cx="540" cy="900" r="440" fill="none" stroke="#000" stroke-width="40" opacity=".35"/>
     <path d="M70,900 H460 M620,900 H1010 M540,430 V820 M540,980 V1370" stroke="#111" stroke-width="7"/><circle cx="540" cy="900" r="6" fill="#c0281c"/>`;
   // puntos fijos del mundo
-  const CRATE = [-1.6, .5, .5], TREE_SCOPE = [5.75, 3.05, -45.45], SNIP = [6.1, 2.25, -45.5];
+  const CRATE = [-1.6, .5, .5], TREE_SCOPE = [6.3, 2.95, -46.0], SNIP = [6.55, 2.25, -46.0];   // al LADO del tronco (r .75 en 5,−46), nunca delante ni encima
   const sniper = (t, o = {}) => P({ who: 'fra', id: 'fr', foot: SNIP, face: 'k_chulo', look: [-22, 4], head: [-6, 0, 4], legIK: CROUCH, blink: blink(t, 5), pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120, -150], hand: 'fist' } } }, o);
   const sniperGun = (cam, c, kick = 0, ang = 180) => gun(cam, c, [540, 760], ang, 1.3, kick);
 
@@ -66,7 +66,7 @@
           { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, paint: .35 + .65 * u }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH }]; } },
     // 2 · el francotirador en su árbol, de noche: brillo de la mira
     { n: 'arbolN', at: () => tw(0, 'francotirador'),
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[10.4, 3.5, -39.6], [9.2, 3.35, -41.0]], [[5.4, 3.3, -45.8], [5.6, 3.1, -45.6]], [38, 34]), { mood: 'noche' }),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[9.0, 3.5, -38.5], [8.4, 3.3, -39.6]], [[5.6, 3.2, -46], [5.8, 3.0, -46]], [38, 34]), { mood: 'noche' }),
       chars: t => [sniper(t)],
       fx: (t, T, cam, C) => { const c = C[0], g = sniperGun(cam, c), q = pt(cam, c, 540 - 230, 715); return g + glint(q[0], q[1], 26 + 10 * Math.sin(t * 9), .55 + .45 * Math.abs(Math.sin(t * 4))); } },
     // 3 · el sargento llega andando de frente y le arranca la cabeza; grita la frase
@@ -127,12 +127,12 @@
           P({ who: 'baj', id: 'b', foot: [-2.6, FY, 0.45], face: 'k_contento', talk: .3 + .6 * Math.abs(Math.sin(t * 10)), lean: -4, head: [0, 3 * lg, -6], look: [-10, 0] }, { pose: arms([60, 300], [-60, 300]) })]; } },
     // 9 · al otro lado: el francotirador, tranquilo, al pie del árbol (cámara que gira a su alrededor)
     { n: 'sniper', at: () => LT(7).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, tw(7, 'mirar'), [[10.6, 3.6, -39.4], [11.0, 3.3, -42.6], [10.4, 3.1, -45.4]], [[5.5, 3.3, -45.8], [5.8, 3.0, -45.6], [5.9, 2.95, -45.5]], [40, 36]), { mood: 'tarde' }),
+      cam: (t, T) => P(path(t, T.t0, tw(7, 'mirar'), [[9.6, 3.6, -38.6], [8.8, 3.3, -39.4], [7.6, 3.1, -40.2]], [[5.6, 3.3, -46], [5.9, 3.0, -46], [6.1, 2.95, -46]], [40, 36]), { mood: 'tarde' }),
       chars: (t, T) => [sniper(t, { face: t > tw(7, 'facil') ? 'k_contento' : 'k_chulo', head: [-6, 0, 4 + 3 * N(t, 9)] })],
       fx: (t, T, cam, C) => sniperGun(cam, C[0]) },
     // 10 · por la mira: el borde de la trinchera… y esperar
     { n: 'mira', at: () => tw(7, 'mirar'),
-      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.0, 3.5, -45.0], l: [lerp(.6, -1.0, u), 2.9 + .03 * Math.sin(t * 1.3), lerp(-1.3, -1.2, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
+      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.45, 3.35, -45.7], l: [lerp(.6, -1.0, u), 2.9 + .03 * Math.sin(t * 1.3), lerp(-1.3, -1.2, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
       chars: () => [], fx: () => SCOPE },
     // 11 · enciende el cigarro y levanta la cabeza despacito
     { n: 'levanta', at: () => LT(8).t0 - .1,
@@ -145,7 +145,7 @@
         return `<g opacity="${a}"><path d="M${x - 40},${y + 30} L${x + 6},${y - 4}" stroke="#d8b070" stroke-width="9" stroke-linecap="round"/><path d="M${x + 6},${y - 4} c-10,-14 -4,-30 6,-40 c4,14 14,22 6,40z" fill="#ffb02a" stroke="#1a1210" stroke-width="4"/></g>`; } },
     // 12 · por la mira: asoma una cabeza con gorra y humo… el francotirador la tiene
     { n: 'mira2', at: () => tw(8, 'humo'),
-      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.0, 3.5, -45.0], l: [lerp(-1.0, -0.62, u), lerp(2.9, 2.55, u), lerp(-1.2, -0.9, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
+      cam: (t, T) => { const u = E.inOut(u01(t, T.t0, T.t1)); return { p: [6.45, 3.35, -45.7], l: [lerp(-1.0, -0.62, u), lerp(2.9, 2.55, u), lerp(-1.2, -0.9, u)], fov: 3.2, mood: 'tarde', hide: ['amapolas', 'tallos', 'matas', 'alambradas'], ink: .00012 }; },
       chars: (t, T) => [{ svg: head({ id: 'h', face: 'k_chulo', cig: 2, smoke: t * .45, stick: 1800, cap: 1, bags: 1 }), id: 'hh', foot: [-0.65, lerp(1.55, 1.62, u01(t, T.t0, T.t1)), -0.85], pivot: [590, 2930], H: HEADH }],
       fx: () => SCOPE },
     // 13 · ¡PAM!: la cabeza sale volando hacia atrás y él grita
@@ -163,7 +163,7 @@
         return o; } },
     // 14 · el francotirador sonríe… y recarga
     { n: 'sonrie', at: () => LT(10).t0 - .1,
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[9.4, 3.3, -41.6], [8.8, 3.25, -42.3]], [[6.0, 3.15, -45.5], [6.0, 3.1, -45.5]], [36, 33]), { mood: 'tarde' }),
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[8.4, 3.3, -40.6], [8.0, 3.2, -41.2]], [[6.4, 3.15, -46], [6.4, 3.1, -46]], [34, 31]), { mood: 'tarde' }),
       chars: (t, T) => [sniper(t, { face: t > tw(10, 'sonrie') - .1 ? 'k_contento' : 'k_chulo', pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120 + (t > tw(10, 'recarga') ? 120 * Math.sin(u01(t, tw(10, 'recarga'), tw(10, 'recarga') + .5) * Math.PI) : 0), -150], hand: 'fist' } } })],
       fx: (t, T, cam, C) => { const tr = tw(10, 'recarga'); return sniperGun(cam, C[0], 40 * Math.sin(u01(t, tr, tr + .5) * Math.PI)); } },
     // 15 · la cabeza en las manos: agujero en la frente… y otro en la nuca
@@ -230,8 +230,9 @@
   const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0) s = x; return s; };
   // subtítulo: la palabra que suena (una sola, grande, centrada)
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
-  const wordSVG = (w, dt, top) => { const s = 1 + .18 * Math.exp(-dt * 18), y = top ? 330 : 1390;
-    return `<g font-family="Inter" font-weight="900" font-size="112" text-anchor="middle" transform="translate(540,${y}) scale(${s.toFixed(3)}) translate(-540,${-y})">
-    <text x="540" y="${y}" fill="#1a1210" stroke="#1a1210" stroke-width="26" stroke-linejoin="round" paint-order="stroke">${w}</text><text x="540" y="${y}" fill="#ffd23a">${w}</text></g>`; };
+  // subtítulo como en el 80: BLANCO con borde negro grueso (nunca amarillo), a 2/3 de la pantalla, pequeño salto al aparecer
+  const wordSVG = (w, dt, top) => { const sc = 1 + .15 * Math.exp(-dt * 18), y = top ? 330 : 1330;
+    return `<g font-family="Inter" font-weight="900" font-size="96" text-anchor="middle" transform="translate(540,${y}) scale(${sc.toFixed(3)}) translate(-540,${-y})">
+    <text x="540" y="${y}" fill="#111" stroke="#111" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${w}</text><text x="540" y="${y}" fill="#ffffff">${w}</text></g>`; };
   G.SC82 = { SH, build, shotAt, word, wordSVG, tw, hand, CAMOF: t => { const s = shotAt(t); return s.cam(t, s); } };
 })(window);
