@@ -310,3 +310,12 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Piernas: de pie, sin legIK raro; solo la pose B para agacharse.
 - Francotirador: al pie del árbol, no subido encima. Fusiles dibujados aparte con ángulo explícito a la altura de la cara.
 - Plano de mira: ocultar matas/amapolas/alambre y adelgazar el contorno (con zoom la tinta sale enorme).
+
+## 82 · Animación (06-12-2026)
+- **Mano real de los pjT**: NO calcular la mano con ARMS_MIL/sx/sy (salía 350 px más abajo). Medirla con una sonda: un `ACT.PROP` invisible en la mano con d=[0,0], `getCTM()` del elemento, y luego mano = sonda + (L: −d.x, R: +d.x; d.y). Así lo que se sujeta (cabeza, varilla) queda EN la mano (`sc82.js` → `probe()/hand()`).
+- La mano L con d.x POSITIVO va hacia FUERA (izquierda de pantalla); R con d.x positivo, también hacia fuera (derecha). Para sujetar algo delante del pecho: L y R con d.x ≈ −170 y `front:1`.
+- `CARAS_CALCO` es `const`, no `window.CARAS_CALCO`: comprobar con `typeof`. Por esto `calcoGeom` no encontraba las caras y gafas/bigote usaban posiciones por defecto.
+- Parpadeo y labial en caras de calco: variantes numéricas del trazo (boca = subtrayecto más grande entre los más bajos, se estira desde su borde de arriba; ojos = subtrayectos sin otro debajo, se aplastan; las cejas no se tocan).
+- Andar HACIA la cámara: sin abrir las piernas a los lados (eso es andar de perfil); cadera que sube y baja, pies que se levantan por turnos, rot ±2° (`walkF`).
+- Objeto en un palo sujeto por un personaje que está DELANTE: el personaje lo tapa si el palo es corto. Palo largo (1800) para que la cabeza asome por encima del casco.
+- Plano subjetivo desde la trinchera: esconder sacos, postes, revestimiento y alambradas (la cámara queda dentro de ellos).
