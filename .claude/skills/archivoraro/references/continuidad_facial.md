@@ -63,3 +63,11 @@ Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s
 - `engine_3d/pj99/caras_calco.js` (cargar después de `caras_ref.js`): `face:'k_rabia'`, `k_rabia2`, `k_grito`, `k_esfuerzo`, `k_esfuerzo2`, `k_abiertos`, `k_abiertos2`, `k_decidido`, `k_contento`, `k_chulo`, `k_chulo2`, `k_chuloV`, `k_ahogo`, `k_sorpresa`, `k_silbar`, `k_paz`, `k_presion`, `k_deadpan`. Opciones `calcoDy`, `calcoK`, `cieloCara:false`. Sin n288.
 - `k_sorpresa` va sin las puntas del flequillo (el personaje no las lleva).
 - Boceto aprobado de prueba: `proyectos/pirata_boceto/boceto_5caras.html` (enfadado = k_rabia + puño adelante; sorprendido = k_sorpresa + manos abiertas y echado atrás; feliz = k_contento + saluda; esfuerzo = k_esfuerzo + empuja inclinado; chulo = k_chulo + brazos cruzados). Pose con `ACT.play(o,[[0,pose]],1)`; `lean` en grados alrededor de los pies: ±4 como mucho o la cabeza se va del plano.
+
+## 8. Cuerpos distintos (el usuario, 06-12-2026: «los cuerpos tienen que variar, no tienen que ser de la misma forma»)
+- En la referencia cada personaje tiene su silueta: protagonista rectangular estrecho, capitán en pera, cocinero bola, marineros bajitos en huevo, marinero grande en caja. Las piernas también cambian de largo.
+- Motor: `engine_3d/pj99/cuerpos.js` → `cuerpo(tipo, {ropa})` con tipos `normal`, `gordo`, `flaco`, `bajito`, `pera`, `fuerte` y ropa `chaleco`, `rayas`, `delantal`, `capitan`, `cinturon`, `tirantes`. Se pasa a `soldier(o, Object.assign({id, top: PALETA, hat, bald:true}, cuerpo(...)))`.
+- En cuerpos bajos, acortar los brazos que cuelgan (escalar la `d` de la pose por `sy·1,15`) o la mano llega al suelo.
+- Sin sombrero hay que poner `bald:true`, si no sale una banda oscura en la frente.
+- En un reparto no se repite complexión entre dos personajes de la misma escena.
+- Boceto: `proyectos/pirata_boceto/boceto_cuerpos.html`.
