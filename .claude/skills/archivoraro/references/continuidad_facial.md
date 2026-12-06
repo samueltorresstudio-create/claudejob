@@ -71,3 +71,10 @@ Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s
 - Sin sombrero hay que poner `bald:true`, si no sale una banda oscura en la frente.
 - En un reparto no se repite complexión entre dos personajes de la misma escena.
 - Boceto: `proyectos/pirata_boceto/boceto_cuerpos.html`.
+
+## 9. Intensidad de las sombras (06-12-2026, el usuario: «revisa la intensidad de las sombras»)
+- La referencia tiene sombras **suaves**: cabeza crema casi lisa, azul de cielo solo en el tercio de abajo y flojo; cuerpo de color casi plano, sin mancha negra bajo la cabeza.
+- Nuestro pjT tenía la sombra de cuerpo (viñeta negra .55 + elipse bajo la cabeza .85) y el anillo marrón de la cabeza (.35) demasiado fuertes.
+- Ahora `pjt.js` acepta `sombraK` (o `window.PJ_SOMBRA`): 1 = como antes; **0,3 = estilo referencia (usar por defecto en lo nuevo)**, con piel crema `['#fdf6e8','#f8eedb','#efe0c6','#dcc8a8']`.
+- El azul de cielo de `caras_calco.js` empieza al 56 % de la cabeza y llega solo a 0,8 de opacidad.
+- Comparación: `proyectos/pirata_boceto/sombras_antes_ahora.jpg`.

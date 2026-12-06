@@ -3,6 +3,7 @@
 .t{position:absolute;top:1105px;width:500px;text-align:center;color:#fff;font:800 38px Inter;text-shadow:0 3px 6px #000}.t i{display:block;font:600 22px Inter;color:#ffe9b0}</style></head><body><div id="w"></div>
 <script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="pirata2d.js"></script><script src="../80_canon_curvo/video/caras_ref.js"></script><script src="../80_canon_curvo/video/caras_calco.js"></script><script src="../80_canon_curvo/video/cuerpos.js"></script>
 <script>
+const SOMBRA=+(new URLSearchParams(location.search).get('s')??.3);
 const ROJO=['#e8303a','#c81e2a','#96141e','#5a0a10','#ff7a70','#ffb0a0'], AZUL=['#4a7ad8','#3060b8','#1e3e88','#0e1e4a','#8ab0ff','#c4d8ff'], CREMA=['#f2ece0','#e2d8c6','#c8baa2','#8a7a62','#ffffff','#ffffff'],
  VERDE=['#4aa85a','#36904a','#246a34','#0e3a18','#8ad89a','#c4f0cc'], NAVY3=['#3a4c7e','#2c3a64','#1e2a4a','#10182e','#6a7cb0','#a4b2dc'], MARRON=['#c47a3a','#a8622a','#7a441c','#3e200c','#f0a868','#ffd0a0'];
 const L=[
@@ -17,6 +18,6 @@ document.getElementById('w').innerHTML=L.map(([tipo,ropa,pal,face,t,d,pose],i)=>
   const C=cuerpo(tipo,{ropa}),k=Math.min(1,C.sy*1.15),sc=a=>a&&Object.assign({},a,{d:[a.d[0]*(a.d[1]>0?1:1),a.d[1]>0?a.d[1]*k:a.d[1]]});
   const P=ACT.play({},[[0,{L:sc(pose.L),R:sc(pose.R)}]],1);
   const o=Object.assign({face,id:'c'+i,look:[0,0]},P);
-  const s=soldier(o,Object.assign({id:'c'+i,top:pal,hat:()=>'',brow:'#1a1214',bald:true},C));
+  const s=soldier(o,Object.assign({id:'c'+i,top:pal,hat:()=>'',brow:'#1a1214',bald:true,sombraK:SOMBRA,skin:SOMBRA<1?['#fdf6e8','#f8eedb','#efe0c6','#dcc8a8']:undefined},C));
   return `<svg style="left:${i*500}px" width="500" height="1100" viewBox="-40 -330 1270 2794">${s}</svg><div class="t" style="left:${i*500}px">${t}<i>${d}</i></div>`}).join('');
 </script></body></html>

@@ -24,6 +24,8 @@ function pjT(o) {
   <clipPath id="${id}Bc"><path d="${o.bodyPath || TD_BODY}"/></clipPath><clipPath id="${id}Hc"><circle cx="590" cy="775" r="375"/></clipPath>
  </defs>`;
   const BP = o.bodyPath || TD_BODY;
+  // intensidad de sombra (06-12-2026): 1 = la de siempre; 0,4 = la de la referencia @claudeguyo (sombras suaves)
+  const SK = o.sombraK ?? (window.PJ_SOMBRA ?? 1);
   if (o.back) s += o.back(id);
   // piernas un 30 % más largas (pedido del usuario 24-11-2026): el cuerpo y la cabeza suben LEG px y los pies se quedan en el suelo (y = 2100)
   const LEG = o.legX ?? (window.PJ_LEG ?? 380), upLeg = d => d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (m, x, y) => +y >= 2090 ? m : `${x},${+y - LEG}`);
@@ -53,9 +55,9 @@ function pjT(o) {
   s += `<path d="${BP}" fill="url(#${id}B)"/><g clip-path="url(#${id}Bc)">
     <path d="${BP}" fill="none" stroke="${c[4]}" stroke-width="60" opacity=".45" filter="url(#${id}S2)" transform="translate(30,6)"/>
     <path d="${BP}" fill="none" stroke="${c[5]}" stroke-width="10" opacity=".45" filter="url(#${id}S1)" transform="translate(12,2)"/>
-    <path d="${BP}" fill="none" stroke="#08060a" stroke-width="110" opacity=".55" filter="url(#${id}So)" transform="translate(-50,-20)"/>
+    <path d="${BP}" fill="none" stroke="#08060a" stroke-width="110" opacity="${(.55 * SK).toFixed(3)}" filter="url(#${id}So)" transform="translate(-50,-20)"/>
     <path d="${BP}" fill="none" stroke="${c[5]}" stroke-width="40" opacity=".3" filter="url(#${id}S2)" transform="translate(22,10)"/>
-    <ellipse cx="600" cy="1100" rx="400" ry="100" fill="#08060a" opacity=".85" filter="url(#${id}So)"/>
+    <ellipse cx="600" cy="1100" rx="400" ry="100" fill="#08060a" opacity="${(.85 * SK).toFixed(3)}" filter="url(#${id}So)"/>
     <ellipse cx="470" cy="1300" rx="70" ry="150" fill="#ffffff" opacity=".13" filter="url(#${id}So)" transform="rotate(12,470,1300)"/>
     ${o.bodyIn ? o.bodyIn(id) : ''}
   </g><path d="${BP}" fill="none" stroke="${K}" stroke-width="22" stroke-linejoin="round"/>
@@ -64,7 +66,7 @@ function pjT(o) {
   const HD = o.head || null; if (HD) s += `<g transform="translate(${HD[0].toFixed(1)},${HD[1].toFixed(1)}) rotate(${HD[2].toFixed(2)},590,1160)">`;
   // cabeza (idéntica al tendero)
   s += `<circle cx="590" cy="775" r="375" fill="url(#${id}H)"/><g clip-path="url(#${id}Hc)">
-    <circle cx="560" cy="700" r="375" fill="none" stroke="#c89c8c" stroke-width="90" opacity=".35" filter="url(#${id}So)" transform="translate(70,90)"/>
+    <circle cx="560" cy="700" r="375" fill="none" stroke="#c89c8c" stroke-width="90" opacity="${(.35 * SK).toFixed(3)}" filter="url(#${id}So)" transform="translate(70,90)"/>
     <path d="M232,640 C214,780 236,940 330,1060" stroke="#e8eef2" stroke-width="16" fill="none" opacity=".9" stroke-linecap="round" filter="url(#${id}S1)"/>
     ${o.bald ? '' : '<ellipse cx="590" cy="600" rx="330" ry="40" fill="#5a3a28" opacity=".35" filter="url(#' + id + 'So)"/>'}
     ${o.headIn ? o.headIn(id) : ''}

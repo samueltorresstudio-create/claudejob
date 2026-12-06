@@ -8,7 +8,7 @@ function faceCalco(f, o, id) {
   const fx = v => v.toFixed(1), lk = o.look || [0, 0], dy = o.calcoDy ?? 0, K = o.calcoK ?? 1, col = o.brow || '#1a1414';
   const sh = Math.max(-40, Math.min(40, lk[0] * 1.2));
   const feat = `<g transform="translate(${fx(sh)},${fx(dy)}) translate(590,775) scale(${K}) translate(-590,-775)"><path d="${CARAS_CALCO[f]}" fill="${col}" fill-rule="evenodd"/></g>`;
-  const sky = o.cieloCara === false ? '' : `<defs><linearGradient id="${id}Ksk" x1="0" y1="0" x2="0" y2="1"><stop offset=".48" stop-color="#bfe6f6" stop-opacity="0"/><stop offset=".72" stop-color="#b4e0f4" stop-opacity=".85"/><stop offset="1" stop-color="#9fd4ee" stop-opacity=".95"/></linearGradient></defs><g clip-path="url(#${id}Hc)"><rect x="200" y="400" width="800" height="760" fill="url(#${id}Ksk)"/></g>`;
+  const sky = o.cieloCara === false ? '' : `<defs><linearGradient id="${id}Ksk" x1="0" y1="0" x2="0" y2="1"><stop offset=".56" stop-color="#bfe6f6" stop-opacity="0"/><stop offset=".8" stop-color="#b4e0f4" stop-opacity=".6"/><stop offset="1" stop-color="#9fd4ee" stop-opacity=".8"/></linearGradient></defs><g clip-path="url(#${id}Hc)"><rect x="200" y="400" width="800" height="760" fill="url(#${id}Ksk)"/></g>`;
   if (!o.bigEyes) return sky + feat;
   const fdx = Math.max(-60, Math.min(60, lk[0] * 2.4));   // deshace la transformación FT de bigEyes: el calco va a su tamaño real
   return `<g transform="translate(595,900) scale(${(1 / 1.16).toFixed(4)}) translate(-595,-900) translate(${fx(-fdx)},-18)">${sky}${feat}</g>`;
