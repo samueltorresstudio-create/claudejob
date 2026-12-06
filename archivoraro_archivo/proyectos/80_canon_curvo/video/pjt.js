@@ -41,10 +41,25 @@ function pjT(o) {
   const liftL = wa * 70 * Math.max(0, Math.sin(wph)), liftR = wa * 70 * Math.max(0, -Math.sin(wph));
   const BOB = -wa * 26 * Math.abs(Math.sin(wph)), SWAY = wa * 2.2 * Math.sin(wph);
   const walkLegs = d => { let n = 0; return d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g, (m, x, y) => { const isFoot = +y >= 2090; const leg = Math.floor(n / 2); n++; if (!isFoot) return `${x},${(+y + BOB).toFixed(1)}`; const lf = leg === 0 ? liftL : liftR; return `${(+x + (leg === 0 ? 1 : -1) * lf * .15).toFixed(1)},${(+y - lf).toFixed(1)}`; }); };
-  const legPath = o.legs === null ? '' : (W8 ? walkLegs : (d => d))(upLeg(o.legs || 'M478,1880 L470,2100 M712,1880 L722,2100'));
-  const feet = legPath ? (() => { const n = legPath.match(/-?\d+(?:\.\d+)?/g).map(Number); return [[n[2], n[3]], [n[6], n[7]]]; })() : [];
-  const shoeC = o.shoeC || '#241616', shoes = o.under ? '' : feet.map(([x, y], i) => `<g transform="translate(${x},${y - 6})"><ellipse cx="0" cy="0" rx="54" ry="25" fill="${shoeC}" stroke="${TK}" stroke-width="7"/><path d="M-34,-10 Q0,-22 30,-10" stroke="#fff" stroke-width="6" fill="none" opacity=".35" stroke-linecap="round"/><path d="M-50,14 Q0,26 52,14" stroke="#0a0606" stroke-width="7" fill="none" opacity=".6"/></g>`).join('');
-  const legsSvg = o.legs === null ? '' : `<path d="${legPath}" stroke="#261717" stroke-width="30" stroke-linecap="round"/>` + shoes;
+  // PIERNAS ARTICULADAS (06-12-2026, tras la escena del queso «todo rígido»): o.legIK = {hip:[dx,dy] (la cadera/cuerpo baja o se mueve; dy>0 = agacharse),
+  // L:[dx,dy], R:[dx,dy] (pie respecto a su sitio de reposo; dy<0 = levantarlo), rotL/rotR (giro del zapato), knee:'out'|'L'|'R' (hacia dónde dobla la rodilla)}.
+  // Cada pierna es IK de dos huesos (muslo + espinilla) dibujada como manguera curva que pasa por la rodilla. El cuerpo sigue a la cadera y al lean.
+  const IK = o.legs === null ? null : o.legIK, HX = IK && IK.hip ? IK.hip[0] : 0, HY = IK && IK.hip ? IK.hip[1] : 0;
+  let legPath = o.legs === null ? '' : (W8 && !IK ? walkLegs : (d => d))(upLeg(o.legs || 'M478,1880 L470,2100 M712,1880 L722,2100'));
+  let ikFeet = null;
+  if (IK) { const n = legPath.match(/-?\d+(?:\.\d+)?/g).map(Number), A = ((SWAY + (o.lean || 0)) * Math.PI) / 180;
+    const bodyPt = (x, y) => { const yl = y + LEG, dx = x - 595, dy = yl - 2000; return [595 + dx * Math.cos(A) - dy * Math.sin(A) + HX, 2000 + dx * Math.sin(A) + dy * Math.cos(A) - LEG + BOB + HY]; };
+    const legs = [[n[0], n[1], n[2], n[3], IK.L || [0, 0], -1], [n[4], n[5], n[6], n[7], IK.R || [0, 0], 1]].map(([hx, hy, fx, fy, d, sd]) => {
+      const H = bodyPt(hx, hy), Fp = [fx + d[0], fy + d[1]], seg = Math.hypot(fx - hx, fy - hy) / 2 * 1.02, dd = Math.hypot(Fp[0] - H[0], Fp[1] - H[1]) || 1;
+      const ks = IK.knee === 'L' ? -1 : IK.knee === 'R' ? 1 : sd, ux = (Fp[0] - H[0]) / dd, uy = (Fp[1] - H[1]) / dd, hgt = dd < 2 * seg ? Math.sqrt(seg * seg - dd * dd / 4) : 0;
+      let px = -uy, py = ux; if (px * ks < 0) { px = -px; py = -py; }
+      const mx = (H[0] + Fp[0]) / 2, my = (H[1] + Fp[1]) / 2, kx = mx + px * hgt, ky = my + py * hgt, cx = 2 * kx - mx, cy = 2 * ky - my;
+      return { d: `M${H[0].toFixed(1)},${H[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${Fp[0].toFixed(1)},${Fp[1].toFixed(1)}`, F: Fp }; });
+    legPath = legs.map(l => l.d).join(' '); ikFeet = legs.map(l => l.F); }
+  const feet = ikFeet || (legPath ? (() => { const n = legPath.match(/-?\d+(?:\.\d+)?/g).map(Number); return [[n[2], n[3]], [n[6], n[7]]]; })() : []);
+  const shoeR = i => IK ? ((i ? IK.rotR : IK.rotL) || 0) : 0;
+  const shoeC = o.shoeC || '#241616', shoes = (o.under && !IK) ? '' : feet.map(([x, y], i) => `<g transform="translate(${x},${y - 6}) rotate(${shoeR(i).toFixed(1)})"><ellipse cx="0" cy="0" rx="54" ry="25" fill="${shoeC}" stroke="${TK}" stroke-width="7"/><path d="M-34,-10 Q0,-22 30,-10" stroke="#fff" stroke-width="6" fill="none" opacity=".35" stroke-linecap="round"/><path d="M-50,14 Q0,26 52,14" stroke="#0a0606" stroke-width="7" fill="none" opacity=".6"/></g>`).join('');
+  const legsSvg = o.legs === null ? '' : `<path d="${legPath}" fill="none" stroke="#261717" stroke-width="30" stroke-linecap="round"/>` + shoes;
   const underSvg = o.under ? o.under(id) : '';   // calcetines/zapatos: van con las piernas (pies en el suelo)
   const moveArm = (path, hand, d) => { if (!d) return [path, hand]; const n = path.match(/-?\d+(?:\.\d+)?/g).map(Number); n[2] += d[0] * .15; n[3] += d[1] * .15; n[4] += d[0] * .6; n[5] += d[1] * .6; n[6] += d[0]; n[7] += d[1];
     return [`M${n[0]},${n[1]} C${n[2]},${n[3]} ${n[4]},${n[5]} ${n[6]},${n[7]}`, [hand[0] + d[0], hand[1] + d[1]]]; };
@@ -89,7 +104,7 @@ function pjT(o) {
   const defs0 = s.slice(0, s.indexOf('</defs>') + 7), body0 = s.slice(s.indexOf('</defs>') + 7);
   const SQ = o.squash || 0, JP = o.jump || 0, shK = Math.max(.4, 1 - JP / 900);
   const shadowJ = JP ? `<g transform="translate(595,2096) scale(${shK.toFixed(3)}) translate(-595,-2096)">${shadowSvg}</g>` : shadowSvg;
-  return shadowJ + `<g transform="translate(0,${(-JP).toFixed(1)}) translate(595,2100) scale(${(1 + SQ * .6).toFixed(4)},${(1 - SQ).toFixed(4)}) translate(-595,-2100)">` + legsSvg + (W8 ? '' : underSvg) + `<g transform="translate(0,${(-LEG + BOB).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${limbs}${pjOutline(id, defs0 + body0)}${armsFront}</g></g>`;
+  return shadowJ + `<g transform="translate(0,${(-JP).toFixed(1)}) translate(595,2100) scale(${(1 + SQ * .6).toFixed(4)},${(1 - SQ).toFixed(4)}) translate(-595,-2100)">` + legsSvg + (W8 || IK ? '' : underSvg) + `<g transform="translate(${HX.toFixed(1)},${(-LEG + BOB + HY).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${limbs}${pjOutline(id, defs0 + body0)}${armsFront}</g></g>`;
 }
 
 // cara con el mismo dibujo que el tendero: cejas en bloque, ojos de párpado + media pupila; boca rellena con contorno si no hay bigote

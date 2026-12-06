@@ -42,6 +42,7 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 - `references/ref_piratas_queso.md` — **análisis de la referencia de los piratas y el queso** (05-12-2026): un plano por sustantivo (1–1,5 s), lo abstracto convertido en objeto, acción → reacción, luz que cambia con cada salto de tiempo, impactos de cómic, bucle final. Repásalo al hacer la lista de planos.
 - `references/ref_cebras.md` — **segunda referencia del mismo canal (barcos cebra)**: proporciones de las caras (rasgos grandes, ojos a ⅓, cabeza crema sin violeta de día), un rasgo fijo enorme por secundario, números convertidos en objetos y cambio de técnica en la explicación.
 - `references/continuidad_facial.md` — **REGLA ABSOLUTA de caras:** copiar exactamente las expresiones del personaje de la gorra roja «C» (asimetrías, cejas, bocas, ojos cerrados irregulares) y, en cada plano, decir qué expresión lleva y cómo se mueve el cuerpo con ella.
+- `references/animacion.md` — **ANIMACIÓN FLUIDA (obligatoria)**: piernas articuladas (`legIK`), `engine_3d/pjT/mov.js` (salto/mortal, equilibrio, andar, muelles, cámara por spline), reglas de movimiento, cámara, caras buenas (`k_sorpresa2`, `k_decidido2`) y revisión contra la referencia. Léela antes de animar cualquier escena.
 - `references/lessons.md` — **lista de errores que el usuario ya detectó**. Repásala siempre antes de entregar.
 - `references/sucesos.md` — **estilo SUCESOS** para historias reales de una parte: motor en canvas (`engine_sucesos/`), personajes sin rostro, texturas pintadas, física en las caídas. Úsalo siempre para ese tipo de vídeo.
 - `references/publishing.md` — portada rápida, títulos y descripciones, nombres de archivo.
@@ -105,7 +106,7 @@ node render.js preview 2,6,10,…            # ~20 tiempos repartidos por todo e
 python3 ../tools/sheet.py sheet.png preview/p_2.00.png …    # hoja de contacto; ábrela con Read y mírala
 ```
 
-Si la consola muestra `PAGE ERROR`, arréglalo primero. Mira la hoja con los ojos del usuario: ¿se entiende cada plano sin sonido?, ¿hay algo tapado, cortado o encima de otro texto?, ¿cada personaje se distingue?, ¿tiene lógica dónde está cada uno? Repasa `lessons.md`. Corrige y vuelve a mirar hasta que no encuentres nada.
+Si la consola muestra `PAGE ERROR`, arréglalo primero. **Mira también la fluidez** con `references/animacion.md` (12–16 fotogramas seguidos de cada acción, poses clave al lado de la referencia): nada rígido, piernas que doblan, cámara sin tirones, caras con boca y que digan lo que pasa. Mira la hoja con los ojos del usuario: ¿se entiende cada plano sin sonido?, ¿hay algo tapado, cortado o encima de otro texto?, ¿cada personaje se distingue?, ¿tiene lógica dónde está cada uno? Repasa `lessons.md`. Corrige y vuelve a mirar hasta que no encuentres nada.
 
 ### 4. Sonido
 
