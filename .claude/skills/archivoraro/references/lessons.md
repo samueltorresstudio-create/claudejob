@@ -327,3 +327,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Lo que dice el guion tiene que pasar en pantalla**: «pintándole la cara» = primer plano del pincel pintando trazo a trazo (`paintFace(face, r)` en chars82.js: ojo, ojo, cejas, boca, con la punta siguiendo el trazo).
 - **Disco lleno = fotogramas negros** (la captura falla y el fondo sale negro). Mira `df` antes de un render largo y borra frames viejos.
 - **Personaje junto a un árbol 3D**: el pie a la altura real del terreno (imprime `hgt()` en Blender) y con detalles alrededor (nido de sacos, matas, amapolas, ramas caídas). Nada de suelo liso vacío en primer plano.
+- **Las acciones las hace el personaje, de cuerpo entero**: nada de manga suelta en primer plano. Para que la mano llegue a un punto (pincel, gorra, cigarro) usa `reach(cam, ch, 'L', x, y)` en el fx (recalcula `pose.L.d` con la inversa `ptInv`).
+- **Guerra = barro, sin flores ni matas** en tierra de nadie.
+- **Ninguna cara igual más de 2 s**: `vary()` en sc82 alterna cada 1,7 s con una cara parecida (ALT). Las caras de cartón no cambian (están pintadas).
+- Si el guion dice «le pone X», se ve una mano poniéndolo, no X apareciendo solo.

@@ -93,7 +93,7 @@ const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t
 const CG=new THREE.Color('#86b84e'),CD=new THREE.Color('#b98052'),CW=new THREE.Color('#9a6a42');
 const terT=tex(512,512,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);blot(g,w,h,60,['#e2e2e2','#f0f0f0'],20,70,.5);for(let i=0;i<300;i++){g.fillStyle=rnd()<.5?'#cfcfcf':'#ffffff';g.globalAlpha=.6;g.beginPath();g.ellipse(rnd()*w,rnd()*h,2+rnd()*3,2+rnd()*3,0,0,7);g.fill();}g.globalAlpha=1;},.2);
 function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float32Array(p.count*3),v=new THREE.Vector3(),col=new THREE.Color();
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);let d=ss(.15,.55,nz(v.x,v.z));for(const [cx,cz,r] of CR){d=Math.max(d,1-ss(r*.75,r*1.05,Math.hypot(v.x-cx,v.z-cz)));}
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);let d=v.z<-9?ss(-.6,-.1,nz(v.x,v.z)):ss(.15,.55,nz(v.x,v.z));for(const [cx,cz,r] of CR){d=Math.max(d,1-ss(r*.75,r*1.05,Math.hypot(v.x-cx,v.z-cz)));}
   if(v.y<1.95){col.copy(CW).lerp(CD,ss(.0,.15,-v.y+.15));}else col.copy(CG).lerp(CD,d);c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b;}
  g.setAttribute('color',new THREE.BufferAttribute(c,3));}
 window.INFO={};

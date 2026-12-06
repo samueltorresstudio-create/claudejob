@@ -112,10 +112,9 @@ for i in range(1400):
     x = random.uniform(-45, 50); z = random.uniform(-45, 25); d = dseg(x, z)
     if d < 1.7 or any(math.hypot(x - c[0], z - c[1]) < c[2] for c in CR): continue
     if abs(x - 5) < 2.5 and abs(z + 46) < 2.5: continue
-    if random.random() < .5: tuft(x, hgt(x, z), z, random.uniform(.9, 1.8))
-    elif random.random() < .55: poppy(x, hgt(x, z), z, random.uniform(1, 2.0))
+    pass   # sin flores ni matas: es una guerra (petición del usuario 06-12-2026)
 for i in range(160):                       # matas en los bordes de la bahía
-    x = random.uniform(-20, 8); z = random.choice([-1, 1]) * random.uniform(1.75, 2.3); tuft(x, hgt(x, z), z, random.uniform(.8, 1.3))
+    x = random.uniform(-20, 8); z = random.choice([-1, 1]) * random.uniform(1.75, 2.3)
 tf.finish(); pp.finish(); stl.finish()
 # aspillera con chapa en el parapeto de la bahía principal
 lp = OB('loophole', .02); lp.box((1.5, G + .4, -1.12), (.46, .3, .08), M['rust']); lp.box((1.5, G + .4, -1.08), (.14, .08, .1), M['dark']); lp.finish()
@@ -228,8 +227,7 @@ tf = OB('matas2', 0); pp = OB('amapolas2', 0, smooth=True); stl = OB('tallos2', 
 for i in range(900):                         # matas y amapolas alrededor del árbol (sin tocar el tronco ni el sitio del tirador)
     x = random.uniform(-6, 18); z = random.uniform(-54, -36)
     if math.hypot(x - 5, z + 46) < 1.3 or math.hypot(x - SX, z - SZ) < .7 or any(math.hypot(x - c[0], z - c[1]) < c[2] * .8 for c in CR): continue
-    if random.random() < .6: tuft(x, hgt(x, z), z, random.uniform(.8, 1.6))
-    else: poppy(x, hgt(x, z), z, random.uniform(.9, 1.7))
+    pass
 tf.finish(); pp.finish(); stl.finish()
 nd = OB('nido', 0, smooth=True)              # nido de sacos a los lados y detrás del tirador (no delante: la cámara le ve)
 for k in range(9):

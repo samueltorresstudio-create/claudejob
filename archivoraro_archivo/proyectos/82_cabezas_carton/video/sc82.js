@@ -26,6 +26,11 @@
   // punto del dibujo de un personaje → pantalla [x,y,S]
   function pt(cam, ch, x, y) { const f = proj(cam, ch.foot), u = proj(cam, [ch.foot[0], ch.foot[1] + 1, ch.foot[2]]); const S = Math.hypot(u[0] - f[0], u[1] - f[1]) * (ch.H || 1.6) / 1700; const pv = ch.pivot || [595, 2100];
     const a = (ch.rot || 0) * Math.PI / 180, dx = ((ch.flip ? -1 : 1) * (x - pv[0])) * S, dy = (y - pv[1]) * S; return [f[0] + dx * Math.cos(a) - dy * Math.sin(a), f[1] + dx * Math.sin(a) + dy * Math.cos(a), S]; }
+  // inversa de pt: punto de pantalla → punto del dibujo del personaje
+  function ptInv(cam, ch, sx, sy) { const f = proj(cam, ch.foot), u = proj(cam, [ch.foot[0], ch.foot[1] + 1, ch.foot[2]]); const S = Math.hypot(u[0] - f[0], u[1] - f[1]) * (ch.H || 1.6) / 1700; const pv = ch.pivot || [595, 2100];
+    const a = -(ch.rot || 0) * Math.PI / 180, X = sx - f[0], Y = sy - f[1], dx = X * Math.cos(a) - Y * Math.sin(a), dy = X * Math.sin(a) + Y * Math.cos(a); return [pv[0] + (ch.flip ? -1 : 1) * dx / S, pv[1] + dy / S]; }
+  function reach(cam, ch, side, sx, sy) { const want = ptInv(cam, ch, sx, sy), pr = probe(ch.who, side), C0 = cuerpo(CAST82[ch.who].tipo, {}), k = Math.min(1, C0.sy * 1.15), dy = want[1] - pr[1];
+    return [(side === 'L' ? -1 : 1) * (want[0] - pr[0]), dy > 0 ? dy / k : dy]; }
   // posición de la mano en el dibujo (con el tamaño del cuerpo)
   // posición REAL de la mano: se mide una vez por personaje con una sonda (prop invisible) y luego es lineal en d
   const HOFF = {};
@@ -41,6 +46,11 @@
   function burst(x, y, r, n = 14) { let p = ''; for (let i = 0; i < n; i++) { const a = i / n * 6.283, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1); }
     return `<path d="${p}Z" fill="#fff3b0" stroke="#1a1210" stroke-width="8" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#ffffff"/>`; }
   const glint = (x, y, r, a = 1) => `<g opacity="${a.toFixed(2)}"><circle cx="${x}" cy="${y}" r="${r * .9}" fill="#fff6c8" opacity=".35"/><path d="M${x - r * 2.2},${y} L${x - r * .2},${y - r * .2} L${x},${y - r * 2.2} L${x + r * .2},${y - r * .2} L${x + r * 2.2},${y} L${x + r * .2},${y + r * .2} L${x},${y + r * 2.2} L${x - r * .2},${y + r * .2}Z" fill="#ffffff"/><circle cx="${x}" cy="${y}" r="${r * .35}" fill="#fffbe8"/></g>`;
+  function armIn(x, y, ang, sc = 1, brush = 0) { const a = ang * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), k = 1;
+    let b = brush ? `<path d="M${x - dx * 10},${y - dy * 10} L${x - dx * 120},${y - dy * 120}" stroke="#1a1210" stroke-width="34" stroke-linecap="round"/><path d="M${x - dx * 20},${y - dy * 20} L${x - dx * 112},${y - dy * 112}" stroke="#2a1c18" stroke-width="22" stroke-linecap="round"/><path d="M${x},${y} L${x + dx * 110},${y + dy * 110}" stroke="#1a1210" stroke-width="40" stroke-linecap="round"/><path d="M${x},${y} L${x + dx * 110},${y + dy * 110}" stroke="#a87a4a" stroke-width="26" stroke-linecap="round"/>` : '';
+    const hx = x + dx * (brush ? 130 : 40), hy = y + dy * (brush ? 130 : 40);
+    return b + `<g stroke="#1a1210" stroke-linejoin="round" stroke-linecap="round"><path d="M${hx + dx * 70},${hy + dy * 70} L${hx + dx * 1400},${hy + dy * 1400}" stroke-width="210"/><path d="M${hx + dx * 70},${hy + dy * 70} L${hx + dx * 1400},${hy + dy * 1400}" stroke="#6b6a3c" stroke-width="186"/>
+      <circle cx="${hx}" cy="${hy}" r="70" fill="#f2d9c4" stroke-width="12"/></g>`; }
   const flash = a => a > 0 ? `<rect width="1080" height="1920" fill="#fffbe8" opacity="${cl(a).toFixed(2)}"/>` : '';
   const black = a => a > 0 ? `<rect width="1080" height="1920" fill="#000" opacity="${cl(a).toFixed(2)}"/>` : '';
   // fusil en las manos (ACT.PROP.rifle): at = punto del dibujo, ang en grados (más de 90 = mirando a la izquierda)
@@ -59,24 +69,19 @@
   const SH = [
     // 1 · GANCHO: de noche, pinta la cara de la cabeza de cartón a la luz de la vela
     { n: 'pinta', at: () => 0,
-      cam: (t, T) => P(path(t, T.t0, T.t1 + .3, [[5.0, 1.45, .42], [4.4, 1.35, .36], [3.9, 1.28, .32]], [[-1.3, .95, .25], [-1.3, .88, .28], [-1.35, .85, .3]], [40, 36], 'lin'), { mood: 'noche' }),
-      chars: (t, T) => { const st = Math.sin(t * 6.5), u = u01(t, T.t0, T.t1);
-        return [P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: 'k_decidido2', lean: -6 + st * 1.5, head: [-4 + st * 2, 8, -8], look: [-16, 8 + st * 2], blink: blink(t, 1),
-          pose: { L: { d: [260 + 45 * st, -120 + 50 * Math.sin(t * 3.2)], hand: 'fist', prop: 'pincel', ps: 1.2, pr: -60, front: 1 }, R: { d: [-60, 300], hand: 'open' } } }),
-          { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: .12 * u }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH }]; } },
-    // 1b · PRIMER PLANO: el pincel pinta la cara de verdad, trazo a trazo (ojo, ojo, cejas, boca)
-    { n: 'pintaC', at: () => tw(0, 'pintandole'),
-      cam: (t, T) => P(path(t, T.t0, T.t1, [[0.05, 1.05, .66], [-0.15, 1.02, .62]], [[-1.6, .84, .5], [-1.6, .85, .5]], [38, 35], 'lin'), { mood: 'noche' }),
-      chars: (t, T) => { const r = .12 + .88 * E.inOut(u01(t, T.t0 + .05, T.t1 - .3));
-        return [{ svg: head({ id: 'hc', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: r }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, rv: r }]; },
-      fx: (t, T, cam, C) => { const h = C[0], tp = paintFace('k_chulo', h.rv, 'x').tip, [x, y, S] = pt(cam, h, tp[0], tp[1] + 12), a = -38 + 6 * Math.sin(t * 7), L = 620;
-        const ca = Math.cos(a * Math.PI / 180), sa = Math.sin(a * Math.PI / 180), dx = -sa, dy = ca;   // el mango sale hacia abajo a la derecha
-        const hx = x + dx * L * .55, hy = y + dy * L * .55;
-        return `<g stroke="#1a1210" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M${hx + dx * 60},${hy + dy * 60} L${hx + dx * 900},${hy + dy * 900}" stroke-width="250"/><path d="M${hx + dx * 60},${hy + dy * 60} L${hx + dx * 900},${hy + dy * 900}" stroke="#6b6a3c" stroke-width="226"/>
-          <path d="M${x},${y} L${hx + dx * 200},${hy + dy * 200}" stroke-width="46"/><path d="M${x + dx * 70},${y + dy * 70} L${hx + dx * 200},${hy + dy * 200}" stroke="#a87a4a" stroke-width="32"/>
-          <path d="M${x + dx * 8},${y + dy * 8} L${x + dx * 70},${y + dy * 70}" stroke-width="40"/><path d="M${x + dx * 10},${y + dy * 10} L${x + dx * 68},${y + dy * 68}" stroke="#2a1c18" stroke-width="28"/>
-          <circle cx="${hx}" cy="${hy}" r="78" fill="#f2d9c4" stroke-width="12"/><path d="M${hx - 40},${hy - 30} q30,-20 60,0" fill="none" stroke-width="8"/></g>`; } },
+      cam: (t, T) => P(path(t, T.t0, T.t1 + .3, [[3.7, 1.3, .45], [3.4, 1.28, .44]], [[-1.3, .88, .25], [-1.32, .88, .27]], [40, 39], 'lin'), { mood: 'noche' }),
+      chars: (t, T) => { const r = E.inOut(u01(t, T.t0 + .25, T.t1 - .35)), st = Math.sin(t * 6.5);
+        return [P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: 'k_decidido2', lean: -4, head: [-4 + st * 1.5, 8, -8], look: [-18, 10], blink: blink(t, 1),
+          pose: { L: { d: [260, -120], hand: 'fist', front: 1 }, R: { d: [-60, 300], hand: 'open' } } }),
+          { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: r }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, rv: r }]; },
+      // el pincel: punta en el trazo que se está pintando y la mano del soldado colocada en el mango (se recalcula la pose con la cámara)
+      fx: (t, T, cam, C) => { const ti = C[0], h = C[1], tp = paintFace('k_chulo', h.rv, 'x').tip, [x, y, S] = pt(cam, h, tp[0], tp[1] + 10);
+        const L = 520 * S, ang = (10 + 8 * Math.sin(t * 7)) * Math.PI / 180, hx = x + L * Math.cos(ang), hy = y + L * Math.sin(ang);
+        const want = ptInv(cam, ti, hx, hy), pr = probe(ti.who, 'L'), C0 = cuerpo(CAST82[ti.who].tipo, {}), k = Math.min(1, C0.sy * 1.15), dy = want[1] - pr[1];
+        ti.pose.L.d = [-(want[0] - pr[0]), dy > 0 ? dy / k : dy];
+        const ex = x + L * 1.3 * Math.cos(ang), ey = y + L * 1.3 * Math.sin(ang), w = Math.max(5, 60 * S);
+        return `<g stroke-linecap="round"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${w * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${w}"/>
+          <path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${w * 1.2}"/></g>`; } },
     // 2 · el francotirador en su árbol, de noche: brillo de la mira
     { n: 'arbolN', at: () => tw(0, 'francotirador'),
       cam: (t, T) => P(path(t, T.t0, T.t1, [[9.0, 3.5, -38.5], [8.4, 3.3, -39.6]], [[5.6, 3.2, -46], [5.8, 3.0, -46]], [38, 34]), { mood: 'noche' }),
@@ -107,11 +112,23 @@
       fx: (t, T, cam, C) => { const [ch, side, , off] = C.held; return held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: false, cap: 0, bags: 0 }), 590, ch.who === 'sar' ? 1130 : 775, HEADH / 1.6, -12, off); } },
     // 5 · primer plano de la cabeza: gorra, ojeras y cigarro
     { n: 'gorra', at: () => LT(3).t0 - .1,
-      cam: (t, T) => { const c = path(t, T.t0, T.t1, [[-0.1, 1.0, .45], [-0.45, .98, .47]], [[-1.6, .95, .5], [-1.6, .95, .5]], [38, 33]); const pu = E.out(u01(t, T.t0, T.t0 + .35)); c.fov += 5 * (1 - pu); return P(c, { mood: 'noche' }); },
-      chars: (t, T) => { const tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro');
-        return [{ svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: E.back(u01(t, tg - .1, tg + .3)), bags: E.inOut(u01(t, to - .1, to + .35)), cig: t > tc - .2 ? 1 : 0, cigIn: E.out(u01(t, tc - .2, tc + .2)) }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH }]; },
-      fx: (t, T, cam, C) => { const to = tw(3, 'ojeras'), a = u01(t, to - .45, to - .2) * (1 - u01(t, to + .3, to + .5)); if (a <= 0) return '';
-        const [x, y, S] = pt(cam, C[0], 470 + 120 * Math.sin(t * 9), 915); return `<g transform="translate(${x},${y}) rotate(-30) scale(${S * 2.2})" opacity="${a}">${ACT.PROP.pincel(1)}</g>`; } },
+      // plano abierto: el soldado entero le pone la gorra, le pinta las ojeras y le mete el cigarro con SU mano
+      cam: (t, T) => P(path(t, T.t0, T.t1, [[3.3, 1.28, .44], [3.0, 1.26, .43]], [[-1.32, .9, .27], [-1.34, .9, .28]], [39, 37], 'lin'), { mood: 'noche' }),
+      chars: (t, T) => { const tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), cp = E.back(u01(t, tg - .1, tg + .3)), cg = E.out(u01(t, tc - .2, tc + .2));
+        const tit = P({ who: 'tit', id: 't', foot: [-1.0, FY, -0.05], face: t > tc + .5 ? 'k_contento' : 'k_decidido2', lean: -4, look: [-18, 10], blink: blink(t, 1) }, life(t, 1, .6),
+          { pose: { L: { d: [60, 380], hand: 'fist', front: 1 }, R: { d: [-60, 300], hand: 'open' } } });
+        return [tit, { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: cp, bags: E.inOut(u01(t, to - .1, to + .35)), cig: t > tc - .2 ? 1 : 0, cigIn: cg }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, cp, cg }]; },
+      fx: (t, T, cam, C) => { const ti = C[0], h = C[1], tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), rest = [60, 380];
+        const env = (a0, a1, b0, b1) => E.inOut(u01(t, a0, a1)) * (1 - E.inOut(u01(t, b0, b1)));
+        const eCap = env(tg - .6, tg - .15, tg + .35, tg + .7), eBr = env(to - .7, to - .25, to + .35, to + .7), eCg = env(tc - .6, tc - .2, tc + .3, tc + .7);
+        let tgt = null, w = 0, o = '';
+        if (eCap > 0) { const [x, y] = pt(cam, h, 600, 420 - (1 - h.cp) * 500); tgt = [x + 10, y + 5]; w = eCap; }
+        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 470 + 130 * Math.sin(t * 9), 915), L = 520 * S, ang = 12 * Math.PI / 180; tgt = [x + L * Math.cos(ang), y + L * Math.sin(ang)]; w = eBr;
+          const ex = x + L * 1.3 * Math.cos(ang), ey = y + L * 1.3 * Math.sin(ang), bw = Math.max(5, 60 * S);
+          o = `<g stroke-linecap="round" opacity="${cl(eBr * 3).toFixed(2)}"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${bw * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${bw}"/><path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${bw * 1.2}"/></g>`; }
+        else if (eCg > 0) { const [x, y] = pt(cam, h, 640 + 200 + (1 - h.cg) * 420, 985); tgt = [x + 8, y]; w = eCg; }
+        if (tgt) { const d = reach(cam, ti, 'L', tgt[0], tgt[1]); ti.pose.L.d = [lerp(rest[0], d[0], w), lerp(rest[1], d[1], w)]; }
+        return o; } },
     // 6 · le clava el palo y se guarda la varilla
     { n: 'palo', at: () => LT(4).t0 - .1,
       cam: (t, T) => P(path(t, T.t0, T.t1, [[3.9, 1.45, .45], [3.3, 1.4, .38]], [[-1.2, 1.2, .2], [-1.2, 1.25, .2]], [40, 37]), { mood: 'noche' }),
@@ -239,7 +256,11 @@
       fx: (t, T, cam, C) => { const lo = E.inOut(u01(t, T.t0, T.t0 + .8)); return gun(cam, C[0], [lerp(640, 520, lo), lerp(760, 1150, lo)], lerp(-4, 70, lo), 1.25) + black(u01(t, G.LINES[15].t1 + .25, G.LINES[15].t1 + .9)); } },
   ];
   // momentos de cada plano (se recalculan cuando cambian las palabras)
-  function build() { SH.forEach((s, i) => { s.t0 = s.at(); }); SH.forEach((s, i) => { s.t1 = i + 1 < SH.length ? SH[i + 1].t0 : G.TOTAL; }); return SH; }
+  const ALT = { k_decidido2: 'k_decidido', k_decidido: 'k_decidido2', k_deadpan: 'k_paz', k_paz: 'k_deadpan', k_chulo: 'k_chulo2', k_chulo2: 'k_chulo', k_contento: 'k_abiertos2', k_abiertos2: 'k_abiertos', k_abiertos: 'k_abiertos2',
+    k_sorpresa2: 'k_sorpresa', k_sorpresa: 'k_sorpresa2', k_grito: 'k_rabia', k_esfuerzo2: 'k_esfuerzo', k_esfuerzo: 'k_esfuerzo2', k_presion: 'k_esfuerzo' };
+  function vary(s) { const f0 = s.chars; s.chars = (t, T) => { const C = f0(t, T); C.forEach((c, i) => { if (!c || !c.who || !c.face || !ALT[c.face]) return; const w = Math.floor((t - T.t0) / 1.7 + i * .5);
+      if (w % 2) c.face = ALT[c.face]; }); return C; }; }
+  function build() { SH.forEach(vary); SH.forEach((s, i) => { s.t0 = s.at(); }); SH.forEach((s, i) => { s.t1 = i + 1 < SH.length ? SH[i + 1].t0 : G.TOTAL; }); return SH; }
   const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0) s = x; return s; };
   // subtítulo: la palabra que suena (una sola, grande, centrada)
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
