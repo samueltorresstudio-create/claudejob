@@ -90,3 +90,18 @@ Medida sobre el fondo y sin el subtítulo, en 11 planos limpios de los piratas, 
 - **Grupo o decorado**: órbita de 3–8 °/s o alejamiento.
 - **Objeto que vuela, explosión o golpe**: seguimiento de 50–90 %/s con desenfoque de movimiento.
 - Siempre con aceleración y frenada suaves al empezar y terminar.
+
+## 5. Segunda referencia (canal grande, «celda rosa», dic 2026) — ¿3D o 2D?
+**Son 3D.** Pruebas fotograma a fotograma (`pirata_boceto/ref2_preso_andando.jpg`, `ref2_guardia_placaje.jpg`):
+- El preso se levanta, anda HACIA la cámara (crece con perspectiva real) y luego DE ESPALDAS: se ve la nuca y el pelo por detrás, sin cara. Imposible con recortes 2D.
+- La placa «4417» del pecho se desplaza por el cuerpo al girar → el cuerpo es un volumen que rota.
+- Pelo = malla 3D con bultos y sombra propia. Gorra del guardia = volumen con sombra.
+- Cara = rasgos 2D pegados a la esfera (al girar se van hacia el borde, de espaldas desaparecen).
+- Brazos y piernas = tubos negros finos que se doblan (curvas 3D), manos bolas blancas.
+- Contorno negro de grosor constante (casco invertido / línea tipo Freestyle). Luz mate y suave, sin brillos de plástico.
+**Cómo se mueven:**
+- Animación a 1s: TODOS los fotogramas cambian (diferencia media 2–20 entre fotogramas seguidos, casi nunca 0). Nada de poses fijas.
+- Acciones completas con el cuerpo: levantarse del banco, andar con balanceo y rebote, girar, sentarse; el placaje del guardia aplasta caras y arrastra cuerpos.
+- Cabezas que se inclinan y se aplastan al chocar (squash), cuerpos que se tuercen con la acción.
+- Cámara siempre en movimiento: sigue al personaje, se acerca, fondo desenfocado (profundidad de campo) y desenfoque de movimiento.
+- Expresión cambia en cada acción (sorpresa → dientes → chulo) en 1–3 fotogramas.
