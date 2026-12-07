@@ -148,7 +148,7 @@ match(tw(8, 'enciende') - .15, .12); scrape(tw(8, 'levanta'), S['mira2'] + .5, .
 # 12 · por la mira: la cabeza asoma
 
 # 13 · ¡PAM!: tiro, cartón que revienta, cae al suelo
-PAM, HIT, FIRE, SHIT = 42.42, 42.92, 66.5, 67.1   # = SC82.T (cámara continua v2)
+PAM, HIT, FIRE, SHIT = 42.16, 42.66, 67.555, 68.194   # = SC82.T pasados a la voz nueva (warp82)
 tp = PAM; crack(tp, .5, .3); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tp + .05, .08)
 whoosh(tp + .05, .09, .45)   # bala-cámara hacia la cabeza
 crack(HIT, .45); boom(HIT, .14); m.add(m.noise(.25, 500, 6000, .001, .2), HIT + .02, .2); thud(HIT + 1.0, .12); thud(HIT + 1.25, .06)
