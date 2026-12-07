@@ -67,9 +67,26 @@ const F = {
 };
 F.k_saltones = [G('k_chulo', [4], { at: [530, 695], s: .85 }), G('k_chulo', [3], { at: [718, 688], s: .85 }),
   OJO_I(), OJO_D(), G('k_sorpresa2', [0], { at: [622, 960], s: .45 })];
+// GOTA DE SUDOR (como el soldado que sierra el árbol en el vídeo de referencia): lágrima con la punta arriba,
+// azul clarito, contorno negro y brillo; en la sien del lado de fuera, pegada a la ceja y bajo el casco.
+// Sale sola en las caras de esfuerzo (CARAS_GOTA). o.sudor:true la pone en cualquier cara, o.sudor:false la quita.
+// o.sudorT (0..1): la gota resbala por la sien y se desvanece al final (para animarla en bucle).
+const GOTA_JS = `
+const CARAS_GOTA = { k_esfuerzo: 1, k_esfuerzo2: 1 };
+function gotaSudor(o) {
+  const lk = o.look || [0, 0], sh = Math.max(-40, Math.min(40, lk[0] * 1.2)), t = o.sudorT ?? 0;
+  const x = 418 + sh, y = 748 + (o.calcoDy ?? 0) + t * 60, op = t < .75 ? 1 : 1 - (t - .75) / .25;
+  return '<g opacity="' + op.toFixed(2) + '" transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(-8) scale(1.55)">' +
+    '<path d="M0,-46C7,-26 24,-10 24,10A24,24 0 1 1 -24,10C-24,-10 -7,-26 0,-46Z" fill="#bfe3f2" stroke="#1a1414" stroke-width="6" stroke-linejoin="round"/>' +
+    '<ellipse cx="-9" cy="6" rx="5" ry="9" fill="#fff" opacity=".9"/></g>';
+}
+(function () { const prev = faceT; faceT = function (f, o, id) {
+  const s = prev(f, o, id), on = o.sudor ?? !!CARAS_GOTA[f];
+  return on && CARAS_CALCO[f] ? s + gotaSudor(o) : s; }; })();
+`;
 const out = {}; for (const k in F) out[k] = F[k].join('');
 fs.writeFileSync(path.join(__dirname, '../caras_nuevas.js'),
   '// caras_nuevas.js (07-12-2026): k_sorpresa (mejorada), k_preocupado, k_guino, k_miedo, k_dudoso, k_carcajada.\n' +
   '// Montadas con piezas EXACTAS de las aprobadas (calco/caras_nuevas3.js). Cargar DESPUÉS de caras_calco.js.\n' +
-  'Object.assign(CARAS_CALCO, ' + JSON.stringify(out) + ');\n');
+  'Object.assign(CARAS_CALCO, ' + JSON.stringify(out) + ');\n' + GOTA_JS);
 console.log(Object.keys(out).join(' '));

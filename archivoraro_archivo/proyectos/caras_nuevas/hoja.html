@@ -2,7 +2,7 @@
 .c{position:relative;height:470px;background:#9adcf4;border:3px solid #1d1410;box-sizing:border-box}.c b{position:absolute;left:0;right:0;top:400px;text-align:center;color:#fff;font:800 28px Inter;text-shadow:0 3px 6px #000}</style></head><body><div id="w"></div>
 <script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="../pirata_boceto/pirata2d.js"></script><script src="../80_canon_curvo/video/caras_ref.js"></script><script src="../80_canon_curvo/video/caras_calco.js"></script><script>CARAS_CALCO.k_sorpresa_old=CARAS_CALCO.k_sorpresa;</script><script src="../../../.claude/skills/archivoraro/engine_3d/pj99/caras_nuevas.js"></script>
 <script>
-const F=['k_chulo','k_contento','k_rabia','k_esfuerzo','k_sorpresa_old','k_sorpresa','k_preocupado','k_guino','k_miedo','k_dudoso','k_carcajada','k_saltones'];
+const F=['k_esfuerzo','k_esfuerzo2','k_chulo','k_contento','k_rabia','k_sorpresa','k_preocupado','k_guino','k_miedo','k_dudoso','k_saltones','k_carcajada'];
 document.getElementById('w').innerHTML=F.map((f,i)=>{const o={face:f,id:'k'+i,sinParche:true,sinBarba:true,hatDy:-300,look:[0,0]};
  return `<div class="c"><svg width="394" height="394" class="zz">${pirata2d(o)}</svg><b>${f.slice(2)}</b></div>`}).join('');
 document.querySelectorAll('.c').forEach(c=>{const s=c.querySelector('svg'),h=s.querySelector('[clip-path*="Hc"]'),m=s.getScreenCTM().inverse().multiply(h.getScreenCTM()),p=new DOMPoint(590,775).matrixTransform(m);s.setAttribute('viewBox',`${p.x-470} ${p.y-560} 940 940`);});
