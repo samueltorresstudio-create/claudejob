@@ -4,7 +4,7 @@ Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y Yo
 
 **Antes de responder al usuario en una sesión nueva, lee `archivoraro_archivo/CONTEXTO.md`:** recoge toda la historia, las preferencias y el estado de los proyectos (traspaso desde otra cuenta). Continúa como si nada hubiera cambiado.
 
-- Responde siempre en **español de España, directo y breve**.
+- Responde siempre en **español de España, directo y breve**. NUNCA en inglés, ni siquiera en mensajes cortos de estado («todo bien», «subiendo…»): el usuario lo pidió expresamente.
 - Para cualquier vídeo, idea, guion, portada o descripción usa la skill **`archivoraro`** (`.claude/skills/archivoraro/`). El estilo por defecto es el **ESTILO 3D** (`references/estilo3d.md`).
 - Rama de trabajo: `claude/archivoraro-skill`. Guarda allí todo lo que aprendas (commit y push).
 - Bocetos o fotos antes de hacer vídeo; revisión fotograma a fotograma antes de entregar; datos reales comprobados en la web.
