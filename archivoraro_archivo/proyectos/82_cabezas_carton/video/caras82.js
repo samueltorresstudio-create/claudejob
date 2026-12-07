@@ -56,10 +56,16 @@ const MORPH = (() => {
     return { M: O, H: [] }; }
   function path2(f0, f1, u0, talk) { const { P, H } = parts(f0, f1, u0); const tm = talkMouth(P.mouth, H, talk || 0); P.mouth = tm.M;
     let out = ''; for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) if (P[r]) out += path(P[r]); tm.H.forEach(h => out += path(h)); return out; }
-  return { path: path2, roles };
+  // caras con más piezas (ojos saltones: aro + pupila + brillo, gota de sudor…): al hablar se deja todo igual y solo se cambia la boca
+  const upper = f => CARAS_CALCO[f].split(/(?=M)/).map(parse).filter(P => P.length > 2 && cen(P)[1] <= 880);
+  const simple = f => upper(f).length === 4;
+  function talkOnly(f, talk) { const S = CARAS_CALCO[f].split(/(?=M)/), up = [], low = []; S.forEach(q => { const P = parse(q); if (P.length > 2 && cen(P)[1] > 880) low.push(P); else up.push(q); });
+    const mo = low.sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)))[0]; const tm = talkMouth(mo && resample(mo), [], talk || 0);
+    return up.join('') + (tm.M ? path(tm.M) : ''); }
+  return { path: (f0, f1, u0, talk) => simple(f1) && simple(f0) ? path2(f0, f1, u0, talk) : talkOnly(f1, talk), roles, simple };
 })();
 (function () { const prev = faceT; faceT = function (f, o, id) {
   const nsub = k => (CARAS_CALCO[k].match(/M/g) || []).length;   // (07-12) solo se mezclan caras con las mismas piezas: si no, sale un ojo a medias (rabia→sorpresa con ojos saltones)
-  const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1 && nsub(o.faceFrom) === nsub(f), tk = (o && o.talk) || 0;
+  const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1 && nsub(o.faceFrom) === nsub(f) && MORPH.simple(f) && MORPH.simple(o.faceFrom), tk = (o && o.talk) || 0;
   if (CARAS_CALCO[f] && (mo || tk > .03)) { CARAS_CALCO.__m = MORPH.path(mo ? o.faceFrom : f, f, mo ? o.faceU : 1, tk); CARAS_CALCO.__mf = f; return prev('__m', o, id); }
   return prev(f, o, id); }; })();

@@ -192,30 +192,38 @@
       const u = E.in(u01(t, L.pam + .06, L.hit)), dir = V.norm(V.sub(c, SCOPEP)), end = V.sub(c, V.mul(dir, 1.3)), p = V.lerp(SCOPEP, end, u), d = V.len(V.sub(c, p));
       return { p, l: c, fov: fovH(lerp(1.268, .55, u), d) }; });
     // 10 · ¡le da! la cámara pasa por encima del parapeto y cae dentro de la trinchera: la cabeza sale volando, él grita
-    mv(L.hit + .75, [[2.6, 3.4, -1.1], [3.6, 1.42, .4]], [[-0.7, 2.6, -0.4], [-0.6, 1.8, -0.3]], [44, 46], 'out');
-    mv(46.05, [[3.2, 1.38, .4]], [[-0.7, 1.7, -0.3]], [43]);
+    mv(L.hit + .75, [[2.6, 3.4, -1.1], [3.8, 1.5, .4]], [[-0.7, 2.6, -0.4], [-0.7, 2.0, 0.2]], [44, 52], 'out');
+    mv(46.05, [[3.4, 1.45, .4]], [[-0.6, 1.75, -0.05]], [46]);
     // 11 · vuela otra vez al francotirador: sonríe y recarga
     mv(47.25, [[3.3, 2.4, .2], [3.6, 4.0, -0.3], [6.2, 9.0, -18], [9.0, 4.8, -35], [8.4, 3.3, -40.6]], [[-0.6, 1.9, -1.5], [-0.4, 2.4, -5], [5.8, 2.4, -46], [6.2, 2.8, -46], [6.4, 3.15, -46]], [43, 43, 50, 40, 34]);
-    mv(48.6, [[8.0, 3.22, -41.3]], [[6.4, 3.1, -46]], [31], 'lin');
+    mv(48.68, [[7.95, 3.22, -41.4]], [[6.4, 3.1, -46]], [31], 'lin');
     // 12 · vuelve a la trinchera: la cabeza en las manos, los dos agujeros
-    fly(49.3, [[8.2, 8.0, -25], [4.4, 6.5, -5], [3.4, 3.4, .5], [3.0, 1.35, .55]], [-0.9, 1.2, .1], [40, 48, 44, 40]);
+    mv(48.6805, [[3.15, 1.4, .55]], [[-0.9, 1.25, .1]], [41], 'lin');   // corte seco de vuelta a la trinchera (sin campo vacío)
+    mv(49.3, [[3.0, 1.35, .55]], [[-0.9, 1.2, .1]], [40]);
     mv(52.55, [[2.6, 1.3, .5]], [[-0.9, 1.25, 0.1]], [38]);
     // 13 · «Verás»: grúa hasta una vista alta del campo: la línea recta de la bala
-    mv(53.55, [[2.4, 4.5, .4], [1.0, 13, 12]], [[-0.2, 2.0, -3], [3.2, 0, -22]], [44, 52]);
-    mv(55.05, [[1.5, 12, 10]], [[3.2, 0, -22]], [50], 'lin');
+    // «una bala va recta, como un hilo tenso»: desde el parapeto, con teleobjetivo, la línea va del sitio de la cabeza al árbol
+    mv(55.0, [[2.25, 1.32, .45]], [[-0.9, 1.3, 0.1]], [36]);
+    mv(55.0005, [[3.7, 2.5, -0.15]], [[-0.75, 2.55, -0.35]], [46], 'lin');   // corte seco al plano de lado
     // 14 · baja otra vez a la trinchera: mete la varilla, pone el ojo detrás
-    mv(56.1, [[3.2, 5.0, .5], [3.5, 1.9, .5]], [[-0.6, 1.6, -0.2], [-0.5, 1.8, -0.4]], [44, 44]);
-    mv(60.6, [[3.2, 1.95, .45]], [[-0.5, 1.95, -0.4]], [41]);
-    // 15 · por la línea de la varilla hasta el árbol roto: brilla una mira
-    mv(61.2, [[L.eye[0] + .7, L.eye[1] + 1.0, L.eye[2] + .55]], [V.add(L.eye, V.mul(L.rodDir, 3))], [34]);
-    mv(63.75, [V.add(L.eye, [0, 1.35, 0]), V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [V.add(L.eye, V.mul(L.rodDir, 20)), TREE_SCOPE], [30, 3.6], 'inOut');
-    mv(64.3, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [TREE_SCOPE], [3.4], 'lin');
+    // de lado: ojo → cabeza → varilla (se ve la línea entera)
+    mv(56.1, [[3.4, 2.55, -0.2]], [[-0.75, 2.6, -0.35]], [46]);
+    mv(57.7, [[3.0, 2.7, -0.3]], [[-0.75, 2.75, -0.35]], [44]);
+    // «pone el ojo detrás… y la varilla apunta»: por encima de su hombro, mirando por la varilla
+    // corte a la vista por encima de la varilla: la cabeza abajo con la varilla saliendo, al fondo el árbol
+    mv(58.14, [[2.9, 2.72, -0.3]], [[-0.75, 2.78, -0.35]], [44]);
+    { const P1 = V.add(V.add(L.eye, V.mul(L.rodDir, -0.6)), [0, .38, 0]);
+      mv(58.1405, [P1], [TREE_SCOPE], [40], 'lin'); mv(60.6, [V.add(P1, V.mul(L.rodDir, 0.25))], [TREE_SCOPE], [36]);
+      mv(61.2, [V.add(P1, V.mul(L.rodDir, 0.4))], [TREE_SCOPE], [34]); }
+    mv(63.75, [V.add(L.eye, V.add(V.mul(L.rodDir, 1.1), [0, .62, 0])), V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, .08, 0]))], [TREE_SCOPE, TREE_SCOPE], [3.6], 'inOut');
+    mv(64.3, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, .08, 0]))], [TREE_SCOPE], [3.4], 'lin');
     // 16 · vuelve hacia atrás: el sargento pide el fusil, apunta y dispara
-    mv(64.7, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [TREE_SCOPE], [42], 'out');   // se abre el zoom sin dejar de mirar el árbol
-    mv(65.3, [[2.4, 4.6, .6], [3.6, 1.7, .5]], [[0.6, 2.9, -2.2], [-0.1, 1.8, -0.45]], [42, 46]);   // y vuelve con el grupo
-    mv(L.fire, [[3.4, 1.7, .5]], [[0.0, 1.85, -0.45]], [44]);
+    // corte seco de vuelta al grupo (sin vuelo vacío): el sargento pide el fusil, se sube a la caja y apunta
+    mv(64.7, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, .08, 0]))], [TREE_SCOPE], [3.4], 'lin');
+    mv(64.7005, [[3.8, 2.15, .6]], [[-0.5, 2.2, -0.2]], [52], 'lin');
+    mv(L.fire, [[3.5, 2.3, .7]], [[-0.1, 2.45, -0.3]], [50]);
     // 17 · la bala del sargento: la cámara la sigue por encima del campo hasta el árbol… y el francotirador cae
-    cu(L.shit, t => { const u = E.inOut(u01(t, L.fire, L.shit)), A = [3.4, 1.7, .5], B = [7.5, 3.1, -42.6], p = M.cr([A, [2.6, 3.4, -0.1], [1.4, 3.7, -2.2], [4.0, 4.0, -22], B], u), l = V.lerp([0.0, 1.85, -0.45], [6.5, 2.7, -46], E.inOut(u01(u, .0, .35)));
+    cu(L.shit, t => { const u = E.inOut(u01(t, L.fire, L.shit)), A = [3.4, 2.3, .55], B = [7.5, 3.1, -42.6], p = M.cr([A, [2.6, 3.4, -0.1], [1.4, 3.7, -2.2], [4.0, 4.0, -22], B], u), l = V.lerp([-0.1, 2.45, -0.5], [6.5, 2.7, -46], E.inOut(u01(u, .0, .35)));
       return { p, l, fov: lerp(40, 44, Math.sin(u * Math.PI)) }; });
     mv(G.TOTAL, [[8.6, 3.2, -41.2]], [[6.4, 2.5, -46]], [42], 'out');
   }
@@ -223,7 +231,7 @@
     if (m.f) c = m.f(Math.min(t, m.t1)); else { const u = (E[m.ease])(u01(t, m.t0, m.t1)); c = { p: M.cr(m.pos, u), l: M.cr(m.look, u), fov: fovAt(m.fov, u) }; }
     return c; }
   // suavizado temporal (±0,16 s): ningún giro brusco entre fotogramas que parezca un corte
-  const CUTS = [15.345, 25.692, 34.7495, 36.5495, 37.9002];
+  const CUTS = [15.345, 25.692, 34.7495, 36.5495, 37.9002, 48.6802, 55.0002, 58.1402, 64.7002];
   const SMW = [[-.16, 1], [-.08, 2], [0, 3], [.08, 2], [.16, 1]];
   function camSmooth(t) { const c0 = camBase(t), dist = V.len(V.sub(c0.l, c0.p)); let P0 = [0, 0, 0], D0 = [0, 0, 0], F = 0, W = 0;
     const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > 40.9 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
@@ -249,7 +257,7 @@
 
   // ================= EL FRANCOTIRADOR (vive siempre en su árbol) =================
   function SNIPER(t) { const L = T_, tr = tw(10, 'recarga'), dead = u01(t, L.shit, L.shit + .7);
-    const face = dead > 0 ? 'k_sorpresa' : faceAt(t, [[0, 'k_chulo'], [tw(7, 'facil'), 'k_contento'], [35.3, 'k_chulo'], [36.5, 'k_deadpan'], [38.2, 'k_chulo'], [tw(10, 'sonrie') - .1, 'k_contento'], [tr - .1, 'k_chulo'], [62, 'k_chulo']]);
+    const face = dead > 0 ? 'k_sorpresa' : faceAt(t, [[0, 'k_chulo'], [tw(7, 'facil'), 'k_contento'], [35.3, 'k_chulo'], [36.5, 'k_deadpan'], [38.2, 'k_chulo'], [tw(10, 'sonrie') - .1, 'k_contento'], [tr - .1, 'k_chulo'], [62, 'k_chulo'], [L.fire - .4, 'k_miedo']]);
     const rl = t > tr && t < tr + .6 ? Math.sin(u01(t, tr, tr + .55) * Math.PI) : 0;
     const o = sniperBase(t, { face, pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120 + 140 * rl, -150 + 40 * rl], hand: 'fist' } } });
     if (dead > 0) { const e = E.out(dead); Object.assign(o, { rot: 80 * e, foot: [SNIP[0] + .35 * e, SNIP[1], SNIP[2]], look: [0, -10], legIK: { hip: [0, 170 * (1 - e)], L: [-70, -40 * e], R: [70, -60 * e], kneeOut: .55 }, pose: { L: { d: [-300, -500 * e], hand: 'open' }, R: { d: [300, -500 * e], hand: 'open' } } }); }
@@ -394,7 +402,7 @@
       chars: (t, T) => { const u = u01(t, T.t0, T.t0 + 1.0), uf = E.out(u), c0 = headC(T.t0), tg = tw(9, 'grita');
         const hd = { svg: head({ id: 'h', face: 'k_chulo', cig: 0, holes: 1, stick: false, cap: u < .15 ? 1 : 0, bags: 1 }), id: 'hh', foot: [c0[0] - .5 * uf, c0[1] + .9 * Math.sin(u * Math.PI * .8) - 2.4 * u * u, c0[2] + 1.6 * uf], pivot: [590, 775], H: HEADH, rot: -35 - 540 * uf };
         const gr = t > tg - .1 ? 1 : 0, tk = talk(t, [[9, 'grita']]);
-        const tit = P({ who: 'tit', id: 't', foot: [-0.15, FY, .15], face: gr ? 'k_rabia' : 'k_sorpresa', talk: gr ? Math.max(.5, tk) : .25, head: [10, -10 - 6 * gr, 10], lean: 10 + 4 * gr * Math.sin(t * 20), look: [10, -8] },
+        const tit = P({ who: 'tit', id: 't', foot: [-0.15, FY, .15], face: 'k_miedo', talk: gr ? .8 + .2 * tk : .25, head: [-10, -10 - 6 * gr, -6], lean: 10 + 4 * gr * Math.sin(t * 20), look: [-16, -14 + 8 * gr] },
           { pose: { L: { d: [-200, -320 - 60 * gr], hand: 'open' }, R: { d: [-60, -200 - 60 * gr], hand: 'open' } }, legIK: { hip: [20, 90], L: [-70, 0], R: [70, -40], kneeOut: .55 } });
         return [tit, hd]; },
       fx: (t, T, cam, C) => { const t0 = T.t0, a = u01(t, t0, t0 + .35), c0 = headC(t0); let o = '';
@@ -416,13 +424,17 @@
           return `<circle cx="${px}" cy="${py}" r="${(70 + 20 * Math.sin(t * 8)) * S * 4}" fill="none" stroke="#ffd23a" stroke-width="10" opacity="${a}"/>`; };
         return o + ring(tf, HOLE_F[0], HOLE_F[1]) + ring(tn + .1, HOLE_B[0], HOLE_B[1]); } },
     // 52.9 · vista alta: una bala va recta, como un hilo tenso (del árbol a la trinchera)
-    { n: 'recta', at: () => LT(12).t0, carry: 99,
-      chars: () => [],
-      fx: (t, T, cam, C) => { const A = proj(cam, TREE_SCOPE), B = proj(cam, [HSPOT[0], 3.0, HSPOT[2]]), tb = tw(12, 'bala'), th = tw(12, 'hilo'), u = E.inOut(u01(t, tb, tb + .7)), x = lerp(A[0], B[0], u), y = lerp(A[1], B[1], u);
-        if (u <= 0) return ''; const tense = u01(t, th, th + .3), wob = 14 * Math.exp(-(t - th) * 4) * Math.sin((t - th) * 40) * (t > th), mx = (A[0] + x) / 2 + wob, my = (A[1] + y) / 2 + wob;
-        let o = tense > 0 ? `<path d="M${A[0]},${A[1]} Q${mx},${my} ${x},${y}" stroke="#1a1210" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M${A[0]},${A[1]} Q${mx},${my} ${x},${y}" stroke="#fff3b0" stroke-width="6" fill="none" stroke-linecap="round"/>`
-          : `<path d="M${A[0]},${A[1]} L${x},${y}" stroke="#fff3b0" stroke-width="8" stroke-dasharray="24 18" stroke-linecap="round"/>`;
-        if (u < 1) o += `<circle cx="${x}" cy="${y}" r="12" fill="#ffd23a" stroke="#1a1210" stroke-width="5"/>`; return o; } },
+    { n: 'recta', at: () => LT(12).t0,
+      chars: (t, T) => { const tit = P({ who: 'tit', id: 't', foot: [-1.1, FY, 0.25], face: faceAt(t, [[0, 'k_chulo'], [tw(12, 'recta'), 'k_contento'], [tw(12, 'hilo'), 'k_chulo']]), blink: blink(t, 1), look: [-6, 10] }, life(t, 1, .5), { pose: { L: { d: [150, 40], hand: 'open' }, R: { d: [-230, -60], hand: 'open', front: 1 } } });
+        const L = [tit]; L.hd = head({ id: 'h', face: 'k_chulo', holes: 1, stick: false, cap: 0, bags: 1 }, 1); return L; },
+      fx: (t, T, cam, C) => { let o = held(cam, C[0], 'L', C.hd, 590, 775, HEADH / 1.6 * 1.05, 0, [250, -40]); const k = HEADH / 1.6 * 1.05, h = hand(C[0], 'L');
+        const [cx, cy0, S] = pt(cam, C[0], h[0] + 170 + (HOLE_F[0] - 590) * k, h[1] - 150 + (HOLE_F[1] - 775) * k), cy = cy0 + 26 * S * 4, tb = tw(12, 'bala'), th = tw(12, 'hilo'), sl = .05;
+        const u = E.inOut(u01(t, tb - .1, tb + .6)); if (u <= 0) return o; const x0 = -60, x1 = lerp(-60, 1140, u), Y = x => cy + (x - cx) * sl;
+        const tense = u01(t, th, th + .25), wob = 22 * Math.exp(-Math.max(0, t - th) * 5) * Math.sin((t - th) * 45) * (t > th), mx = (x0 + x1) / 2, my = (Y(x0) + Y(x1)) / 2 + wob;
+        o += tense > 0 ? `<path d="M${x0},${Y(x0)} Q${mx},${my} ${x1},${Y(x1)}" stroke="#1a1210" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M${x0},${Y(x0)} Q${mx},${my} ${x1},${Y(x1)}" stroke="#fff3b0" stroke-width="7" fill="none" stroke-linecap="round"/>`
+          : `<path d="M${x0},${Y(x0)} L${x1},${Y(x1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 18" stroke-linecap="round"/>`;
+        if (u < 1) o += `<circle cx="${x1}" cy="${Y(x1)}" r="13" fill="#ffd23a" stroke="#1a1210" stroke-width="5"/>`;
+        return o; } },
     // 55.0 · sube a una caja en el escalón, pone la cabeza en su palo donde le dieron, mete la varilla por los dos agujeros y pone el ojo detrás
     { n: 'varilla', at: () => 55.0,
       chars: (t, T) => { const L = T_, to = tw(13, 'ojo'), e = E.inOut(u01(t, to - .3, to + .2)), ta = tw(13, 'apunta');
@@ -430,7 +442,8 @@
           { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'fist' } } });
         const sar = P({ who: 'sar', id: 's', foot: L.sarV, face: faceAt(t, [[0, 'k_rabia'], [to, 'k_sorpresa'], [60.6, 'k_chulo']]), blink: blink(t, 2), look: [-16, -10] }, life(t, 2), { pose: { L: { d: [-260, -120], hand: 'open' }, R: { d: [-40, 420], hand: 'open' } } });
         const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, .3], face: faceAt(t, [[0, 'k_chulo'], [ta, 'k_sorpresa'], [60.6, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
-        const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1 }), L.vHC, L.vLs);
+        const cp = camAt(t).p, bk = Math.abs(cp[0] - L.vHC[0]) < 1.3 && cp[2] > L.vHC[2] + .3;   // desde detrás (POV) se ve la nuca con su agujero
+        const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1, back: bk }), L.vHC, L.vLs);
         return [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd]; },
       fx: (t, T, cam, C) => { const L = T_, ti = C[3], h = C[4], tm = tw(13, 'mete'), ta = tw(13, 'apunta'), r = E.out(u01(t, tm, tm + .8)), ext = E.inOut(u01(t, ta - .1, ta + .9));
         // sujeta el palo con la izquierda
@@ -438,7 +451,7 @@
         // la varilla en 3D: pasa por el centro de la cabeza en la dirección del árbol
         const c = L.vHC, back = V.add(c, V.mul(L.rodDir, -0.3 - .9 * (1 - r))), front = V.add(c, V.mul(L.rodDir, .55 - .9 * (1 - r)));
         const A = proj(cam, back), B = proj(cam, front), Sc = Math.hypot(...V.sub(proj(cam, c), proj(cam, V.add(c, [0, .1, 0])))) * 10;
-        const pov = V.len(V.sub(camAt(t).p, c)) < 2.2, RT = pov ? { A, B } : rodThrough(cam, h, A, B, Math.max(5, .018 * Sc)), sh = [RT.B[0] - B[0], RT.B[1] - B[1]];
+        const pov = V.len(V.sub(camAt(t).p, c)) < .5, RT = pov ? { A, B } : rodThrough(cam, h, A, B, Math.max(5, .018 * Sc)), sh = [RT.B[0] - B[0], RT.B[1] - B[1]];
         grab(cam, ti, 'R', RT.A[0], RT.A[1], u01(t, tm - .4, tm) * (1 - u01(t, tw(13, 'ojo') - .5, tw(13, 'ojo') - .1)));
         if (pov) return ''; let o = '';
         if (ext > 0) { const F0 = proj(cam, V.add(c, V.mul(L.rodDir, .55 + 25 * ext))), F = [F0[0] + sh[0], F0[1] + sh[1]], B2 = RT.B; o += `<path d="M${B2[0].toFixed(1)},${B2[1].toFixed(1)} L${F[0].toFixed(1)},${F[1].toFixed(1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 22" stroke-linecap="round" opacity="${(1 - u01(t, 62.3, 62.9)).toFixed(2)}"/>`; }
@@ -452,7 +465,7 @@
         const tit = P({ who: 'tit', id: 't', foot: L.titV, face: faceAt(t, [[0, 'k_contento'], [L.fire, 'k_sorpresa'], [L.fire + 1.4, 'k_contento']]), look: [16, -4], blink: blink(t, 1) }, life(t, 1, .5), { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } });
         const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, .3], face: faceAt(t, [[0, 'k_chulo'], [tp, 'k_sorpresa'], [L.fire, 'k_sorpresa'], [L.fire + 1.0, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
         const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1 }), L.vHC, L.vLs);
-        const C = [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd]; Object.assign(C, { give, aim, k }); return C; },
+        const C = [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd, box('bx2', [L.sarA[0], .47, L.sarA[2]])]; Object.assign(C, { give, aim, k }); return C; },
       fx: (t, T, cam, C) => { const L = T_, s = C[0], b = C[1], ti = C[3], h = C[4]; let o = '';
         // la varilla sigue en la cabeza
         const c = L.vHC, A = proj(cam, V.add(c, V.mul(L.rodDir, -0.3))), B = proj(cam, V.add(c, V.mul(L.rodDir, .55))); if (V.len(V.sub(camAt(t).p, c)) > 2.2) rodThrough(cam, h, A, B, 7);
@@ -478,9 +491,10 @@
     L.tl = tw(8, 'levanta'); L.humo = tw(8, 'humo'); L.pam = tw(9, 'pam'); L.hit = L.pam + .5;
     L.fire = tw(15, 'francotirador'); L.shit = L.fire + .6;
     // la varilla: el soldado sube a una caja en el escalón; la cabeza en su palo donde le dieron; la varilla apunta al árbol
-    L.titV = [-0.25, .92, -0.3]; L.sarV = [-1.2, FY, -0.75]; L.sarA = [-0.3, .47, -0.9]; L.vLs = 1500;
-    L.vHC = [HSPOT[0], 2.55, HSPOT[2]]; L.rodDir = V.norm(V.sub(TREE_SCOPE, L.vHC));
-    L.eye = V.add(L.vHC, V.mul(L.rodDir, -1.05)); L.pov0 = 61.2; L.pov1 = 64.4;
+    L.sarV = [-2.0, FY, 0.45]; L.sarA = [0.25, 1.3, -0.8]; L.vLs = 1500;
+    // la cabeza asoma justo por encima del parapeto (2,82) y el titiritero, subido a una caja, pone el ojo detrás en la misma línea
+    L.vHC = [HSPOT[0], 2.95, HSPOT[2]]; L.rodDir = V.norm(V.sub(TREE_SCOPE, L.vHC));
+    L.eye = V.add(L.vHC, V.mul(L.rodDir, -1.05)); L.titV = [L.eye[0], 1.3, L.eye[2]]; L.pov0 = 61.2; L.pov1 = 64.4;
     buildCam();
     SH.forEach(s => { s.t0 = s.at(); }); SH.forEach((s, i) => { s.t1 = i + 1 < SH.length ? SH[i + 1].t0 : G.TOTAL; }); return SH; }
   const shotAt = t => { let s = SH[0]; for (const x of SH) if (t >= x.t0) s = x; return s; };
@@ -507,7 +521,7 @@
     return C; }
   // cambio de cara animado: busca hacia atrás (fotograma a fotograma) la cara anterior de cada personaje y cuánto hace que cambió
   const FACEC = {}, MORPH_D = .3;
-  const snFace = (sn, t) => sn.face === 'k_chulo' && t % 2.6 > 1.75 && t < T_.shit ? 'k_contento' : sn.face;
+  const snFace = (sn, t) => sn.face === 'k_chulo' && t % 2.6 > 1.75 && t < 60 ? 'k_contento' : sn.face;
   function facesAt(t) { const key = Math.round(t * 30); if (FACEC[key]) return FACEC[key]; const m = {};
     try { const s = shotAt(t); let C = s.chars(t, s); if (s.carry && t < s.carry) { let pv = prevOf(s); if (pv.carry && pv.chars().length === 0) pv = prevOf(pv); C = pv.chars(t, pv).concat(C); }
       for (const ch of C) if (ch && ch.face) m[ch.id || ch.who] = varyFace(ch, t).face; } catch (e) { }
