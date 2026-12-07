@@ -122,6 +122,22 @@ Si la consola muestra `PAGE ERROR`, arréglalo primero. **Mira también la fluid
 
 Escribe `audio.py` siguiendo `references/sound.md` (cama musical, ambiente por escena, un efecto por cada acción, stings en las revelaciones, riser al final) y pruébalo: `python3 -I audio.py --voice`.
 
+### 4b. COMPROBADOR (obligatorio antes de CADA entrega, dic-2026)
+
+```bash
+node engine_3d/pjT/audit_pjT.js <carpeta_video> <N> <WS>/comp<N>/audit<N>.json 0.1     # vídeos pjT: cámara, personajes, caras
+python3 -I scripts/comprobador.py <video>.mp4 --audit <WS>/comp<N>/audit<N>.json \
+        [--aprobada audit_de_la_version_que_el_usuario_ya_vio.json] --out <WS>/comp<N>
+```
+Sin `--audit` (otros motores) hace igualmente las pruebas de imagen, luces y sonido. Mira:
+imagen (fotogramas sueltos, cámara dentro de algo, negro, congelado) · luces (oscuro, quemado, parpadeos, personaje sin la luz del sitio) ·
+planos (cámara que atraviesa personajes, cabezas/cascos cortados, planos vacíos, cámara quieta > 3 s) · superpuestos (personajes uno dentro de otro,
+cara del que habla tapada) · bugs (errores, teletransportes, cosas que aparecen de golpe) · lógica (personaje repetido, habla alguien que no se ve,
+salto de eje) · caras (rotas al hablar o en la transición; `hoja_caras.jpg`) · cámara cambiada respecto a la versión aprobada · sonido · versión ligera `_VER.mp4`.
+- **Con un ERROR no se entrega.** Cada AVISO se mira en `hoja_fallos.jpg` y se decide.
+- Guarda el `audit` de cada versión entregada (`<proyecto>/checks/`): la siguiente se compara con `--aprobada` y **todo cambio de cámara que el usuario no pidió se le pregunta antes** con foto antes/después.
+- Después sigue haciendo la revisión a mano (`revision_final.py`): el programa no sabe si lo que dice la voz se ve, ni si la historia tiene lógica.
+
 ### 5. Render y entrega
 
 ```bash

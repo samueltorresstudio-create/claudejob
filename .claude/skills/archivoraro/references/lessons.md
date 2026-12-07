@@ -3,6 +3,9 @@
 Revisa esta lista con la hoja de contacto delante antes de entregar cualquier vídeo. Cada punto es algo que el usuario detectó y hubo que rehacer.
 
 ## Revisión final obligatoria (SIEMPRE, antes de dar cualquier vídeo)
+**Primero el COMPROBADOR** (`scripts/comprobador.py`, ver SKILL.md paso 4b): con un solo ERROR no se entrega. En el 82 encontró
+3 fotogramas rotos (cámara atravesando un poste en 31,5 y 63,07 s; cabeza de cartón cambiada en 15,03 s), la cámara atravesando
+al sargento (9,3 s) y la cara de miedo que se rompía al hablar: todo eso se me había escapado mirando hojas. Después, la revisión a mano:
 
 En el 82 v2 el usuario encontró fallos que se veían a simple vista: «no quiero gastar más tokens en tonterías, eso lo tienes que ver TÚ». Causas: solo se revisaron los tramos cambiados, se buscaron fallos técnicos y no de contenido, y con pocas miniaturas. Desde entonces:
 
@@ -392,3 +395,10 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 ## No cambiar planos que el usuario ya ha visto sin preguntar (82, dic-2026)
 - En la revisión final del 82 cambié por mi cuenta los vuelos de cámara (intro, «mientras», «sonríe») por cortes secos y movi el primer plano del sargento. Al usuario le gustaba la cámara de antes y se enfadó.
 - Regla: en la revisión final solo se arreglan fallos claros (cortes de cabeza, fantasmas, caras rotas). Si un plano «podría estar mejor» (vuelo por el campo, otro encuadre), **pregunta antes** y enseña el antes/después; no lo cambies tú.
+
+## Proceso para no repetir fallos (dic-2026, el usuario lo pidió tras el 82)
+1. **Fotos de todos los planos antes del render**; lo que el usuario aprueba queda bloqueado. Cambiarlo = preguntar con antes/después.
+2. **Comprobador** sin errores antes de cada entrega, y `--aprobada` contra la última versión que vio.
+3. **Siempre dos archivos**: `_VER.mp4` ligero (≈20 MB, se ve en el móvil; el de 75 MB no le cargaba) y el completo para subir.
+4. **Fotogramas en un sitio que sobreviva a un reinicio** (`<proyecto>/frames` o el scratchpad, NO `/dev/shm`): en el 82 se borraron al reiniciarse el contenedor.
+5. **Siempre en español**, también los mensajes cortos.
