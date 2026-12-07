@@ -91,3 +91,4 @@ Así conservan el trazo, el tamaño grande y la colocación en 3/4 (rasgos centr
 - sorpresa = cejas de sorpresa2 + ojos redondos de abiertos2 + O de sorpresa2
 - preocupado / miedo = cejas de rabia volteadas en horizontal (punta de dentro arriba)
 - guiño = ojo ^ de contento + ojo de chulo; dudoso = ceja de chulo bajada + ceja alta de sorpresa2
+- **Ojos saltones** (le gustan al usuario, como los soldados del vídeo de referencia): `saltón(cx,cy,r,px,py,pr)` en caras_nuevas3.js. Aro negro grueso (blanco = 0,76 r), pupila negra, los dos casi pegados y grandes (r≈70). Van en sorpresa, preocupado, miedo, guiño (ojo abierto) y k_saltones (mirada fija). Con ojos grandes, las cejas más arriba.
