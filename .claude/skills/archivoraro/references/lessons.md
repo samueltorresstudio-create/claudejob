@@ -2,6 +2,25 @@
 
 Revisa esta lista con la hoja de contacto delante antes de entregar cualquier vídeo. Cada punto es algo que el usuario detectó y hubo que rehacer.
 
+## Revisión final obligatoria (SIEMPRE, antes de dar cualquier vídeo)
+
+En el 82 v2 el usuario encontró fallos que se veían a simple vista: «no quiero gastar más tokens en tonterías, eso lo tienes que ver TÚ». Causas: solo se revisaron los tramos cambiados, se buscaron fallos técnicos y no de contenido, y con pocas miniaturas. Desde entonces:
+
+- Revisa el **mp4 final entero** con `scripts/revision_final.py` (3 fps) y abre **todas** las hojas; también lo que «ya estaba bien» en la versión anterior.
+- Míralo como espectador, no como programador: ¿se entiende cada plano sin sonido?, ¿engancha?
+- En cada miniatura comprueba:
+  - texto o marcas ajenas en texturas (en el 82 salía «DAILY…» en la cabeza de cartón);
+  - fondos negros (cámara dentro de una pared) y planos vacíos o solo cielo;
+  - personajes cortados por el borde o primeros planos enormes con el casco cortado (pierden retención);
+  - objetos sin mano y brazo que los sujeten (pincel, palo, cerilla) o manos sueltas;
+  - efectos sobre el personaje equivocado (vapor del enfadado saliendo de otro);
+  - planos quietos más de 3 s o sin acción;
+  - caras que no encajan (sonreír al recibir un disparo) y personajes que no miran lo que pasa;
+  - subtítulos tapados;
+  - que lo que dice la voz se vea, sobre todo el truco o giro principal;
+  - personajes que aparecen sin presentarlos y saltos de luz sin motivo.
+- Solo entregas cuando una revisión completa sale con **cero** fallos.
+
 ## Personajes
 
 - Un personaje nuevo hecho con el cuerpo de otro y otros colores **parece el mismo**: «Lucía era el ladrón pero más bajito». Niños con cuerpo de niño (`kid`/`person`, o `A` a escala .5 con coletas), mujeres con `fem`, peinado distinto, ropa distinta. La madre llevaba moño: respétalo en todas las escenas.
