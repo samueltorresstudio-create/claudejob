@@ -80,8 +80,18 @@
   function rageFX(cam, ch, t, k) { if (k <= .02) return ''; const [cx, cy, S] = pt(cam, ch, 595, 560), R = 330 * S; let o = '';
     const vb = 1 + .18 * Math.abs(Math.sin(t * 9)), vx = cx + R * .62, vy = cy - R * .72, v = 70 * S * vb * k, sw = Math.max(3, 22 * S);
     for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) o += `<path d="M${vx + a * v * .25},${vy + b * v} Q${vx + a * v * .25},${vy + b * v * .25} ${vx + a * v},${vy + b * v * .25}" stroke="#e0283c" stroke-width="${sw.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
-    for (let i = 0; i < 6; i++) { const side = i % 2 ? 1 : -1, ph = (t * 1.6 + i * .37) % 1, x = cx + side * R * (.92 + .75 * ph), y = cy - R * (.35 + 1.5 * ph), r = (30 + 110 * ph) * S;
-      o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#f4f0ff" stroke="#b8b0c8" stroke-width="${Math.max(2, 8 * S).toFixed(1)}" opacity="${(.95 * (1 - ph * ph) * k).toFixed(2)}"/>`; }
+    // vapor realista: partículas que salen a presión por los lados (bajo el ala del casco), frenan, suben por calor y se abren; turbulencia + desenfoque
+    const fid = 'stm' + Math.round(t * 30), bx0 = cx - R * 3.2, by0 = cy - R * 3.4; let ps = '';
+    for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 40; i++) {
+      const life = 1.3, born = Math.floor(t / .033) * .033 - i * .033, age = t - born; if (age < 0 || age > life) continue; const u = age / life;
+      const sd = Math.sin(i * 12.9898 + side * 78.233) * 43758.5453, rnd = sd - Math.floor(sd), puff = .55 + .45 * Math.abs(Math.sin(born * 7.3));
+      const ang = (18 + 30 * rnd) * Math.PI / 180, v0 = R * (2.6 + 1.2 * rnd) * puff, dist = v0 * (1 - Math.exp(-age * 3.2)) / 3.2 * 3.2;
+      const x = cx + side * (R * .98 + Math.cos(ang) * dist * .55 + 22 * S * Math.sin(age * 5 + i)), y = cy - R * .08 - Math.sin(ang) * dist * .55 - R * 1.3 * age * age;
+      const r = (22 + 170 * Math.pow(u, .7)) * S * (.8 + .4 * rnd), op = k * .95 * Math.pow(1 - u, 1.2) * (u < .08 ? u / .08 : 1);
+      ps += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${fid}g)" opacity="${op.toFixed(3)}"/>`; }
+    o += `<defs><radialGradient id="${fid}g"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".6" stop-color="#f2f3f8" stop-opacity=".85"/><stop offset="1" stop-color="#dfe3ec" stop-opacity="0"/></radialGradient>
+      <filter id="${fid}" filterUnits="userSpaceOnUse" x="${bx0.toFixed(0)}" y="${by0.toFixed(0)}" width="${(R * 6.4).toFixed(0)}" height="${(R * 4.2).toFixed(0)}"><feTurbulence type="fractalNoise" baseFrequency="${(.012 / Math.max(.4, S * 3)).toFixed(4)}" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="${(90 * S * 3).toFixed(0)}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="${Math.max(1.5, 9 * S * 3).toFixed(1)}"/></filter></defs>
+      <g filter="url(#${fid})">${ps}</g>`;
     return o; }
   // pincel pequeño en la mano: punta (x,y) en la cara, mango hasta un poco más allá de la mano
   const brushSVG = (x, y, hx, hy, S, op = 1) => { const dx = hx - x, dy = hy - y, ex = x + dx * 1.35, ey = y + dy * 1.35, bx = x + dx * .22, by = y + dy * .22, w = Math.max(3, 16 * S);
