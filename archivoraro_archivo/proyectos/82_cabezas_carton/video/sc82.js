@@ -13,7 +13,13 @@
   const LT = i => G.LINES[i];
   const u01 = (t, a, b) => cl((t - a) / (b - a));
   const env = (t, a0, a1, b0, b1) => E.inOut(u01(t, a0, a1)) * (1 - E.inOut(u01(t, b0, b1)));
-  function talk(t, spans) { for (const [i, from] of spans) { const L = LT(i); let on = from == null; for (const w of L.w) { if (!on && norm(w[2]).startsWith(norm(from))) on = true; if (on && t >= w[0] && t <= w[1] + .04) { const q = (t - w[0]) / Math.max(.12, w[1] - w[0]); return .35 + .65 * Math.abs(Math.sin(q * Math.PI * Math.max(1, Math.round(w[2].length / 3)))); } } } return 0; }
+  // habla como en las referencias: en toda la frase la boca es un óvalo pequeño; dentro de cada palabra cambia de tamaño cada ~0,08 s (raya, óvalo, O, O grande)
+  const VIS = [.32, .62, .9, .5, 1, .28, .75, .45];
+  function talk(t, spans) { for (const [i, from] of spans) { const L = LT(i); let on = from == null, t0 = null, t1 = null;
+      for (const w of L.w) { if (!on && norm(w[2]).startsWith(norm(from))) on = true; if (on) { if (t0 == null) t0 = w[0]; t1 = w[1]; } }
+      if (t0 == null || t < t0 - .03 || t > t1 + .06) continue;
+      for (const w of L.w) if (w[0] >= t0 && t >= w[0] && t <= w[1] + .02) { const k = Math.floor(t * 12.5), h = (k * 7 + Math.floor(w[0] * 31)) % VIS.length; return VIS[h]; }
+      return .08; } return 0; }
   const blink = (t, seed) => { const p = 2.6 + (seed % 3) * .7, x = (t + seed * 1.37) % p; return x < .11 ? 1 : 0; };
   const life = (t, seed, a = 1) => ({ head: [N(t * .7, seed) * 5 * a, N(t * .5, seed + 2) * 3 * a, N(t * .6, seed + 4) * 5 * a], lean: N(t * .4, seed + 6) * 2.5 * a });
   function walkF(ph, amp = 1) { const s = Math.sin(ph), c = Math.cos(ph);
@@ -67,6 +73,19 @@
       o += stickLine(a, m, lw, col) + `<path d="M${m[0].toFixed(1)},${m[1].toFixed(1)} L${e[0].toFixed(1)},${e[1].toFixed(1)}" stroke="${col}" stroke-width="${(lw * .8).toFixed(1)}" stroke-linecap="butt"/>`; }
     if (s2 < len) o += stickLine(at(Math.max(s2, 0)), b, lw, col);                       // reaparece por detrás de la nuca
     hd.svg = hd.svg + o; return { A: Wc(a), B: Wc(b) }; }
+  // enfado: piel morada (mezcla) + venita en cruz que late + vapor por los lados de la cabeza
+  const SK0 = ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'], SK1 = ['#b884e6', '#a26cd6', '#8c54c2', '#6c3aa0'];
+  const hx2 = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], mixC = (a, b, k) => '#' + hx2(a).map((v, i) => Math.round(v + (hx2(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
+  const rageSkin = k => k <= .01 ? undefined : SK0.map((c, i) => mixC(c, SK1[i], cl(k)));
+  function rageFX(cam, ch, t, k) { if (k <= .02) return ''; const [cx, cy, S] = pt(cam, ch, 595, 560), R = 330 * S; let o = '';
+    const vb = 1 + .18 * Math.abs(Math.sin(t * 9)), vx = cx + R * .62, vy = cy - R * .72, v = 70 * S * vb * k, sw = Math.max(3, 22 * S);
+    for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) o += `<path d="M${vx + a * v * .25},${vy + b * v} Q${vx + a * v * .25},${vy + b * v * .25} ${vx + a * v},${vy + b * v * .25}" stroke="#e0283c" stroke-width="${sw.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+    for (let i = 0; i < 6; i++) { const side = i % 2 ? 1 : -1, ph = (t * 1.6 + i * .37) % 1, x = cx + side * R * (.92 + .75 * ph), y = cy - R * (.35 + 1.5 * ph), r = (30 + 110 * ph) * S;
+      o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#f4f0ff" stroke="#b8b0c8" stroke-width="${Math.max(2, 8 * S).toFixed(1)}" opacity="${(.95 * (1 - ph * ph) * k).toFixed(2)}"/>`; }
+    return o; }
+  // pincel pequeño en la mano: punta (x,y) en la cara, mango hasta un poco más allá de la mano
+  const brushSVG = (x, y, hx, hy, S, op = 1) => { const dx = hx - x, dy = hy - y, ex = x + dx * 1.35, ey = y + dy * 1.35, bx = x + dx * .22, by = y + dy * .22, w = Math.max(3, 16 * S);
+    return `<g stroke-linecap="round" opacity="${op.toFixed(2)}"><path d="M${bx},${by} L${ex},${ey}" stroke="#1a1210" stroke-width="${(w * 1.6 + 2).toFixed(1)}"/><path d="M${bx},${by} L${ex},${ey}" stroke="#c0402a" stroke-width="${w.toFixed(1)}"/><path d="M${x},${y} L${bx},${by}" stroke="#2a1c18" stroke-width="${(w * 2).toFixed(1)}"/><path d="M${bx},${by} L${x + dx * .3},${y + dy * .3}" stroke="#c8c8c0" stroke-width="${(w * 1.7).toFixed(1)}"/></g>`; };
   const V2a = (p, q) => [p[0] + q[0], p[1] + q[1]];
   const stickLine = (a, b, w, col = '#7a5030') => `<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="#1a1210" stroke-width="${(w * 1.45 + 3).toFixed(1)}" stroke-linecap="round"/><path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
   function gun(cam, c, at, ang, ps, kick = 0) { const [hx, hy, S] = pt(cam, c, at[0], at[1]), fl = Math.abs(ang) > 90;
@@ -239,10 +258,8 @@
           pose: { L: { d: [260, -120], hand: 'fist', front: 1 }, R: { d: [-60, 300], hand: 'open' } } }),
           { svg: head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0, reveal: r }), id: 'hh', foot: CRATE, pivot: [590, 1430], H: HEADH, rv: r }]; },
       fx: (t, T, cam, C) => { const ti = C[0], h = C[1], tp = paintFace('k_chulo', h.rv, 'x').tip, [x, y, S] = pt(cam, h, tp[0], tp[1] + 10);
-        const Lb = 520 * S, ang = (10 + 8 * Math.sin(t * 7)) * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang);
-        grab(cam, ti, 'L', hx, hy, 1); const ex = x + Lb * 1.3 * Math.cos(ang), ey = y + Lb * 1.3 * Math.sin(ang), w = Math.max(5, 60 * S);
-        return `<g stroke-linecap="round"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${w * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${w}"/>
-          <path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${w * 1.2}"/></g>`; } },
+        const Lb = 190 * S, ang = (25 + 14 * Math.sin(t * 7)) * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang);
+        grab(cam, ti, 'L', hx, hy, 1); return brushSVG(x, y, hx, hy, S); } },
     // 5.84 · el sargento llega andando y le ARRANCA la cabeza de las manos; grita
     { n: 'sargento', at: () => LT(1).t0,
       chars: (t, T) => { const ta = tw(1, 'arranca'), w = u01(t, T.t0, ta - .1), x = lerp(-4.6, -2.3, E.out(w)), wk = w < 1 ? walkF(t * 9.5, 1 - w * .4) : null;
@@ -252,9 +269,10 @@
           { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -120, g), lerp(400, -600, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_contento'], [ta + .05, 'k_sorpresa'], [8.3, 'k_chulo']]), look: [g > .3 ? 14 : -4, g > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { lean: g > .3 && t < 8.3 ? -6 : 0, pose: g < .3 ? { L: { d: [210, 120], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } : arms([-120, 150], [120, 150]) });
+        const ra = E.inOut(u01(t, ta + .1, ta + .6)); sar.skin = rageSkin(ra); sar.rage = ra; if (tk > 0) sar.head = [(sar.head ? sar.head[0] : 0) + 4 * Math.sin(t * 47) * ra, sar.head ? sar.head[1] : 0, sar.head ? sar.head[2] : 0];
         const L = [sar, tit]; L.held = g < .3 ? [tit, 'L', [0, 0]] : [sar, 'L', [0, 0]]; return L; },
       fx: (t, T, cam, C) => { const [ch, side, off] = C.held, sh = ch.who === 'sar' ? Math.sin(t * 22) * 6 * (talk(t, [[1, 'nos']]) > 0) : 0;
-        return held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8 + sh, off); } },
+        return rageFX(cam, C[0], t, C[0].rage || 0) + held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8 + sh, off); } },
     // 10.8 · ni levanta la vista: recupera la cabeza sin mirar y suelta la frase
     { n: 'vista', at: () => LT(2).t0,
       chars: (t, T) => { const tq = tw(2, 'quiere'), take = E.inOut(u01(t, tw(2, 'levanta'), tw(2, 'levanta') + .7)), up = E.out(u01(t, tq - .3, tq + .1)), tk = talk(t, [[2, 'quiere']]);
@@ -262,8 +280,9 @@
           { head: [0, lerp(16, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 230, take), lerp(150, -380, Math.sin(take * Math.PI)) * (1 - take) + 120 * take], hand: take > .5 ? 'fist' : 'open' }, R: { d: [-60, 300], hand: 'open' } } : { L: { d: [210, 120], hand: 'fist' }, R: { d: tk > 0 ? [-120 + 40 * Math.sin(t * 6), -120] : [-170, -60], hand: 'open', front: 1 } } });
         const sar = P({ who: 'sar', id: 's', foot: [-2.3, FY, -0.72], face: faceAt(t, [[0, 'k_rabia'], [tw(2, 'levanta') + .5, 'k_sorpresa'], [tw(2, 'pues'), 'k_sorpresa']]), blink: blink(t, 2), look: [-14, 6] }, life(t, 2),
           { lean: t > tq ? -5 : 0, pose: { L: { d: [lerp(-120, -10, take), lerp(-600, 470, take)], hand: take < .5 ? 'fist' : 'open' }, R: { d: t > tq ? [-200, -150] : [-120, 300], hand: 'open' } } });
+        const ra = 1 - E.inOut(u01(t, T.t0, T.t0 + .9)); sar.skin = rageSkin(ra); sar.rage = ra;
         const L = [sar, tit]; L.held = take < .5 ? [sar, 'L', [0, 0]] : [tit, 'L', [0, 0]]; return L; },
-      fx: (t, T, cam, C) => { const [ch, side, off] = C.held; return held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8, off); } },
+      fx: (t, T, cam, C) => { const [ch, side, off] = C.held; return rageFX(cam, C[0], t, C[0].rage || 0) + held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8, off); } },
     // 15.36 · deja la cabeza en la caja; le pone la gorra, le pinta las ojeras y le mete el cigarro (cuerpo entero, con SU mano)
     { n: 'gorra', at: () => LT(3).t0,
       chars: (t, T) => { const tg = tw(3, 'gorra'), to = tw(3, 'ojeras'), tc = tw(3, 'cigarro'), cp = E.out(u01(t, tg - .2, tg + .3)), cg = E.out(u01(t, tc - .2, tc + .2));
@@ -282,9 +301,8 @@
         let o = '';
         if (eCap > 0) { const [x, y] = pt(cam, h, 580, 420 - (1 - h.cp) * 500); grab(cam, ti, 'L', x + 10, y + 5, eCap);
           if (h.cp <= 0) { const [gx, gy, S] = pt(cam, h, 590, 470); o += ''; } }
-        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 710 - 130 * Math.sin(t * 9), 850), Lb = 520 * S, ang = 12 * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang); grab(cam, ti, 'L', hx, hy, eBr);
-          const ex = x + Lb * 1.3 * Math.cos(ang), ey = y + Lb * 1.3 * Math.sin(ang), bw = Math.max(5, 60 * S);
-          o = `<g stroke-linecap="round" opacity="${cl(eBr * 3).toFixed(2)}"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${bw * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${bw}"/><path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${bw * 1.2}"/></g>`; }
+        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 710 - 130 * Math.sin(t * 9), 850), Lb = 190 * S, ang = 25 * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang); grab(cam, ti, 'L', hx, hy, eBr);
+          o = brushSVG(x, y, hx, hy, S, cl(eBr * 3)); }
         else if (eCg > 0) { const [x, y] = pt(cam, h, 640 + (1 - h.cg) * 420 + 200, 985); grab(cam, ti, 'L', x, y, eCg); }
         // la gorra viene en su mano desde arriba (se la quita a un compañero)
         return o; } },

@@ -49,18 +49,11 @@ const MORPH = (() => {
     return { P, H }; }
   // HABLAR: la boca se abre desde su propia forma. Bocas finas (sonrisas, rayas): pasan a una «D» negra abierta cuyo borde de arriba
   // sigue la sonrisa, con dientes arriba si se abre mucho. Bocas que ya son huecos (rejilla de dientes, «O»): se estiran hacia abajo.
-  function talkMouth(M, H, k) { if (!M || k < .03) return { M, H }; const b = bb(M), w = b[2] - b[0], h = b[3] - b[1];
-    if (h > .42 * w) { const y0 = b[1], f = 1 + .45 * k, st = P => P.map(p => [p[0], y0 + (p[1] - y0) * f]); return { M: st(M), H: H.map(st) }; }
-    const xm = (b[0] + b[2]) / 2, L = M.reduce((a, p) => p[0] < a[0] ? p : a), R = M.reduce((a, p) => p[0] > a[0] ? p : a), yc = Math.min(...M.filter(p => Math.abs(p[0] - xm) < w * .18).map(p => p[1]));
-    const wd = 1 + .28 * k, top = u => { const x = xm + (b[0] + w * u - xm) * wd, yk = (1 - u) * L[1] + u * R[1]; return [x, yc + (yk - yc) * Math.pow(2 * u - 1, 2)]; };
-    const dep = Math.max(h, (.14 + .62 * k) * w), O = [];
-    for (let i = 0; i <= 27; i++) O.push(top(i / 27));
-    for (let i = 27; i >= 0; i--) { const u = i / 27, t = top(u); O.push([t[0], t[1] + Math.max(h * .5, dep * Math.pow(Math.sin(Math.PI * u), .75))]); }
-    const Ms = lerpP(M, align(M, resample(O)), Math.min(1, k * 1.4)); const out = { M: Ms, H: [] };
-    if (k > .35) { const kk = Math.min(1, (k - .35) / .4), tw = w * .62, x0 = xm - tw / 2, th = Math.min(dep * .3, 20) * kk, T = [];
-      for (let i = 0; i <= 12; i++) { const u = .19 + .62 * i / 12, t = top(u); T.push([t[0], t[1] + 7]); }
-      for (let i = 12; i >= 0; i--) { const u = .19 + .62 * i / 12, t = top(u); T.push([t[0], t[1] + 7 + th]); } if (th > 2) out.H.push(T); }
-    return out; }
+  // boca de hablar (referencias): la boca del gesto se cambia por un óvalo negro pequeño en su sitio; ojos y cejas no cambian
+  function talkMouth(M, H, k) { if (!M || k < .03) return { M, H }; const b = bb(M), w = b[2] - b[0], xm = (b[0] + b[2]) / 2, ym = (b[1] + b[3]) / 2 - .05 * w;
+    const W = Math.min(175, Math.max(95, .46 * w)), rx = W / 2 * (1 - .12 * k), ry = W / 2 * (.22 + .8 * k), O = [];
+    for (let i = 0; i < 56; i++) { const q = i / 56 * 2 * Math.PI; O.push([xm + rx * Math.cos(q), ym + ry * Math.sin(q)]); }
+    return { M: O, H: [] }; }
   function path2(f0, f1, u0, talk) { const { P, H } = parts(f0, f1, u0); const tm = talkMouth(P.mouth, H, talk || 0); P.mouth = tm.M;
     let out = ''; for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) if (P[r]) out += path(P[r]); tm.H.forEach(h => out += path(h)); return out; }
   return { path: path2, roles };
