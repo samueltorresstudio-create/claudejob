@@ -141,14 +141,17 @@
     const L = T_;
     // 1 · pinta (plano abierto, cuerpo entero) → la cámara sube, sale de la trinchera y VUELA por encima del campo hasta el francotirador
     mv(2.75, [[2.9, 1.28, .5]], [[-1.82, .95, .3]], [39], 'lin');
-    mv(4.75, [[2.75, 2.7, .3], [2.6, 5.0, -0.4], [3.4, 9.5, -12], [6.8, 6.0, -31], [8.7, 3.5, -39.0]], [[-1.2, 2.0, -2], [-0.6, 2.8, -6], [5.5, 2.5, -46], [5.6, 2.6, -46], [5.8, 3.0, -46]], [40, 42, 50, 44, 36]);
-    mv(5.2, [[8.5, 3.45, -39.4]], [[5.8, 3.0, -46]], [35], 'lin');
+    mv(3.8, [[2.8, 1.3, .5]], [[-1.82, .97, .3]], [38], 'lin');
+    mv(3.8005, [[9.4, 3.6, -38.8]], [[6.4, 3.0, -46]], [40], 'lin');   // corte seco al francotirador (sin vuelo vacío)
+    mv(5.835, [[8.7, 3.45, -40.6]], [[6.4, 3.05, -46]], [36], 'lin');
     // … y vuelve volando a la trinchera justo cuando llega el sargento
-    fly(6.75, [[8.0, 8.5, -26], [4.6, 6.8, -5], [3.6, 3.4, .35], [3.0, 1.45, .6]], [-1.9, 1.05, -0.15], [40, 48, 44, 42]);
+    mv(5.8355, [[3.0, 1.45, .6]], [[-1.9, 1.05, -0.15]], [42], 'lin');   // corte seco a la trinchera: llega el sargento
+    mv(6.75, [[2.4, 1.48, .58]], [[-1.95, 1.2, -0.2]], [42]);
     // 2 · bronca: entra al plano medio de los dos, se mete en la cara del sargento al gritar y rodea hacia el titiritero
-    mv(7.5, [[1.5, 1.5, .55]], [[-2.1, 1.45, -0.3]], [42]);
-    mv(9.2, [[0.9, 1.64, -0.4]], [[-2.0, 1.62, -0.62]], [38]);
-    mv(10.75, [[-5.6, 1.55, 0.6], [-5.4, 1.5, 0.62]], [[-2.0, 1.4, -0.42], [-1.95, 1.4, -0.4]], [44, 43]);
+    mv(7.5, [[1.5, 1.5, .55]], [[-2.1, 1.45, -0.3]], [46]);
+    mv(9.2, [[0.75, 1.78, -0.72]], [[-2.2, 1.85, -0.85]], [42]);
+    mv(10.78, [[0.6, 1.78, -0.74]], [[-2.2, 1.85, -0.85]], [41], 'lin');
+    mv(10.7805, [[-5.6, 1.55, 0.6]], [[-2.0, 1.4, -0.42]], [44], 'lin');   // corte seco al plano de los dos (sin atravesarlos)
     // 3 · «ni levanta la vista»: contrapicado bajo; «pues le vamos a dar una»: se acerca hasta su cara
     mv(12.4, [[-5.0, 1.0, 0.62]], [[-1.95, 1.5, -0.4]], [46]);
     mv(15.2, [[-4.2, 1.45, 0.75], [-3.9, 1.5, 0.75]], [[-1.45, 1.5, -0.3], [-1.45, 1.55, -0.3]], [45, 44]);
@@ -171,7 +174,9 @@
     mv(28.2, [[5.0, 1.65, .6]], [[-0.45, 1.7, 0.2]], [49]);
     mv(30.3, [[5.7, 1.85, .4]], [[-0.6, 1.85, 0.0]], [50]);
     // 7 · «Mientras, al otro lado…»: sube y cruza volando todo el campo de batalla, baja hasta el francotirador
-    mv(33.4, [[4.6, 4.4, 0.0], [3.4, 15, -11], [6.0, 9.5, -29], [9.4, 3.6, -38.8]], [[-0.5, 2.5, -6], [5.0, 1.0, -40], [5.8, 2.6, -46], [6.2, 3.0, -46]], [40, 55, 46, 40]);
+    mv(31.45, [[5.65, 1.87, .4]], [[-0.6, 1.87, 0.0]], [50], 'lin');
+    mv(31.4505, [[11.5, 4.0, -33]], [[6.4, 3.0, -46]], [40], 'lin');   // corte seco al árbol (sin campo vacío)
+    mv(33.4, [[9.4, 3.6, -38.8]], [[6.2, 3.0, -46]], [40]);
     // le rodea por detrás del hombro… y se mete en la mira
     mv(34.749, [[9.4, 3.75, -43.4], [9.0, 3.65, -46.9]], [[6.5, 3.35, -46], [6.5, 3.35, -46]], [42, 40]);
     mv(34.75, [SCOPEP], [[.6, 2.9, -1.3]], [3.2], 'lin');   // corte seco a la mira
@@ -195,7 +200,8 @@
     mv(L.hit + .75, [[2.6, 3.4, -1.1], [3.8, 1.5, .4]], [[-0.7, 2.6, -0.4], [-0.7, 2.0, 0.2]], [44, 52], 'out');
     mv(46.05, [[3.4, 1.45, .4]], [[-0.6, 1.75, -0.05]], [46]);
     // 11 · vuela otra vez al francotirador: sonríe y recarga
-    mv(47.25, [[3.3, 2.4, .2], [3.6, 4.0, -0.3], [6.2, 9.0, -18], [9.0, 4.8, -35], [8.4, 3.3, -40.6]], [[-0.6, 1.9, -1.5], [-0.4, 2.4, -5], [5.8, 2.4, -46], [6.2, 2.8, -46], [6.4, 3.15, -46]], [43, 43, 50, 40, 34]);
+    mv(46.64, [[3.35, 1.45, .4]], [[-0.6, 1.75, -0.05]], [45], 'lin');
+    mv(46.6405, [[8.6, 3.35, -40.0]], [[6.4, 3.15, -46]], [36], 'lin');   // corte seco al francotirador (sin vuelo vacío)
     mv(48.68, [[7.95, 3.22, -41.4]], [[6.4, 3.1, -46]], [31], 'lin');
     // 12 · vuelve a la trinchera: la cabeza en las manos, los dos agujeros
     mv(48.6805, [[3.15, 1.4, .55]], [[-0.9, 1.25, .1]], [41], 'lin');   // corte seco de vuelta a la trinchera (sin campo vacío)
@@ -231,7 +237,7 @@
     if (m.f) c = m.f(Math.min(t, m.t1)); else { const u = (E[m.ease])(u01(t, m.t0, m.t1)); c = { p: M.cr(m.pos, u), l: M.cr(m.look, u), fov: fovAt(m.fov, u) }; }
     return c; }
   // suavizado temporal (±0,16 s): ningún giro brusco entre fotogramas que parezca un corte
-  const CUTS = [15.345, 25.692, 34.7495, 36.5495, 37.9002, 48.6802, 55.0002, 58.1402, 64.7002];
+  const CUTS = [3.8002, 5.8352, 10.7802, 15.345, 25.692, 31.4502, 34.7495, 36.5495, 37.9002, 46.6402, 48.6802, 55.0002, 58.1402, 64.7002];
   const SMW = [[-.16, 1], [-.08, 2], [0, 3], [.08, 2], [.16, 1]];
   function camSmooth(t) { const c0 = camBase(t), dist = V.len(V.sub(c0.l, c0.p)); let P0 = [0, 0, 0], D0 = [0, 0, 0], F = 0, W = 0;
     const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > 40.9 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
@@ -296,11 +302,11 @@
         const g = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]);
         const inn = E.inOut(u01(t, 7.45, 7.95)) - E.inOut(u01(t, 9.5, 10.1)), stp = (t > 7.45 && t < 7.95) || (t > 9.5 && t < 10.1);
         const sar = P({ who: 'sar', id: 's', foot: [x + .45 * inn, FY, -0.72 + .08 * inn], face: 'k_rabia', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || (stp ? walkF(t * 11, .55) : {}),
-          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -330, g), lerp(400, -480, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
+          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -330, g), lerp(400, -760, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_contento'], [ta + .05, 'k_sorpresa'], [8.3, 'k_chulo']]), look: [g > .3 ? 14 : -4, g > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { lean: g > .3 && t < 8.3 ? -6 : 0, pose: g < .3 ? { L: { d: [210, 120], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } : arms([-120, 150], [120, 150]) });
         const ra = E.inOut(u01(t, ta + .1, ta + .6)); sar.skin = rageSkin(ra); sar.rage = ra; if (tk > 0) sar.head = [(sar.head ? sar.head[0] : 0) + 4 * Math.sin(t * 47) * ra, sar.head ? sar.head[1] : 0, sar.head ? sar.head[2] : 0];
-        const L = [sar, tit]; L.held = g < .3 ? [tit, 'L', [0, 0]] : [sar, 'L', [0, 0]]; return L; },
+        const L = [sar, tit]; L.held = g < .3 ? [tit, 'L', [0, 0]] : [sar, 'L', [-260 * g, -60 * g]]; return L; },
       fx: (t, T, cam, C) => { const [ch, side, off] = C.held, sh = ch.who === 'sar' ? Math.sin(t * 22) * 6 * (talk(t, [[1, 'nos']]) > 0) : 0;
         return rageFX(cam, C[0], t, C[0].rage || 0) + held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8 + sh, off); } },
     // 10.8 · ni levanta la vista: recupera la cabeza sin mirar y suelta la frase
