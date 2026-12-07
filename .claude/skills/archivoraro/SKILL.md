@@ -150,7 +150,7 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 2. Pasa `python3 -I tools/spikes.py <proyecto>`: encuentra fotogramas SUELTOS rotos (fallo puntual de render que una hoja cada 6 fotogramas no ve; en el 71 salió uno con el suelo en primer plano). Re-renderiza los que marque con `FRAMES=lista.json node render.js full 4`.
 3. Mira `final_sheet.png`. Si ves algún fallo, arréglalo y re-renderiza **solo ese tramo**: `R0=<fotograma_inicial> R1=<fotograma_final> node render.js full 4` (fotograma = segundo × 30), y vuelve a ejecutar `finish.py`. Por eso no se borra `frames/` hasta que el usuario dé el vídeo por bueno.
 4. **REVISIÓN FINAL OBLIGATORIA, SIEMPRE, SIN EXCEPCIÓN** (el usuario: «revisa todo antes de dármelo, eso lo tienes que ver TÚ»): `python3 -I <skill>/scripts/revision_final.py <mp4 final> /dev/shm/rev_final` y abre con Read **todas** las hojas (vídeo entero a 3 fps, también lo que no cambiaste). Repasa cada miniatura con la lista «Revisión final obligatoria» de `lessons.md`. Si sale un solo fallo, arréglalo, vuelve a renderizar y repite la revisión entera. El usuario no tiene que encontrar ningún fallo.
-5. Envía `<WS>/entregas/<nombre>_CON_VOZ.mp4` con `SendUserFile` (display `attach`), di cuánto dura y ofrece portada y descripciones.
+5. Pasa el **COMPROBADOR** (paso 4b) sin ningún ERROR. Envía la versión ligera `_VER.mp4` (display `render`, para verlo en el móvil) y la completa `<WS>/entregas/<nombre>_CON_VOZ.mp4` (display `attach`, para subirla); di cuánto dura y ofrece portada y descripciones.
 
 ## Reglas que el usuario ya ha pedido
 
