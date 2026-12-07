@@ -332,3 +332,12 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Ninguna cara igual más de 2 s**: `vary()` en sc82 alterna cada 1,7 s con una cara parecida (ALT). Las caras de cartón no cambian (están pintadas).
 - Si el guion dice «le pone X», se ve una mano poniéndolo, no X apareciendo solo.
 - **Contraplano**: si el objeto (cabeza) queda más cerca de cámara que el personaje, su mano queda tapada; dibuja el puño delante en el fx.
+
+### 82 v2 · Sin cortes y caras aprobadas (07-12-2026)
+- **Sin cortes de cámara** cuando el usuario lo pide: una sola cámara global (`CM` en sc82.js) hecha de movimientos encadenados (`mv(t1, pos[], look[], fov[], ease)` con Catmull-Rom). Los saltos entre sitios son vuelos por encima del campo; dentro de la mira, cierre del iris (no corte).
+- **Comprobar la trayectoria con un script** (`tcam.js`): distancia > 0,5 m a farolas y cajas (dentro de una farola el fondo sale amarillo entero) y que la curva no atraviese paredes de la trinchera (Catmull-Rom se pasa de largo: añadir puntos intermedios).
+- **Solo las caras aprobadas**: k_chulo, k_contento, k_rabia, k_sorpresa; k_esfuerzo solo haciendo fuerza y nunca hablando. Nunca k_decidido (no tiene boca) ni k_chulo2. Si una cara nueva no gusta, ofrecer variantes del trazo aprobado.
+- **Ninguna cara igual más de 2 s, comprobado con script** (`tfaces.js`): `varyFace()` alterna con otra cara aprobada (chulo↔contento, rabia→sorpresa, sorpresa→chulo) a los 1,7 s de cada tramo.
+- **Mira telescópica**: la retícula centrada en pantalla = punto al que mira la cámara; fijar el `look` en la cabeza (`headC(t)`) y hacer el zoom con fov = 2·atan(alto/dist). Así la cruz está en la cabeza antes del disparo.
+- **Fusil**: anclar por la culata (`gunB`), no por el centro; si no, la culata cruza el cuerpo.
+- Personajes a menos de 1,6 m de la cámara se desvanecen (si no, la cámara «entra» en la cabeza en los subjetivos).

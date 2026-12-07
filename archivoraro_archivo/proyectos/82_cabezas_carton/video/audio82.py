@@ -129,7 +129,10 @@ match(tw(8, 'enciende') - .15, .12); scrape(tw(8, 'levanta'), S['mira2'] + .5, .
 # 12 · por la mira: la cabeza asoma
 m.add(m.band(rng.uniform(-1, 1, int(.5 * SR)) * np.linspace(0, 1, int(.5 * SR)), 300, 3000), S['mira2'] - .3, .04); click(S['mira2'], .06)
 # 13 · ¡PAM!: tiro, cartón que revienta, cae al suelo
-tp = S['pam'] + .05; crack(tp, .55); boom(tp, .18); m.add(m.noise(.25, 500, 6000, .001, .2), tp + .02, .18); thud(tp + 1.0, .14); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tp + .05, .1)
+PAM, HIT, FIRE, SHIT = 42.42, 42.92, 66.5, 67.1   # = SC82.T (cámara continua v2)
+tp = PAM; crack(tp, .5, .3); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tp + .05, .08)
+whoosh(tp + .05, .09, .45)   # bala-cámara hacia la cabeza
+crack(HIT, .45); boom(HIT, .14); m.add(m.noise(.25, 500, 6000, .001, .2), HIT + .02, .2); thud(HIT + 1.0, .12); thud(HIT + 1.25, .06)
 # 14 · sonríe y recarga
 bolt(tw(10, 'recarga'), .14)
 # 15 · los agujeros
@@ -142,7 +145,14 @@ scrape(tw(13, 'mete'), tw(13, 'mete') + .8, .03, 600, 4000); click(tw(13, 'mete'
 x = t(tw(14, 'brilla') - S['pov']); rs = m.band(rng.uniform(-1, 1, len(x)), 400, 5000) * (x / x[-1]) ** 2
 m.add(rs, S['pov'], .05); sparkle(tw(14, 'brilla'), .07)
 # 19 · el sargento coge el fusil, cerrojo y disparo
-tb = tw(15, 'y'); clank(tw(15, 'fusil') + .1, .1); bolt(tw(15, 'fusil') + .35, .1); crack(tb, .6); boom(tb, .15); m.add(m.echo(m.noise(.5, 200, 2000, .002, .45)), tb + .05, .14)
+clank(tw(15, 'fusil') + .1, .1); bolt(tw(15, 'fusil') + .35, .1)
+crack(FIRE, .6); boom(FIRE, .15); m.add(m.echo(m.noise(.5, 200, 2000, .002, .45)), FIRE + .05, .14); clank(FIRE + .45, .04)
+whoosh(FIRE + .05, .1, .55)   # bala-cámara hasta el árbol
+thud(SHIT, .16); clank(SHIT + .35, .07); thud(SHIT + .7, .1); clank(SHIT + .9, .05)   # impacto, casco y fusil que caen
+# vuelos de cámara (sin cortes): un soplo de aire en cada uno
+for a, d, g in [(2.75, 2.0, .05), (5.2, 1.5, .04), (26.0, .9, .03), (30.6, 2.8, .05), (37.7, 1.2, .05), (46.05, 1.2, .05), (48.6, .7, .04), (52.55, 1.0, .04), (64.3, 1.0, .05)]:
+    whoosh(a, g, d)
+m.add(m.band(rng.uniform(-1, 1, int(.4 * SR)) * np.linspace(0, 1, int(.4 * SR)), 300, 3000), 34.6, .04); click(34.95, .06)
 # 20 · final: un golpe seco de cierre
 m.sting(L1(15) - .1, .12) if hasattr(m, 'sting') else None
 

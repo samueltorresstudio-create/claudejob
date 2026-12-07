@@ -17,8 +17,8 @@ const MOVJS = '/home/user/claudejob/.claude/skills/archivoraro/engine_3d/pjT/mov
   async function frame(t, out) {
     const d = await p.evaluate(t => { const c = SC82.CAMOF(t); return window.SHOT(Object.assign({}, c, { t })); }, t);
     await q.evaluate(async ([t, img, cam]) => { const el = document.getElementById('bg'); el.src = img; await el.decode();
-      const s = SC82.shotAt(t), C = s.chars(t, s), fx = s.fx ? s.fx(t, s, cam, C) : '', w = SC82.word(t);
-      DRAW(cam, C.filter(c => c), fx + (w ? SC82.wordSVG(w[0], w[1], false) : '')); }, [t, d.img, d.cam]);
+      const r = SC82.frameAt(t, cam), w = SC82.word(t);
+      DRAW(cam, r.C, r.fx + (w ? SC82.wordSVG(w[0], w[1], false) : '')); }, [t, d.img, d.cam]);
     await q.screenshot({ path: out, type: 'jpeg', quality: 92 });
   }
   if (mode === 'preview') { fs.mkdirSync(D + '/rev82', { recursive: true });

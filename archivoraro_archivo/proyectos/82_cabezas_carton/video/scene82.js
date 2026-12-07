@@ -77,11 +77,14 @@ const MOODS={
  tarde:{top:'#5a5aa0',mid:'#e8909a',hor:'#ffc276',sun:[.15,.12,-1],sunCol:'#ffd890',sunI:2.6,sunL:'#ffb070',hemi:['#ffc8c0','#7a5040',1.0],fog:['#f2b08c',35,230],glow:.9,ss:.035,cl:['#ffd0c0',1],stars:0,smoke:.85},
  noche:{top:'#0c1638',mid:'#1e3068',hor:'#3a508a',sun:[-.75,.42,-.3],sunCol:'#c8d8ff',sunI:.9,sunL:'#9ab4ff',hemi:['#5a72c0','#1e1a28',.75],fog:['#22305a',25,200],glow:.15,ss:0,cl:['#6a7ab0',.8],stars:1,smoke:.35}};
 let MOOD='dia';
-function mood(m){MOOD=m;const M=MOODS[m];skyU.top.value.set(M.top);skyU.mid.value.set(M.mid);skyU.hor.value.set(M.hor);const sd=new THREE.Vector3(...M.sun).normalize();skyU.sunDir.value.copy(sd);skyU.sunCol.value.set(M.sunCol);skyU.glow.value=M.glow;skyU.sunSize.value=M.ss;skyU.stars.value=M.stars;
- sun.color.set(M.sunL);sun.intensity=M.sunI;hemi.color.set(M.hemi[0]);hemi.groundColor.set(M.hemi[1]);hemi.intensity=M.hemi[2];scene.fog=new THREE.Fog(M.fog[0],M.fog[1],M.fog[2]);
- CLOUDS.forEach(([s])=>{s.material.color.set(M.cl[0]);s.material.opacity=M.cl[1];});SMOKE.forEach(o=>o.s.material.color.set(m==='noche'?'#556':'#fff'));
- moon.visible=m==='noche';moon.position.copy(sd).multiplyScalar(600);if(m==='noche')sun.position.copy(sd).multiplyScalar(80);
- const night=m==='noche';LANT.forEach(l=>l.intensity=night?5:0);candle.intensity=night?6:0;
+// mood(m): m = 'dia' | 'tarde' | 'noche' o [a, b, k] (mezcla de a hacia b, k 0..1) para pasar de un ambiente a otro SIN corte
+function mood(m){const A=Array.isArray(m)?MOODS[m[0]]:MOODS[m],B=Array.isArray(m)?MOODS[m[1]]:A,k=Array.isArray(m)?m[2]:0;const name=Array.isArray(m)?(k<.5?m[0]:m[1]):m;MOOD=name;
+ const C=(a,b)=>new THREE.Color(a).lerp(new THREE.Color(b),k),L=(a,b)=>a+(b-a)*k,night=(A===MOODS.noche?1-k:0)+(B===MOODS.noche?k:0);
+ skyU.top.value.copy(C(A.top,B.top));skyU.mid.value.copy(C(A.mid,B.mid));skyU.hor.value.copy(C(A.hor,B.hor));const sd=new THREE.Vector3(...A.sun).normalize().lerp(new THREE.Vector3(...B.sun).normalize(),k).normalize();skyU.sunDir.value.copy(sd);skyU.sunCol.value.copy(C(A.sunCol,B.sunCol));skyU.glow.value=L(A.glow,B.glow);skyU.sunSize.value=L(A.ss,B.ss);skyU.stars.value=L(A.stars,B.stars);
+ sun.color.copy(C(A.sunL,B.sunL));sun.intensity=L(A.sunI,B.sunI);hemi.color.copy(C(A.hemi[0],B.hemi[0]));hemi.groundColor.copy(C(A.hemi[1],B.hemi[1]));hemi.intensity=L(A.hemi[2],B.hemi[2]);scene.fog=new THREE.Fog(C(A.fog[0],B.fog[0]),L(A.fog[1],B.fog[1]),L(A.fog[2],B.fog[2]));
+ CLOUDS.forEach(([s])=>{s.material.color.copy(C(A.cl[0],B.cl[0]));s.material.opacity=L(A.cl[1],B.cl[1]);});SMOKE.forEach(o=>o.s.material.color.copy(C(A===MOODS.noche?'#556':'#fff',B===MOODS.noche?'#556':'#fff')));
+ moon.visible=night>.02;moon.material.opacity=Math.min(1,night);moon.position.copy(sd).multiplyScalar(600);
+ LANT.forEach(l=>l.intensity=5*night);candle.intensity=6*night;window.__night=night;
  window.__sd=sd;}
 // ---------- contorno de tinta ----------
 const inkM=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0024},col:{value:new THREE.Color('#2a1a14')}},
@@ -112,5 +115,5 @@ window.SHOT=s=>{mood(s.mood||'dia');inkM.uniforms.k.value=s.ink??.0024;const HID
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);
- candle.intensity=(MOOD==='noche'?6:0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
+ candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};

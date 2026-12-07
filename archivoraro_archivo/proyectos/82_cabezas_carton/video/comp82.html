@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}#L{position:absolute;left:0;top:0;width:1080px;height:1920px}</style><script src="/home/user/claudejob/.claude/skills/archivoraro/engine_3d/pjT/mov.js"></script></head><body>
 <img id=bg><svg id=L width=1080 height=1920 viewBox="0 0 1080 1920"></svg>
 <script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/tendero2d.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/pjt.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/models.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/acting.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/models80.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/pirata_boceto/pirata2d.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/caras_ref.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/caras_calco.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/cuerpos.js"></script>
-<script src="chars82.js"></script>
+<script src="caras82.js"></script><script src="chars82.js"></script>
 <script>
 const SKIN=['#fdf6e8','#f8eedb','#efe0c6','#dcc8a8'];
 function proj(c,p){const m=c.m,P=c.pr;const v=[p[0],p[1],p[2],1];const e=[0,0,0,0];for(let i=0;i<4;i++)e[i]=m[i]*v[0]+m[4+i]*v[1]+m[8+i]*v[2]+m[12+i];const n=[0,0,0,0];for(let i=0;i<4;i++)n[i]=P[i]*e[0]+P[4+i]*e[1]+P[8+i]*e[2]+P[12+i]*e[3];return [(n[0]/n[3]*.5+.5)*1080,(1-(n[1]/n[3]*.5+.5))*1920];}
@@ -9,10 +9,10 @@ function proj(c,p){const m=c.m,P=c.pr;const v=[p[0],p[1],p[2],1];const e=[0,0,0,
 function PJ82(ch){const K=CAST82[ch.who];window.__ROPAC=PAL82[K.pal];window.__LOOK=ch.look||[0,0];const C=cuerpo(K.tipo,{ropa:K.ropa});const k=Math.min(1,C.sy*1.15),sc=a=>a&&Object.assign({},a,{d:[a.d[0],a.d[1]>0?a.d[1]*k:a.d[1]]});
   const pose=ch.pose||{L:{d:[-10,470]},R:{d:[-10,470]}};const P=ACT.play({},[[0,{L:sc(pose.L),R:sc(pose.R)}]],1);
   const o=Object.assign({face:ch.face||'k_deadpan',id:ch.id||ch.who,look:ch.look||[0,0],lean:ch.lean||0,head:ch.head,squash:ch.squash||0,legIK:ch.legIK,talk:ch.talk,walk:ch.walk,shadow:ch.noShadow?false:undefined,blink:ch.blink},P);
-  return soldier(o,Object.assign({id:ch.id||ch.who,top:PAL82[K.pal],hat:K.hat,faceTop:K.faceTop,brow:'#1a1214',bald:false,sombraK:.3,skin:SKIN,gloves:null},C));}
+  return soldier(o,Object.assign({id:ch.id||ch.who,top:PAL82[K.pal],hat:ch.noHat?(()=>""):K.hat,faceTop:K.faceTop,brow:'#1a1214',bald:false,sombraK:.3,skin:SKIN,gloves:null},C));}
 window.DRAW=(cam,chars,extra='')=>{const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m[10]*p[2]+cam.m[14];chars=chars.filter(c=>zv(c.foot)<-0.3).sort((a,b)=>zv(a.foot)-zv(b.foot));document.getElementById('L').innerHTML=chars.map(ch=>{
   const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);const S=pxw*(ch.H||1.6)/1700;const pv=ch.pivot||[595,2100];
   let sh='';if(ch.deckShadow){const d=proj(cam,ch.deckShadow),d2=proj(cam,[ch.deckShadow[0]+.4,ch.deckShadow[1],ch.deckShadow[2]]);const rx=Math.abs(d2[0]-d[0]);sh='<ellipse cx="'+d[0]+'" cy="'+d[1]+'" rx="'+rx+'" ry="'+rx*.28+'" fill="#2a1408" opacity="'+(ch.shOp??.35)+'"/>';}
   const clip=ch.clipY!=null?' clip-path="url(#cl'+ch.id+')"':'';const cdef=ch.clipY!=null?'<defs><clipPath id="cl'+ch.id+'"><rect x="-5000" y="-5000" width="20000" height="'+(5000+ch.clipY)+'"/></clipPath></defs>':'';
-  return cdef+sh+'<g'+clip+'><g transform="translate('+f[0]+','+f[1]+') rotate('+(ch.rot||0)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g></g>';}).join('')+extra;};
+  return cdef+sh+'<g'+clip+(ch.op!=null?' opacity="'+ch.op.toFixed(2)+'"':'')+'><g transform="translate('+f[0]+','+f[1]+') rotate('+(ch.rot||0)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g></g>';}).join('')+extra;};
 </script></body></html>
