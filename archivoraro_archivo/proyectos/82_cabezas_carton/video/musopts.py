@@ -24,16 +24,18 @@ def brushn(m): return m.noise(.12, 2000, 8000, .02, .09)
 
 # A · «Travesura de espías»: contrabajo pizzicato que camina + clarinete/fagot de dibujos (Sol menor, 112 bpm, swing)
 def optA(m, a, b, g=1.0, mel=True):
-    B = 60 / 112; tt, bar = a, 0
+    B = 60 / 120; tt, bar = a, 0
     walk = [[0, 3, 5, 6], [7, 6, 5, 3], [-4, -2, 0, 3], [2, 5, 7, 2]]
     roots = [0, 0, -4, 2]
     tune = [7, None, 10, 7, 6, None, 5, 3, 2, None, 3, 5, 7, None, None, None]
     while tt < b - .1:
         for k in range(4):
             w = tt + k * B
-            if w < b: m.add(sbass(NT(walk[bar % 4][k] - 24, 196)), w, .16 * g, bed=True)
+            if w < b: m.add(sbass(NT(walk[bar % 4][k] - 24, 196), .4), w, .3 * g, bed=True); m.add(kick(), w, (.09 if k % 2 == 0 else .04) * g, bed=True)
             sw = w + B * .62
-            if sw < b: m.add(tick(m), sw, .02 * g, .3, bed=True)
+            if sw < b: m.add(tick(m), sw, .03 * g, .3, bed=True)
+            if w < b: m.add(tick(m), w, .018 * g, -.3, bed=True)
+            if k in (1, 3) and w < b: m.add(brushn(m), w, .03 * g, .1, bed=True)
             if k in (1, 3) and w < b: m.add(pluck(NT(roots[bar % 4] + 7, 196)) * .7 + pluck(NT(roots[bar % 4] + 10, 196)) * .5, w, .05 * g, -.2, bed=True)
         if mel and bar % 4 in (0, 1, 2):
             for k in range(8):

@@ -112,10 +112,11 @@ def music2(a, b, g=1.0, mel=True):
                 w = tt + k * B2
                 if w < b and not (bar % 2 and k == 3): m.add(cel(NT(MEL2[(k + bar * 2) % 8] + 24)), w, .04 * g, pan=-.15, bed=True)
         tt += 4 * B2; bar += 1
-music2(0, S['sniper'], 1.0)
-music2(S['sniper'], S['pam'], .9, mel=False)
-music2(S['pam'] + 1.2, S['recta'], .9, mel=False)
-music2(S['recta'], CUT, 1.0)
+import musopts as MO   # música A «espías traviesos» (elegida tras comparar con las referencias: ~120 bpm, graves y golpes)
+MO.optA(m, 0, S['sniper'], 1.0)
+MO.optA(m, S['sniper'], S['pam'], .85, mel=False)
+MO.optA(m, S['pam'] + 1.2, S['recta'], .85, mel=False)
+MO.optA(m, S['recta'], CUT, 1.0)
 
 # ambiente: noche (grillos y viento), día (pájaros), tarde (viento) + cañonazos lejanos
 m.amb(m.bed_noise(150, 1200, .4, .2), 0, CUT, .012)
