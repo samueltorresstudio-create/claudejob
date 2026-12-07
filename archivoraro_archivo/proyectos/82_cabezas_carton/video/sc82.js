@@ -116,13 +116,22 @@
     mv(5.2, [[8.5, 3.45, -39.4]], [[5.8, 3.0, -46]], [35], 'lin');
     // … y vuelve volando a la trinchera justo cuando llega el sargento
     fly(6.75, [[8.0, 8.5, -26], [4.6, 6.8, -5], [3.6, 3.4, .35], [3.0, 1.45, .6]], [-1.9, 1.05, -0.15], [40, 48, 44, 42]);
-    // 2-3 · bronca del sargento y respuesta: la cámara se va acercando despacio, rodeándolos
-    mv(10.6, [[2.9, 1.48, .72]], [[-1.9, 1.1, -0.25]], [44]);
-    mv(15.3, [[2.7, 1.42, .78]], [[-1.9, 1.05, -0.2]], [43]);
-    // 4 · gorra, ojeras y cigarro (cuerpo entero del soldado y la cabeza en la caja)
-    mv(20.7, [[2.6, 1.3, .7]], [[-1.8, 1.0, 0.05]], [44]);
-    // 5 · el palo y la varilla: sube un poco para ver la cabeza en alto
-    mv(24.85, [[2.9, 1.6, .7]], [[-1.8, 1.3, -0.05]], [45]);
+    // 2 · bronca: entra al plano medio de los dos, se mete en la cara del sargento al gritar y rodea hacia el titiritero
+    mv(7.5, [[1.5, 1.5, .55]], [[-2.1, 1.45, -0.3]], [42]);
+    mv(9.2, [[0.9, 1.64, -0.4]], [[-2.0, 1.62, -0.62]], [38]);
+    mv(10.75, [[1.0, 1.45, 0.5], [0.8, 1.5, 0.55]], [[-2.15, 1.5, -0.4], [-2.0, 1.5, -0.1]], [42, 42]);
+    // 3 · «ni levanta la vista»: contrapicado bajo; «pues le vamos a dar una»: se acerca hasta su cara
+    mv(12.4, [[0.5, 0.85, 0.6]], [[-2.0, 1.55, 0.0]], [44]);
+    mv(15.2, [[0.1, 1.15, 0.45], [-0.45, 1.6, 0.3]], [[-2.0, 1.6, 0.0], [-2.0, 1.65, 0.0]], [42, 40]);
+    // 4 · la cabeza en la caja: plano medio, gorra desde arriba, ojeras de cerca, cigarro al otro lado
+    mv(16.5, [[0.6, 1.5, 0.95]], [[-1.75, 1.05, 0.25]], [42]);
+    mv(17.6, [[0.2, 1.45, 0.6]], [[-1.65, 1.08, 0.4]], [44]);
+    mv(18.9, [[0.0, 1.15, 0.6]], [[-1.65, 1.0, 0.42]], [42]);
+    mv(20.4, [[0.05, 1.1, 0.3], [0.1, 1.1, 0.15]], [[-1.65, 1.0, 0.4], [-1.7, 1.02, 0.35]], [42, 43]);
+    // 5 · el palo: contrapicado que sube con la cabeza; la varilla: a su pecho y la cara
+    mv(21.3, [[0.7, 0.8, 0.55]], [[-1.7, 1.05, 0.35]], [46]);
+    mv(22.6, [[0.6, 0.9, 0.55]], [[-1.7, 1.75, 0.45]], [46]);
+    mv(24.85, [[0.2, 1.45, 0.55], [0.6, 1.55, 0.6]], [[-2.0, 1.3, 0.0], [-1.9, 1.45, -0.05]], [42, 44]);
     // 6 · «Desde ese día»: grúa hacia el cielo (la noche pasa a día) y baja a la trinchera de día
     mv(26.7, [[3.0, 4.6, .3], [7.2, 4.2, .4], [5.8, 1.55, .4]], [[-5, 8.5, -0.5], [-1.5, 1.4, 0], [-0.4, 1.4, 0]], [42, 46, 44]);
     mv(28.0, [[5.4, 1.62, .38]], [[-0.45, 1.5, -0.05]], [45], 'lin');
@@ -238,7 +247,8 @@
     { n: 'sargento', at: () => LT(1).t0,
       chars: (t, T) => { const ta = tw(1, 'arranca'), w = u01(t, T.t0, ta - .1), x = lerp(-4.6, -2.3, E.out(w)), wk = w < 1 ? walkF(t * 9.5, 1 - w * .4) : null;
         const g = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]);
-        const sar = P({ who: 'sar', id: 's', foot: [x, FY, -0.72], face: 'k_rabia', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || {},
+        const inn = E.inOut(u01(t, 7.45, 7.95)) - E.inOut(u01(t, 9.5, 10.1)), stp = (t > 7.45 && t < 7.95) || (t > 9.5 && t < 10.1);
+        const sar = P({ who: 'sar', id: 's', foot: [x + .45 * inn, FY, -0.72 + .08 * inn], face: 'k_rabia', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || (stp ? walkF(t * 11, .55) : {}),
           { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -120, g), lerp(400, -600, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_contento'], [ta + .05, 'k_sorpresa'], [8.3, 'k_chulo']]), look: [g > .3 ? 14 : -4, g > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { lean: g > .3 && t < 8.3 ? -6 : 0, pose: g < .3 ? { L: { d: [210, 120], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } : arms([-120, 150], [120, 150]) });
@@ -272,7 +282,7 @@
         let o = '';
         if (eCap > 0) { const [x, y] = pt(cam, h, 580, 420 - (1 - h.cp) * 500); grab(cam, ti, 'L', x + 10, y + 5, eCap);
           if (h.cp <= 0) { const [gx, gy, S] = pt(cam, h, 590, 470); o += ''; } }
-        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 710 - 130 * Math.sin(t * 9), 915), Lb = 520 * S, ang = 12 * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang); grab(cam, ti, 'L', hx, hy, eBr);
+        else if (eBr > 0) { const [x, y, S] = pt(cam, h, 710 - 130 * Math.sin(t * 9), 850), Lb = 520 * S, ang = 12 * Math.PI / 180, hx = x + Lb * Math.cos(ang), hy = y + Lb * Math.sin(ang); grab(cam, ti, 'L', hx, hy, eBr);
           const ex = x + Lb * 1.3 * Math.cos(ang), ey = y + Lb * 1.3 * Math.sin(ang), bw = Math.max(5, 60 * S);
           o = `<g stroke-linecap="round" opacity="${cl(eBr * 3).toFixed(2)}"><path d="M${x},${y} L${ex},${ey}" stroke="#1a1210" stroke-width="${bw * 1.5}"/><path d="M${x + (ex - x) * .12},${y + (ey - y) * .12} L${ex},${ey}" stroke="#a87a4a" stroke-width="${bw}"/><path d="M${x},${y} L${x + (ex - x) * .12},${y + (ey - y) * .12}" stroke="#2a1c18" stroke-width="${bw * 1.2}"/></g>`; }
         else if (eCg > 0) { const [x, y] = pt(cam, h, 640 + (1 - h.cg) * 420 + 200, 985); grab(cam, ti, 'L', x, y, eCg); }
