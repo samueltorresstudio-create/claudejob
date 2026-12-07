@@ -148,19 +148,21 @@
     // 2 · bronca: entra al plano medio de los dos, se mete en la cara del sargento al gritar y rodea hacia el titiritero
     mv(7.5, [[1.5, 1.5, .55]], [[-2.1, 1.45, -0.3]], [42]);
     mv(9.2, [[0.9, 1.64, -0.4]], [[-2.0, 1.62, -0.62]], [38]);
-    mv(10.75, [[1.5, 1.45, 0.45], [1.35, 1.5, 0.45]], [[-2.15, 1.5, -0.4], [-2.0, 1.5, -0.1]], [42, 42]);
+    mv(10.75, [[-5.6, 1.55, 0.6], [-5.4, 1.5, 0.62]], [[-2.0, 1.4, -0.42], [-1.95, 1.4, -0.4]], [44, 43]);
     // 3 · «ni levanta la vista»: contrapicado bajo; «pues le vamos a dar una»: se acerca hasta su cara
-    mv(12.4, [[1.4, 1.0, 0.5]], [[-1.9, 1.5, -0.2]], [46]);
-    mv(15.2, [[1.6, 1.35, 0.45], [1.35, 1.45, 0.35]], [[-1.9, 1.45, -0.3], [-1.85, 1.5, -0.3]], [46, 45]);
+    mv(12.4, [[-5.0, 1.0, 0.62]], [[-1.95, 1.5, -0.4]], [46]);
+    mv(15.2, [[-4.2, 1.45, 0.75], [-3.9, 1.5, 0.75]], [[-1.45, 1.5, -0.3], [-1.45, 1.55, -0.3]], [45, 44]);
+    mv(15.334, [[-3.85, 1.5, 0.75]], [[-1.45, 1.55, -0.3]], [44], 'lin');
+    mv(15.335, [[1.3, 1.5, 0.6]], [[-1.55, 1.15, 0.1]], [44], 'lin');   // corte seco al plano de la caja (sin atravesar paredes)
     // 4 · la cabeza en la caja: plano medio, gorra desde arriba, ojeras de cerca, cigarro al otro lado
-    mv(16.5, [[1.1, 1.5, 0.6]], [[-1.55, 1.15, 0.1]], [44]);
-    mv(17.6, [[0.9, 1.5, 0.55]], [[-1.5, 1.2, 0.05]], [44]);
-    mv(18.9, [[0.6, 1.3, 0.55]], [[-1.55, 1.15, 0.1]], [42]);
-    mv(20.4, [[0.6, 1.3, 0.35], [0.75, 1.35, 0.2]], [[-1.5, 1.15, 0.1], [-1.5, 1.2, 0.0]], [43, 44]);
+    mv(16.5, [[1.1, 1.55, 0.6]], [[-1.55, 1.3, 0.1]], [48]);
+    mv(17.6, [[0.9, 1.55, 0.55]], [[-1.5, 1.35, 0.05]], [48]);
+    mv(18.9, [[0.45, 1.5, 0.6]], [[-1.5, 1.4, 0.1]], [54]);
+    mv(20.4, [[0.45, 1.5, 0.45], [0.6, 1.5, 0.3]], [[-1.5, 1.4, 0.1], [-1.5, 1.4, 0.0]], [54, 52]);
     // 5 · el palo: contrapicado que sube con la cabeza; la varilla: a su pecho y la cara
     mv(21.3, [[1.3, 0.9, 0.5]], [[-1.5, 1.35, 0.05]], [48]);
-    mv(22.6, [[1.2, 1.0, 0.5]], [[-1.5, 1.8, 0.1]], [50]);
-    mv(24.85, [[0.2, 1.45, 0.55], [0.6, 1.55, 0.6]], [[-2.0, 1.3, 0.0], [-1.9, 1.45, -0.05]], [42, 44]);
+    mv(22.6, [[1.5, 1.0, 0.5]], [[-1.5, 1.85, 0.0]], [54]);
+    mv(24.85, [[0.5, 1.5, 0.55], [0.8, 1.55, 0.6]], [[-2.0, 1.3, 0.0], [-1.9, 1.4, -0.05]], [48, 48]);
     // 6 · «Desde ese día»: grúa hacia el cielo (la noche pasa a día) y baja a la trinchera de día
     mv(26.7, [[3.0, 4.6, .3], [7.2, 4.2, .4], [5.8, 1.55, .4]], [[-5, 8.5, -0.5], [-1.5, 1.4, 0], [-0.4, 1.4, 0]], [42, 46, 44]);
     mv(28.0, [[5.4, 1.62, .38]], [[-0.45, 1.5, -0.05]], [45], 'lin');
@@ -213,10 +215,12 @@
     if (m.f) c = m.f(Math.min(t, m.t1)); else { const u = (E[m.ease])(u01(t, m.t0, m.t1)); c = { p: M.cr(m.pos, u), l: M.cr(m.look, u), fov: fovAt(m.fov, u) }; }
     return c; }
   // suavizado temporal (±0,16 s): ningún giro brusco entre fotogramas que parezca un corte
+  const CUTS = [15.345];
   const SMW = [[-.16, 1], [-.08, 2], [0, 3], [.08, 2], [.16, 1]];
   function camSmooth(t) { const c0 = camBase(t), dist = V.len(V.sub(c0.l, c0.p)); let P0 = [0, 0, 0], D0 = [0, 0, 0], F = 0, W = 0;
     const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > T_.pam - .3 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
-    for (const [o, w] of SMW) { const cp = camBase(Math.max(0, t + o * (exact ? 0 : 1))), c = camBase(Math.max(0, t + o * ks)), d = V.sub(c.l, c.p), dl = V.len(d) || 1; P0 = V.add(P0, V.mul(cp.p, w)); D0 = V.add(D0, V.mul(d, w / dl)); F += cp.fov * w; W += w; }
+    const side = x => CUTS.some(c => (t < c) !== (x < c)) ? t : x;   // cortes secos: no se suaviza a través del corte
+    for (const [o, w] of SMW) { const cp = camBase(Math.max(0, side(t + o * (exact ? 0 : 1)))), c = camBase(Math.max(0, side(t + o * ks))), d = V.sub(c.l, c.p), dl = V.len(d) || 1; P0 = V.add(P0, V.mul(cp.p, w)); D0 = V.add(D0, V.mul(d, w / dl)); F += cp.fov * w; W += w; }
     const p = V.mul(P0, 1 / W), dn = V.mul(D0, 1 / (V.len(D0) || 1)); return { p, l: V.add(p, V.mul(dn, dist)), fov: F / W }; }
   function camAt(t) { let c = camSmooth(t);
     c = { p: c.p.slice(), l: c.l.slice(), fov: c.fov };
