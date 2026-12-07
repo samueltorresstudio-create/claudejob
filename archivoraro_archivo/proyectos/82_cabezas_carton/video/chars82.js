@@ -17,11 +17,14 @@ ROPA.enemigo = (P, y0, y1) => { const c = PAL82.GRIS, by = y0 + P.h * .64; retur
   <rect x="150" y="${by}" width="900" height="60" fill="#2e2a26" stroke="${TKc}" stroke-width="8"/><rect x="${595 - 40}" y="${by - 6}" width="80" height="72" rx="8" fill="#9aa0a8" stroke="${TKc}" stroke-width="7"/>`; };
 // casco plano «de plato» (Brodie) — ala ancha y cúpula baja, asentado en la frente
 // logo del canal pintado en el casco (carpeta con ojo), curvado con la cúpula
-const helmetLogo = (id = 'h') => `<defs><radialGradient id="${id}Lg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#34353c"/><stop offset=".65" stop-color="#17181d"/><stop offset="1" stop-color="#0c0c10"/></radialGradient></defs>
-  <g transform="rotate(-9,575,418)"><ellipse cx="575" cy="418" rx="128" ry="92" fill="url(#${id}Lg)" stroke="#1a1214" stroke-width="10"/>
-  <g transform="translate(575,425) scale(.3,.27)"><path d="M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z" fill="#ecc65a"/><path d="M-250,-80 L250,-80 L250,170 L-250,170Z" fill="#d1a843"/>
-  <path d="M-165,40 Q0,-80 165,40 Q0,160 -165,40Z" fill="#14151a"/><circle cx="0" cy="40" r="52" fill="#ecc65a"/><circle cx="0" cy="40" r="23" fill="#14151a"/><circle cx="14" cy="26" r="9" fill="#fff4d0"/></g>
-  <path d="M478,372 C520,350 600,344 652,356" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".3"/></g>`;
+// logo en el casco: solo la carpeta con el ojo, grande, recto y centrado en la cúpula, con la luz del casco encima
+const helmetLogo = (id = 'h') => `<defs><linearGradient id="${id}Lf" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f6d670"/><stop offset=".55" stop-color="#e6bd4e"/><stop offset="1" stop-color="#b98f2e"/></linearGradient>
+  <linearGradient id="${id}Lf2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#e2ba4f"/><stop offset="1" stop-color="#a98128"/></linearGradient></defs>
+  <g transform="translate(590,448) scale(.58,.52)" stroke-linejoin="round">
+  <path d="M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z" fill="url(#${id}Lf)" stroke="#1a1214" stroke-width="26"/>
+  <path d="M-250,-80 L250,-80 L250,170 L-250,170Z" fill="url(#${id}Lf2)"/><path d="M-250,170 L-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170Z" fill="none" stroke="#1a1214" stroke-width="26"/>
+  <path d="M-160,40 Q0,-78 160,40 Q0,158 -160,40Z" fill="#14151a"/><circle cx="0" cy="40" r="50" fill="#ecc65a"/><circle cx="0" cy="40" r="22" fill="#14151a"/><circle cx="14" cy="26" r="9" fill="#fff4d0"/>
+  <path d="M-215,-125 L-110,-125" stroke="#fff6d8" stroke-width="16" stroke-linecap="round" opacity=".6"/></g>`;
 const HELMET_LOGO = typeof window !== 'undefined' && window.HELMET_LOGO !== undefined ? window.HELMET_LOGO : true;
 function brodie(id, c) { return `<defs><radialGradient id="${id}Br" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${c[4]}"/><stop offset=".4" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient></defs>
   <path d="M90,560 C150,520 1030,520 1090,560 C1110,600 1060,625 590,628 C120,625 70,600 90,560Z" fill="${c[1]}" stroke="${TKc}" stroke-width="16"/>

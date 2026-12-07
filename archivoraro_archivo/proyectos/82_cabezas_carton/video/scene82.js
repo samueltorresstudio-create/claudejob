@@ -123,14 +123,14 @@ function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#
  g.strokeStyle='rgba(255,255,255,.18)';g.setLineDash([6,6]);g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.setLineDash([]);
  g.fillStyle='#0d0d10';g.fillRect(0,0,26,h);for(let i=0;i<6;i++){g.fillStyle='#2b2c31';g.fillRect(4,h*(i+.5)/6-8,16,16);}}
 const flagT=tex(900,600,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
-const FW=1.8,FH=1.2,flagG=new THREE.PlaneGeometry(FW,FH,40,20);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
+const FW=1.5,FH=1.0,flagG=new THREE.PlaneGeometry(FW,FH,40,20);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
 const flagM=new THREE.MeshStandardMaterial({map:flagT,side:THREE.FrontSide,roughness:.95,metalness:0});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshStandardMaterial({map:flagTB,side:THREE.BackSide,roughness:.95,metalness:0});
-const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=3.0-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
+const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=2.55-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
 const postT=tex(128,512,(g,w,h)=>{g.fillStyle='#7a5434';g.fillRect(0,0,w,h);grain(g,w,h,30,['#5c3c22','#94683f','#6b4529'],true,.6);});
-const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.045,3.4,12),new THREE.MeshToonMaterial({map:postT,gradientMap:GRAD}));pole.position.y=3.4/2-.3;pole.castShadow=true;flagGrp.add(pole);
-const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=3.12;flagGrp.add(knob);
-[2.98,2.42].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.045,.008,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
-const rope=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,2.2,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.05,1.9,0);flagGrp.add(rope);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.065,2.95,12),new THREE.MeshToonMaterial({map:postT,gradientMap:GRAD}));pole.position.y=2.95/2-.3;pole.castShadow=true;flagGrp.add(pole);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=2.68;flagGrp.add(knob);
+[2.53,1.6].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
+const rope=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,2.2,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.075,1.4,0);flagGrp.add(rope);
 flagGrp.position.set(...FLAG_POS);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
 const fl=new THREE.PointLight(0xffd9a0,0,4,1.6);fl.position.set(FLAG_POS[0]+.6,FLAG_POS[1]+2.2,FLAG_POS[2]-.9);scene.add(fl);
 // ondear de tela: ondas que viajan hacia el extremo libre, más amplitud lejos del mástil, pliegues y caída por gravedad
