@@ -79,6 +79,12 @@
   const CM = [];
   function mv(t1, pos, look, fov, ease = 'inOut') { const e = CM[CM.length - 1].end, m = { t0: CM[CM.length - 1].t1, t1, pos: [e.p, ...pos], look: [e.l, ...look], fov: [e.fov, ...fov], ease }; m.end = { p: pos[pos.length - 1], l: look[look.length - 1], fov: fov[fov.length - 1] }; CM.push(m); }
   function cu(t1, f) { const t0 = CM[CM.length - 1].t1, m = { t0, t1, f }; m.end = f(t1); CM.push(m); }
+  // vuelo con giro solo en horizontal (guiñada): la cámara nunca acaba mirando al suelo en los regresos largos
+  function fly(t1, pos, lookEnd, fov) { const e = CM[CM.length - 1].end, t0 = CM[CM.length - 1].t1, P = [e.p, ...pos], pe = pos[pos.length - 1], F = [e.fov, ...fov];
+    const ang = (a, b) => { const d = V.sub(b, a), h = Math.hypot(d[0], d[2]); return [Math.atan2(d[0], d[2]), Math.atan2(d[1], h), V.len(d)]; };
+    const [y0, q0, r0] = ang(e.p, e.l), [y1, q1, r1] = ang(pe, lookEnd); let dy = y1 - y0; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
+    cu(t1, t => { const u = E.inOut(u01(t, t0, t1)), p = M.cr(P, u), yaw = y0 + dy * E.inOut(u), pit = lerp(q0, q1, u) - .06 * Math.sin(u * Math.PI), r = lerp(Math.min(r0, 12), r1, u);
+      return { p, l: V.add(p, [Math.sin(yaw) * Math.cos(pit) * r, Math.sin(pit) * r, Math.cos(yaw) * Math.cos(pit) * r]), fov: fovAt(F, u) }; }); }
   const fovAt = (F, u) => { const n = F.length - 1, x = cl(u) * n, i = Math.min(n - 1, Math.floor(x)); return lerp(F[i], F[i + 1], x - i); };
   // fov que mantiene el tamaño de la cabeza en pantalla a la distancia d (efecto vértigo): medio alto visible Hh metros
   const fovH = (Hh, d) => 2 * Math.atan(Hh / d) * 180 / Math.PI;
@@ -90,7 +96,7 @@
     mv(4.75, [[2.75, 2.7, .3], [2.6, 5.0, -0.4], [3.4, 9.5, -12], [6.8, 6.0, -31], [8.7, 3.5, -39.0]], [[-1.2, 2.0, -2], [-0.6, 2.8, -6], [5.5, 2.5, -46], [5.6, 2.6, -46], [5.8, 3.0, -46]], [40, 42, 50, 44, 36]);
     mv(5.2, [[8.5, 3.45, -39.4]], [[5.8, 3.0, -46]], [35], 'lin');
     // … y vuelve volando a la trinchera justo cuando llega el sargento
-    mv(6.75, [[8.0, 8.5, -26], [4.6, 6.8, -5], [3.6, 3.4, .35], [3.0, 1.45, .6]], [[3, 2, -20], [-0.8, 1.2, -1.5], [-1.9, 1.0, -0.2], [-1.9, 1.05, -0.15]], [40, 48, 44, 42]);
+    fly(6.75, [[8.0, 8.5, -26], [4.6, 6.8, -5], [3.6, 3.4, .35], [3.0, 1.45, .6]], [-1.9, 1.05, -0.15], [40, 48, 44, 42]);
     // 2-3 · bronca del sargento y respuesta: la cámara se va acercando despacio, rodeándolos
     mv(10.6, [[2.9, 1.48, .72]], [[-1.9, 1.1, -0.25]], [44]);
     mv(15.3, [[2.7, 1.42, .78]], [[-1.9, 1.05, -0.2]], [43]);
@@ -125,7 +131,7 @@
     mv(47.25, [[3.3, 2.4, .2], [3.6, 4.0, -0.3], [6.2, 9.0, -18], [9.0, 4.8, -35], [8.4, 3.3, -40.6]], [[-0.6, 1.9, -1.5], [-0.4, 2.4, -5], [5.8, 2.4, -46], [6.2, 2.8, -46], [6.4, 3.15, -46]], [43, 43, 50, 40, 34]);
     mv(48.6, [[8.0, 3.22, -41.3]], [[6.4, 3.1, -46]], [31], 'lin');
     // 12 · vuelve a la trinchera: la cabeza en las manos, los dos agujeros
-    mv(49.3, [[8.2, 8.0, -25], [4.4, 6.5, -5], [3.4, 3.4, .5], [3.0, 1.35, .55]], [[4, 2, -20], [-0.2, 1.4, -1.5], [-0.9, 1.2, .1], [-0.9, 1.2, .1]], [40, 48, 44, 40]);
+    fly(49.3, [[8.2, 8.0, -25], [4.4, 6.5, -5], [3.4, 3.4, .5], [3.0, 1.35, .55]], [-0.9, 1.2, .1], [40, 48, 44, 40]);
     mv(52.55, [[2.6, 1.3, .5]], [[-0.9, 1.25, 0.1]], [38]);
     // 13 · «Verás»: grúa hasta una vista alta del campo: la línea recta de la bala
     mv(53.55, [[2.4, 4.5, .4], [1.0, 13, 12]], [[-0.2, 2.0, -3], [3.2, 0, -22]], [44, 52]);
@@ -138,15 +144,24 @@
     mv(63.75, [V.add(L.eye, [0, 1.35, 0]), V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [V.add(L.eye, V.mul(L.rodDir, 20)), TREE_SCOPE], [30, 3.6], 'inOut');
     mv(64.3, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [TREE_SCOPE], [3.4], 'lin');
     // 16 · vuelve hacia atrás: el sargento pide el fusil, apunta y dispara
-    mv(65.3, [[1.8, 4.6, -0.6], [3.2, 3.4, .3], [3.6, 1.7, .5]], [[-0.4, 2.4, -1.2], [-0.2, 1.9, -0.5], [-0.1, 1.8, -0.45]], [32, 40, 46]);
+    mv(64.7, [V.add(L.eye, V.add(V.mul(L.rodDir, 2.2), [0, 1.45, 0]))], [TREE_SCOPE], [42], 'out');   // se abre el zoom sin dejar de mirar el árbol
+    mv(65.3, [[2.4, 4.6, .6], [3.6, 1.7, .5]], [[0.6, 2.9, -2.2], [-0.1, 1.8, -0.45]], [42, 46]);   // y vuelve con el grupo
     mv(L.fire, [[3.4, 1.7, .5]], [[0.0, 1.85, -0.45]], [44]);
     // 17 · la bala del sargento: la cámara la sigue por encima del campo hasta el árbol… y el francotirador cae
     cu(L.shit, t => { const u = E.inOut(u01(t, L.fire, L.shit)), A = [3.4, 1.7, .5], B = [7.5, 3.1, -42.6], p = M.cr([A, [2.6, 3.4, -0.1], [1.4, 3.7, -2.2], [4.0, 4.0, -22], B], u), l = V.lerp([0.0, 1.85, -0.45], [6.5, 2.7, -46], E.inOut(u01(u, .0, .35)));
       return { p, l, fov: lerp(40, 44, Math.sin(u * Math.PI)) }; });
     mv(G.TOTAL, [[8.6, 3.2, -41.2]], [[6.4, 2.5, -46]], [42], 'out');
   }
-  function camAt(t) { let m = CM[1]; for (const x of CM) if (x.t0 >= 0 && t >= x.t0) m = x; let c;
+  function camBase(t) { let m = CM[1]; for (const x of CM) if (x.t0 >= 0 && t >= x.t0) m = x; let c;
     if (m.f) c = m.f(Math.min(t, m.t1)); else { const u = (E[m.ease])(u01(t, m.t0, m.t1)); c = { p: M.cr(m.pos, u), l: M.cr(m.look, u), fov: fovAt(m.fov, u) }; }
+    return c; }
+  // suavizado temporal (±0,16 s): ningún giro brusco entre fotogramas que parezca un corte
+  const SMW = [[-.16, 1], [-.08, 2], [0, 3], [.08, 2], [.16, 1]];
+  function camSmooth(t) { const c0 = camBase(t), dist = V.len(V.sub(c0.l, c0.p)); let P0 = [0, 0, 0], D0 = [0, 0, 0], F = 0, W = 0;
+    const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > T_.pam - .3 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
+    for (const [o, w] of SMW) { const cp = camBase(Math.max(0, t + o * (exact ? 0 : 1))), c = camBase(Math.max(0, t + o * ks)), d = V.sub(c.l, c.p), dl = V.len(d) || 1; P0 = V.add(P0, V.mul(cp.p, w)); D0 = V.add(D0, V.mul(d, w / dl)); F += cp.fov * w; W += w; }
+    const p = V.mul(P0, 1 / W), dn = V.mul(D0, 1 / (V.len(D0) || 1)); return { p, l: V.add(p, V.mul(dn, dist)), fov: F / W }; }
+  function camAt(t) { let c = camSmooth(t);
     c = { p: c.p.slice(), l: c.l.slice(), fov: c.fov };
     // pulso de mano (no en la mira ni en la bala)
     if (c.fov > 8) { const d = V.len(V.sub(c.l, c.p)), a = .004 * d; c.l = [c.l[0] + N(t * .5, 11) * a, c.l[1] + N(t * .4, 12) * a, c.l[2] + N(t * .45, 13) * a]; }
@@ -247,7 +262,7 @@
     // 21.1 · le clava un palo por debajo y la sube; luego coge una varilla recta y se la guarda en el bolsillo
     { n: 'palo', at: () => LT(4).t0,
       chars: (t, T) => { const tp = tw(4, 'palo'), lift = E.inOut(u01(t, T.t0, T.t0 + .4)), jab = E.back(u01(t, tp - .12, tp + .12)), up = E.inOut(u01(t, tp + .15, tp + .8));
-        const c0 = HC_CRATE, c = [c0[0], c0[1] + .18 * lift + .06 * Math.sin(jab * Math.PI) + .55 * up, c0[2] - .05 * up];
+        const c0 = HC_CRATE, c = [c0[0], c0[1] + .18 * lift + .06 * Math.sin(jab * Math.PI) + .55 * up, c0[2] + .24 * up];
         const Ls = t < tp ? 300 : 300 + 1000 * cl(jab * 1.2);
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_chulo'], [tp - .25, 'k_esfuerzo'], [tp + .7, 'k_chulo'], [tw(4, 'varilla') - .1, 'k_contento']]), blink: blink(t, 1), look: [-14, t < tp + .8 ? -14 : 4], lean: -6 * up }, life(t, 1, .6),
           { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'fist' } } });
@@ -313,7 +328,7 @@
         const tit = P({ who: 'tit', id: 't', foot: [-0.15, FY, .15], face: gr ? 'k_rabia' : 'k_sorpresa', talk: gr ? Math.max(.5, tk) : .25, head: [10, -10 - 6 * gr, 10], lean: 10 + 4 * gr * Math.sin(t * 20), look: [10, -8] },
           { pose: { L: { d: [-200, -320 - 60 * gr], hand: 'open' }, R: { d: [-60, -200 - 60 * gr], hand: 'open' } }, legIK: { hip: [20, 90], L: [-70, 0], R: [70, -40], kneeOut: .55 } });
         return [tit, hd]; },
-      fx: (t, T, cam, C) => { const t0 = T.t0, a = u01(t, t0, t0 + .35), c0 = headC(t0); let o = flash(.8 * (1 - u01(t, t0, t0 + .12)));
+      fx: (t, T, cam, C) => { const t0 = T.t0, a = u01(t, t0, t0 + .35), c0 = headC(t0); let o = '';
         if (a < 1) { const [x, y] = proj(cam, c0); o = burst(x, y, 140 * (1 + a)) + [...Array(9)].map((_, i) => { const an = -2.4 + i * .35, d = (120 + i * 18) * (1 + 2.2 * a); return `<rect x="${x + Math.cos(an) * d}" y="${y + Math.sin(an) * d + 300 * a * a}" width="34" height="18" rx="4" fill="#e0c89c" stroke="#1a1210" stroke-width="5" transform="rotate(${i * 37 + 400 * a},${x + Math.cos(an) * d},${y + Math.sin(an) * d})"/>`; }).join('') + o; }
         const ug = u01(t, t0 + .05, t0 + 1.3); if (ug > 0 && ug < 1) { const [x, y] = proj(cam, [c0[0] + .4 * ug, c0[1] + .25 + .8 * Math.sin(ug * Math.PI) - 1.4 * ug, c0[2] + .8 * ug]); o += `<g transform="translate(${x},${y}) rotate(${300 * ug}) scale(.28) translate(-590,-520)">${gorra()}</g>`; }
         // el palo vacío se le cae
@@ -327,7 +342,7 @@
       chars: (t, T) => { const tn = tw(11, 'nuca'), fl = u01(t, tn - .45, tn - .05), sx = fl < .5 ? 1 - 2 * fl : -(2 * fl - 1);
         const tit = P({ who: 'tit', id: 't', foot: [-1.1, FY, 0.25], face: faceAt(t, [[0, 'k_chulo'], [tw(11, 'frente'), 'k_sorpresa'], [tn - .3, 'k_chulo'], [tn + .4, 'k_contento']]), blink: blink(t, 1), look: [-6, 10] }, life(t, 1, .5), { pose: { L: { d: [150, 40], hand: 'open' }, R: { d: [-230, -60], hand: 'open', front: 1 } } });
         const L = [tit]; L.hd = head({ id: 'h', face: 'k_chulo', holes: 1, stick: false, cap: 0, bags: 1, back: fl >= .5 }, Math.max(.02, Math.abs(sx))); return L; },
-      fx: (t, T, cam, C) => { let o = held(cam, C[0], 'L', C.hd, 590, 775, HEADH / 1.6 * 1.05, 0, [170, -150]); const tf = tw(11, 'frente'), tn = tw(11, 'nuca');
+      fx: (t, T, cam, C) => { let o = held(cam, C[0], 'L', C.hd, 590, 775, HEADH / 1.6 * 1.05, 0, [250, -40]); const tf = tw(11, 'frente'), tn = tw(11, 'nuca');
         const ring = (tt, x, y) => { const a = u01(t, tt, tt + .25) * (1 - u01(t, tt + 1.0, tt + 1.3)); if (a <= 0) return ''; const h = hand(C[0], 'L'), [px, py, S] = pt(cam, C[0], h[0] + 170 + (x - 590) * HEADH / 1.6 * 1.05, h[1] - 150 + (y - 775) * HEADH / 1.6 * 1.05);
           return `<circle cx="${px}" cy="${py}" r="${(70 + 20 * Math.sin(t * 8)) * S * 4}" fill="none" stroke="#ffd23a" stroke-width="10" opacity="${a}"/>`; };
         return o + ring(tf, 520, 640) + ring(tn + .1, 640, 860); } },
@@ -411,19 +426,28 @@
   function varyFace(ch, t) { if (!ch || !ch.face || !ch.id || !ALTF[ch.face]) return ch; if (!RUNS) buildRuns();
     const r = (RUNS[ch.id] || []).find(r => r.f === ch.face && t >= r.t0 - .06 && t <= r.last + .12); if (!r) return ch;
     const dt = t - r.t0, k = dt % 2.6; return (dt > 1.7 && k > 1.7 && r.last - t > .35) ? P(ch, { face: ALTF[ch.face] }) : ch; }
-  function frameAt(t, cam) { const c = camAt(t), s = shotAt(t); let C = s.chars(t, s), fx = s.fx ? s.fx(t, s, cam, C) : '';
-    if (s.carry && t < s.carry) { let pv = prevOf(s); if (pv.carry && pv.chars().length === 0) pv = prevOf(pv); const C2 = pv.chars(t, pv); fx = (pv.fx ? pv.fx(t, pv, cam, C2) : '') + fx; C = C2.concat(C); }
+  // reposo vivo (usuario: personajes en movimiento constante): respiración, balanceo, cabeceo y miradas que cambian cada ~1,5 s.
+  // Se aplica ANTES de los efectos para que lo que sujetan con la mano siga en su sitio.
+  const hsh = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 997; return h; };
+  const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; };
+  function idle(C, t) { if (!C) return C; for (let i = 0; i < C.length; i++) { const ch = C[i]; if (!ch || !ch.who || ch.noIdle) continue; const sd = hsh(ch.id || ch.who), l = life(t * 1.6, sd + 20, 1.2);
+      const per = 1.45 + (sd % 5) * .1, x = (t + sd * .37) / per, k = Math.floor(x), f = E.inOut(cl((x - k) / .18));
+      const g = [lerp(rnd(k - 1, sd) * 9, rnd(k, sd) * 9, f), lerp(rnd(k - 1, sd + 1) * 4, rnd(k, sd + 1) * 4, f)], hd = ch.head || [0, 0, 0], lk = ch.look || [0, 0];
+      C[i] = P(ch, { head: [(hd[0] || 0) + l.head[0], (hd[1] || 0) + l.head[1] + 2.5 * Math.sin(t * 2.1 + sd), (hd[2] || 0) + l.head[2]], lean: (ch.lean || 0) + l.lean, look: [lk[0] + g[0], lk[1] + g[1]], squash: (ch.squash || 0) + .012 * Math.sin(t * 2.1 + sd) }); }
+    return C; }
+  function frameAt(t, cam) { const c = camAt(t), s = shotAt(t); let C = idle(s.chars(t, s), t), fx = s.fx ? s.fx(t, s, cam, C) : '';
+    if (s.carry && t < s.carry) { let pv = prevOf(s); if (pv.carry && pv.chars().length === 0) pv = prevOf(pv); const C2 = idle(pv.chars(t, pv), t); fx = (pv.fx ? pv.fx(t, pv, cam, C2) : '') + fx; C = C2.concat(C); }
     C = C.map(ch => varyFace(ch, t));
     const out = c.p[2] < -1.15 && c.p[1] < 9;   // cámara en tierra de nadie: lo de la trinchera solo se ve por encima del parapeto
     const clipY = x => proj(cam, [x, 2.82, -1.12])[1];
     C = C.filter(ch => ch && V.len(V.sub(ch.foot, c.p)) > 1.0).map(ch => { if (ch.who) { const d = V.len(V.sub(V.add(ch.foot, [0, 1.35, 0]), c.p)); if (d < 1.6) ch = P(ch, { op: cl((d - .9) / .7) }); } return (out && ch.foot[2] > -1.3 && ch.foot[2] < 1.3) ? P(ch, { clipY: Math.max(0, clipY(ch.foot[0])) }) : ch; }).filter(ch => ch.op == null || ch.op > .02);
     if (out && fx) fx = `<defs><clipPath id="fxc"><rect x="-99" y="-5000" width="1300" height="${(5000 + Math.max(0, clipY(-0.6))).toFixed(1)}"/></clipPath></defs><g clip-path="url(#fxc)">${fx}</g>`;
-    const sn = SNIPER(t), seeSn = V.len(V.sub(SNIP, c.p)) > 1.6; let sfx = '';
+    const sn = t < T_.shit ? idle([SNIPER(t)], t)[0] : SNIPER(t), seeSn = V.len(V.sub(SNIP, c.p)) > 1.6 && (() => { const f = V.sub(c.l, c.p), d = V.sub(SNIP, c.p); return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) > .3 * V.len(f) * V.len(d); })(); let sfx = '';
     if (seeSn) { C.push(sn.face === 'k_chulo' && t % 2.6 > 1.75 && t < T_.shit ? P(sn, { face: 'k_contento' }) : sn); sfx = sniperFx(t, cam, sn); }
-    const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') }; }
+    const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') + (t >= T_.hit && t < T_.hit + .12 ? flash(.8 * (1 - u01(t, T_.hit, T_.hit + .12))) : '') }; }
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
   const wordSVG = (w, dt, top) => { const sc = 1 + .15 * Math.exp(-dt * 18), y = top ? 330 : 1330;
     return `<g font-family="Inter" font-weight="900" font-size="96" text-anchor="middle" transform="translate(540,${y}) scale(${sc.toFixed(3)}) translate(-540,${-y})">
     <text x="540" y="${y}" fill="#111" stroke="#111" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${w}</text><text x="540" y="${y}" fill="#ffffff">${w}</text></g>`; };
-  G.SC82 = { varyFace, SH, build, shotAt, word, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
+  G.SC82 = { idle, varyFace, SH, build, shotAt, word, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
 })(window);

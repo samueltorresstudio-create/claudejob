@@ -341,3 +341,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Mira telescópica**: la retícula centrada en pantalla = punto al que mira la cámara; fijar el `look` en la cabeza (`headC(t)`) y hacer el zoom con fov = 2·atan(alto/dist). Así la cruz está en la cabeza antes del disparo.
 - **Fusil**: anclar por la culata (`gunB`), no por el centro; si no, la culata cruza el cuerpo.
 - Personajes a menos de 1,6 m de la cámara se desvanecen (si no, la cámara «entra» en la cabeza en los subjetivos).
+- **Personajes en movimiento constante** (usuario, 07-12-2026): `idle()` en sc82 suma a TODOS respiración, balanceo, cabeceo y miradas que cambian cada ~1,5 s; se aplica ANTES de los fx para que lo que sujetan siga en la mano. Medir con `checks/tmove_all.js` (tramos sin movimiento claro): objetivo < 1,5 s.
+- **Cámara continua: medir los giros por fotograma** (> 12–15° en un fotograma parece un corte). Los regresos largos con media vuelta: `fly()` (gira solo en horizontal), nunca Catmull-Rom del punto de mira (se va bajo tierra y la cámara mira al suelo). Suavizado temporal ±0,16 s, pero NUNCA en el disparo/bala (adelanta el plano y corta al personaje).
+- Objetos 2D de un personaje que queda DETRÁS de la cámara (fusil del francotirador) salen reflejados en el cielo: dibujarlos solo si están delante (producto escalar con la dirección de la cámara).
+- Destellos a pantalla completa fuera del recorte de los fx (si no, sale una franja).
