@@ -164,17 +164,25 @@
     mv(22.6, [[1.5, 1.0, 0.5]], [[-1.5, 1.85, 0.0]], [54]);
     mv(24.85, [[0.5, 1.5, 0.55], [0.8, 1.55, 0.6]], [[-2.0, 1.3, 0.0], [-1.9, 1.4, -0.05]], [48, 48]);
     // 6 · «Desde ese día»: grúa hacia el cielo (la noche pasa a día) y baja a la trinchera de día
-    mv(26.7, [[3.0, 4.6, .3], [7.2, 4.2, .4], [5.8, 1.55, .4]], [[-5, 8.5, -0.5], [-1.5, 1.4, 0], [-0.4, 1.4, 0]], [42, 46, 44]);
-    mv(28.0, [[5.4, 1.62, .38]], [[-0.45, 1.5, -0.05]], [45], 'lin');
-    mv(30.3, [[5.2, 1.6, .3]], [[-0.6, 1.6, -0.4]], [44]);
+    // (sin cielo vacío) la luz del amanecer les llega a ellos; destello y corte seco a la trinchera de día
+    mv(25.69, [[1.05, 1.6, 0.62]], [[-1.9, 1.45, -0.05]], [47], 'lin');
+    mv(25.695, [[6.4, 1.62, .45]], [[-0.4, 1.45, 0]], [44], 'lin');
+    mv(26.7, [[5.8, 1.62, .45]], [[-0.4, 1.6, 0.25]], [47]);
+    mv(28.2, [[5.0, 1.65, .6]], [[-0.45, 1.7, 0.2]], [49]);
+    mv(30.3, [[5.7, 1.85, .4]], [[-0.6, 1.85, 0.0]], [50]);
     // 7 · «Mientras, al otro lado…»: sube y cruza volando todo el campo de batalla, baja hasta el francotirador
     mv(33.4, [[4.6, 4.4, 0.0], [3.4, 15, -11], [6.0, 9.5, -29], [9.4, 3.6, -38.8]], [[-0.5, 2.5, -6], [5.0, 1.0, -40], [5.8, 2.6, -46], [6.2, 3.0, -46]], [40, 55, 46, 40]);
     // le rodea por detrás del hombro… y se mete en la mira
-    mv(34.75, [[12.0, 4.2, -42.5], [11.4, 4.2, -48.8]], [[6.2, 2.9, -46], [6.3, 2.9, -46]], [40, 38]);
-    mv(35.6, [SCOPEP], [[.6, 2.9, -1.3]], [3.2], 'out');
-    mv(37.7, [SCOPEP], [[-1.0, 2.9, -1.2]], [3.2], 'inOut');
+    mv(34.749, [[9.4, 3.75, -43.4], [9.0, 3.65, -46.9]], [[6.5, 3.35, -46], [6.5, 3.35, -46]], [42, 40]);
+    mv(34.75, [SCOPEP], [[.6, 2.9, -1.3]], [3.2], 'lin');   // corte seco a la mira
+    // «mirar el borde de la trinchera»: barrido corto por la mira (1,4 s)
+    mv(36.549, [SCOPEP], [[-1.0, 2.9, -1.2]], [3.2], 'inOut');
+    // «…y esperar»: corte a su cara, aburrido, apoyado en el fusil
+    mv(36.55, [[8.7, 3.6, -44.5]], [[6.5, 3.3, -46]], [40], 'lin');
+    mv(37.9, [[8.6, 3.6, -44.6]], [[6.5, 3.4, -46]], [39]);
+    mv(37.9005, [[4.0, 1.4, .5]], [[-0.45, 1.75, -0.4]], [44], 'lin');   // corte seco a la trinchera (sin vuelo vacío)
     // 8 · desde la mira, la cámara viaja por la línea de tiro hasta la trinchera (el titiritero enciende el cigarro)
-    mv(38.95, [[4.6, 3.8, -18], [4.2, 3.6, -1.6], [3.8, 1.9, .3], [3.6, 1.25, .45]], [[-0.5, 2.6, -1.0], [-0.6, 2.2, -0.8], [-0.45, 1.75, -0.4], [-0.45, 1.75, -0.4]], [24, 40, 44, 44]);
+    mv(38.95, [[3.6, 1.25, .45]], [[-0.45, 1.75, -0.4]], [44]);
     mv(40.95, [[3.3, 1.3, .45]], [[-0.4, 2.05, -0.3]], [46]);
     // 9 · la cámara se aleja hacia atrás por la misma línea SIN DEJAR DE MIRAR LA CABEZA (vértigo) y acaba en la mira: la cruz justo en la cabeza
     { const p0 = CM[CM.length - 1].end.p, H0 = 1.94, H1 = 45.4 * Math.tan(1.6 * Math.PI / 180), WP = [p0, [3.2, 2.3, .15], [3.2, 3.4, -0.4], [5.3, 3.6, -16], [6.2, 3.45, -36], SCOPEP];
@@ -215,10 +223,10 @@
     if (m.f) c = m.f(Math.min(t, m.t1)); else { const u = (E[m.ease])(u01(t, m.t0, m.t1)); c = { p: M.cr(m.pos, u), l: M.cr(m.look, u), fov: fovAt(m.fov, u) }; }
     return c; }
   // suavizado temporal (±0,16 s): ningún giro brusco entre fotogramas que parezca un corte
-  const CUTS = [15.345];
+  const CUTS = [15.345, 25.692, 34.7495, 36.5495, 37.9002];
   const SMW = [[-.16, 1], [-.08, 2], [0, 3], [.08, 2], [.16, 1]];
   function camSmooth(t) { const c0 = camBase(t), dist = V.len(V.sub(c0.l, c0.p)); let P0 = [0, 0, 0], D0 = [0, 0, 0], F = 0, W = 0;
-    const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > T_.pam - .3 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
+    const bump = (c, w) => Math.max(0, 1 - Math.abs(t - c) / w), ks0 = 1 + 1.2 * bump(65.02, .45) + 1 * bump(41.58, .35), exact = (t > 40.9 && t < T_.hit + .2) || (t > T_.fire - .6 && t < T_.shit + .15), ks = exact ? 0 : ks0;
     const side = x => CUTS.some(c => (t < c) !== (x < c)) ? t : x;   // cortes secos: no se suaviza a través del corte
     for (const [o, w] of SMW) { const cp = camBase(Math.max(0, side(t + o * (exact ? 0 : 1)))), c = camBase(Math.max(0, side(t + o * ks))), d = V.sub(c.l, c.p), dl = V.len(d) || 1; P0 = V.add(P0, V.mul(cp.p, w)); D0 = V.add(D0, V.mul(d, w / dl)); F += cp.fov * w; W += w; }
     const p = V.mul(P0, 1 / W), dn = V.mul(D0, 1 / (V.len(D0) || 1)); return { p, l: V.add(p, V.mul(dn, dist)), fov: F / W }; }
@@ -236,12 +244,12 @@
     
     return c; }
   // iris de la mira: 0 = no hay mira
-  function scopeR(t) { const L = T_; if (t >= 34.95 && t < 37.95) { const a = E.inOut(u01(t, 34.95, 35.55)), b = E.inOut(u01(t, 37.65, 37.95)); return lerp(1700, 470, a) + (2000 - 470) * b; }
+  function scopeR(t) { const L = T_; if (t >= 34.75 && t < 36.55) { const a = E.out(u01(t, 34.75, 35.0)), b = E.inOut(u01(t, 36.3, 36.55)); return lerp(1000, 470, a) + (2000 - 470) * b; }
     if (t >= 41.95 && t < L.pam + .12) return lerp(1700, 470, E.out(u01(t, 41.95, 42.28))) + 1500 * u01(t, L.pam + .02, L.pam + .12); return 0; }
 
   // ================= EL FRANCOTIRADOR (vive siempre en su árbol) =================
   function SNIPER(t) { const L = T_, tr = tw(10, 'recarga'), dead = u01(t, L.shit, L.shit + .7);
-    const face = dead > 0 ? 'k_sorpresa' : faceAt(t, [[0, 'k_chulo'], [tw(7, 'facil'), 'k_contento'], [35.3, 'k_chulo'], [tw(10, 'sonrie') - .1, 'k_contento'], [tr - .1, 'k_chulo'], [62, 'k_chulo']]);
+    const face = dead > 0 ? 'k_sorpresa' : faceAt(t, [[0, 'k_chulo'], [tw(7, 'facil'), 'k_contento'], [35.3, 'k_chulo'], [36.5, 'k_deadpan'], [38.2, 'k_chulo'], [tw(10, 'sonrie') - .1, 'k_contento'], [tr - .1, 'k_chulo'], [62, 'k_chulo']]);
     const rl = t > tr && t < tr + .6 ? Math.sin(u01(t, tr, tr + .55) * Math.PI) : 0;
     const o = sniperBase(t, { face, pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120 + 140 * rl, -150 + 40 * rl], hand: 'fist' } } });
     if (dead > 0) { const e = E.out(dead); Object.assign(o, { rot: 80 * e, foot: [SNIP[0] + .35 * e, SNIP[1], SNIP[2]], look: [0, -10], legIK: { hip: [0, 170 * (1 - e)], L: [-70, -40 * e], R: [70, -60 * e], kneeOut: .55 }, pose: { L: { d: [-300, -500 * e], hand: 'open' }, R: { d: [300, -500 * e], hand: 'open' } } }); }
@@ -368,7 +376,7 @@
     // 38.18 · enciende el cigarro y levanta la cabeza despacito por encima del parapeto
     { n: 'levanta', at: () => 37.7,
       chars: (t, T) => { const r = liftR(t), c = headC(t), Ls = 1800;
-        const tit = P({ who: 'tit', id: 't', foot: [-0.15, FY, .15], face: faceAt(t, [[0, 'k_chulo'], [tw(8, 'levanta'), 'k_contento'], [tw(8, 'despacito'), 'k_chulo']]), look: [-8, -14], blink: blink(t, 1), head: [0, 0, -6] }, life(t, 1, .5),
+        const tit = P({ who: 'tit', id: 't', foot: [-0.45, FY, -0.42], face: faceAt(t, [[0, 'k_chulo'], [tw(8, 'levanta'), 'k_contento'], [tw(8, 'despacito'), 'k_chulo']]), look: [-8, -14], blink: blink(t, 1), head: [0, 0, -6] }, life(t, 1, .5),
           { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'fist' } } });
         const hd = headObj(head({ id: 'h', face: 'k_chulo', cig: 2, smoke: t * .45, stick: Ls, cap: 1, bags: 1 }), c, Ls); return [tit, hd]; },
       fx: (t, T, cam, C) => { const ti = C[0], h = C[1], te = tw(8, 'enciende'); let o = '';
@@ -518,7 +526,7 @@
     if (out && fx) fx = `<defs><clipPath id="fxc"><rect x="-99" y="-5000" width="1300" height="${(5000 + Math.max(0, clipY(-0.6))).toFixed(1)}"/></clipPath></defs><g clip-path="url(#fxc)">${fx}</g>`;
     const sn = t < T_.shit ? idle([SNIPER(t)], t)[0] : SNIPER(t), seeSn = V.len(V.sub(SNIP, c.p)) > 1.6 && (() => { const f = V.sub(c.l, c.p), d = V.sub(SNIP, c.p); return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) > .3 * V.len(f) * V.len(d); })(); let sfx = '';
     if (seeSn) { C.push(morphFace(P(sn, { face: snFace(sn, t) }), t)); sfx = sniperFx(t, cam, sn); }
-    const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') + (t >= T_.hit && t < T_.hit + .12 ? flash(.8 * (1 - u01(t, T_.hit, T_.hit + .12))) : '') }; }
+    const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > 25.69 && t < 25.95 ? flash(.8 * (1 - u01(t, 25.69, 25.95))) : '') + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') + (t >= T_.hit && t < T_.hit + .12 ? flash(.8 * (1 - u01(t, T_.hit, T_.hit + .12))) : '') }; }
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
   // subtítulos de la VOZ NUEVA (tiempo real del audio, no el de las escenas)
   function wordN(t) { for (const L of (G.SUBLINES || G.LINES)) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
