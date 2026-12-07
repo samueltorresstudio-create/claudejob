@@ -34,7 +34,7 @@ function circ(cx, cy, r, seed) {
   return 'M' + q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L') + 'Z';
 }
 function saltón(cx, cy, r = 58, px = 0, py = 0, pr = .3, seed = 1) {
-  r *= 1.45; cx = 622 + (cx - 622) * 1.42; pr *= 1.45;   // grandes y casi pegados, como en la referencia
+  r *= 1.45; cx = 622 + (cx - 622) * 1.42; pr *= 1.15;   // grandes y casi pegados, como en la referencia
   return circ(cx, cy, r, seed) + circ(cx, cy, r * .76, seed + 3) + circ(cx + px * r * .35, cy + py * r * .35, r * pr, seed + 5);
 }
 const F = {
@@ -43,8 +43,8 @@ const F = {
     saltón(560, 812, 62, 0, 0, .3, 1), saltón(688, 806, 62, 0, 0, .3, 4),
     G('k_sorpresa2', [0], { at: [622, 960], s: 1.08 })],
   // PREOCUPADO: cejas de rabia volteadas (punta de dentro hacia arriba), ojos redondos, sonrisa de contento al revés
-  k_preocupado: [G('k_rabia', [11], { fx: 1, at: [525, 658], s: .9 }), G('k_rabia', [12], { fx: 1, at: [725, 648], s: .9 }),
-    saltón(562, 820, 56, 0, .7, .32, 2), saltón(682, 814, 56, 0, .7, .32, 6),
+  k_preocupado: [G('k_rabia', [11], { fx: 1, at: [535, 735], s: .95 }), G('k_rabia', [12], { fx: 1, at: [705, 722], s: .95 }),
+    G('k_abiertos2', [1], { at: [530, 832], s: .9 }), G('k_abiertos2', [2], { at: [712, 822], s: .9 }),
     G('k_contento', [0], { fy: 1, at: [622, 975], s: .9 })],
   // GUIÑO: ojo izquierdo ^ de contento, derecho de chulo; ceja izq. de contento, der. alta de sorpresa2; sonrisa grande de chulo2
   k_guino: [G('k_contento', [4], { at: [540, 705] }), G('k_sorpresa2', [4], { at: [745, 652] }),
