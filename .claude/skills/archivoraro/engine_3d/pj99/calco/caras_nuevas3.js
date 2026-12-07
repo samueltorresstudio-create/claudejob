@@ -34,24 +34,24 @@ function circ(cx, cy, r, seed) {
   return 'M' + q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L') + 'Z';
 }
 function saltón(cx, cy, r = 58, px = 0, py = 0, pr = .3, seed = 1) {
-  r *= 1.2; cx = 622 + (cx - 622) * 1.17;   // grandes y casi pegados, como en la referencia
+  r *= 1.45; cx = 622 + (cx - 622) * 1.42; pr *= 1.45;   // grandes y casi pegados, como en la referencia
   return circ(cx, cy, r, seed) + circ(cx, cy, r * .76, seed + 3) + circ(cx + px * r * .35, cy + py * r * .35, r * pr, seed + 5);
 }
 const F = {
   // SORPRESA mejorada: cejas altas y arqueadas de sorpresa2, ojos redondos grandes (abiertos2), boca en O de sorpresa2
-  k_sorpresa: [G('k_sorpresa2', [3], { dy: -26, dx: -12 }), G('k_sorpresa2', [4], { dy: -26, dx: 8 }),
+  k_sorpresa: [G('k_sorpresa2', [3], { dy: -50, dx: -24 }), G('k_sorpresa2', [4], { dy: -50, dx: 20 }),
     saltón(560, 812, 62, 0, 0, .3, 1), saltón(688, 806, 62, 0, 0, .3, 4),
     G('k_sorpresa2', [0], { at: [622, 960], s: 1.08 })],
   // PREOCUPADO: cejas de rabia volteadas (punta de dentro hacia arriba), ojos redondos, sonrisa de contento al revés
-  k_preocupado: [G('k_rabia', [11], { fx: 1, at: [540, 682], s: .9 }), G('k_rabia', [12], { fx: 1, at: [712, 672], s: .9 }),
+  k_preocupado: [G('k_rabia', [11], { fx: 1, at: [525, 658], s: .9 }), G('k_rabia', [12], { fx: 1, at: [725, 648], s: .9 }),
     saltón(562, 820, 56, 0, .7, .32, 2), saltón(682, 814, 56, 0, .7, .32, 6),
     G('k_contento', [0], { fy: 1, at: [622, 975], s: .9 })],
   // GUIÑO: ojo izquierdo ^ de contento, derecho de chulo; ceja izq. de contento, der. alta de sorpresa2; sonrisa grande de chulo2
-  k_guino: [G('k_contento', [4], { at: [540, 705] }), G('k_sorpresa2', [4], { at: [728, 676] }),
-    G('k_contento', [2], { at: [552, 840] }), saltón(696, 836, 58, .3, 0, .3, 5),
+  k_guino: [G('k_contento', [4], { at: [540, 705] }), G('k_sorpresa2', [4], { at: [745, 652] }),
+    G('k_contento', [2], { at: [552, 840] }), saltón(682, 836, 58, .3, 0, .3, 5),
     G('k_chulo2', [0], { at: [622, 968], s: .85, fx: 1 })],
   // MIEDO: cejas de pena muy subidas, ojos redondos pequeños, boca de dientes de rabia más pequeña
-  k_miedo: [G('k_rabia', [11], { fx: 1, at: [535, 672], rot: -6, s: .9 }), G('k_rabia', [12], { fx: 1, at: [717, 660], rot: 6, s: .9 }),
+  k_miedo: [G('k_rabia', [11], { fx: 1, at: [520, 650], rot: -6, s: .9 }), G('k_rabia', [12], { fx: 1, at: [730, 638], rot: 6, s: .9 }),
     saltón(558, 822, 64, 0, 0, .16, 3), saltón(688, 814, 64, 0, 0, .16, 7),
     G('k_rabia', [0, 1, 2, 3, 4, 5, 6, 7, 8], { at: [620, 978], s: .72 })],
   // DUDOSO: ojos de chulo; ceja izq. de chulo bajada, der. alta de sorpresa2; boca de deadpan ladeada
@@ -63,7 +63,7 @@ const F = {
     G('k_contento', [1], { dy: 40 }), G('k_contento', [2], { dy: 40 }),
     bocaD(622, 940, 86, 78)],
 };
-F.k_saltones = [G('k_chulo', [4], { at: [545, 718], s: .8 }), G('k_chulo', [3], { at: [702, 712], s: .8 }),
+F.k_saltones = [G('k_chulo', [4], { at: [530, 695], s: .85 }), G('k_chulo', [3], { at: [718, 688], s: .85 }),
   saltón(560, 818, 60, 0, 0, .28, 8), saltón(686, 812, 60, 0, 0, .28, 9), G('k_sorpresa2', [0], { at: [622, 960], s: .45 })];
 const out = {}; for (const k in F) out[k] = F[k].join('');
 fs.writeFileSync(path.join(__dirname, '../caras_nuevas.js'),
