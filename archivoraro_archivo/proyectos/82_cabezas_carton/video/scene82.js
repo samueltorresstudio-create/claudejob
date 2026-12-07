@@ -110,23 +110,24 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
   if(!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,inkM);h.castShadow=false;h.receiveShadow=false;o.add(h);}});
  scene.add(gl.scene);window.DONE=true;});
 // ---- bandera del canal (logo Archivo Raro) ----
-const FLAG_POS=window.FLAG_POS||[-3.2,1.55,1.35];
-function logoCanvas(g,w,h){const Y='#e9c95c',Y2='#d2ad48',INK='#0e0f14',PAPER='#ece6d6';g.fillStyle=INK;g.fillRect(0,0,w,h);
- g.save();g.translate(w/2,h*.36);const k=w/1080*1.05;g.scale(k,k);
- g.fillStyle=Y;g.fill(new Path2D('M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z'));g.fillStyle=Y2;g.fill(new Path2D('M-250,-80 L250,-80 L250,170 L-250,170Z'));
- g.fillStyle=INK;g.fill(new Path2D('M-150,40 Q0,-70 150,40 Q0,150 -150,40Z'));g.fillStyle=Y;g.beginPath();g.arc(0,40,46,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.arc(0,40,20,0,7);g.fill();g.fillStyle=Y;g.beginPath();g.arc(12,28,7,0,7);g.fill();g.restore();
- g.textAlign='center';g.font=`900 ${w*.135}px Inter, Arial Black, sans-serif`;g.fillStyle=PAPER;g.fillText('ARCHIVO',w/2,h*.8);g.fillStyle=Y;g.font=`900 ${w*.13}px Inter, Arial Black, sans-serif`;if(g.letterSpacing!==undefined)g.letterSpacing=`${w*.025}px`;g.fillText('RARO',w/2,h*.95);
- // tela: algo de grano y borde cosido
- g.globalAlpha=.08;for(let y=0;y<h;y+=4){g.fillStyle=y%8?'#fff':'#000';g.fillRect(0,y,w,1);}g.globalAlpha=1;g.strokeStyle='#2a2b30';g.lineWidth=w*.02;g.strokeRect(0,0,w,h);}
+const FLAG_POS=window.FLAG_POS||[-7.5,1.1,1.25];
+function logoCanvas(g,w,h){const Y='#e9bf45',Y2='#cf9f32',INK='#16161b',CL='#efe3c2';
+ const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#f6ecd0');gr.addColorStop(1,'#dccca2');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ g.save();g.translate(w/2,h*.37);const k=w/1080*1.15;g.scale(k,k);g.lineJoin='round';g.lineWidth=26;g.strokeStyle=INK;
+ const F=new Path2D('M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z');g.stroke(F);g.fillStyle=Y;g.fill(F);g.fillStyle=Y2;g.fill(new Path2D('M-250,-80 L250,-80 L250,170 L-250,170Z'));
+ g.fillStyle=INK;g.fill(new Path2D('M-160,40 Q0,-75 160,40 Q0,155 -160,40Z'));g.fillStyle=Y;g.beginPath();g.arc(0,40,50,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.arc(0,40,22,0,7);g.fill();g.fillStyle='#fff6de';g.beginPath();g.arc(13,27,8,0,7);g.fill();g.restore();
+ g.textAlign='center';g.lineJoin='round';const T=(txt,y,sz,col,ls)=>{g.font=`900 ${sz}px Inter, Arial Black, sans-serif`;if(g.letterSpacing!==undefined)g.letterSpacing=ls;g.lineWidth=sz*.16;g.strokeStyle=INK;g.strokeText(txt,w/2,y);g.fillStyle=col;g.fillText(txt,w/2,y);};
+ T('ARCHIVO',h*.8,w*.125,'#fff6de','0px');T('RARO',h*.95,w*.125,Y,`${w*.03}px`);
+ g.globalAlpha=.07;for(let y=0;y<h;y+=4){g.fillStyle=y%8?'#fff':'#000';g.fillRect(0,y,w,1);}g.globalAlpha=1;g.strokeStyle=INK;g.lineWidth=w*.045;g.strokeRect(0,0,w,h);}
 const flagT=tex(768,640,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
 const FW=1.5,FH=1.25,flagG=new THREE.PlaneGeometry(FW,FH,24,12);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
 const flagM=new THREE.MeshToonMaterial({map:flagT,side:THREE.FrontSide,gradientMap:GRAD});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshToonMaterial({map:flagTB,side:THREE.BackSide,gradientMap:GRAD});
 const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=3.05-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
 const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,3.3,10),new THREE.MeshToonMaterial({map:MAT.post?MAT.post.map:null,color:0x8a5a34,gradientMap:GRAD}));pole.position.y=3.3/2-.2;pole.castShadow=true;flagGrp.add(pole);
 const knob=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshToonMaterial({color:0xc9a23a,gradientMap:GRAD}));knob.position.y=3.12;flagGrp.add(knob);
-flagGrp.position.set(...FLAG_POS);flagGrp.rotation.y=window.FLAG_ROT??0.35;scene.add(flagGrp);
+flagGrp.position.set(...FLAG_POS);flagGrp.scale.setScalar(1.0);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
 function waveFlag(t){const a=flagG.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=flagP0[i],y=flagP0[i+1],u=x/FW;
- a[i+2]=u*(.16*Math.sin(x*3.2-t*6.5+y*.8)+.06*Math.sin(x*7.1-t*11+y*2.3));a[i]=x-u*.05*(1+Math.sin(t*6.5-x*3.2));a[i+1]=y-u*u*.05;}
+ a[i+2]=u*(.26*Math.sin(x*3.4-t*6.5+y*.9)+.08*Math.sin(x*7.1-t*11+y*2.3));a[i]=x-u*.05*(1+Math.sin(t*6.5-x*3.2));a[i+1]=y-u*u*.05;}
  flagG.attributes.position.needsUpdate=true;flagG.computeVertexNormals();}
 waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
