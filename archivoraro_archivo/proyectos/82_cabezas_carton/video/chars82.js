@@ -39,7 +39,8 @@ const gorra = (c = PAL82.KAKI) => `<path d="M260,520 C260,380 420,330 590,330 C7
   <path d="M250,515 C380,560 800,560 930,515 L960,560 C800,620 380,620 220,560Z" fill="${c[2]}" stroke="${TKc}" stroke-width="14"/><path d="M560,560 C620,640 760,650 860,600 L840,575 C760,600 650,600 590,560Z" fill="#2a2216" stroke="${TKc}" stroke-width="10"/>`;
 // geometría de cada cara de calco: centro de los ojos y de la boca (para que gafas y bigote sigan a la cara)
 const _CG = {};
-function calcoGeom(f) { if (_CG[f]) return _CG[f]; const P = (typeof CARAS_CALCO !== 'undefined' ? CARAS_CALCO : {})[f]; if (!P) return null;
+function calcoGeom(f) { if (f === '__m' && typeof CARAS_CALCO !== 'undefined' && CARAS_CALCO.__mf) f = CARAS_CALCO.__mf;   // cara transformándose/hablando: usa la geometría de la cara real (no la temporal)
+  if (_CG[f]) return _CG[f]; const P = (typeof CARAS_CALCO !== 'undefined' ? CARAS_CALCO : {})[f]; if (!P) return null;
   const B = P.split(/(?=M)/).map(q => { const n = q.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2 == 1);
     const b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; return { b, a: (b[2] - b[0]) * (b[3] - b[1]), cx: (b[0] + b[2]) / 2, cy: (b[1] + b[3]) / 2 }; }).filter(o => o.a > 500);
   const myc = Math.max(...B.map(o => o.cy)), mouth = B.filter(o => o.cy > myc - 60).sort((a, b) => b.a - a.a)[0] || { cx: 595, b: [0, 960, 0, 1000] };

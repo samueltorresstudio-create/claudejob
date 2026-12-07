@@ -60,5 +60,5 @@ const MORPH = (() => {
 })();
 (function () { const prev = faceT; faceT = function (f, o, id) {
   const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1, tk = (o && o.talk) || 0;
-  if (CARAS_CALCO[f] && (mo || tk > .03)) { CARAS_CALCO.__m = MORPH.path(mo ? o.faceFrom : f, f, mo ? o.faceU : 1, tk); return prev('__m', o, id); }
+  if (CARAS_CALCO[f] && (mo || tk > .03)) { CARAS_CALCO.__m = MORPH.path(mo ? o.faceFrom : f, f, mo ? o.faceU : 1, tk); CARAS_CALCO.__mf = f; return prev('__m', o, id); }
   return prev(f, o, id); }; })();

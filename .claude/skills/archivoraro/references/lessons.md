@@ -362,3 +362,4 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Objetos en la mano (pincel, etc.):** pequeños y finos, en la mano del brazo del personaje. Nunca un palo gordo que parezca otro brazo.
 - **Enfado fuerte:** cara morada (mezcla gradual), venita roja en cruz que late y vapor que sube por los lados de la cabeza, más un temblor leve al gritar.
 - **Plano fijo largo = aburrido:** en una conversación, cambiar de plano cada 1–2 s (acercarse a quien grita, contrapicado, primeros planos de lo que se hace con las manos) y que los personajes se muevan (pasos hacia el otro). La cámara nunca dentro de paredes (fondo negro).
+- **Accesorios de la cara (bigote, gafas) que «bailan»:** se colocaban con la geometría de la cara TEMPORAL (`__m`) de la transformación/habla, guardada en caché la primera vez → saltaban de sitio. Siempre con la geometría de la cara real (`CARAS_CALCO.__mf`). Revisar fotogramas SEGUIDOS (1/30 s), no sueltos.
