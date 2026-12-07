@@ -110,7 +110,7 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
   if(!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,inkM);h.castShadow=false;h.receiveShadow=false;o.add(h);}});
  scene.add(gl.scene);window.DONE=true;});
 // ---- bandera del canal (logo Archivo Raro) ----
-const FLAG_POS=window.FLAG_POS||[-7.5,1.1,1.25];
+const FLAG_POS=window.FLAG_POS||[-16,1.1,1.25];
 function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#ece6d6';
  // tela negra con trama
  g.fillStyle='#17181d';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle=`rgba(255,255,255,${.025+.02*Math.random()})`;g.fillRect(0,y,w,1);}for(let x=0;x<w;x+=3){g.fillStyle=`rgba(0,0,0,${.06*Math.random()})`;g.fillRect(x,0,1,h);}
@@ -123,16 +123,25 @@ function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#
  g.strokeStyle='rgba(255,255,255,.18)';g.setLineDash([6,6]);g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.setLineDash([]);
  g.fillStyle='#0d0d10';g.fillRect(0,0,26,h);for(let i=0;i<6;i++){g.fillStyle='#2b2c31';g.fillRect(4,h*(i+.5)/6-8,16,16);}}
 const flagT=tex(900,600,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
-const FW=1.5,FH=1.0,flagG=new THREE.PlaneGeometry(FW,FH,40,20);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
+const FW=1.9,FH=1.27,flagG=new THREE.PlaneGeometry(FW,FH,40,20);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
 const flagM=new THREE.MeshStandardMaterial({map:flagT,side:THREE.FrontSide,roughness:.95,metalness:0});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshStandardMaterial({map:flagTB,side:THREE.BackSide,roughness:.95,metalness:0});
-const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=2.55-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
+const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=4.95-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
 const postT=tex(128,512,(g,w,h)=>{g.fillStyle='#7a5434';g.fillRect(0,0,w,h);grain(g,w,h,30,['#5c3c22','#94683f','#6b4529'],true,.6);});
-const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.065,2.95,12),new THREE.MeshToonMaterial({map:postT,gradientMap:GRAD}));pole.position.y=2.95/2-.3;pole.castShadow=true;flagGrp.add(pole);
-const knob=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=2.68;flagGrp.add(knob);
-[2.53,1.6].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
-const rope=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,2.2,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.075,1.4,0);flagGrp.add(rope);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.08,5.4,12),new THREE.MeshToonMaterial({map:postT,gradientMap:GRAD}));pole.position.y=5.4/2-.3;pole.castShadow=true;flagGrp.add(pole);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=5.13;flagGrp.add(knob);
+[4.93,4.0].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
+const rope=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,4.4,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.085,2.6,0);flagGrp.add(rope);
 flagGrp.position.set(...FLAG_POS);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
-const fl=new THREE.PointLight(0xffd9a0,0,4,1.6);fl.position.set(FLAG_POS[0]+.6,FLAG_POS[1]+2.2,FLAG_POS[2]-.9);scene.add(fl);
+const fl=new THREE.PointLight(0xffd9a0,0,5,1.5);fl.position.set(FLAG_POS[0]+.6,FLAG_POS[1]+4.4,FLAG_POS[2]-1.2);scene.add(fl);
+// mástil siempre recto EN PANTALLA (usuario: «está inclinado»): la perspectiva con la cámara mirando arriba/abajo inclina las verticales
+// cerca del borde; se compensa girando el mástil sobre su base alrededor del eje de la cámara hasta que base y punta quedan en la misma x de pantalla.
+const _fq=new THREE.Quaternion(),_fy=new THREE.Quaternion(),_fa=new THREE.Vector3(),_fb=new THREE.Vector3(),_ft=new THREE.Vector3();
+function flagErr(ang){_fq.setFromAxisAngle(_fa,ang);flagGrp.quaternion.copy(_fq).multiply(_fy);flagGrp.updateMatrixWorld(true);
+ _fb.set(0,-.3,0).applyMatrix4(flagGrp.matrixWorld).project(cam);_ft.set(0,5.1,0).applyMatrix4(flagGrp.matrixWorld).project(cam);
+ if(_fb.z>1||_ft.z>1)return null;window.__flagOn=(Math.min(_fb.y,_ft.y)<1&&Math.max(_fb.y,_ft.y)>-1&&Math.min(_fb.x,_ft.x)<1&&Math.max(_fb.x,_ft.x)>-1);return Math.atan2((_ft.x-_fb.x)*cam.aspect,_ft.y-_fb.y);}
+function uprightFlag(){const yaw=window.FLAG_ROT??1.05;_fy.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw);cam.updateMatrixWorld();cam.getWorldDirection(_fa);
+ let ang=0;for(let it=0;it<5;it++){const e=flagErr(ang);if(e===null||Math.abs(e)<.001)break;const d=(flagErr(ang+.01)-e)/.01;if(!isFinite(d)||Math.abs(d)<1e-3)break;ang=Math.max(-.4,Math.min(.4,ang-e/d));}
+ flagErr(ang);window.__flagTilt=flagErr(ang);}
 // ondear de tela: ondas que viajan hacia el extremo libre, más amplitud lejos del mástil, pliegues y caída por gravedad
 function waveFlag(t){const a=flagG.attributes.position.array;fl.intensity=1.6*(window.__night||0);
  for(let i=0;i<a.length;i+=3){const x=flagP0[i],y=flagP0[i+1],u=x/FW,amp=Math.pow(u,1.15);
@@ -145,6 +154,6 @@ window.SHOT=s=>{mood(s.mood||'dia');inkM.uniforms.k.value=s.ink??.0024;const HID
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);waveFlag(t);
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
