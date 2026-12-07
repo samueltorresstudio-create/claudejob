@@ -49,6 +49,25 @@
   const glint = (x, y, r, a = 1) => `<g opacity="${cl(a).toFixed(2)}"><circle cx="${x}" cy="${y}" r="${r * .9}" fill="#fff6c8" opacity=".35"/><path d="M${x - r * 2.2},${y} L${x - r * .2},${y - r * .2} L${x},${y - r * 2.2} L${x + r * .2},${y - r * .2} L${x + r * 2.2},${y} L${x + r * .2},${y + r * .2} L${x},${y + r * 2.2} L${x - r * .2},${y + r * .2}Z" fill="#ffffff"/><circle cx="${x}" cy="${y}" r="${r * .35}" fill="#fffbe8"/></g>`;
   const flash = a => a > 0 ? `<rect width="1080" height="1920" fill="#fffbe8" opacity="${cl(a).toFixed(2)}"/>` : '';
   const black = a => a > 0 ? `<rect width="1080" height="1920" fill="#000" opacity="${cl(a).toFixed(2)}"/>` : '';
+  // varilla METIDA de verdad (usuario: «está superpuesta»): se dibuja dentro del dibujo de la cabeza (así queda detrás del soldado que
+  // está delante), entra por detrás de la cabeza (la parte de dentro no se ve) y sale por el agujero de la frente hacia el árbol.
+  const HOLE_F = [600, 590], HOLE_B = [660, 590];
+  function rodThrough(cam, hd, A, B, w, col = '#b9a07a') {
+    const f = proj(cam, hd.foot), u = proj(cam, V.add(hd.foot, [0, 1, 0])), S = Math.hypot(u[0] - f[0], u[1] - f[1]) * HEADH / 1700, pv = hd.pivot;
+    const Lc = p => [pv[0] + (p[0] - f[0]) / S, pv[1] + (p[1] - f[1]) / S], Wc = q => [f[0] + (q[0] - pv[0]) * S, f[1] + (q[1] - pv[1]) * S];
+    const cc = Lc(proj(cam, hd.center)), off = [HOLE_F[0] - cc[0], HOLE_F[1] - cc[1]], a = V2a(Lc(A), off), b = V2a(Lc(B), off);
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], at = s => [a[0] + d[0] * s, a[1] + d[1] * s];
+    const R = 392, ox = a[0] - 590, oy = a[1] - 775, pb = ox * d[0] + oy * d[1], disc = pb * pb - (ox * ox + oy * oy - R * R), s2 = disc > 0 ? -pb + Math.sqrt(disc) : 0;
+    const sH = (HOLE_F[0] - a[0]) * d[0] + (HOLE_F[1] - a[1]) * d[1], lw = w / S, hr = lw * 1.05; let o = '';
+    // agujero de la frente: boquete oscuro con bordes de cartón roto; la varilla entra por él (se estrecha al hundirse)
+    const hx = HOLE_F[0], hy = HOLE_F[1], rag = [...Array(9)].map((_, i) => { const q = i / 9 * 6.283, r = hr * (1.25 + .35 * Math.sin(i * 2.7)); return `${(hx + r * Math.cos(q)).toFixed(1)},${(hy + r * Math.sin(q)).toFixed(1)}`; }).join(' ');
+    o += `<circle cx="${hx}" cy="${hy}" r="${Math.max(hr, 30).toFixed(1)}" fill="#120c08"/>`;   // el agujero ya lo pinta la cabeza; aquí solo el fondo oscuro donde se hunde la varilla
+    if (sH > 0) { const e = at(sH), m = at(Math.max(0, sH - 3 * lw));
+      o += `<path d="M${a[0].toFixed(1)},${(a[1] + lw * .9).toFixed(1)} L${e[0].toFixed(1)},${(e[1] + lw * .35).toFixed(1)}" stroke="#000" stroke-width="${(lw * .8).toFixed(1)}" opacity=".18" stroke-linecap="round"/>`;   // sombra sobre la cara
+      o += stickLine(a, m, lw, col) + `<path d="M${m[0].toFixed(1)},${m[1].toFixed(1)} L${e[0].toFixed(1)},${e[1].toFixed(1)}" stroke="${col}" stroke-width="${(lw * .8).toFixed(1)}" stroke-linecap="butt"/>`; }
+    if (s2 < len) o += stickLine(at(Math.max(s2, 0)), b, lw, col);                       // reaparece por detrás de la nuca
+    hd.svg = hd.svg + o; return { A: Wc(a), B: Wc(b) }; }
+  const V2a = (p, q) => [p[0] + q[0], p[1] + q[1]];
   const stickLine = (a, b, w, col = '#7a5030') => `<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="#1a1210" stroke-width="${(w * 1.45 + 3).toFixed(1)}" stroke-linecap="round"/><path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/>`;
   function gun(cam, c, at, ang, ps, kick = 0) { const [hx, hy, S] = pt(cam, c, at[0], at[1]), fl = Math.abs(ang) > 90;
     return `<g transform="translate(${hx},${hy}) rotate(${fl ? ang - 180 : ang}) scale(${(fl ? -1 : 1) * S * ps},${S * ps}) translate(${-150 - kick},0)">${ACT.PROP.rifle(1)}</g>`; }
@@ -345,7 +364,7 @@
       fx: (t, T, cam, C) => { let o = held(cam, C[0], 'L', C.hd, 590, 775, HEADH / 1.6 * 1.05, 0, [250, -40]); const tf = tw(11, 'frente'), tn = tw(11, 'nuca');
         const ring = (tt, x, y) => { const a = u01(t, tt, tt + .25) * (1 - u01(t, tt + 1.0, tt + 1.3)); if (a <= 0) return ''; const h = hand(C[0], 'L'), [px, py, S] = pt(cam, C[0], h[0] + 170 + (x - 590) * HEADH / 1.6 * 1.05, h[1] - 150 + (y - 775) * HEADH / 1.6 * 1.05);
           return `<circle cx="${px}" cy="${py}" r="${(70 + 20 * Math.sin(t * 8)) * S * 4}" fill="none" stroke="#ffd23a" stroke-width="10" opacity="${a}"/>`; };
-        return o + ring(tf, 520, 640) + ring(tn + .1, 640, 860); } },
+        return o + ring(tf, HOLE_F[0], HOLE_F[1]) + ring(tn + .1, HOLE_B[0], HOLE_B[1]); } },
     // 52.9 · vista alta: una bala va recta, como un hilo tenso (del árbol a la trinchera)
     { n: 'recta', at: () => LT(12).t0, carry: 99,
       chars: () => [],
@@ -369,9 +388,10 @@
         // la varilla en 3D: pasa por el centro de la cabeza en la dirección del árbol
         const c = L.vHC, back = V.add(c, V.mul(L.rodDir, -0.3 - .9 * (1 - r))), front = V.add(c, V.mul(L.rodDir, .55 - .9 * (1 - r)));
         const A = proj(cam, back), B = proj(cam, front), Sc = Math.hypot(...V.sub(proj(cam, c), proj(cam, V.add(c, [0, .1, 0])))) * 10;
-        const hk = V.add(c, V.mul(L.rodDir, -0.3 - .9 * (1 - r))), Hp = proj(cam, hk); grab(cam, ti, 'R', Hp[0], Hp[1], u01(t, tm - .4, tm) * (1 - u01(t, tw(13, 'ojo') - .5, tw(13, 'ojo') - .1)));
-        if (V.len(V.sub(camAt(t).p, c)) < 2.2) return ''; let o = stickLine(A, B, Math.max(5, .018 * Sc), '#b9a07a');
-        if (ext > 0) { const F = proj(cam, V.add(c, V.mul(L.rodDir, .55 + 25 * ext))); o += `<path d="M${B[0].toFixed(1)},${B[1].toFixed(1)} L${F[0].toFixed(1)},${F[1].toFixed(1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 22" stroke-linecap="round" opacity="${(1 - u01(t, 62.3, 62.9)).toFixed(2)}"/>`; }
+        const pov = V.len(V.sub(camAt(t).p, c)) < 2.2, RT = pov ? { A, B } : rodThrough(cam, h, A, B, Math.max(5, .018 * Sc)), sh = [RT.B[0] - B[0], RT.B[1] - B[1]];
+        grab(cam, ti, 'R', RT.A[0], RT.A[1], u01(t, tm - .4, tm) * (1 - u01(t, tw(13, 'ojo') - .5, tw(13, 'ojo') - .1)));
+        if (pov) return ''; let o = '';
+        if (ext > 0) { const F0 = proj(cam, V.add(c, V.mul(L.rodDir, .55 + 25 * ext))), F = [F0[0] + sh[0], F0[1] + sh[1]], B2 = RT.B; o += `<path d="M${B2[0].toFixed(1)},${B2[1].toFixed(1)} L${F[0].toFixed(1)},${F[1].toFixed(1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 22" stroke-linecap="round" opacity="${(1 - u01(t, 62.3, 62.9)).toFixed(2)}"/>`; }
         return o; } },
     // 64.3 · el sargento le pide el fusil al de las gafas, sube al escalón, apunta por la misma línea y dispara
     { n: 'fusil', at: () => 64.3,
@@ -385,7 +405,7 @@
         const C = [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd]; Object.assign(C, { give, aim, k }); return C; },
       fx: (t, T, cam, C) => { const L = T_, s = C[0], b = C[1], ti = C[3], h = C[4]; let o = '';
         // la varilla sigue en la cabeza
-        const c = L.vHC, A = proj(cam, V.add(c, V.mul(L.rodDir, -0.3))), B = proj(cam, V.add(c, V.mul(L.rodDir, .55))); if (V.len(V.sub(camAt(t).p, c)) > 2.2) o += stickLine(A, B, Math.max(5, 7), '#b9a07a');
+        const c = L.vHC, A = proj(cam, V.add(c, V.mul(L.rodDir, -0.3))), B = proj(cam, V.add(c, V.mul(L.rodDir, .55))); if (V.len(V.sub(camAt(t).p, c)) > 2.2) rodThrough(cam, h, A, B, 7);
         const sb = pt(cam, h, 590, 1130 + L.vLs - 250); grab(cam, ti, 'L', sb[0], sb[1], 1);
         // el fusil: en las manos del de las gafas → pasa al sargento → al hombro apuntando a la derecha (hacia el árbol)
         const kick = 40 * C.k, ang = lerp(-55, -6, C.aim) - 8 * C.k, at = [lerp(520, 760, C.aim), lerp(1250, 830, C.aim)];

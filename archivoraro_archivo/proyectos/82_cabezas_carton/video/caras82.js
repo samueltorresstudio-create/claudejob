@@ -40,14 +40,32 @@ const MORPH = (() => {
   function hole(h, mb0, mbu, k) { const c = h.c, rx = (c[0] - mb0[0]) / Math.max(1, mb0[2] - mb0[0]), ry = (c[1] - mb0[1]) / Math.max(1, mb0[3] - mb0[1]);
     const nc = [mbu[0] + rx * (mbu[2] - mbu[0]), mbu[1] + ry * (mbu[3] - mbu[1])], sx = (mbu[2] - mbu[0]) / Math.max(1, mb0[2] - mb0[0]), sy = (mbu[3] - mbu[1]) / Math.max(1, mb0[3] - mb0[1]);
     return h.P.map(p => [nc[0] + (p[0] - c[0]) * k * sx, nc[1] + (p[1] - c[1]) * k * sy]); }
-  function path2(f0, f1, u0) { const A = roles(f0), B = roles(f1), u = ease(Math.max(0, Math.min(1, u0))); let out = '';
-    for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) { const a = A[r], b = B[r]; if (a && b) out += path(lerpP(a, align(a, b), u)); else if (a && u < .5) out += path(a); else if (b && u >= .5) out += path(b); }
-    if (A.mouth && B.mouth) { const mbu = bb(lerpP(A.mouth, align(A.mouth, B.mouth), u));
-      if (u < .55) A.holes.forEach(h => { const k = 1 - u / .55; if (k > .05) out += path(hole(h, A.mb, mbu, k)); });
-      if (u > .45) B.holes.forEach(h => { const k = (u - .45) / .55; if (k > .05) out += path(hole(h, B.mb, mbu, k)); }); }
+  // polígonos de cada pieza para (cara origen, cara destino, avance u); los dientes van aparte
+  function parts(f0, f1, u0) { const A = roles(f0), B = roles(f1), u = ease(Math.max(0, Math.min(1, u0))), P = {}, H = [];
+    for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) { const a = A[r], b = B[r]; P[r] = a && b ? lerpP(a, align(a, b), u) : (u < .5 ? a : b); }
+    if (A.mouth && B.mouth) { const mbu = bb(P.mouth);
+      if (u < .55) A.holes.forEach(h => { const k = 1 - u / .55; if (k > .05) H.push(hole(h, A.mb, mbu, k)); });
+      if (u > .45) B.holes.forEach(h => { const k = (u - .45) / .55; if (k > .05) H.push(hole(h, B.mb, mbu, k)); }); }
+    return { P, H }; }
+  // HABLAR: la boca se abre desde su propia forma. Bocas finas (sonrisas, rayas): pasan a una «D» negra abierta cuyo borde de arriba
+  // sigue la sonrisa, con dientes arriba si se abre mucho. Bocas que ya son huecos (rejilla de dientes, «O»): se estiran hacia abajo.
+  function talkMouth(M, H, k) { if (!M || k < .03) return { M, H }; const b = bb(M), w = b[2] - b[0], h = b[3] - b[1];
+    if (h > .42 * w) { const y0 = b[1], f = 1 + .45 * k, st = P => P.map(p => [p[0], y0 + (p[1] - y0) * f]); return { M: st(M), H: H.map(st) }; }
+    const xm = (b[0] + b[2]) / 2, L = M.reduce((a, p) => p[0] < a[0] ? p : a), R = M.reduce((a, p) => p[0] > a[0] ? p : a), yc = Math.min(...M.filter(p => Math.abs(p[0] - xm) < w * .18).map(p => p[1]));
+    const wd = 1 + .28 * k, top = u => { const x = xm + (b[0] + w * u - xm) * wd, yk = (1 - u) * L[1] + u * R[1]; return [x, yc + (yk - yc) * Math.pow(2 * u - 1, 2)]; };
+    const dep = Math.max(h, (.14 + .62 * k) * w), O = [];
+    for (let i = 0; i <= 27; i++) O.push(top(i / 27));
+    for (let i = 27; i >= 0; i--) { const u = i / 27, t = top(u); O.push([t[0], t[1] + Math.max(h * .5, dep * Math.pow(Math.sin(Math.PI * u), .75))]); }
+    const Ms = lerpP(M, align(M, resample(O)), Math.min(1, k * 1.4)); const out = { M: Ms, H: [] };
+    if (k > .35) { const kk = Math.min(1, (k - .35) / .4), tw = w * .62, x0 = xm - tw / 2, th = Math.min(dep * .3, 20) * kk, T = [];
+      for (let i = 0; i <= 12; i++) { const u = .19 + .62 * i / 12, t = top(u); T.push([t[0], t[1] + 7]); }
+      for (let i = 12; i >= 0; i--) { const u = .19 + .62 * i / 12, t = top(u); T.push([t[0], t[1] + 7 + th]); } if (th > 2) out.H.push(T); }
     return out; }
+  function path2(f0, f1, u0, talk) { const { P, H } = parts(f0, f1, u0); const tm = talkMouth(P.mouth, H, talk || 0); P.mouth = tm.M;
+    let out = ''; for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) if (P[r]) out += path(P[r]); tm.H.forEach(h => out += path(h)); return out; }
   return { path: path2, roles };
 })();
 (function () { const prev = faceT; faceT = function (f, o, id) {
-  if (o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1) { CARAS_CALCO.__m = MORPH.path(o.faceFrom, f, o.faceU); return prev('__m', o, id); }
+  const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1, tk = (o && o.talk) || 0;
+  if (CARAS_CALCO[f] && (mo || tk > .03)) { CARAS_CALCO.__m = MORPH.path(mo ? o.faceFrom : f, f, mo ? o.faceU : 1, tk); return prev('__m', o, id); }
   return prev(f, o, id); }; })();
