@@ -111,23 +111,33 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
  scene.add(gl.scene);window.DONE=true;});
 // ---- bandera del canal (logo Archivo Raro) ----
 const FLAG_POS=window.FLAG_POS||[-7.5,1.1,1.25];
-function logoCanvas(g,w,h){const Y='#e9bf45',Y2='#cf9f32',INK='#16161b',CL='#efe3c2';
- const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#f6ecd0');gr.addColorStop(1,'#dccca2');g.fillStyle=gr;g.fillRect(0,0,w,h);
- g.save();g.translate(w/2,h*.37);const k=w/1080*1.15;g.scale(k,k);g.lineJoin='round';g.lineWidth=26;g.strokeStyle=INK;
- const F=new Path2D('M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z');g.stroke(F);g.fillStyle=Y;g.fill(F);g.fillStyle=Y2;g.fill(new Path2D('M-250,-80 L250,-80 L250,170 L-250,170Z'));
- g.fillStyle=INK;g.fill(new Path2D('M-160,40 Q0,-75 160,40 Q0,155 -160,40Z'));g.fillStyle=Y;g.beginPath();g.arc(0,40,50,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.arc(0,40,22,0,7);g.fill();g.fillStyle='#fff6de';g.beginPath();g.arc(13,27,8,0,7);g.fill();g.restore();
- g.textAlign='center';g.lineJoin='round';const T=(txt,y,sz,col,ls)=>{g.font=`900 ${sz}px Inter, Arial Black, sans-serif`;if(g.letterSpacing!==undefined)g.letterSpacing=ls;g.lineWidth=sz*.16;g.strokeStyle=INK;g.strokeText(txt,w/2,y);g.fillStyle=col;g.fillText(txt,w/2,y);};
- T('ARCHIVO',h*.8,w*.125,'#fff6de','0px');T('RARO',h*.95,w*.125,Y,`${w*.03}px`);
- g.globalAlpha=.07;for(let y=0;y<h;y+=4){g.fillStyle=y%8?'#fff':'#000';g.fillRect(0,y,w,1);}g.globalAlpha=1;g.strokeStyle=INK;g.lineWidth=w*.045;g.strokeRect(0,0,w,h);}
-const flagT=tex(768,640,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
-const FW=1.5,FH=1.25,flagG=new THREE.PlaneGeometry(FW,FH,24,12);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
-const flagM=new THREE.MeshToonMaterial({map:flagT,side:THREE.FrontSide,gradientMap:GRAD});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshToonMaterial({map:flagTB,side:THREE.BackSide,gradientMap:GRAD});
-const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=3.05-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
-const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,3.3,10),new THREE.MeshToonMaterial({map:MAT.post?MAT.post.map:null,color:0x8a5a34,gradientMap:GRAD}));pole.position.y=3.3/2-.2;pole.castShadow=true;flagGrp.add(pole);
-const knob=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshToonMaterial({color:0xc9a23a,gradientMap:GRAD}));knob.position.y=3.12;flagGrp.add(knob);
-flagGrp.position.set(...FLAG_POS);flagGrp.scale.setScalar(1.0);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
-function waveFlag(t){const a=flagG.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=flagP0[i],y=flagP0[i+1],u=x/FW;
- a[i+2]=u*(.26*Math.sin(x*3.4-t*6.5+y*.9)+.08*Math.sin(x*7.1-t*11+y*2.3));a[i]=x-u*.05*(1+Math.sin(t*6.5-x*3.2));a[i+1]=y-u*u*.05;}
+function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#ece6d6';
+ // tela negra con trama
+ g.fillStyle='#17181d';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=3){g.fillStyle=`rgba(255,255,255,${.025+.02*Math.random()})`;g.fillRect(0,y,w,1);}for(let x=0;x<w;x+=3){g.fillStyle=`rgba(0,0,0,${.06*Math.random()})`;g.fillRect(x,0,1,h);}
+ g.save();g.translate(w*.5,h*.36);const k=h/1080*1.25;g.scale(k,k);
+ g.fillStyle=Y;g.fill(new Path2D('M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z'));g.fillStyle=Y2;g.fill(new Path2D('M-250,-80 L250,-80 L250,170 L-250,170Z'));
+ g.fillStyle=INK;g.fill(new Path2D('M-150,40 Q0,-70 150,40 Q0,150 -150,40Z'));g.fillStyle=Y;g.beginPath();g.arc(0,40,46,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.arc(0,40,20,0,7);g.fill();g.fillStyle=Y;g.beginPath();g.arc(12,28,7,0,7);g.fill();g.restore();
+ g.textAlign='center';const T=(txt,y,sz,col,ls)=>{g.font=`900 ${sz}px Inter, Arial Black, sans-serif`;if(g.letterSpacing!==undefined)g.letterSpacing=ls;g.fillStyle=col;g.fillText(txt,w/2,y);};
+ T('ARCHIVO',h*.79,h*.17,PAPER,'-2px');T('RARO',h*.95,h*.16,Y,`${h*.03}px`);
+ // dobladillo cosido y bordes algo gastados
+ g.strokeStyle='rgba(255,255,255,.18)';g.setLineDash([6,6]);g.lineWidth=2;g.strokeRect(14,14,w-28,h-28);g.setLineDash([]);
+ g.fillStyle='#0d0d10';g.fillRect(0,0,26,h);for(let i=0;i<6;i++){g.fillStyle='#2b2c31';g.fillRect(4,h*(i+.5)/6-8,16,16);}}
+const flagT=tex(900,600,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
+const FW=1.8,FH=1.2,flagG=new THREE.PlaneGeometry(FW,FH,40,20);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
+const flagM=new THREE.MeshStandardMaterial({map:flagT,side:THREE.FrontSide,roughness:.95,metalness:0});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshStandardMaterial({map:flagTB,side:THREE.BackSide,roughness:.95,metalness:0});
+const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=3.0-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
+const postT=tex(128,512,(g,w,h)=>{g.fillStyle='#7a5434';g.fillRect(0,0,w,h);grain(g,w,h,30,['#5c3c22','#94683f','#6b4529'],true,.6);});
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.03,.045,3.4,12),new THREE.MeshToonMaterial({map:postT,gradientMap:GRAD}));pole.position.y=3.4/2-.3;pole.castShadow=true;flagGrp.add(pole);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=3.12;flagGrp.add(knob);
+[2.98,2.42].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.045,.008,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
+const rope=new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,2.2,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.05,1.9,0);flagGrp.add(rope);
+flagGrp.position.set(...FLAG_POS);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
+const fl=new THREE.PointLight(0xffd9a0,0,4,1.6);fl.position.set(FLAG_POS[0]+.6,FLAG_POS[1]+2.2,FLAG_POS[2]-.9);scene.add(fl);
+// ondear de tela: ondas que viajan hacia el extremo libre, más amplitud lejos del mástil, pliegues y caída por gravedad
+function waveFlag(t){const a=flagG.attributes.position.array;fl.intensity=1.6*(window.__night||0);
+ for(let i=0;i<a.length;i+=3){const x=flagP0[i],y=flagP0[i+1],u=x/FW,amp=Math.pow(u,1.15);
+  const z=.20*Math.sin(x*3.0-t*5.2+y*.6)+.07*Math.sin(x*6.3-t*8.7-y*1.7)+.03*Math.sin(x*11-t*13+y*3.1)+.05*Math.sin(t*1.3+x*1.1);
+  a[i+2]=amp*z;a[i]=x-amp*(.07+.04*Math.sin(t*5.2-x*3.0));a[i+1]=y-amp*(.10+.04*Math.sin(t*2.1+x*2))*(1+y*.3)+(amp*.03*Math.sin(x*6-t*7));}
  flagG.attributes.position.needsUpdate=true;flagG.computeVertexNormals();}
 waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
