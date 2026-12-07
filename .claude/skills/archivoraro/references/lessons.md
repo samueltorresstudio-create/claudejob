@@ -345,3 +345,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Cámara continua: medir los giros por fotograma** (> 12–15° en un fotograma parece un corte). Los regresos largos con media vuelta: `fly()` (gira solo en horizontal), nunca Catmull-Rom del punto de mira (se va bajo tierra y la cámara mira al suelo). Suavizado temporal ±0,16 s, pero NUNCA en el disparo/bala (adelanta el plano y corta al personaje).
 - Objetos 2D de un personaje que queda DETRÁS de la cámara (fusil del francotirador) salen reflejados en el cielo: dibujarlos solo si están delante (producto escalar con la dirección de la cámara).
 - Destellos a pantalla completa fuera del recorte de los fx (si no, sale una franja).
+
+### 82 · Sonido de cámara y música (12-2026)
+- **Ningún sonido en los movimientos de cámara**: los soplos de cada vuelo y las rampas de ruido de la mira el usuario los oye «como engranajes». Las pinceladas repetidas (cada 0,3 s) suenan a carraca: máximo 2–3 s.
+- **Música estilo referencias** (`archivoraro_archivo/referencias/musica_ref_analisis.md`): celesta y marimba agudas, casi sin graves (< 15 %), sin caja ni marcha, nivel constante ~11–12 dB bajo la voz (cama a `vr*.25`, ducking solo 0,3). Receta en `proyectos/82_cabezas_carton/video/audio82.py` (`music2`).

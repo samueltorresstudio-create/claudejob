@@ -91,13 +91,31 @@ S = {'pinta': 0, 'arbolN': tw(0, 'francotirador'), 'sargento': L0(1) - .1, 'vist
      'pam': L0(9) - .05, 'sonrie': L0(10) - .1, 'agujeros': L0(11) - .1, 'recta': L0(12) - .1, 'varilla': L0(13) - .1, 'pov': L0(14) - .1,
      'fusil': L0(15) - .1, 'final': tw(15, 'francotirador')}
 
-# música por tramos
-music(0, S['sniper'], .9)
-drone(S['sniper'], S['pam'], .05)
-music(S['sniper'], S['pam'], .5, mel=False)
-music(S['sonrie'] + .3, S['recta'], .55, mel=False)
-music(S['recta'], S['pov'], .9, drum=False)
-drone(S['pov'], CUT, .06, 65.4)
+# música por tramos (estilo referencias: celesta + marimba agudas, casi sin graves, sin caja, nivel constante)
+def cel(f, d=1.4): x = t(d); return (np.sin(2 * np.pi * f * x) + .3 * np.sin(4 * np.pi * f * x) + .1 * np.sin(2 * np.pi * 2.76 * f * x) * np.exp(-x * 6) + .12 * np.sin(2 * np.pi * 5.4 * f * x) * np.exp(-x * 10)) * np.exp(-x * 3) * np.clip(x / .004, 0, 1)
+def mar(f, d=.45): x = t(d); return (np.sin(2 * np.pi * f * x) + .2 * np.sin(8 * np.pi * f * x) * np.exp(-x * 20)) * np.exp(-x * 9) * np.clip(x / .003, 0, 1)
+PROG2 = [(0, [0, 3, 7]), (-4, [-4, 0, 3]), (3, [3, 7, 10]), (-2, [-2, 2, 5])]
+MEL2 = [7, 10, 12, 10, 7, 5, 3, 5]
+B2 = 60 / 100
+def music2(a, b, g=1.0, mel=True):
+    tt, bar = a, 0
+    while tt < b - .1:
+        root, ch = PROG2[bar % 4]
+        m.add(pad([NT(c) for c in ch], min(4 * B2, b - tt) + .3), tt, .02 * g, bed=True)
+        m.add(cel(NT(root - 12), .8) * .6, tt, .03 * g, bed=True)
+        arp = [ch[0], ch[1], ch[2], ch[1] + 12 if False else ch[0] + 12, ch[2], ch[1], ch[0] + 12, ch[2]]
+        for k in range(8):
+            w = tt + k * B2 / 2
+            if w < b: m.add(mar(NT(arp[k] + 12)) + .3 * mar(NT(arp[k] + 24)), w, .045 * g, pan=.25 * (1 if k % 2 else -1), bed=True)
+        if mel:
+            for k in range(4):
+                w = tt + k * B2
+                if w < b and not (bar % 2 and k == 3): m.add(cel(NT(MEL2[(k + bar * 2) % 8] + 24)), w, .04 * g, pan=-.15, bed=True)
+        tt += 4 * B2; bar += 1
+music2(0, S['sniper'], 1.0)
+music2(S['sniper'], S['pam'], .9, mel=False)
+music2(S['pam'] + 1.2, S['recta'], .9, mel=False)
+music2(S['recta'], CUT, 1.0)
 
 # ambiente: noche (grillos y viento), día (pájaros), tarde (viento) + cañonazos lejanos
 m.amb(m.bed_noise(150, 1200, .4, .2), 0, CUT, .012)
@@ -107,9 +125,9 @@ for k in range(9):
     if tt < S['pam'] - 1: boom(tt, .035)
 
 # 1 · pinta: pinceladas y vela
-brush(.1, S['arbolN'] - .1, .03)
+brush(.1, 2.5, .03)
 # 2 · el árbol: brillo de la mira
-whoosh(S['arbolN'] - .05, .06, .4); sparkle(S['arbolN'] + .25, .03)
+sparkle(S['arbolN'] + .25, .03)
 # 3 · sargento: pasos de frente y tirón
 ta = tw(1, 'arranca'); steps(S['sargento'], ta - .1, .21, .06); whoosh(ta - .05, .08, .3); m.add(m.noise(.15, 300, 3000, .005, .1), ta + .05, .12)
 # 4 · recupera la cabeza sin mirar
@@ -121,13 +139,13 @@ thud(tw(4, 'palo') + .05, .14); clank(tw(4, 'palo') + .07, .05); whoosh(tw(4, 'v
 # 7–8 · día: risas (pluck alegres) y el «nombre»
 for k in range(5): m.add(pk(7 + k * 2), S['titiritero'] + .3 + k * .12, .04)
 # 9 · francotirador: viento y un zumbido de tensión
-whoosh(S['sniper'] - .05, .06, .6)
+
 # 10 · por la mira: zoom
-m.add(m.band(rng.uniform(-1, 1, int(.5 * SR)) * np.linspace(0, 1, int(.5 * SR)), 300, 3000), S['mira'] - .3, .04); click(S['mira'], .06)
+
 # 11 · cerilla y el palo que sube rozando la madera
 match(tw(8, 'enciende') - .15, .12); scrape(tw(8, 'levanta'), S['mira2'] + .5, .012, 200, 1500)
 # 12 · por la mira: la cabeza asoma
-m.add(m.band(rng.uniform(-1, 1, int(.5 * SR)) * np.linspace(0, 1, int(.5 * SR)), 300, 3000), S['mira2'] - .3, .04); click(S['mira2'], .06)
+
 # 13 · ¡PAM!: tiro, cartón que revienta, cae al suelo
 PAM, HIT, FIRE, SHIT = 42.42, 42.92, 66.5, 67.1   # = SC82.T (cámara continua v2)
 tp = PAM; crack(tp, .5, .3); m.add(m.echo(m.noise(.4, 200, 2000, .002, .35)), tp + .05, .08)
@@ -142,17 +160,14 @@ whoosh(tw(12, 'bala'), .07, .7); twang(tw(12, 'hilo'), .1)
 # 17 · la varilla entra por los agujeros
 scrape(tw(13, 'mete'), tw(13, 'mete') + .8, .03, 600, 4000); click(tw(13, 'mete') + .8, .06); whoosh(tw(13, 'apunta'), .05, .8)
 # 18 · el zoom por la línea y el brillo
-x = t(tw(14, 'brilla') - S['pov']); rs = m.band(rng.uniform(-1, 1, len(x)), 400, 5000) * (x / x[-1]) ** 2
-m.add(rs, S['pov'], .05); sparkle(tw(14, 'brilla'), .07)
+sparkle(tw(14, 'brilla'), .07)
 # 19 · el sargento coge el fusil, cerrojo y disparo
 clank(tw(15, 'fusil') + .1, .1); bolt(tw(15, 'fusil') + .35, .1)
 crack(FIRE, .6); boom(FIRE, .15); m.add(m.echo(m.noise(.5, 200, 2000, .002, .45)), FIRE + .05, .14); clank(FIRE + .45, .04)
 whoosh(FIRE + .05, .1, .55)   # bala-cámara hasta el árbol
 thud(SHIT, .16); clank(SHIT + .35, .07); thud(SHIT + .7, .1); clank(SHIT + .9, .05)   # impacto, casco y fusil que caen
 # vuelos de cámara (sin cortes): un soplo de aire en cada uno
-for a, d, g in [(2.75, 2.0, .05), (5.2, 1.5, .04), (26.0, .9, .03), (30.6, 2.8, .05), (37.7, 1.2, .05), (46.05, 1.2, .05), (48.6, .7, .04), (52.55, 1.0, .04), (64.3, 1.0, .05)]:
-    whoosh(a, g, d)
-m.add(m.band(rng.uniform(-1, 1, int(.4 * SR)) * np.linspace(0, 1, int(.4 * SR)), 300, 3000), 34.6, .04); click(34.95, .06)
+# (sin sonidos en los movimientos de cámara: el usuario los oía como engranajes)
 # 20 · final: un golpe seco de cierre
 m.sting(L1(15) - .1, .12) if hasattr(m, 'sting') else None
 
@@ -166,7 +181,7 @@ if vw:
 k = int(.2 * SR); env = np.convolve(np.abs(nar), np.ones(k) / k, 'same'); env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1) if vw else env
 vr = np.sqrt(np.mean(nar[env > .3] ** 2)) if vw else .1
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
-bed = m.bed / rms(m.bed) * vr * .17; bed *= (1 - .6 * env)[:, None]
+bed = m.bed / rms(m.bed) * vr * .25; bed *= (1 - .3 * env)[:, None]
 fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6
 mix = bed + fx; mix[:, 0] += nar * .95; mix[:, 1] += nar * .95
 mix[int(CUT * SR):] = 0; mix = mix[:int(TOTAL * SR)]; mix /= np.abs(mix).max() / .92
