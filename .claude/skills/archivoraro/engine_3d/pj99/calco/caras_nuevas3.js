@@ -27,9 +27,9 @@ function bocaD(cx, top, rx, ry) {
   return 'M' + q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L') + 'Z';
 }
 // OJO SALTÓN (como los soldados del vídeo de referencia): aro negro grueso + blanco + pupila negra.
-// Con evenodd: el círculo de dentro abre el blanco y la pupila vuelve a ser negra. Trazo con leve temblor (no compás).
+// Con evenodd: el círculo de dentro abre el blanco y la pupila vuelve a ser negra. Trazo LISO: el temblor de antes parecía un delineado mal hecho.
 function circ(cx, cy, r, seed) {
-  const q = []; for (let i = 0; i < 36; i++) { const a = 2 * Math.PI * i / 36, w = 1 + .025 * Math.sin(i * 1.7 + seed) + .015 * Math.sin(i * 3.1 + seed * 2);
+  const q = []; for (let i = 0; i < 120; i++) { const a = 2 * Math.PI * i / 120, w = 1 + .012 * Math.sin(a * 2 + seed);   // liso: sin abolladuras (el usuario las vio como delineado mal hecho)
     q.push([cx + r * w * Math.cos(a), cy + r * w * Math.sin(a)]); }
   return 'M' + q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L') + 'Z';
 }
