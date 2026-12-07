@@ -109,11 +109,31 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
   o.castShadow=!NOSHADOW.test(nm);o.receiveShadow=true;
   if(!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,inkM);h.castShadow=false;h.receiveShadow=false;o.add(h);}});
  scene.add(gl.scene);window.DONE=true;});
+// ---- bandera del canal (logo Archivo Raro) ----
+const FLAG_POS=window.FLAG_POS||[-3.2,1.55,1.35];
+function logoCanvas(g,w,h){const Y='#e9c95c',Y2='#d2ad48',INK='#0e0f14',PAPER='#ece6d6';g.fillStyle=INK;g.fillRect(0,0,w,h);
+ g.save();g.translate(w/2,h*.36);const k=w/1080*1.05;g.scale(k,k);
+ g.fillStyle=Y;g.fill(new Path2D('M-250,-150 L-90,-150 L-50,-110 L250,-110 L250,170 L-250,170Z'));g.fillStyle=Y2;g.fill(new Path2D('M-250,-80 L250,-80 L250,170 L-250,170Z'));
+ g.fillStyle=INK;g.fill(new Path2D('M-150,40 Q0,-70 150,40 Q0,150 -150,40Z'));g.fillStyle=Y;g.beginPath();g.arc(0,40,46,0,7);g.fill();g.fillStyle=INK;g.beginPath();g.arc(0,40,20,0,7);g.fill();g.fillStyle=Y;g.beginPath();g.arc(12,28,7,0,7);g.fill();g.restore();
+ g.textAlign='center';g.font=`900 ${w*.135}px Inter, Arial Black, sans-serif`;g.fillStyle=PAPER;g.fillText('ARCHIVO',w/2,h*.8);g.fillStyle=Y;g.font=`900 ${w*.13}px Inter, Arial Black, sans-serif`;if(g.letterSpacing!==undefined)g.letterSpacing=`${w*.025}px`;g.fillText('RARO',w/2,h*.95);
+ // tela: algo de grano y borde cosido
+ g.globalAlpha=.08;for(let y=0;y<h;y+=4){g.fillStyle=y%8?'#fff':'#000';g.fillRect(0,y,w,1);}g.globalAlpha=1;g.strokeStyle='#2a2b30';g.lineWidth=w*.02;g.strokeRect(0,0,w,h);}
+const flagT=tex(768,640,logoCanvas);flagT.wrapS=flagT.wrapT=THREE.ClampToEdgeWrapping;
+const FW=1.5,FH=1.25,flagG=new THREE.PlaneGeometry(FW,FH,24,12);flagG.translate(FW/2,0,0);const flagP0=flagG.attributes.position.array.slice();
+const flagM=new THREE.MeshToonMaterial({map:flagT,side:THREE.FrontSide,gradientMap:GRAD});const flagTB=flagT.clone();flagTB.repeat.x=-1;flagTB.offset.x=1;flagTB.needsUpdate=true;const flagMB=new THREE.MeshToonMaterial({map:flagTB,side:THREE.BackSide,gradientMap:GRAD});
+const flagGrp=new THREE.Group();flagGrp.name='bandera';const flag=new THREE.Mesh(flagG,flagM);flag.castShadow=true;flag.position.y=3.05-FH/2;flagGrp.add(flag);const flagB=new THREE.Mesh(flagG,flagMB);flagB.position.copy(flag.position);flagGrp.add(flagB);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,3.3,10),new THREE.MeshToonMaterial({map:MAT.post?MAT.post.map:null,color:0x8a5a34,gradientMap:GRAD}));pole.position.y=3.3/2-.2;pole.castShadow=true;flagGrp.add(pole);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshToonMaterial({color:0xc9a23a,gradientMap:GRAD}));knob.position.y=3.12;flagGrp.add(knob);
+flagGrp.position.set(...FLAG_POS);flagGrp.rotation.y=window.FLAG_ROT??0.35;scene.add(flagGrp);
+function waveFlag(t){const a=flagG.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=flagP0[i],y=flagP0[i+1],u=x/FW;
+ a[i+2]=u*(.16*Math.sin(x*3.2-t*6.5+y*.8)+.06*Math.sin(x*7.1-t*11+y*2.3));a[i]=x-u*.05*(1+Math.sin(t*6.5-x*3.2));a[i+1]=y-u*u*.05;}
+ flagG.attributes.position.needsUpdate=true;flagG.computeVertexNormals();}
+waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
 window.SHOT=s=>{mood(s.mood||'dia');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();const t=s.t||0;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);waveFlag(t);
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
