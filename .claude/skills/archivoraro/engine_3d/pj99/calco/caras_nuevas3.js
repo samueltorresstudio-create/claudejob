@@ -1,0 +1,60 @@
+// Caras nuevas v3 (07-12-2026): montadas SOLO con piezas exactas de las caras aprobadas (caras_calco.js),
+// movidas, giradas, escaladas o volteadas. Así tienen el mismo trazo, tamaño y colocación (3/4, rasgos grandes).
+// Uso: node caras_nuevas3.js  → escribe ../caras_nuevas.js
+const fs = require('fs'), path = require('path');
+const src = fs.readFileSync(path.join(__dirname, '../../../../../../archivoraro_archivo/proyectos/80_canon_curvo/video/caras_calco.js'), 'utf8');
+const C = {};
+for (const m of src.matchAll(/(?:const CARAS_CALCO = |Object.assign\(CARAS_CALCO, )(\{.*?\})\)?;\s*$/gm)) Object.assign(C, JSON.parse(m[1]));
+const pts = p => { const n = p.match(/-?[\d.]+/g).map(Number), o = []; for (let i = 0; i < n.length; i += 2) o.push([n[i], n[i + 1]]); return o; };
+// G(cara, índices, {dx,dy,s,rot,fx,fy, at:[x,y]}): transforma el grupo alrededor de su centro; at = centro de destino
+function G(f, idx, o = {}) {
+  const subs = C[f].split(/(?=M)/).filter(s => s.trim()), P = idx.map(i => pts(subs[i]));
+  const all = P.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const s = o.s || 1, sx = o.sx || s, sy = o.sy || s, a = (o.rot || 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const tx = o.at ? o.at[0] : cx + (o.dx || 0), ty = o.at ? o.at[1] : cy + (o.dy || 0);
+  return P.map(q => 'M' + q.map(([x, y]) => {
+    let u = (x - cx) * (o.fx ? -1 : 1) * sx, v = (y - cy) * (o.fy ? -1 : 1) * sy;
+    return (tx + u * ca - v * sa).toFixed(1) + ',' + (ty + u * sa + v * ca).toFixed(1);
+  }).join('L') + 'Z').join('');
+}
+// boca en D (risa): borde de arriba casi recto y abajo media elipse, con un leve temblor de trazo como las calcadas
+function bocaD(cx, top, rx, ry) {
+  const q = [];
+  for (let i = 0; i <= 20; i++) { const a = Math.PI * i / 20, w = 1 + .03 * Math.sin(i * 2.3);
+    q.push([cx + rx * Math.cos(a) * w, top + 4 + ry * Math.sin(a) * w]); }
+  q.push([cx - rx * .55, top + 2], [cx, top + 5], [cx + rx * .55, top]);
+  return 'M' + q.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join('L') + 'Z';
+}
+const F = {
+  // SORPRESA mejorada: cejas altas y arqueadas de sorpresa2, ojos redondos grandes (abiertos2), boca en O de sorpresa2
+  k_sorpresa: [G('k_sorpresa2', [3], { dy: -8 }), G('k_sorpresa2', [4], { dy: -8 }),
+    G('k_abiertos2', [1], { at: [530, 815], s: 1.1 }), G('k_abiertos2', [2], { at: [716, 806], s: 1.1 }),
+    G('k_sorpresa2', [0], { at: [622, 960], s: 1.08 })],
+  // PREOCUPADO: cejas de rabia volteadas (punta de dentro hacia arriba), ojos redondos, sonrisa de contento al revés
+  k_preocupado: [G('k_rabia', [11], { fx: 1, at: [535, 735], s: .95 }), G('k_rabia', [12], { fx: 1, at: [705, 722], s: .95 }),
+    G('k_abiertos2', [1], { at: [530, 832], s: .9 }), G('k_abiertos2', [2], { at: [712, 822], s: .9 }),
+    G('k_contento', [0], { fy: 1, at: [622, 975], s: .9 })],
+  // GUIÑO: ojo izquierdo ^ de contento, derecho de chulo; ceja izq. de contento, der. alta de sorpresa2; sonrisa grande de chulo2
+  k_guino: [G('k_contento', [4], { at: [540, 705] }), G('k_sorpresa2', [4], { at: [720, 690] }),
+    G('k_contento', [2], { at: [552, 840] }), G('k_chulo', [1], { at: [700, 848] }),
+    G('k_chulo2', [0], { at: [622, 968], s: .85, fx: 1 })],
+  // MIEDO: cejas de pena muy subidas, ojos redondos pequeños, boca de dientes de rabia más pequeña
+  k_miedo: [G('k_rabia', [11], { fx: 1, at: [533, 705], rot: -6 }), G('k_rabia', [12], { fx: 1, at: [708, 692], rot: 6 }),
+    G('k_abiertos2', [1], { at: [530, 818], s: .85 }), G('k_abiertos2', [2], { at: [712, 808], s: .85 }),
+    G('k_rabia', [0, 1, 2, 3, 4, 5, 6, 7, 8], { at: [620, 978], s: .72 })],
+  // DUDOSO: ojos de chulo; ceja izq. de chulo bajada, der. alta de sorpresa2; boca de deadpan ladeada
+  k_dudoso: [G('k_chulo', [4], { dy: 28, rot: 5 }), G('k_sorpresa2', [4], { at: [710, 688] }),
+    G('k_chulo', [2]), G('k_chulo', [1]),
+    G('k_deadpan', [0], { at: [650, 972], s: 1.7, rot: -12 })],
+  // CARCAJADA: ojos ^ ^ y cejas de contento, boca de rabia volteada (D abierta) sin dientes
+  k_carcajada: [G('k_contento', [3], { dy: 30 }), G('k_contento', [4], { dy: 30 }),
+    G('k_contento', [1], { dy: 40 }), G('k_contento', [2], { dy: 40 }),
+    bocaD(622, 940, 86, 78)],
+};
+const out = {}; for (const k in F) out[k] = F[k].join('');
+fs.writeFileSync(path.join(__dirname, '../caras_nuevas.js'),
+  '// caras_nuevas.js (07-12-2026): k_sorpresa (mejorada), k_preocupado, k_guino, k_miedo, k_dudoso, k_carcajada.\n' +
+  '// Montadas con piezas EXACTAS de las aprobadas (calco/caras_nuevas3.js). Cargar DESPUÉS de caras_calco.js.\n' +
+  'Object.assign(CARAS_CALCO, ' + JSON.stringify(out) + ');\n');
+console.log(Object.keys(out).join(' '));

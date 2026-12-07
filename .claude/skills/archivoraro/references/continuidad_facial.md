@@ -83,3 +83,11 @@ Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s
 - El usuario: «según las caras que ya tenemos, crea 5 nuevas con el mismo estilo». Se hacen **combinando y transformando piezas reales** (cejas, ojos, bocas) de k_chulo, k_contento, k_rabia, k_sorpresa y k_esfuerzo: mismo trazo exacto, nada dibujado de cero.
 - `engine_3d/pj99/caras_nuevas.js` (cargar después de `caras_calco.js`): `k_preocupado` (cejas de rabia volteadas + ojos de sorpresa + puchero), `k_guino`, `k_miedo` (cejas de pena + dientes apretados), `k_dudoso` (una ceja muy subida), `k_carcajada` (boca «O» de sorpresa volteada y ancha).
 - Generador: `calco/caras_nuevas.js` (función `T` = escala, volteo, giro y desplazamiento de un grupo de piezas). Hoja: `archivoraro_archivo/proyectos/caras_nuevas/caras_nuevas.jpg` (arriba las 5 aprobadas, abajo las nuevas).
+
+### §10b Caras nuevas v3 (07-12-2026) — el método que vale
+El usuario rechazó las dibujadas desde cero («no se parecen nada unas con las otras»): salían pequeñas, centradas y con ojos-óvalo que las aprobadas no tienen.
+Método bueno: `engine_3d/pj99/calco/caras_nuevas3.js` monta cada cara nueva con **piezas EXACTAS** de las aprobadas (`caras_calco.js`): `G(cara, índices, {at, s, sx, sy, rot, fx, fy})`.
+Así conservan el trazo, el tamaño grande y la colocación en 3/4 (rasgos centrados en x≈620, no en 590). Solo la boca en D de la carcajada es pieza nueva.
+- sorpresa = cejas de sorpresa2 + ojos redondos de abiertos2 + O de sorpresa2
+- preocupado / miedo = cejas de rabia volteadas en horizontal (punta de dentro arriba)
+- guiño = ojo ^ de contento + ojo de chulo; dudoso = ceja de chulo bajada + ceja alta de sorpresa2
