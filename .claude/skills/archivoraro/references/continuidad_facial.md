@@ -78,3 +78,8 @@ Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s
 - Ahora `pjt.js` acepta `sombraK` (o `window.PJ_SOMBRA`): 1 = como antes; **0,3 = estilo referencia (usar por defecto en lo nuevo)**, con piel crema `['#fdf6e8','#f8eedb','#efe0c6','#dcc8a8']`.
 - El azul de cielo de `caras_calco.js` empieza al 56 % de la cabeza y llega solo a 0,8 de opacidad.
 - Comparación: `proyectos/pirata_boceto/sombras_antes_ahora.jpg`.
+
+## 10. Caras nuevas con piezas de las aprobadas (07-12-2026)
+- El usuario: «según las caras que ya tenemos, crea 5 nuevas con el mismo estilo». Se hacen **combinando y transformando piezas reales** (cejas, ojos, bocas) de k_chulo, k_contento, k_rabia, k_sorpresa y k_esfuerzo: mismo trazo exacto, nada dibujado de cero.
+- `engine_3d/pj99/caras_nuevas.js` (cargar después de `caras_calco.js`): `k_preocupado` (cejas de rabia volteadas + ojos de sorpresa + puchero), `k_guino`, `k_miedo` (cejas de pena + dientes apretados), `k_dudoso` (una ceja muy subida), `k_carcajada` (boca «O» de sorpresa volteada y ancha).
+- Generador: `calco/caras_nuevas.js` (función `T` = escala, volteo, giro y desplazamiento de un grupo de piezas). Hoja: `archivoraro_archivo/proyectos/caras_nuevas/caras_nuevas.jpg` (arriba las 5 aprobadas, abajo las nuevas).
