@@ -23,6 +23,8 @@ En el 82 v2 el usuario encontró fallos que se veían a simple vista: «no quier
 
 ## Personajes
 
+- **Caras copiadas de una referencia: redibújalas en vector limpio, no las calques por píxeles** (salen temblorosas, «como con mal pulso»). El bigote es un accesorio con su forma y color, nunca una boca (07-12-2026).
+
 - Un personaje nuevo hecho con el cuerpo de otro y otros colores **parece el mismo**: «Lucía era el ladrón pero más bajito». Niños con cuerpo de niño (`kid`/`person`, o `A` a escala .5 con coletas), mujeres con `fem`, peinado distinto, ropa distinta. La madre llevaba moño: respétalo en todas las escenas.
 - Si el guion dice cómo es alguien (moño, chaqueta roja, coletas), dibújalo así siempre, en todas las partes.
 - Usa el reparto (`cast.js`) y combina rasgos del catálogo en lugar de recolorear al protagonista.

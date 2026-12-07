@@ -42,8 +42,8 @@ El usuario: «me encanta, es muy bueno; tómalo como referencia para vídeos de 
 8. Luz según el momento de la historia.
 9. Final seco que enlaza con el principio (bucle).
 
-## Caras calcadas (07-12-2026)
-- `engine_3d/pj99/caras_ref9.js` (cargar después de `caras_calco.js`): `k_risa`, `k_picaro`, `k_gen_serio` y `k_gen_rabia` (con bigote, para generales), `k_sudor` (añadir gota aparte), `k_hastio`, `k_satisfecho`, `k_preocupado`, `k_ojosO`, `k_sonrisaD`, `k_tenso`, `k_asombro`, `k_pasmado`, `k_contento_habla`.
-- Calco: `calco/trace_ref9.py` (fotogramas nativos 384×832 del vídeo, cabezas y límites por cara) + `calco/fix_ref9.py` (retoques a mano donde la resolución no llega) + `calco/cmp_ref9.py` (hoja referencia vs calco).
-- Comparación: `archivoraro_archivo/proyectos/ref9_caras/caras_ref9_calco.jpg` (referencia, calco y en nuestro personaje). Hoja de prueba: `proyectos/ref9_caras/hoja_caras_ref9.html`.
-- Algunas caras de la referencia salen altas en la cabeza (la cabeza estaba girada): bájalas con `calcoDy` si el casco las tapa.
+## Caras de la referencia (07-12-2026, redibujadas)
+- `engine_3d/pj99/caras_ref9.js` (cargar después de `caras_calco.js`): `k_risa`, `k_picaro`, `k_sudor` (con gota azul), `k_hastio` (con gota), `k_satisfecho`, `k_sonrisaD`, `k_tenso`, `k_asombro`, `k_pasmado`, `k_contento_habla`, `k_gen_serio` y `k_gen_rabia` (bigote de general gris con borde negro), `k_preocupado` y `k_ojosO` (bigote rizado; `_sb` = sin bigote, con boca pequeña).
+- **Se dibujan a mano con formas vectoriales** (`calco/dibujo_ref9.py`: óvalos, aros, trazos de grosor uniforme con puntas redondeadas, bocas en media luna con dientes, cajas de dientes). Las coordenadas se miden sobre la referencia ampliada con rejilla de décimas de radio.
+- **NO calcar por píxeles un vídeo de baja resolución** (el usuario: «lo calcas como si tuvieras mal pulso»; `trace_ref9.py` queda solo como histórico). **El bigote es una pieza aparte, nunca una boca.**
+- Hoja de comparación: `archivoraro_archivo/proyectos/ref9_caras/caras_ref9_calco.jpg` (`calco/hoja_ref9.py` + `proyectos/ref9_caras/hoja_caras_ref9.html`).
