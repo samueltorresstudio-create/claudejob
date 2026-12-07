@@ -92,3 +92,5 @@ Así conservan el trazo, el tamaño grande y la colocación en 3/4 (rasgos centr
 - preocupado / miedo = cejas de rabia volteadas en horizontal (punta de dentro arriba)
 - guiño = ojo ^ de contento + ojo de chulo; dudoso = ceja de chulo bajada + ceja alta de sorpresa2
 - **Ojos saltones** (le gustan al usuario, como los soldados del vídeo de referencia): `saltón(cx,cy,r,px,py,pr)` en caras_nuevas3.js. Aro negro grueso (blanco = 0,76 r), pupila media (pr×1,15; ×1,45 le pareció demasiado), los dos casi pegados y muy grandes (r≈85, ×1,45). Aro LISO (120 puntos, sin temblor): con temblor el usuario lo vio como «delineado mal hecho». Van en sorpresa, miedo, guiño (ojo abierto) y k_saltones (mirada fija). En preocupado NO (el usuario lo quiere con ojos de punto). Con ojos grandes, las cejas más arriba.
+- Los ojos saltones son SIEMPRE el mismo par (`OJO_I()`, `OJO_D()` = los de miedo: r 64, pupila .16): el usuario no quiere tamaños distintos entre caras.
+- Preocupado: ojos de chulo girados ±12° (párpado caído hacia fuera). Guiño: las dos cejas de contento, la del ojo abierto más alta y sin tocar el ojo.
