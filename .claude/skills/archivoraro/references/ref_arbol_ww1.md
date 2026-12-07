@@ -41,3 +41,9 @@ El usuario: «me encanta, es muy bueno; tómalo como referencia para vídeos de 
 7. Un chiste visual cada ~10 s.
 8. Luz según el momento de la historia.
 9. Final seco que enlaza con el principio (bucle).
+
+## Caras calcadas (07-12-2026)
+- `engine_3d/pj99/caras_ref9.js` (cargar después de `caras_calco.js`): `k_risa`, `k_picaro`, `k_gen_serio` y `k_gen_rabia` (con bigote, para generales), `k_sudor` (añadir gota aparte), `k_hastio`, `k_satisfecho`, `k_preocupado`, `k_ojosO`, `k_sonrisaD`, `k_tenso`, `k_asombro`, `k_pasmado`, `k_contento_habla`.
+- Calco: `calco/trace_ref9.py` (fotogramas nativos 384×832 del vídeo, cabezas y límites por cara) + `calco/fix_ref9.py` (retoques a mano donde la resolución no llega) + `calco/cmp_ref9.py` (hoja referencia vs calco).
+- Comparación: `archivoraro_archivo/proyectos/ref9_caras/caras_ref9_calco.jpg` (referencia, calco y en nuestro personaje). Hoja de prueba: `proyectos/ref9_caras/hoja_caras_ref9.html`.
+- Algunas caras de la referencia salen altas en la cabeza (la cabeza estaba girada): bájalas con `calcoDy` si el casco las tapa.

@@ -13,6 +13,15 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 
 > **PRIMERO: `references/primera_vez.md`** (29-11-2026). El usuario quiere cada vídeo bien **a la primera**, sin tener que corregirme. Se usa el método v2 del 79 (`scripts/new_v2.sh`), y nada se enseña con `node auditar.js` por encima de 0 BLOQUEA ni sin la revisión a ojo escrita. Ese documento manda sobre lo que lo contradiga.
 
+## Reglas de oro de un short entretenido (el usuario, 07-12-2026: «todo esto es muy importante»)
+
+1. **Cada palabra fuerte se ve tal cual en pantalla**: «cañones» = cañones disparando; «amanecer» = cambia la luz; «nadie nota nada» = un soldado tomando té tan tranquilo; «balas» = la cámara sigue la bala. Haz la lista de palabras fuertes del guion y una imagen literal para cada una.
+2. **Ningún casco ni cabeza cortado por error.** Solo se corta a propósito en primerísimos planos (un ojo, una boca). Comprueba el encuadre de cada plano con `frame.py`.
+3. **Cero planos vacíos**: siempre hay un personaje o el objeto clave en pantalla; nada de planos de solo cielo, alambre o paisaje.
+4. **Caras calcadas del vídeo de referencia** (`engine_3d/pj99/caras_ref9.js`, ver `references/ref_arbol_ww1.md`).
+
+Referencia completa: `references/ref_arbol_ww1.md`.
+
 ## Qué hacer según lo que pida
 
 | el usuario… | haces |
