@@ -8,7 +8,7 @@ function proj(c,p){const m=c.m,P=c.pr;const v=[p[0],p[1],p[2],1];const e=[0,0,0,
 // svg de un personaje del reparto en coordenadas del dibujo (pies en 595,2100)
 function PJ82(ch){const K=CAST82[ch.who];window.__ROPAC=PAL82[K.pal];window.__LOOK=ch.look||[0,0];const C=cuerpo(K.tipo,{ropa:K.ropa});const k=Math.min(1,C.sy*1.15),sc=a=>a&&Object.assign({},a,{d:[a.d[0],a.d[1]>0?a.d[1]*k:a.d[1]]});
   const pose=ch.pose||{L:{d:[-10,470]},R:{d:[-10,470]}};const P=ACT.play({},[[0,{L:sc(pose.L),R:sc(pose.R)}]],1);
-  const o=Object.assign({face:ch.face||'k_deadpan',id:ch.id||ch.who,look:ch.look||[0,0],lean:ch.lean||0,head:ch.head,squash:ch.squash||0,legIK:ch.legIK,talk:ch.talk,walk:ch.walk,shadow:ch.noShadow?false:undefined,blink:ch.blink},P);
+  const o=Object.assign({face:ch.face||'k_deadpan',id:ch.id||ch.who,look:ch.look||[0,0],lean:ch.lean||0,head:ch.head,squash:ch.squash||0,legIK:ch.legIK,talk:ch.talk,walk:ch.walk,shadow:ch.noShadow?false:undefined,blink:ch.blink,faceFrom:ch.faceFrom,faceU:ch.faceU},P);
   return soldier(o,Object.assign({id:ch.id||ch.who,top:PAL82[K.pal],hat:ch.noHat?(()=>""):K.hat,faceTop:K.faceTop,brow:'#1a1214',bald:false,sombraK:.3,skin:SKIN,gloves:null},C));}
 window.DRAW=(cam,chars,extra='')=>{const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m[10]*p[2]+cam.m[14];chars=chars.filter(c=>zv(c.foot)<-0.3).sort((a,b)=>zv(a.foot)-zv(b.foot));document.getElementById('L').innerHTML=chars.map(ch=>{
   const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);const S=pxw*(ch.H||1.6)/1700;const pv=ch.pivot||[595,2100];

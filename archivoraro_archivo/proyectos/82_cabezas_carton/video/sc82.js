@@ -435,19 +435,31 @@
       const g = [lerp(rnd(k - 1, sd) * 9, rnd(k, sd) * 9, f), lerp(rnd(k - 1, sd + 1) * 4, rnd(k, sd + 1) * 4, f)], hd = ch.head || [0, 0, 0], lk = ch.look || [0, 0];
       C[i] = P(ch, { head: [(hd[0] || 0) + l.head[0], (hd[1] || 0) + l.head[1] + 2.5 * Math.sin(t * 2.1 + sd), (hd[2] || 0) + l.head[2]], lean: (ch.lean || 0) + l.lean, look: [lk[0] + g[0], lk[1] + g[1]], squash: (ch.squash || 0) + .012 * Math.sin(t * 2.1 + sd) }); }
     return C; }
+  // cambio de cara animado: busca hacia atrás (fotograma a fotograma) la cara anterior de cada personaje y cuánto hace que cambió
+  const FACEC = {}, MORPH_D = .3;
+  const snFace = (sn, t) => sn.face === 'k_chulo' && t % 2.6 > 1.75 && t < T_.shit ? 'k_contento' : sn.face;
+  function facesAt(t) { const key = Math.round(t * 30); if (FACEC[key]) return FACEC[key]; const m = {};
+    try { const s = shotAt(t); let C = s.chars(t, s); if (s.carry && t < s.carry) { let pv = prevOf(s); if (pv.carry && pv.chars().length === 0) pv = prevOf(pv); C = pv.chars(t, pv).concat(C); }
+      for (const ch of C) if (ch && ch.face) m[ch.id || ch.who] = varyFace(ch, t).face; } catch (e) { }
+    try { const sn = SNIPER(t); if (sn && sn.face) m[sn.id || sn.who] = snFace(sn, t); } catch (e) { }
+    return FACEC[key] = m; }
+  function morphFace(ch, t) { if (!ch || !ch.face || typeof CARAS_CALCO === 'undefined' || !CARAS_CALCO[ch.face]) return ch; const id = ch.id || ch.who;
+    for (let k = 1; k * (1 / 30) < MORPH_D + 1e-6; k++) { const tt = t - k / 30; if (tt < 0) break; const g = facesAt(tt)[id]; if (!g) break;
+      if (g !== ch.face) return CARAS_CALCO[g] ? P(ch, { faceFrom: g, faceU: k / 30 / MORPH_D }) : ch; }
+    return ch; }
   function frameAt(t, cam) { const c = camAt(t), s = shotAt(t); let C = idle(s.chars(t, s), t), fx = s.fx ? s.fx(t, s, cam, C) : '';
     if (s.carry && t < s.carry) { let pv = prevOf(s); if (pv.carry && pv.chars().length === 0) pv = prevOf(pv); const C2 = idle(pv.chars(t, pv), t); fx = (pv.fx ? pv.fx(t, pv, cam, C2) : '') + fx; C = C2.concat(C); }
-    C = C.map(ch => varyFace(ch, t));
+    C = C.map(ch => morphFace(varyFace(ch, t), t));
     const out = c.p[2] < -1.15 && c.p[1] < 9;   // cámara en tierra de nadie: lo de la trinchera solo se ve por encima del parapeto
     const clipY = x => proj(cam, [x, 2.82, -1.12])[1];
     C = C.filter(ch => ch && V.len(V.sub(ch.foot, c.p)) > 1.0).map(ch => { if (ch.who) { const d = V.len(V.sub(V.add(ch.foot, [0, 1.35, 0]), c.p)); if (d < 1.6) ch = P(ch, { op: cl((d - .9) / .7) }); } return (out && ch.foot[2] > -1.3 && ch.foot[2] < 1.3) ? P(ch, { clipY: Math.max(0, clipY(ch.foot[0])) }) : ch; }).filter(ch => ch.op == null || ch.op > .02);
     if (out && fx) fx = `<defs><clipPath id="fxc"><rect x="-99" y="-5000" width="1300" height="${(5000 + Math.max(0, clipY(-0.6))).toFixed(1)}"/></clipPath></defs><g clip-path="url(#fxc)">${fx}</g>`;
     const sn = t < T_.shit ? idle([SNIPER(t)], t)[0] : SNIPER(t), seeSn = V.len(V.sub(SNIP, c.p)) > 1.6 && (() => { const f = V.sub(c.l, c.p), d = V.sub(SNIP, c.p); return (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]) > .3 * V.len(f) * V.len(d); })(); let sfx = '';
-    if (seeSn) { C.push(sn.face === 'k_chulo' && t % 2.6 > 1.75 && t < T_.shit ? P(sn, { face: 'k_contento' }) : sn); sfx = sniperFx(t, cam, sn); }
+    if (seeSn) { C.push(morphFace(P(sn, { face: snFace(sn, t) }), t)); sfx = sniperFx(t, cam, sn); }
     const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') + (t >= T_.hit && t < T_.hit + .12 ? flash(.8 * (1 - u01(t, T_.hit, T_.hit + .12))) : '') }; }
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
   const wordSVG = (w, dt, top) => { const sc = 1 + .15 * Math.exp(-dt * 18), y = top ? 330 : 1330;
     return `<g font-family="Inter" font-weight="900" font-size="96" text-anchor="middle" transform="translate(540,${y}) scale(${sc.toFixed(3)}) translate(-540,${-y})">
     <text x="540" y="${y}" fill="#111" stroke="#111" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${w}</text><text x="540" y="${y}" fill="#ffffff">${w}</text></g>`; };
-  G.SC82 = { idle, varyFace, SH, build, shotAt, word, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
+  G.SC82 = { idle, varyFace, morphFace, facesAt, SH, build, shotAt, word, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
 })(window);

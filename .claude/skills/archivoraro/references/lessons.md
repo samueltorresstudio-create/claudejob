@@ -349,3 +349,9 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 ### 82 · Sonido de cámara y música (12-2026)
 - **Ningún sonido en los movimientos de cámara**: los soplos de cada vuelo y las rampas de ruido de la mira el usuario los oye «como engranajes». Las pinceladas repetidas (cada 0,3 s) suenan a carraca: máximo 2–3 s.
 - **Música estilo referencias** (`archivoraro_archivo/referencias/musica_ref_analisis.md`): celesta y marimba agudas, casi sin graves (< 15 %), sin caja ni marcha, nivel constante ~11–12 dB bajo la voz (cama a `vr*.25`, ducking solo 0,3). Receta en `proyectos/82_cabezas_carton/video/audio82.py` (`music2`).
+
+### 82 · Cambios de cara animados y logo del canal (12-2026)
+- **Nunca cambiar la cara de golpe** (usuario: «es como un PNG que cambia, muy robótico»). La cara pasa a la nueva en ~0,3 s pieza a pieza: la boca se dobla, las cejas se mueven, los ojos se cierran o abren, los dientes encogen y crecen. Motor: `MORPH` en `proyectos/82_cabezas_carton/video/caras82.js` (separa la cara de calco en boca+huecos, ojos y cejas; remuestrea a 56 puntos, alinea e interpola) + `morphFace()`/`facesAt()` en `sc82.js` (busca hacia atrás fotograma a fotograma la cara anterior) + `faceFrom/faceU` en `PJ82` de `comp82.html`. Prueba: `checks/tmorph.js` (lista de cambios) y `checks/tmorph2.js` (hoja de todas las parejas).
+- **Logo del canal** (`archivoraro_archivo/proyectos/logo/logo_oficial_perfil.png`: carpeta amarilla con ojo + «ARCHIVO RARO» sobre negro).
+  - En cascos/gorras: **solo la carpeta con el ojo**, grande (≈45 % del ancho de la cúpula), recta, centrada, con contorno y luz; sin fondo ni óvalo, sin letras.
+  - Bandera: tela de verdad (trama, dobladillo, anillas, cuerda, ondas que viajan al extremo libre, caída por peso), fondo negro del logo con la carpeta y el nombre. Mástil grueso y proporcionado (~2,7 m, radio 5–6,5 cm para una bandera de 1,5×1 m). De noche, una luz cálida cerca para que se lea.

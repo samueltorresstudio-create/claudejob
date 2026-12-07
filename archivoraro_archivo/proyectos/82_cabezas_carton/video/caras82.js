@@ -14,3 +14,40 @@
   CARAS_CALCO.k_sorB = mk({ up: 60, arch: 34, tilt: -6, bw: 1.05, ex: .85, ey: 2.1, eUp: 8, mx: 1.1, my: 1.5, mdx: -20 });
   CARAS_CALCO.k_sorC = mk({ up: 30, arch: 14, tilt: 0, bw: 1, ex: 1, ey: 1.35, eUp: 0, mx: 1.25, my: 1.4, mdx: -15 });
 })();
+
+// ---- cambio de cara ANIMADO (usuario 07-12-2026: «no quiero que la cara sea un PNG que cambia al instante») ----
+// Cada cara de calco se separa en piezas (boca + huecos de dientes, ojo izq/der, ceja izq/der) y cada pieza se transforma en la
+// pieza equivalente de la cara nueva: la línea de la boca se dobla, las cejas se mueven, los ojos se abren o cierran.
+// Los dientes (huecos) encogen hacia su sitio en la primera mitad y los nuevos crecen en la segunda, siguiendo a la boca.
+const MORPH = (() => {
+  const N = 56, cache = {};
+  const parse = q => { const n = q.match(/-?[\d.]+/g).map(Number), P = []; for (let i = 0; i + 1 < n.length; i += 2) P.push([n[i], n[i + 1]]); return P; };
+  const area = P => { let a = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+  const cen = P => { let x = 0, y = 0; P.forEach(p => { x += p[0]; y += p[1]; }); return [x / P.length, y / P.length]; };
+  const bb = P => { let a = [1e9, 1e9, -1e9, -1e9]; P.forEach(p => { a[0] = Math.min(a[0], p[0]); a[1] = Math.min(a[1], p[1]); a[2] = Math.max(a[2], p[0]); a[3] = Math.max(a[3], p[1]); }); return a; };
+  function resample(P) { if (area(P) < 0) P = P.slice().reverse(); const L = [0]; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; L.push(L[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); }
+    const tot = L[P.length], out = []; let j = 0; for (let k = 0; k < N; k++) { const d = tot * k / N; while (L[j + 1] < d) j++; const p = P[j], q = P[(j + 1) % P.length], u = (d - L[j]) / Math.max(1e-6, L[j + 1] - L[j]); out.push([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]); } return out; }
+  function roles(f) { if (cache[f]) return cache[f]; const S = CARAS_CALCO[f].split(/(?=M)/).map(parse).filter(P => P.length > 2).map(P => ({ P, c: cen(P), b: bb(P), a: Math.abs(area(P)) }));
+    const mg = S.filter(s => s.c[1] > 880), rest = S.filter(s => s.c[1] <= 880).sort((a, b) => a.c[1] - b.c[1]);
+    const mo = mg.slice().sort((a, b) => b.a - a.a)[0], holes = mg.filter(s => s !== mo);
+    const br = rest.slice(0, 2).sort((a, b) => a.c[0] - b.c[0]), ey = rest.slice(2, 4).sort((a, b) => a.c[0] - b.c[0]);
+    return cache[f] = { mouth: mo && resample(mo.P), mb: mo && mo.b, holes, browL: br[0] && resample(br[0].P), browR: br[1] && resample(br[1].P), eyeL: ey[0] && resample(ey[0].P), eyeR: ey[1] && resample(ey[1].P) }; }
+  function align(A, B) { const ca = cen(A), cb = cen(B); let best = 0, bv = 1e18; for (let s = 0; s < N; s++) { let v = 0; for (let i = 0; i < N; i += 2) { const a = A[i], b = B[(i + s) % N]; v += (a[0] - ca[0] - b[0] + cb[0]) ** 2 + (a[1] - ca[1] - b[1] + cb[1]) ** 2; } if (v < bv) { bv = v; best = s; } } return B.map((_, i) => B[(i + best) % N]); }
+  const lerpP = (A, B, u) => A.map((a, i) => [a[0] + (B[i][0] - a[0]) * u, a[1] + (B[i][1] - a[1]) * u]);
+  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const fx = v => v.toFixed(1), path = P => 'M' + P.map(p => fx(p[0]) + ',' + fx(p[1])).join('L') + 'Z';
+  // hueco de diente que sigue a la boca: su posición relativa en la caja de la boca, escalado k hacia su centro
+  function hole(h, mb0, mbu, k) { const c = h.c, rx = (c[0] - mb0[0]) / Math.max(1, mb0[2] - mb0[0]), ry = (c[1] - mb0[1]) / Math.max(1, mb0[3] - mb0[1]);
+    const nc = [mbu[0] + rx * (mbu[2] - mbu[0]), mbu[1] + ry * (mbu[3] - mbu[1])], sx = (mbu[2] - mbu[0]) / Math.max(1, mb0[2] - mb0[0]), sy = (mbu[3] - mbu[1]) / Math.max(1, mb0[3] - mb0[1]);
+    return h.P.map(p => [nc[0] + (p[0] - c[0]) * k * sx, nc[1] + (p[1] - c[1]) * k * sy]); }
+  function path2(f0, f1, u0) { const A = roles(f0), B = roles(f1), u = ease(Math.max(0, Math.min(1, u0))); let out = '';
+    for (const r of ['mouth', 'eyeL', 'eyeR', 'browL', 'browR']) { const a = A[r], b = B[r]; if (a && b) out += path(lerpP(a, align(a, b), u)); else if (a && u < .5) out += path(a); else if (b && u >= .5) out += path(b); }
+    if (A.mouth && B.mouth) { const mbu = bb(lerpP(A.mouth, align(A.mouth, B.mouth), u));
+      if (u < .55) A.holes.forEach(h => { const k = 1 - u / .55; if (k > .05) out += path(hole(h, A.mb, mbu, k)); });
+      if (u > .45) B.holes.forEach(h => { const k = (u - .45) / .55; if (k > .05) out += path(hole(h, B.mb, mbu, k)); }); }
+    return out; }
+  return { path: path2, roles };
+})();
+(function () { const prev = faceT; faceT = function (f, o, id) {
+  if (o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1) { CARAS_CALCO.__m = MORPH.path(o.faceFrom, f, o.faceU); return prev('__m', o, id); }
+  return prev(f, o, id); }; })();
