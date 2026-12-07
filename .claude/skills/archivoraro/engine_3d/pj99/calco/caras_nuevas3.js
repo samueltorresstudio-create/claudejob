@@ -81,7 +81,7 @@ function gotaSudor(o) {
     '<ellipse cx="-9" cy="6" rx="5" ry="9" fill="#fff" opacity=".9"/></g>';
 }
 (function () { const prev = faceT; faceT = function (f, o, id) {
-  const s = prev(f, o, id), on = o.sudor ?? !!CARAS_GOTA[f];
+  const s = prev(f, o, id), on = o.sudor ?? !!CARAS_GOTA[String(f).split('~')[0]];   // las variantes de habla/parpadeo se llaman «cara~n~n»
   return on && CARAS_CALCO[f] ? s + gotaSudor(o) : s; }; })();
 `;
 const out = {}; for (const k in F) out[k] = F[k].join('');

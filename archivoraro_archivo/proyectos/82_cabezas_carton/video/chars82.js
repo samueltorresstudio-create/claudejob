@@ -81,7 +81,7 @@ function cabezaCarton(o = {}) { const id = o.id || 'cc', R = 375, sm = o.smoke |
    <clipPath id="${id}Hc"><circle cx="590" cy="775" r="${R}"/></clipPath></defs>
    <circle cx="590" cy="775" r="${R}" fill="url(#${id}P)"/>
    <g clip-path="url(#${id}Hc)" opacity=".5">${[...Array(16)].map((_, i) => { const a = i * 1.7, x = 590 + Math.cos(a) * 200, y = 775 + Math.sin(a * 1.3) * 220; return `<path d="M${x - 150},${y - 30 + i % 3 * 20} L${x + 150},${y + 10 - i % 2 * 30}" stroke="${i % 2 ? '#c8ac80' : '#f8ecd4'}" stroke-width="${40 + i % 3 * 14}" stroke-linecap="round" opacity=".6"/>`; }).join('')}
-   <text x="380" y="1040" font-family="serif" font-size="52" fill="#6a5a44" opacity=".45" transform="rotate(-12,380,1040)">DAILY · 1915</text></g>`;
+   </g>`;   // (07-12) fuera el texto «DAILY · 1915»: el usuario lo vio como marca de agua de otro canal
   if (!o.back) {
     s += `<path d="M430,905 Q505,935 575,905 M615,905 Q690,935 760,905" stroke="#8a7a8a" stroke-width="16" fill="none" opacity="${(.75 * (o.bags ?? 1)).toFixed(2)}" stroke-linecap="round"/>`;   // ojeras pintadas
     if (o.reveal != null) s += paintFace(o.face || 'k_chulo', o.reveal, id).svg;

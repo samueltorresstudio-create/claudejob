@@ -82,11 +82,11 @@
     for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) o += `<path d="M${vx + a * v * .25},${vy + b * v} Q${vx + a * v * .25},${vy + b * v * .25} ${vx + a * v},${vy + b * v * .25}" stroke="#e0283c" stroke-width="${sw.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
     // vapor realista: partículas que salen a presión por los lados (bajo el ala del casco), frenan, suben por calor y se abren; turbulencia + desenfoque
     const fid = 'stm' + Math.round(t * 30), bx0 = cx - R * 3.2, by0 = cy - R * 3.4; let ps = '';
-    for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 40; i++) {
+    for (let side = 1; side <= 1; side += 2) for (let i = 0; i < 40; i++) {
       const life = 1.3, born = Math.floor(t / .033) * .033 - i * .033, age = t - born; if (age < 0 || age > life) continue; const u = age / life;
       const sd = Math.sin(i * 12.9898 + side * 78.233) * 43758.5453, rnd = sd - Math.floor(sd), puff = .55 + .45 * Math.abs(Math.sin(born * 7.3));
       const ang = (18 + 30 * rnd) * Math.PI / 180, v0 = R * (2.6 + 1.2 * rnd) * puff, dist = v0 * (1 - Math.exp(-age * 3.2)) / 3.2 * 3.2;
-      const x = cx + side * (R * .98 + Math.cos(ang) * dist * .55 + 22 * S * Math.sin(age * 5 + i)), y = cy - R * .08 - Math.sin(ang) * dist * .55 - R * 1.3 * age * age;
+      const x = cx + side * (R * .98 + Math.cos(ang) * dist * .35 + 22 * S * Math.sin(age * 5 + i)), y = cy - R * .08 - Math.sin(ang) * dist * .55 - R * 1.3 * age * age;
       const r = (22 + 170 * Math.pow(u, .7)) * S * (.8 + .4 * rnd), op = k * .95 * Math.pow(1 - u, 1.2) * (u < .08 ? u / .08 : 1);
       ps += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#${fid}g)" opacity="${op.toFixed(3)}"/>`; }
     o += `<defs><radialGradient id="${fid}g"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".6" stop-color="#f2f3f8" stop-opacity=".85"/><stop offset="1" stop-color="#dfe3ec" stop-opacity="0"/></radialGradient>
@@ -112,7 +112,7 @@
     <circle cx="540" cy="960" r="${r - 30}" fill="none" stroke="#000" stroke-width="40" opacity=".35"/>
     <path d="M${540 - r * .9},960 H460 M620,960 H${540 + r * .9} M540,${960 - r * .9} V880 M540,1040 V${960 + r * .9}" stroke="#111" stroke-width="7"/><circle cx="540" cy="960" r="6" fill="#c0281c"/>`;
   // ---------- puntos fijos del mundo ----------
-  const CRATE = [-1.6, .5, .5], TA = [-2.0, FY, 0.0], TREE_SCOPE = [6.3, 2.95, -46.0], SNIP = [6.55, 2.09, -46.0], SCOPEP = [6.45, 3.35, -45.7];
+  const CRATE = [-1.6, .5, .3], TA = [-1.32, FY, -0.1], TREE_SCOPE = [6.3, 2.95, -46.0], SNIP = [6.55, 2.09, -46.0], SCOPEP = [6.45, 3.35, -45.7];
   const HC_CRATE = [CRATE[0], CRATE[1] + (1430 - 775) / HU, CRATE[2]];          // centro de la cabeza puesta en la caja (con su palito de 300)
   const HSPOT = [-0.65, 0, -0.85];                                              // sitio por donde asoma la cabeza por encima del parapeto
   const sniperBase = (t, o = {}) => P({ who: 'fra', id: 'fr', foot: SNIP, face: 'k_chulo', look: [-22, 4], head: [-6, 0, 4 + 3 * N(t, 9)], legIK: CROUCH, blink: blink(t, 5), pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120, -150], hand: 'fist' } } }, o);
@@ -148,18 +148,18 @@
     // 2 · bronca: entra al plano medio de los dos, se mete en la cara del sargento al gritar y rodea hacia el titiritero
     mv(7.5, [[1.5, 1.5, .55]], [[-2.1, 1.45, -0.3]], [42]);
     mv(9.2, [[0.9, 1.64, -0.4]], [[-2.0, 1.62, -0.62]], [38]);
-    mv(10.75, [[1.0, 1.45, 0.5], [0.8, 1.5, 0.55]], [[-2.15, 1.5, -0.4], [-2.0, 1.5, -0.1]], [42, 42]);
+    mv(10.75, [[1.5, 1.45, 0.45], [1.35, 1.5, 0.45]], [[-2.15, 1.5, -0.4], [-2.0, 1.5, -0.1]], [42, 42]);
     // 3 · «ni levanta la vista»: contrapicado bajo; «pues le vamos a dar una»: se acerca hasta su cara
-    mv(12.4, [[0.5, 0.85, 0.6]], [[-2.0, 1.55, 0.0]], [44]);
-    mv(15.2, [[0.1, 1.15, 0.45], [-0.45, 1.6, 0.3]], [[-2.0, 1.6, 0.0], [-2.0, 1.65, 0.0]], [42, 40]);
+    mv(12.4, [[1.4, 1.0, 0.5]], [[-1.9, 1.5, -0.2]], [46]);
+    mv(15.2, [[1.6, 1.35, 0.45], [1.35, 1.45, 0.35]], [[-1.9, 1.45, -0.3], [-1.85, 1.5, -0.3]], [46, 45]);
     // 4 · la cabeza en la caja: plano medio, gorra desde arriba, ojeras de cerca, cigarro al otro lado
-    mv(16.5, [[0.6, 1.5, 0.95]], [[-1.75, 1.05, 0.25]], [42]);
-    mv(17.6, [[0.2, 1.45, 0.6]], [[-1.65, 1.08, 0.4]], [44]);
-    mv(18.9, [[0.0, 1.15, 0.6]], [[-1.65, 1.0, 0.42]], [42]);
-    mv(20.4, [[0.05, 1.1, 0.3], [0.1, 1.1, 0.15]], [[-1.65, 1.0, 0.4], [-1.7, 1.02, 0.35]], [42, 43]);
+    mv(16.5, [[1.1, 1.5, 0.6]], [[-1.55, 1.15, 0.1]], [44]);
+    mv(17.6, [[0.9, 1.5, 0.55]], [[-1.5, 1.2, 0.05]], [44]);
+    mv(18.9, [[0.6, 1.3, 0.55]], [[-1.55, 1.15, 0.1]], [42]);
+    mv(20.4, [[0.6, 1.3, 0.35], [0.75, 1.35, 0.2]], [[-1.5, 1.15, 0.1], [-1.5, 1.2, 0.0]], [43, 44]);
     // 5 · el palo: contrapicado que sube con la cabeza; la varilla: a su pecho y la cara
-    mv(21.3, [[0.7, 0.8, 0.55]], [[-1.7, 1.05, 0.35]], [46]);
-    mv(22.6, [[0.6, 0.9, 0.55]], [[-1.7, 1.75, 0.45]], [46]);
+    mv(21.3, [[1.3, 0.9, 0.5]], [[-1.5, 1.35, 0.05]], [48]);
+    mv(22.6, [[1.2, 1.0, 0.5]], [[-1.5, 1.8, 0.1]], [50]);
     mv(24.85, [[0.2, 1.45, 0.55], [0.6, 1.55, 0.6]], [[-2.0, 1.3, 0.0], [-1.9, 1.45, -0.05]], [42, 44]);
     // 6 · «Desde ese día»: grúa hacia el cielo (la noche pasa a día) y baja a la trinchera de día
     mv(26.7, [[3.0, 4.6, .3], [7.2, 4.2, .4], [5.8, 1.55, .4]], [[-5, 8.5, -0.5], [-1.5, 1.4, 0], [-0.4, 1.4, 0]], [42, 46, 44]);
@@ -276,7 +276,7 @@
         const g = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]);
         const inn = E.inOut(u01(t, 7.45, 7.95)) - E.inOut(u01(t, 9.5, 10.1)), stp = (t > 7.45 && t < 7.95) || (t > 9.5 && t < 10.1);
         const sar = P({ who: 'sar', id: 's', foot: [x + .45 * inn, FY, -0.72 + .08 * inn], face: 'k_rabia', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || (stp ? walkF(t * 11, .55) : {}),
-          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -120, g), lerp(400, -600, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
+          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -330, g), lerp(400, -480, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_contento'], [ta + .05, 'k_sorpresa'], [8.3, 'k_chulo']]), look: [g > .3 ? 14 : -4, g > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { lean: g > .3 && t < 8.3 ? -6 : 0, pose: g < .3 ? { L: { d: [210, 120], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } : arms([-120, 150], [120, 150]) });
         const ra = E.inOut(u01(t, ta + .1, ta + .6)); sar.skin = rageSkin(ra); sar.rage = ra; if (tk > 0) sar.head = [(sar.head ? sar.head[0] : 0) + 4 * Math.sin(t * 47) * ra, sar.head ? sar.head[1] : 0, sar.head ? sar.head[2] : 0];
@@ -287,7 +287,7 @@
     { n: 'vista', at: () => LT(2).t0,
       chars: (t, T) => { const tq = tw(2, 'quiere'), take = E.inOut(u01(t, tw(2, 'levanta'), tw(2, 'levanta') + .7)), up = E.out(u01(t, tq - .3, tq + .1)), tk = talk(t, [[2, 'quiere']]);
         const tit = P({ who: 'tit', id: 't', foot: TA, face: 'k_chulo', talk: tk, blink: up < .5 ? 0 : blink(t, 1), look: [lerp(0, 16, up), lerp(22, -4, up)] }, life(t, 1),
-          { head: [0, lerp(16, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 230, take), lerp(150, -380, Math.sin(take * Math.PI)) * (1 - take) + 120 * take], hand: take > .5 ? 'fist' : 'open' }, R: { d: [-60, 300], hand: 'open' } } : { L: { d: [210, 120], hand: 'fist' }, R: { d: tk > 0 ? [-120 + 40 * Math.sin(t * 6), -120] : [-170, -60], hand: 'open', front: 1 } } });
+          { head: [0, lerp(16, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 230, take), lerp(150, -380, Math.sin(take * Math.PI)) * (1 - take) + 120 * take], hand: take > .5 ? 'fist' : 'open' }, R: { d: [-60, 300], hand: 'open' } } : { L: { d: [lerp(210, 260, E.out(u01(t, tw(2, 'pues') - .2, tw(2, 'pues') + .3))), lerp(120, -330, E.out(u01(t, tw(2, 'pues') - .2, tw(2, 'pues') + .3)))], hand: 'fist' }, R: { d: tk > 0 ? [-120 + 40 * Math.sin(t * 6), -120] : [-170, -60], hand: 'open', front: 1 } } });
         const sar = P({ who: 'sar', id: 's', foot: [-2.3, FY, -0.72], face: faceAt(t, [[0, 'k_rabia'], [tw(2, 'levanta') + .5, 'k_sorpresa'], [tw(2, 'pues'), 'k_sorpresa']]), blink: blink(t, 2), look: [-14, 6] }, life(t, 2),
           { lean: t > tq ? -5 : 0, pose: { L: { d: [lerp(-120, -10, take), lerp(-600, 470, take)], hand: take < .5 ? 'fist' : 'open' }, R: { d: t > tq ? [-200, -150] : [-120, 300], hand: 'open' } } });
         const ra = 1 - E.inOut(u01(t, T.t0, T.t0 + .9)); sar.skin = rageSkin(ra); sar.rage = ra;
@@ -475,7 +475,7 @@
   const prevOf = s => SH[SH.indexOf(s) - 1];
   // personajes y efectos de un instante: momento actual (+ el anterior si «carry») + el francotirador; recorte detrás del parapeto si la cámara está fuera
   // ninguna cara igual más de 2 s (usuario): tramos de cara por personaje y alternancia con otra APROBADA
-  const ALTF = { k_chulo: 'k_contento', k_contento: 'k_chulo', k_rabia: 'k_sorpresa', k_sorpresa: 'k_chulo' };
+  const ALTF = { k_chulo: 'k_contento', k_contento: 'k_chulo', k_rabia: 'k_rabia2' };   // (07-12) la rabia alterna con otra rabia, no con sorpresa
   let RUNS = null;
   function buildRuns() { RUNS = {}; const st = {};
     for (let i = 0; i < 700; i++) { const t = i / 10; let C; try { const s = shotAt(t); C = s.chars(t, s); } catch (e) { continue; }
@@ -516,8 +516,10 @@
     if (seeSn) { C.push(morphFace(P(sn, { face: snFace(sn, t) }), t)); sfx = sniperFx(t, cam, sn); }
     const sr = scopeR(t); return { C, fx: sfx + fx + (sr ? SCOPE(sr) : '') + black(u01(t, G.LINES[15].t1 + .3, G.LINES[15].t1 + .95)) + (t > T_.pam - .01 && t < T_.pam + .1 ? flash(.85 * (1 - u01(t, T_.pam, T_.pam + .1))) : '') + (t >= T_.hit && t < T_.hit + .12 ? flash(.8 * (1 - u01(t, T_.hit, T_.hit + .12))) : '') }; }
   function word(t) { for (const L of G.LINES) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
+  // subtítulos de la VOZ NUEVA (tiempo real del audio, no el de las escenas)
+  function wordN(t) { for (const L of (G.SUBLINES || G.LINES)) for (const w of L.w) if (t >= w[0] - .02 && t < w[1] + .12) return [w[2].replace(/[¿?¡!,.:…«»]/g, '').toUpperCase(), t - w[0]]; return null; }
   const wordSVG = (w, dt, top) => { const sc = 1 + .15 * Math.exp(-dt * 18), y = top ? 330 : 1330;
     return `<g font-family="Inter" font-weight="900" font-size="96" text-anchor="middle" transform="translate(540,${y}) scale(${sc.toFixed(3)}) translate(-540,${-y})">
     <text x="540" y="${y}" fill="#111" stroke="#111" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${w}</text><text x="540" y="${y}" fill="#ffffff">${w}</text></g>`; };
-  G.SC82 = { idle, varyFace, morphFace, facesAt, SH, build, shotAt, word, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
+  G.SC82 = { idle, varyFace, morphFace, facesAt, SH, build, shotAt, word, wordN, wordSVG, tw, hand, frameAt, camAt, T: T_, CAMOF: t => camAt(t) };
 })(window);

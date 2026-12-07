@@ -59,6 +59,7 @@ const MORPH = (() => {
   return { path: path2, roles };
 })();
 (function () { const prev = faceT; faceT = function (f, o, id) {
-  const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1, tk = (o && o.talk) || 0;
+  const nsub = k => (CARAS_CALCO[k].match(/M/g) || []).length;   // (07-12) solo se mezclan caras con las mismas piezas: si no, sale un ojo a medias (rabia→sorpresa con ojos saltones)
+  const mo = o && o.faceFrom && o.faceFrom !== f && CARAS_CALCO[o.faceFrom] && CARAS_CALCO[f] && o.faceU < 1 && nsub(o.faceFrom) === nsub(f), tk = (o && o.talk) || 0;
   if (CARAS_CALCO[f] && (mo || tk > .03)) { CARAS_CALCO.__m = MORPH.path(mo ? o.faceFrom : f, f, mo ? o.faceU : 1, tk); CARAS_CALCO.__mf = f; return prev('__m', o, id); }
   return prev(f, o, id); }; })();
