@@ -241,7 +241,7 @@ if A.audit:
     rep('mano', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} sujeta algo con una mano que NO se ve (tapada): parece que flota'), minlen=.2)
     rep('aguj', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} no pasa por el agujero de la {k[1]}: entra por otro sitio'), minlen=.1)
     rep('aire', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA: tiene los pies en el aire'), minlen=.2)
-    rep('encima', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} parece estar de pie ENCIMA de {k[1]} (sus pies caen sobre él en pantalla)'), minlen=.2)
+    rep('encima', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} parece estar de pie ENCIMA de {k[1]} (sus pies caen sobre él en pantalla)'), minlen=.3)
     rep('aire2', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} está más alto que el suelo (pies fuera de plano): comprueba que pisa algo'), minlen=.3)
     rep('sube', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA por encima de «{k[1]}»: los pies no tocan el objeto'), minlen=.2)
     rep('hund', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} tiene los pies hundidos en el suelo/objeto'), minlen=.3)

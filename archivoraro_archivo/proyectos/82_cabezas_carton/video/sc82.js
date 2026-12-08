@@ -59,14 +59,15 @@
   // está delante), entra por detrás de la cabeza (la parte de dentro no se ve) y sale por el agujero de la frente hacia el árbol.
   const HOLE_F = [600, 590], HOLE_B = [660, 590];
   function rodThrough(cam, hd, A, B, w, col = '#b9a07a') {
+    const HO = /data-hole="nuca"/.test(hd.svg) ? HOLE_B : HOLE_F;   // vista desde detrás: la varilla entra por el agujero de la NUCA (antes iba al de la frente y parecía meterse por otro sitio)
     const f = proj(cam, hd.foot), u = proj(cam, V.add(hd.foot, [0, 1, 0])), S = Math.hypot(u[0] - f[0], u[1] - f[1]) * HEADH / 1700, pv = hd.pivot;
     const Lc = p => [pv[0] + (p[0] - f[0]) / S, pv[1] + (p[1] - f[1]) / S], Wc = q => [f[0] + (q[0] - pv[0]) * S, f[1] + (q[1] - pv[1]) * S];
-    const cc = Lc(proj(cam, hd.center)), off = [HOLE_F[0] - cc[0], HOLE_F[1] - cc[1]], a = V2a(Lc(A), off), b = V2a(Lc(B), off);
+    const cc = Lc(proj(cam, hd.center)), off = [HO[0] - cc[0], HO[1] - cc[1]], a = V2a(Lc(A), off), b = V2a(Lc(B), off);
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], at = s => [a[0] + d[0] * s, a[1] + d[1] * s];
     const R = 392, ox = a[0] - 590, oy = a[1] - 775, pb = ox * d[0] + oy * d[1], disc = pb * pb - (ox * ox + oy * oy - R * R), s2 = disc > 0 ? -pb + Math.sqrt(disc) : 0;
-    const sH = (HOLE_F[0] - a[0]) * d[0] + (HOLE_F[1] - a[1]) * d[1], lw = w / S, hr = lw * 1.05; let o = '';
+    const sH = (HO[0] - a[0]) * d[0] + (HO[1] - a[1]) * d[1], lw = w / S, hr = lw * 1.05; let o = '';
     // agujero de la frente: boquete oscuro con bordes de cartón roto; la varilla entra por él (se estrecha al hundirse)
-    const hx = HOLE_F[0], hy = HOLE_F[1], rag = [...Array(9)].map((_, i) => { const q = i / 9 * 6.283, r = hr * (1.25 + .35 * Math.sin(i * 2.7)); return `${(hx + r * Math.cos(q)).toFixed(1)},${(hy + r * Math.sin(q)).toFixed(1)}`; }).join(' ');
+    const hx = HO[0], hy = HO[1], rag = [...Array(9)].map((_, i) => { const q = i / 9 * 6.283, r = hr * (1.25 + .35 * Math.sin(i * 2.7)); return `${(hx + r * Math.cos(q)).toFixed(1)},${(hy + r * Math.sin(q)).toFixed(1)}`; }).join(' ');
     o += `<circle cx="${hx}" cy="${hy}" r="${Math.max(hr, 30).toFixed(1)}" fill="#120c08"/>`;   // el agujero ya lo pinta la cabeza; aquí solo el fondo oscuro donde se hunde la varilla
     if (sH > 0) { const e = at(sH), m = at(Math.max(0, sH - 3 * lw));
       o += `<path d="M${a[0].toFixed(1)},${(a[1] + lw * .9).toFixed(1)} L${e[0].toFixed(1)},${(e[1] + lw * .35).toFixed(1)}" stroke="#000" stroke-width="${(lw * .8).toFixed(1)}" opacity=".18" stroke-linecap="round"/>`;   // sombra sobre la cara
@@ -117,6 +118,11 @@
   const HC_CRATE = [CRATE[0], CRATE[1] + (1430 - 775) / HU, CRATE[2]];          // centro de la cabeza puesta en la caja (con su palito de 300)
   const HSPOT = [-0.65, 0, -0.85];                                              // sitio por donde asoma la cabeza por encima del parapeto
   const sniperBase = (t, o = {}) => P({ who: 'fra', id: 'fr', foot: SNIP, face: 'k_chulo', look: [-22, 4], head: [-6, 0, 4 + 3 * N(t, 9)], legIK: CROUCH, blink: blink(t, 5), pose: { L: { d: [-420, -180], hand: 'fist' }, R: { d: [-120, -150], hand: 'fist' } } }, o);
+  // dos cajas apiladas que llegan EXACTAMENTE a la altura «top» (usuario: el soldado flotaba encima de una caja de 45 cm)
+  const crateSVG = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#8a6438" stroke="#1a1210" stroke-width="40"/><path d="M${x},${y + h / 3} H${x + w} M${x},${y + 2 * h / 3} H${x + w}" stroke="#5a3e20" stroke-width="30"/><path d="M${x + 60},${y + 60} L${x + w - 60},${y + h - 60} M${x + w - 60},${y + 60} L${x + 60},${y + h - 60}" stroke="#6a4a28" stroke-width="40"/>`;
+  const stack = (id, foot, top) => { const hu = (top - foot[1]) / .45 * 1000, n = Math.max(1, Math.round(hu / 950)), h = hu / n; let g = '';
+    for (let k = 0; k < n; k++) { const ins = k % 2 ? 0 : 50 * (n - 1 - k > 0 ? 1 : 0); g += crateSVG(ins + (k % 2) * 20, k * h, 1000 - 2 * ins, h); }
+    return { id, foot, H: .45 * 1.7, pivot: [500, hu], svg: `<g>${g}</g>` }; };
   const box = (id, foot, w = 1) => ({ id, foot, H: .45 * 1.7, pivot: [500, 1000], svg: `<g><rect x="0" y="0" width="1000" height="1000" fill="#8a6438" stroke="#1a1210" stroke-width="40"/><path d="M0,330 H1000 M0,660 H1000" stroke="#5a3e20" stroke-width="30"/><path d="M60,60 L940,940 M940,60 L60,940" stroke="#6a4a28" stroke-width="40"/><text x="500" y="560" font-family="serif" font-size="150" text-anchor="middle" fill="#2a1a10" opacity=".6">.303</text></g>` });
 
   let T_ = {};   // tiempos clave (se calculan en build con las palabras)
@@ -299,7 +305,7 @@
         const g = E.back(u01(t, ta - .05, ta + .3)), tk = talk(t, [[1, 'nos']]);
         const inn = E.inOut(u01(t, 7.45, 7.95)) - E.inOut(u01(t, 9.5, 10.1)), stp = (t > 7.45 && t < 7.95) || (t > 9.5 && t < 10.1);
         const sar = P({ who: 'sar', id: 's', foot: [x + .45 * inn, FY, -0.72 + .08 * inn], face: 'k_rabia', talk: tk, blink: blink(t, 2), look: [-12, 0] }, life(t, 2), wk || (stp ? walkF(t * 11, .55) : {}),
-          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -330, g), lerp(400, -480, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open' }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
+          { lean: (wk ? wk.lean : 0) - 5 * g + (tk > 0 ? 3 * Math.sin(t * 7) : 0), rot: wk ? wk.rot : 0, pose: { L: { d: [lerp(-60, -520, g), lerp(400, -480, g) + (tk > 0 ? 40 * Math.sin(t * 14) : 0)], hand: g > .5 ? 'fist' : 'open', front: g > .3 ? 1 : 0 }, R: { d: [-260 * g + (tk > 0 ? 60 * Math.sin(t * 5) : 0), lerp(470, -90, g)], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: TA, face: faceAt(t, [[0, 'k_contento'], [ta + .05, 'k_sorpresa'], [8.3, 'k_chulo']]), look: [g > .3 ? 14 : -4, g > .3 ? -6 : 14], blink: blink(t, 1) }, life(t, 1),
           { lean: g > .3 && t < 8.3 ? -6 : 0, pose: g < .3 ? { L: { d: [210, 120], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } : arms([-120, 150], [120, 150]) });
         const ra = E.inOut(u01(t, ta + .1, ta + .6)); sar.skin = rageSkin(ra); sar.rage = ra; if (tk > 0) sar.head = [(sar.head ? sar.head[0] : 0) + 4 * Math.sin(t * 47) * ra, sar.head ? sar.head[1] : 0, sar.head ? sar.head[2] : 0];
@@ -312,7 +318,7 @@
         const tit = P({ who: 'tit', id: 't', foot: TA, face: 'k_chulo', talk: tk, blink: up < .5 ? 0 : blink(t, 1), look: [lerp(0, 16, up), lerp(22, -4, up)] }, life(t, 1),
           { head: [0, lerp(16, 0, up), 0], pose: take < 1 ? { L: { d: [lerp(-120, 230, take), lerp(150, -380, Math.sin(take * Math.PI)) * (1 - take) + 120 * take], hand: take > .5 ? 'fist' : 'open' }, R: { d: [-60, 300], hand: 'open' } } : { L: { d: [lerp(210, 260, E.out(u01(t, tw(2, 'pues') - .2, tw(2, 'pues') + .3))), lerp(120, -330, E.out(u01(t, tw(2, 'pues') - .2, tw(2, 'pues') + .3)))], hand: 'fist' }, R: { d: tk > 0 ? [-120 + 40 * Math.sin(t * 6), -120] : [-170, -60], hand: 'open', front: 1 } } });
         const sar = P({ who: 'sar', id: 's', foot: [-2.3, FY, -0.72], face: faceAt(t, [[0, 'k_rabia'], [tw(2, 'levanta') + .5, 'k_sorpresa'], [tw(2, 'pues'), 'k_sorpresa']]), blink: blink(t, 2), look: [-14, 6] }, life(t, 2),
-          { lean: t > tq ? -5 : 0, pose: { L: { d: [lerp(-120, -10, take), lerp(-600, 470, take)], hand: take < .5 ? 'fist' : 'open' }, R: { d: t > tq ? [-200, -150] : [-120, 300], hand: 'open' } } });
+          { lean: t > tq ? -5 : 0, pose: { L: { d: [lerp(-520, -10, take), lerp(-480, 470, take)], hand: take < .5 ? 'fist' : 'open', front: take < .5 ? 1 : 0 }, R: { d: t > tq ? [-200, -150] : [-120, 300], hand: 'open' } } });
         const ra = 1 - E.inOut(u01(t, T.t0, T.t0 + .9)); sar.skin = rageSkin(ra); sar.rage = ra;
         const L = [sar, tit]; L.held = take < .5 ? [sar, 'L', [0, 0]] : [tit, 'L', [0, 0]]; return L; },
       fx: (t, T, cam, C) => { const [ch, side, off] = C.held; return rageFX(cam, C[0], t, C[0].rage || 0) + held(cam, ch, side, head({ id: 'h', face: 'k_chulo', stick: 300, cap: 0, bags: 0 }), 590, 1260, HEADH / 1.6, -8, off); } },
@@ -444,10 +450,10 @@
         const tit = P({ who: 'tit', id: 't', foot: L.titV, face: faceAt(t, [[0, 'k_chulo'], [tw(13, 'agujeros'), 'k_contento'], [to - .3, 'k_chulo'], [ta + .4, 'k_contento']]), look: [lerp(-10, 26, e), lerp(-10, -14, e)], head: [0, 0, -8 * e], lean: -4 * e, blink: e > .5 ? 0 : blink(t, 1) },
           { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'fist' } } });
         const sar = P({ who: 'sar', id: 's', foot: L.sarV, face: faceAt(t, [[0, 'k_rabia'], [to, 'k_sorpresa'], [60.6, 'k_chulo']]), blink: blink(t, 2), look: [-16, -10] }, life(t, 2), { pose: { L: { d: [-260, -120], hand: 'open' }, R: { d: [-40, 420], hand: 'open' } } });
-        const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, .3], face: faceAt(t, [[0, 'k_chulo'], [ta, 'k_sorpresa'], [60.6, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
+        const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, -0.38], face: faceAt(t, [[0, 'k_chulo'], [ta, 'k_sorpresa'], [60.6, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
         const cp = camAt(t).p, bk = Math.abs(cp[0] - L.vHC[0]) < 1.3 && cp[2] > L.vHC[2] + .3;   // desde detrás (POV) se ve la nuca con su agujero
         const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1, back: bk }), L.vHC, L.vLs);
-        return [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd]; },
+        return [sar, baj, stack('bx', [L.titV[0], .14, L.titV[2]], L.titV[1]), tit, hd]; },
       fx: (t, T, cam, C) => { const L = T_, ti = C[3], h = C[4], tm = tw(13, 'mete'), ta = tw(13, 'apunta'), r = E.out(u01(t, tm, tm + .8)), ext = E.inOut(u01(t, ta - .1, ta + .9));
         // sujeta el palo con la izquierda
         const sb = pt(cam, h, 590, 1130 + L.vLs - 250); grab(cam, ti, 'L', sb[0], sb[1], 1);
@@ -462,13 +468,13 @@
     // 64.3 · el sargento le pide el fusil al de las gafas, sube al escalón, apunta por la misma línea y dispara
     { n: 'fusil', at: () => 64.3,
       chars: (t, T) => { const L = T_, tp = tw(15, 'pide'), tf = tw(15, 'fusil'), give = E.inOut(u01(t, tp - .1, tp + .35)), st = E.inOut(u01(t, tp - .3, tp + .6)), aim = E.inOut(u01(t, tp + .3, L.fire - .25)), k = M.spring(t, L.fire, 1, 3, 7);
-        const sf = V.lerp(L.sarV, L.sarA, st), wk = st > 0 && st < 1 ? walkF(t * 10, .8) : null;
-        const sar = P({ who: 'sar', id: 's', foot: [sf[0], sf[1] + .12 * Math.sin(st * Math.PI), sf[2]], face: faceAt(t, [[0, 'k_chulo'], [tp - .1, 'k_rabia'], [tp + .5, 'k_chulo'], [L.fire + .15, 'k_contento']]), talk: t > tp - .15 && t < tp + .25 ? .5 + .4 * Math.sin(t * 20) : 0, blink: aim > .5 ? 0 : blink(t, 2), look: [lerp(-16, 22, aim), 0], head: [6 * aim, 0, 6 * aim], lean: 5 * aim - 4 * k, legIK: wk ? wk.legIK : undefined },
+        const hz = E.inOut(u01(st, 0, .72)), up = E.out(u01(st, .68, 1)), sf = [lerp(L.sarV[0], L.sarA[0], hz), lerp(FY, L.sarA[1], up), lerp(L.sarV[2], L.sarA[2], hz)], wk = st > 0 && st < .7 ? walkF(t * 10, .8) : null;   // anda hasta las cajas y luego sube (no flota)
+        const sar = P({ who: 'sar', id: 's', foot: [sf[0], sf[1] + .1 * Math.sin(u01(st, .68, 1) * Math.PI), sf[2]], face: faceAt(t, [[0, 'k_chulo'], [tp - .1, 'k_rabia'], [tp + .5, 'k_chulo'], [L.fire + .15, 'k_contento']]), talk: t > tp - .15 && t < tp + .25 ? .5 + .4 * Math.sin(t * 20) : 0, blink: aim > .5 ? 0 : blink(t, 2), look: [lerp(-16, 22, aim), 0], head: [6 * aim, 0, 6 * aim], lean: 5 * aim - 4 * k, legIK: wk ? wk.legIK : undefined },
           { pose: { L: { d: t < tp ? [-260, -120] : [-420, -60], hand: 'open' }, R: { d: [-40, 420], hand: 'open' } } });
         const tit = P({ who: 'tit', id: 't', foot: L.titV, face: faceAt(t, [[0, 'k_contento'], [L.fire, 'k_sorpresa'], [L.fire + 1.4, 'k_contento']]), look: [16, -4], blink: blink(t, 1) }, life(t, 1, .5), { pose: { L: { d: [-170, -60], hand: 'fist' }, R: { d: [-60, 300], hand: 'open' } } });
-        const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, .3], face: faceAt(t, [[0, 'k_chulo'], [tp, 'k_sorpresa'], [L.fire, 'k_sorpresa'], [L.fire + 1.0, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
+        const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, -0.38], face: faceAt(t, [[0, 'k_chulo'], [tp, 'k_sorpresa'], [L.fire, 'k_sorpresa'], [L.fire + 1.0, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
         const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1 }), L.vHC, L.vLs);
-        const C = [sar, baj, box('bx', [L.titV[0], .47, L.titV[2]]), tit, hd, box('bx2', [L.sarA[0], .47, L.sarA[2]])]; Object.assign(C, { give, aim, k }); return C; },
+        const C = [sar, baj, stack('bx', [L.titV[0], .14, L.titV[2]], L.titV[1]), tit, hd, stack('bx2', [L.sarA[0], .51, L.sarA[2]], L.sarA[1])]; Object.assign(C, { give, aim, k }); return C; },
       fx: (t, T, cam, C) => { const L = T_, s = C[0], b = C[1], ti = C[3], h = C[4]; let o = '';
         // la varilla sigue en la cabeza
         const c = L.vHC, A = proj(cam, V.add(c, V.mul(L.rodDir, -0.3))), B = proj(cam, V.add(c, V.mul(L.rodDir, .55))); if (V.len(V.sub(camAt(t).p, c)) > 2.2) rodThrough(cam, h, A, B, 7);

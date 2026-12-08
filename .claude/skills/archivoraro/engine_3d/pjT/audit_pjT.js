@@ -14,7 +14,8 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
   const q = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   const errs = []; q.on('pageerror', e => errs.push(e.message));
   await q.goto('file://' + path.join(D, `comp${N}.html`)); for (const f of SCRIPTS) await q.addScriptTag({ path: f });
-  const res = await q.evaluate(async ([N, STEP]) => {
+  const RT0 = +(process.env.AUD_T0 || 0), RT1 = +(process.env.AUD_T1 || 1e9), FAST = !!process.env.AUD_FAST;   // tramo y modo rápido (sin prueba de caras) para comprobar un arreglo
+  const res = await q.evaluate(async ([N, STEP, RT0, RT1]) => {
     const NS = window['SC' + N]; NS.build();
     const warp = window['warp' + N] || (t => t), TOT = window.TOTAL_NUEVO || window.TOTAL || (NS.T && NS.T.TOTAL) || 60;
     const W = 1080, H = 1920, A = W / H, near = .05, far = 900;
@@ -25,7 +26,7 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
         pr: [f / A, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0] }; }
     const L = document.getElementById('L'), box = el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(v => Math.round(v)); };
     const rows = [], faces = {};
-    for (let tn = 0; tn < TOT; tn += STEP) {
+    for (let tn = RT0; tn < Math.min(TOT, RT1); tn += STEP) {
       const t = warp(tn), c = (NS.CAMOF || NS.camAt)(t), cam = mkCam(c), row = { tn: +tn.toFixed(3), t: +t.toFixed(3), cam: [...c.p, ...c.l, c.fov || 40], ch: [], fx: [] };
       let r; try { r = NS.frameAt(t, cam); } catch (e) { row.err = String(e); rows.push(row); continue; }
       for (const ch of r.C || []) {
@@ -59,7 +60,7 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
       rows.push(row);
     }
     return { N, total: TOT, step: STEP, rows, faces };
-  }, [N, STEP]);
+  }, [N, STEP, RT0, RT1]);
   // ---- suelo: ¿pisa cada personaje lo que tiene debajo? (raycast en el decorado 3D) ----
   const PQ = path.join(D, 'page_q.html'), SCN = path.join(D, `scene${N}.js`);
   if (fs.existsSync(PQ) && fs.existsSync(SCN)) {
@@ -81,7 +82,7 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
       window.DRAW(cam, [ch], ''); const hd = document.querySelector('[fill="url(#zzH)"]'); const r = (hd || document.getElementById('L')).getBoundingClientRect();
       return [r.left, r.top, r.width, r.height]; }, [spec]); }
   fs.mkdirSync(path.join(path.dirname(OUT), 'audit_caras'), { recursive: true });
-  for (const k of keys) { const F = res.faces[k];
+  for (const k of (FAST ? [] : keys)) { const F = res.faces[k];
     const specs = [{ who: F.who, face: F.face, talk: 0 }, { who: F.who, face: F.face, talk: F.talk ? 1 : 0, from: F.from && k.includes('|de:') ? F.from : '' }];
     if (k.includes('|de:')) specs.push({ who: F.who, face: F.from, talk: 0 });
     const imgs = [];
