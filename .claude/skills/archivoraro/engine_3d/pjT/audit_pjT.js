@@ -44,13 +44,13 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
       window.DRAW(cam, r.C || [], r.fx || ''); const SP = (el, x, y) => { const m = el.getScreenCTM(), P = new DOMPoint(x, y).matrixTransform(m); return [Math.round(P.x), Math.round(P.y), Math.hypot(m.a, m.b)]; };
       const top = el => { let e = el; while (e.parentElement && e.parentElement !== L) e = e.parentElement; return [...L.children].indexOf(e); };
       const hands = [...L.querySelectorAll('[data-hand]')].map(e => { const b = box(e); return { e, x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, r: Math.max(8, (b[2] - b[0]) / 2) }; });
-      const handVis = h => { let n = 0, k = 0; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, x = h.x + Math.cos(a) * h.r * .6, y = h.y + Math.sin(a) * h.r * .6; if (x < 0 || y < 0 || x > W || y > H) continue; k++; const el = document.elementFromPoint(x, y); if (el && el.closest('[data-hand]') === h.e) n++; } return k ? n / k : 0; };
+      const handVis = (h, own) => { let n = 0, k = 0; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, x = h.x + Math.cos(a) * h.r * .6, y = h.y + Math.sin(a) * h.r * .6; if (x < 0 || y < 0 || x > W || y > H) continue; k++; const el = document.elementFromPoint(x, y); if (el && (el.closest('[data-hand]') === h.e || (own && own.contains(el)))) n++; } return k ? n / k : 0; };
       row.held = [...L.querySelectorAll('[data-held]')].map(e => { const a = e.querySelector('[data-anchor]'); if (!a) return null; const [x, y] = SP(a, +a.getAttribute('cx'), +a.getAttribute('cy'));
         let best = null; for (const h of hands) { const d = Math.hypot(h.x - x, h.y - y); if (!best || d < best.d) best = { d, h }; }
         // distancia de la mano más cercana al CONTORNO del objeto (0 si la mano lo toca): se puede coger por el borde, no solo por el ancla
         const bx = box(e), dB = h => Math.hypot(Math.max(bx[0] - h.x, 0, h.x - bx[2]), Math.max(bx[1] - h.y, 0, h.y - bx[3]));
         let bb2 = null; for (const h of hands) { const d = dB(h); if (!bb2 || d < bb2.d) bb2 = { d, h }; }
-        return [e.getAttribute('data-held'), x, y, best ? Math.round(best.d) : -1, best ? Math.round(best.h.r) : 0, best ? +handVis(best.h).toFixed(2) : 0, bb2 ? Math.round(bb2.d) : -1, bb2 ? Math.round(bb2.h.r) : 0, bb2 ? +handVis(bb2.h).toFixed(2) : 0]; }).filter(Boolean);
+        return [e.getAttribute('data-held'), x, y, best ? Math.round(best.d) : -1, best ? Math.round(best.h.r) : 0, best ? +handVis(best.h).toFixed(2) : 0, bb2 ? Math.round(bb2.d) : -1, bb2 ? Math.round(bb2.h.r) : 0, bb2 ? +handVis(bb2.h, e).toFixed(2) : 0]; }).filter(Boolean);
       row.holes = [...L.querySelectorAll('[data-hole]')].map(e => { const p = SP(e, 0, 0); return [e.getAttribute('data-hole'), p[0], p[1], Math.round(34 * p[2]), top(e)]; });
       row.rods = [...L.querySelectorAll('[data-rod]')].map(e => { const n = (e.getAttribute('d').match(/-?[\d.]+/g) || []).map(Number); if (n.length < 4) return null;
         return [e.getAttribute('data-rod'), ...SP(e, n[0], n[1]).slice(0, 2), ...SP(e, n[2], n[3]).slice(0, 2), top(e)]; }).filter(Boolean);
