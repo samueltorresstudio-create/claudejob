@@ -194,7 +194,7 @@ if A.audit:
     rep('tele', lambda a, b, k: err(a, b, 'BUGS', f'{k[0]} se teletransporta sin corte'))
     rep('pop', lambda a, b, k: err(a, b, 'BUGS', f'{k[0]} aparece/desaparece de golpe en mitad del plano'))
     # ---- LÓGICA física: objetos sujetos, varilla por el agujero, pies en el suelo (marcas data-held / data-rod / data-hole y raycast) ----
-    G2 = {'flota': [], 'mano': [], 'aguj': [], 'aire': [], 'aire2': [], 'hund': [], 'sub': [], 'sube': []}
+    G2 = {'flota': [], 'mano': [], 'aguj': [], 'aire': [], 'aire2': [], 'hund': [], 'sub': [], 'sube': [], 'encima': []}
     for r in R:
         t = r['tn']
         for h in r.get('held', []):
@@ -227,11 +227,21 @@ if A.audit:
                 elif gap > .06 and under: G2['sub'].append((t, c['who'], under[0]['who']))
                 elif gap > .06: G2['aire' if pies else 'aire2'].append((t, c['who']))
                 elif -.30 < gap < -.10: G2['hund'].append((t, c['who']))   # < -.30: el rayo dio en algo de encima (banco, saco), no es el suelo
+        # personaje que en pantalla parece estar de pie ENCIMA de otro (sus pies caen sobre la cabeza/cuerpo del que está delante)
+        cs = [c for c in r['ch'] if not c.get('prop') and c.get('bb') and c.get('hb') and vis(c['bb'])]
+        for PA in cs:
+            ax, ay = (PA['hb'][0] + PA['hb'][2]) / 2, PA['bb'][3]     # x de las piernas = centro de la cabeza (el bb incluye brazos y objetos)
+            if ay >= H - 4: continue
+            for PB in cs:
+                if PB is PA or PA['z'] > PB['z'] + 1.0: continue   # si está mucho más lejos queda tapado detrás; si no, en pantalla parece que lo pisa
+                x0, y0, x1, y1 = PB['bb']; hy0 = PB['hb'][1]
+                if x0 + .15 * (x1 - x0) < ax < x1 - .15 * (x1 - x0) and hy0 - .08 * (y1 - y0) < ay < (hy0 + y1) / 2: G2['encima'].append((t, PA['who'], PB['who']))
     G.update(G2)
     rep('flota', lambda a, b, k: err(a, b, 'LÓGICA', f'lo que sujeta {k[0]} está lejos de su mano: FLOTA sin que nadie lo sujete'), minlen=.1)
     rep('mano', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} sujeta algo con una mano que NO se ve (tapada): parece que flota'), minlen=.2)
     rep('aguj', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} no pasa por el agujero de la {k[1]}: entra por otro sitio'), minlen=.1)
     rep('aire', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA: tiene los pies en el aire'), minlen=.2)
+    rep('encima', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} parece estar de pie ENCIMA de {k[1]} (sus pies caen sobre él en pantalla)'), minlen=.2)
     rep('aire2', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} está más alto que el suelo (pies fuera de plano): comprueba que pisa algo'), minlen=.3)
     rep('sube', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA por encima de «{k[1]}»: los pies no tocan el objeto'), minlen=.2)
     rep('hund', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} tiene los pies hundidos en el suelo/objeto'), minlen=.3)
