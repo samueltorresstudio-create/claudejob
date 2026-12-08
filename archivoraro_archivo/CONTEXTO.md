@@ -205,3 +205,29 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Estándar de producción obligatorio en `references/estandar.md`.
   - Guion v3 (04-12-2026): traducción FIEL de la voz de la referencia, pedida por el usuario (la v2 propia queda descartada).
   - MP3 del usuario recibido (`video/voz80.mp3`, 83,2 s). `sc80.js` tiene 34 planos cortados en las pausas de la voz, copiados plano a plano de la referencia tras su queja («cada movimiento y escena igual»). Auditor a 0 BLOQUEA, sonido en `audio.py` y render en la nube (su app de Windows no tiene Remote Control). Si quiere renderizar en su PC: `video/RENDER_LOCAL.md` y `render_con_voz.bat`.
+
+## Diciembre de 2026 · 82 (cabezas de cartón) y COMPROBADOR · cómo seguir EXACTAMENTE igual
+**Lo que pidió el usuario (dic-2026) y no se puede olvidar:**
+- **Todo se guarda en GitHub a medida que se hace** (rama `claude/archivoraro-skill`, commit + push tras cada paso): va a cambiar de cuenta y quiere seguir trabajando EXACTAMENTE igual.
+- **Siempre en español**, también los mensajes cortos de estado. Nunca inglés.
+- **No cambiar planos ni cámara que ya vio sin preguntar** (en el 82 le cambié la cámara y se enfadó mucho). Se pregunta con foto antes/después.
+- **COMPROBADOR antes de cada entrega** (`SKILL.md` 4b): con un ERROR no se entrega. Lo pidió: «haz el comprobador con todo lo necesario… errores de cosas superpuestas o bugs, errores de lógica, luces».
+- **Tres archivos en cada entrega**: `_VER.mp4` (ligero, verlo en el móvil), `_SUBIR.mp4` (1080×1920 a ≈35 MB, para subir; el de 75 MB no se le abría ni para subirlo) y el completo.
+- Fallos «lógicos» que él ve enseguida y yo no veía: objeto que vuela sin mano que lo sujete, varilla que entra por otro agujero, personajes que flotan o que parecen estar de pie encima de otro. Ahora los detecta el comprobador si el dibujo lleva las marcas (`data-hand`, `data-held`+`data-anchor`, `data-rod`, `data-hole`, `window.__SCENE/__THREE`).
+
+**Estado del 82 · Cabezas de cartón (francotirador y titiritero, 1.ª Guerra Mundial):**
+- **ENTREGADO el 08-12-2026** con los fallos de lógica arreglados (mano del sargento visible al sujetar la cabeza, varilla por la nuca con la línea recta al francotirador, cajas apiladas hasta los pies, sargento que anda y sube a su caja, el de gafas ya no queda debajo del soldado).
+  - Archivos: `proyectos/82_cabezas_carton/video/82_cabezas_carton_CON_VOZ.mp4` (completo), `_CON_VOZ_VER.mp4` (ligero) y `82_cabezas_carton_SUBIR.mp4` (34 MB); 70,4 s.
+  - Informe del comprobador: `video/checks/informe82.txt`.
+  - Auditorías: `checks/audit82_aprobada.json` (la versión con la cámara que vio) y `checks/audit82_v2.json` (esta).
+- El comprobador aún marca fallos pequeños que ya estaban en lo que vio. Le pregunté y no los pidió:
+  - caras tapadas a 7–10 s y 27–29 s;
+  - fallos de 1 fotograma a 15,7, 66,3, 67,7 y 68,2 s;
+  - mano tapada un instante a 25,7 y 52,4 s.
+- Pendiente: si da el 82 por bueno, guardar `checks/audit82_v2.json` como `audit82_aprobada.json`.
+- **Para volver a renderizar o tocar el 82 en una cuenta nueva:** `bash archivoraro_archivo/proyectos/82_cabezas_carton/video/preparar_3d.sh <scratchpad>/3d`.
+  - Instala three 0.170, copia los archivos y regenera `glb82.js` desde `blender/trinchera82.glb`; da el mismo fotograma bit a bit.
+  - Render: `FR82=<frames> FORCE=1 TMPDIR=/dev/shm/tmp node render82.js full 4 <w> [f0 f1]` (4 procesos, w = 0..3).
+  - Montaje con `audio82.wav` (ffmpeg, crf 18).
+  - Los fotogramas 451 y 1892 salen rotos por el propio cálculo de cámara: se copian del anterior (`cp f_00450.jpg f_00451.jpg; cp f_01891.jpg f_01892.jpg`).
+  - Los fotogramas NO van en `/dev/shm` (se borra al reiniciar): van al scratchpad.

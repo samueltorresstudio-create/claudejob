@@ -9,3 +9,4 @@ Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y Yo
 - Rama de trabajo: `claude/archivoraro-skill`. Guarda allí todo lo que aprendas (commit y push).
 - Bocetos o fotos antes de hacer vídeo; revisión fotograma a fotograma antes de entregar; datos reales comprobados en la web.
 - **Antes de entregar cualquier vídeo: COMPROBADOR** (`.claude/skills/archivoraro/scripts/comprobador.py`, ver SKILL.md 4b). Con un ERROR no se entrega. No cambiar planos que el usuario ya vio sin preguntar. Entregar siempre también la versión ligera `_VER.mp4`.
+- **Guarda TODO en GitHub a medida que lo hagas** (commit + push en `claude/archivoraro-skill` tras cada paso, también scripts de apoyo y el estado en `archivoraro_archivo/CONTEXTO.md`): el usuario cambiará de cuenta y quiere seguir EXACTAMENTE igual. Nada importante solo en el scratchpad.
