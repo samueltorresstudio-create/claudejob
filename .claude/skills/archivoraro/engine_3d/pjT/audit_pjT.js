@@ -59,7 +59,7 @@ const SCRIPTS = [ex(`voice${N}_escenas.js`) || ex(`voice${N}.js`), ex(`warp${N}.
     if (k.includes('|de:')) specs.push({ who: F.who, face: F.from, talk: 0 });
     const imgs = [];
     for (const [i, s] of specs.entries()) { const r = await faceShot(s); const clip = { x: Math.max(0, r[0]), y: Math.max(0, r[1]), width: Math.min(1080, r[2]), height: Math.min(1920, r[3]) };
-      const fn = path.join(D, 'audit_caras', k.replace(/[|:]/g, '_') + `_${i}.png`); if (clip.width > 10 && clip.height > 10) await q.screenshot({ path: fn, clip }); imgs.push(fn); }
+      const fn = path.join(path.dirname(OUT), 'audit_caras', k.replace(/[|:]/g, '_') + `_${i}.png`); if (clip.width > 10 && clip.height > 10) await q.screenshot({ path: fn, clip }); imgs.push(fn); }
     shots.push({ k, imgs, ts: F.ts }); }
   res.faceShots = shots; res.pageErrors = errs;
   fs.writeFileSync(OUT, JSON.stringify(res)); console.log('ok', res.rows.length, 'instantes ·', keys.length, 'caras ·', errs.length, 'errores de página →', OUT);
