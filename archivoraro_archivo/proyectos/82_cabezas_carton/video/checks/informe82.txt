@@ -1,18 +1,13 @@
-COMPROBADOR · 82_cabezas_carton_CON_VOZ.mp4 · 70.46 s · 1080x1920 · 30 fps · 79 MB
-15 ERRORES · 12 AVISOS
+COMPROBADOR · 82_cabezas_carton_CON_VOZ.mp4 · 70.43 s · 1080x1920 · 30 fps · 79 MB · ligera: 82_cabezas_carton_CON_VOZ_VER.mp4
+10 ERRORES · 12 AVISOS
 
 ERRORES (no se entrega así):
     7.30–  7.80 s  [SUPERPUESTOS] la cara de sar queda tapada por otro personaje mientras habla
-    8.20–  9.10 s  [SUPERPUESTOS] la cara de sar queda tapada por un objeto mientras habla
-    9.20         s  [PLANOS] la cámara atraviesa a tit (sale transparente/fantasma)
-    9.30         s  [PLANOS] la cámara atraviesa a sar (sale transparente/fantasma)
-    9.50         s  [PLANOS] la cámara atraviesa a sar (sale transparente/fantasma)
-    9.50– 10.10 s  [SUPERPUESTOS] la cara de sar queda tapada por un objeto mientras habla
-   15.03         s  [IMAGEN] fotograma suelto roto (difiere 40 de sus vecinos)
+    8.20– 10.10 s  [SUPERPUESTOS] la cara de sar queda tapada por un objeto mientras habla
+    9.10–  9.70 s  [CÁMARA] la cámara es distinta de la versión APROBADA: no se entrega sin preguntar al usuario
+    9.90– 10.10 s  [CÁMARA] la cámara es distinta de la versión APROBADA: no se entrega sin preguntar al usuario
    15.70         s  [BUGS] hh aparece/desaparece de golpe en mitad del plano
    27.40– 29.60 s  [SUPERPUESTOS] la cara de baj queda tapada por otro personaje mientras habla
-   31.50         s  [IMAGEN] fotograma suelto roto (difiere 63 de sus vecinos)
-   63.07         s  [IMAGEN] fotograma suelto roto (difiere 39 de sus vecinos)
    66.20– 66.30 s  [SUPERPUESTOS] baj+sar: uno metido dentro del otro
    66.30– 66.50 s  [SUPERPUESTOS] la cara de sar queda tapada por otro personaje mientras habla
    67.70         s  [BUGS] fr aparece/desaparece de golpe en mitad del plano
@@ -21,7 +16,7 @@ ERRORES (no se entrega así):
 AVISOS (míralos uno a uno):
     3.80–  4.20 s  [SUPERPUESTOS] la cara de fra queda medio tapada
     6.40–  7.20 s  [SUPERPUESTOS] la cara de sar queda medio tapada
-    8.20–  9.20 s  [PLANOS] cara de tit cortada por el lado
+    8.20–  9.10 s  [PLANOS] cara de tit cortada por el lado
    10.20– 10.50 s  [SUPERPUESTOS] la cara de sar queda medio tapada
    12.60– 15.00 s  [PLANOS] cara de sar cortada por el lado
    19.40– 19.70 s  [PLANOS] cara de sar cortada por el lado

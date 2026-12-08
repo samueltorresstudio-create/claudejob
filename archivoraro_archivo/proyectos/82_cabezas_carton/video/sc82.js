@@ -238,7 +238,9 @@
     const side = x => CUTS.some(c => (t < c) !== (x < c)) ? t : x;   // cortes secos: no se suaviza a través del corte
     for (const [o, w] of SMW) { const cp = camBase(Math.max(0, side(t + o * (exact ? 0 : 1)))), c = camBase(Math.max(0, side(t + o * ks))), d = V.sub(c.l, c.p), dl = V.len(d) || 1; P0 = V.add(P0, V.mul(cp.p, w)); D0 = V.add(D0, V.mul(d, w / dl)); F += cp.fov * w; W += w; }
     const p = V.mul(P0, 1 / W), dn = V.mul(D0, 1 / (V.len(D0) || 1)); return { p, l: V.add(p, V.mul(dn, dist)), fov: F / W }; }
-  function camAt(t) { let c = camSmooth(t);
+  // corte seco 9,36→9,90 (escena): el recorrido es el mismo, pero se salta el tramo en que la cámara atravesaba al sargento y al titiritero
+  const camT = t => t >= 9.36 && t < 10.75 ? 9.90 + (t - 9.36) * (10.75 - 9.90) / (10.75 - 9.36) : t;
+  function camAt(t) { let c = camSmooth(camT(t));
     c = { p: c.p.slice(), l: c.l.slice(), fov: c.fov };
     // pulso de mano (no en la mira ni en la bala)
     if (c.fov > 8) { const d = V.len(V.sub(c.l, c.p)), a = .004 * d; c.l = [c.l[0] + N(t * .5, 11) * a, c.l[1] + N(t * .4, 12) * a, c.l[2] + N(t * .45, 13) * a]; }
