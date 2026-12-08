@@ -47,7 +47,7 @@
   function hand(ch, side) { const d = (ch.pose && ch.pose[side] && ch.pose[side].d) || [-10, 470], C = cuerpo(CAST82[ch.who].tipo, {}), k = Math.min(1, C.sy * 1.15), o = probe(ch.who, side);
     return [o[0] + (side === 'L' ? -d[0] : d[0]), o[1] + (d[1] > 0 ? d[1] * k : d[1])]; }
   function held(cam, ch, side, svg, ax, ay, sc = HEADH / 1.6, rot = 0, off = [0, 0]) { const h = hand(ch, side), [x, y, S] = pt(cam, ch, h[0] + off[0], h[1] + off[1]);
-    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(S * sc * (ch.H || 1.6) / 1.6).toFixed(4)}) translate(${-ax},${-ay})">${svg}</g>`; }
+    return `<g data-held="${ch.who}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(S * sc * (ch.H || 1.6) / 1.6).toFixed(4)}) translate(${-ax},${-ay})">${svg}<circle data-anchor="1" cx="${ax}" cy="${ay}" r="0"/></g>`; }
   // objeto del mundo en pantalla: centro de la cabeza de cartón (centro + palo de longitud Ls por debajo)
   const headObj = (svg, c, Ls, o = {}) => P({ svg, id: o.id || 'hh', foot: [c[0], c[1] - (1130 + Ls - 775) / HU, c[2]], pivot: [590, 1130 + Ls], H: HEADH, center: c }, o);
   function burst(x, y, r, n = 14) { let p = ''; for (let i = 0; i < n; i++) { const a = i / n * 6.283, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1); }
@@ -72,6 +72,7 @@
       o += `<path d="M${a[0].toFixed(1)},${(a[1] + lw * .9).toFixed(1)} L${e[0].toFixed(1)},${(e[1] + lw * .35).toFixed(1)}" stroke="#000" stroke-width="${(lw * .8).toFixed(1)}" opacity=".18" stroke-linecap="round"/>`;   // sombra sobre la cara
       o += stickLine(a, m, lw, col) + `<path d="M${m[0].toFixed(1)},${m[1].toFixed(1)} L${e[0].toFixed(1)},${e[1].toFixed(1)}" stroke="${col}" stroke-width="${(lw * .8).toFixed(1)}" stroke-linecap="butt"/>`; }
     if (s2 < len) o += stickLine(at(Math.max(s2, 0)), b, lw, col);                       // reaparece por detrás de la nuca
+    o += `<path data-rod="varilla" d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)}" stroke="none" fill="none"/>`;   // marca para el comprobador (no se ve)
     hd.svg = hd.svg + o; return { A: Wc(a), B: Wc(b) }; }
   // enfado: piel morada (mezcla) + venita en cruz que late + vapor por los lados de la cabeza
   const SK0 = ['#fdf4d8', '#f5e4bc', '#ecd0b0', '#d8b49c'], SK1 = ['#b884e6', '#a26cd6', '#8c54c2', '#6c3aa0'];

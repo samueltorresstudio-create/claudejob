@@ -134,6 +134,11 @@ imagen (fotogramas sueltos, cámara dentro de algo, negro, congelado) · luces (
 planos (cámara que atraviesa personajes, cabezas/cascos cortados, planos vacíos, cámara quieta > 3 s) · superpuestos (personajes uno dentro de otro,
 cara del que habla tapada) · bugs (errores, teletransportes, cosas que aparecen de golpe) · lógica (personaje repetido, habla alguien que no se ve,
 salto de eje) · caras (rotas al hablar o en la transición; `hoja_caras.jpg`) · cámara cambiada respecto a la versión aprobada · sonido · versión ligera `_VER.mp4`.
+- **Errores de lógica física** (los tres que el usuario vio en el 82 y el programa no veía: cabeza que vuela sin nadie que la sujete, varilla que entra por otro agujero, personajes que flotan). Para que el comprobador los vea, **marca el dibujo** (marcas invisibles, no cambian la imagen):
+  - cada mano dibujada: `<g data-hand="1">` (ya lo hacen `pjt.js` y `acting.js`);
+  - objeto sujeto: `<g data-held="quién">…<circle data-anchor="1" cx cy r="0"/></g>` (ancla = punto por donde se coge) → avisa si la mano no toca el objeto o está tapada;
+  - varilla/cable/flecha que atraviesa algo: `<path data-rod="nombre" d="M ax,ay L bx,by" stroke="none" fill="none"/>` en el mismo grupo que el agujero; agujero: `<g data-hole="nombre" transform="translate(cx,cy)">` (radio 34) → avisa si la línea no pasa por el agujero;
+  - en `scene<N>.js`: `window.__SCENE = scene; window.__THREE = THREE` → raycast de los pies contra el decorado (pies en el aire, hundidos, flotando sobre una caja/objeto 2D).
 - **Con un ERROR no se entrega.** Cada AVISO se mira en `hoja_fallos.jpg` y se decide.
 - Guarda el `audit` de cada versión entregada (`<proyecto>/checks/`): la siguiente se compara con `--aprobada` y **todo cambio de cámara que el usuario no pidió se le pregunta antes** con foto antes/después.
 - Después sigue haciendo la revisión a mano (`revision_final.py`): el programa no sabe si lo que dice la voz se ve, ni si la historia tiene lógica.

@@ -66,7 +66,7 @@ function pjT(o) {
   const AA = o.armA || {};
   const [armL, handL] = moveArm(o.armL || 'M305,1260 C250,1400 215,1600 205,1760', o.handL || [205, 1770], AA.L);
   const [armR, handR] = moveArm(o.armR || 'M888,1270 C930,1420 965,1600 985,1745', o.handR || [985, 1755], AA.R);
-  const hand = ([x, y]) => o.gloves ? `<circle cx="${x}" cy="${y}" r="46" fill="${o.gloves}" stroke="${TK}" stroke-width="12"/><path d="M${x - 26},${y - 14} A30,30 0 0 1 ${x + 6},${y - 30}" stroke="#fff" stroke-width="8" fill="none" opacity=".8" stroke-linecap="round"/><path d="M${x - 20},${y + 30} L${x + 20},${y + 30}" stroke="#b8b2a8" stroke-width="6"/>` : `<circle cx="${x}" cy="${y}" r="44" fill="#261717"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".45" filter="url(#${id}S1)"/>`;
+  const hand = ([x, y]) => '<g data-hand="1">' + (o.gloves ? `<circle cx="${x}" cy="${y}" r="46" fill="${o.gloves}" stroke="${TK}" stroke-width="12"/><path d="M${x - 26},${y - 14} A30,30 0 0 1 ${x + 6},${y - 30}" stroke="#fff" stroke-width="8" fill="none" opacity=".8" stroke-linecap="round"/><path d="M${x - 20},${y + 30} L${x + 20},${y + 30}" stroke="#b8b2a8" stroke-width="6"/>` : `<circle cx="${x}" cy="${y}" r="44" fill="#261717"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".45" filter="url(#${id}S1)"/>`) + '</g>';
   let armsFront = '';
   if (o.arms && window.ACT) { const sL = ACT.shoulder(o.armL, [305, 1260]), sR = ACT.shoulder(o.armR, [888, 1270]), dflt = (sh, sd) => ({ h: [sh[0] + sd * 10, sh[1] + 470], hand: 'fist', out: 'out' });
     const A = { L: o.arms.L || dflt(sL, -1), R: o.arms.R || dflt(sR, 1) }, ao = { armW: o.armW, gloves: o.gloves, sleeve: o.sleeve };

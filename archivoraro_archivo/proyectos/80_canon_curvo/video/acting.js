@@ -30,7 +30,7 @@ window.ACT = (() => {
     else if (kind === 'thumb') s += `<g transform="rotate(${-a - 90})">${fing(0, 0)}<path d="M0,0 L0,${-80 * sc}" stroke="${col}" stroke-width="${22 * sc}" stroke-linecap="round"/></g>`;
     else if (kind === 'open') s += [-50, -18, 14, 46].map(g => fing(g, 62, 16)).join('');
     const ring = glove ? `stroke="${TK}" stroke-width="12"` : '';
-    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(1)})">${s}<circle r="${r}" fill="${col}" ${ring}/>${glove ? `<path d="M-26,-14 A30,30 0 0 1 6,-30" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>` : ''}</g>`;
+    return `<g data-hand="1" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${a.toFixed(1)})">${s}<circle r="${r}" fill="${col}" ${ring}/>${glove ? `<path d="M-26,-14 A30,30 0 0 1 6,-30" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>` : ''}</g>`;
   }
   // ---------- objetos en la mano (se dibujan delante, orientados con el antebrazo) ----------
   const PROP = {

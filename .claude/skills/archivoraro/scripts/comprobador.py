@@ -18,7 +18,8 @@ Qué mira (ERROR = no se entrega; AVISO = míralo y decide):
   SUPERPUESTOS  personajes metidos uno dentro de otro · cara del que habla tapada por otro o por un objeto
   BUGS     errores de página · NaN · personajes que se teletransportan · que aparecen/desaparecen sin corte
   LÓGICA   el mismo personaje dos veces · habla alguien que no se ve · salto de eje (izquierda/derecha
-           cambiada entre planos)
+           cambiada entre planos) · objetos que flotan sin que nadie los sujete o con la mano tapada ·
+           varilla/línea que no pasa por su agujero · personajes flotando o hundidos (raycast al decorado 3D)
   CARAS    cara que se rompe al hablar · transición entre caras rota
   CÁMARA   cambios respecto a la versión aprobada
   ENTREGA  duración, resolución, fps, sonido (sin audio, saturado, muy bajo), peso → versión ligera _VER.mp4
@@ -192,6 +193,50 @@ if A.audit:
     rep('off', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} habla y no se le ve (¿a propósito?)'), minlen=.7)
     rep('tele', lambda a, b, k: err(a, b, 'BUGS', f'{k[0]} se teletransporta sin corte'))
     rep('pop', lambda a, b, k: err(a, b, 'BUGS', f'{k[0]} aparece/desaparece de golpe en mitad del plano'))
+    # ---- LÓGICA física: objetos sujetos, varilla por el agujero, pies en el suelo (marcas data-held / data-rod / data-hole y raycast) ----
+    G2 = {'flota': [], 'mano': [], 'aguj': [], 'aire': [], 'aire2': [], 'hund': [], 'sub': [], 'sube': []}
+    for r in R:
+        t = r['tn']
+        for h in r.get('held', []):
+            who, x, y, dd, hr, hv = (h + [0, 0, 0, 0])[:6]
+            if not (0 <= x <= W and 0 <= y <= H): continue
+            if len(h) >= 9 and h[6] >= 0:   # auditoría nueva: mano contra el contorno del objeto
+                db, hr2, hv2 = h[6:9]
+                if db > max(1.0 * hr2, 12): G2['flota'].append((t, who))
+                elif hv2 < .3: G2['mano'].append((t, who))
+                continue
+            if dd < 0 or dd > max(2.2 * hr, 25): G2['flota'].append((t, who))
+            elif hv < .3: G2['mano'].append((t, who))
+        for rod in r.get('rods', []):
+            name, ax, ay, bx, by, grp = rod
+            L2 = math.hypot(bx - ax, by - ay) or 1
+            for hn, hx, hy, hrr, hg in r.get('holes', []):
+                if hg != grp or not (0 <= hx <= W and 0 <= hy <= H): continue
+                dist = abs((bx - ax) * (ay - hy) - (ax - hx) * (by - ay)) / L2
+                if dist > max(1.3 * hrr, 6): G2['aguj'].append((t, name, hn))
+        if D.get('ground'):
+            props = [c for c in r['ch'] if c.get('prop') and c.get('f')]
+            for c in r['ch']:
+                if c.get('prop') or c.get('gy') is None or not vis(c.get('bb')) or frac(c['bb']) < .3: continue
+                gap = c['f'][1] - c['gy']
+                under = [p for p in props if math.dist([p['f'][0], p['f'][2]], [c['f'][0], c['f'][2]]) < .4 and p['f'][1] < c['f'][1] + .05]
+                bb = c['bb']; hgt = bb[3] - bb[1]; pies = bb[3] < H - 4   # pies dentro del encuadre
+                if gap > .06 and under:
+                    pb = under[0].get('bb')
+                    # en pantalla: los pies quedan claramente por encima de la cara de arriba del objeto que pisa
+                    if pies and pb and bb[3] < pb[1] - max(8, .03 * hgt): G2['sube'].append((t, c['who'], under[0]['who']))
+                    else: G2['sub'].append((t, c['who'], under[0]['who']))
+                elif gap > .06: G2['aire' if pies else 'aire2'].append((t, c['who']))
+                elif -.30 < gap < -.10: G2['hund'].append((t, c['who']))   # < -.30: el rayo dio en algo de encima (banco, saco), no es el suelo
+    G.update(G2)
+    rep('flota', lambda a, b, k: err(a, b, 'LÓGICA', f'lo que sujeta {k[0]} está lejos de su mano: FLOTA sin que nadie lo sujete'), minlen=.1)
+    rep('mano', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} sujeta algo con una mano que NO se ve (tapada): parece que flota'), minlen=.2)
+    rep('aguj', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} no pasa por el agujero de la {k[1]}: entra por otro sitio'), minlen=.1)
+    rep('aire', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA: tiene los pies en el aire'), minlen=.2)
+    rep('aire2', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} está más alto que el suelo (pies fuera de plano): comprueba que pisa algo'), minlen=.3)
+    rep('sube', lambda a, b, k: err(a, b, 'LÓGICA', f'{k[0]} FLOTA por encima de «{k[1]}»: los pies no tocan el objeto'), minlen=.2)
+    rep('hund', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} tiene los pies hundidos en el suelo/objeto'), minlen=.3)
+    rep('sub', lambda a, b, k: avi(a, b, 'LÓGICA', f'{k[0]} está por encima del suelo sobre «{k[1]}» (dibujo 2D): comprueba que lo pisa de verdad'), minlen=.3)
     # cámara quieta > 3 s
     still = []
     for i in range(len(R)):
