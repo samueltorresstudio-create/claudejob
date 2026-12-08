@@ -257,3 +257,8 @@ Como el fusil curvo (80), el barco pintado de cebra, la cárcel rosa o el queso.
 23. **Cada día menos hogueras** — Sun Bin, batalla de Maling (342 a. C.): el ejército de Qi enciende fogones para 100.000, luego 50.000, luego 20.000; el general enemigo Pang Juan se ríe («se les escapan los soldados»), los persigue con poca gente y cae en una emboscada en un desfiladero.
 24. **Orejas gigantes de hormigón** — espejos acústicos de Denge (Kent), finales de los 20 y principios de los 30: platos de hormigón enormes para OÍR los aviones antes de verlos, con un hombre o un micro en el foco. Funcionaban con aviones lentos; los rápidos y el radar los jubilaron (y la red de avisos fue la base del Chain Home). Sin cifra fiable de alcance.
 25. **Tirar papel de aluminio para esconderse** — «Window», RAF, julio de 1943: los bombarderos tiran tiras de aluminio y el radar alemán ve miles de «aviones» falsos. Lo tuvieron guardado más de un año por miedo a que los alemanes lo copiaran. OJO: la primera vez fue en el bombardeo de Hamburgo (tono muy oscuro: no centrar en eso).
+
+## REGLA DE ORO de la fórmula «parece ilógico pero funciona» (el usuario, 08-12-2026)
+Lo absurdo tiene que SER la solución: el detalle raro es justo lo que hace que funcione. Si se puede cambiar por algo normal (cavar con cuchara → cavar con pala) y la historia sigue igual, NO vale.
+También rechazó: anécdotas de logística que se explican y no se ven (radio, espías, relojes, béisbol) y giros que solo son «un efecto» (cerdos contra elefantes).
+Ya vistas por él en otros canales: fusiles que disparan solos con latas de agua (Galípoli) y árbol de metal de observación. Lista completa: `archivoraro_archivo/textos/ideas_2026-12-08_soldados_absurdos.txt`.
