@@ -32,3 +32,15 @@ Fuertes (truco con lógica real, se entiende en 1 s):
 Flojas según sus reglas (el enemigo se vuelve tonto o el giro no se sostiene):
 - 2 Sartenes (una sartén no para una bala: el usuario notará la mentira), 5 Altavoz, 8 Almohadas, 9 Silbato, 10 Cuchara (giro vago).
 - 4 Bandera blanca falsa: usarla para engañar es un crimen de guerra (perfidia); el giro choca. Mejor no.
+
+TANDA 2 (mía, 08-12-2026) · todas basadas en trucos que se usaron DE VERDAD (comprobar en la web antes del guion)
+1. Fusiles que disparan solos (Galípoli, 1915): Este soldado cuelga latas con agua goteando encima de los gatillos y se va. Razón: el agua llena otra lata que tira del gatillo; el enemigo oye disparos toda la noche mientras el ejército entero se escapa sin una baja.
+2. Pañuelo meado (Ypres, 1915): Este soldado se mea en un pañuelo y se lo pone en la cara. Razón: llega una nube de gas de cloro y el pañuelo empapado le deja respirar mientras los demás se asfixian.
+3. Tanque de goma (Ejército Fantasma, 1944): Este soldado levanta un tanque de 40 toneladas con una mano. Razón: es hinchable; desde el aire el enemigo ve un ejército entero donde no hay nadie y manda sus tropas al sitio equivocado.
+4. Árbol de metal (1.ª Guerra Mundial): Este soldado tala de noche el único árbol muerto de tierra de nadie. Razón: lo cambia por una copia de acero hueca idéntica y se mete dentro a espiar al enemigo a pocos metros.
+5. Cañones de madera (Guerra de Secesión): Este soldado pinta troncos de negro y los apunta al enemigo. Razón: desde lejos parecen cañones y el enemigo no se atreve a atacar un fuerte que está vacío.
+6. Sábana blanca (Finlandia, 1939): Este soldado va a la guerra envuelto en una sábana de cama. Razón: en la nieve es invisible y el enemigo, con uniforme oscuro, es un blanco perfecto.
+7. Haz de leña gigante (Cambrai, 1917): Este tanque lleva encima un fardo de ramas enorme, como un burro de carga. Razón: al llegar a una trinchera ancha lo suelta dentro y cruza por encima sin atascarse.
+8. Paloma en el bolsillo (Argonne, 1918): Este soldado va a la batalla con una paloma. Razón: sus propios cañones les están bombardeando por error, la radio no llega y la paloma lleva el mensaje que les salva.
+9. Barco cutre con sorpresa (barcos Q, 1915): Este capitán lleva un barco viejo, lento y desarmado justo donde cazan los submarinos. Razón: es un cebo; cuando el submarino sale a hundirlo, caen las paredes falsas y aparecen los cañones.
+10. Lluvia de papel de plata (Hamburgo, 1943): Este piloto tira miles de tiras de papel de aluminio desde el avión. Razón: en el radar enemigo cada tira parece un avión y no saben a cuál disparar.
