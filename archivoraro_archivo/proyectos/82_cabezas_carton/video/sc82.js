@@ -452,7 +452,7 @@
         const sar = P({ who: 'sar', id: 's', foot: L.sarV, face: faceAt(t, [[0, 'k_rabia'], [to, 'k_sorpresa'], [60.6, 'k_chulo']]), blink: blink(t, 2), look: [-16, -10] }, life(t, 2), { pose: { L: { d: [-260, -120], hand: 'open' }, R: { d: [-40, 420], hand: 'open' } } });
         const baj = P({ who: 'baj', id: 'b', foot: [-1.6, FY, -0.38], face: faceAt(t, [[0, 'k_chulo'], [ta, 'k_sorpresa'], [60.6, 'k_contento']]), blink: blink(t, 4), look: [-14, -6] }, life(t, 4), { pose: { L: { d: [-60, 260], hand: 'fist' }, R: { d: [-60, 260], hand: 'fist' } } });
         const cp = camAt(t).p, bk = Math.abs(cp[0] - L.vHC[0]) < 1.3 && cp[2] > L.vHC[2] + .3;   // desde detrás (POV) se ve la nuca con su agujero
-        const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1, back: bk }), L.vHC, L.vLs);
+        const hd = headObj(head({ id: 'h', face: 'k_chulo', holes: 1, stick: L.vLs, cap: 0, bags: 1, back: bk }), L.vHC, L.vLs, bk ? { pivot: [HOLE_B[0], 1130 + L.vLs] } : {});   // desde detrás: el agujero de la nuca justo en la línea de la varilla
         return [sar, baj, stack('bx', [L.titV[0], .14, L.titV[2]], L.titV[1]), tit, hd]; },
       fx: (t, T, cam, C) => { const L = T_, ti = C[3], h = C[4], tm = tw(13, 'mete'), ta = tw(13, 'apunta'), r = E.out(u01(t, tm, tm + .8)), ext = E.inOut(u01(t, ta - .1, ta + .9));
         // sujeta el palo con la izquierda
@@ -463,7 +463,7 @@
         const pov = V.len(V.sub(camAt(t).p, c)) < .5, RT = pov ? { A, B } : rodThrough(cam, h, A, B, Math.max(5, .018 * Sc)), sh = [RT.B[0] - B[0], RT.B[1] - B[1]];
         grab(cam, ti, 'R', RT.A[0], RT.A[1], u01(t, tm - .4, tm) * (1 - u01(t, tw(13, 'ojo') - .5, tw(13, 'ojo') - .1)));
         if (pov) return ''; let o = '';
-        if (ext > 0) { const F0 = proj(cam, V.add(c, V.mul(L.rodDir, .55 + 25 * ext))), F = [F0[0] + sh[0], F0[1] + sh[1]], B2 = RT.B; o += `<path d="M${B2[0].toFixed(1)},${B2[1].toFixed(1)} L${F[0].toFixed(1)},${F[1].toFixed(1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 22" stroke-linecap="round" opacity="${(1 - u01(t, 62.3, 62.9)).toFixed(2)}"/>`; }
+        if (ext > 0) { const F0 = proj(cam, V.add(c, V.mul(L.rodDir, .55 + 25 * ext))), F = F0 /* la línea acaba en la mira del francotirador */, B2 = RT.B; o += `<path d="M${B2[0].toFixed(1)},${B2[1].toFixed(1)} L${F[0].toFixed(1)},${F[1].toFixed(1)}" stroke="#fff3b0" stroke-width="9" stroke-dasharray="26 22" stroke-linecap="round" opacity="${(1 - u01(t, 62.3, 62.9)).toFixed(2)}"/>`; }
         return o; } },
     // 64.3 · el sargento le pide el fusil al de las gafas, sube al escalón, apunta por la misma línea y dispara
     { n: 'fusil', at: () => 64.3,
