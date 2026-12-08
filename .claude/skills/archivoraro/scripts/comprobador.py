@@ -221,11 +221,10 @@ if A.audit:
                 gap = c['f'][1] - c['gy']
                 under = [p for p in props if math.dist([p['f'][0], p['f'][2]], [c['f'][0], c['f'][2]]) < .4 and p['f'][1] < c['f'][1] + .05]
                 bb = c['bb']; hgt = bb[3] - bb[1]; pies = bb[3] < H - 4   # pies dentro del encuadre
-                if gap > .06 and under:
-                    pb = under[0].get('bb')
-                    # en pantalla: los pies quedan claramente por encima de la cara de arriba del objeto que pisa
-                    if pies and pb and bb[3] < pb[1] - max(8, .03 * hgt): G2['sube'].append((t, c['who'], under[0]['who']))
-                    else: G2['sub'].append((t, c['who'], under[0]['who']))
+                pb = under[0].get('bb') if under else None
+                # en pantalla: los pies quedan claramente por encima de la cara de arriba del objeto que pisa (aunque el 3D diga otra cosa)
+                if under and pies and pb and bb[3] < pb[1] - max(8, .03 * hgt): G2['sube'].append((t, c['who'], under[0]['who']))
+                elif gap > .06 and under: G2['sub'].append((t, c['who'], under[0]['who']))
                 elif gap > .06: G2['aire' if pies else 'aire2'].append((t, c['who']))
                 elif -.30 < gap < -.10: G2['hund'].append((t, c['who']))   # < -.30: el rayo dio en algo de encima (banco, saco), no es el suelo
     G.update(G2)
