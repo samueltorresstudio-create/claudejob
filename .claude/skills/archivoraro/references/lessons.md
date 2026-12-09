@@ -409,3 +409,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Se volvió a usar k_decidido y k_chulo2 y el usuario se enfadó** («te dije que las eliminaras»). Antes de elegir caras, mirar esta lista: SOLO k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza). Tampoco k_deadpan, k_abiertos, k_rabia2, k_sorpresa2. comp83.html avisa con «CARA PROHIBIDA» en consola.
 - **No cambiar el color de las caras**: ni `skin` ni `brow` por personaje (brow pinta los rasgos de la cara de calco: salían marrones/dorados). Piel y rasgos, los de siempre.
 - «Personajes nuevos» = MISMO estilo (pjT 2D), gente distinta: altura (H), complexión (tipo + medidas), ropa, casco y detalles (barba, pecas, gafas, monóculo). No inventar otro tipo de personaje (los muñecos 3D de char83.js se descartaron).
+
+## 83 · Tanque: planos y fluidez
+- No meter la cámara pegada a las cadenas/máquina: el usuario quiere ver el vehículo entero (planos medios y generales).
+- La fluidez es prioridad: cámaras suaves, movimiento continuo, nada que dé tirones.

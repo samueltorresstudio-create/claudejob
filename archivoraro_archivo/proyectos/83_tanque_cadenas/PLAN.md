@@ -60,3 +60,7 @@ Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimient
 - Minas reales: Teller 35 (plato de acero con borde, placa de presión con nervios, asa, tapones, remaches, óxido) medio enterradas en un anillo de tierra removida con terrones; en el campo, minas S con las tres puntas asomando.
 - Explosión nueva: fogonazo cortísimo, bola de fuego breve, columna de tierra oscura que sube y cae, anillo de polvo a ras de suelo, humo con volumen iluminado por arriba y cráter quemado que se queda.
 - Clip: three/clip83v4.sh (shots/shots_clip83v4.json).
+
+## Opinión del usuario sobre la prueba v5 (09-12-2026)
+- «Normalilla»: hay que mejorar sobre todo la FLUIDEZ.
+- En el vídeo final, NADA de tomas tan cerca (como la c3 a ras de las cadenas): que se vea más el tanque entero.
