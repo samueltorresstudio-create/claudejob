@@ -1,3 +1,27 @@
+83 · EL DOMADOR (tanque con cadenas) — guion v2 (09-12-2026)
+Rehecho: el usuario dijo que la v1 no era buena ni lo de la escoba. Cambios: problema desesperado y humano al principio (soldados arrastrándose
+con bayonetas), protagonista = el ingeniero, burla con el comandante, mote «el domador» (cadenas como látigos), remate con contraste
+«ellos toda la noche / el tanque lo cruza» y final con chiste del comandante.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+Datos reales (ver v1 abajo): Sherman Crab, 43 cadenas, motor del tanque, cuchillas para alambre. Inventado: ingeniero, diálogos, mote.
+
+PARA ELEVENLABS (v2):
+Este ingeniero ve a sus compañeros arrastrándose toda la noche por un campo de minas, buscándolas con la punta de una bayoneta… y decide atarle cadenas a un tanque.
+[angry] El comandante se lo arranca de las manos: «¿Cadenas? Si una mina revienta ahí abajo, nos quedamos sin tanque y sin ingeniero».
+Pero él ni levanta la vista. Solo dice: «No va a reventar debajo. Va a reventar delante».
+Y se pone más raro. Cuelga cuarenta y tres cadenas de un rodillo… le clava unas cuchillas para cortar alambre… y lo conecta al motor del tanque.
+Desde ese día, la tropa le llama «el domador».
+«Oye, domador, ¿y si la mina muerde?»
+Mientras, al otro lado, el enemigo duerme tranquilo: sabe que cada mina de ese campo cuesta horas… y hombres.
+Así que el domador arranca el motor, y el rodillo empieza a girar, con las cadenas restallando como látigos.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Los soldados dejan de reírse.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es igual, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El tanque cruza el campo entero, corta el alambre del final… y detrás, los mismos soldados caminan de pie.
+[deadpan] El comandante se quita el casco: «Domador… ¿tienes más cadenas?»
+
+---------------------------------------------------------------- v1 (descartada) ----------------------------------------------------------------
 83 · EL CANGREJO (tanque con cadenas) — guion v1 (09-12-2026)
 Fórmula del 80/82: acto absurdo + peligro, burla con chiste, frase misteriosa, «y se pone más raro» con detalles que se pagan al final,
 mote, punto de vista del enemigo, «Verás:» + comparación de casa (el bastón del ciego), remate. ≈ 225 palabras ≈ 60–70 s.
