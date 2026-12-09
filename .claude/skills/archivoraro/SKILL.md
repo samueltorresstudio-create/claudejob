@@ -11,6 +11,8 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 
 > **ESTÁNDAR DE PRODUCCIÓN: lee `references/estandar.md` (obligatorio). LISTÓN DE CALIDAD (01-12-2026): `references/copiar_referencia.md`.** Si el usuario pasa un vídeo para copiar, se copia TODO plano a plano (encuadre, cámara, decorado, objetos con su detalle, materiales, brillos, física de las animaciones); solo los personajes van con nuestro estilo. Y en todos los vídeos: nada básico, todo guapísimo.
 
+> **ANTES DE ENSEÑAR NADA: `references/autocritica.md`** (hoja de mi vídeo al lado de la referencia, punto por punto). El usuario no es el revisor.
+
 > **PRIMERO: `references/primera_vez.md`** (29-11-2026). El usuario quiere cada vídeo bien **a la primera**, sin tener que corregirme. Se usa el método v2 del 79 (`scripts/new_v2.sh`), y nada se enseña con `node auditar.js` por encima de 0 BLOQUEA ni sin la revisión a ojo escrita. Ese documento manda sobre lo que lo contradiga.
 
 ## Reglas de oro de un short entretenido (el usuario, 07-12-2026: «todo esto es muy importante»)
