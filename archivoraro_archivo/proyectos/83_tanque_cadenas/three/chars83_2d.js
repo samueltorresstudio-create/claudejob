@@ -1,0 +1,89 @@
+// chars83_2d.js — REPARTO DEL 83 con los PERSONAJES DE SIEMPRE (pjT: cabeza redonda blanca, cuerpo-prenda, caras de calco, contorno negro)
+// pero gente NUEVA: otros tamaños (complexión + altura), otra ropa, otros cascos y detalles. Se carga DESPUÉS de chars82.js (usa brodie, stahl, glasses2, mustache2, PAL82, ROPA).
+// El usuario (09-12-2026): «Usa los personajes de siempre pero distintos tamaños, vestimentas etc.»
+Object.assign(PAL82, {
+  MONO: ['#5e6040', '#4e5034', '#3e4028', '#24261a', '#7e8258', '#a4a880'],     // mono de tanquista, verde aceituna con grasa
+  KAKI3: ['#a8986a', '#948458', '#766842', '#463c24', '#cec08e', '#e6dcb4'],    // battledress más claro (soldado de reemplazo, nuevo)
+  KAKI4: ['#8c7c4e', '#786a40', '#5e5232', '#362e1c', '#b2a474', '#d6caa0'],
+  FELD: ['#6e7462', '#5c6250', '#4a4e40', '#2c2e26', '#949a86', '#c4c8b8'],     // gris campo alemán (verdoso, distinto del gris del 82)
+  NEGRO: ['#26262a', '#1c1c20', '#141418', '#0a0a0c', '#46464c', '#6a6a72'],
+});
+// ---------- ROPA nueva ----------
+// mono de tanquista: cremallera, dos bolsillos de pecho, cinturón de lona, manchas de grasa, parche de la división en el hombro
+ROPA.mono = (P, y0, y1) => { const c = PAL82.MONO, W = P.wt * .62, by = y0 + P.h * .6;
+  return `<path d="M${595 - 90},${y0 - 6} L595,${y0 + 60} L${595 + 90},${y0 - 6}" fill="${c[2]}" stroke="${TKc}" stroke-width="8"/>
+  <path d="M595,${y0 + 60} L595,${y1}" stroke="${TKc}" stroke-width="7"/><path d="M603,${y0 + 60} L603,${y1}" stroke="#b8b090" stroke-width="5" stroke-dasharray="10 9"/>
+  ${[-1, 1].map(sd => `<rect x="${595 + sd * W * .55 - 62}" y="${y0 + P.h * .18}" width="124" height="110" rx="8" fill="${c[1]}" stroke="${TKc}" stroke-width="8"/>`).join('')}
+  <rect x="150" y="${by}" width="900" height="56" fill="#b4a274" stroke="${TKc}" stroke-width="8"/><rect x="${595 - 34}" y="${by - 4}" width="68" height="64" rx="6" fill="#8a8a86" stroke="${TKc}" stroke-width="6"/>
+  ${[[470, .32, 46, 26], [700, .78, 60, 30], [540, .86, 34, 20], [760, .44, 28, 18]].map(([x, k, rx, ry]) => `<ellipse cx="${x}" cy="${y0 + P.h * k}" rx="${rx}" ry="${ry}" fill="#1a1810" opacity=".35"/>`).join('')}`; };
+// battledress británico (1944): blusa corta, 2 bolsillos de pecho con botón, cinturón de lona claro con cartucheras, correas en Y
+ROPA.bd = (P, y0, y1) => { const c = window.__ROPAC || PAL82.KAKI3, W = P.wt * .6, by = y0 + P.h * .62;
+  return `<path d="M${595 - 110},${y0 - 8} L595,${y0 + 64} L${595 + 110},${y0 - 8}" fill="${c[2]}" stroke="${TKc}" stroke-width="8"/>
+  ${[-1, 1].map(sd => `<rect x="${595 + sd * W * .58 - 64}" y="${y0 + P.h * .2}" width="128" height="112" rx="8" fill="${c[1]}" stroke="${TKc}" stroke-width="8"/><path d="M${595 + sd * W * .58 - 68},${y0 + P.h * .2} L${595 + sd * W * .58 + 68},${y0 + P.h * .2} L${595 + sd * W * .58 + 60},${y0 + P.h * .2 + 40} L${595 + sd * W * .58 - 60},${y0 + P.h * .2 + 40}Z" fill="${c[0]}" stroke="${TKc}" stroke-width="7"/><circle cx="${595 + sd * W * .58}" cy="${y0 + P.h * .2 + 24}" r="10" fill="#3a3020" stroke="${TKc}" stroke-width="4"/>`).join('')}
+  ${[-1, 1].map(sd => `<path d="M${595 + sd * W * 1.05},${y0 + 10} L${595 + sd * 120},${by}" stroke="#c8b888" stroke-width="34"/><path d="M${595 + sd * W * 1.05},${y0 + 10} L${595 + sd * 120},${by}" stroke="${TKc}" stroke-width="34" fill="none" opacity=".25" stroke-dasharray="2 40"/>`).join('')}
+  <rect x="150" y="${by}" width="900" height="62" fill="#c8b888" stroke="${TKc}" stroke-width="8"/>
+  ${[-1, 1].map(sd => `<rect x="${595 + sd * 190 - 70}" y="${by - 50}" width="140" height="120" rx="12" fill="#bcac7c" stroke="${TKc}" stroke-width="8"/>`).join('')}
+  <rect x="${595 - 36}" y="${by + 6}" width="72" height="50" rx="6" fill="#a89a6c" stroke="${TKc}" stroke-width="6"/>`; };
+// sargento: lo mismo + 3 galones blancos en la manga (lado de la cámara) y silbato colgado
+ROPA.bdSarg = (P, y0, y1) => ROPA.bd(P, y0, y1) + [0, 1, 2].map(k => `<path d="M${595 - P.wt * .96},${y0 + 190 + k * 44} L${595 - P.wt * .8},${y0 + 158 + k * 44} L${595 - P.wt * .64},${y0 + 190 + k * 44}" stroke="#f2ead2" stroke-width="18" fill="none" stroke-linejoin="round"/>`).join('')
+  + `<path d="M${595 + 60},${y0 + 60} Q${595 + 140},${y0 + 160} ${595 + 150},${y0 + 230}" stroke="#2a2a2a" stroke-width="7" fill="none"/><rect x="${595 + 128}" y="${y0 + 226}" width="46" height="26" rx="10" fill="#b8b8b4" stroke="${TKc}" stroke-width="5"/>`;
+// alemán: guerrera M43 gris campo, cuello oscuro, 4 bolsillos, cinturón negro, águila en el pecho
+ROPA.feld = (P, y0, y1) => { const c = PAL82.FELD, W = P.wt * .6, by = y0 + P.h * .64;
+  return `<path d="M${595 - 120},${y0 - 10} L595,${y0 + 70} L${595 + 120},${y0 - 10}" fill="#2e3628" stroke="${TKc}" stroke-width="8"/>
+  ${[[-1, .2], [1, .2], [-1, .76], [1, .76]].map(([sd, k]) => `<rect x="${595 + sd * W * .58 - 62}" y="${y0 + P.h * k - (k > .5 ? 60 : 0)}" width="124" height="${k > .5 ? 130 : 108}" rx="8" fill="${c[1]}" stroke="${TKc}" stroke-width="8"/>`).join('')}
+  ${[0, 1, 2, 3, 4].map(i => `<circle cx="595" cy="${y0 + 100 + i * 86}" r="13" fill="#b8bcb0" stroke="${TKc}" stroke-width="5"/>`).join('')}
+  <path d="M${595 + W * .58 - 50},${y0 + P.h * .14} l50,-14 l50,14 l-50,-4Z" fill="#c8c8b8" stroke="${TKc}" stroke-width="4"/>
+  <rect x="150" y="${by}" width="900" height="60" fill="#18181a" stroke="${TKc}" stroke-width="8"/><rect x="${595 - 40}" y="${by - 6}" width="80" height="72" rx="8" fill="#8a8e86" stroke="${TKc}" stroke-width="7"/>`; };
+// oficial alemán: guerrera con cuello verde, galones de hombro plateados, cruz al cuello
+ROPA.feldOf = (P, y0, y1) => ROPA.feld(P, y0, y1) + `<path d="M${595 - 26},${y0 + 40} l26,26 l26,-26 l-26,-26Z" fill="#1a1a1a" stroke="#c8c8c0" stroke-width="6"/>`
+  + [-1, 1].map(sd => `<rect x="${595 + sd * P.wt * .78 - 40}" y="${y0 + 6}" width="80" height="26" rx="10" fill="#c0c4c0" stroke="${TKc}" stroke-width="5"/>`).join('');
+// ---------- CASCOS / GORROS nuevos ----------
+// boina negra del Real Cuerpo de Tanques, caída hacia un lado, con insignia y las gafas de tanquista encima
+function boina(id) { return `<defs><radialGradient id="${id}Bo" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#4a4a52"/><stop offset=".5" stop-color="#26262c"/><stop offset="1" stop-color="#121216"/></radialGradient></defs>
+  <path d="M215,560 C170,420 330,300 600,300 C860,300 1040,360 1060,470 C1070,530 990,560 900,560 Z" fill="url(#${id}Bo)" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M230,548 C420,590 760,590 930,552" stroke="#3a3a40" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M230,548 C420,590 760,590 930,552" stroke="${TKc}" stroke-width="10" fill="none" opacity=".6"/>
+  <path d="M330,430 C420,360 520,340 620,338" stroke="#7a7a84" stroke-width="18" fill="none" stroke-linecap="round" opacity=".5"/>
+  <g transform="translate(330,470)"><ellipse rx="46" ry="54" fill="#d8b850" stroke="${TKc}" stroke-width="8"/><path d="M-22,-10 L22,-10 L14,24 L-14,24Z" fill="#a88a30"/></g>
+  <g transform="translate(0,-8)"><path d="M380,556 C450,540 520,540 590,556 C660,540 730,540 800,556" stroke="#4a3a26" stroke-width="18" fill="none"/>
+   ${[470, 710].map(x => `<ellipse cx="${x}" cy="532" rx="74" ry="52" fill="#5a4a32" stroke="${TKc}" stroke-width="10"/><ellipse cx="${x}" cy="532" rx="52" ry="34" fill="#9cc0c8" stroke="${TKc}" stroke-width="6"/><path d="M${x - 30},${516} L${x - 6},${510}" stroke="#eef8fa" stroke-width="9" stroke-linecap="round"/>`).join('')}</g>`; }
+// casco Brodie con RED de camuflaje y tiras de arpillera (1944) — el del 82 iba liso
+function brodieRed(id, c) { return brodie(id, c) + `<g opacity=".8">${[...Array(9)].map((_, i) => `<path d="M${300 + i * 72},${560 - Math.sin(i / 8 * Math.PI) * 230} L${330 + i * 66},590" stroke="#2e2a1a" stroke-width="6"/>`).join('')}
+  ${[...Array(7)].map((_, i) => `<path d="M${280 + i * 20},${540 - i * 34} C${470},${490 - i * 40} ${710},${490 - i * 40} ${900 - i * 20},${540 - i * 34}" stroke="#2e2a1a" stroke-width="6" fill="none"/>`).join('')}
+  ${[[380, 470, '#5a6a2a'], [640, 380, '#7a6a3a'], [820, 500, '#4e5e26'], [500, 420, '#8a7a4a']].map(([x, y, col]) => `<path d="M${x},${y} q30,-14 60,4 q-10,40 -30,64 q-24,-30 -30,-68Z" fill="${col}" stroke="${TKc}" stroke-width="6"/>`).join('')}</g>`; }
+// gorra de plato de oficial alemán, con visera negra y águila
+const gorraOf = (id) => `<path d="M200,470 C200,360 380,300 600,300 C820,300 1000,360 1000,470 C850,500 350,500 200,470Z" fill="#6e7462" stroke="${TKc}" stroke-width="16"/>
+  <path d="M260,470 C360,540 840,540 940,470 L930,540 C800,580 400,580 270,540Z" fill="#2e3628" stroke="${TKc}" stroke-width="14"/>
+  <path d="M360,545 C480,640 720,640 840,545 L820,600 C700,670 500,670 380,600Z" fill="#141414" stroke="${TKc}" stroke-width="12"/>
+  <path d="M540,400 l60,-22 l60,22 l-60,-8Z" fill="#d0d0c4" stroke="${TKc}" stroke-width="5"/><circle cx="600" cy="500" r="22" fill="#d0d0c4" stroke="${TKc}" stroke-width="5"/>`;
+// ---------- detalles de cara nuevos ----------
+const pecas = (f) => { const g = calcoGeom(f) || { L: [512, 848], R: [698, 848] }; return `<g transform="translate(${lookSh()},0)" fill="#b06a3a" opacity=".7">${[g.L, g.R].map(([x, y], s) => [...Array(7)].map((_, i) => `<circle cx="${x + (s ? 1 : -1) * (10 + (i * 23) % 70) - 20}" cy="${y + 70 + (i * 17) % 40}" r="9"/>`).join('')).join('')}</g>`; };
+const barba3 = (f) => `<g opacity=".32">${[...Array(140)].map((_, i) => { const a = (i * 2.399) % (Math.PI * .9) + Math.PI * .05, r = 230 + (i * 37) % 120; return `<circle cx="${(590 + Math.cos(a) * r * 1.1 + lookSh()).toFixed(0)}" cy="${(775 + Math.sin(a) * r).toFixed(0)}" r="7" fill="#3a2a22"/>`; }).join('')}</g>`;
+const monoculo = (f) => { const g = calcoGeom(f) || { R: [698, 848] }; const [x, y] = g.R; return `<g transform="translate(${lookSh()},0)"><circle cx="${x}" cy="${y}" r="70" fill="#e8f4f8" fill-opacity=".18" stroke="#c8b060" stroke-width="12"/><path d="M${x + 50},${y + 50} Q${x + 120},${y + 260} ${x + 60},${y + 420}" stroke="#c8b060" stroke-width="5" fill="none"/></g>`; };
+const tirita = () => `<g transform="translate(700,640) rotate(-25)"><rect x="-60" y="-20" width="120" height="40" rx="14" fill="#e8c8a0" stroke="${TKc}" stroke-width="6"/><path d="M-20,-12 L-20,12 M0,-12 L0,12 M20,-12 L20,12" stroke="#b89870" stroke-width="5"/></g>`;
+// ---------- objetos de mano nuevos ----------
+if (window.ACT && ACT.PROP) {
+  ACT.PROP.llave = s => `<g transform="scale(${s})"><rect x="-20" y="-150" width="40" height="230" rx="12" fill="#9a9a96" stroke="${TKc}" stroke-width="10"/><path d="M-60,-150 C-70,-230 70,-230 60,-150 L30,-150 L30,-190 L-30,-190 L-30,-150Z" fill="#9a9a96" stroke="${TKc}" stroke-width="10"/><path d="M-6,-130 L-6,60" stroke="#d8d8d4" stroke-width="8" opacity=".6"/></g>`;
+  ACT.PROP.prismaticos = s => `<g transform="scale(${s})">${[-46, 46].map(x => `<rect x="${x - 34}" y="-90" width="68" height="150" rx="20" fill="#2a2a28" stroke="${TKc}" stroke-width="10"/><circle cx="${x}" cy="-90" r="30" fill="#5a7a88" stroke="${TKc}" stroke-width="8"/>`).join('')}<rect x="-20" y="-40" width="40" height="40" fill="#1a1a18"/></g>`;
+}
+// ---------- REPARTO 83 ----------
+// H = altura en metros (el 82 usaba 1.6 para todos); medidas = retoques de complexión sobre el tipo base
+Object.assign(CAST82, {
+  // TANQUISTA (protagonista): flaco y desgarbado, mono de grasa, boina negra con gafas, pecas, tirita en la frente
+  tq: { tipo: 'flaco', ropa: 'mono', pal: 'MONO', H: 1.62, medidas: { wt: 185, h: 800 }, hat: id => `<g transform="translate(0,-30) rotate(-6,590,600)">${boina(id)}</g>`,
+    faceTop: (id, f) => pecas(f) + tirita(), brow: '#8a3a16', skin: ['#fdf2e2', '#f6e2c8', '#eccfae', '#d6b090'] },
+  // SARGENTO: un armario (fuerte y más alto), battledress oscuro con galones, casco con red, barba de tres días
+  sg: { tipo: 'fuerte', ropa: 'bdSarg', pal: 'KAKI4', H: 1.86, medidas: { wt: 420, wm: 340, h: 860 }, hat: id => `<g transform="translate(0,-80) scale(1.06) translate(-35,0)">${brodieRed(id, PAL82.KAKI4)}</g>`,
+    faceTop: (id, f) => barba3(f), brow: '#141010', skin: ['#f8e6cc', '#eed4b0', '#e0bf98', '#c8a07c'] },
+  // EL DE LA BAYONETA: altísimo y fino, el casco le baila (más grande y torcido), nuez y cara de susto
+  by: { tipo: 'flaco', ropa: 'bd', pal: 'KAKI3', H: 1.92, medidas: { wt: 150, wm: 150, wb: 140, h: 900, pierna: 900 }, hat: id => `<g transform="translate(0,-40) rotate(12,590,600) scale(1.12) translate(-60,-10)">${brodie(id, PAL82.KAKI3)}</g>`,
+    brow: '#5a3a1c' },
+  // SOLDADO GORDITO: bajo y redondo, el casco con red, mofletes
+  s1: { tipo: 'gordo', ropa: 'bd', pal: 'KAKI3', H: 1.5, hat: id => `<g transform="translate(0,-70)">${brodieRed(id, PAL82.KAKI3)}</g>`, brow: '#7a4a22' },
+  // SOLDADO BAJITO de gafas redondas: forma de pera, mochila
+  s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => glasses2(f, '#2a2018', 70), brow: '#2a1a12' },
+  // ALEMÁN del café: pera, casco Stahlhelm verdoso, rubio, muy tranquilo
+  al: { tipo: 'pera', ropa: 'feld', pal: 'FELD', H: 1.68, hat: id => stahl(id, PAL82.FELD), brow: '#6a4a22', skin: ['#fff2e6', '#f8e2d0', '#efd0b8', '#dab4a0'] },
+  // OFICIAL ALEMÁN: alto y estirado, gorra de plato, monóculo, bigotito
+  of: { tipo: 'normal', ropa: 'feldOf', pal: 'FELD', H: 1.82, medidas: { wt: 220, wm: 210, wb: 190, h: 820, pierna: 700 }, hat: id => `<g transform="translate(0,-40)">${gorraOf(id)}</g>`,
+    faceTop: (id, f) => monoculo(f) + mustache2(id, f), brow: '#2a1a10' },
+});

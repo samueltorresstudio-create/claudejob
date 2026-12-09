@@ -6,3 +6,4 @@ P=$(cd "$(dirname "$0")/.." && pwd)
 cp $P/three/*.js $W/
 for n in campo crab; do f=$P/blender/${n}83.glb; o=$W/glb83_$n.js; if [ ! -f $o ] || [ $f -nt $o ]; then printf 'export default "' > $o; base64 -w0 $f >> $o; printf '";\n' >> $o; fi; done
 printf 'export default ' > $W/crab83_info.js; cat $P/blender/crab83_info.json >> $W/crab83_info.js; printf ';\n' >> $W/crab83_info.js
+cp $P/three/*.html $W/ 2>/dev/null

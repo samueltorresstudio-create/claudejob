@@ -29,3 +29,13 @@ El usuario pidió «animado pero realista y personajes nuevos, no uses siempre l
 Reparto 3D propio del 83 en `three/char83.js` (makeChar/CAST83: tanquista, sargento, bayoneta, soldado1, soldado2, aleman, oficial),
 dentro del mundo realista (sol, sombras). En SHOT: `chars:[{who,pos:[x,z],ry,pose,poseT,face:{expr,look},o}]`.
 Bocetos: `bocetos/personajes/D1..D7` (planos en `three/shots/shots_d83.json`). Clip de movimiento: `bocetos/prueba_movimiento_VER.mp4`.
+
+## DECISIÓN (09-12-2026): personajes DE SIEMPRE (pjT 2D), gente nueva
+El usuario: «Usa los personajes de siempre pero distintos tamaños, vestimentas etc.» → los 3D de char83.js quedan DESCARTADOS (fueron idea mía).
+Reparto en `three/chars83_2d.js` (se carga tras chars82.js, vía `comp83.html`; render con `COMP=comp83.html node boc83c.js shots.json out`):
+- tq tanquista: flaco, mono verde con grasa, boina negra con gafas, pecas y tirita (1,62 m)
+- sg sargento: fuerte y enorme (1,86), battledress con galones y silbato, casco con red, barba de 3 días
+- by bayoneta: altísimo y fino (1,92), casco grande y torcido
+- s1 gordito con casco con red (1,50) · s2 bajito en pera con gafas (1,42)
+- al alemán del café: pera, Stahlhelm verdoso, rubio · of oficial alemán: alto, gorra de plato, monóculo y bigotito
+Objetos nuevos: ACT.PROP.llave, ACT.PROP.prismaticos. Bocetos en `bocetos/reparto_clasico/`.
