@@ -231,3 +231,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Montaje con `audio82.wav` (ffmpeg, crf 18).
   - Los fotogramas 451 y 1892 salen rotos por el propio cálculo de cámara: se copian del anterior (`cp f_00450.jpg f_00451.jpg; cp f_01891.jpg f_01892.jpg`).
   - Los fotogramas NO van en `/dev/shm` (se borra al reiniciar): van al scratchpad.
+
+## RESULTADOS (09-12-2026) — LA FÓRMULA QUE FUNCIONA
+- 80 · Fusil doblado: 300.000 visitas en 4 días.
+- 82 · Las cabezas de cartón («el titiritero»): 420.000 visitas en 14 horas. El mejor vídeo del canal hasta ahora.
+- Fórmula común: un soldado hace algo absurdo → se ríen de él (burla con chiste, mote) → punto de vista del enemigo → «Verás:» + explicación con comparación de casa → el truco funciona y el que se burlaba remata. Gancho en plena acción, sin fecha ni país. Trinchera/guerra, ESTILO 3D con soldados pjT.
+- Seguir con esta serie: siguiente idea de soldados con el patrón «latas» (artilugio casero visible + engaño lógico + final grande). Ver textos/ideas_2026-12-08_soldados_absurdos.txt (tanda 8).
