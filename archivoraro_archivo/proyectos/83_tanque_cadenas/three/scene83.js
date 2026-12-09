@@ -172,12 +172,12 @@ function sprite(){if(used>=POOL.length){const m=new THREE.SpriteMaterial({map:TX
 function P(map,x,y,z,sc,col,op,add=false,rot=0){const s=sprite();s.material.map=map;s.material.color.set(col);s.material.opacity=op;s.material.blending=add?THREE.AdditiveBlending:THREE.NormalBlending;s.material.rotation=rot;s.position.set(x,y,z);s.scale.set(sc,sc,1);}
 const xlight=new THREE.PointLight(0xffa040,0,40,1.6);scene.add(xlight);
 function explosion(x,z,age,k){const y=hgt(x,z);if(age<0||age>7)return 0;let L=0;
- if(age<.16){P(TX.flash,x,y+1.2,z,9*(1-age/.16)+3,'#ffffff',1,true);L=Math.max(L,1-age/.16);}
+ if(age<.12){P(TX.flash,x,y+1.0,z,5*(1-age/.12)+2,'#ffffff',.8,true);L=Math.max(L,1-age/.16);}
  for(let i=0;i<14;i++){const h=hash(k*91+i);const a=age-h*.08;if(a<0||a>.9)continue;const u=a/.9;const ang=h*6.28,rr=u*(1.2+h*1.6);
   P(TX.fire,x+Math.cos(ang)*rr,y+.5+u*(1.5+hash(i+k)*2.5),z+Math.sin(ang)*rr,1.5+u*3.5,'#ffffff',(1-u)*.95,true,h*6);}
  for(let i=0;i<34;i++){const h=hash(k*57+i),h2=hash(k*13+i*7);const a=age-h*.25;if(a<0)continue;const life=4+h2*3;if(a>life)continue;const u=a/life;
-  const vx=(h-.5)*3,vz=(h2-.5)*3;const up=(1-Math.exp(-a*1.6))*(4+h*7);const sc=1.2+a*(1.4+h2)+h*1.5;
-  const c=new THREE.Color('#5a4a3e').lerp(new THREE.Color('#b0a08a'),ss(.0,1,u));P(TX.puff,x+vx*(1-Math.exp(-a)),y+.5+up,z+vz*(1-Math.exp(-a))+a*.6,sc,c,Math.min(1,a*6)*(1-u)*.9,false,h*6);}
+  const vx=(h-.5)*3,vz=(h2-.5)*3;const up=(1-Math.exp(-a*1.4))*(3+h*5);const sc=Math.min(5.5,1.0+a*(1.0+h2)+h*1.2);
+  const c=new THREE.Color('#5a4a3e').lerp(new THREE.Color('#b0a08a'),ss(.0,1,u));P(TX.puff,x+vx*(1-Math.exp(-a)),y+.5+up,z+vz*(1-Math.exp(-a))+a*1.4,sc,c,Math.min(1,a*6)*(1-u)*(1-u)*.85,false,h*6);}
  for(let i=0;i<70;i++){const h=hash(k*17+i*3),h2=hash(k*29+i*5),h3=hash(k*37+i);const a=age-h3*.05;if(a<0||a>2.6)continue;
   const sp=5+h*11,ang=h2*6.28,el=.9+h3*.6;const vx=Math.cos(ang)*Math.cos(el)*sp*.5,vz=Math.sin(ang)*Math.cos(el)*sp*.5,vy=Math.sin(el)*sp;
   let yy=y+.3+vy*a-4.9*a*a;if(yy<y)continue;P(TX.clod,x+vx*a,yy,z+vz*a,.12+h*.28,'#ffffff',1,false,h*6+a*5);}
@@ -221,8 +221,8 @@ window.SHOT=s=>{const t=s.t||0;if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:n
  let k=0,LI=0,lx=0,lz=0;for(const m of MINES){const te=(spin>.3&&!m.off)?(SC.t0+(m.x-.5-INFO.rotor.x-SC.x0)/Math.max(SC.v,1e-6)):1e9;const exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);
   tmpP.set(m.x,hgt(m.x,m.z)-.06,m.z);tmpM.compose(tmpP,tmpQ.identity(),(exploded||m.off)?tmpS.set(0,0,0):tmpS.set(1,1,1));mineMesh.setMatrixAt(k++,tmpM);
   if(exploded){const li=explosion(m.x,m.z,t-te,k);if(li>LI){LI=li;lx=m.x;lz=m.z;}}}
- mineMesh.instanceMatrix.needsUpdate=true;xlight.intensity=LI*400;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
- (s.boom||[]).forEach((b,i)=>{const li=explosion(b[0],b[1],t-b[2],100+i);if(li>LI){LI=li;xlight.intensity=li*400;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
+ mineMesh.instanceMatrix.needsUpdate=true;xlight.intensity=LI*70;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
+ (s.boom||[]).forEach((b,i)=>{const li=explosion(b[0],b[1],t-b[2],100+i);if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
  flailSpray(t,tx,spin);trackDust(t,SC.v);
  // cámara (con temblor)
  {const cx=s.p[0],cz=s.p[2];for(const [i,x,z,M0] of NEAR){grass.setMatrixAt(i,M0);}NEAR.length=0;for(let i=0;i<NG;i++){grass.getMatrixAt(i,tmpM);tmpP.setFromMatrixPosition(tmpM);const d=Math.hypot(tmpP.x-cx,tmpP.z-cz);if(d<2.2&&tmpM.elements[0]!==0){NEAR.push([i,0,0,tmpM.clone()]);const k=Math.max(0,(d-1.0)/1.2);tmpM.scale(tmpS.set(1,k,1));grass.setMatrixAt(i,tmpM);}}grass.instanceMatrix.needsUpdate=true;}
