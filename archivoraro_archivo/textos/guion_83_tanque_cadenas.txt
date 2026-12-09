@@ -1,3 +1,30 @@
+83 · EL TANQUE CON CADENAS — guion v5 «perfecto» (09-12-2026), estilo del 80.
+Mejoras sobre la v4: (1) el sargento ya no dice «te cargas el tanque» (no tenía lógica con colgar cadenas) → «le estás colgando cadenas»; (2) el bombardeo obliga a cruzar:
+quedarse quieto es peor; (3) el enemigo «espera oír una pisada» y se paga al final con el tanque en su trinchera; (4) el BUM llega antes del «Verás» (retención);
+(5) remate con callback del soldado de la bayoneta (la prueba del peligro se paga); (6) las 43 cadenas se pagan en «43 bastones». ≈ 215 palabras ≈ 60–65 s.
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque. Inventado: sargento, diálogos. Sin cifras no comprobadas.
+
+PARA ELEVENLABS (v5):
+Le colgó cuarenta y tres cadenas a un tanque… y las puso a girar.
+[angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas ahí delante, y tú le estás colgando cadenas al único tanque que nos queda!»
+Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».
+El sargento le cuenta que todos los que se metieron en ese campo no volvieron a salir.
+Y lo único que le contesta es: «Yo no voy a pisar ninguna».
+Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y quedarse quieto es peor que cruzar.
+Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.
+Y al otro lado, el enemigo está teniendo el día más fácil de su guerra.
+Solo tiene que esperar a que alguien pise una mina.
+Así que el sargento manda a un soldado a pinchar el suelo con una bayoneta… y vuelve con las manos temblando: tres minas, en un solo metro.
+Entonces el de las cadenas arranca el motor, y se mete en el campo.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Verás: una mina solo explota si alguien la pisa.
+Un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+Así que el tanque cruza el campo entero, y detrás queda un camino limpio.
+Y el enemigo, que solo esperaba oír una pisada… se encuentra el tanque encima de su trinchera.
+[deadpan] El sargento mira al soldado de la bayoneta… y le dice que ya puede guardarla.
+
+---------------------------------------------------------------- v4 (superada) ----------------------------------------------------------------
 83 · EL TANQUE CON CADENAS — guion v4 (09-12-2026): MISMO ESTILO Y ESTRUCTURA QUE EL 80 (cañón curvo), que es el «guion de siempre» del usuario.
 Gancho = acto en pasado, sin «este soldado», frases cortas con «Así que», «Pero entonces», sargento que lo agarra del cuello, «Pero él ni levanta la vista»,
 la prueba del peligro (soldado que tantea y vuelve), «Y al otro lado, el enemigo está teniendo el día más fácil», «Verás:» + comparación, remate [deadpan] con «Así que».
