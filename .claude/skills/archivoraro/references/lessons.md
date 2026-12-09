@@ -420,3 +420,8 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 
 ## 83 · Agachados que flotan
 - legIK hip +150 con kneeOut .55 deja el cuerpo «colgado» sobre unas patas larguísimas. Para agacharse: hip +60–80, kneeOut ~.8, lean ≤ 12.
+
+## 83 · Manos arriba que no se ven
+- Pose `d` = mano respecto al hombro (d[0]>0 = hacia fuera en los dos brazos; no cambiar el signo por lado ni por flip). El brazo mide ~570: si la mano está más lejos se dibuja recto.
+- Sin `front:1` el brazo va DETRÁS de la cabeza enorme y desaparece. Rendición que se lee: `d=[420,-800]`, `front:1`, brazos en V.
+- Revisar en el vídeo el momento de la acción, no solo el fotograma clave del boceto (P20 salió sin manos arriba en el render del PC).

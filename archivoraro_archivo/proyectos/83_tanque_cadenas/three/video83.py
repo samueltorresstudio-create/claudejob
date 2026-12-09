@@ -64,8 +64,8 @@ def life(c, t, i):
     if "blink" not in c: c["blink"] = 1 if ((t + sd * 1.37) % (2.6 + (i % 3) * .7)) < .11 else 0
     return c
 def manos_arriba(t, tr, i):   # levantar las manos con impulso (sube rápido, se pasa un poco y se queda)
-    k = spring((t - tr - i * .22) / .35); lo, hi = [300, 300], [300, -900]
-    d = mix(lo, hi, max(0, k)); return {"L": {"d": d, "hand": "open", "front": 1}, "R": {"d": d, "hand": "open", "front": 1}}
+    k = max(0, spring((t - tr - i * .22) / .35))   # rendición: manos abiertas a los lados de la cabeza (d[0]>0 = hacia fuera; el brazo mide ~570)
+    a = {"d": mix([40, 420], [420, -800], k), "hand": "open", "front": 1}; return {"L": dict(a), "R": dict(a)}
 def W(d, ph, amp=1): d = dict(d); d.update(walkF(ph, amp)); return d
 # cada plano: texto (frase de la voz), dur (s, provisional), sc, t0 (tiempo del mundo al empezar), cámara inicio→fin (p, l),
 # fov, follow (la cámara acompaña al tanque en x), chars(u, t) → lista, boom, key (u del boceto)
@@ -181,7 +181,7 @@ plano(n="P19_trinchera", text="Y el enemigo, que solo esperaba oír una pisada�
                            "pose": {"L": {"d": [-10, 470]}, "R": {"d": [-10, 470], "hand": "fist", "prop": "prismaticos", "ps": .9}}}])
 # 20 · levanta las manos (deadpan)… y nadie ha pisado una sola mina
 plano(n="P20_manos", text="[deadpan] Así que levanta las manos…", dur=2.2, sc=dict(STOPF, spinT=None), t0=8.2, fill=1,
-      p0=[56.4, 2.9, 9.0], p1=[56.8, 3.0, 9.4], l0=[49.3, 1.7, 2.5], l1=[49.3, 1.7, 2.5], fov=40, key=.6,
+      p0=[55.7, 2.4, 8.5], p1=[56.0, 2.45, 8.8], l0=[49.6, 2.5, 2.7], l1=[49.6, 2.5, 2.7], fov=40, key=.6,
       chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "flip": True, "pose": manos_arriba(t, 8.35, 0)},
                           {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "flip": True, "pose": manos_arriba(t, 8.35, 1)}])
 plano(n="P21_nadie", text="y nadie ha pisado una sola mina.", dur=3.0, sc=dict(STOPF, spinT=None), t0=10.4,
