@@ -435,3 +435,10 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 6. **Colores del tanque sin atractivo**: verde oliva apagado. Más saturado, con brillos, luz de borde cálida y cadenas metálicas que brillen.
 7. **Retención visual floja**: cada 2–3 s algo nuevo en pantalla.
 8. **El usuario insistió (09-12-2026):** lo que dice el guion tiene que pasar visualmente casi siempre; la cara cambia cada poco tiempo; personajes siempre haciendo algo y **nunca quietos más de 1 s**.
+
+## 83 · Herramientas nuevas tras «muy cutre y soso» (09-12-2026) — usar en TODOS los vídeos pjT
+- **Andar con pies clavados** (`proyectos/83_tanque_cadenas/three/clip83.py`, `walk2(dist, sgn)`): la fase del paso sale de los METROS andados, no del tiempo; el pie de apoyo retrocede respecto al cuerpo justo lo que avanza el cuerpo (queda quieto en el suelo), el otro va por el aire; bote del cuerpo, peso al pie de apoyo y brazos al contrario. De frente, paso corto (STEP ≈ 200 de 2000) o las piernas se cruzan en X.
+- **Cámara que gira alrededor de los personajes** (`cam_p02`): mira siempre al centro del grupo y las claves son (azimut, distancia, altura). Así nadie se sale del plano. `encuadre83.py` calcula sin renderizar dónde cae cada cabeza (|x| > 0,75 = borde/fuera).
+- **`quieto83.py`**: por personaje, ventanas de 1 s sin cambio claro de pose ni de cara → QUIETO. Objetivo 0 antes de renderizar. Gestos pequeños (balanceo de 3–5 px) cuentan como quieto: en el móvil no se ven.
+- **Brazos invisibles**: (1) si otro personaje está más cerca de la cámara, tapa la mano que le agarra → el que hace el gesto va delante; (2) con `flip` el brazo R/L cambia de lado y en el sargento desaparecían → mejor sin flip y elegir el brazo del lado correcto; (3) brazos finos oscuros sobre uniforme y tanque oscuros no se leen → `armW: 40` y manos `hs: 1.7` en los gestos.
+- **Alambrada entre cámara y personajes** (x = -10 en el 83): la cámara va del mismo lado que ellos.

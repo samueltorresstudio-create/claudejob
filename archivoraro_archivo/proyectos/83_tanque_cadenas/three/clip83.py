@@ -83,12 +83,12 @@ def chars_p02(T, t):
         leg, pose, head = walk2(d, sgn=1); sg.update({"legIK": leg, "pose": pose, "head": head, "lean": -5})
     elif T < 4.9:   # lo agarra del cuello y lo zarandea
         k = V.spring((T - 3.55) / .3); sh = math.sin(T * 17) * min(1, (T - 3.55) * 3)
-        sg.update({"lean": -8 + 5 * sh, "talk": .6 + .4 * abs(math.sin(T * 9)), "head": [6 * sh, 0, 4 * sh],
-                   "pose": {"R": {"d": V.mix([-20, 440], [430, -60 + 30 * sh], k), "hand": "fist", "front": 1, "hs": 1.7}, "L": {"d": V.mix([-20, 440], [230, -260 + 40 * sh], k), "hand": "fist", "front": 1, "hs": 1.7}}})
+        sg.update({"lean": -8 + 12 * sh, "talk": .6 + .4 * abs(math.sin(T * 9)), "head": [14 * sh, 0, 10 * sh],
+                   "pose": {"R": {"d": V.mix([-20, 440], [430 + 60 * sh, -60 + 70 * sh], k), "hand": "fist", "front": 1, "hs": 1.7}, "L": {"d": V.mix([-20, 440], [230, -260 + 40 * sh], k), "hand": "fist", "front": 1, "hs": 1.7}}})
     elif T < 6.9:   # señala el campo de minas con el brazo estirado, gritando
-        k = V.spring((T - 4.9) / .3); sh = math.sin(T * 11)
-        sg.update({"lean": 4, "talk": .5 + .5 * abs(math.sin(T * 10)), "look": V.mix([-14, 0], [-20, -2], k), "head": [3 * sh, 0, -6],
-                   "pose": {"L": {"d": [-60, 380 + 20 * sh], "hand": "fist"}, "R": {"d": V.mix([430, -60], [640, -420 + 18 * sh], k), "hand": "open", "front": 1, "hs": 1.7}}})
+        k = V.spring((T - 4.9) / .3); sh = math.sin(T * 11); jab = max(0, math.sin((T - 4.9) * 9.5)) ** 2
+        sg.update({"lean": 4 + 8 * jab, "talk": .5 + .5 * abs(math.sin(T * 10)), "look": V.mix([-14, 0], [-20, -2], k), "head": [3 * sh, 0, -6],
+                   "pose": {"L": {"d": [-60, 380 + 20 * sh], "hand": "fist"}, "R": {"d": V.mix([430, -60], [560 + 110 * jab, -380 - 60 * jab], k), "hand": "open", "front": 1, "hs": 1.7}}})
     else:           # se lleva las manos a la cabeza: no le hace ni caso
         k = V.spring((T - 6.9) / .35); sh = math.sin(T * 7)
         sg.update({"lean": -3, "talk": .3, "head": [0, -6 * k, 8 * sh],
@@ -96,8 +96,8 @@ def chars_p02(T, t):
     # el del tanque: apretando el tornillo (esfuerzo) → le agarran (sorpresa) → chulo, ni le mira → vuelve al tornillo
     tq = {"who": "tq", "foot": [-11.0, 2.25], "look": [-16, 6], "armW": 40}
     if T < 3.55:
-        w = math.sin(T * 9); tq.update({"face": "k_esfuerzo", "lean": 6 + 3 * w, "head": [2 * w, 0, 3 * w],
-                                         "pose": {"L": {"d": [-260, 60], "hand": "fist"}, "R": {"d": [-300 + 30 * w, -40 + 40 * w], "hand": "fist", "prop": "llave", "front": 1}}})
+        w = math.sin(T * 9); tq.update({"face": "k_esfuerzo", "lean": 6 + 9 * w, "head": [6 * w, 0, 8 * w],
+                                         "pose": {"L": {"d": [-260, 60], "hand": "fist"}, "R": {"d": [-300 + 90 * w, -40 + 110 * w], "hand": "fist", "prop": "llave", "front": 1}}})
     elif T < 4.9:
         sh = math.sin(T * 17) * min(1, (T - 3.55) * 3)
         tq.update({"face": faces(T, [(0, "k_sorpresa"), (4.3, "k_chulo")]), "foot": [-11.0 + .05 * sh, 2.25], "head": [8 * sh, -6, 6 * sh], "lean": 6 * sh,
@@ -106,8 +106,8 @@ def chars_p02(T, t):
         tq.update({"face": faces(T, [(0, "k_chulo"), (5.7, "k_contento")]), "look": [-18, 10], "head": [0, 4, -4 + 3 * math.sin(T * 3)],
                    "pose": {"L": {"d": [-260, 60], "hand": "fist"}, "R": {"d": [-120, 160], "hand": "fist", "prop": "llave"}}})
     else:           # vuelve a apretar el tornillo
-        w = math.sin(T * 9); tq.update({"face": faces(T, [(0, "k_esfuerzo"), (7.3, "k_chulo")]), "lean": 6 + 3 * w, "head": [2 * w, 0, 3 * w],
-                                         "pose": {"L": {"d": [-260, 60], "hand": "fist"}, "R": {"d": [-300 + 30 * w, -40 + 40 * w], "hand": "fist", "prop": "llave", "front": 1}}})
+        w = math.sin(T * 9); tq.update({"face": faces(T, [(0, "k_esfuerzo"), (7.3, "k_chulo")]), "lean": 6 + 9 * w, "head": [6 * w, 0, 8 * w],
+                                         "pose": {"L": {"d": [-260, 60], "hand": "fist"}, "R": {"d": [-300 + 90 * w, -40 + 110 * w], "hand": "fist", "prop": "llave", "front": 1}}})
     return [tq, sg]
 
 def frame(T):
