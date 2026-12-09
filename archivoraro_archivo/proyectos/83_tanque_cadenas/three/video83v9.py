@@ -148,7 +148,7 @@ def mina15(u, t):   # un soldado va a pisar una de las minas de la bayoneta y se
         {"who": "s1", "foot": [x, -2.6], "face": "k_sorpresa", "look": [6, 10], "lean": -10 * spring((u - .55) * 6),
          "pose": {"L": {"d": [260, -380], "hand": "open", "front": 1}, "R": {"d": [260, -380], "hand": "open", "front": 1}}}
     return [d]
-from_old("P15_mina", chars=mina15, sc=V.DRIVE, t0=11.0)
+from_old("P15_mina", chars=mina15, sc=V.DRIVE, t0=11.0, p0=[-4.4, 2.6, 1.2], p1=[-4.9, 2.3, .6], l0=[-8.6, .5, -3.0], l1=[-8.6, .4, -3.1])
 def ciego(u, t):
     lx = -5.0 + 1.6 * u; ph = (lx + 5) * 6 / .4
     return [W2({"who": "ci", "foot": CWf(lx, .16, 4.3), "face": "k_contento", "look": [-10, 2], "flip": True, "brot": -113 + 9 * math.sin(ph),
@@ -165,10 +165,10 @@ def manos20(u, t):   # rendición: manos arriba temblando, se miran entre ellos
     out = []
     for k, c in enumerate(OLD["P20_manos"]["chars"](u, t)):
         c = dict(c, quiet=1, head=[8 * math.sin(t * 5 + k), 0, 16 * math.sin(t * 2.6 + k * 2)], look=[-12 + 14 * math.sin(t * 2.6 + k * 2), -4])
-        c["pose"] = {s: dict(v, d=[v["d"][0] + 18 * math.sin(t * 31 + k), v["d"][1] + 14 * math.sin(t * 27)]) for s, v in c["pose"].items()}
-        c["face"] = "k_sorpresa" if (t + k * .5) % 1.6 < 1.0 else "k_rabia"; out.append(c)
+        c["armW"] = 40; c["pose"] = {s: dict(v, hs=1.7, d=[v["d"][0] + 18 * math.sin(t * 31 + k), v["d"][1] + 14 * math.sin(t * 27)]) for s, v in c["pose"].items()}
+        c["face"] = "k_sorpresa" if (t + k * .5) % 1.6 < 1.0 else "k_contento"; out.append(c)
     return out
-from_old("P20_manos", chars=manos20)
+from_old("P20_manos", chars=manos20, p0=[57.0, 2.9, 9.8], p1=[57.4, 3.0, 10.2], l0=[49.6, 3.1, 2.7], l1=[49.6, 3.1, 2.7])
 from_old("P21_nadie", chars=lambda u, t: peloton9(u, t, 33.0 + 1.1 * (t - 10.4)))
 
 # ---------- tiempos y cámara ----------
@@ -202,7 +202,7 @@ def raw(T):   # contenido y cámara de un instante, con los vuelos entre segment
         ca = seg_cam(a, ta - T0[j - 1], seg_chars(a, ta - T0[j - 1])); ca2 = seg_cam(a, ta - T0[j - 1] - .25, seg_chars(a, ta - T0[j - 1] - .25))
         cb = seg_cam(b, FL / 2, seg_chars(b, FL / 2)); cb2 = seg_cam(b, FL / 2 + .25, seg_chars(b, FL / 2 + .25))
         u = ease((T - ta) / FL)
-        dist = math.dist(ca[0], cb[0]); arc = min(6, .12 * dist) * math.sin(math.pi * u)
+        dist = math.dist(ca[0], cb[0]); arc = max(3.0, min(6, .12 * dist)) * math.sin(math.pi * u)
         p = C.cr(ca2[0], ca[0], cb[0], cb2[0], u); p[1] += arc
         l = C.cr(ca2[1], ca[1], cb[1], cb2[1], u); fov = ca[2] + (cb[2] - ca[2]) * u
         if T < tb: chars = seg_chars(a, T - T0[j - 1])
