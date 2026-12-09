@@ -52,9 +52,14 @@ const T={
    for(let i=0;i<600;i++){g.fillStyle=rnd()<.6?'#3a2618':'#9a7a54';g.globalAlpha=.7;g.beginPath();g.ellipse(rnd()*w,rnd()*h,1+rnd()*5,1+rnd()*4,rnd()*3,0,7);g.fill();}g.globalAlpha=1;},[1,1]),
 };
 const STD=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o));
+function dusty(m,k){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <map_fragment>',`#include <map_fragment>
+  float n2=sin(vWp.x*3.1+vWp.z*2.3)*.5+.5,n3=sin(vWp.x*7.7-vWp.z*5.3+vWp.y*4.)*.5+.5;
+  float d=smoothstep(1.05,.22,vWp.y)*(.45+.35*n2+.2*n3);
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.4,.27),clamp(d*${(k*.7).toFixed(2)},0.,.6));`);};return m;}
 const MAT={
- oliva:STD({map:T.paint,roughness:.78,metalness:.15}),oliva2:STD({map:T.paint,color:0xc8c8b8,roughness:.8,metalness:.15}),acero:STD({map:T.steel,roughness:.45,metalness:.7}),
- goma:STD({map:T.rubber,roughness:.95}),negro:STD({color:0x1e1c1a,roughness:.7}),lona:STD({map:T.canvas}),madera:STD({map:T.wood}),estrella:STD({color:0xe4e0d0,roughness:.7}),
+ oliva:dusty(STD({map:T.paint,roughness:.78,metalness:.15}),1),oliva2:dusty(STD({map:T.paint,color:0xc8c8b8,roughness:.8,metalness:.15}),1),acero:STD({map:T.steel,roughness:.45,metalness:.7}),
+ goma:dusty(STD({map:T.rubber,roughness:.95}),.8),negro:STD({color:0x1e1c1a,roughness:.7}),lona:STD({map:T.canvas}),madera:STD({map:T.wood}),estrella:STD({color:0xe4e0d0,roughness:.7}),
  cristal:STD({color:0x1a2228,roughness:.08,metalness:.4}),oxido:STD({map:T.rust,roughness:.9,metalness:.3}),cadena:STD({map:T.steel,roughness:.5,metalness:.75}),bidon:STD({map:T.paint,color:0xb8c0a0,roughness:.7,metalness:.2}),
  tierra:STD({map:T.lane,roughness:1}),saco:STD({map:T.sack}),poste:STD({map:T.wood}),alambre:STD({color:0x3a3430,roughness:.5,metalness:.7}),cartel:STD({map:T.sign,roughness:.9}),
  hormigon:STD({map:T.concrete}),oscuro:STD({color:0x1a1816}),quemado:STD({map:T.burnt,roughness:.95,metalness:.2}),arbusto:STD({map:T.leaf,color:0xb8c8a0}),arbusto2:STD({map:T.leaf,color:0xd8d0a0}),
@@ -190,14 +195,19 @@ function flailSpray(t,tx,spin){if(spin<.3)return;const R=INFO.rotor;const rate=9
   P(TX.puff,x0-a*1.2,hgt(x0,z0)+.3+a*.9,z0+a*.5,.8+a*1.2,'#c8aa82',(1-a/l2)*Math.min(1,a*5)*.28,false,h*6);}}
 function trackDust(t,v){if(v<.1)return;const r2=10,l2=4,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;const h=hash(id*4.1),s=id%2?1:-1;const x0=xAt(ts)-2.6,z0=s*1.1;
  P(TX.puff,x0-a*.6,hgt(x0,z0)+.3+a*.5,z0+s*a*.3+a*.4,.9+a*1.3,'#d2b48c',(1-a/l2)*Math.min(1,a*4)*.2,false,h*6);}}
+function exhaust(t,tx,k){const r2=14,l2=2.6,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;if(a<0)continue;const h=hash(id*6.1),h2=hash(id*3.7);
+ const x0=xAt(ts)-3.15,z0=(h<.5?-.5:.5)+(h2-.5)*.2;P(TX.puff,x0-a*(.4+SC.v*.0)-.3,hgt(x0,z0)+.75+a*.7+a*a*.1,z0+a*.35,.35+a*.9,'#8a8a90',(1-a/l2)*Math.min(1,a*6)*.22*k,false,h*6);}}
 // ---------- guion del movimiento ----------
 let SC={x0:-14,v:0,t0:0,spinT:0};
-const xAt=t=>SC.x0+SC.v*Math.max(0,t-SC.t0);
+const ACC=()=>SC.acc??1.8;   // segundos que tarda en coger velocidad (nada de arrancar en seco)
+const distAt=t=>{const u=Math.max(0,t-SC.t0),a=ACC();return SC.v*(u<a?u*u/(2*a):u-a/2);};
+const xAt=t=>SC.x0+distAt(t);
+const tAtX=x=>{const d=x-SC.x0,a=ACC();if(SC.v<=0)return 1e9;return SC.t0+(d<SC.v*a/2?Math.sqrt(Math.max(0,2*a*d/SC.v)):d/SC.v+a/2);};
 const spinAt=t=>SC.spinT==null?0:ss(SC.spinT,SC.spinT+1.2,t);
 let ready=0;
 L.parse(B64(GCAMPO),'',g=>{prep(g.scene,false);g.scene.traverse(o=>{if(/^(arboles|setos|troncos)/.test(o.name))o.visible=false;});buildVeg(scene,hgt,MAT);scene.add(g.scene);g.scene.traverse(o=>{if(o.name==='terreno')o.traverse(m=>{if(m.isMesh){m.castShadow=false;}});});if(++ready===2)window.DONE=true;});
 L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,true);TANK.add(g.scene);
- g.scene.traverse(o=>{if(/^(rueda|rodillo|motriz|tensora|rotor)/.test(o.name))PARTS[o.name]=o;});buildTracks();buildChains();
+ g.scene.traverse(o=>{if(/^(rueda|rodillo|motriz|tensora|rotor|antena)/.test(o.name))PARTS[o.name]=o;});buildTracks();buildChains();
  const wr=g.scene.clone(true);const BURN=MAT.quemado;wr.traverse(o=>{if(/^(brazos|rotor)/.test(o.name))o.visible=false;if(o.isMesh){o.material=(o.material===MAT.goma)?MAT.goma:BURN;}});
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);scene.add(WRK);
@@ -208,10 +218,20 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  if(s.sun)SUNDIR=new THREE.Vector3(...s.sun).normalize();skyU.sunDir.value.copy(SUNDIR);
  const tx=xAt(t),dist=tx-SC.x0,spin=spinAt(t),rx=tx+INFO.rotor.x;
  TANK.position.set(tx,hgt(tx,0)-.005,0);
- // cabeceo y vibración del motor
- const vib=SC.v>0?.006:.002;TANK.rotation.z=Math.sin(t*23)*vib*.3+Math.sin(t*1.7)*.004*(SC.v>0?1:0);TANK.position.y+=Math.sin(t*31)*vib;
+ // suspensión con peso: terreno + aceleración (se encabrita y rebota) + sacudidas de cada mina + vibración del motor
+ const moving=SC.v>0,u0=t-SC.t0,a0=ACC();
+ let pitch=Math.atan2(hgt(tx+2.2,0)-hgt(tx-2.2,0),4.4),roll=Math.atan2(hgt(tx,1.1)-hgt(tx,-1.1),2.2)*.8,heave=0,jolt=0;
+ if(moving&&u0>0){pitch+=u0<a0?.018*Math.sin(Math.PI*u0/a0):-.007*Math.exp(-(u0-a0)/.5)*Math.sin((u0-a0)*7);}
+ for(const m of MINES){if(m.off||!moving||SC.spinT==null)continue;const te=tAtX(m.x-.5-INFO.rotor.x);const a=t-te;if(a<0||a>2.5||te<SC.spinT)continue;
+  const j=Math.exp(-a/.38)*Math.sin(a*13+.4);jolt+=j;pitch+=.028*j;heave+=.05*Math.exp(-a/.3)*Math.sin(a*11);roll+=.012*j*(m.z>0?1:-1);}
+ const vib=moving?.006:.0025;pitch+=Math.sin(t*23)*vib*.3+Math.sin(t*1.7)*.003*(moving?1:0)+Math.sin(t*5.3+hash(Math.floor(tx*2)))*.002*(moving?1:0);
+ roll+=Math.sin(t*2.9+1)*.004*(moving?1:0)+Math.sin(t*19)*vib*.2;
+ TANK.rotation.set(roll,Math.sin(t*.7)*.004*(moving?1:0),pitch);TANK.position.y+=Math.sin(t*31)*vib+heave;
+ if(PARTS.antena){const sw=Math.sin(t*6.5)*.02+jolt*.22+(moving&&u0>0&&u0<a0+1.5?-.12*Math.exp(-Math.max(0,u0-.2)/.9)*Math.cos(u0*6):0)+Math.sin(t*2.1)*.03;
+  PARTS.antena.rotation.set(Math.sin(t*4.1+1)*.03+jolt*.05,0,sw);}
+ exhaust(t,tx,moving?Math.min(1,u0/a0+.3):.25);
  let integ=0;if(SC.spinT!=null)for(let u=SC.spinT;u<t;u+=.01)integ+=spinAt(u)*.01;
- Object.entries(PARTS).forEach(([n,o])=>{if(n==='rotor'){o.rotation.z=-(s.rotA??0)-14.9*integ;return;}
+ Object.entries(PARTS).forEach(([n,o])=>{if(n==='antena')return;if(n==='rotor'){o.rotation.z=-(s.rotA??0)-14.9*integ;return;}
   const rr=n.startsWith('rueda')?INFO.track.wheelR:n.startsWith('rodillo')?INFO.track.rollR:n.startsWith('motriz')?INFO.track.sprocket[2]*.86:INFO.track.idler[2];o.rotation.z=-dist/(rr+.03);});
  updTracks(dist);
  const phi=PARTS.rotor?PARTS.rotor.rotation.z:0;updChains(phi,spin,t);
@@ -219,7 +239,7 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  // hierba aplastada en el pasillo
  for(const [i,x,M0] of LANE){if(spin>.3&&x<rx+.4){tmpM.makeScale(0,0,0);grass.setMatrixAt(i,tmpM);}else grass.setMatrixAt(i,M0);}grass.instanceMatrix.needsUpdate=true;
  // minas: visibles hasta que explotan
- let k=0,LI=0,lx=0,lz=0;for(const m of MINES){const te=(spin>.3&&!m.off)?(SC.t0+(m.x-.5-INFO.rotor.x-SC.x0)/Math.max(SC.v,1e-6)):1e9;const exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);
+ let k=0,LI=0,lx=0,lz=0;for(const m of MINES){const te=(spin>.3&&!m.off)?tAtX(m.x-.5-INFO.rotor.x):1e9;const exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);
   tmpP.set(m.x,hgt(m.x,m.z)-.06,m.z);tmpM.compose(tmpP,tmpQ.identity(),(exploded||m.off)?tmpS.set(0,0,0):tmpS.set(1,1,1));mineMesh.setMatrixAt(k++,tmpM);
   if(exploded){const li=explosion(m.x,m.z,t-te,k);if(li>LI){LI=li;lx=m.x;lz=m.z;}}}
  mineMesh.instanceMatrix.needsUpdate=true;xlight.intensity=LI*70;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
@@ -232,7 +252,8 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
   c.pose(d.pose||'idle',(d.poseT??t),d.o||{});const f=d.face||{expr:'neutral'};const fk=JSON.stringify(f);if(c.face!==fk){c.setFace(f);c.face=fk;}});
  // cámara (con temblor)
  {const cx=s.p[0],cz=s.p[2];for(const [i,x,z,M0] of NEAR){grass.setMatrixAt(i,M0);}NEAR.length=0;for(let i=0;i<NG;i++){grass.getMatrixAt(i,tmpM);tmpP.setFromMatrixPosition(tmpM);const d=Math.hypot(tmpP.x-cx,tmpP.z-cz);if(d<2.2&&tmpM.elements[0]!==0){NEAR.push([i,0,0,tmpM.clone()]);const k=Math.max(0,(d-1.0)/1.2);tmpM.scale(tmpS.set(1,k,1));grass.setMatrixAt(i,tmpM);}}grass.instanceMatrix.needsUpdate=true;}
- const sh=(s.shake||0)+LI*.25;cam.position.set(...s.p);cam.position.x+=Math.sin(t*61)*sh*.05;cam.position.y+=Math.sin(t*47+1)*sh*.05;cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();
+ const sh=(s.shake||0)+LI*.25;const hd=s.hand??.035,hn=(f,o)=>Math.sin(t*f+o)+.5*Math.sin(t*f*2.13+o*1.7)+.25*Math.sin(t*f*4.7+o*.3);
+ cam.position.set(s.p[0]+hn(.9,1)*hd,s.p[1]+hn(1.1,2)*hd*.7,s.p[2]+hn(.8,3)*hd);cam.position.x+=Math.sin(t*61)*sh*.05;cam.position.y+=Math.sin(t*47+1)*sh*.05;cam.lookAt(s.l[0]+hn(.7,4)*hd*1.4,s.l[1]+hn(.95,5)*hd,s.l[2]+hn(.75,6)*hd*1.4);cam.fov=s.fov||40;cam.updateProjectionMatrix();
  sky.position.copy(cam.position);CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*2);
  const L0=new THREE.Vector3(...s.l);sun.position.copy(L0).addScaledVector(SUNDIR,120);sun.target.position.copy(L0);sun.target.updateMatrixWorld();
  r.render(scene,cam);cam.updateMatrixWorld();

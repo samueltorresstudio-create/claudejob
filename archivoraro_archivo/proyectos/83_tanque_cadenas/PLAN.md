@@ -46,3 +46,10 @@ matas secas y piedras, cordilleras azuladas lejanas (sin niebla), casas de piedr
 hierba agostada, campos en mosaico, camino). En scene83: luz más blanca y fuerte (exp 1.0, sol 4.3, hemi 1.15), bruma clara,
 hierba seca a matas con viento, sacos sin cuadrícula. Los árboles/setos de bolas del glb se ocultan.
 Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimiento_v2.mp4.
+
+## v3 «más detalle, fluidez y no robótico» (09-12-2026)
+- crab83.py: objeto `carga` (cajas de munición, bidones laterales, cable de remolque, rueda de repuesto, almádena, petate y red en la torreta,
+  cascos, argollas, asideros, tapones, soldaduras, guardabarros traseros) y `antena` aparte (origen en la base).
+- scene83.js: arranque con rampa (SC.acc, tAtX inversa para las minas), suspensión (cabeceo por terreno, encabritarse al acelerar con rebote,
+  sacudida amortiguada por cada mina, balanceo), antena que cimbrea, humo de escape, polvo/barro en la parte baja (dusty), cámara al hombro (s.hand).
+- clip83.py: cámaras Catmull-Rom con ease y seguimiento con retraso (lag). Render: three/clip83v3.sh → prueba_movimiento_v3.mp4.

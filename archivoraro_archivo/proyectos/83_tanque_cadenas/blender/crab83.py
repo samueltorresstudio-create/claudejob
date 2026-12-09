@@ -108,10 +108,49 @@ for (x, z) in [(.35, -.3), (.2, .5)]: td.box((x, 2.62, z), (.14, .12, .1), M['ne
 td.cyl((-.8, 2.6, .38), (-.8, 2.95, .38), .025, M['acero'], seg=6)
 td.box((-.72, 2.98, .38), (.36, .12, .1), M['negro']); td.cyl((-.55, 2.99, .38), (.45, 2.99, .38), .022, M['negro'], seg=8)
 td.box((-.9, 2.92, .25), (.14, .14, .1), M['oliva2'])                    # caja de munición
-td.cyl((-1.45, 2.3, -.55), (-1.45, 4.6, -.55), .008, M['negro'], seg=4)   # antena
 td.cyl((-1.45, 2.22, -.55), (-1.45, 2.32, -.55), .045, M['negro'], seg=8)
 for z in (-.75, .75): td.box((-1.35, 2.28, z), (.2, .04, .05), M['acero'])  # asas
 td.finish()
+
+
+# ---------------- DETALLE EXTRA (v2: «más detalles a todo lo 3D») ----------------
+an = OB('antena', .0)   # antena aparte, con origen en la base: cimbrea con los baches y los frenazos
+for k in range(6): an.cyl((-1.45, 2.3 + k * .38, -.55), (-1.45, 2.3 + (k + 1) * .38, -.55), .011 - k * .0012, M['negro'], seg=5)
+an.ico((-1.45, 4.6, -.55), .02, M['negro'], sub=1)
+an.finish(origin=(-1.45, 2.3, -.55))
+cg = OB('carga', .01)
+# cajas de munición y caja de herramientas en la cubierta trasera
+for (x, z, w) in [(-1.75, .35, .5), (-1.75, -.25, .5), (-2.25, .05, .6)]:
+    cg.box((x, 2.0, z), (w * .6, .2, w), M['oliva2']); cg.box((x, 2.105, z), (w * .62, .02, w * .2), M['acero']); cg.box((x + w * .3, 2.0, z), (.02, .06, .08), M['acero'])
+# bidones en los costados (barcazas) con su soporte
+for s_ in (-1, 1):
+    for k in range(2):
+        x = -2.55 + k * .42; z = s_ * 1.42
+        cg.box((x, 1.62, z), (.34, .46, .16), M['bidon']); cg.box((x, 1.87, z), (.05, .05, .1), M['acero'])
+        for dy in (-.12, .12): cg.box((x, 1.62 + dy, z + s_ * .085), (.38, .03, .015), M['negro'])
+# cable de remolque enrollado a lo largo del costado izquierdo
+for k in range(28):
+    x0 = -2.6 + k * .17; cg.cyl((x0, 1.5 + .03 * math.sin(k), -1.345), (x0 + .17, 1.5 + .03 * math.sin(k + 1), -1.345), .022, M['acero'], seg=5)
+for x0 in (-2.75, 2.1): cg.torus((x0, 1.5, -1.35), .06, .02, M['acero'], seg=8, axis='Z')
+# rueda de repuesto y almádena en la trasera
+cg.cyl((-3.1, 1.3, .55), (-3.0, 1.3, .55), .25, M['goma'], seg=22); cg.cyl((-3.12, 1.3, .55), (-3.1, 1.3, .55), .19, M['oliva'], seg=18)
+cg.box((-3.06, 1.05, -.45), (.04, .7, .05), M['madera']); cg.box((-3.06, 1.42, -.45), (.08, .12, .2), M['acero'])
+# petate y red de camuflaje enrollada en la parte de atrás de la torreta, cascos colgados
+cg.cyl((-1.35, 2.25, -.75), (-1.35, 2.25, .75), .17, M['lona'], seg=14)
+for z in (-.45, .45): cg.torus((-1.35, 2.25, z), .175, .015, M['negro'], seg=12, axis='Z')
+for k in range(5): cg.ico((-1.1 + random.uniform(-.1, .1), 2.4 + random.uniform(0, .1), -.8 + k * .4), random.uniform(.16, .22), M['lona'], sub=2, sc=(1, .5, 1))
+for z in (.95, -.95):
+    ell(cg, (-.9, 2.05, z), (.17, .1, .17), M['oliva2'], seg=14, rings=8)
+# argollas de izado en la torreta, asideros y tapones de combustible
+for (x, z) in [(.4, .75), (.4, -.75), (-.9, .6), (-.9, -.6)]: cg.torus((x, 2.42, z), .05, .012, M['acero'], seg=8, axis='X')
+for k in range(4): cg.torus((-.2 + k * .4, 1.95, 1.25), .04, .01, M['acero'], seg=8, axis='Z'); cg.torus((-.2 + k * .4, 1.95, -1.25), .04, .01, M['acero'], seg=8, axis='Z')
+for (x, z) in [(-.8, .9), (-.8, -.9)]: cg.cyl((x, 1.9, z), (x, 1.95, z), .07, M['acero'], seg=10)
+# cordones de soldadura en el casco (líneas finas en relieve)
+for x in (-1.0, .2, 1.4): cg.box((x, 1.905, 0), (.015, .012, 2.6), M['oliva2'])
+for s_ in (-1, 1): cg.box((-.2, 1.04, s_ * 1.312), (5.2, .015, .012), M['oliva2'])
+# guardabarros traseros y protectores de los periscopios
+for s_ in (-1, 1): cg.box((-2.95, 1.03, s_ * 1.1), (.4, .04, .44), M['oliva'], rz=.2)
+cg.finish()
 
 # ---------------- TREN DE RODAJE ----------------
 XB = [1.42, -.05, -1.52]      # centros de los 3 bogies por lado
