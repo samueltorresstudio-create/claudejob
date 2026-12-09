@@ -254,6 +254,7 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  {const cx=s.p[0],cz=s.p[2];for(const [i,x,z,M0] of NEAR){grass.setMatrixAt(i,M0);}NEAR.length=0;for(let i=0;i<NG;i++){grass.getMatrixAt(i,tmpM);tmpP.setFromMatrixPosition(tmpM);const d=Math.hypot(tmpP.x-cx,tmpP.z-cz);if(d<2.2&&tmpM.elements[0]!==0){NEAR.push([i,0,0,tmpM.clone()]);const k=Math.max(0,(d-1.0)/1.2);tmpM.scale(tmpS.set(1,k,1));grass.setMatrixAt(i,tmpM);}}grass.instanceMatrix.needsUpdate=true;}
  const sh=(s.shake||0)+LI*.25;const hd=s.hand??.035,hn=(f,o)=>Math.sin(t*f+o)+.5*Math.sin(t*f*2.13+o*1.7)+.25*Math.sin(t*f*4.7+o*.3);
  cam.position.set(s.p[0]+hn(.9,1)*hd,s.p[1]+hn(1.1,2)*hd*.7,s.p[2]+hn(.8,3)*hd);cam.position.x+=Math.sin(t*61)*sh*.05;cam.position.y+=Math.sin(t*47+1)*sh*.05;cam.lookAt(s.l[0]+hn(.7,4)*hd*1.4,s.l[1]+hn(.95,5)*hd,s.l[2]+hn(.75,6)*hd*1.4);cam.fov=s.fov||40;cam.updateProjectionMatrix();
+ for(let i=0;i<used;i++){const sp=POOL[i],d=sp.position.distanceTo(cam.position)-sp.scale.x*.5;sp.material.opacity*=ss(.8,5,d);}   // humo/tierra que se acerca a la cámara: se desvanece (no tapa el plano)
  sky.position.copy(cam.position);CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*2);
  const L0=new THREE.Vector3(...s.l);sun.position.copy(L0).addScaledVector(SUNDIR,120);sun.target.position.copy(L0);sun.target.updateMatrixWorld();
  r.render(scene,cam);cam.updateMatrixWorld();
