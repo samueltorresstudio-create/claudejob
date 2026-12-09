@@ -9,3 +9,9 @@ Lo que hace (hojas `hoja_2fps.jpg`, `claves.jpg`):
 - Insertos: material de archivo en blanco y negro con rótulo («ARK IN POSITION · ITALY 1944») al final, como prueba de que es real.
 - Subtítulo de una palabra en el centro, en blanco con borde.
 Para el 83 (tanque con cadenas): copiar este nivel → tanque Sherman Crab detallado, orugas y ruedas animadas, cadenas que giran con física, tierra que salta, explosiones, cámara aérea y a ras de suelo.
+
+## Variación 2 (otro canal, @HistoryZClips, en español) — el usuario prefiere CLARAMENTE la primera
+Hoja: `variacion2_hoja.jpg`. Misma historia pero más «dibujo»: personajes 2D planos con contorno, decorados más pintados y planos
+(fachadas rosas, pinos piñoneros, cipreses), mirilla circular, plano cenital del convoy. Subtítulos en mayúsculas.
+→ Para el 83 seguimos la PRIMERA (mundo 3D realista con luz dorada, movimiento de cámara y peso). De esta solo vale como idea:
+plano cenital de varios vehículos en la carretera, plano a través de prismáticos/mirilla y el pino piñonero en el paisaje.
