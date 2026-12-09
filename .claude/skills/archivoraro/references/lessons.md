@@ -425,3 +425,12 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Pose `d` = mano respecto al hombro (d[0]>0 = hacia fuera en los dos brazos; no cambiar el signo por lado ni por flip). El brazo mide ~570: si la mano está más lejos se dibuja recto.
 - Sin `front:1` el brazo va DETRÁS de la cabeza enorme y desaparece. Rendición que se lee: `d=[420,-800]`, `front:1`, brazos en V.
 - Revisar en el vídeo el momento de la acción, no solo el fotograma clave del boceto (P20 salió sin manos arriba en el render del PC).
+
+## 83 · Opinión del usuario del render sin voz (09-12-2026): «muy cutre y soso todo»
+1. **Todo eran cortes** (había 20). Máximo 2 por vídeo; la cámara viaja entre planos.
+2. **Personajes casi quietos**: la respiración y las miradas de `life()` no se notan en el móvil. Hacen falta acciones grandes y continuas: andar, señalar, agarrar, saltar del susto, agacharse, correr, encogerse.
+3. **Andar malísimo, flotan por el suelo, robótico**: el pie que apoya tiene que quedarse CLAVADO en el suelo mientras el cuerpo avanza (velocidad del paso = velocidad del cuerpo), con bote del cuerpo, balanceo de brazos opuesto y peso. Comprobarlo en fotogramas seguidos.
+4. **Sin gancho visual**: el primer segundo tiene que ser lo más espectacular del vídeo.
+5. **Duró 1:34**: los tiempos provisionales eran demasiado lentos. Siempre 61–70 s.
+6. **Colores del tanque sin atractivo**: verde oliva apagado. Más saturado, con brillos, luz de borde cálida y cadenas metálicas que brillen.
+7. **Retención visual floja**: cada 2–3 s algo nuevo en pantalla.

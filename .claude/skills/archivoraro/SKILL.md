@@ -164,7 +164,8 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 - **⛔ CÁMARA: MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre un plano y el siguiente la cámara NO corta: viaja por el mundo 3D (se aleja, gira o vuela y llega al siguiente encuadre, con desenfoque de movimiento en los saltos largos). Los cortes solo se usan para un cambio de lugar real (como mucho 2). Esto manda sobre cualquier referencia que tenga más cortes. Antes de renderizar, cuenta los cortes de la lista de planos. Cómo hacerlo: cámara global encadenada (`mv`/`fly` del 82, `lessons.md` «82 v2 · Sin cortes»).
 
 - Hashtags solo en la descripción, nunca en el título; en TikTok la primera línea es el gancho.
-- Duración: 60–70 s (si pide 60–70 s, cúmplelo). Sin series nuevas: vídeos sueltos.
+- **⛔ DURACIÓN: SIEMPRE entre 61 y 70 s.** También en las versiones sin voz: los tiempos provisionales se calculan a ~3,3 palabras/s (ritmo de «Stickmans»), no a ritmo lento (el 83 salió de 1:34 por eso). Si el guion no cabe, se acorta el guion. Sin series nuevas: vídeos sueltos.
+- **⛔ NADA SOSO (83, «muy cutre y soso todo»):** gancho VISUAL fortísimo en el primer segundo (acción grande, explosión, algo imposible), algo nuevo cada 2–3 s, personajes que SIEMPRE hacen algo grande (gestos, pasos, reacciones exageradas, no solo respirar), andares con los pies clavados al suelo (nunca flotar ni patinar) y colores atractivos y saturados en lo protagonista (el tanque de un verde oliva apagado no luce).
 - Portada con el protagonista visible y sin rótulos encima.
 - Personajes distinguibles por silueta, no solo por color (casco, gorra, boina, gafas, bigote).
 - **No cambiar planos ni cámara que el usuario ya vio sin preguntar** (foto antes/después).
