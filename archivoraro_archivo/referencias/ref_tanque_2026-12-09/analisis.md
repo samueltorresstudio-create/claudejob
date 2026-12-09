@@ -15,3 +15,21 @@ Hoja: `variacion2_hoja.jpg`. Misma historia pero más «dibujo»: personajes 2D 
 (fachadas rosas, pinos piñoneros, cipreses), mirilla circular, plano cenital del convoy. Subtítulos en mayúsculas.
 → Para el 83 seguimos la PRIMERA (mundo 3D realista con luz dorada, movimiento de cámara y peso). De esta solo vale como idea:
 plano cenital de varios vehículos en la carretera, plano a través de prismáticos/mirilla y el pino piñonero en el paisaje.
+
+## Segundo análisis (09-12-2026, antes de montar el 83) — hojas cada 0,5 s + recortes del Sherman (`sherman_ref.jpg`)
+**Fluidez**
+- El vídeo va a **60 fps** (nosotros a 30: por eso se ve menos suave). Montar el 83 a 60 fps.
+- Planos LARGOS: cortes en 12,2 · 18 · 23 · 25 · 27,5 · 35 · 40 · 43 s → 3–12 s por plano, y dentro de cada plano la cámara se mueve sin parar y despacio (travelling, grúa, giro lento alrededor del tanque). Pocos cortes = sensación de fluidez.
+- Desenfoque de movimiento en lo rápido (ruedas que pasan por encima de la cámara a los 31–34 s).
+- Los tanques avanzan despacio y con peso; nada de golpes de cámara bruscos.
+**Encuadres** (lo que pide el usuario: «que se vea más el tanque»)
+- Casi siempre plano general o medio con el tanque ENTERO: picado a 45°, aéreo alto que sigue a la columna, lateral a media altura.
+- Solo 1 plano muy cerca (las ruedas pasando sobre el soldado del té) y está justificado por la historia.
+- Personajes pequeños respecto al tanque, dentro del mundo (asomados a la escotilla, en la trinchera, en grupo delante de la colina).
+**El tanque Sherman de la referencia** (copiarlo lo más posible)
+- Verde oliva LIMPIO y saturado (≈ #5f6a3a en luz, #2e3520 en sombra), poco polvo, sombras marcadas en las juntas (oclusión), aspecto «juguete realista».
+- Marcas: cuadrado ROJO con número blanco («52») en el frontal del costado, cuadrado rojo con borde y «20» en la torreta, matrícula blanca «T152368» en el costado del casco. (Nuestro: estrella blanca + mismas marcas.)
+- Tren de rodaje VVSS: 3 bogies por lado, cada uno con 2 ruedas de radios (6 agujeros), brazos del bogie y rodillo de retorno encima; rueda motriz dentada delante; oruga gruesa con tacos. Ruedas del MISMO verde que el casco (no claras).
+- Torreta fundida redondeada, cañón corto, jefe asomado por la escotilla.
+- Luz de hora dorada lateral: un lado del tanque muy iluminado y el otro en sombra fresca → volumen.
+**Color general**: tierra naranja intensa, cielo azul limpio, sombras largas casi negras-azuladas, alto contraste. Nada de bruma lechosa delante del tanque.
