@@ -11,6 +11,8 @@ Estado:
 - ⭐ recomendada
 - · pendiente
 
+## NICHO: GUERRAS (desde 09-12-2026). Todas las ideas nuevas, de guerras y soldados con la fórmula del 80/82 (CONTEXTO.md).
+
 ## Gusto del usuario (17-11-2026)
 Le gustaron:
 - el muerto de Huelva (Mincemeat);

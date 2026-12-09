@@ -237,3 +237,8 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - 82 · Las cabezas de cartón («el titiritero»): 420.000 visitas en 14 horas. El mejor vídeo del canal hasta ahora.
 - Fórmula común: un soldado hace algo absurdo → se ríen de él (burla con chiste, mote) → punto de vista del enemigo → «Verás:» + explicación con comparación de casa → el truco funciona y el que se burlaba remata. Gancho en plena acción, sin fecha ni país. Trinchera/guerra, ESTILO 3D con soldados pjT.
 - Seguir con esta serie: siguiente idea de soldados con el patrón «latas» (artilugio casero visible + engaño lógico + final grande). Ver textos/ideas_2026-12-08_soldados_absurdos.txt (tanda 8).
+
+## NICHO DEL CANAL (decisión del usuario, 09-12-2026)
+- A partir de ahora el canal es de GUERRAS y cosas de ese estilo (soldados, trincheras, espías, prisioneros, batallas, trucos militares).
+- Todas las ideas nuevas deben ser de este nicho y seguir la fórmula del 80/82 (absurdo → burla → enemigo → «Verás:» → funciona).
+- Se pueden inventar historias (el usuario lo permite), mejor si están inspiradas en hechos o leyendas reales.

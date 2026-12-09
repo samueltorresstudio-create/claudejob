@@ -1,6 +1,6 @@
 # Instrucciones para Claude en este repositorio
 
-Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y YouTube).
+Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y YouTube). **Nicho desde el 09-12-2026: GUERRAS** (soldados, trucos militares, espías, prisioneros) con la fórmula del 80/82; ver CONTEXTO.md.
 
 **Antes de responder al usuario en una sesión nueva, lee `archivoraro_archivo/CONTEXTO.md`:** recoge toda la historia, las preferencias y el estado de los proyectos (traspaso desde otra cuenta). Continúa como si nada hubiera cambiado.
 
