@@ -1,0 +1,38 @@
+83 · EL CANGREJO (tanque con cadenas) — guion v1 (09-12-2026)
+Fórmula del 80/82: acto absurdo + peligro, burla con chiste, frase misteriosa, «y se pone más raro» con detalles que se pagan al final,
+mote, punto de vista del enemigo, «Verás:» + comparación de casa (el bastón del ciego), remate. ≈ 225 palabras ≈ 60–70 s.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+
+DATOS COMPROBADOS EN LA WEB (IWM, Wikipedia «Crab flail tank / Hobart's Funnies», dday-overlord.com):
+- Sherman Crab: Sherman con un rodillo giratorio cubierto de cadenas movido por el motor del tanque.
+- El rotor llevaba 43 cadenas (flails), giraba a 142 rpm, y llevaba cuchillas para cortar alambre de espino.
+- Despejaba un camino del ancho del tanque haciendo explotar las minas con las cadenas; además llevaba un cañón de 75 mm.
+- Producido a petición del general Percy Hobart (79.ª División Acorazada); «Hobart's Funnies». Idea original: el sudafricano A. S. du Toit (Matilda Scorpion).
+- Los americanos rechazaron casi todos los «Funnies» (solo aceptaron el DD, el tanque anfibio); se critica que en Omaha habrían salvado vidas (juicio de historiadores, no hecho cerrado).
+INVENTADO (licencia narrativa, como en el 82): el diálogo, la burla, el chiste del cangrejo que pesca, el enemigo durmiendo tranquilo. «Cangrejo» es el nombre real del tanque.
+NO está comprobado y NO se dice: velocidad al barrer, número de minas, ancho exacto del camino.
+
+PARA ELEVENLABS (v1):
+Este general le monta a un tanque una rueda de cadenas, y lo manda a un campo de minas mientras sus soldados se ríen.
+[angry] Un oficial se le planta delante: «¿Vamos a la guerra con una escoba?»
+Pero el general ni se inmuta. Solo dice: «Una mina no sabe si la pisa un hombre… o una cadena».
+Y se pone más raro. Le cuelga cuarenta y tres cadenas al rodillo… le clava unas cuchillas para cortar alambre… y lo conecta al motor, para que gire a toda velocidad.
+Desde ese día, los soldados llaman al tanque «el cangrejo».
+«Oye, general, ¿el cangrejo también pesca?»
+Mientras, al otro lado, el enemigo duerme tranquilo: ha llenado el campo de minas y está seguro de que por ahí no pasa nadie.
+Así que el cangrejo arranca y baja al campo, con las cadenas girando.
+¡Bum! La primera mina explota… delante del tanque. Y detrás, otra. Y otra.
+Los soldados dejan de reírse.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El cangrejo sale al otro lado entero, y detrás queda un camino limpio.
+[deadpan] Y los soldados que se reían… ahora van pegados a su cangrejo.
+
+(Sin [whispers]. La cuchilla para el alambre se paga si en el remate el cangrejo corta también la valla. Las 43 cadenas se pagan en el «Verás».)
+
+RESUMEN (5 líneas):
+1. Gancho: tanque con una rueda de cadenas girando; el general lo manda al campo de minas y los soldados se ríen.
+2. Burla: el oficial dice que es una escoba; frase misteriosa del general; mote «el cangrejo».
+3. Detalles que se pagan: 43 cadenas, cuchillas para alambre, motor.
+4. Punto de vista del enemigo, tranquilo; el tanque baja y las minas explotan delante; los soldados dejan de reírse.
+5. «Verás» con el bastón del ciego (43 bastones) y remate: camino limpio, los que se reían van pegados al tanque.
