@@ -64,3 +64,12 @@ Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimient
 ## Opinión del usuario sobre la prueba v5 (09-12-2026)
 - «Normalilla»: hay que mejorar sobre todo la FLUIDEZ.
 - En el vídeo final, NADA de tomas tan cerca (como la c3 a ras de las cadenas): que se vea más el tanque entero.
+
+## v6 · Vídeo completo: planos (09-12-2026)
+- Tanque como el Sherman de la referencia: verde oliva limpio y saturado, ruedas del mismo verde, poco polvo, cuadrado rojo «52» y matrícula «T152368» en los costados.
+- `three/video83.py`: 21 planos por frase del guion v5 (tiempos provisionales hasta el MP3). `python3 video83.py plan|bocetos|full 60`.
+- Planos generales/medios con el tanque entero; cámara que se mueve despacio todo el plano (ease), planos largos; render final a 60 fps.
+- Minas del pasillo reordenadas (las 3 primeras seguidas para «Y otra. Y otra.») + 3 minas de la bayoneta «en un solo metro» junto a la alambrada.
+- SC.cleared: planos del final con todas las minas ya reventadas (cráteres, sin explosiones). STOPF: tanque parado encima de la trinchera enemiga.
+- Personaje nuevo `ci` (ciego de la comparación): gorra plana, gafas negras, bastón blanco (ACT.PROP.baston).
+- Bocetos: `bocetos/video_v6/hoja_planos.jpg`.

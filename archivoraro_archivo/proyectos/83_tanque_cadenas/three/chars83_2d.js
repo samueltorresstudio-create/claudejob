@@ -63,10 +63,15 @@ const tirita = () => `<g transform="translate(700,640) rotate(-25)"><rect x="-60
 // ---------- objetos de mano nuevos ----------
 if (window.ACT && ACT.PROP) {
   ACT.PROP.llave = s => `<g transform="scale(${s})"><rect x="-20" y="-150" width="40" height="230" rx="12" fill="#9a9a96" stroke="${TKc}" stroke-width="10"/><path d="M-60,-150 C-70,-230 70,-230 60,-150 L30,-150 L30,-190 L-30,-190 L-30,-150Z" fill="#9a9a96" stroke="${TKc}" stroke-width="10"/><path d="M-6,-130 L-6,60" stroke="#d8d8d4" stroke-width="8" opacity=".6"/></g>`;
+  // bastón blanco del ciego (la comparación del «Verás»): largo, con la punta roja
+  ACT.PROP.baston = s => `<g transform="scale(${s}) rotate(-8)"><rect x="-14" y="-60" width="28" height="780" rx="12" fill="#f4f2ea" stroke="${TKc}" stroke-width="9"/><rect x="-14" y="560" width="28" height="160" rx="10" fill="#c8281e" stroke="${TKc}" stroke-width="9"/></g>`;
   ACT.PROP.prismaticos = s => `<g transform="scale(${s})">${[-46, 46].map(x => `<rect x="${x - 34}" y="-90" width="68" height="150" rx="20" fill="#2a2a28" stroke="${TKc}" stroke-width="10"/><circle cx="${x}" cy="-90" r="30" fill="#5a7a88" stroke="${TKc}" stroke-width="8"/>`).join('')}<rect x="-20" y="-40" width="40" height="40" fill="#1a1a18"/></g>`;
 }
 // ---------- REPARTO 83 ----------
 // H = altura en metros (el 82 usaba 1.6 para todos); medidas = retoques de complexión sobre el tipo base
+// gafas negras del ciego (tapan los ojos) y gorra plana de paisano
+const gafasNegras = (f) => { const g = calcoGeom(f) || { L: [512, 848], R: [698, 848] }; return `<g transform="translate(${lookSh()},0)">${[g.L, g.R].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="88" ry="70" fill="#141414" stroke="${TKc}" stroke-width="12"/><ellipse cx="${x - 28}" cy="${y - 26}" rx="22" ry="12" fill="#ffffff" opacity=".35"/>`).join('')}<path d="M${g.L[0] + 86},${g.L[1] - 10} Q${(g.L[0] + g.R[0]) / 2},${g.L[1] - 40} ${g.R[0] - 86},${g.R[1] - 10}" stroke="${TKc}" stroke-width="14" fill="none"/></g>`; };
+const gorraPlana = (id) => `<path d="M230,520 C230,380 420,330 600,330 C800,330 980,390 990,500 C1010,520 1060,540 1040,560 C900,580 380,580 230,560Z" fill="#6a5a48" stroke="${TKc}" stroke-width="16"/><path d="M300,450 C450,400 750,400 900,450" stroke="#4a3e30" stroke-width="10" fill="none"/>`;
 Object.assign(CAST82, {
   // TANQUISTA (protagonista): flaco y desgarbado, mono de grasa, boina negra con gafas, pecas, tirita en la frente
   tq: { tipo: 'flaco', ropa: 'mono', pal: 'MONO', H: 1.62, medidas: { wt: 185, h: 800 }, hat: id => `<g transform="translate(0,-30) rotate(-6,590,600)">${boina(id)}</g>`,
@@ -80,6 +85,8 @@ Object.assign(CAST82, {
   s1: { tipo: 'gordo', ropa: 'bd', pal: 'KAKI3', H: 1.5, hat: id => `<g transform="translate(0,-70)">${brodieRed(id, PAL82.KAKI3)}</g>` },
   // SOLDADO BAJITO de gafas redondas: forma de pera, mochila
   s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => glasses2(f, '#2a2018', 70) },
+  // EL CIEGO de la comparación («Verás»): paisano con gorra plana, gafas negras y bastón blanco
+  ci: { tipo: 'normal', ropa: 'mono', pal: 'MONO', H: 1.7, hat: id => `<g transform="translate(0,-40)">${gorraPlana(id)}</g>`, faceTop: (id, f) => gafasNegras(f) },
   // ALEMÁN del café: pera, casco Stahlhelm verdoso, rubio, muy tranquilo
   al: { tipo: 'pera', ropa: 'feld', pal: 'FELD', H: 1.68, hat: id => stahl(id, PAL82.FELD) },
   // OFICIAL ALEMÁN: alto y estirado, gorra de plato, monóculo, bigotito
