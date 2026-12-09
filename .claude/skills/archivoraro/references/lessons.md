@@ -404,3 +404,8 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 5. **Siempre en español**, también los mensajes cortos.
 6. **Lógica física, que el usuario ve enseguida** (82, no se arregló a petición suya, pero no se repite): la cabeza de cartón volaba con el jefe enfadado porque la mano que la sujetaba quedaba tapada; la varilla entraba por otro agujero en vez de por la nuca; personajes que flotaban (el jefe al ir a disparar, el sargento sobre la caja al meter la varilla). Marca manos, objetos sujetos, varillas, agujeros y escena (`SKILL.md` 4b) y el comprobador lo detecta. Al subir a alguien a una caja dibujada en 2D, sus pies deben tocar la cara de arriba de la caja EN PANTALLA, no solo en 3D.
 7. **El archivo para subir también tiene que abrirse en el móvil**: el de 75 MB no le cargaba ni para subirlo. Entrega `_SUBIR.mp4` a 1080×1920 con `-crf 23 -maxrate 4M` (≈35 MB) además del `_VER.mp4`.
+
+### 83 · Reparto nuevo con los personajes de siempre (09-12-2026)
+- **Se volvió a usar k_decidido y k_chulo2 y el usuario se enfadó** («te dije que las eliminaras»). Antes de elegir caras, mirar esta lista: SOLO k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza). Tampoco k_deadpan, k_abiertos, k_rabia2, k_sorpresa2. comp83.html avisa con «CARA PROHIBIDA» en consola.
+- **No cambiar el color de las caras**: ni `skin` ni `brow` por personaje (brow pinta los rasgos de la cara de calco: salían marrones/dorados). Piel y rasgos, los de siempre.
+- «Personajes nuevos» = MISMO estilo (pjT 2D), gente distinta: altura (H), complexión (tipo + medidas), ropa, casco y detalles (barba, pecas, gafas, monóculo). No inventar otro tipo de personaje (los muñecos 3D de char83.js se descartaron).

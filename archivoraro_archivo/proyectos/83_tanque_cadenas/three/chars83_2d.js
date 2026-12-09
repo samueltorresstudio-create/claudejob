@@ -70,20 +70,23 @@ if (window.ACT && ACT.PROP) {
 Object.assign(CAST82, {
   // TANQUISTA (protagonista): flaco y desgarbado, mono de grasa, boina negra con gafas, pecas, tirita en la frente
   tq: { tipo: 'flaco', ropa: 'mono', pal: 'MONO', H: 1.62, medidas: { wt: 185, h: 800 }, hat: id => `<g transform="translate(0,-30) rotate(-6,590,600)">${boina(id)}</g>`,
-    faceTop: (id, f) => pecas(f) + tirita(), brow: '#8a3a16', skin: ['#fdf2e2', '#f6e2c8', '#eccfae', '#d6b090'] },
+    faceTop: (id, f) => pecas(f) + tirita() },
   // SARGENTO: un armario (fuerte y más alto), battledress oscuro con galones, casco con red, barba de tres días
   sg: { tipo: 'fuerte', ropa: 'bdSarg', pal: 'KAKI4', H: 1.86, medidas: { wt: 420, wm: 340, h: 860 }, hat: id => `<g transform="translate(0,-80) scale(1.06) translate(-35,0)">${brodieRed(id, PAL82.KAKI4)}</g>`,
-    faceTop: (id, f) => barba3(f), brow: '#141010', skin: ['#f8e6cc', '#eed4b0', '#e0bf98', '#c8a07c'] },
+    faceTop: (id, f) => barba3(f) },
   // EL DE LA BAYONETA: altísimo y fino, el casco le baila (más grande y torcido), nuez y cara de susto
-  by: { tipo: 'flaco', ropa: 'bd', pal: 'KAKI3', H: 1.92, medidas: { wt: 150, wm: 150, wb: 140, h: 900, pierna: 900 }, hat: id => `<g transform="translate(0,-40) rotate(12,590,600) scale(1.12) translate(-60,-10)">${brodie(id, PAL82.KAKI3)}</g>`,
-    brow: '#5a3a1c' },
+  by: { tipo: 'flaco', ropa: 'bd', pal: 'KAKI3', H: 1.92, medidas: { wt: 150, wm: 150, wb: 140, h: 900, pierna: 900 }, hat: id => `<g transform="translate(0,-40) rotate(12,590,600) scale(1.12) translate(-60,-10)">${brodie(id, PAL82.KAKI3)}</g>` },
   // SOLDADO GORDITO: bajo y redondo, el casco con red, mofletes
-  s1: { tipo: 'gordo', ropa: 'bd', pal: 'KAKI3', H: 1.5, hat: id => `<g transform="translate(0,-70)">${brodieRed(id, PAL82.KAKI3)}</g>`, brow: '#7a4a22' },
+  s1: { tipo: 'gordo', ropa: 'bd', pal: 'KAKI3', H: 1.5, hat: id => `<g transform="translate(0,-70)">${brodieRed(id, PAL82.KAKI3)}</g>` },
   // SOLDADO BAJITO de gafas redondas: forma de pera, mochila
-  s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => glasses2(f, '#2a2018', 70), brow: '#2a1a12' },
+  s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => glasses2(f, '#2a2018', 70) },
   // ALEMÁN del café: pera, casco Stahlhelm verdoso, rubio, muy tranquilo
-  al: { tipo: 'pera', ropa: 'feld', pal: 'FELD', H: 1.68, hat: id => stahl(id, PAL82.FELD), brow: '#6a4a22', skin: ['#fff2e6', '#f8e2d0', '#efd0b8', '#dab4a0'] },
+  al: { tipo: 'pera', ropa: 'feld', pal: 'FELD', H: 1.68, hat: id => stahl(id, PAL82.FELD) },
   // OFICIAL ALEMÁN: alto y estirado, gorra de plato, monóculo, bigotito
   of: { tipo: 'normal', ropa: 'feldOf', pal: 'FELD', H: 1.82, medidas: { wt: 220, wm: 210, wb: 190, h: 820, pierna: 700 }, hat: id => `<g transform="translate(0,-40)">${gorraOf(id)}</g>`,
-    faceTop: (id, f) => monoculo(f) + mustache2(id, f), brow: '#2a1a10' },
+    faceTop: (id, f) => monoculo(f) + mustache2(id, f) },
 });
+
+// CARAS: SOLO las aprobadas (lessons.md 82 v2). Nunca k_decidido (sin boca) ni k_chulo2 (rara); k_esfuerzo solo haciendo fuerza.
+// Color de piel y de rasgos: los de siempre (no tocar skin ni brow: brow pinta TODA la cara de calco).
+const CARAS_OK83 = ['k_chulo', 'k_contento', 'k_rabia', 'k_sorpresa', 'k_esfuerzo'];
