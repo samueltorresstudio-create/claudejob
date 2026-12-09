@@ -124,7 +124,7 @@ Por eso:
 ## Mundo, cámara y montaje (de las referencias)
 
 - **Escenarios llenos de objetos.** Un color de acento por historia (rosa en la cárcel, rojo en el cañón, neón de noche).
-- **Cortes cada 1–2 s y cámara siempre en movimiento:**
+- **MÁXIMO 2 CORTES POR VÍDEO (regla del usuario). Todo lo demás, la cámara VIAJA de un plano al siguiente (vuelo, giro, alejarse y acercarse, con desenfoque de movimiento). Cámara siempre en movimiento; dentro de ese viaje caben:**
   - picados, contrapicados, cenitales y planos subjetivos;
   - por encima del hombro;
   - **primerísimos planos de objetos** (el botón, el rasca, la tarjeta, la bala).

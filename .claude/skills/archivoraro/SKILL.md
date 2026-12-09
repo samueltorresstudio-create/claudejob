@@ -159,6 +159,8 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 
 ## Reglas que el usuario ya ha pedido
 
+- **⛔ CÁMARA: MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre un plano y el siguiente la cámara NO corta: viaja por el mundo 3D (se aleja, gira o vuela y llega al siguiente encuadre, con desenfoque de movimiento en los saltos largos). Los cortes solo se usan para un cambio de lugar real (como mucho 2). Esto manda sobre cualquier referencia que tenga más cortes. Antes de renderizar, cuenta los cortes de la lista de planos. Cómo hacerlo: cámara global encadenada (`mv`/`fly` del 82, `lessons.md` «82 v2 · Sin cortes»).
+
 - Hashtags solo en la descripción, nunca en el título; en TikTok la primera línea es el gancho.
 - YouTube: vídeos sueltos de más de 60 s (60–70 s). TikTok: series, con la duración que pida.
 - Portada con el protagonista visible y sin rótulos encima.
