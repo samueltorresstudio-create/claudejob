@@ -434,3 +434,4 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 5. **Duró 1:34**: los tiempos provisionales eran demasiado lentos. Siempre 61–70 s.
 6. **Colores del tanque sin atractivo**: verde oliva apagado. Más saturado, con brillos, luz de borde cálida y cadenas metálicas que brillen.
 7. **Retención visual floja**: cada 2–3 s algo nuevo en pantalla.
+8. **El usuario insistió (09-12-2026):** lo que dice el guion tiene que pasar visualmente casi siempre; la cara cambia cada poco tiempo; personajes siempre haciendo algo y **nunca quietos más de 1 s**.

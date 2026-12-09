@@ -165,6 +165,9 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 
 - Hashtags solo en la descripción, nunca en el título; en TikTok la primera línea es el gancho.
 - **⛔ DURACIÓN: SIEMPRE entre 61 y 70 s.** También en las versiones sin voz: los tiempos provisionales se calculan a ~3,3 palabras/s (ritmo de «Stickmans»), no a ritmo lento (el 83 salió de 1:34 por eso). Si el guion no cabe, se acorta el guion. Sin series nuevas: vídeos sueltos.
+- **⛔ LO QUE DICE EL GUION SE VE (casi siempre):** cada frase tiene su imagen literal en pantalla en el momento en que se dice.
+- **⛔ CARAS QUE CAMBIAN CADA POCO:** la expresión cambia cada 1–2 s (solo caras aprobadas), siguiendo lo que pasa.
+- **⛔ NADIE QUIETO MÁS DE 1 s:** cada personaje en pantalla está siempre haciendo algo visible (gesto, paso, mirada con giro de cabeza, reacción, objeto en la mano). Comprobar con script los tramos sin movimiento claro: máximo 1 s.
 - **⛔ NADA SOSO (83, «muy cutre y soso todo»):** gancho VISUAL fortísimo en el primer segundo (acción grande, explosión, algo imposible), algo nuevo cada 2–3 s, personajes que SIEMPRE hacen algo grande (gestos, pasos, reacciones exageradas, no solo respirar), andares con los pies clavados al suelo (nunca flotar ni patinar) y colores atractivos y saturados en lo protagonista (el tanque de un verde oliva apagado no luce).
 - Portada con el protagonista visible y sin rótulos encima.
 - Personajes distinguibles por silueta, no solo por color (casco, gorra, boina, gafas, bigote).
