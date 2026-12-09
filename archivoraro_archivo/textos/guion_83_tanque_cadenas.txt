@@ -4,7 +4,7 @@ la prueba del peligro (soldado que tantea y vuelve), «Y al otro lado, el enemig
 Datos reales: Sherman Crab, 43 cadenas, motor del tanque. Inventado: sargento, diálogos. NO se dicen cifras no comprobadas (velocidad, nº de minas).
 
 PARA ELEVENLABS (v4):
-Le colgó cuarenta y tres cadenas a la parte delantera de un tanque… y las puso a girar.
+Le colgó cuarenta y tres cadenas a un tanque… y las puso a girar.
 [angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas delante de esa colina, y tú te estás cargando el único tanque que nos queda!»
 Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».
 El sargento le cuenta que todos los que se metieron en ese campo no volvieron a salir.
