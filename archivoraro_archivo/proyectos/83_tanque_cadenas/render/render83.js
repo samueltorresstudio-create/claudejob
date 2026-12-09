@@ -1,0 +1,48 @@
+// render83.js — render del 83 a 60 fps (fondo 3D + personajes integrados) con varios navegadores en paralelo.
+//   node render83.js prueba            → 3 fotogramas en prueba/ y el tiempo por fotograma
+//   node render83.js full [workers]    → todos los fotogramas en frames/ (si se corta, se relanza y sigue donde iba)
+//   node render83.js montar            → 83_tanque_SIN_VOZ.mp4 (60 fps) + _VER.mp4 (ligera)
+// GPU=1 usa la tarjeta gráfica (más rápido); sin GPU usa SwiftShader (CPU, siempre funciona).
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { spawn, execSync } = require('child_process');
+const D = __dirname; const mode = process.argv[2] || 'prueba';
+const ARGS = process.env.GPU === '1' ? ['--ignore-gpu-blocklist', '--enable-gpu', '--allow-file-access-from-files']
+  : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'];
+const url = f => 'file:///' + path.join(D, f).replace(/\\/g, '/').replace(/^\/+/, '');
+async function worker(list, out) {
+  const b = await chromium.launch({ args: ARGS });
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('PAGE ERROR bg', e.message));
+  await p.goto(url('page_q.html') + '?s=scene83'); await p.waitForFunction(() => window.DONE, null, { timeout: 900000 });
+  const q = await b.newPage({ viewport: { width: 1080, height: 1920 } }); q.on('pageerror', e => console.log('PAGE ERROR comp', e.message));
+  await q.goto(url('comp83.html'));
+  for (const [i, s] of list) {
+    const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`); if (fs.existsSync(f)) continue;
+    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) })); r.feet = (s.chars || []).map(c => c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]), c.foot[1]]); return r; }, s);
+    const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], id: c.id || ('p' + k) }));
+    await q.evaluate(async ([img, cam, chars, depth, sun]) => { await DRAW2(cam, chars, img, depth, sun); }, [d.img, d.cam, chars, d.depth, d.sun]);
+    await q.screenshot({ path: f + '.tmp.jpg', type: 'jpeg', quality: 92 }); fs.renameSync(f + '.tmp.jpg', f);
+  }
+  await b.close();
+}
+(async () => {
+  const S = JSON.parse(fs.readFileSync(path.join(D, 'frames60.json'), 'utf8')).map((s, i) => [i, s]);
+  if (mode === 'prueba') {
+    fs.mkdirSync(path.join(D, 'prueba'), { recursive: true }); const t0 = Date.now();
+    const pick = [S[0], S[Math.floor(S.length / 3)], S[S.length - 1]];
+    await worker(pick, path.join(D, 'prueba'));
+    console.log(`PRUEBA_OK ${pick.length} fotogramas en ${((Date.now() - t0) / 1000).toFixed(0)} s (incluye la carga, ~30-60 s) · total a renderizar: ${S.length}`);
+  } else if (mode === 'full') {
+    const N = +(process.argv[3] || 4); fs.mkdirSync(path.join(D, 'frames'), { recursive: true });
+    const ps = [...Array(N).keys()].map(k => new Promise(r => { const c = spawn(process.execPath, [__filename, 'part', N, k], { stdio: 'inherit', env: process.env }); c.on('exit', r); }));
+    const t = setInterval(() => { const n = fs.readdirSync(path.join(D, 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length; console.log(`${n}/${S.length} fotogramas`); }, 60000);
+    await Promise.all(ps); clearInterval(t);
+    const n = fs.readdirSync(path.join(D, 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length;
+    console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
+  } else if (mode === 'part') {
+    const N = +process.argv[3], k = +process.argv[4];
+    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k), path.join(D, 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
+  } else if (mode === 'montar') {
+    execSync(`ffmpeg -loglevel error -y -framerate 60 -i frames/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 83_tanque_SIN_VOZ.mp4`, { cwd: D, stdio: 'inherit' });
+    execSync(`ffmpeg -loglevel error -y -i 83_tanque_SIN_VOZ.mp4 -vf scale=540:-2 -r 30 -c:v libx264 -crf 28 83_tanque_SIN_VOZ_VER.mp4`, { cwd: D, stdio: 'inherit' });
+    console.log('MONTAR_OK');
+  }
+})();
