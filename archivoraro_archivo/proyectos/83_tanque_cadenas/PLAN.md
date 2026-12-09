@@ -80,3 +80,6 @@ Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimient
 - Nido de la trinchera alemana: parte de atrás tapada con tierra (antes bloque negro). P19/P20 de lado, alemanes fuera del nido.
 - Bocetos: bocetos/video_v7/ (hoja_planos.jpg). Pendiente: MP3 del guion v5 para tiempos y render final a 60 fps.
 - P16 (09-12): el usuario: «tiene que ser un ciudadano en la calle normal, no un militar». Calle de pueblo nueva (`three/calle83.js`, solo visible con `calle=1`; coordenadas con `CW(lx,ly,lz)` en video83.py), sol propio del plano, ciego de paisano (abrigo, bufanda, sombrero, gafas oscuras), bastón hacia delante tocando el suelo (`brot`), caja en la acera.
+
+## v8 (09-12-2026) · acting realista
+Capa de vida en todos los planos (respirar, miradas, reacciones escalonadas con rebote, sacudidas con las explosiones, risa del alemán, manos arriba con impulso). Arreglos: humo P17 más pequeño, nido tapado P09/P19, agarrón P02, agachados P08 (hip +70, kneeOut .8), cámaras P03/P18/P21. Bocetos en `bocetos/video_v8/`. Falta: MP3 v5 → sync, render 60 fps en el PC (`node prepara.js` otra vez).

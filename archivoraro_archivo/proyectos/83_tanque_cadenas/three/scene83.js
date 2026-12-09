@@ -252,7 +252,7 @@ function explosion(x,z,age,k){const y=hgt(x,z);if(age<0||age>9)return 0;
  // 5. humo con volumen (iluminado por arriba) que sube despacio y se lo lleva el viento
  for(let i=0;i<16;i++){const h=hash(k*23+i),h2=hash(k*71+i*3);const a=age-.25-h*.6;if(a<0)continue;const life=5+h2*3;if(a>life)continue;const u=a/life;
   const ang=h*6.28,r=.3+h2*.7;const c=new THREE.Color('#6f6559').lerp(new THREE.Color('#b8afa2'),ss(0,.7,u));
-  P(TX.smoke,x+Math.cos(ang)*r+a*.55,y+.8+h2*1.6+a*(.45+h*.3),z+Math.sin(ang)*r+a*.2,1.1+a*(.55+h*.3),c,Math.min(1,a*2.5)*(1-u)*(1-u)*.6,false,0);}
+  P(TX.smoke,x+Math.cos(ang)*r+a*.55,y+.8+h2*1.6+a*(.45+h*.3),z+Math.sin(ang)*r+a*.2,(.9+a*(.38+h*.22)),c,Math.min(1,a*2.5)*(1-u)*(1-u)*.5,false,0);}
  // 6. terrones que vuelan y caen
  for(let i=0;i<60;i++){const h=hash(k*17+i*3),h2=hash(k*29+i*5),h3=hash(k*37+i);const a=age-h3*.05;if(a<0||a>2.6)continue;
   const sp=4+h*10,ang=h2*6.28,el=.85+h3*.6;const vx=Math.cos(ang)*Math.cos(el)*sp*.45,vz=Math.sin(ang)*Math.cos(el)*sp*.45,vy=Math.sin(el)*sp;
@@ -316,7 +316,7 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);scene.add(WRK);addMarks(g.scene);
  CALLE=buildCalle(scene,{tex,STD,hgt});window.CALLE={Y0:CALLE.Y0,X0:CALLE.X0,Z0:CALLE.Z0};const H0=window.HGT;window.HGT=(x,z)=>{if(CALLE.G.visible){const [lx,lz]=CALLE.loc(x,z);if(Math.abs(lx)<35&&Math.abs(lz)<5.6)return CALLE.Y0+(Math.abs(lz)>3.05?.16:0);}return H0?H0(x,z):hgt(x,z);};
- {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.7,.74,3.88),soilM);nb.position.set(51.16,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);} // parte de atrás del nido: tierra, no un bloque negro
+ {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.98,.74,3.88),soilM);nb.position.set(51.0,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);const sl=new THREE.Mesh(new THREE.BoxGeometry(.04,.16,1.6),STD({color:0x14100c}));sl.position.set(50.0,hgt(50,0)+.6,0);scene.add(sl);} // nido: tierra con una tronera estrecha (antes un bloque negro) // parte de atrás del nido: tierra, no un bloque negro
  if(++ready===2)window.DONE=true;});});
 const CHARS={};window.CHARS=CHARS;
 // ---------- SHOT ----------

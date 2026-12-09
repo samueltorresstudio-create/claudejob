@@ -26,12 +26,46 @@ def walkF(ph, amp=1):   # el andar de los personajes 2D (mismo que el 82): piern
             "head": [0, 4 * abs(sn) * amp, -3 * sn * amp]}
 def N(x, sd):   # ruido suave (suma de senos) para que nadie esté quieto como una pegatina
     return (math.sin(x * 1.0 + sd * 1.7) + .6 * math.sin(x * 2.3 + sd * 3.1) + .3 * math.sin(x * 4.1 + sd * .7)) / 1.9
+def spring(x):   # 0→1 con un pequeño rebote al final (giro de cabeza con inercia, como en la referencia)
+    if x <= 0: return 0.0
+    if x >= 1.4: return 1.0
+    return 1 - math.exp(-5.5 * x) * math.cos(7.5 * x)
+def mix(a, b, k): return [x + (y - x) * k for x, y in zip(a, b)] if isinstance(a, list) else a + (b - a) * k
 def life(c, t, i):
+    """Movimiento vivo (ref. @segmentzero): nadie quieto como una pegatina.
+    - respiración: la cabeza sube y baja muy poco (0,3 Hz) y el cuerpo se balancea
+    - miradas: los ojos cambian de punto de vez en cuando con un salto rápido (sacádica)
+    - REACCIÓN (c["react"]=[t, cara, mirada]): a ese instante la cara cambia de golpe y la cabeza gira con rebote;
+      sobresalto (cabeza atrás + cuerpo hacia atrás) si la cara nueva es sorpresa. Escalonado por personaje (i·0,18 s)
+    - TEMBLOR (c["sacude"]=[t0, fuerza]): explosión cerca → cabeza y cuerpo se sacuden y se agachan un instante
+    - RISA (c["risa"]=1): cabeza hacia atrás y rebotes cortos"""
     c = dict(c); sd = i * 2.3 + len(c.get("who", "")) * 1.1
-    if "head" not in c: c["head"] = [N(t * .9, sd) * 5, N(t * .7, sd + 2) * 3, N(t * .8, sd + 4) * 5]
-    c["lean"] = c.get("lean", 0) + N(t * .5, sd + 6) * 2.5
+    hd = list(c.get("head", [0, 0, 0])); lean = c.get("lean", 0)
+    hd[0] += N(t * .9, sd) * 4; hd[1] += 3 * math.sin(t * 1.9 + sd) + N(t * .7, sd + 2) * 2; hd[2] += N(t * .8, sd + 4) * 4
+    lean += N(t * .5, sd + 6) * 2.5
+    lk = list(c.get("look", [0, 0])); sac = math.floor((t + sd) / 1.3); lk = [lk[0] + 3 * math.sin(sac * 12.9898 + sd), lk[1] + 2 * math.sin(sac * 78.233 + sd)]
+    if c.get("react"):
+        tr, face2, look2 = c.pop("react"); tr += i * .18; x = t - tr
+        if x >= 0:
+            k = spring(x / .45); lk = mix(lk, look2, k) if look2 else lk; c["face"] = face2 or c.get("face")
+            if face2 == "k_sorpresa":   # sobresalto: cabeza atrás y arriba, cuerpo hacia atrás, y vuelve
+                j = math.exp(-6 * x) * math.sin(min(x, .5) * 6.3)
+                hd[1] -= 22 * j; hd[2] += 8 * j; lean -= 9 * j
+            else: hd[2] += 10 * (1 - k) * math.sin(x * 18)
+    if c.get("sacude"):
+        t0, f = c.pop("sacude")
+        for tb in (t0 if isinstance(t0, list) else [t0]):
+            x = t - tb - i * .05
+            if 0 <= x < 1.2:
+                e = math.exp(-4 * x) * f; hd[0] += 9 * e * math.sin(x * 47); hd[1] += 16 * e; lean += 7 * e * math.sin(x * 31); hd[2] += 7 * e * math.sin(x * 39)
+    if c.pop("risa", 0):
+        b = abs(math.sin(t * 9)); hd[1] -= 10 + 8 * b; hd[2] -= 6; lean -= 3 + 2 * b
+    c["head"] = hd; c["lean"] = lean; c["look"] = lk
     if "blink" not in c: c["blink"] = 1 if ((t + sd * 1.37) % (2.6 + (i % 3) * .7)) < .11 else 0
     return c
+def manos_arriba(t, tr, i):   # levantar las manos con impulso (sube rápido, se pasa un poco y se queda)
+    k = spring((t - tr - i * .22) / .35); lo, hi = [300, 300], [300, -900]
+    d = mix(lo, hi, max(0, k)); return {"L": {"d": d, "hand": "open", "front": 1}, "R": {"d": d, "hand": "open", "front": 1}}
 def W(d, ph, amp=1): d = dict(d); d.update(walkF(ph, amp)); return d
 # cada plano: texto (frase de la voz), dur (s, provisional), sc, t0 (tiempo del mundo al empezar), cámara inicio→fin (p, l),
 # fov, follow (la cámara acompaña al tanque en x), chars(u, t) → lista, boom, key (u del boceto)
@@ -45,15 +79,15 @@ plano(n="P01_gancho", text="Le colgó cuarenta y tres cadenas a un tanque… y l
 # 02 · el sargento lo agarra del cuello junto al tanque (tanque entero detrás, en diagonal)
 plano(n="P02_cuello", text="[angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas ahí delante,", dur=4.6, sc=STILL, t0=1,
       p0=[-6.2, 2.4, 8.6], p1=[-6.8, 2.2, 8.0], l0=[-12.0, 1.3, 1.0], l1=[-12.2, 1.3, 1.2], fov=40, key=.5,
-      chars=lambda u, t: [{"who": "tq", "foot": [-11.2, 2.5], "face": "k_chulo", "look": [-14, 4]},
-                          {"who": "sg", "foot": [-10.2, 2.95], "face": "k_rabia", "lean": -6, "look": [-16, 0],
-                           "pose": {"L": {"d": [-330, -260], "hand": "fist"}, "R": {"d": [160, -380], "hand": "fist"}}}])
+      chars=lambda u, t: [{"who": "tq", "foot": [-11.2 + .03 * math.sin(t * 13), 2.5], "face": "k_chulo", "look": [-14, 4], "head": [6 * math.sin(t * 13), 0, 5 * math.sin(t * 13 + 1)]},
+                          {"who": "sg", "foot": [-10.2, 2.95], "face": "k_rabia", "lean": -6 + 4 * math.sin(t * 13), "look": [-16, 0],
+                           "pose": {"L": {"d": [-330, -260 + 40 * math.sin(t * 6.5)], "hand": "fist"}, "R": {"d": [-260, 40 + 30 * math.sin(t * 13)], "hand": "fist", "front": 1}}}])
 # 03 · contraplano por detrás del tanque: el campo de minas con los carteles «ahí delante»
 plano(n="P03_campo_delante", text="y tú le estás colgando cadenas al único tanque que nos queda!»", dur=3.6, sc=STILL, t0=2,
-      p0=[-27.0, 6.8, -2.4], p1=[-26.0, 7.0, -2.8], l0=[-2, 0, 1.2], l1=[0, 0, 1.2], fov=40, key=.5,
-      chars=lambda u, t: [{"who": "sg", "foot": [-11.2, -3.0], "face": "k_rabia",
-                           "pose": {"L": {"d": [-10, 470]}, "R": {"d": [420, -260], "hand": "open"}}},
-                          {"who": "tq", "foot": [-12.4, -2.4], "face": "k_chulo"}])
+      p0=[-22.0, 4.2, 10.0], p1=[-21.0, 4.4, 9.4], l0=[-6.0, .6, -1.0], l1=[-5.0, .6, -1.0], fov=40, key=.5, fill=1,
+      chars=lambda u, t: [{"who": "sg", "foot": [-11.9, 4.9], "face": "k_rabia", "look": [-6, 0], "flip": True,
+                           "pose": {"L": {"d": [-10, 470]}, "R": {"d": [420, -260 + 50 * math.sin(t * 5)], "hand": "open"}}},
+                          {"who": "tq", "foot": [-12.8, 3.4], "face": "k_chulo", "look": [8, 0]}])
 # 04 · ni levanta la vista: aprieta un tornillo del brazo del rotor
 plano(n="P04_tornillo", text="Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».", dur=5.0, sc=STILL, t0=1.6,
       p0=[-5.6, 2.3, 7.4], p1=[-6.2, 2.1, 6.8], l0=[-11.4, 1.2, 1.4], l1=[-11.6, 1.2, 1.4], fov=40, key=.45,
@@ -67,29 +101,31 @@ plano(n="P05_no_volvieron", text="El sargento le cuenta que todos los que se met
 plano(n="P06_ninguna", text="Y lo único que le contesta es: «Yo no voy a pisar ninguna».", dur=3.6, sc=STILL, t0=4,
       p0=[-7.0, 3.3, 7.8], p1=[-7.5, 3.4, 7.4], l0=[-14.0, 1.6, .6], l1=[-14.2, 1.7, .6], fov=40, key=.6,
       chars=lambda u, t: [{"who": "tq", "foot": [-15.9, 1.95, .7], "face": "k_chulo", "look": [10, 0]},
-                          {"who": "sg", "foot": [-11.6, 2.9], "face": "k_sorpresa", "look": [-12, -6]}])
+                          {"who": "sg", "foot": [-11.6, 2.9], "face": "k_rabia", "look": [-12, -6], "react": [4 + 2.2, "k_sorpresa", [-14, -10]]}])
 # 07 · bombardean la colina: bajan corriendo de la trinchera
-plano(n="P07_bombardeo", text="Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y quedarse quieto es peor que cruzar.", dur=6.0, sc=STILL, t0=5,
+plano(n="P07_bombardeo", text="Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y quedarse quieto es peor que cruzar.", dur=6.0, sc=STILL, t0=5, fill=1,
       p0=[-16.0, 4.6, 12.5], p1=[-17.0, 4.2, 11.5], l0=[-25, 1.6, 2], l1=[-24, 1.4, 2], fov=40, key=.45,
       boom=[[-28.2, -1.5, 5.2, 2.2], [-29.0, 5.5, 6.9, 2.4], [-27.6, 8.5, 8.0, 2.0], [-29.5, 1.5, 9.6, 2.4]],
-      chars=lambda u, t: [W({"who": w, "foot": [-24.6 + 2.6 * u + dx, z], "face": "k_sorpresa", "lean": 10, "look": [12, 0]}, t * 11 + dx)
+      chars=lambda u, t: [W({"who": w, "foot": [-24.6 + 2.6 * u + dx, z], "face": "k_sorpresa", "lean": 10, "look": [12, 0], "sacude": [[5.2, 6.9, 8.0, 9.6], 1.0]}, t * 11 + dx)
                           for w, dx, z in (("sg", .8, 2.0), ("s1", -.4, 3.4), ("by", .2, .6), ("s2", -1.0, 1.4))])
 # 08 · arrastrándose hasta el borde del campo (tumbados, avanzando hacia la alambrada)
-def crawl(u, t):
+def crawl(u, t):   # agachados: piernas dobladas, cuerpo hacia delante, a pasos cortos detrás del parapeto de sacos
     out = []
-    for w, x, z in (("sg", -12.0, 3.6), ("s1", -14.2, 5.6), ("by", -16.2, 3.4), ("s2", -18.0, 5.4)):
-        xx = x + 1.6 * u + .06 * math.sin(t * 5 + x)
-        out.append({"who": w, "foot": [xx, .3, z], "face": "k_rabia" if w == "sg" else "k_sorpresa", "rot": 88, "pivot": [595, 1500], "look": [10, 0]})
+    for i, (w, x, z) in enumerate((("sg", -12.4, 3.2), ("s1", -13.8, 4.0), ("by", -15.1, 3.1), ("s2", -16.4, 3.9))):
+        ph = t * 7 + i * 1.7; d = W({"who": w, "foot": [x + 1.8 * u, z], "face": "k_rabia" if w == "sg" else "k_sorpresa", "look": [12, 2], "lean": 12}, ph, .55)
+        d["legIK"]["hip"][1] += 70; d["legIK"]["kneeOut"] = .8
+        if w == "sg": d["pose"] = {"L": {"d": [-10, 420]}, "R": {"d": [380, -120 + 40 * math.sin(t * 4)], "hand": "open"}}
+        out.append(d)
     return out
-plano(n="P08_arrastrandose", text="Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.", dur=5.0, sc=STILL, t0=6,
-      p0=[-21.0, 4.6, 17.0], p1=[-19.5, 4.4, 16.5], l0=[-13.5, .4, 3.0], l1=[-12.5, .4, 3.0], fov=40, key=.5, chars=crawl, footY=True)
+plano(n="P08_arrastrandose", text="Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.", dur=5.0, sc=STILL, t0=6, fill=1,
+      p0=[-15.5, 2.0, 11.5], p1=[-14.3, 1.9, 11.2], l0=[-14.0, .7, 3.4], l1=[-12.8, .7, 3.4], fov=40, key=.5, chars=crawl)
 # 09 · al otro lado, el enemigo tranquilo con su café
 plano(n="P09_enemigo", text="Y al otro lado, el enemigo está teniendo el día más fácil de su guerra.", dur=4.4, sc=STILL, t0=2.5,
       p0=[43.6, 2.8, 9.6], p1=[44.6, 2.4, 8.6], l0=[50.4, 1.3, 1.8], l1=[50.4, 1.25, 2.0], fov=40, key=.5,
-      chars=lambda u, t: [{"who": "al", "foot": [50.0, 3.0], "face": "k_contento", "look": [-10, 0],
+      chars=lambda u, t: [{"who": "al", "foot": [50.0, 3.0], "face": "k_contento", "look": [-10, 0], "risa": 1,
                            "pose": {"L": {"d": [-10, 470]}, "R": {"d": [140, -300], "hand": "fist", "prop": "mug", "ps": 1, "front": 1}}},
                           {"who": "of", "foot": [50.6, 1.4], "face": "k_chulo",
-                           "pose": {"L": {"d": [-170, -330], "hand": "fist", "front": 1}, "R": {"d": [-170, -330], "hand": "fist", "prop": "prismaticos", "ps": .9, "front": 1}}}])
+                           "pose": {"L": {"d": mix([-170, -330], [-60, 120], spring(t - 3.6)), "hand": "fist", "front": 1}, "R": {"d": mix([-170, -330], [-60, 120], spring(t - 3.6)), "hand": "fist", "prop": "prismaticos", "ps": .9, "front": 1}}}])
 # 10 · solo tiene que esperar: desde su trinchera, todo el campo hasta nuestra colina
 plano(n="P10_esperar", text="Solo tiene que esperar a que alguien pise una mina.", dur=3.2, sc=STILL, t0=3,
       p0=[55.2, 2.3, 2.6], p1=[54.8, 2.2, 2.2], l0=[10, 1.6, 0], l1=[8, 1.6, 0], fov=34, key=.5,
@@ -99,14 +135,14 @@ plano(n="P10_esperar", text="Solo tiene que esperar a que alguien pise una mina.
 plano(n="P11_bayoneta", text="Así que el sargento manda a un soldado a pinchar el suelo con una bayoneta…", dur=4.2, sc=STILL, t0=1,
       p0=[-4.6, 2.1, -8.6], p1=[-5.0, 1.9, -8.0], l0=[-8.8, .6, -3.0], l1=[-8.7, .6, -3.0], fov=40, key=.55,
       chars=lambda u, t: [{"who": "by", "foot": [-8.9, -2.5], "face": "k_sorpresa", "look": [4, 10], "lean": 8,
-                           "pose": {"L": {"d": [160, 260], "hand": "fist"}, "R": {"d": [220, 300], "hand": "fist", "prop": "rifle", "ps": 1.2, "front": 1}}},
+                           "pose": {"L": {"d": [160, 260 + 60 * max(0, math.sin(t * 5))], "hand": "fist"}, "R": {"d": [220, 300 + 60 * max(0, math.sin(t * 5))], "hand": "fist", "prop": "rifle", "ps": 1.2, "front": 1}}},
                           {"who": "sg", "foot": [-11.0, -1.6], "face": "k_chulo", "look": [10, 4]}])
 # 12 · vuelve temblando: «tres minas, en un solo metro»
 plano(n="P12_tres_minas", text="y vuelve con las manos temblando: tres minas, en un solo metro.", dur=3.8, sc=STILL, t0=2,
       p0=[-6.4, 2.2, 7.6], p1=[-6.8, 2.1, 7.2], l0=[-12.0, 1.3, 1.2], l1=[-12.2, 1.3, 1.2], fov=40, key=.5,
       chars=lambda u, t: [{"who": "by", "foot": [-10.4, 2.4 + .02 * math.sin(t * 40)], "face": "k_sorpresa", "look": [-10, 0],
                            "pose": {"L": {"d": [-260, -380], "hand": "open", "front": 1}, "R": {"d": [260, -380], "hand": "open", "front": 1}}},
-                          {"who": "sg", "foot": [-11.6, 3.3], "face": "k_sorpresa", "look": [10, 0]},
+                          {"who": "sg", "foot": [-11.6, 3.3], "face": "k_rabia", "look": [-6, 0], "react": [2 + 1.4, "k_sorpresa", [12, 0]]},
                           {"who": "tq", "foot": [-12.8, 2.6], "face": "k_chulo", "look": [10, 0]}])
 # 13 · arranca el motor y se mete en el campo (lateral general que lo acompaña)
 plano(n="P13_arranca", text="Entonces el de las cadenas arranca el motor, y se mete en el campo.", dur=4.2, sc=DRIVE, t0=.2,
@@ -115,7 +151,7 @@ plano(n="P13_arranca", text="Entonces el de las cadenas arranca el motor, y se m
 plano(n="P14_bum", text="¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.", dur=5.0, sc=DRIVE, t0=4.0,
       p0=[1.0, 7.5, 11.0], p1=[3.5, 7.0, 11.5], l0=[-8.5, .8, 0], l1=[-6.5, .8, 0], fov=40, key=.35, follow=.85, chars=lambda u, t: [])
 # 15 · «una mina solo explota si alguien la pisa»: las tres minas de la bayoneta
-plano(n="P15_mina", text="Verás: una mina solo explota si alguien la pisa.", dur=3.2, sc=STILL, t0=3,
+plano(n="P15_mina", text="Verás: una mina solo explota si alguien la pisa.", dur=3.2, sc=STILL, t0=3, fill=1,
       p0=[-5.6, 2.4, -0.6], p1=[-6.0, 2.1, -1.0], l0=[-8.4, .1, -3.3], l1=[-8.4, .1, -3.35], fov=40, key=.5,
       chars=lambda u, t: [W({"who": "s1", "foot": [-9.6 + .5 * u, -2.6], "face": "k_sorpresa", "look": [6, 8]}, t * 8, .6)])
 # 16 · el ciego con el bastón (comparación)
@@ -132,27 +168,25 @@ plano(n="P17_43_bastones", text="Pues esto es lo mismo, pero con cuarenta y tres
       p0=[5.5, 6.8, 11.5], p1=[6.5, 7.0, 12.0], l0=[-4.5, .4, 0], l1=[-3.5, .4, 0], fov=40, key=.8, follow=.9, chars=lambda u, t: [])
 # 18 · cruza el campo entero y detrás queda un camino limpio (aérea alta; el pelotón camina de pie por el pasillo)
 def peloton(u, t, x0):
-    return [W({"who": w, "foot": [x0 + dx, z], "face": "k_contento", "look": [10, 0]}, t * 9 + dx)
-            for w, dx, z in (("sg", 0, .5), ("s1", -1.4, -.4), ("by", -2.8, .4), ("s2", -4.2, -.3))]
+    return [W({"who": w, "foot": [x0 + dx, z], "face": "k_contento", "look": [10 + 8 * math.sin(t * .9 + dx), 0]}, t * 9 + dx)
+            for w, dx, z in (("sg", 0, .7), ("s1", -1.5, -.7), ("by", -2.6, 1.0), ("s2", -4.0, -.2))]
 plano(n="P18_camino", text="Así que el tanque cruza el campo entero, y detrás queda un camino limpio.", dur=4.6, sc=DRIVE, t0=26,
-      p0=[-6, 16, 9], p1=[-3, 13, 7], l0=[12, 0, 0], l1=[14, 0, 0], fov=42, key=.55, follow=1.0,
+      p0=[-9.0, 3.4, 6.5], p1=[-8.0, 3.3, 6.3], l0=[11.0, .8, -2.0], l1=[12.0, .8, -2.0], fov=40, key=.55, follow=1.0, fill=1,
       chars=lambda u, t: peloton(u, t, tx(DRIVE, t) - 9))
 # 19 · el enemigo se encuentra el tanque encima de su trinchera
-plano(n="P19_trinchera", text="Y el enemigo, que solo esperaba oír una pisada… se encuentra el tanque encima de su trinchera.", dur=5.2, sc=FINAL, t0=1.5,
+plano(n="P19_trinchera", text="Y el enemigo, que solo esperaba oír una pisada… se encuentra el tanque encima de su trinchera.", dur=5.2, sc=FINAL, t0=1.5, fill=1,
       p0=[57.6, 3.0, 9.8], p1=[56.8, 3.0, 9.2], l0=[48.0, 1.6, 2.4], l1=[48.3, 1.6, 2.6], fov=40, key=.7,
-      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "look": [-10, -6], "flip": True},
-                          {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "look": [-10, -6], "flip": True,
+      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_contento", "look": [10, 0], "flip": True, "react": [1.5 + 1.0, "k_sorpresa", [-12, -6]]},
+                          {"who": "of", "foot": [50.9, 2.9], "face": "k_chulo", "look": [8, 2], "flip": True, "react": [1.5 + 1.0, "k_sorpresa", [-12, -6]],
                            "pose": {"L": {"d": [-10, 470]}, "R": {"d": [-10, 470], "hand": "fist", "prop": "prismaticos", "ps": .9}}}])
 # 20 · levanta las manos (deadpan)… y nadie ha pisado una sola mina
-plano(n="P20_manos", text="[deadpan] Así que levanta las manos…", dur=2.2, sc=STOPF, t0=8.2,
+plano(n="P20_manos", text="[deadpan] Así que levanta las manos…", dur=2.2, sc=dict(STOPF, spinT=None), t0=8.2, fill=1,
       p0=[56.4, 2.9, 9.0], p1=[56.8, 3.0, 9.4], l0=[49.3, 1.7, 2.5], l1=[49.3, 1.7, 2.5], fov=40, key=.6,
-      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "flip": True,
-                           "pose": {"L": {"d": [300, -900], "hand": "open", "front": 1}, "R": {"d": [300, -900], "hand": "open", "front": 1}}},
-                          {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "flip": True,
-                           "pose": {"L": {"d": [300, -900], "hand": "open", "front": 1}, "R": {"d": [300, -900], "hand": "open", "front": 1}}}])
-plano(n="P21_nadie", text="y nadie ha pisado una sola mina.", dur=3.0, sc=STOPF, t0=10.4,
-      p0=[31, 9, 10], p1=[28, 14, 12], l0=[42, 0.5, 0], l1=[40, 0, 0], fov=42, key=.5,
-      chars=lambda u, t: peloton(u, t, 35.5))
+      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "flip": True, "pose": manos_arriba(t, 8.35, 0)},
+                          {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "flip": True, "pose": manos_arriba(t, 8.35, 1)}])
+plano(n="P21_nadie", text="y nadie ha pisado una sola mina.", dur=3.0, sc=dict(STOPF, spinT=None), t0=10.4,
+      p0=[20.0, 3.2, 6.5], p1=[21.0, 3.4, 6.8], l0=[40.0, .9, -.5], l1=[40.5, .9, -.5], fov=40, key=.5, fill=1,
+      chars=lambda u, t: peloton(u, t, 36.0))
 
 def frames(pl, fps, only_key=False):
     n = max(2, round(pl["dur"] * fps)); out = []

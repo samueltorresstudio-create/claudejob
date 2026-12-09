@@ -417,3 +417,6 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 ### 83 · Gafas descolocadas (09-12-2026)
 - El usuario vio las gafas mal: `calcoGeom` da el ojo de «k_sorpresa» (círculo grande) en su parte de abajo, así que las gafas quedaban bajas y más pequeñas que el ojo, y las del ciego eran dos manchas sin montura.
 - Arreglo: `eyeGeom(f)` + `gafas83()` en `83_tanque_cadenas/three/chars83_2d.js` (centro real del ojo redondo, lente = radio del ojo + 26, puente y patillas cortas). Comprobar SIEMPRE las gafas con TODAS las caras del reparto, de cerca, antes de los bocetos.
+
+## 83 · Agachados que flotan
+- legIK hip +150 con kneeOut .55 deja el cuerpo «colgado» sobre unas patas larguísimas. Para agacharse: hip +60–80, kneeOut ~.8, lean ≤ 12.

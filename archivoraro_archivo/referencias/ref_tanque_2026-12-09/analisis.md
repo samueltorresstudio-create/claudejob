@@ -33,3 +33,11 @@ plano cenital de varios vehículos en la carretera, plano a través de prismáti
 - Torreta fundida redondeada, cañón corto, jefe asomado por la escotilla.
 - Luz de hora dorada lateral: un lado del tanque muy iluminado y el otro en sombra fresca → volumen.
 **Color general**: tierra naranja intensa, cielo azul limpio, sombras largas casi negras-azuladas, alto contraste. Nada de bruma lechosa delante del tanque.
+
+## Cómo se mueven los personajes (análisis 09-12-2026, para el «acting» del 83)
+- Casi no andan: lo que se mueve es la cámara. Los personajes, en cambio, **nunca están quietos**: respiran (bote suave) y miran alrededor.
+- **Reacción en la palabra clave**: la cabeza gira hacia lo que pasa con inercia (se pasa un poco y vuelve) y la cara cambia de golpe (bizca → ojos abiertos → sorpresa).
+- **En grupo no reaccionan a la vez**: cada uno 0,1–0,3 s después del anterior.
+- Risa = ojos cerrados, cabeza atrás y bote del cuerpo.
+- Objetos en uso (taza, palo, fusil) y **temblor/sacudida** cuando pasa el tanque o explota algo.
+- En el 83: capa `life()` en video83.py (respirar, miradas, `react`, `sacude`, `risa`), `spring()` para gestos con rebote, `manos_arriba()`.
