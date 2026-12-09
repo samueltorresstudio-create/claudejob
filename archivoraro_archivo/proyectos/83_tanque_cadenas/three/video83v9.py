@@ -171,6 +171,15 @@ def manos20(u, t):   # rendición: manos arriba temblando, se miran entre ellos
 from_old("P20_manos", chars=manos20, p0=[57.0, 2.9, 9.8], p1=[57.4, 3.0, 10.2], l0=[49.6, 3.1, 2.7], l1=[49.6, 3.1, 2.7])
 from_old("P21_nadie", chars=lambda u, t: peloton9(u, t, 33.0 + 1.1 * (t - 10.4)))
 
+# ---------- tiempos reales de la voz ----------
+# Con el MP3 del guion v6: DURS="d1,d2,…,d20" (segundos de cada una de las 20 frases, en orden). La 2.ª y 3.ª frase
+# (cuello + tornillo) van en el mismo bloque. Así se resincroniza TODO sin tocar nada más.
+import os
+if os.environ.get("DURS"):
+    d = [float(x) for x in os.environ["DURS"].split(",")]; assert len(d) == 20, "hacen falta 20 duraciones"
+    d = [d[0], d[1] + d[2]] + d[3:]
+    for sg_, x in zip(S, d): sg_["dur"] = x
+    dB[:] = [d[1] * 0.5, d[1] * 0.5]; PH = (1.3, d[1] * .3, d[1] * .45, d[1] - 2.0, d[1])
 # ---------- tiempos y cámara ----------
 T0 = []; acc = 0
 for s in S: T0.append(acc); acc += s["dur"]
