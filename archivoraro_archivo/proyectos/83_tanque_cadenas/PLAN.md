@@ -39,3 +39,10 @@ Reparto en `three/chars83_2d.js` (se carga tras chars82.js, vía `comp83.html`; 
 - s1 gordito con casco con red (1,50) · s2 bajito en pera con gafas (1,42)
 - al alemán del café: pera, Stahlhelm verdoso, rubio · of oficial alemán: alto, gorra de plato, monóculo y bigotito
 Objetos nuevos: ACT.PROP.llave, ACT.PROP.prismaticos. Bocetos en `bocetos/reparto_clasico/`.
+
+## ESCENARIO v2 «realista pero animado» (09-12-2026, el usuario: «fíjate en el vídeo»)
+`three/veg83.js`: árboles de tarjetas de hojas (cipreses, olivos, robles) con viento (uniform WIND = t), setos de hojas, viñedo,
+matas secas y piedras, cordilleras azuladas lejanas (sin niebla), casas de piedra con teja; suelo ocre (groundColor: tierra seca,
+hierba agostada, campos en mosaico, camino). En scene83: luz más blanca y fuerte (exp 1.0, sol 4.3, hemi 1.15), bruma clara,
+hierba seca a matas con viento, sacos sin cuadrícula. Los árboles/setos de bolas del glb se ocultan.
+Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimiento_v2.mp4.
