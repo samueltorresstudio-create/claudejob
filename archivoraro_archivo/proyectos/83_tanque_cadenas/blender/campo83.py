@@ -109,7 +109,8 @@ bu = OB('setos', .0, smooth=True)
 for side in (-1, 1):
     for k in range(70):
         x = -40 + k * 1.4; z = side * (29 + math.sin(k * .5) * .8)
-        y = hgt(x, z); bu.ico((x, y + 1.0, z), random.uniform(1.1, 1.7), M['arbusto' if k % 3 else 'arbusto2'], sc=(1, random.uniform(.7, 1.1), 1), sub=2)
+        y = hgt(x, z); bu.ico((x, y + .9, z), random.uniform(1.0, 1.5), M['arbusto' if k % 3 else 'arbusto2'], sc=(1, random.uniform(.7, 1.0), 1), sub=2)
+        for _ in range(2): bu.ico((x + random.uniform(-.8, .8), y + random.uniform(1.2, 2.2), z + random.uniform(-.6, .6)), random.uniform(.5, .9), M['hoja'], sub=2)
 bu.finish()
 trees = OB('arboles', .0, smooth=True); trunks = OB('troncos', .01)
 TPOS = []
@@ -119,10 +120,14 @@ for k in range(10): TPOS.append((60 + random.uniform(0, 30), random.uniform(-40,
 for (x, z, kind) in TPOS:
     y = hgt(x, z)
     if kind == 'alamo':
-        trunks.cyl((x, y, z), (x, y + 3, z), .2, M['tronco'], seg=7, r1=.14); trees.ico((x, y + 7, z), 1.3, M['hoja'], sc=(1, 3.6, 1), sub=2)
+        trunks.cyl((x, y, z), (x, y + 9, z), .2, M['tronco'], seg=7, r1=.06)
+        for q in range(9):   # álamo: copa estrecha hecha de racimos
+            hy = 2.5 + q * .85; rr = 1.25 * math.sin(math.pi * (q + .6) / 10) + .25
+            for _ in range(2): trees.ico((x + random.uniform(-.35, .35), y + hy + random.uniform(-.2, .2), z + random.uniform(-.35, .35)), rr * random.uniform(.75, 1.05), M['hoja' if (q + _) % 2 else 'arbusto'], sub=2)
     else:
         hh = random.uniform(4, 6.5); trunks.cyl((x, y, z), (x, y + hh * .55, z), .3, M['tronco'], seg=7, r1=.2)
-        for q in range(4): trees.ico((x + random.uniform(-1.4, 1.4), y + hh * .6 + random.uniform(0, 1.8), z + random.uniform(-1.4, 1.4)), random.uniform(1.6, 2.4), M['hoja' if q % 2 else 'arbusto'], sub=2)
+        for q in range(4): trunks.cyl((x, y + hh * .45, z), (x + random.uniform(-1.6, 1.6), y + hh * .75, z + random.uniform(-1.6, 1.6)), .12, M['tronco'], seg=6, r1=.06)
+        for q in range(14): trees.ico((x + random.uniform(-2.0, 2.0), y + hh * .62 + random.uniform(-.4, 2.4), z + random.uniform(-2.0, 2.0)), random.uniform(.9, 1.5), M['hoja' if q % 3 else 'arbusto'], sub=2)
 trees.finish(); trunks.finish()
 fm = OB('granja', .04)
 for (x, z, w, d, h_, ry) in [(-18, 46, 9, 5, 3.4, .1), (-8, 52, 6, 4, 2.6, 1.6)]:
