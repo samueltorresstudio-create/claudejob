@@ -24,7 +24,7 @@ const blot=(g,w,h,n,cols,r0,r1,a=.25)=>{for(let i=0;i<n;i++){g.globalAlpha=a*(.4
 const specks=(g,w,h,n,cols,r0,r1,a=.6)=>{for(let i=0;i<n;i++){g.globalAlpha=a*(.3+.7*rnd());g.fillStyle=cols[i%cols.length];g.fillRect(rnd()*w,rnd()*h,r0+rnd()*(r1-r0),r0+rnd()*(r1-r0));}g.globalAlpha=1;};
 // ---------- texturas ----------
 const T={
- paint:tex(512,512,(g,w,h)=>{g.fillStyle='#4c5a26';g.fillRect(0,0,w,h);blot(g,w,h,90,['#44521f','#56652c','#4f5e28','#5a6830'],8,60,.3);
+ paint:tex(512,512,(g,w,h)=>{g.fillStyle='#55701f';g.fillRect(0,0,w,h);blot(g,w,h,90,['#4c641c','#62802a','#526c20','#6c8a30'],8,60,.3);
    for(let i=0;i<40;i++){g.strokeStyle=rnd()<.5?'rgba(60,50,30,.10)':'rgba(140,120,80,.08)';g.lineWidth=1+rnd()*2;const x=rnd()*w;g.beginPath();g.moveTo(x,rnd()*h*.4);g.lineTo(x+rnd()*4-2,h*(.5+rnd()*.5));g.stroke();}
    specks(g,w,h,300,['#6e7448','#333a1c','#7a7c50'],1,3,.35);}),
  dustpaint:tex(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#f2ead8');gr.addColorStop(1,'#c9b08a');g.fillStyle=gr;g.fillRect(0,0,w,h);blot(g,w,h,40,['#d8c4a0','#ffffff'],10,50,.4);}),
@@ -58,9 +58,9 @@ function dusty(m,k){m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.repla
   float d=smoothstep(1.05,.22,vWp.y)*(.45+.35*n2+.2*n3);
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.4,.27),clamp(d*${(k*.7).toFixed(2)},0.,.6));`);};return m;}
 const MAT={
- oliva:dusty(STD({map:T.paint,roughness:.7,metalness:.12}),.35),oliva2:dusty(STD({map:T.paint,color:0xd8dcc8,roughness:.72,metalness:.12}),.35),acero:STD({map:T.steel,roughness:.45,metalness:.7}),
+ oliva:dusty(STD({map:T.paint,roughness:.5,metalness:.22}),.2),oliva2:dusty(STD({map:T.paint,color:0xe4ead0,roughness:.52,metalness:.22}),.2),acero:STD({map:T.steel,roughness:.45,metalness:.7}),
  goma:dusty(STD({map:T.rubber,roughness:.95}),.5),negro:STD({color:0x1e1c1a,roughness:.7}),lona:STD({map:T.canvas}),madera:STD({map:T.wood}),estrella:STD({color:0xe4e0d0,roughness:.7}),
- cristal:STD({color:0x1a2228,roughness:.08,metalness:.4}),oxido:STD({map:T.rust,roughness:.9,metalness:.3}),cadena:STD({map:T.steel,roughness:.5,metalness:.75}),bidon:STD({map:T.paint,color:0xb8c0a0,roughness:.7,metalness:.2}),
+ cristal:STD({color:0x1a2228,roughness:.08,metalness:.4}),oxido:STD({map:T.rust,roughness:.9,metalness:.3}),cadena:STD({map:T.steel,color:0xd8d4cc,roughness:.32,metalness:.9}),bidon:STD({map:T.paint,color:0xb8c0a0,roughness:.7,metalness:.2}),
  tierra:STD({map:T.lane,roughness:1}),saco:STD({map:T.sack}),poste:STD({map:T.wood}),alambre:STD({color:0x3a3430,roughness:.5,metalness:.7}),cartel:STD({map:T.sign,roughness:.9}),
  hormigon:STD({map:T.concrete}),oscuro:STD({color:0x1a1816}),quemado:STD({map:T.burnt,roughness:.95,metalness:.2}),arbusto:STD({map:T.leaf,color:0xb8c8a0}),arbusto2:STD({map:T.leaf,color:0xd8d0a0}),
  hoja:STD({map:T.leaf}),tronco:STD({map:T.bark}),muro:STD({map:T.wall}),teja:STD({map:T.roof}),paja:STD({map:T.straw}),piedra:STD({map:T.concrete}),lejos:STD({color:0x8a9a70})};
