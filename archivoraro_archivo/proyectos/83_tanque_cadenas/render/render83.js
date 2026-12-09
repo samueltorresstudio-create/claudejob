@@ -24,24 +24,24 @@ async function worker(list, out) {
   await b.close();
 }
 (async () => {
-  const S = JSON.parse(fs.readFileSync(path.join(D, 'frames60.json'), 'utf8')).map((s, i) => [i, s]);
+  const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames60.json'), 'utf8')).map((s, i) => [i, s]);
   if (mode === 'prueba') {
     fs.mkdirSync(path.join(D, 'prueba'), { recursive: true }); const t0 = Date.now();
     const pick = [S[0], S[Math.floor(S.length / 3)], S[S.length - 1]];
     await worker(pick, path.join(D, 'prueba'));
     console.log(`PRUEBA_OK ${pick.length} fotogramas en ${((Date.now() - t0) / 1000).toFixed(0)} s (incluye la carga, ~30-60 s) · total a renderizar: ${S.length}`);
   } else if (mode === 'full') {
-    const N = +(process.argv[3] || 4); fs.mkdirSync(path.join(D, 'frames'), { recursive: true });
+    const N = +(process.argv[3] || 4); fs.mkdirSync(path.join(D, process.env.OUTD || 'frames'), { recursive: true });
     const ps = [...Array(N).keys()].map(k => new Promise(r => { const c = spawn(process.execPath, [__filename, 'part', N, k], { stdio: 'inherit', env: process.env }); c.on('exit', r); }));
-    const t = setInterval(() => { const n = fs.readdirSync(path.join(D, 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length; console.log(`${n}/${S.length} fotogramas`); }, 60000);
+    const t = setInterval(() => { const n = fs.readdirSync(path.join(D, process.env.OUTD || 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length; console.log(`${n}/${S.length} fotogramas`); }, 60000);
     await Promise.all(ps); clearInterval(t);
-    const n = fs.readdirSync(path.join(D, 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length;
+    const n = fs.readdirSync(path.join(D, process.env.OUTD || 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length;
     console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
   } else if (mode === 'part') {
     const N = +process.argv[3], k = +process.argv[4];
-    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k), path.join(D, 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
+    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
   } else if (mode === 'montar') {
-    execSync(`ffmpeg -loglevel error -y -framerate 60 -i frames/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 83_tanque_SIN_VOZ.mp4`, { cwd: D, stdio: 'inherit' });
+    execSync(`ffmpeg -loglevel error -y -framerate ${process.env.FPS || 60} -i ${process.env.OUTD || 'frames'}/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 83_tanque_SIN_VOZ.mp4`, { cwd: D, stdio: 'inherit' });
     execSync(`ffmpeg -loglevel error -y -i 83_tanque_SIN_VOZ.mp4 -vf scale=540:-2 -r 30 -c:v libx264 -crf 28 83_tanque_SIN_VOZ_VER.mp4`, { cwd: D, stdio: 'inherit' });
     console.log('MONTAR_OK');
   }

@@ -265,17 +265,18 @@ function flailSpray(t,tx,spin){if(spin<.3)return;const R=INFO.rotor;const rate=9
  const r2=18,l2=3.2,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;const h=hash(id*5.3),h2=hash(id*2.9);const x0=xAt(ts)+R.x+(h-.5)*1.2,z0=(h2-.5)*2*R.halfW;
   P(TX.puff,x0-a*1.2,hgt(x0,z0)+.3+a*.9,z0+a*.5,.8+a*1.2,'#c8aa82',(1-a/l2)*Math.min(1,a*5)*.2,false,h*6);}}
 function trackDust(t,v){if(v<.1)return;const r2=10,l2=4,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;const h=hash(id*4.1),s=id%2?1:-1;const x0=xAt(ts)-2.6,z0=s*1.1;
- P(TX.puff,x0-a*.6,hgt(x0,z0)+.3+a*.5,z0+s*a*.3+a*.4,.9+a*1.3,'#d2b48c',(1-a/l2)*Math.min(1,a*4)*.12,false,h*6);}}
+ P(TX.puff,x0-a*.6,hgt(x0,z0)+.3+a*.5,z0+s*a*.3+a*.4,.9+a*1.3,'#9c8466',(1-a/l2)*Math.min(1,a*4)*.08,false,h*6);}}
 function exhaust(t,tx,k){const r2=14,l2=2.6,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;if(a<0)continue;const h=hash(id*6.1),h2=hash(id*3.7);
  const x0=xAt(ts)-3.15,z0=(h<.5?-.5:.5)+(h2-.5)*.2;P(TX.puff,x0-a*(.4+SC.v*.0)-.3,hgt(x0,z0)+.75+a*.7+a*a*.1,z0+a*.35,.35+a*.9,'#8a8a90',(1-a/l2)*Math.min(1,a*6)*.22*k,false,h*6);}}
 
 // ---------- etalonaje: color vivo de dibujos realistas (saturación, curva S, luces cálidas, sombras frías, viñeta) ----------
 const FBT=new THREE.FramebufferTexture(W,H);
 const GS=new THREE.Scene(),GC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-GS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tD:{value:FBT}},
+GS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tD:{value:FBT},lift:{value:0}},
  vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`uniform sampler2D tD;varying vec2 vU;
+ fragmentShader:`uniform sampler2D tD;uniform float lift;varying vec2 vU;
 void main(){vec3 g=texture2D(tD,vU).rgb;float L=dot(g,vec3(.299,.587,.114));
+ g+=lift*(1.-smoothstep(.0,.42,L))*(vec3(.26,.22,.17)-g*.3);L=dot(g,vec3(.299,.587,.114)); // relleno: levanta las sombras (luz que rebota del suelo)
  float mx=max(g.r,max(g.g,g.b)),mn=min(g.r,min(g.g,g.b));float sat=mx-mn;
  g=mix(vec3(L),g,1.28-.35*sat);                       // vibrance: sube lo apagado, no quema lo ya saturado
  g=mix(g,g*g*(3.-2.*g),.38);                          // curva S: más contraste
@@ -318,7 +319,7 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  if(++ready===2)window.DONE=true;});});
 const CHARS={};window.CHARS=CHARS;
 // ---------- SHOT ----------
-window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
+window.SHOT=s=>{const t=s.t||0;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
  if(s.sun)SUNDIR=new THREE.Vector3(...s.sun).normalize();skyU.sunDir.value.copy(SUNDIR);
  const tx=xAt(t),dist=tx-SC.x0,spin=spinAt(t),rx=tx+INFO.rotor.x;
  TANK.position.set(tx,hgt(tx,0)-.005,0);

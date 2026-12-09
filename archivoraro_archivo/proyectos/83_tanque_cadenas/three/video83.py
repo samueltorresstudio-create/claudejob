@@ -162,6 +162,7 @@ def frames(pl, fps, only_key=False):
         s = {"name": f'{pl["n"]}_{k:05d}' if not only_key else pl["n"], "t": t, "sc": pl["sc"], "sun": SUN, "fov": fv, "p": p, "l": l,
              "hand": .02, "chars": [life(c, t, i) for i, c in enumerate(pl["chars"](k / (n - 1), t))]}
         if pl.get("boom"): s["boom"] = pl["boom"]
+        if pl.get("fill") is not None: s["fill"] = pl["fill"]
         out.append(s)
     return out
 
