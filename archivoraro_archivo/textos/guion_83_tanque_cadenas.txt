@@ -1,3 +1,25 @@
+83 · EL DOMADOR (tanque con cadenas) — guion v3 (09-12-2026)
+El usuario exige el formato de SIEMPRE: «Este soldado ...» + acto absurdo + peligro, sargento que se lo arranca, «Pero él ni levanta la vista», «Y se pone más raro»,
+mote de la trinchera, burla con chiste, enemigo, bum, «Verás:» y remate deadpan del sargento. Protagonista = SOLDADO (no ingeniero).
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque, cuchillas para alambre (ver v1). Inventado: soldado, sargento, diálogos, mote.
+
+PARA ELEVENLABS (v3):
+Este soldado se pasó la noche colgándole cadenas a un tanque, con un campo de minas delante de su trinchera.
+[angry] Su sargento se las arranca de las manos: «¿Nos están matando de uno en uno en ese campo… y tú jugando con cadenas?»
+Pero él ni levanta la vista. Solo dice: «Las minas quieren un pie. Pues les vamos a dar cadenas».
+Y se pone más raro. Le monta un rodillo delante del tanque… le cuelga cuarenta y tres cadenas… y le clava unas cuchillas para cortar alambre.
+Desde ese día, la trinchera entera le llama «el domador».
+«Oye, domador, ¿y si la mina muerde?»
+Mientras, al otro lado, el enemigo duerme tranquilo: ha llenado el campo de minas y sabe que por ahí no pasa nadie.
+Así que el domador arranca el motor, y el rodillo empieza a girar, con las cadenas restallando como látigos.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Y los que se reían ya no se ríen.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es igual, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El tanque cruza el campo entero… y detrás, los mismos soldados caminan de pie.
+[deadpan] El sargento le pide las llaves del tanque… y le pregunta si tiene más cadenas.
+
+---------------------------------------------------------------- v2 (descartada: protagonista ingeniero, no seguía el formato) ----------------------------------------------------------------
 83 · EL DOMADOR (tanque con cadenas) — guion v2 (09-12-2026)
 Rehecho: el usuario dijo que la v1 no era buena ni lo de la escoba. Cambios: problema desesperado y humano al principio (soldados arrastrándose
 con bayonetas), protagonista = el ingeniero, burla con el comandante, mote «el domador» (cadenas como látigos), remate con contraste
