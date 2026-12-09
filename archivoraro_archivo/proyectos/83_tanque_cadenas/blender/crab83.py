@@ -191,8 +191,8 @@ ro = OB('rotor', .01)
 x, y = ROT
 ro.cyl((x, y, -RW), (x, y, RW), .17, M['acero'], seg=24)
 for k in range(9):                                             # discos cortaalambres
-    z = -RW + .12 + k * (2 * RW - .24) / 8; ro.cyl((x, y, z - .015), (x, y, z + .015), .30, M['oxido'], seg=24)
-    for i in range(8): a = i * math.pi / 4; ro.box((x + math.cos(a) * .31, y + math.sin(a) * .31, z), (.07, .03, .03), M['acero'], rz=a)
+    z = -RW + .12 + k * (2 * RW - .24) / 8; ro.cyl((x, y, z - .015), (x, y, z + .015), .26, M['acero'], seg=24)
+    for i in range(8): a = i * math.pi / 4; ro.box((x + math.cos(a) * .27, y + math.sin(a) * .27, z), (.06, .025, .03), M['acero'], rz=a)
 for z in (-RW, RW): ro.cyl((x, y, z - .03), (x, y, z + .03), .24, M['oliva'], seg=24)
 CH = []
 for i in range(43):                                            # 43 anclajes de cadena en hélice

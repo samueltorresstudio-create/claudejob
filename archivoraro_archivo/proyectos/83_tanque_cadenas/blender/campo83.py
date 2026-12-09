@@ -80,18 +80,14 @@ wk = OB('restos_tanque', .03)
 ox, oz, yaw, roll = 14.0, -10.5, .55, .12
 def W(p):
     x, y, z = p; c, s_ = math.cos(yaw), math.sin(yaw); return (ox + x * c - z * s_, hgt(ox, oz) - .15 + y + z * math.sin(roll), oz + x * s_ + z * c)
-wk.box(W((0, .75, 0)), (5.6, .95, 2.5), M['quemado'], ry=-yaw)
-wk.box(W((-.3, 1.4, 0)), (4.0, .4, 2.4), M['quemado'], ry=-yaw)
-ell(wk, W((-.2, 1.95, .1)), (1.05, .5, .95), -yaw + .5, M['oxido'], seg=16, rings=10)
-wk.cyl(W((.8, 2.0, .1)), W((2.9, 1.5, 1.2)), .05, M['quemado'], seg=8)          # cañón torcido
 wk.box(W((0, .35, 1.22)), (5.0, .55, .42), M['goma'], ry=-yaw)                  # oruga caída al lado
 for k in range(9): x2 = -2.2 + k * .55; wk.box(W((x2 + 3.6, .05, 2.4 + .2 * math.sin(k))), (.15, .06, .42), M['goma'], ry=-yaw + .3)
 wk.finish()
 for k, (cx, cz, r) in enumerate([(13, -6, 2.2), (2, 14, 1.6), (27, 9, 1.9), (-4, -16, 1.4), (34, -14, 1.7), (20, -18, 1.3)]):
     c = OB(f'crater_{k}', .05)
-    for i in range(16):
-        a = i / 16 * 2 * math.pi; x = cx + math.cos(a) * r; z = cz + math.sin(a) * r
-        ell(c, (x, hgt(x, z) + .02, z), (r * .38, .22, r * .2), -a, M['tierra'], seg=8, rings=6)
+    for i in range(28):
+        a = i / 28 * 2 * math.pi; rr = r * random.uniform(.92, 1.1); x = cx + math.cos(a) * rr; z = cz + math.sin(a) * rr
+        ell(c, (x, hgt(x, z) - .04, z), (r * .32, random.uniform(.12, .2), r * .22), -a, M['tierra'], seg=10, rings=6)
     c.finish()
 # ---------- línea enemiga ----------
 en = OB('linea_enemiga', .03)
@@ -131,7 +127,10 @@ trees.finish(); trunks.finish()
 fm = OB('granja', .04)
 for (x, z, w, d, h_, ry) in [(-18, 46, 9, 5, 3.4, .1), (-8, 52, 6, 4, 2.6, 1.6)]:
     y = hgt(x, z); fm.box((x, y + h_ / 2, z), (w, h_, d), M['muro'], ry=ry)
-    fm.prism([(-w / 2 - .2, 0), (w / 2 + .2, 0), (0, 1.9)], -d / 2 - .25, d / 2 + .25, M['teja'])
+    sl = math.atan2(1.8, d / 2); ln = math.hypot(1.8, d / 2) + .3
+    for sd in (-1, 1):   # faldones: caen hacia ±z local
+        cx, cz = 0, sd * d / 4; c, s_ = math.cos(ry), math.sin(ry)
+        fm.box((x + cx * c + cz * s_, y + h_ + .9, z - cx * s_ + cz * c), (w + .5, .14, ln), M['teja'], ry=ry, rx=sd * sl)
 fm.finish()
 ch = OB('iglesia', .04)
 x, z = 120, -70; y = hgt(x, z)
