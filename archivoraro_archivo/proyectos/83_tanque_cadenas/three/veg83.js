@@ -98,12 +98,12 @@ export function buildVeg(scene, hgt, MAT) {
 }
 // colores del suelo v2: tierra ocre seca + hierba agostada + campos en mosaico a lo lejos + camino de tierra
 const C = h => new THREE.Color(h);
-const SOIL = C('#b98a52'), DRY = C('#c8aa66'), GREEN = C('#8e9a4a'), DARK = C('#8a6440');
+const SOIL = C('#b98a52'), DRY = C('#c4ab6a'), GREEN = C('#7f9c3e'), DARK = C('#8a6440');
 const FIELDS = [C('#d2b46c'), C('#b89a58'), C('#8e9a4c'), C('#c49058'), C('#a8a05a'), C('#dcc07a')];
 const hsh = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export function groundColor(x, z, nz, ss, col) {
   const n1 = nz(x * 2.1, z * 2.3), n2 = nz(x * 5.3 + 7, z * 4.9 - 3), n3 = nz(x * .6 + 3, z * .7);
-  col.copy(DRY).lerp(SOIL, ss(-.4, 1.2, n2) * .65).lerp(GREEN, ss(.2, 1.3, n1) * .45).lerp(DARK, ss(.9, 1.6, n3) * .3);
+  col.copy(DRY).lerp(SOIL, ss(-.4, 1.2, n2) * .65).lerp(GREEN, ss(-.1, 1.2, n1) * .62).lerp(DARK, ss(.9, 1.6, n3) * .3);
   if (Math.abs(z) < 22 && x > -10 && x < 41) col.lerp(SOIL, .25);
   const d = Math.hypot(x, z); if (d > 75) { const f = FIELDS[(hsh(Math.floor(x / 38) * 17 + Math.floor(z / 26) * 31) * FIELDS.length) | 0]; col.lerp(f, ss(75, 120, d) * .85); }
   const road = Math.abs(z + 42 + Math.sin(x * .03) * 3); if (road < 2.2) col.lerp(C('#d0b080'), (1 - ss(1.4, 2.2, road)) * .8);
