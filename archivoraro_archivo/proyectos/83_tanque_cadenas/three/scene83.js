@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import GCAMPO from './glb83_campo.js';import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';
+import {makeChar,CAST83} from './char83.js';import GCAMPO from './glb83_campo.js';import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';
 const B64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);
@@ -202,6 +202,7 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);scene.add(WRK);
  if(++ready===2)window.DONE=true;});});
+const CHARS={};window.CHARS=CHARS;
 // ---------- SHOT ----------
 window.SHOT=s=>{const t=s.t||0;if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
  if(s.sun)SUNDIR=new THREE.Vector3(...s.sun).normalize();skyU.sunDir.value.copy(SUNDIR);
@@ -224,6 +225,11 @@ window.SHOT=s=>{const t=s.t||0;if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:n
  mineMesh.instanceMatrix.needsUpdate=true;xlight.intensity=LI*70;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
  (s.boom||[]).forEach((b,i)=>{const li=explosion(b[0],b[1],t-b[2],100+i);if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
  flailSpray(t,tx,spin);trackDust(t,SC.v);
+ // personajes
+ Object.values(CHARS).forEach(c=>c.root.visible=false);
+ (s.chars||[]).forEach(d=>{const key=d.id||d.who;let c=CHARS[key];if(!c){c=CHARS[key]=makeChar(CAST83[d.who]);c.root.traverse(o=>{if(o.isMesh&&!o.userData.ink){o.castShadow=true;o.receiveShadow=true;}});scene.add(c.root);}
+  c.root.visible=true;const [x,z]=d.pos;c.root.position.set(x,(d.y??hgt(x,z))-.0,z);c.root.rotation.set(0,d.ry||0,0);c.root.scale.setScalar(d.sc||1);
+  c.pose(d.pose||'idle',(d.poseT??t),d.o||{});const f=d.face||{expr:'neutral'};const fk=JSON.stringify(f);if(c.face!==fk){c.setFace(f);c.face=fk;}});
  // cámara (con temblor)
  {const cx=s.p[0],cz=s.p[2];for(const [i,x,z,M0] of NEAR){grass.setMatrixAt(i,M0);}NEAR.length=0;for(let i=0;i<NG;i++){grass.getMatrixAt(i,tmpM);tmpP.setFromMatrixPosition(tmpM);const d=Math.hypot(tmpP.x-cx,tmpP.z-cz);if(d<2.2&&tmpM.elements[0]!==0){NEAR.push([i,0,0,tmpM.clone()]);const k=Math.max(0,(d-1.0)/1.2);tmpM.scale(tmpS.set(1,k,1));grass.setMatrixAt(i,tmpM);}}grass.instanceMatrix.needsUpdate=true;}
  const sh=(s.shake||0)+LI*.25;cam.position.set(...s.p);cam.position.x+=Math.sin(t*61)*sh*.05;cam.position.y+=Math.sin(t*47+1)*sh*.05;cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();

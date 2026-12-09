@@ -38,7 +38,7 @@ const TOP = { // dibujos de uniforme por tipo
 };
 // ---------------- caras (pintadas en la esfera de la cabeza; frente en u=.25) ----------------
 function drawFace(g, W, H, F, e) { // F rasgos fijos, e {expr, look:[x,y], mouth 0..1, blink 0..1}
-  g.fillStyle = F.skin; g.fillRect(0, 0, W, H); const cx = W * .25, cy = H * .5, S = W / 1024;
+  g.fillStyle = F.skin; g.fillRect(0, 0, W, H); const cx = W * .25, cy = H * .52, S = W / 1024 * 1.55;
   // sombra suave del cuello y rubor
   if (F.blush) { g.fillStyle = 'rgba(230,120,110,.25)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 70 * S, cy + 22 * S, 26 * S, 14 * S, 0, 0, 7); g.fill(); } }
   if (F.freckles) { g.fillStyle = 'rgba(150,90,50,.6)'; for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1; g.beginPath(); g.arc(cx + s * (40 + (i * 7) % 40) * S, cy + (6 + (i * 5) % 18) * S, 2.6 * S, 0, 7); g.fill(); } }
@@ -72,7 +72,7 @@ function drawFace(g, W, H, F, e) { // F rasgos fijos, e {expr, look:[x,y], mouth
   else { g.beginPath(); g.moveTo(cx - 22 * S, my); g.lineTo(cx + 22 * S, my); g.stroke(); }
   if (ex === 'scared' || ex === 'effort') { g.fillStyle = 'rgba(150,200,255,.85)'; g.beginPath(); g.ellipse(cx + 96 * S, eyeY - 30 * S, 9 * S, 15 * S, 0, 0, 7); g.fill(); }
   // orejas (pintadas en los lados)
-  g.fillStyle = F.skin2; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(W * .25 + s * W * .25, cy, (F.ears || 1) * 24 * S, 40 * S, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(20,16,12,.5)'; g.lineWidth = 4 * S; g.stroke(); }
+  g.fillStyle = F.skin2; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(W * .25 + s * W * .25, cy, (F.ears || 1) * 16 * S, 26 * S, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(20,16,12,.5)'; g.lineWidth = 4 * S; g.stroke(); }
 }
 // ---------------- sombreros ----------------
 function hat(kind, col) {
@@ -87,7 +87,7 @@ function hat(kind, col) {
     const n = new THREE.Mesh(new THREE.SphereGeometry(.255, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ map: net, transparent: true, roughness: 1 })); n.scale.set(1, .64, 1.08); n.position.y = .12; G.add(n);
     const st = mesh(new THREE.TorusGeometry(.245, .008, 6, 30, Math.PI), STD({ color: '#3a2e1e' }), false); st.rotation.set(0, Math.PI / 2, Math.PI); st.position.y = .1; G.add(st); }
   if (kind === 'stahl') { const pts = [[0, .27], [.12, .26], [.2, .22], [.25, .14], [.265, .05], [.27, -.02], [.3, -.08], [.31, -.1], [.0, -.1]].map(([x, y]) => new THREE.Vector2(x, y));
-    const h = mesh(new THREE.LatheGeometry(pts, 40), STD({ color: '#4a4e46', roughness: .7, metalness: .2 })); h.position.y = .1; G.add(h); }
+    const h = mesh(new THREE.LatheGeometry(pts, 40), STD({ color: '#4a4e46', roughness: .7, metalness: .2 })); h.position.y = .17; h.scale.set(1.05, .95, 1.08); G.add(h); }
   if (kind === 'gorra') { const c = mesh(new THREE.CylinderGeometry(.26, .25, .1, 32), M); c.position.y = .2; c.scale.set(1, 1, 1.05); G.add(c);
     const v = mesh(new THREE.CylinderGeometry(.18, .18, .015, 24, 1, false, -Math.PI / 2, Math.PI), STD({ color: '#1a1612' })); v.position.set(0, .16, .2); G.add(v); }
   return G;

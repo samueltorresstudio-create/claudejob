@@ -23,3 +23,9 @@ El usuario: «la diferencia entre 500k y 4-8 millones son las animaciones realis
 - Bocetos al usuario (planos + clip de prueba en movimiento) y esperar su opinión.
 - Personajes: los mismos soldados del 82 (los británicos de 1944 llevaban el mismo casco). Enemigo gris con casco alemán.
 - Luego: MP3 del usuario → planos animados, sonido, comprobador, render y entrega.
+
+## Personajes NUEVOS (09-12-2026)
+El usuario pidió «animado pero realista y personajes nuevos, no uses siempre los mismos».
+Reparto 3D propio del 83 en `three/char83.js` (makeChar/CAST83: tanquista, sargento, bayoneta, soldado1, soldado2, aleman, oficial),
+dentro del mundo realista (sol, sombras). En SHOT: `chars:[{who,pos:[x,z],ry,pose,poseT,face:{expr,look},o}]`.
+Bocetos: `bocetos/personajes/D1..D7` (planos en `three/shots/shots_d83.json`). Clip de movimiento: `bocetos/prueba_movimiento_VER.mp4`.
