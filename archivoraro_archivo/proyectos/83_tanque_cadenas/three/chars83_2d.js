@@ -70,7 +70,24 @@ if (window.ACT && ACT.PROP) {
 // ---------- REPARTO 83 ----------
 // H = altura en metros (el 82 usaba 1.6 para todos); medidas = retoques de complexión sobre el tipo base
 // gafas negras del ciego (tapan los ojos) y gorra plana de paisano
-const gafasNegras = (f) => { const g = calcoGeom(f) || { L: [512, 848], R: [698, 848] }; return `<g transform="translate(${lookSh()},0)">${[g.L, g.R].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="88" ry="70" fill="#141414" stroke="${TKc}" stroke-width="12"/><ellipse cx="${x - 28}" cy="${y - 26}" rx="22" ry="12" fill="#ffffff" opacity=".35"/>`).join('')}<path d="M${g.L[0] + 86},${g.L[1] - 10} Q${(g.L[0] + g.R[0]) / 2},${g.L[1] - 40} ${g.R[0] - 86},${g.R[1] - 10}" stroke="${TKc}" stroke-width="14" fill="none"/></g>`; };
+// ojos de verdad (centro y tamaño) para poner gafas encima: en «sorpresa» el ojo es un círculo grande y calcoGeom lo daba bajo
+const _EG = {};
+function eyeGeom(f) { if (f === '__m' && typeof CARAS_CALCO !== 'undefined' && CARAS_CALCO.__mf) f = CARAS_CALCO.__mf;
+  if (_EG[f]) return _EG[f]; const P = (typeof CARAS_CALCO !== 'undefined' ? CARAS_CALCO : {})[f]; const G = calcoGeom(f);
+  if (!P || !G) return { L: [512, 848, 60], R: [698, 848, 60] };
+  const B = P.split(/(?=M)/).map(q => { const n = q.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2 == 1);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }).filter(b => (b[2] - b[0]) * (b[3] - b[1]) > 500);
+  const one = (pt) => { const b = B.filter(b => pt[0] >= b[0] - 4 && pt[0] <= b[2] + 4 && pt[1] >= b[1] - 4 && pt[1] <= b[3] + 4).sort((a, c) => (a[2] - a[0]) * (a[3] - a[1]) - (c[2] - c[0]) * (c[3] - c[1]))[0];
+    if (!b) return [pt[0], pt[1], 60]; const w = b[2] - b[0], h = b[3] - b[1];
+    if (h > 80 && h < w * 1.35) return [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(w, h) / 2];   // ojo redondo grande: su centro
+    return [pt[0], pt[1] - 8, Math.max(52, Math.min(w, 120) / 2)]; };
+  return _EG[f] = { L: one(G.L), R: one(G.R) }; }
+function gafas83(f, col, oscuras) { const g = eyeGeom(f), a = g.L, b = g.R, r = Math.max(oscuras ? 88 : 74, a[2] + 26, b[2] + 26), y = (a[1] + b[1]) / 2, ax = a[0], bx = b[0];
+  const len = (x) => oscuras ? `<circle cx="${x}" cy="${y}" r="${r}" fill="#121212" stroke="${col}" stroke-width="13"/><ellipse cx="${x - r * .35}" cy="${y - r * .38}" rx="${r * .26}" ry="${r * .14}" fill="#fff" opacity=".35" transform="rotate(-25,${x - r * .35},${y - r * .38})"/>`
+    : `<circle cx="${x}" cy="${y}" r="${r}" fill="#dfeef4" fill-opacity=".14" stroke="${col}" stroke-width="12"/><path d="M${x - r * .55},${y - r * .5} A${r * .75},${r * .75} 0 0 1 ${x + r * .2},${y - r * .72}" stroke="#fff" stroke-width="7" fill="none" opacity=".45"/>`;
+  return `<g transform="translate(${lookSh()},0)">${len(ax)}${len(bx)}<path d="M${ax + r - 4},${y - 8} Q${(ax + bx) / 2},${y - 34} ${bx - r + 4},${y - 8}" stroke="${col}" stroke-width="12" fill="none"/>
+   <path d="M${ax - r},${y - 6} L${ax - r - 70},${y - 22} M${bx + r},${y - 6} L${bx + r + 70},${y - 22}" stroke="${col}" stroke-width="10" stroke-linecap="round"/></g>`; }
+const gafasNegras_v1 = (f) => { const g = calcoGeom(f) || { L: [512, 848], R: [698, 848] }; return `<g transform="translate(${lookSh()},0)">${[g.L, g.R].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="88" ry="70" fill="#141414" stroke="${TKc}" stroke-width="12"/><ellipse cx="${x - 28}" cy="${y - 26}" rx="22" ry="12" fill="#ffffff" opacity=".35"/>`).join('')}<path d="M${g.L[0] + 86},${g.L[1] - 10} Q${(g.L[0] + g.R[0]) / 2},${g.L[1] - 40} ${g.R[0] - 86},${g.R[1] - 10}" stroke="${TKc}" stroke-width="14" fill="none"/></g>`; };
 const gorraPlana = (id) => `<path d="M230,520 C230,380 420,330 600,330 C800,330 980,390 990,500 C1010,520 1060,540 1040,560 C900,580 380,580 230,560Z" fill="#6a5a48" stroke="${TKc}" stroke-width="16"/><path d="M300,450 C450,400 750,400 900,450" stroke="#4a3e30" stroke-width="10" fill="none"/>`;
 Object.assign(CAST82, {
   // TANQUISTA (protagonista): flaco y desgarbado, mono de grasa, boina negra con gafas, pecas, tirita en la frente
@@ -84,9 +101,9 @@ Object.assign(CAST82, {
   // SOLDADO GORDITO: bajo y redondo, el casco con red, mofletes
   s1: { tipo: 'gordo', ropa: 'bd', pal: 'KAKI3', H: 1.5, hat: id => `<g transform="translate(0,-70)">${brodieRed(id, PAL82.KAKI3)}</g>` },
   // SOLDADO BAJITO de gafas redondas: forma de pera, mochila
-  s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => glasses2(f, '#2a2018', 70) },
+  s2: { tipo: 'pera', ropa: 'bd', pal: 'KAKI4', H: 1.42, hat: id => `<g transform="translate(0,-70) rotate(-5,590,600)">${brodie(id, PAL82.KAKI4)}</g>`, faceTop: (id, f) => gafas83(f, '#2a2018', false) },
   // EL CIEGO de la comparación («Verás»): paisano con gorra plana, gafas negras y bastón blanco
-  ci: { tipo: 'normal', ropa: 'mono', pal: 'MONO', H: 1.7, hat: id => `<g transform="translate(0,-40)">${gorraPlana(id)}</g>`, faceTop: (id, f) => gafasNegras(f) },
+  ci: { tipo: 'normal', ropa: 'mono', pal: 'MONO', H: 1.7, hat: id => `<g transform="translate(0,-40)">${gorraPlana(id)}</g>`, faceTop: (id, f) => gafas83(f, '#1a1a1a', true) },
   // ALEMÁN del café: pera, casco Stahlhelm verdoso, rubio, muy tranquilo
   al: { tipo: 'pera', ropa: 'feld', pal: 'FELD', H: 1.68, hat: id => stahl(id, PAL82.FELD) },
   // OFICIAL ALEMÁN: alto y estirado, gorra de plato, monóculo, bigotito
