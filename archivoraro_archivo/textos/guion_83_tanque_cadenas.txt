@@ -1,3 +1,27 @@
+83 · EL TANQUE CON CADENAS — guion v4 (09-12-2026): MISMO ESTILO Y ESTRUCTURA QUE EL 80 (cañón curvo), que es el «guion de siempre» del usuario.
+Gancho = acto en pasado, sin «este soldado», frases cortas con «Así que», «Pero entonces», sargento que lo agarra del cuello, «Pero él ni levanta la vista»,
+la prueba del peligro (soldado que tantea y vuelve), «Y al otro lado, el enemigo está teniendo el día más fácil», «Verás:» + comparación, remate [deadpan] con «Así que».
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque. Inventado: sargento, diálogos. NO se dicen cifras no comprobadas (velocidad, nº de minas).
+
+PARA ELEVENLABS (v4):
+Le colgó cuarenta y tres cadenas a la parte delantera de un tanque… y las puso a girar.
+[angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas delante de esa colina, y tú te estás cargando el único tanque que nos queda!»
+Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».
+El sargento le cuenta que todos los que se metieron en ese campo no volvieron a salir.
+Y lo único que le contesta es: «Yo no voy a pisar ninguna».
+Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y ya no hay otro camino.
+Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.
+Y al otro lado, el enemigo está teniendo el día más fácil de su guerra.
+Solo tiene que esperar a que alguien pise una mina.
+Así que el sargento manda a un soldado a tantear el suelo con una bayoneta… y vuelve con las manos temblando: tres minas, en un solo metro.
+Entonces el de las cadenas arranca el motor, y se mete en el campo, con las cadenas restallando.
+Verás: una mina solo explota si alguien la pisa.
+Un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+Así que las minas van reventando delante del tanque, una tras otra… y detrás queda un camino limpio.
+[deadpan] Así que el pelotón cruza el campo de pie… y el tanque llega a las trincheras enemigas antes que el café del sargento.
+
+---------------------------------------------------------------- v3 (descartada: no seguía el estilo del 80) ----------------------------------------------------------------
 83 · EL DOMADOR (tanque con cadenas) — guion v3 (09-12-2026)
 El usuario exige el formato de SIEMPRE: «Este soldado ...» + acto absurdo + peligro, sargento que se lo arranca, «Pero él ni levanta la vista», «Y se pone más raro»,
 mote de la trinchera, burla con chiste, enemigo, bum, «Verás:» y remate deadpan del sargento. Protagonista = SOLDADO (no ingeniero).
