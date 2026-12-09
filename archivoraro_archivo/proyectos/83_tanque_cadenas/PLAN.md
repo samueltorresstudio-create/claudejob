@@ -53,3 +53,10 @@ Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimient
 - scene83.js: arranque con rampa (SC.acc, tAtX inversa para las minas), suspensión (cabeceo por terreno, encabritarse al acelerar con rebote,
   sacudida amortiguada por cada mina, balanceo), antena que cimbrea, humo de escape, polvo/barro en la parte baja (dusty), cámara al hombro (s.hand).
 - clip83.py: cámaras Catmull-Rom con ease y seguimiento con retraso (lag). Render: three/clip83v3.sh → prueba_movimiento_v3.mp4.
+
+## v4 · arreglos del usuario (cadenas, explosión, minas)
+- Cadenas más lentas: rotor 14,9 → 5,8 rad/s.
+- Las minas explotan cuando las golpean las puntas de las cadenas (MREACH = .95 m por delante del rotor), no bajo el tambor.
+- Minas reales: Teller 35 (plato de acero con borde, placa de presión con nervios, asa, tapones, remaches, óxido) medio enterradas en un anillo de tierra removida con terrones; en el campo, minas S con las tres puntas asomando.
+- Explosión nueva: fogonazo cortísimo, bola de fuego breve, columna de tierra oscura que sube y cae, anillo de polvo a ras de suelo, humo con volumen iluminado por arriba y cráter quemado que se queda.
+- Clip: three/clip83v4.sh (shots/shots_clip83v4.json).

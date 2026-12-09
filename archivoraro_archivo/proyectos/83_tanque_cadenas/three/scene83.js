@@ -106,10 +106,46 @@ const LANE0=-10.6;
 function setLane(x1){x1=Math.max(LANE0+.01,x1);const p=laneGeo.attributes.position,uv=laneGeo.attributes.uv;for(let i=0;i<p.count;i++){const u=uv.getX(i),v=uv.getY(i);const x=LANE0+(x1-LANE0)*u,z=(v-.5)*3.5;p.setXYZ(i,x,hgt(x,z)+.025,z);uv.setXY(i,x*.25,v);}
  p.needsUpdate=true;uv.needsUpdate=true;laneGeo.computeVertexNormals();T.lane.repeat.set(1,1);}
 // ---------- minas ----------
-const mineGeo=mergeGeometries([new THREE.CylinderGeometry(.16,.17,.08,20),new THREE.CylinderGeometry(.06,.06,.03,14).translate(0,.05,0)]);
-const MINES=[[-5.2,.6],[1.8,-1.0],[2.4,1.3],[8.6,.2],[14.8,-1.2],[19.5,1.1],[23.0,-.4],[27.4,.9],[31.6,-1.3],[36.2,.3]].map(([x,z])=>({x,z}));
-const mineMesh=new THREE.InstancedMesh(mineGeo,STD({map:T.paint,color:0x9a9a80,roughness:.6,metalness:.4}),MINES.length+40);mineMesh.castShadow=true;scene.add(mineMesh);
-{let k=MINES.length;for(let i=0;i<40;i++){const x=-7+rnd()*45,z=(rnd()<.5?-1:1)*(3+rnd()*17);MINES.push({x,z,off:true});}}
+// Teller 35: plato de acero con borde, placa de presión con nervios, asa lateral y tapones; medio enterrada en un anillo de tierra removida
+const MREACH=.95;
+const mineT=tex(256,128,(g,w,h)=>{g.fillStyle='#5f6146';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${rnd()<.5?40:120},${rnd()<.5?38:100},${rnd()<.5?25:70},${.05+rnd()*.12})`;g.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1+rnd()*3);}
+ for(let i=0;i<26;i++){const x=rnd()*w,y=rnd()*h*.6;const gr=g.createLinearGradient(x,y,x,y+20+rnd()*50);gr.addColorStop(0,'rgba(120,62,25,.55)');gr.addColorStop(1,'rgba(120,62,25,0)');g.fillStyle=gr;g.fillRect(x,y,2+rnd()*5,70);}
+ for(let i=0;i<40;i++){g.fillStyle=`rgba(90,50,22,${.2+rnd()*.35})`;g.beginPath();g.arc(rnd()*w,rnd()*h,2+rnd()*7,0,7);g.fill();}
+ g.fillStyle='rgba(80,62,40,.55)';g.fillRect(0,h*.78,w,h*.22);});
+const soilT=tex(128,128,(g,w,h)=>{g.fillStyle='#5a4330';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const c=rnd();g.fillStyle=c<.4?'rgba(40,28,18,.5)':c<.8?'rgba(130,105,75,.45)':'rgba(170,150,120,.5)';g.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1+rnd()*2);}});
+const tellerBody=new THREE.LatheGeometry([[0,-.05],[.15,-.05],[.162,-.042],[.165,-.01],[.162,.006],[.152,.014],[.135,.018],[.07,.021],[0,.021]].map(([r,y])=>new THREE.Vector2(r,y)),32);
+const plate=[new THREE.CylinderGeometry(.058,.062,.024,20).translate(0,.032,0)];
+for(let i=0;i<4;i++)plate.push(new THREE.BoxGeometry(.1,.006,.008).rotateY(i*Math.PI/4).translate(0,.046,0));
+plate.push(new THREE.TorusGeometry(.064,.005,6,24).rotateX(Math.PI/2).translate(0,.023,0));
+plate.push(new THREE.CylinderGeometry(.017,.017,.012,10).translate(.105,.025,.03),new THREE.CylinderGeometry(.017,.017,.012,10).translate(-.06,.024,-.09));
+for(let i=0;i<10;i++){const a=i/10*6.283;plate.push(new THREE.SphereGeometry(.006,5,4).translate(Math.cos(a)*.148,.012,Math.sin(a)*.148));}
+const handle=[new THREE.TorusGeometry(.045,.008,6,14,Math.PI).rotateX(-Math.PI/2).rotateZ(-.35).translate(.165,.0,0),new THREE.BoxGeometry(.025,.02,.11).translate(.165,-.005,0)];
+const mineGeo=mergeGeometries([tellerBody,mergeGeometries(plate),mergeGeometries(handle)],true);
+const MINEMATS=[STD({map:mineT,roughness:.75,metalness:.35}),STD({map:mineT,color:0x8a8a78,roughness:.55,metalness:.55}),STD({map:mineT,color:0x55574a,roughness:.6,metalness:.5})];
+// anillo de tierra removida alrededor (más oscura y con terrones)
+const moundG=(r0,closed)=>{const pr=closed?[[0,.05],[.06,.052],[.12,.045],[.2,.02],[.27,0],[.3,-.015]]:[[.14,.02],[.17,.045],[.21,.05],[.27,.03],[.33,.006],[.37,-.015]];
+ const g=new THREE.LatheGeometry(pr.slice().reverse().map(([r,y])=>new THREE.Vector2(r*r0,y)),28,0,Math.PI*2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),a=Math.atan2(z,x);const n=.75+.35*Math.sin(a*3+1)+.2*Math.sin(a*7);p.setX(i,x*(.9+.15*Math.sin(a*5)));p.setZ(i,z*(.9+.15*Math.sin(a*4+2)));p.setY(i,p.getY(i)*n);}
+ g.computeVertexNormals();const cl=[g];for(let i=0;i<9;i++){const a=rnd()*6.28,d=(.22+rnd()*.25)*r0;cl.push(new THREE.DodecahedronGeometry(.01+rnd()*.016,0).scale(1,.6,1).translate(Math.cos(a)*d,.005,Math.sin(a)*d));}
+ cl.slice(1).forEach(x=>x.computeVertexNormals());return mergeGeometries(cl.map(x=>x.index?x.toNonIndexed():x));};
+const soilM=STD({map:soilT,color:0xe0c8a8,roughness:1});
+const MINES=[[-5.2,.6],[1.8,-1.0],[2.4,1.3],[8.6,.2],[14.8,-1.2],[19.5,1.1],[23.0,-.4],[27.4,.9],[31.6,-1.3],[36.2,.3]].map(([x,z])=>({x,z,type:0}));
+{for(let i=0;i<40;i++){const x=-7+rnd()*45,z=(rnd()<.5?-1:1)*(3+rnd()*17);MINES.push({x,z,off:true,type:rnd()<.4?1:0});}}
+MINES.forEach((m,i)=>{m.ry=hash(i*7.3+1)*6.283;m.tx=(hash(i*3.1)-.5)*.1;m.tz=(hash(i*5.7)-.5)*.1;});
+const NT=MINES.length;
+const mineMesh=new THREE.InstancedMesh(mineGeo,MINEMATS,NT);mineMesh.castShadow=true;mineMesh.receiveShadow=true;scene.add(mineMesh);
+const moundMesh=new THREE.InstancedMesh(moundG(1,false),soilM,NT);moundMesh.receiveShadow=true;scene.add(moundMesh);
+const moundS=new THREE.InstancedMesh(moundG(.75,true),soilM,NT);moundS.receiveShadow=true;scene.add(moundS);
+// mina S: tres puntas del detonador asomando de la tierra
+const sGeo=mergeGeometries([new THREE.CylinderGeometry(.016,.02,.03,10).translate(0,.05,0),...[0,1,2].map(i=>new THREE.CylinderGeometry(.0035,.0045,.075,5).translate(0,.035,0).rotateZ(.22).rotateY(i*2.094).translate(0,.06,0)),...[0,1,2].map(i=>new THREE.SphereGeometry(.006,5,4).translate(0,.11,0).rotateZ(.22).rotateY(i*2.094))]);
+const sMesh=new THREE.InstancedMesh(sGeo,STD({map:T.rust,color:0x8a7a68,roughness:.6,metalness:.6}),NT);sMesh.castShadow=true;scene.add(sMesh);
+// cráter quemado que queda tras cada explosión
+const scorchT=tex(256,256,(g,w,h)=>{const c=128;for(let i=0;i<60;i++){const a=rnd()*6.28,d=rnd()*70,rr=20+rnd()*45;const gr=g.createRadialGradient(c+Math.cos(a)*d*.4,c+Math.sin(a)*d*.4,1,c+Math.cos(a)*d*.4,c+Math.sin(a)*d*.4,rr);
+ gr.addColorStop(0,'rgba(28,20,14,.55)');gr.addColorStop(1,'rgba(28,20,14,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}
+ const gr=g.createRadialGradient(c,c,4,c,c,40);gr.addColorStop(0,'rgba(12,9,7,.95)');gr.addColorStop(.6,'rgba(30,22,15,.85)');gr.addColorStop(1,'rgba(30,22,15,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<220;i++){const a=rnd()*6.28,d=30+rnd()*90;g.fillStyle=rnd()<.5?'rgba(25,18,12,.8)':'rgba(95,72,50,.7)';g.beginPath();g.arc(c+Math.cos(a)*d,c+Math.sin(a)*d,1+rnd()*4,0,7);g.fill();}});
+const scorchMesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),STD({map:scorchT,transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}),NT+8);scorchMesh.receiveShadow=true;scene.add(scorchMesh);
+const mineE=new THREE.Euler();
 // ---------- carga de modelos ----------
 const L=new GLTFLoader();const TANK=new THREE.Group();scene.add(TANK);const PARTS={};let INFO=null;
 function prep(o,inTank){o.traverse(m=>{if(!m.isMesh)return;const n=m.material.name;const d=MAT[n];m.castShadow=true;m.receiveShadow=true;
@@ -170,22 +206,39 @@ function updChains(phi,spin,t){const R=INFO.rotor,q=new THREE.Quaternion(),e=new
 // ---------- partículas (explosiones, tierra del mayal, polvo) sin estado: todo depende de t ----------
 const radial=(c0,c1,soft=1)=>tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,2,64,64,62);gr.addColorStop(0,c0);gr.addColorStop(.45*soft,c1);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
 const puffT=tex(128,128,(g,w,h)=>{for(let i=0;i<14;i++){const x=34+rnd()*60,y=34+rnd()*60,rr=16+rnd()*26;const gr=g.createRadialGradient(x,y,1,x,y,rr);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rr,0,7);g.fill();}});
-const TX={flash:radial('rgba(255,255,240,1)','rgba(255,200,80,.8)'),fire:radial('rgba(255,230,140,1)','rgba(255,110,20,.85)',1.4),puff:puffT,
+const dirtT=tex(128,128,(g,w,h)=>{for(let i=0;i<10;i++){const x=40+rnd()*48,y=40+rnd()*48,rr=18+rnd()*22;const gr=g.createRadialGradient(x,y,1,x,y,rr);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rr,0,7);g.fill();}
+ for(let i=0;i<160;i++){const a=rnd()*6.28,d=rnd()*58;const v=rnd()<.6?40:200;g.fillStyle=`rgba(${v},${v*.85|0},${v*.7|0},${.3+rnd()*.4})`;g.fillRect(64+Math.cos(a)*d,64+Math.sin(a)*d,1+rnd()*2,1+rnd()*2);}});
+const smokeT=tex(128,128,(g,w,h)=>{for(let i=0;i<16;i++){const x=30+rnd()*68,y=36+rnd()*60,rr=16+rnd()*26;const gr=g.createRadialGradient(x,y,1,x,y,rr);gr.addColorStop(0,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,rr,0,7);g.fill();}
+ g.globalCompositeOperation='source-atop';const gr=g.createLinearGradient(0,10,0,118);gr.addColorStop(0,'rgba(255,248,235,.35)');gr.addColorStop(.5,'rgba(150,140,130,.0)');gr.addColorStop(1,'rgba(40,34,30,.75)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const TX={dirt:dirtT,smoke:smokeT,flash:radial('rgba(255,255,240,1)','rgba(255,200,80,.8)'),fire:radial('rgba(255,230,140,1)','rgba(255,110,20,.85)',1.4),puff:puffT,
  clod:tex(64,64,(g,w,h)=>{g.fillStyle='#3e2a1a';g.beginPath();for(let i=0;i<9;i++){const a=i/9*6.28,rr=18+rnd()*12;g.lineTo(32+Math.cos(a)*rr,32+Math.sin(a)*rr);}g.fill();g.fillStyle='rgba(120,90,60,.6)';g.beginPath();g.arc(26,26,8,0,7);g.fill();})};
 const POOL=[];let used=0;
 function sprite(){if(used>=POOL.length){const m=new THREE.SpriteMaterial({map:TX.puff,transparent:true,depthWrite:false});const s=new THREE.Sprite(m);scene.add(s);POOL.push(s);}const s=POOL[used++];s.visible=true;return s;}
 function P(map,x,y,z,sc,col,op,add=false,rot=0){const s=sprite();s.material.map=map;s.material.color.set(col);s.material.opacity=op;s.material.blending=add?THREE.AdditiveBlending:THREE.NormalBlending;s.material.rotation=rot;s.position.set(x,y,z);s.scale.set(sc,sc,1);}
 const xlight=new THREE.PointLight(0xffa040,0,40,1.6);scene.add(xlight);
-function explosion(x,z,age,k){const y=hgt(x,z);if(age<0||age>7)return 0;let L=0;
- if(age<.12){P(TX.flash,x,y+1.0,z,5*(1-age/.12)+2,'#ffffff',.8,true);L=Math.max(L,1-age/.16);}
- for(let i=0;i<14;i++){const h=hash(k*91+i);const a=age-h*.08;if(a<0||a>.9)continue;const u=a/.9;const ang=h*6.28,rr=u*(1.2+h*1.6);
-  P(TX.fire,x+Math.cos(ang)*rr,y+.5+u*(1.5+hash(i+k)*2.5),z+Math.sin(ang)*rr,1.5+u*3.5,'#ffffff',(1-u)*.95,true,h*6);}
- for(let i=0;i<34;i++){const h=hash(k*57+i),h2=hash(k*13+i*7);const a=age-h*.25;if(a<0)continue;const life=4+h2*3;if(a>life)continue;const u=a/life;
-  const vx=(h-.5)*3,vz=(h2-.5)*3;const up=(1-Math.exp(-a*1.4))*(3+h*5);const sc=Math.min(5.5,1.0+a*(1.0+h2)+h*1.2);
-  const c=new THREE.Color('#5a4a3e').lerp(new THREE.Color('#b0a08a'),ss(.0,1,u));P(TX.puff,x+vx*(1-Math.exp(-a)),y+.5+up,z+vz*(1-Math.exp(-a))+a*1.4,sc,c,Math.min(1,a*6)*(1-u)*(1-u)*.85,false,h*6);}
- for(let i=0;i<70;i++){const h=hash(k*17+i*3),h2=hash(k*29+i*5),h3=hash(k*37+i);const a=age-h3*.05;if(a<0||a>2.6)continue;
-  const sp=5+h*11,ang=h2*6.28,el=.9+h3*.6;const vx=Math.cos(ang)*Math.cos(el)*sp*.5,vz=Math.sin(ang)*Math.cos(el)*sp*.5,vy=Math.sin(el)*sp;
-  let yy=y+.3+vy*a-4.9*a*a;if(yy<y)continue;P(TX.clod,x+vx*a,yy,z+vz*a,.12+h*.28,'#ffffff',1,false,h*6+a*5);}
+function explosion(x,z,age,k){const y=hgt(x,z);if(age<0||age>9)return 0;
+ // 1. fogonazo cortísimo y pegado al suelo
+ if(age<.07)P(TX.flash,x,y+.45,z,1.4+2.6*(1-age/.07),'#ffffff',.9,true);
+ const L=age<.3?Math.pow(1-age/.3,2):0;
+ // 2. bola de fuego breve
+ for(let i=0;i<8;i++){const h=hash(k*91+i),h2=hash(k*3+i*9);const a=age-h*.04;if(a<0||a>.34)continue;const u=a/.34,ang=h2*6.28,rr=u*(.25+h*.6);
+  P(TX.fire,x+Math.cos(ang)*rr,y+.25+u*(.6+h2*1.3),z+Math.sin(ang)*rr,.8+u*1.7,'#ffffff',(1-u)*(1-u),true,h*6);}
+ // 3. columna de tierra oscura: sale disparada hacia arriba, se frena y cae
+ for(let i=0;i<30;i++){const h=hash(k*57+i),h2=hash(k*13+i*7),h3=hash(k*5+i*11);const a=age-h3*.1;if(a<0)continue;const life=1.5+h2*1.5;if(a>life)continue;const u=a/life;
+  const vy=6+h*10,dr=2.4,yy=vy/dr*(1-Math.exp(-dr*a))-1.1*a*a;if(yy<-.2)continue;const ang=h2*6.28+i,sp=(.1+h3*.55)*(1-Math.exp(-2.5*a))*(1+a*.6);
+  const c=new THREE.Color('#2e2219').lerp(new THREE.Color('#7d6b57'),ss(0,1,u));
+  P(TX.dirt,x+Math.cos(ang)*sp+a*.25,y+.2+Math.max(0,yy),z+Math.sin(ang)*sp,.35+a*1.2+h*.4,c,Math.min(1,a*25)*Math.pow(1-u,1.4)*.95,false,h*6);}
+ // 4. anillo de polvo que corre a ras de suelo
+ for(let i=0;i<20;i++){const h=hash(k*41+i);const a=age-.03-h*.08;if(a<0||a>3.2)continue;const u=a/3.2,ang=i/20*6.283+h*.3,r=(2.2+h*1.6)*(1-Math.exp(-a*2.4));
+  P(TX.puff,x+Math.cos(ang)*r+a*.3,y+.22+a*.18,z+Math.sin(ang)*r,.7+a*1.1,'#b19a78',Math.min(1,a*10)*(1-u)*(1-u)*.7,false,h*6);}
+ // 5. humo con volumen (iluminado por arriba) que sube despacio y se lo lleva el viento
+ for(let i=0;i<16;i++){const h=hash(k*23+i),h2=hash(k*71+i*3);const a=age-.25-h*.6;if(a<0)continue;const life=5+h2*3;if(a>life)continue;const u=a/life;
+  const ang=h*6.28,r=.3+h2*.7;const c=new THREE.Color('#6f6559').lerp(new THREE.Color('#b8afa2'),ss(0,.7,u));
+  P(TX.smoke,x+Math.cos(ang)*r+a*.55,y+.8+h2*1.6+a*(.45+h*.3),z+Math.sin(ang)*r+a*.2,1.1+a*(.55+h*.3),c,Math.min(1,a*2.5)*(1-u)*(1-u)*.6,false,0);}
+ // 6. terrones que vuelan y caen
+ for(let i=0;i<60;i++){const h=hash(k*17+i*3),h2=hash(k*29+i*5),h3=hash(k*37+i);const a=age-h3*.05;if(a<0||a>2.6)continue;
+  const sp=4+h*10,ang=h2*6.28,el=.85+h3*.6;const vx=Math.cos(ang)*Math.cos(el)*sp*.45,vz=Math.sin(ang)*Math.cos(el)*sp*.45,vy=Math.sin(el)*sp;
+  let yy=y+.2+vy*a-4.9*a*a;if(yy<y)continue;P(TX.clod,x+vx*a,yy,z+vz*a,.07+h*.22,'#ffffff',1,false,h*6+a*5);}
  return L;}
 function flailSpray(t,tx,spin){if(spin<.3)return;const R=INFO.rotor;const rate=90,life=1.1;const n0=Math.floor(t*rate);
  for(let j=0;j<rate*life;j++){const id=n0-j,ts=id/rate,a=t-ts;const h=hash(id*3.1),h2=hash(id*7.7),h3=hash(id*1.3);
@@ -222,7 +275,7 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  const moving=SC.v>0,u0=t-SC.t0,a0=ACC();
  let pitch=Math.atan2(hgt(tx+2.2,0)-hgt(tx-2.2,0),4.4),roll=Math.atan2(hgt(tx,1.1)-hgt(tx,-1.1),2.2)*.8,heave=0,jolt=0;
  if(moving&&u0>0){pitch+=u0<a0?.018*Math.sin(Math.PI*u0/a0):-.007*Math.exp(-(u0-a0)/.5)*Math.sin((u0-a0)*7);}
- for(const m of MINES){if(m.off||!moving||SC.spinT==null)continue;const te=tAtX(m.x-.5-INFO.rotor.x);const a=t-te;if(a<0||a>2.5||te<SC.spinT)continue;
+ for(const m of MINES){if(m.off||!moving||SC.spinT==null)continue;const te=tAtX(m.x-MREACH-INFO.rotor.x);const a=t-te;if(a<0||a>2.5||te<SC.spinT)continue;
   const j=Math.exp(-a/.38)*Math.sin(a*13+.4);jolt+=j;pitch+=.028*j;heave+=.05*Math.exp(-a/.3)*Math.sin(a*11);roll+=.012*j*(m.z>0?1:-1);}
  const vib=moving?.006:.0025;pitch+=Math.sin(t*23)*vib*.3+Math.sin(t*1.7)*.003*(moving?1:0)+Math.sin(t*5.3+hash(Math.floor(tx*2)))*.002*(moving?1:0);
  roll+=Math.sin(t*2.9+1)*.004*(moving?1:0)+Math.sin(t*19)*vib*.2;
@@ -231,7 +284,7 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
   PARTS.antena.rotation.set(Math.sin(t*4.1+1)*.03+jolt*.05,0,sw);}
  exhaust(t,tx,moving?Math.min(1,u0/a0+.3):.25);
  let integ=0;if(SC.spinT!=null)for(let u=SC.spinT;u<t;u+=.01)integ+=spinAt(u)*.01;
- Object.entries(PARTS).forEach(([n,o])=>{if(n==='antena')return;if(n==='rotor'){o.rotation.z=-(s.rotA??0)-14.9*integ;return;}
+ Object.entries(PARTS).forEach(([n,o])=>{if(n==='antena')return;if(n==='rotor'){o.rotation.z=-(s.rotA??0)-5.8*integ;return;}
   const rr=n.startsWith('rueda')?INFO.track.wheelR:n.startsWith('rodillo')?INFO.track.rollR:n.startsWith('motriz')?INFO.track.sprocket[2]*.86:INFO.track.idler[2];o.rotation.z=-dist/(rr+.03);});
  updTracks(dist);
  const phi=PARTS.rotor?PARTS.rotor.rotation.z:0;updChains(phi,spin,t);
@@ -239,10 +292,19 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  // hierba aplastada en el pasillo
  for(const [i,x,M0] of LANE){if(spin>.3&&x<rx+.4){tmpM.makeScale(0,0,0);grass.setMatrixAt(i,tmpM);}else grass.setMatrixAt(i,M0);}grass.instanceMatrix.needsUpdate=true;
  // minas: visibles hasta que explotan
- let k=0,LI=0,lx=0,lz=0;for(const m of MINES){const te=(spin>.3&&!m.off)?tAtX(m.x-.5-INFO.rotor.x):1e9;const exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);
-  tmpP.set(m.x,hgt(m.x,m.z)-.06,m.z);tmpM.compose(tmpP,tmpQ.identity(),(exploded||m.off)?tmpS.set(0,0,0):tmpS.set(1,1,1));mineMesh.setMatrixAt(k++,tmpM);
-  if(exploded){const li=explosion(m.x,m.z,t-te,k);if(li>LI){LI=li;lx=m.x;lz=m.z;}}}
- mineMesh.instanceMatrix.needsUpdate=true;xlight.intensity=LI*70;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
+ let LI=0,lx=0,lz=0;const Z=tmpS.set(0,0,0).clone();
+ MINES.forEach((m,k)=>{const te=(spin>.3&&!m.off)?tAtX(m.x-MREACH-INFO.rotor.x):1e9;const exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);const g0=hgt(m.x,m.z);
+  tmpQ.setFromEuler(mineE.set(m.tx,m.ry,m.tz));const sc=m.off?1.1:1.3;
+  // Teller visible (las del pasillo enteras a la vista; las del campo, más hundidas)
+  const isT=m.type===0&&!exploded;tmpP.set(m.x,g0+(m.off?.0:.025),m.z);tmpM.compose(tmpP,tmpQ,isT?tmpS.set(sc,sc,sc):Z);mineMesh.setMatrixAt(k,tmpM);
+  tmpP.set(m.x,g0,m.z);tmpM.compose(tmpP,tmpQ,isT?tmpS.set(sc,sc*(m.off?1.25:1),sc):Z);moundMesh.setMatrixAt(k,tmpM);
+  const isS=m.type===1&&!exploded;tmpM.compose(tmpP,tmpQ,isS?tmpS.set(1,1,1):Z);moundS.setMatrixAt(k,tmpM);tmpP.y+=.0;sMesh.setMatrixAt(k,tmpM);
+  const ag=exploded?t-te:-1;const cs=ag>0?2.4*ss(0,.18,ag):0;tmpP.set(m.x,g0+.035,m.z);tmpM.compose(tmpP,tmpQ.setFromEuler(mineE.set(0,m.ry,0)),cs>0?tmpS.set(cs,1,cs):Z);scorchMesh.setMatrixAt(k,tmpM);
+  if(exploded){const li=explosion(m.x,m.z,t-te,k+1);if(li>LI){LI=li;lx=m.x;lz=m.z;}}});
+ [mineMesh,moundMesh,moundS,sMesh].forEach(o=>o.instanceMatrix.needsUpdate=true);
+ for(let i=0;i<8;i++){const b=(s.boom||[])[i];const ag=b?t-b[2]:-1;const cs=ag>0?2.6*ss(0,.18,ag):0;if(b)tmpP.set(b[0],hgt(b[0],b[1])+.035,b[1]);tmpM.compose(tmpP,tmpQ.identity(),cs>0?tmpS.set(cs,1,cs):Z);scorchMesh.setMatrixAt(NT+i,tmpM);}
+ scorchMesh.instanceMatrix.needsUpdate=true;
+ xlight.intensity=LI*70;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
  (s.boom||[]).forEach((b,i)=>{const li=explosion(b[0],b[1],t-b[2],100+i);if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
  flailSpray(t,tx,spin);trackDust(t,SC.v);
  // personajes
