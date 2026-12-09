@@ -119,10 +119,14 @@ plano(n="P15_mina", text="Verás: una mina solo explota si alguien la pisa.", du
       p0=[-5.6, 2.4, -0.6], p1=[-6.0, 2.1, -1.0], l0=[-8.4, .1, -3.3], l1=[-8.4, .1, -3.35], fov=40, key=.5,
       chars=lambda u, t: [W({"who": "s1", "foot": [-9.6 + .5 * u, -2.6], "face": "k_sorpresa", "look": [6, 8]}, t * 8, .6)])
 # 16 · el ciego con el bastón (comparación)
+# calle del pueblo (calle83.js): coordenadas locales (lx a lo largo de la calle, lz a lo ancho; acera en lz=±4.3) → mundo
+CTH, CX0, CZ0, CY0 = -1.259, -70.0, -70.0, 3.7712
+def CW(lx, ly, lz):
+    return [CX0 + lx * math.cos(CTH) + lz * math.sin(CTH), CY0 + ly, CZ0 - lx * math.sin(CTH) + lz * math.cos(CTH)]
 plano(n="P16_ciego", text="Imagina a un ciego que va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.", dur=6.0, sc=STILL, t0=3,
-      p0=[-15.0, 1.8, -38.0], p1=[-15.8, 1.7, -38.2], l0=[-21.5, 1.1, -42.0], l1=[-20.5, 1.1, -42.0], fov=40, key=.5,
-      chars=lambda u, t: [W({"who": "ci", "foot": [-21.0 + 1.6 * u, -41.6], "face": "k_contento",
-                           "pose": {"L": {"d": [-10, 470]}, "R": {"d": [300, 120 + 60 * math.sin(t * 6)], "hand": "fist", "prop": "baston", "ps": 1, "front": 1}}}, t * 7, .7)])
+      p0=CW(4.5, 1.9, -1.8), p1=CW(3.8, 1.85, -1.5), l0=CW(-3.6, 1.1, 4.0), l1=CW(-3.0, 1.1, 4.0), fov=40, key=.5, calle=1, sun=[.7, .75, -.1],
+      chars=lambda u, t: [W({"who": "ci", "foot": CW(-5.0 + 1.6 * u, .16, 4.3), "face": "k_contento", "look": [-10, 2], "flip": True,
+                           "brot": -113 + 9 * math.sin(t * 6), "pose": {"L": {"d": [-10, 470]}, "R": {"d": [240 + 25 * math.sin(t * 6), 285 - 20 * abs(math.sin(t * 6))], "hand": "fist", "prop": "baston", "ps": 1, "front": 1}}}, t * 6, .6)])
 # 17 · cuarenta y tres bastones a la vez: el tanque de frente 3/4, entero, golpeando y explotando
 plano(n="P17_43_bastones", text="Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.", dur=5.5, sc=DRIVE, t0=8.2,
       p0=[5.5, 6.8, 11.5], p1=[6.5, 7.0, 12.0], l0=[-4.5, .4, 0], l1=[-3.5, .4, 0], fov=40, key=.8, follow=.9, chars=lambda u, t: [])
@@ -163,6 +167,8 @@ def frames(pl, fps, only_key=False):
              "hand": .02, "chars": [life(c, t, i) for i, c in enumerate(pl["chars"](k / (n - 1), t))]}
         if pl.get("boom"): s["boom"] = pl["boom"]
         if pl.get("fill") is not None: s["fill"] = pl["fill"]
+        if pl.get("calle"): s["calle"] = 1
+        if pl.get("sun"): s["sun"] = pl["sun"]
         out.append(s)
     return out
 

@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import GCAMPO from './glb83_campo.js';import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';
+import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import GCAMPO from './glb83_campo.js';import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';import {buildCalle} from './calle83.js';
 const B64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);
@@ -302,7 +302,7 @@ function life(t,s){
   const ox=((h2*8+t*(.15+h3*.2))%8)-4,oy=((h3*5+Math.sin(t*.5+i)*.3-t*.05)%5+5)%5-2.5,oz=((h*8+t*.1)%8)-4;
   P.setXYZ(i,cp.x+fw.x*d+ox,cp.y+fw.y*d+oy*.6+.2,cp.z+fw.z*d+oz);}P.needsUpdate=true;}
 // ---------- guion del movimiento ----------
-let SC={x0:-14,v:0,t0:0,spinT:0};
+let SC={x0:-14,v:0,t0:0,spinT:0};let CALLE=null;
 const ACC=()=>SC.acc??1.8;   // segundos que tarda en coger velocidad (nada de arrancar en seco)
 const distAt=t=>{const u=Math.max(0,t-SC.t0),a=ACC();return SC.v*(u<a?u*u/(2*a):u-a/2);};
 const xAt=t=>SC.x0+distAt(t);
@@ -315,11 +315,12 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  const wr=g.scene.clone(true);const BURN=MAT.quemado;wr.traverse(o=>{if(/^(brazos|rotor)/.test(o.name))o.visible=false;if(o.isMesh){o.material=(o.material===MAT.goma)?MAT.goma:BURN;}});
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);scene.add(WRK);addMarks(g.scene);
+ CALLE=buildCalle(scene,{tex,STD,hgt});window.CALLE={Y0:CALLE.Y0,X0:CALLE.X0,Z0:CALLE.Z0};const H0=window.HGT;window.HGT=(x,z)=>{if(CALLE.G.visible){const [lx,lz]=CALLE.loc(x,z);if(Math.abs(lx)<35&&Math.abs(lz)<5.6)return CALLE.Y0+(Math.abs(lz)>3.05?.16:0);}return H0?H0(x,z):hgt(x,z);};
  {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.7,.74,3.88),soilM);nb.position.set(51.16,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);} // parte de atrás del nido: tierra, no un bloque negro
  if(++ready===2)window.DONE=true;});});
 const CHARS={};window.CHARS=CHARS;
 // ---------- SHOT ----------
-window.SHOT=s=>{const t=s.t||0;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
+window.SHOT=s=>{const t=s.t||0;if(CALLE)CALLE.G.visible=!!s.calle;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
  if(s.sun)SUNDIR=new THREE.Vector3(...s.sun).normalize();skyU.sunDir.value.copy(SUNDIR);
  const tx=xAt(t),dist=tx-SC.x0,spin=spinAt(t),rx=tx+INFO.rotor.x;
  TANK.position.set(tx,hgt(tx,0)-.005,0);

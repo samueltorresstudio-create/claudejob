@@ -6,7 +6,7 @@ const P83 = path.resolve(__dirname, '..');                       // proyecto 83
 const here = f => path.join(__dirname, f);
 const cp = (src, dst) => fs.copyFileSync(path.join(R, src), here(dst || path.basename(src)));
 // 1) escena 3D y reparto del 83
-for (const f of ['scene83.js', 'veg83.js', 'char83.js', 'chars83_2d.js']) fs.copyFileSync(path.join(P83, 'three', f), here(f));
+for (const f of ['scene83.js', 'veg83.js', 'char83.js', 'chars83_2d.js', 'calle83.js']) fs.copyFileSync(path.join(P83, 'three', f), here(f));
 // 2) página three.js y personajes de siempre (82, 80 y motor pjT)
 const V82 = 'archivoraro_archivo/proyectos/82_cabezas_carton/video/', V80 = 'archivoraro_archivo/proyectos/80_canon_curvo/video/';
 cp(V82 + 'page_q.html'); cp(V82 + 'caras82.js'); cp(V82 + 'chars82.js');
