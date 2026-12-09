@@ -50,7 +50,7 @@ vs = [s for s in pr['streams'] if s['codec_type'] == 'video']; au = [s for s in 
 DUR = float(pr['format']['duration']); MB = os.path.getsize(V) / 1e6
 v0 = vs[0]; FPS = eval(v0['r_frame_rate']); VW, VH = int(v0['width']), int(v0['height'])
 if (VW, VH) != (W, H): err(0, 0, 'ENTREGA', f'resolución {VW}x{VH} (debe ser 1080x1920)')
-if abs(FPS - 30) > .01: avi(0, 0, 'ENTREGA', f'{FPS:.2f} fps (lo normal es 30)')
+if min(abs(FPS - 30), abs(FPS - 60)) > .01: avi(0, 0, 'ENTREGA', f'{FPS:.2f} fps (lo normal es 30, o 60 si el usuario lo pidió)')
 if not au: err(0, 0, 'ENTREGA', 'el vídeo NO tiene sonido')
 else:
     vd = subprocess.run(['ffmpeg', '-v', 'info', '-i', V, '-af', 'volumedetect', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr

@@ -5,7 +5,7 @@ description: Crea vídeos verticales animados para el canal «Archivo Raro» (Ti
 
 # Archivo Raro
 
-Canal en español de historias de supervivencia, misterio y terror suave. **Desde el 20-11-2026 el usuario quiere TODO el 3D hecho con Blender** (`bpy` por pip; ver `archivoraro_archivo/CONTEXTO.md`, apartado Blender, y los errores del 73 que no se pueden repetir). **Lee SIEMPRE `references/reglas_75.md`**: reglas obligatorias que el usuario pidió tras el 75 (escenarios con lógica, sin bugs ni parpadeos, andar, cámara siempre en movimiento, expresiones, fondos con detalle). **Desde noviembre de 2026 el estilo por defecto es el ESTILO 3D** (`references/estilo3d.md`): mundo en 3D con contorno y luz de cine, personajes 2D de cabeza redonda blanca y cuerpo-prenda, subtítulo de una palabra en el centro y corte final a negro. El estilo vectorial antiguo (personajes redondos con HUD amarillo, `engine/`) queda solo para retocar vídeos o series ya hechos con él. El usuario habla español de España; contéstale siempre así, de forma directa y breve. Él pone la voz con ElevenLabs; tú haces todo lo demás.
+Canal en español. **Nicho desde el 09-12-2026: GUERRAS** (soldados, trincheras, espías, prisioneros, trucos militares) con la fórmula del 80/82: absurdo → burla → punto de vista del enemigo → «Verás:» → el truco funciona y remata el que se burlaba (`archivoraro_archivo/CONTEXTO.md`, «RESULTADOS» y «NICHO»). **Blender se usa para los ESCENARIOS** (`bpy` por pip → GLB) y el vídeo se renderiza en three.js con los personajes 2D pjT encima (decisión del usuario del 21-11-2026; ver CONTEXTO.md y los errores del 73 que no se pueden repetir). **Lee SIEMPRE `references/reglas_75.md`**: reglas obligatorias que el usuario pidió tras el 75 (escenarios con lógica, sin bugs ni parpadeos, andar, cámara siempre en movimiento, expresiones, fondos con detalle). **Desde noviembre de 2026 el estilo por defecto es el ESTILO 3D** (`references/estilo3d.md`): mundo en 3D con contorno y luz de cine, personajes 2D de cabeza redonda blanca y cuerpo-prenda, subtítulo de una palabra en el centro y corte final a negro. El estilo vectorial antiguo (personajes redondos con HUD amarillo, `engine/`) queda solo para retocar vídeos o series ya hechos con él. El usuario habla español de España; contéstale siempre así, de forma directa y breve. Él pone la voz con ElevenLabs; tú haces todo lo demás.
 
 El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, subtítulos, sonido sintetizado y render. Tu trabajo es dirigir: buena historia, buenos planos, buen sonido y cero errores de lógica. Los dos vídeos de `example/` son el listón de calidad.
 
@@ -18,7 +18,7 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 1. **Cada palabra fuerte se ve tal cual en pantalla**: «cañones» = cañones disparando; «amanecer» = cambia la luz; «nadie nota nada» = un soldado tomando té tan tranquilo; «balas» = la cámara sigue la bala. Haz la lista de palabras fuertes del guion y una imagen literal para cada una.
 2. **Ningún casco ni cabeza cortado por error.** Solo se corta a propósito en primerísimos planos (un ojo, una boca). Comprueba el encuadre de cada plano con `frame.py`.
 3. **Cero planos vacíos**: siempre hay un personaje o el objeto clave en pantalla; nada de planos de solo cielo, alambre o paisaje.
-4. **Caras calcadas del vídeo de referencia** (`engine_3d/pj99/caras_ref9.js`, ver `references/ref_arbol_ww1.md`).
+4. **Solo las caras aprobadas: `k_chulo`, `k_contento`, `k_rabia`, `k_sorpresa`; `k_esfuerzo` solo haciendo fuerza y nunca hablando.** Nunca `k_decidido` ni `k_chulo2` (el usuario se enfadó al verlas otra vez). Ninguna cara igual más de 2 s. No cambiar el color de piel ni de cejas (`lessons.md` «82 v2»).
 
 Referencia completa: `references/ref_arbol_ww1.md`.
 
@@ -26,7 +26,7 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 
 | el usuario… | haces |
 |---|---|
-| escribe solo `/archivoraro` o pide ideas | 3 ideas (gancho, giro, final; 2–3 líneas cada una). Pregunta si es serie para TikTok o vídeo suelto para YouTube si no lo dice. Espera su elección. |
+| escribe solo `/archivoraro` o pide ideas | 3 ideas **del nicho de guerras con la fórmula del 80/82** (gancho en plena acción, burla, enemigo, «Verás:», remate; 2–3 líneas cada una). Vídeo suelto de 60–70 s. Espera su elección. |
 | elige una idea o pide el guion | Guion para ElevenLabs (ver `references/ideas.md` y `references/nivel.md`) + resumen de 5 líneas. Revisa la lógica antes de darlo. Espera el audio. |
 | pasa un MP3 | Monta el vídeo completo **en ESTILO 3D** (`references/estilo3d.md`, `scripts/new_3d.sh`) y entrégalo. Si es la parte siguiente de una serie que ya iba en el estilo antiguo, pregunta si la cambia. |
 | pide portada / descripción / título | `references/publishing.md`. Si pide «una buena portada» o es la de un monstruo o personaje → **póster dedicado** con `references/portadas.md`. |
@@ -34,7 +34,7 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 | pide un **suceso real de una sola parte** (rescates, supervivencia real, «al estilo de los mineros / Sabelotodo») | Usa el **estilo SUCESOS** (`references/sucesos.md`): siluetas sin rostro, fondos pintados con textura, objetos en primer plano, comparaciones de escala, subtítulos arriba. **No** los personajes redondos con cara del canal. |
 | señala un fallo de un vídeo | Arréglalo, re-renderiza solo el tramo afectado y vuelve a entregar. |
 
-**Voz:** desde el 75 puedes generarla tú con su propia voz clonada (VoiceStudio/OmniVoice en local, sin ElevenLabs): `references/voz_local.md`. Si prefiere ElevenLabs, recuérdale: Eleven v3, voz «Stickmans» (la suya), estabilidad «Natural», y espera su MP3.
+**Voz:** desde el 79 el usuario manda él el MP3 (ElevenLabs, voz «Stickmans», estabilidad «Natural»); mientras no llega, el vídeo se prepara SIN VOZ con tiempos provisionales y se resincroniza al llegar. La voz clonada en local (`references/voz_local.md`) solo si él la pide.
 
 ## Referencias (léelas cuando toque)
 
@@ -72,6 +72,8 @@ Dependencias: `node` con Playwright y Chromium, `ffmpeg`/`ffprobe`, Python con `
 
 ## Montar un vídeo
 
+> **Método actual (soldados pjT, 82–83):** decorado en Blender → GLB → escena three.js (`scene8x.js`), personajes pjT 2D compuestos con oclusión y sombra (`comp8x.html`), plano a plano en `video8x.py` (cámara, personajes, `life()` para que nunca estén quietos), bocetos de cada plano antes del vídeo, kit de render para el PC del usuario (`proyectos/83_tanque_cadenas/render/`, 60 fps si lo pide) y COMPROBADOR. Úsalo como plantilla copiando el proyecto 83. **Los pasos 1–3 de abajo son del motor 2D/3D antiguo** (`scenes_p.js`, `focusCam`, HUD): valen como lista de calidad, no como método.
+
 ### 1. Proyecto y guion de escenas
 
 ```bash
@@ -92,8 +94,8 @@ Copia la estructura de los ejemplos. Para cada escena, busca este nivel de calid
 - **Enfoques**: en 2–4 momentos clave por vídeo la cámara se mete en la cara con `focusCam` (fondo desenfocado, franjas de cine).
 - **Cámara que se mueve**: un acercamiento lento (`cam` con zoom de 1.0 a 1.1) en casi todas, temblor (`shake`) en los golpes, primeros planos para los objetos clave (walkie, nota, mapa, radio).
 - **Una acción por evento de la voz**: lo que se dice en ese momento pasa en pantalla a la vez (`EVS` + `prog`/`P`).
-- **Máximo un rótulo a la vez**, corto, en un hueco libre; números con `countPop`; onomatopeyas con `bang`.
-- En series, cuenta atrás o reloj en el HUD (`CFG.hud`) si hay urgencia; lista de pasos con `step` y `CFG.steps`.
+- **Ningún rótulo flotante** (el usuario lo prohibió): solo el subtítulo palabra a palabra. Texto SÍ en objetos del decorado (cartel, calendario, matrícula), en español.
+- (Estilo antiguo) En series, cuenta atrás o reloj en el HUD (`CFG.hud`); en el ESTILO 3D no hay HUD.
 
 Después:
 
@@ -155,15 +157,17 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 2. Pasa `python3 -I tools/spikes.py <proyecto>`: encuentra fotogramas SUELTOS rotos (fallo puntual de render que una hoja cada 6 fotogramas no ve; en el 71 salió uno con el suelo en primer plano). Re-renderiza los que marque con `FRAMES=lista.json node render.js full 4`.
 3. Mira `final_sheet.png`. Si ves algún fallo, arréglalo y re-renderiza **solo ese tramo**: `R0=<fotograma_inicial> R1=<fotograma_final> node render.js full 4` (fotograma = segundo × 30), y vuelve a ejecutar `finish.py`. Por eso no se borra `frames/` hasta que el usuario dé el vídeo por bueno.
 4. **REVISIÓN FINAL OBLIGATORIA, SIEMPRE, SIN EXCEPCIÓN** (el usuario: «revisa todo antes de dármelo, eso lo tienes que ver TÚ»): `python3 -I <skill>/scripts/revision_final.py <mp4 final> /dev/shm/rev_final` y abre con Read **todas** las hojas (vídeo entero a 3 fps, también lo que no cambiaste). Repasa cada miniatura con la lista «Revisión final obligatoria» de `lessons.md`. Si sale un solo fallo, arréglalo, vuelve a renderizar y repite la revisión entera. El usuario no tiene que encontrar ningún fallo.
-5. Pasa el **COMPROBADOR** (paso 4b) sin ningún ERROR. Envía la versión ligera `_VER.mp4` (display `render`, para verlo en el móvil) y la completa `<WS>/entregas/<nombre>_CON_VOZ.mp4` (display `attach`, para subirla); di cuánto dura y ofrece portada y descripciones.
+5. Pasa el **COMPROBADOR** (paso 4b) sin ningún ERROR. Entrega **tres archivos**: `_VER.mp4` (ligero, display `render`, para verlo en el móvil), `_SUBIR.mp4` (1080×1920, `-crf 23 -maxrate 4M`, ≈35 MB: el completo no le abre en el móvil ni para subirlo) y el completo (display `attach`); di cuánto dura y ofrece portada y descripciones.
 
 ## Reglas que el usuario ya ha pedido
 
 - **⛔ CÁMARA: MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre un plano y el siguiente la cámara NO corta: viaja por el mundo 3D (se aleja, gira o vuela y llega al siguiente encuadre, con desenfoque de movimiento en los saltos largos). Los cortes solo se usan para un cambio de lugar real (como mucho 2). Esto manda sobre cualquier referencia que tenga más cortes. Antes de renderizar, cuenta los cortes de la lista de planos. Cómo hacerlo: cámara global encadenada (`mv`/`fly` del 82, `lessons.md` «82 v2 · Sin cortes»).
 
 - Hashtags solo en la descripción, nunca en el título; en TikTok la primera línea es el gancho.
-- YouTube: vídeos sueltos de más de 60 s (60–70 s). TikTok: series, con la duración que pida.
+- Duración: 60–70 s (si pide 60–70 s, cúmplelo). Sin series nuevas: vídeos sueltos.
 - Portada con el protagonista visible y sin rótulos encima.
-- Personajes distinguibles por silueta, no solo por color (reparto en `cast.js`, códigos C01–C27).
+- Personajes distinguibles por silueta, no solo por color (casco, gorra, boina, gafas, bigote).
+- **No cambiar planos ni cámara que el usuario ya vio sin preguntar** (foto antes/después).
+- Datos reales comprobados en la web.
 - Con cada descripción, da también un comentario para fijar con una pregunta.
 - Si algo ya está publicado y tiene un fallo, no propongas resubirlo: corrígelo en la parte siguiente o con un comentario fijado.

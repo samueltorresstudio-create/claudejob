@@ -53,7 +53,7 @@ W.setCam(V3(...c.pos), V3(...c.look), c.fov);
 - **Diálogo/explicación**: plano medio con `occ` creciente (acercarse mientras se habla) y órbita pequeña; cada 2–3 palabras clave, un empujón.
 - **Revelación / giro**: zoom out que descubre, o zoom in + shake en la palabra clave.
 - **Andar**: `FC.follow` + que algo cruce por el fondo; nunca plano fijo con alguien andando por delante.
-- Cortes dentro de una escena cada 1,4–2,6 s (ver «cámara mezcla» en `estilo3d.md`), pero **cada plano entre cortes también se mueve**. Entre sitios: `swish/whip/glide`.
+- **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real. Los cambios de encuadre dentro de una escena también son movimientos de cámara, no cortes.
 - Mareo: velocidad máxima ≈ 1,2 m/s de la cámara y ≈ 25°/s de giro, salvo `whip` deliberado. Nada de movimientos que cambian de sentido (ida y vuelta) dentro de 1 s.
 
 ## 3 · Cero recortes (obligatorio, comprobado)

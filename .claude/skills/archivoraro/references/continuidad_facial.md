@@ -1,4 +1,5 @@
 # Continuidad facial: las caras del personaje de la gorra roja con la «C» (orden del usuario, 06-12-2026)
+> **Para los soldados (80–83 y siguientes) manda la lista de caras aprobadas de `SKILL.md` regla de oro 4: k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza).** Lo de abajo es el origen de esas caras.
 
 **Regla absoluta:** todas las caras de nuestros personajes copian EXACTAMENTE las del protagonista de la gorra roja con la «C» de las referencias de @claudeguyo («Why Pirates Carried Cheese», «Why Warships Were Painted Like Zebras»; vídeos a ×2). Fotogramas en `scratchpad/expr/` y `ref2/`. Las referencias escritas están en `ref_piratas_queso.md` §9 y `ref_cebras.md` §1 y §7.
 

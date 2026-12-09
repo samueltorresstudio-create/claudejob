@@ -1,4 +1,5 @@
 # Ideas y guiones para Archivo Raro
+> **Desde el 09-12-2026 el nicho es GUERRAS con la fórmula del 80/82** (ver `SKILL.md` y CONTEXTO.md «NICHO»). Lo de abajo sobre supervivencia/misterio/series es histórico; las fórmulas de gancho, «Verás:» y bucle siguen valiendo.
 
 ## Qué funciona en este canal
 

@@ -14,7 +14,7 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
   - Las series pierden apoyo en cada parte: Apagón 2 tuvo 49 mil; Apagón 3, 827 «me gusta» en 9 h.
 - **Evitar aviones/vehículos como protagonistas en 3D** (23-11-2026: «los aviones los haces bastante mal»). Propuesta actual del 77: el testamento del derby de la cigüeña (`textos/guion_77_stork_derby_PROPUESTA.txt`).
 - **Personajes (23-11-2026):** más detalle, mejores cabezas y rasgos faciales; **nunca rubor rosa en las mejillas** (ver `reglas_75.md`, «Personajes»).
-- **Voz:** el usuario genera el MP3 en ElevenLabs. **Tras el 76 dijo que la voz clonada en local era «muy robótica»: ver `voz_local.md` (frases largas, una referencia, más temperatura, 3 tomas, sin atempo, muestra antes de hacer el vídeo).** **23-11-2026: eligió la toma «alegre» generada en bloques largos sin trocear → voz por defecto de los próximos vídeos (método al principio de `voz_local.md`).** **Ojo: el modelo OmniVoice es CC-BY-NC (no comercial); si el canal monetiza, hay que volver a ElevenLabs de pago (se le avisó el 23-11-2026). Respuesta: **el canal NO está monetizado** → se sigue usando la voz alegre; si algún día monetiza, cambiar a ElevenLabs.**
+- **Voz (estado actual, dic-2026): el usuario manda él el MP3 de ElevenLabs (voz «Stickmans»); mientras no llega, el vídeo se hace SIN VOZ y se resincroniza al llegar. La voz clonada en local solo si la pide.** Historial: el usuario genera el MP3 en ElevenLabs. **Tras el 76 dijo que la voz clonada en local era «muy robótica»: ver `voz_local.md` (frases largas, una referencia, más temperatura, 3 tomas, sin atempo, muestra antes de hacer el vídeo).** **23-11-2026: eligió la toma «alegre» generada en bloques largos sin trocear → voz por defecto de los próximos vídeos (método al principio de `voz_local.md`).** **Ojo: el modelo OmniVoice es CC-BY-NC (no comercial); si el canal monetiza, hay que volver a ElevenLabs de pago (se le avisó el 23-11-2026). Respuesta: **el canal NO está monetizado** → se sigue usando la voz alegre; si algún día monetiza, cambiar a ElevenLabs.**
   - Historias de miedo/suspense: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
   - **Curiosidades nuevas: quiere OTRA voz más alegre y rápida**, y la elegirá él. Haz los vídeos **sin voz** hasta que la mande.
   - No clonar la voz de Edoardo. Nada de susurros.
@@ -57,9 +57,10 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
 2. **SUCESOS** (`references/sucesos.md`, `engine_sucesos/`): historias reales de una parte con siluetas sin rostro y texturas. «La cuerda» (Joe Simpson) está hecha así, **sin voz, esperando el MP3**.
 3. **Estilo 2D antiguo** (`engine/`, personajes redondos con HUD amarillo): solo para retocar vídeos o series antiguos.
 
-### Lo último que se estaba haciendo: transiciones de cámara (pedido del usuario)
+### Cámara: MÁXIMO 2 CORTES POR VÍDEO (regla firme del usuario)
 
-- Quiere que, como en la cuenta de referencia, **entre toma y toma la cámara no corte**: debe alejarse mucho, girar o acercarse y viajar al siguiente plano, con desenfoque de movimiento.
+- **El usuario lo dejó claro y se enfadó en el 83 (09-12-2026) porque salió todo con cortes:** como mucho 2 cortes en todo el vídeo; todo lo demás, la cámara se mueve de un plano al siguiente. Varias guías de la skill decían «corte seco entre planos» y se corrigieron ese día.
+- Historial: quiere que, como en la cuenta de referencia, **entre toma y toma la cámara no corte**: debe alejarse mucho, girar o acercarse y viajar al siguiente plano, con desenfoque de movimiento.
 - **Ya está implementado en `engine_3d/core3d.js`.**
   - Config: `CFG.trans = { escena: 'fly'|'pull'|'push'|'whip'|'cut' }`, `CFG.transDefault`, `CFG.transDur` (0,55 s).
   - La cámara vuela de la última toma de la escena anterior a la primera de la nueva.
@@ -83,6 +84,8 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
 - 👉 **Isla de los Faisanes (#18)**: la ha elegido; bocetos aprobados («está bien»).
 
 ## 5. Estado de los proyectos (pendientes primero)
+
+> **Lo más reciente está al final de este archivo** (80, 82, 83 y el NICHO de guerras). Los pendientes de la tabla (61 Faisanes, 60 hipopótamos, 52 La cuerda) son de antes del cambio de nicho: no proponerlos salvo que el usuario los pida.
 
 | proyecto | estado | siguiente paso |
 |---|---|---|
@@ -242,3 +245,10 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - A partir de ahora el canal es de GUERRAS y cosas de ese estilo (soldados, trincheras, espías, prisioneros, batallas, trucos militares).
 - Todas las ideas nuevas deben ser de este nicho y seguir la fórmula del 80/82 (absurdo → burla → enemigo → «Verás:» → funciona).
 - Se pueden inventar historias (el usuario lo permite), mejor si están inspiradas en hechos o leyendas reales.
+
+## 83 · El tanque con cadenas (Sherman Crab) · estado (09-12-2026)
+- Proyecto: `proyectos/83_tanque_cadenas/` (PLAN.md, three/, render/ con kit para el PC del usuario, bocetos/video_v8/).
+- El usuario renderizó en su PC la versión SIN VOZ a 60 fps (91,6 s, tiempos provisionales). Comprobador: solo «sin sonido» (normal, falta el MP3).
+- **Lo que vio mal: todo son cortes.** Hay que rehacer la cámara como en el 82: una cámara global que viaja de plano a plano, máximo 2 cortes (entrar y salir de la calle del ciego, P16). El usuario iba a decir más fallos antes de tocar nada: esperar su lista.
+- Arreglado ya: P20 manos arriba visibles (brazos en V delante de la cabeza).
+- Falta: MP3 del guion v5 → sync, render, sonido, comprobador, entrega (_VER, _SUBIR y completo).

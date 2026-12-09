@@ -229,7 +229,7 @@ Lo que separa un escenario normalito de uno como la referencia (aplicado en `wor
 
 ### Cómo se mueven los personajes (referencia «naranjas heladas», analizada fotograma a fotograma; hojas en `archivoraro_archivo/referencias/ref_naranjas_*`)
 El usuario dijo que en las palomas «se mueven mal». En la referencia:
-1. **Pies clavados al suelo.** Nunca se deslizan ni flotan, y nunca andan sin una animación de paso de verdad. Si un personaje cambia de sitio, es por un corte de plano, no por arrastrarlo.
+1. **Pies clavados al suelo.** Nunca se deslizan ni flotan, y nunca andan sin una animación de paso de verdad. Si un personaje cambia de sitio, anda (o la cámara se va a otro sitio y vuelve); nunca se le arrastra.
 2. **Una acción concreta por plano, ligada a lo que se dice**: echa agua con una lata, clava agujeros con un martillo (golpe rápido y repetido), cuelga latas en el árbol, carga un cubo agachado, rompe el hielo de una naranja. Nada de gestos genéricos (brazos que ondean, saludos, botes).
 3. **Objetos de verdad en la mano** (lata, martillo, cubo, naranja), con un tamaño coherente y que interactúan con el escenario (el agua cae sobre las naranjas, la lata está en el tocón).
 4. **De pose a pose**: pose fija y, en la palabra clave, cambio rápido (2–4 fotogramas) a otra pose, que se mantiene. En medio solo hay respiración o un balanceo muy sutil del cuerpo (±1–2°). Nada de rebotes constantes.
@@ -359,7 +359,7 @@ El usuario los pasó como «consejos a la hora de crear los vídeos». Orden rea
 - Iconos «pop» sobre la cabeza: «!» rojo, «?» amarillo, ✔ verde y bocadillo de pensamiento con un dibujo dentro.
 - Estallido de impacto (círculo blanco + rayos) en la palabra clave.
 - Contadores animados: mapa que se llena de puntos, precio que baja, años que pasan.
-- Fundido corto (≈0,2 s) con desenfoque al cambiar de lugar; corte seco dentro del mismo lugar.
+- Dentro del mismo lugar, la cámara se mueve de un encuadre a otro (sin corte). Al cambiar de lugar, vuelo/barrido con desenfoque; corte o fundido corto (≈0,2 s) solo en los 2 cortes permitidos.
 - Grandes movimientos de cámara solo en los planos de escala (dron sobre el pueblo, alejarse de una parada de autobús en mitad de la nada).
 - En nuestros vídeos, los textos (FREE, ¥0, ×6) van como objetos del mundo, nunca como rótulos.
 
@@ -543,8 +543,10 @@ Mundo `world_corte.js` (en `archivoraro_archivo/proyectos/72_bufon/parts/`). Zon
 - **Revisión del render completo del 75 (Poyais):** (1) **`cam()` NO debe dibujar el 3D**: si `W.render()` va dentro de `cam()`, todo lo que la escena mueve DESPUÉS (bolsas de dinero, cartel que cae, edificios que se derrumban, bonos que llueven) no sale nunca, porque `setup()` lo vuelve a esconder en el fotograma siguiente; en el 75, MacGregor flotaba en el aire sin su montaña de bolsas. Solución: `cam()` solo coloca la cámara y al final del `sc*.js` se envuelve cada escena para dibujar al terminar: `Object.keys(S).forEach(k => { const f = S[k]; S[k] = (t, D, B) => { const r = f(t, D, B); W.render(); return r; }; });`. (2) Un plano de «se derrumba todo» no puede tener palmeras ni farolas entre la cámara y los decorados: esconder las de delante en ese plano y usar 2–3 planos cortos, uno por edificio que cae. (3) Velas de barco: nunca elipsoides apilados (parecen muñecos de nieve); lona rectangular colgada de la verga con una panza en el centro.
 > **Desde el 28-11-2026 la cámara y la animación siguen `references/camara_animacion.md` (cámara siempre viva con `followcam.js`, 0 recortes comprobados con `check_cam`, personajes con `life.js`).** Lo de abajo es el complemento de montaje.
 
-### Cámara «mezcla» (pedido del usuario 24-11-2026): referencia .99 + nuestras transiciones
-Es la cámara por defecto a partir de ahora. Análisis completo en `archivoraro_archivo/referencias/ref_99_analisis.md`.
+### Cámara «mezcla» (24-11-2026) — ⛔ ANULADA en sus cortes secos
+> **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real. Lo de abajo solo vale para cómo se mueve la cámara DENTRO de cada encuadre (acercamiento, deriva, plano de situación); los «cortes secos cada 1,4–2,6 s» ya NO se hacen: ese cambio de encuadre se hace con un movimiento de cámara.
+
+Histórico: Análisis completo en `archivoraro_archivo/referencias/ref_99_analisis.md`.
 - **Dentro de una escena (mismo sitio): cortes secos** (`'cut'`, y `CFG.flash = false`: la referencia no hace destello). Un plano nuevo cada **1,4–2,6 s** (cada 2–4 palabras), cambiando tamaño o ángulo: primer plano → por encima del hombro → detalle de objeto → plano de grupo…
 - **Cada plano se mueve**: acercamiento lento del **3–6 %** (outCubic) + deriva lateral pequeña. Nunca cámara fija.
 - **Al cambiar de sitio (escena nueva): nuestras transiciones** `fly` / `whip` / `swish` (las de la cuenta 3D), con desenfoque de movimiento. Reglas de siempre: `swish` entre zonas con paredes, `glide` si alguien habla en la primera sílaba.

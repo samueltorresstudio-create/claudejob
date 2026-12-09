@@ -47,7 +47,7 @@ La rodilla sale por IK y la pierna es una manguera curva. El cuerpo sigue a la c
 
 ## Cámara
 
-- Un plano es **un camino suave** (`MOV.camPath`): nada de órbitas que cambian de dirección a tirones. Los cambios bruscos solo se hacen con un **corte**.
+- Un plano es **un camino suave** (`MOV.camPath`): nada de órbitas que cambian de dirección a tirones. Los cambios bruscos se hacen con un vuelo o barrido rápido con desenfoque (máximo 2 cortes en todo el vídeo).
 - Los **ángulos, de la referencia**: cámara baja y cerca, con contrapicado en saltos y momentos épicos. Primer plano de la cara en las reacciones. Plano general solo para situar, 1–2 s.
 - En la acción rápida, la cámara persigue con retraso (`MOV.follow`) y un poco de temblor en el golpe. **Nunca cortes a un personaje en el borde** en el momento clave: compruébalo en la hoja.
 

@@ -15,7 +15,7 @@ En el 79 hicieron falta cinco rondas de correcciones. Todo lo que señaló el us
   - auditor incluido.
 - Antes de la lista de planos, relee estos archivos:
   - `lessons.md`, entero;
-  - `reglas_75.md`, salvo su §5 sobre transiciones (ver §6 de este documento);
+  - `reglas_75.md` (su §5 de cortes queda sustituido por §6 de este documento: máximo 2 cortes);
   - el apartado del 79 de este documento.
 
 ## 1. Plan plano a plano (antes de programar nada)
@@ -80,9 +80,10 @@ Además:
 - Pasa `spikes.py` sobre el render completo.
 
 ## 6. Cortes
-- **Corte seco** entre planos: el «glide» sacó un fotograma negro en el 79.
+- **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
+- «Plano» = encuadre de la lista de planos, NO un corte: se llega a él moviendo la cámara.
+- (Antes ponía «corte seco entre planos» porque el «glide» del motor viejo sacó un fotograma negro en el 79. Era un fallo de ese motor; con la cámara global no pasa. ANULADO.)
 - El movimiento lo pone la cámara dentro de cada plano, nunca quieta.
-- Esto sustituye a la regla de las transiciones de `reglas_75.md` §5.
 
 ## 7. Render
 - Se hace en el PC del usuario, con `RENDER_LOCAL.md` y un `.bat` de tramos para los arreglos.
