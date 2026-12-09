@@ -9,9 +9,9 @@ const { chromium } = require('playwright'); const fs = require('fs'); const D = 
   const q = await b.newPage({ viewport: { width: 1080, height: 1920 } }); q.on('pageerror', e => console.log('PAGE ERROR comp', e.message)); q.on('console', m => { if (m.type() === 'error') console.log(m.text()); });
   await q.goto('file://' + D + '/' + (process.env.COMP || 'comp82.html') + '');
   for (const s of shots) {
-    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [] })); r.feet = (s.chars || []).map(c => c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]), c.foot[1]]); return r; }, s);
+    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars&&s.chars.length) })); r.feet = (s.chars || []).map(c => c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, i) => Object.assign({}, c, { foot: d.feet[i], id: c.id || ('p' + i) }));
-    await q.evaluate(async ([img, cam, chars]) => { const el = document.getElementById('bg'); el.src = img; await el.decode(); DRAW(cam, chars); }, [d.img, d.cam, chars]);
+    await q.evaluate(async ([img, cam, chars, depth, sun]) => { if (window.DRAW2) { await DRAW2(cam, chars, img, depth, sun); return; } const el = document.getElementById('bg'); el.src = img; await el.decode(); DRAW(cam, chars); }, [d.img, d.cam, chars, d.depth, d.sun]);
     await q.screenshot({ path: `${out}/${s.name}.jpg`, type: 'jpeg', quality: 92 }); console.log(s.name);
   }
   await b.close();

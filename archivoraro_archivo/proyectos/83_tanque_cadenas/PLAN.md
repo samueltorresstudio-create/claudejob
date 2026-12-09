@@ -73,3 +73,9 @@ Bocetos: `bocetos/escenario_v2/`. Clip: `three/clip83v2.sh` → prueba_movimient
 - SC.cleared: planos del final con todas las minas ya reventadas (cráteres, sin explosiones). STOPF: tanque parado encima de la trinchera enemiga.
 - Personaje nuevo `ci` (ciego de la comparación): gorra plana, gafas negras, bastón blanco (ACT.PROP.baston).
 - Bocetos: `bocetos/video_v6/hoja_planos.jpg`.
+
+## v7 · personajes DENTRO del mundo (09-12-2026)
+- Pase de profundidad en scene83 (SHOT con depth) + compositor DRAW2 en comp83.html: oclusión por profundidad (hierba, postes, sacos tapan a los personajes), sombra proyectada con la dirección del sol, luz cálida/fría lateral y oscurecido en los pies.
+- Vida en reposo (cabeza, inclinación, parpadeo) en video83.py; explosiones de las colinas a escala (boom [x,z,t,escala]).
+- Nido de la trinchera alemana: parte de atrás tapada con tierra (antes bloque negro). P19/P20 de lado, alemanes fuera del nido.
+- Bocetos: bocetos/video_v7/ (hoja_planos.jpg). Pendiente: MP3 del guion v5 para tiempos y render final a 60 fps.

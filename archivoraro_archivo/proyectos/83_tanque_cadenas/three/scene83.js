@@ -112,7 +112,7 @@ const mineT=tex(256,128,(g,w,h)=>{g.fillStyle='#5f6146';g.fillRect(0,0,w,h);for(
  for(let i=0;i<26;i++){const x=rnd()*w,y=rnd()*h*.6;const gr=g.createLinearGradient(x,y,x,y+20+rnd()*50);gr.addColorStop(0,'rgba(120,62,25,.55)');gr.addColorStop(1,'rgba(120,62,25,0)');g.fillStyle=gr;g.fillRect(x,y,2+rnd()*5,70);}
  for(let i=0;i<40;i++){g.fillStyle=`rgba(90,50,22,${.2+rnd()*.35})`;g.beginPath();g.arc(rnd()*w,rnd()*h,2+rnd()*7,0,7);g.fill();}
  g.fillStyle='rgba(80,62,40,.55)';g.fillRect(0,h*.78,w,h*.22);});
-const soilT=tex(128,128,(g,w,h)=>{g.fillStyle='#5a4330';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const c=rnd();g.fillStyle=c<.4?'rgba(40,28,18,.5)':c<.8?'rgba(130,105,75,.45)':'rgba(170,150,120,.5)';g.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1+rnd()*2);}});
+const soilT=tex(128,128,(g,w,h)=>{g.fillStyle='#7a5e42';g.fillRect(0,0,w,h);for(let i=0;i<1400;i++){const c=rnd();g.fillStyle=c<.4?'rgba(40,28,18,.5)':c<.8?'rgba(130,105,75,.45)':'rgba(170,150,120,.5)';g.fillRect(rnd()*w,rnd()*h,1+rnd()*3,1+rnd()*2);}});
 const tellerBody=new THREE.LatheGeometry([[0,-.05],[.15,-.05],[.162,-.042],[.165,-.01],[.162,.006],[.152,.014],[.135,.018],[.07,.021],[0,.021]].map(([r,y])=>new THREE.Vector2(r,y)),32);
 const plate=[new THREE.CylinderGeometry(.058,.062,.024,20).translate(0,.032,0)];
 for(let i=0;i<4;i++)plate.push(new THREE.BoxGeometry(.1,.006,.008).rotateY(i*Math.PI/4).translate(0,.046,0));
@@ -231,7 +231,8 @@ const TX={dirt:dirtT,smoke:smokeT,flash:radial('rgba(255,255,240,1)','rgba(255,2
  clod:tex(64,64,(g,w,h)=>{g.fillStyle='#3e2a1a';g.beginPath();for(let i=0;i<9;i++){const a=i/9*6.28,rr=18+rnd()*12;g.lineTo(32+Math.cos(a)*rr,32+Math.sin(a)*rr);}g.fill();g.fillStyle='rgba(120,90,60,.6)';g.beginPath();g.arc(26,26,8,0,7);g.fill();})};
 const POOL=[];let used=0;
 function sprite(){if(used>=POOL.length){const m=new THREE.SpriteMaterial({map:TX.puff,transparent:true,depthWrite:false});const s=new THREE.Sprite(m);scene.add(s);POOL.push(s);}const s=POOL[used++];s.visible=true;return s;}
-function P(map,x,y,z,sc,col,op,add=false,rot=0){const s=sprite();s.material.map=map;s.material.color.set(col);s.material.opacity=op;s.material.blending=add?THREE.AdditiveBlending:THREE.NormalBlending;s.material.rotation=rot;s.position.set(x,y,z);s.scale.set(sc,sc,1);}
+let XS=1,XO=[0,0,0];   // escala de explosión (bombardeo de la colina: más grande)
+function P(map,x,y,z,sc,col,op,add=false,rot=0){if(XS!==1){x=XO[0]+(x-XO[0])*XS;y=XO[1]+(y-XO[1])*XS;z=XO[2]+(z-XO[2])*XS;sc*=XS;}const s=sprite();s.material.map=map;s.material.color.set(col);s.material.opacity=op;s.material.blending=add?THREE.AdditiveBlending:THREE.NormalBlending;s.material.rotation=rot;s.position.set(x,y,z);s.scale.set(sc,sc,1);}
 const xlight=new THREE.PointLight(0xffa040,0,40,1.6);scene.add(xlight);
 function explosion(x,z,age,k){const y=hgt(x,z);if(age<0||age>9)return 0;
  // 1. fogonazo cortísimo y pegado al suelo
@@ -313,6 +314,7 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  const wr=g.scene.clone(true);const BURN=MAT.quemado;wr.traverse(o=>{if(/^(brazos|rotor)/.test(o.name))o.visible=false;if(o.isMesh){o.material=(o.material===MAT.goma)?MAT.goma:BURN;}});
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);scene.add(WRK);addMarks(g.scene);
+ {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.7,.74,3.88),soilM);nb.position.set(51.16,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);} // parte de atrás del nido: tierra, no un bloque negro
  if(++ready===2)window.DONE=true;});});
 const CHARS={};window.CHARS=CHARS;
 // ---------- SHOT ----------
@@ -354,7 +356,7 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  for(let i=0;i<8;i++){const b=(s.boom||[])[i];const ag=b?t-b[2]:-1;const cs=ag>0?2.6*ss(0,.18,ag):0;if(b)tmpP.set(b[0],hgt(b[0],b[1])+.035,b[1]);tmpM.compose(tmpP,tmpQ.identity(),cs>0?tmpS.set(cs,1,cs):Z);scorchMesh.setMatrixAt(NT+i,tmpM);}
  scorchMesh.instanceMatrix.needsUpdate=true;
  xlight.intensity=LI*120;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
- (s.boom||[]).forEach((b,i)=>{const li=explosion(b[0],b[1],t-b[2],100+i);if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
+ (s.boom||[]).forEach((b,i)=>{XS=b[3]||1;XO=[b[0],hgt(b[0],b[1]),b[1]];const li=explosion(b[0],b[1],t-b[2],100+i);XS=1;if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
  flailSpray(t,tx,spin);trackDust(t,SC.v);
  // personajes
  Object.values(CHARS).forEach(c=>c.root.visible=false);
@@ -368,5 +370,18 @@ window.SHOT=s=>{const t=s.t||0;WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assig
  for(let i=0;i<used;i++){const sp=POOL[i],d=sp.position.distanceTo(cam.position)-sp.scale.x*.5;sp.material.opacity*=ss(.8,5,d);}   // humo/tierra que se acerca a la cámara: se desvanece (no tapa el plano)
  sky.position.copy(cam.position);CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*4);life(t,s);
  const L0=new THREE.Vector3(...s.l);sun.position.copy(L0).addScaledVector(SUNDIR,120);sun.target.position.copy(L0);sun.target.updateMatrixWorld();
- r.render(scene,cam);r.copyFramebufferToTexture(FBT);r.render(GS,GC);cam.updateMatrixWorld();
- return {img:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()},tx};};
+ cam.updateMatrixWorld();let depth=null;
+ // profundidad de la escena (para que los personajes 2D queden DETRÁS de lo que tienen delante: hierba, sacos, tanque…)
+ if(s.depth){const vis=POOL.map(p=>p.visible);POOL.forEach(p=>p.visible=false);const mv=motes.visible,bv=birds.visible;motes.visible=false;birds.visible=false;sky.visible=false;
+  r.setRenderTarget(DRT);r.render(scene,cam);r.setRenderTarget(null);DQ.material.uniforms.cn.value=cam.near;DQ.material.uniforms.cf.value=cam.far;r.render(DS,GC);
+  depth=r.domElement.toDataURL('image/png');POOL.forEach((p,i)=>p.visible=vis[i]);motes.visible=mv;birds.visible=bv;sky.visible=true;}
+ r.render(scene,cam);r.copyFramebufferToTexture(FBT);r.render(GS,GC);
+ return {img:r.domElement.toDataURL('image/jpeg',.92),depth,sun:SUNDIR.toArray(),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()},tx};};
+// distancia (z de vista, metros) codificada en RGB de 24 bits: d = (R*65536+G*256+B)/16777215*400
+const DRT=new THREE.WebGLRenderTarget(W,H,{depthTexture:new THREE.DepthTexture(W,H,THREE.UnsignedIntType)});
+const DS=new THREE.Scene();const DQ=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tD:{value:DRT.depthTexture},cn:{value:.05},cf:{value:1200}},
+ vertexShader:'varying vec2 vU;void main(){vU=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`#include <packing>
+uniform sampler2D tD;uniform float cn,cf;varying vec2 vU;
+void main(){float z=texture2D(tD,vU).x;float d=z>=1.?400.:-perspectiveDepthToViewZ(z,cn,cf);float v=clamp(d/400.,0.,1.)*16777215.;
+ float R=floor(v/65536.),G=floor((v-R*65536.)/256.),B=v-R*65536.-G*256.;gl_FragColor=vec4(R/255.,G/255.,B/255.,1.);}`}));DS.add(DQ);

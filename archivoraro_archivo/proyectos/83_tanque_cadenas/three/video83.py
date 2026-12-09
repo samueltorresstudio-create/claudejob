@@ -24,6 +24,14 @@ def walkF(ph, amp=1):   # el andar de los personajes 2D (mismo que el 82): piern
     sn, c = math.sin(ph), math.cos(ph)
     return {"legIK": {"hip": [6 * sn * amp, 14 * amp * (1 - abs(c))], "L": [0, -60 * amp * max(0, sn)], "R": [0, -60 * amp * max(0, -sn)], "kneeOut": .25},
             "head": [0, 4 * abs(sn) * amp, -3 * sn * amp]}
+def N(x, sd):   # ruido suave (suma de senos) para que nadie esté quieto como una pegatina
+    return (math.sin(x * 1.0 + sd * 1.7) + .6 * math.sin(x * 2.3 + sd * 3.1) + .3 * math.sin(x * 4.1 + sd * .7)) / 1.9
+def life(c, t, i):
+    c = dict(c); sd = i * 2.3 + len(c.get("who", "")) * 1.1
+    if "head" not in c: c["head"] = [N(t * .9, sd) * 5, N(t * .7, sd + 2) * 3, N(t * .8, sd + 4) * 5]
+    c["lean"] = c.get("lean", 0) + N(t * .5, sd + 6) * 2.5
+    if "blink" not in c: c["blink"] = 1 if ((t + sd * 1.37) % (2.6 + (i % 3) * .7)) < .11 else 0
+    return c
 def W(d, ph, amp=1): d = dict(d); d.update(walkF(ph, amp)); return d
 # cada plano: texto (frase de la voz), dur (s, provisional), sc, t0 (tiempo del mundo al empezar), cámara inicio→fin (p, l),
 # fov, follow (la cámara acompaña al tanque en x), chars(u, t) → lista, boom, key (u del boceto)
@@ -63,7 +71,7 @@ plano(n="P06_ninguna", text="Y lo único que le contesta es: «Yo no voy a pisar
 # 07 · bombardean la colina: bajan corriendo de la trinchera
 plano(n="P07_bombardeo", text="Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y quedarse quieto es peor que cruzar.", dur=6.0, sc=STILL, t0=5,
       p0=[-16.0, 4.6, 12.5], p1=[-17.0, 4.2, 11.5], l0=[-25, 1.6, 2], l1=[-24, 1.4, 2], fov=40, key=.45,
-      boom=[[-28.2, -1.5, 5.2], [-29.0, 5.5, 6.9], [-27.6, 8.5, 8.0], [-29.5, 1.5, 9.6]],
+      boom=[[-28.2, -1.5, 5.2, 2.2], [-29.0, 5.5, 6.9, 2.4], [-27.6, 8.5, 8.0, 2.0], [-29.5, 1.5, 9.6, 2.4]],
       chars=lambda u, t: [W({"who": w, "foot": [-24.6 + 2.6 * u + dx, z], "face": "k_sorpresa", "lean": 10, "look": [12, 0]}, t * 11 + dx)
                           for w, dx, z in (("sg", .8, 2.0), ("s1", -.4, 3.4), ("by", .2, .6), ("s2", -1.0, 1.4))])
 # 08 · arrastrándose hasta el borde del campo (tumbados, avanzando hacia la alambrada)
@@ -108,7 +116,7 @@ plano(n="P14_bum", text="¡Bum! La primera mina explota… delante del tanque. Y
       p0=[1.0, 7.5, 11.0], p1=[3.5, 7.0, 11.5], l0=[-8.5, .8, 0], l1=[-6.5, .8, 0], fov=40, key=.35, follow=.85, chars=lambda u, t: [])
 # 15 · «una mina solo explota si alguien la pisa»: las tres minas de la bayoneta
 plano(n="P15_mina", text="Verás: una mina solo explota si alguien la pisa.", dur=3.2, sc=STILL, t0=3,
-      p0=[-6.3, 1.9, -1.4], p1=[-6.6, 1.6, -1.8], l0=[-8.1, 0, -3.3], l1=[-8.1, 0, -3.35], fov=38, key=.5,
+      p0=[-5.6, 2.4, -0.6], p1=[-6.0, 2.1, -1.0], l0=[-8.4, .1, -3.3], l1=[-8.4, .1, -3.35], fov=40, key=.5,
       chars=lambda u, t: [W({"who": "s1", "foot": [-9.6 + .5 * u, -2.6], "face": "k_sorpresa", "look": [6, 8]}, t * 8, .6)])
 # 16 · el ciego con el bastón (comparación)
 plano(n="P16_ciego", text="Imagina a un ciego que va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.", dur=6.0, sc=STILL, t0=3,
@@ -127,16 +135,16 @@ plano(n="P18_camino", text="Así que el tanque cruza el campo entero, y detrás 
       chars=lambda u, t: peloton(u, t, tx(DRIVE, t) - 9))
 # 19 · el enemigo se encuentra el tanque encima de su trinchera
 plano(n="P19_trinchera", text="Y el enemigo, que solo esperaba oír una pisada… se encuentra el tanque encima de su trinchera.", dur=5.2, sc=FINAL, t0=1.5,
-      p0=[56.5, 2.2, 5.0], p1=[56.0, 2.4, 4.6], l0=[45.0, 2.6, 0], l1=[45.5, 2.8, 0], fov=40, key=.7,
-      chars=lambda u, t: [{"who": "al", "foot": [50.4, 2.6], "face": "k_sorpresa", "look": [-10, -6], "flip": True},
-                          {"who": "of", "foot": [50.9, 1.0], "face": "k_sorpresa", "look": [-10, -6], "flip": True,
+      p0=[57.6, 3.0, 9.8], p1=[56.8, 3.0, 9.2], l0=[48.0, 1.6, 2.4], l1=[48.3, 1.6, 2.6], fov=40, key=.7,
+      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "look": [-10, -6], "flip": True},
+                          {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "look": [-10, -6], "flip": True,
                            "pose": {"L": {"d": [-10, 470]}, "R": {"d": [-10, 470], "hand": "fist", "prop": "prismaticos", "ps": .9}}}])
 # 20 · levanta las manos (deadpan)… y nadie ha pisado una sola mina
 plano(n="P20_manos", text="[deadpan] Así que levanta las manos…", dur=2.2, sc=STOPF, t0=8.2,
-      p0=[56.0, 2.6, 5.4], p1=[56.4, 2.7, 5.8], l0=[46.0, 2.4, 0.5], l1=[46.0, 2.4, 0.5], fov=40, key=.6,
-      chars=lambda u, t: [{"who": "al", "foot": [50.4, 2.6], "face": "k_sorpresa", "flip": True,
+      p0=[56.4, 2.9, 9.0], p1=[56.8, 3.0, 9.4], l0=[49.3, 1.7, 2.5], l1=[49.3, 1.7, 2.5], fov=40, key=.6,
+      chars=lambda u, t: [{"who": "al", "foot": [50.5, 4.4], "face": "k_sorpresa", "flip": True,
                            "pose": {"L": {"d": [300, -900], "hand": "open", "front": 1}, "R": {"d": [300, -900], "hand": "open", "front": 1}}},
-                          {"who": "of", "foot": [50.9, 1.0], "face": "k_sorpresa", "flip": True,
+                          {"who": "of", "foot": [50.9, 2.9], "face": "k_sorpresa", "flip": True,
                            "pose": {"L": {"d": [300, -900], "hand": "open", "front": 1}, "R": {"d": [300, -900], "hand": "open", "front": 1}}}])
 plano(n="P21_nadie", text="y nadie ha pisado una sola mina.", dur=3.0, sc=STOPF, t0=10.4,
       p0=[31, 9, 10], p1=[28, 14, 12], l0=[42, 0.5, 0], l1=[40, 0, 0], fov=42, key=.5,
@@ -152,7 +160,7 @@ def frames(pl, fps, only_key=False):
             d = (tx(pl["sc"], t) - tx(pl["sc"], pl["t0"])) * pl["follow"]; p[0] += d; l[0] += d
         fv = pl["fov"]
         s = {"name": f'{pl["n"]}_{k:05d}' if not only_key else pl["n"], "t": t, "sc": pl["sc"], "sun": SUN, "fov": fv, "p": p, "l": l,
-             "hand": .02, "chars": pl["chars"](k / (n - 1), t)}
+             "hand": .02, "chars": [life(c, t, i) for i, c in enumerate(pl["chars"](k / (n - 1), t))]}
         if pl.get("boom"): s["boom"] = pl["boom"]
         out.append(s)
     return out
