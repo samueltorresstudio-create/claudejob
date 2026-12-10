@@ -267,3 +267,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 ## Limpieza (10-12-2026, permiso del usuario)
 - Todo lo anterior al 80 (vídeos ≤79 y pruebas viejas, 107 carpetas) está en `archivoraro_archivo/antiguo/proyectos/`; el motor viejo, SUCESOS, ejemplos y referencias viejas de la skill, en `archivoraro_archivo/antiguo/skill/`. Las rutas `proyectos/7x_…` que salgan más arriba ahora están en `antiguo/proyectos/`.
 - En `proyectos/` quedan solo: 80, 82 (PLANTILLA), 83 (abandonado, ejemplo de lo que no hay que hacer), 83b, y lo que usan: pirata_boceto, ref9_caras, caras_nuevas, logo, queso_escena, idea_tanque_cadenas.
+
+## Sesiones (10-12-2026)
+- Una sesión por vídeo. Todo se guarda en GitHub en el momento (la sesión nueva solo sabe lo escrito). Sesión larga (≈400k tokens) → guardar estado y proponer sesión nueva. Detalle en `CLAUDE.md` «Sesiones y memoria».
+- Estado al cerrar esta sesión: no hay vídeo en curso. 83 abandonado. Siguiente paso: ideas nuevas del nicho de guerras con la fórmula 80/82 y el 82 como plantilla, pasando `quejas_usuario.md` en cada etapa.
