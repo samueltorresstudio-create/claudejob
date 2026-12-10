@@ -307,3 +307,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Plano nuevo «pueblo» para la comparación de la chimenea (la cámara se gira hacia atrás desde la trinchera; no es corte).
 - boc84.js: SOLO2D=1 reutiliza los fondos (meta.json) para probar solo los personajes.
 - Falta: revisar hoja v2, enviarla; después clip de 6 s de interacción (renderizado en la nube).
+- 23:40 · Hoja v2 enviada (proyectos/84_helado/boc/bocetos84_v2.jpg). Clip de 6 s en marcha: three/clip84_def.js (guion de movimientos) + three/clip84.js (render: `node clip84.js <W> preview 0.5,2.7` o `full 4 <w>`; fotogramas en <W>/clip84). fx84.js tiene ahora draw(B, cam, ground) con efectos graduables {k, id, a}.
