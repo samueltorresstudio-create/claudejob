@@ -258,3 +258,8 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Guion: ahora **v7** (`textos/guion_83_tanque_cadenas_v7.txt`, 21 frases, ~69 s: burla «¡El tanque con fregona!», «Verás:» antes del ciego, remate del sargento pisando detrás). Antes v6 (`textos/guion_83_tanque_cadenas_v6.txt`): el v5 daba 93 s. **La voz hay que hacerla con el v6.**
 - `render/render83.js` aplica en el PC el polvo (`dust`) y el barrido (`blur`) de cada fotograma.
 - Comprobaciones: `quieto83.py` = 0 tramos quietos. Siguiente: render en el PC con `frames60.json` (v9) → voz v6 → resincronizar tiempos de `video83v9.py` (dur de cada segmento) → sonido → COMPROBADOR → 3 archivos.
+
+## Forma de trabajar (decisión del usuario, 10-12-2026)
+- Orden: guion → fotos → **clip de prueba de 8–10 s en movimiento con subtítulos** para aprobar el movimiento → vídeo entero sin voz (tiempos provisionales) → MP3 → reajuste y segundo render.
+- Render: en su PC (GPU) o en la nube, según diga él cada vez; si no lo dice, preguntar.
+- Historias inventadas permitidas (no hace falta comprobar datos en la web).

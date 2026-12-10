@@ -9,6 +9,8 @@ Canal en español. **Nicho desde el 09-12-2026: GUERRAS** (soldados, trincheras,
 
 El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, subtítulos, sonido sintetizado y render. Tu trabajo es dirigir: buena historia, buenos planos, buen sonido y cero errores de lógica. **El listón de calidad es el 82 «el titiritero»** (`archivoraro_archivo/proyectos/82_cabezas_carton/video/`, 420.000 visitas en 14 h) y el 80: personajes grandes con caras, trinchera llena de detalles, acting con motivo. El 83 (tanque con cadenas) es el ejemplo de lo que NO hay que hacer (`lessons.md` «83 · ABANDONADO»).
 
+> **ORDEN DE TRABAJO (el usuario, 10-12-2026):** guion → bocetos/fotos → **CLIP DE PRUEBA de 8–10 s en movimiento** (gancho + una escena con personajes, CON subtítulos) para que apruebe el estilo de movimiento → vídeo entero **SIN VOZ** con tiempos provisionales → al llegar el MP3, reajuste de tiempos y segundo render. **Render: en su PC (GPU) o aquí en la nube, según diga él en cada momento** — preguntarlo si no lo dice.
+
 > **⛔ ANTES DE ENSEÑAR NADA (guion, bocetos o vídeo): pasa `references/quejas_usuario.md`, la lista de TODAS las quejas del usuario. Un solo punto fallido = no se enseña.**
 
 > **ESTÁNDAR DE PRODUCCIÓN: lee `references/estandar.md` (obligatorio). LISTÓN DE CALIDAD (01-12-2026): `references/copiar_referencia.md`.** Si el usuario pasa un vídeo para copiar, se copia TODO plano a plano (encuadre, cámara, decorado, objetos con su detalle, materiales, brillos, física de las animaciones); solo los personajes van con nuestro estilo. Y en todos los vídeos: nada básico, todo guapísimo.
