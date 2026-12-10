@@ -296,3 +296,14 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   8. La **nieve del casco** mejor (parece algo raro).
   9. Pasó un vídeo de referencia del nicho guerras (a x2) que le encanta entero: movimientos, escenarios, animaciones y sobre todo cómo se mueven e interactúan los personajes entre sí y con el ambiente. Pidió analizarlo en detalle → `referencias/ref_guerra_x2_analisis.md`.
 - Análisis de la referencia x2 hecho: `referencias/ref_guerra_x2_analisis.md` (+ hojas en `referencias/ref_guerra_x2/`). Siguiente: fotos v2 del 84 aplicando sus 9 puntos y el análisis.
+- 10-12-2026: el usuario dijo «Sí» a las fotos v2 con todos los cambios (y a la cara ROJA de rabia para el sargento) y pidió además un **clip de 6 s** de cómo interactúan y se mueven los personajes, **renderizado aquí en la nube**, hecho AL FINAL (después de las fotos v2).
+
+### 84 · fotos v2 en curso (10-12, noche)
+- Hecho: decorado v2 (pueblo con chimeneas y humo, bosque de abetos con hueco para ver el pueblo, postes de telégrafo, ropa tendida helada, estufa con cazo junto a dos soldados calentándose; rama caída que atravesaba la roca quitada).
+- MEGA FLECHA 3D de neón (scene84.js, grupo ARROW): arco que baja desde arriba-izquierda y apunta HACIA ABAJO al francotirador, bombillas en persecución, letrero «¡AQUÍ ESTÁ!», plaquita «¡OJO!», cae del cielo con rebote y salta nieve (parámetros s.arrow = {drop, burst, wob}). En la foto b5 queda bien.
+- Humo realista del aliento (fx84.js, humo()): bocanadas con degradado + turbulencia y desenfoque proporcionales al tamaño (si la deformación es fija, el humo pequeño desaparece).
+- Disparo: fogonazo con degradado + humo del cañón + casquillo + nieve que salta. Colleja: mano del sargento va al casco del helado (pose.R.to = [id, x, y]) + nieve del casco que salta.
+- Gorro de Papá Noel del gordo (santaHat, con ribete de pelo y pompón; __SANTA_SW balancea la punta). Traje del francotirador con manchas, bolsillos, cinturón con cartucheras, capucha con borde de pelo (tipo 'normal'). Nieve del casco rehecha (snowHat v2). Sargento con CARA ROJA (skin ROJA en boc84_def.js).
+- Plano nuevo «pueblo» para la comparación de la chimenea (la cámara se gira hacia atrás desde la trinchera; no es corte).
+- boc84.js: SOLO2D=1 reutiliza los fondos (meta.json) para probar solo los personajes.
+- Falta: revisar hoja v2, enviarla; después clip de 6 s de interacción (renderizado en la nube).

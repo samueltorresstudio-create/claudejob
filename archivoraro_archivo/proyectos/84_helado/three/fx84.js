@@ -19,7 +19,8 @@ window.FX84 = (() => {
     for (let i = 0; i < n; i++) { const f = (i / n + k * .37) % 1, d = f * len, r = r0 * (1 + f * 2.6), sw = Math.sin(f * 7 + i) * r * .5;
       const px = x + Math.cos(ang) * d - Math.sin(ang) * sw, py = y + Math.sin(ang) * d + Math.cos(ang) * sw - f * f * len * .35, a = op * (1 - f) * (.55 + .45 * Math.sin(i * 2.3) ** 2);
       o += `<circle cx="${px.toFixed(1)}" cy="${(py + r * .25).toFixed(1)}" r="${(r * .9).toFixed(1)}" fill="url(#humoS)" opacity="${(a * .6).toFixed(2)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#humoG)" opacity="${a.toFixed(2)}"/>`; }
-    return `<g filter="url(#humoF)">${o}</g>`; }
+    const id = 'hF' + (humo.n = (humo.n || 0) + 1), sc = Math.max(6, r0 * 1.1), bl = Math.max(1.2, r0 * .12);   // deformación y desenfoque proporcionales al tamaño (si no, se deshace)
+    return `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="${(.9 / r0).toFixed(4)}" numOctaves="3" seed="${humo.n}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${bl.toFixed(1)}"/></filter><g filter="url(#${id})">${o}</g>`; }
   // FOGONAZO: estrella de luz con degradado (no recortable de cómic) + cono de llama alargado en la dirección del cañón
   function fogonazo(x, y, ang, s) { const a = ang * 180 / Math.PI; return `<g transform="translate(${x},${y}) rotate(${a})"><circle r="${150 * s}" fill="url(#flashG)" opacity=".9"/>
     <path d="M0,0 L${260 * s},${-34 * s} L${200 * s},0 L${260 * s},${34 * s}Z" fill="#fff3b0"/><path d="M0,0 L${150 * s},${-70 * s} L${110 * s},0 L${150 * s},${70 * s}Z" fill="#ffd060" opacity=".9"/>
@@ -28,6 +29,10 @@ window.FX84 = (() => {
     const B = BOC[k], cam = meta[k]; document.getElementById('bg').src = 'boc84/bg_' + k + '.jpg';
     const chars = B.chars().map(c => { if (c.foot[1] === 'SUELO') c.foot = [c.foot[0], ground, c.foot[2]]; if (c.foot[1] === 'SUELO-') { c.foot = [c.foot[0], ground - 1.0, c.foot[2]]; c.buried = ground; } return c; }); let ex = '', pre = '';
     const by = id => chars.find(c => c.id === id);
+    // mano que va a un punto de OTRO personaje (p. ej. la colleja: la mano del sargento sobre el casco del helado): pose.R.to = [id, x, y]
+    chars.forEach(c => ['L', 'R'].forEach(sd => { const a = c.pose && c.pose[sd]; if (!a || !a.to) return; const [tid, tx, ty] = a.to, T = pt(cam, by(tid), tx, ty);
+      const f = proj(cam, c.foot), [, , S] = pt(cam, c, 595, 1000), pv = c.pivot || [595, 2100], xd = pv[0] + (T[0] - f[0]) / S * (c.flip ? -1 : 1), yd = pv[1] + (T[1] - f[1]) / S;
+      const sh = (sd === 'R') ? [888, 1270] : [305, 1260]; a.d = [xd - sh[0], yd - sh[1]]; }));
     if (!window.__RIF) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.innerHTML = '<g>' + ACT.PROP.rifle(1) + '</g>'; document.body.appendChild(t); const bb = t.firstChild.getBBox(); window.__RIF = [bb.x + bb.width - 150, bb.y + bb.height * .3]; t.remove(); }
     // fusil SIEMPRE en una mano: se dibuja el personaje solo, se busca su mano (data-hand) y el fusil se coloca ahí; la mano se repite encima
     chars.filter(c => c.gun).forEach(c => { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, html: e.outerHTML, e }; }).sort((p, q) => p.x - q.x);
@@ -40,8 +45,8 @@ window.FX84 = (() => {
       if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 760, 300); // nieve del casco que salta con el golpe + marquitas de impacto
         for (let i = 0; i < 18; i++) { const a = -2.6 + i * .17, d = (60 + (i * 37 % 90)) * S * 2.4; ex += `<circle cx="${(x + Math.cos(a) * d).toFixed(0)}" cy="${(y + Math.sin(a) * d).toFixed(0)}" r="${(6 + i % 4 * 4) * S * 2.4}" fill="#ffffff" stroke="#8a9aac" stroke-width="2"/>`; }
         ex += [0, 1, 2].map(i => { const a = -1.9 + i * .5; return `<path d="M${x + Math.cos(a) * 90 * S * 2.4},${y + Math.sin(a) * 90 * S * 2.4} l${Math.cos(a) * 60 * S * 2.4},${Math.sin(a) * 60 * S * 2.4}" stroke="#1a1210" stroke-width="${10 * S * 2.4}" stroke-linecap="round"/>`; }).join(''); }
-      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.4 : 1, r0 = Math.max(10, 40 * S * g);
-        ex += humo(x, y, [sg * .6, -1], Math.max(120, 900 * S * g), r0, B.k ?? .5, .95); }
+      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 95 * S * g);
+        ex += humo(x, y, [sg * .7, -1], Math.max(110, 1300 * S * g), r0, B.k ?? .5, 1); }
       if (kind === 'enterrado') { const gy = c.buried ?? c.foot[1] + .55, g = proj(cam, [c.foot[0], gy + .05, c.foot[2]]), g2 = proj(cam, [c.foot[0] + .6, gy, c.foot[2]]), w = Math.abs(g2[0] - g[0]);
         c.clipY = g[1]; let d = `M${g[0] - w * 1.6},${g[1] + w * .35}`; for (let i = 0; i < 5; i++) { const x0 = g[0] - w * 1.6 + i * w * .64; d += ` Q${x0 + w * .32},${g[1] - w * (.28 + .1 * (i % 2))} ${x0 + w * .64},${g[1] + (i === 4 ? w * .35 : -w * .05)}`; } ex = `<path d="${d}Z" fill="#f6f9fc" stroke="#5a6a7c" stroke-width="${Math.max(3, w * .03)}" stroke-linejoin="round"/>` + ex; }
       if (kind === 'disparo') { const [x, y] = c.muzzle, a = c.gun.ang * Math.PI / 180, s = c.gun.ps * .9; // fogonazo + humo del cañón + casquillo + nieve que salta del parapeto

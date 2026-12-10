@@ -75,36 +75,39 @@ function smokes(t){EMIT.forEach(E=>{const o=E.o,N=E.parts.length;E.parts.forEach
  q.sp.material.opacity=o.op*Math.min(1,u*6)*Math.pow(1-u,1.4);});});}
 // ---------- MEGA FLECHA 3D (cartel de neón con bombillas, como la referencia del usuario) ----------
 const ARROW=new THREE.Group();ARROW.name='flecha';scene.add(ARROW);ARROW.visible=false;
-const AR={R0:1.02,R1:1.55,a0:.95,a1:5.0};   // radio interior/exterior y ángulos (rad) del arco
+const AR={R0:1.02,R1:1.55,a0:0.0,a1:2.75};   // arco que baja desde arriba-izquierda y acaba apuntando HACIA ABAJO al tirador   // radio interior/exterior y ángulos (rad) del arco
 function ringShape(r0,r1,a0,a1){const sh=new THREE.Shape();sh.absarc(0,0,r1,a0,a1,false);sh.absarc(0,0,r0,a1,a0,true);sh.closePath();return sh;}
 const redM=new THREE.MeshToonMaterial({color:0xe3242b,gradientMap:GRAD}),whiteM=new THREE.MeshToonMaterial({color:0xfff6e6,gradientMap:GRAD,emissive:0xfff0d0,emissiveIntensity:.35}),metM=new THREE.MeshToonMaterial({color:0x6a6e78,gradientMap:GRAD});
+const inkM=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0024},col:{value:new THREE.Color('#2a1a14')}},
+ vertexShader:'uniform float k;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);mv.xyz+=n*min(-mv.z,25.)*k;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}'});
 function addInk(m){let g=m.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();const h=new THREE.Mesh(g,inkM);m.add(h);}
 {const band=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape(AR.R0,AR.R1,AR.a0,AR.a1),{depth:.22,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,curveSegments:64}),redM);ARROW.add(band);addInk(band);
- const st=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape(AR.R0+.17,AR.R1-.17,AR.a0+.04,AR.a1),{depth:.05,bevelEnabled:false,curveSegments:64}),whiteM);st.position.z=.24;ARROW.add(st);
+ const st=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape(AR.R0+.17,AR.R1-.17,AR.a0,AR.a1-.04),{depth:.05,bevelEnabled:false,curveSegments:64}),whiteM);st.position.z=.24;ARROW.add(st);
  // punta: triángulo en el extremo, en la dirección de la tangente
- const a=AR.a1,rm=(AR.R0+AR.R1)/2,P=[Math.cos(a)*rm,Math.sin(a)*rm],T=[-Math.sin(a),Math.cos(a)],N=[Math.cos(a),Math.sin(a)];
+ const a=AR.a0,rm=(AR.R0+AR.R1)/2,P=[Math.cos(a)*rm,Math.sin(a)*rm],T=[Math.sin(a),-Math.cos(a)],N=[Math.cos(a),Math.sin(a)];
  const hs=new THREE.Shape();const W=.62,L=.95;hs.moveTo(P[0]+N[0]*W,P[1]+N[1]*W);hs.lineTo(P[0]+T[0]*L,P[1]+T[1]*L);hs.lineTo(P[0]-N[0]*W,P[1]-N[1]*W);hs.closePath();
  const head=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelSize:.03,bevelThickness:.03}),redM);ARROW.add(head);addInk(head);
  const hs2=new THREE.Shape();const W2=.36,L2=.62;hs2.moveTo(P[0]+N[0]*W2+T[0]*.08,P[1]+N[1]*W2+T[1]*.08);hs2.lineTo(P[0]+T[0]*L2,P[1]+T[1]*L2);hs2.lineTo(P[0]-N[0]*W2+T[0]*.08,P[1]-N[1]*W2+T[1]*.08);hs2.closePath();
  const hw=new THREE.Mesh(new THREE.ExtrudeGeometry(hs2,{depth:.05,bevelEnabled:false}),whiteM);hw.position.z=.24;ARROW.add(hw);
  window.__ARROW_TIP=[P[0]+T[0]*L,P[1]+T[1]*L];
  // letrero central «¡AQUÍ!» con marco
- const signT=tex(256,320,(g,w,h)=>{g.fillStyle='#fff4dc';g.fillRect(0,0,w,h);g.strokeStyle='#e3242b';g.lineWidth=22;g.strokeRect(11,11,w-22,h-22);g.fillStyle='#d01e24';g.textAlign='center';g.font='900 86px Inter, Arial Black, sans-serif';g.fillText('¡AQUÍ',w/2,150);g.font='900 60px Inter, Arial Black, sans-serif';g.fillText('ESTÁ!',w/2,235);});
+ const signT=tex(256,320,(g,w,h)=>{g.fillStyle='#fff4dc';g.fillRect(0,0,w,h);g.strokeStyle='#e3242b';g.lineWidth=22;g.strokeRect(11,11,w-22,h-22);g.fillStyle='#d01e24';g.textAlign='center';g.font='900 74px Inter, Arial Black, sans-serif';g.fillText('¡AQUÍ',w/2,150);g.font='900 60px Inter, Arial Black, sans-serif';g.fillText('ESTÁ!',w/2,235);});
  const sg=new THREE.Mesh(new THREE.BoxGeometry(.95,1.18,.12),[metM,metM,metM,metM,new THREE.MeshBasicMaterial({map:signT}),metM]);sg.position.set(-.05,-.05,.1);ARROW.add(sg);addInk(sg);
  for(const [x0,y0,x1,y1] of [[-.5,-.6,-1.05,-.2],[.45,-.6,1.0,-.9],[-.1,.6,-.5,1.1]]){const d=new THREE.Vector3(x1-x0,y1-y0,0),c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,d.length(),8),metM);c.position.set((x0+x1)/2,(y0+y1)/2,.05);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());ARROW.add(c);}
  // plaquita de arriba «¡OJO!»
  const okT=tex(256,96,(g,w,h)=>{g.fillStyle='#fff4dc';g.fillRect(0,0,w,h);g.strokeStyle='#e3242b';g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#d01e24';g.textAlign='center';g.font='900 64px Inter, Arial Black, sans-serif';g.fillText('¡OJO!',w/2,70);});
- const ok=new THREE.Mesh(new THREE.BoxGeometry(.8,.3,.08),[metM,metM,metM,metM,new THREE.MeshBasicMaterial({map:okT}),metM]);ok.position.set(Math.cos(AR.a0)*1.3+.05,Math.sin(AR.a0)*1.3+.32,.12);ARROW.add(ok);addInk(ok);
+ const ok=new THREE.Mesh(new THREE.BoxGeometry(.8,.3,.08),[metM,metM,metM,metM,new THREE.MeshBasicMaterial({map:okT}),metM]);ok.position.set(Math.cos(AR.a1)*1.3-.1,Math.sin(AR.a1)*1.3+.34,.12);ARROW.add(ok);addInk(ok);
  // patas que se clavan en la nieve
- for(const x of [-.75,.6]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,8),metM);leg.position.set(x,-2.0,0);ARROW.add(leg);}}
+ for(const x of [-.45,.35]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,8),metM);leg.position.set(x,-2.0,0);ARROW.add(leg);}}
 const bulbT=tex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,250,220,1)');gr.addColorStop(.25,'rgba(255,230,150,.9)');gr.addColorStop(1,'rgba(255,180,80,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
 const BULBS=[];{const onM=new THREE.MeshBasicMaterial({color:0xfffbe0}),offM=new THREE.MeshToonMaterial({color:0xb8a68a,gradientMap:GRAD}),geo=new THREE.SphereGeometry(.045,10,8);
  for(const r of [AR.R1-.08,AR.R0+.08]){const n=Math.round((AR.a1-AR.a0)*r/.16);for(let i=0;i<=n;i++){const a=AR.a0+(AR.a1-AR.a0)*i/n,b=new THREE.Mesh(geo,onM);b.position.set(Math.cos(a)*r,Math.sin(a)*r,.27);ARROW.add(b);
   const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:bulbT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));gl.scale.set(.32,.32,1);gl.position.copy(b.position);gl.position.z+=.02;ARROW.add(gl);BULBS.push({b,gl,i:BULBS.length,onM,offM});}}}
 // nieve que salta al clavarse
 const SNOWB=[];for(let i=0;i<40;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xffffff,opacity:0}));scene.add(sp);SNOWB.push({sp,a:rnd()*6.28,v:.6+rnd()*1.4,up:1+rnd()*2});}
-const ARROW_BASE=[5.0,0,-46.3];   // x, (y del suelo + altura), z; la punta queda junto al francotirador
-function arrow(o,t){ARROW.visible=!!o;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.1,yF=yG+1.9;const d=Math.min(1,Math.max(0,o.drop??1));
+const ARROW_BASE=[4.97,0,-45.25];ARROW.scale.setScalar(1.25);   // x, (y del suelo + altura), z; la punta queda junto al francotirador
+function arrow(o,t){ARROW.visible=!!o;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.1,yF=yG+2.45;const d=Math.min(1,Math.max(0,o.drop??1));
  const bounce=x=>{const n=7.5625,k=2.75;if(x<1/k)return n*x*x;if(x<2/k)return n*(x-=1.5/k)*x+.75;if(x<2.5/k)return n*(x-=2.25/k)*x+.9375;return n*(x-=2.625/k)*x+.984375;};
  ARROW.position.set(ARROW_BASE[0],yF+(1-bounce(d))*22,ARROW_BASE[2]);ARROW.rotation.set(0,-.05,(o.wob||0)*.12*Math.sin(t*18));
  const ph=Math.floor(t*10);BULBS.forEach(B=>{const on=o.lights!==false&&((B.i+ph)%3!==0);B.b.material=on?B.onM:B.offM;B.gl.visible=on;});
@@ -152,9 +155,6 @@ function mood(m){const A=Array.isArray(m)?MOODS[m[0]]:MOODS[m],B=Array.isArray(m
  LANT.forEach(l=>l.intensity=5*night);candle.intensity=6*night;window.__night=night;
  window.__sd=sd;}
 // ---------- contorno de tinta ----------
-const inkM=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0024},col:{value:new THREE.Color('#2a1a14')}},
- vertexShader:'uniform float k;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);mv.xyz+=n*min(-mv.z,25.)*k;gl_Position=projectionMatrix*mv;}',
- fragmentShader:'uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}'});
 const CR=[[-9,-14,2.6],[12,-20,3.2],[-3,-27,2.2],[20,-10,2.0],[-18,-33,3.5],[9,-36,2.4],[-26,-13,2.4],[26,-30,3],[-12,9,2],[6,11,1.8]];
 const nz=(x,z)=>Math.sin(x*.41+1.3)*Math.sin(z*.53-.7)+.6*Math.sin(x*.97+z*.61)+.4*Math.sin(x*1.9-z*1.3);
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -223,3 +223,4 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
  CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);flames(t);smokes(t);arrow(s.arrow,t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
+window.PICK=(px,py)=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/1080*2-1,1-py/1920*2),cam);return r.intersectObjects(scene.children,true).filter(h=>h.object.isMesh).slice(0,3).map(h=>{let o=h.object,n=[];while(o){if(o.name)n.push(o.name);o=o.parent;}return n.join('<')+' @'+h.point.toArray().map(v=>v.toFixed(1));});};

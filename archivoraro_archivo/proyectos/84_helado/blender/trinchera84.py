@@ -281,7 +281,7 @@ for i in range(900):                         # matas y amapolas alrededor del á
 tf.finish(); pp.finish(); stl.finish()
 # (82: nido de sacos) — en el 84 no: el francotirador está tumbado bajo la nieve, blanco sobre blanco
 dt = OB('restos', .02)
-for (x, z, L, a, r) in [(8.6, -44.2, 2.6, .5, .13), (2.6, -44.6, 2.0, -.8, .1), (9.3, -48.6, 1.6, 1.9, .09), (3.4, -49.5, 2.3, 2.6, .12)]:   # ramas caídas
+for (x, z, L, a, r) in [(2.6, -44.6, 2.0, -.8, .1), (9.3, -48.6, 1.6, 1.9, .09), (3.4, -49.5, 2.3, 2.6, .12)]:   # ramas caídas
     y = hgt(x, z) + r * .6; dt.cyl((x - L / 2 * math.cos(a), y, z - L / 2 * math.sin(a)), (x + L / 2 * math.cos(a), y + .05, z + L / 2 * math.sin(a)), r, M['tree'], seg=8, r1=r * .5)
 for (x, z, h, r) in [(12.5, -40.5, .7, .28), (-1.5, -45.0, .5, .32), (14.5, -50.0, 1.1, .3), (0.5, -52.5, .8, .26), (-6, -40, .9, .3), (18, -44, .6, .34)]:   # tocones astillados
     y = hgt(x, z) - .2; dt.cyl((x, y, z), (x, y + h, z), r, M['tree'], seg=10, r1=r * .8)
@@ -329,7 +329,8 @@ tp.finish()
 random.seed(842)
 lv = OB('abetos', 0, smooth=True); tk = OB('abetos_troncos', .02)
 for i in range(260):
-    x = random.uniform(-60, 60); z = random.choice([random.uniform(9, 40), random.uniform(-75, -52)])
+    x = random.uniform(-60, 60); z = random.choice([random.uniform(9, 46), random.uniform(-75, -52)])
+    if 9 < z < 30 and -26 < x < 17: continue        # el pueblo se tiene que VER desde la trinchera (plano de las chimeneas)
     if any(abs(x - hx) < 4 and abs(z - hz) < 4 for (hx, hz) in [(-14, 22), (-6, 25), (3, 23), (11, 27), (-20, 28), (-24, 42)]): continue
     pine_tree(x, z, random.uniform(.9, 1.7))
 for (x, z) in [(13, -47), (16, -44), (-3, -50), (9, -53), (-6, -45), (19, -51)]: pine_tree(x, z, random.uniform(1.0, 1.4))   # abetos junto a la roca
@@ -359,9 +360,9 @@ for (x, kind) in [(-7.6, 'cal'), (-7.0, 'cam'), (-6.2, 'cal2'), (-5.6, 'cam2')]:
     ell(rp, (x, yr - .02, zr), (.2, .03, .04), 0, M['snowcap'], seg=8, rings=4)
 rp.finish()
 sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)
-sx, sz = 0.55, .66
+sx, sz = -2.6, .66                     # junto a los soldados que se calientan (b1)
 sv.cyl((sx, 0, sz), (sx, .5, sz), .2, M['metal'], seg=16); sv.cyl((sx, .5, sz), (sx, .54, sz), .23, M['dark'], seg=16)
-sv.cyl((sx + .08, .54, sz + .05), (sx + .08, 2.4, sz + .12), .05, M['metal'], seg=10)
+sv.cyl((sx + .08, .54, sz + .05), (sx + .08, 1.95, sz + .12), .05, M['metal'], seg=10)
 sv.box((sx, .18, sz - .2), (.14, .1, .02), M['fire'])
 sv.cyl((sx - .06, .54, sz - .04), (sx - .06, .7, sz - .04), .11, M['kettle'], seg=14, r1=.09); sv.cyl((sx - .06, .7, sz - .04), (sx - .06, .73, sz - .04), .05, M['kettle'], seg=10)
 sv.cyl((sx + .03, .6, sz - .04), (sx + .17, .72, sz - .04), .022, M['kettle'], seg=6)

@@ -1,6 +1,6 @@
 // chars84.js — reparto del 84 «El helado». Se carga DESPUÉS de chars82.js (plantilla 82): mismos cuerpos, cascos y caras aprobadas,
 // con ropa de invierno. Personajes distintos por silueta: el helado (bufanda roja larga), el sargento (fuerte, bigote, galones),
-// el gordo burlón (gorro de lana con pompón), el bajito de gafas y el francotirador enemigo (traje y capucha BLANCOS de nieve).
+// el gordo burlón (gorro de Papá Noel), el bajito de gafas y el francotirador enemigo (traje y capucha BLANCOS de nieve).
 PAL82.NIEVE = ['#f4f6fa', '#e2e8f0', '#c4ceda', '#8a96a8', '#ffffff', '#ffffff'];
 // nieve encima del casco (v2): colchón irregular con sombra azulada debajo, brillo y goterones que caen por el ala
 const snowHat = () => `<path d="M285,452 C300,360 420,300 590,296 C760,300 880,360 895,452 C870,470 850,452 825,468 C800,486 770,470 742,476 C708,500 670,478 640,486 C600,506 560,480 525,490 C490,500 460,474 430,484 C395,496 372,470 345,474 C318,478 300,468 285,452Z" fill="#f7fbff" stroke="${TKc}" stroke-width="11" stroke-linejoin="round"/>
@@ -13,12 +13,6 @@ ROPA.helado = (P, y0, y1) => ROPA.guerrera(P, y0, y1) + `<path d="M${595 - 250},
   <path d="M${595 + 160},${y0 + 230} L${595 + 280},${y0 + 200} M${595 + 180},${y0 + 300} L${595 + 305},${y0 + 272}" stroke="#f4e4c8" stroke-width="22"/>
   ${[0, 1, 2, 3, 4].map(i => `<path d="M${595 + 205 + i * 27},${y0 + 418 - i * 6} l${4 + i},50" stroke="#b02218" stroke-width="10" stroke-linecap="round"/>`).join('')}
   <path d="M${595 - 180},${y0 + 40} C${595 - 80},${y0 + 95} ${595 + 80},${y0 + 95} ${595 + 180},${y0 + 40}" stroke="#f4e4c8" stroke-width="18" fill="none"/>`;
-// traje de camuflaje blanco del francotirador enemigo (blusón con pliegues y cinturón gris)
-ROPA.nieve = (P, y0, y1) => { const by = y0 + P.h * .64; return `${[-1, 1].map(sd => `<path d="M${595 + sd * 60},${y0 + 60} C${595 + sd * 90},${y0 + 300} ${595 + sd * 70},${y0 + 500} ${595 + sd * 110},${y1 - 40}" stroke="#c4ceda" stroke-width="14" fill="none" stroke-linecap="round"/>`).join('')}
-  <rect x="150" y="${by}" width="900" height="54" fill="#b4bcc8" stroke="${TKc}" stroke-width="8"/><rect x="${595 - 40}" y="${by - 6}" width="80" height="66" rx="8" fill="#e8ecf2" stroke="${TKc}" stroke-width="7"/>`; };
-// capucha blanca que enmarca la cara (anillo con hueco para la cara)
-const capucha = id => `<path d="M590,300 C860,300 1010,470 1010,760 C1010,1010 880,1150 590,1150 C300,1150 170,1010 170,760 C170,470 320,300 590,300Z M590,470 C420,470 300,590 300,790 C300,960 420,1060 590,1060 C760,1060 880,960 880,790 C880,590 760,470 590,470Z" fill="#f4f6fa" fill-rule="evenodd" stroke="${TKc}" stroke-width="16"/>
-  <path d="M300,560 C360,430 470,370 590,366" stroke="#dbe2ec" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M220,880 C230,980 280,1060 360,1110" stroke="#c4ceda" stroke-width="18" fill="none" stroke-linecap="round"/>`;
 // gorro de PAPÁ NOEL (v2, pedido del usuario): bien calado hasta las cejas, con volumen (degradado y pliegues), ribete de pelo
 // esponjoso hecho de bolitas, punta caída hacia un lado y pompón; `sw` balancea la punta (se anima en el vídeo).
 const santaHat = (id, sw = 0) => { const tx = 860 + sw * 60, ty = 470 + Math.abs(sw) * 20;
@@ -33,10 +27,10 @@ const santaHat = (id, sw = 0) => { const tx = 860 + sw * 60, ty = 470 + Math.abs
 // traje de invierno del francotirador (v2): blusón blanco con manchas gris-azuladas de camuflaje, pliegues, costuras, bolsillos,
 // cinturón de lona con cartucheras, y capucha con borde de PELO; bufanda gris enrollada en el cuello.
 ROPA.nieve = (P, y0, y1) => { const by = y0 + P.h * .64, cam = [[470, .25, 60], [700, .38, 48], [520, .55, 40], [660, .72, 55], [560, .85, 36], [760, .14, 30]];
-  return `${cam.map(([x, f, r], i) => `<path d="M${x - r},${y0 + P.h * f} q${r * .4},${-r * .8} ${r},${-r * .3} q${r * .8},${-r * .2} ${r},${r * .5} q${-r * .1},${r * .9} ${-r},${r * .6} q${-r * .7},${r * .1} ${-r},${-r * .8}z" fill="${i % 2 ? '#c2ccd8' : '#d6dde6'}"/>`).join('')}
+  return `${cam.map(([x, f, r], i) => `<path d="M${x - r},${y0 + P.h * f} q${r * .4},${-r * .8} ${r},${-r * .3} q${r * .8},${-r * .2} ${r},${r * .5} q${-r * .1},${r * .9} ${-r},${r * .6} q${-r * .7},${r * .1} ${-r},${-r * .8}z" fill="${i % 2 ? '#a9b6c6' : '#c3cdd9'}"/>`).join('')}
   ${[-1, 1].map(sd => `<path d="M${595 + sd * 60},${y0 + 60} C${595 + sd * 90},${y0 + 300} ${595 + sd * 70},${y0 + 500} ${595 + sd * 110},${y1 - 40}" stroke="#aab6c6" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')}
   <path d="M595,${y0 + 40} L595,${by}" stroke="#aab6c6" stroke-width="8" stroke-dasharray="18 14"/>
-  ${[-1, 1].map(sd => `<rect x="${595 + sd * 170 - 70}" y="${y0 + P.h * .3}" width="140" height="110" rx="12" fill="#e9eef4" stroke="${TKc}" stroke-width="7"/><path d="M${595 + sd * 170 - 70},${y0 + P.h * .3 + 30} h140" stroke="#aab6c6" stroke-width="6"/>`).join('')}
+  ${[-1, 1].map(sd => `<rect x="${595 + sd * 120 - 55}" y="${y0 + P.h * .3}" width="110" height="95" rx="12" fill="#e9eef4" stroke="${TKc}" stroke-width="7"/><path d="M${595 + sd * 120 - 55},${y0 + P.h * .3 + 28} h110" stroke="#aab6c6" stroke-width="6"/>`).join('')}
   <rect x="150" y="${by}" width="900" height="56" fill="#8c8a78" stroke="${TKc}" stroke-width="8"/>${[0, 1, 2, 3].map(i => `<rect x="${280 + i * 150}" y="${by - 14}" width="90" height="74" rx="10" fill="#6e6c5c" stroke="${TKc}" stroke-width="6"/>`).join('')}
   <path d="M${595 - 230},${y0 - 30} C${595 - 120},${y0 + 70} ${595 + 120},${y0 + 70} ${595 + 230},${y0 - 30} L${595 + 220},${y0 + 60} C${595 + 110},${y0 + 140} ${595 - 110},${y0 + 140} ${595 - 220},${y0 + 60}Z" fill="#9aa4b2" stroke="${TKc}" stroke-width="9"/>
   <path d="M${595 - 170},${y0 + 30} C${595 - 60},${y0 + 85} ${595 + 60},${y0 + 85} ${595 + 170},${y0 + 30}" stroke="#7c8696" stroke-width="12" fill="none"/>`; };
@@ -52,7 +46,7 @@ Object.assign(CAST82, {
   sol1: { tipo: 'normal', ropa: 'guerrera', pal: 'KAKI2', hat: id => `<g transform="translate(0,-70) rotate(3,590,600)">${brodie(id, PAL82.KAKI2)}${snowHat()}</g>` },
   sol2: { tipo: 'flaco', ropa: 'guerrera', pal: 'KAKI', hat: id => `<g transform="translate(0,-70) rotate(-6,590,600)">${brodie(id, PAL82.KAKI)}${snowHat()}</g>` },
   baj4: { tipo: 'bajito', ropa: 'guerrera', pal: 'KAKI', hat: id => `<g transform="translate(0,-70) rotate(5,590,600)">${brodie(id, PAL82.KAKI)}${snowHat()}</g>`, faceTop: (id, f) => glasses2(f, '#3a2a20', 80) },
-  ene: { tipo: 'flaco', ropa: 'nieve', pal: 'NIEVE', hat: id => capucha(id) },
+  ene: { tipo: 'normal', ropa: 'nieve', pal: 'NIEVE', hat: id => capucha(id) },
 });
 // puñado de nieve en la mano (bola irregular con contorno y migas)
 if (window.ACT && ACT.PROP) {
