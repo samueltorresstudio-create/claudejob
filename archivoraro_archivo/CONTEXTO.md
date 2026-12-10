@@ -276,3 +276,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 ## Sesión nueva (10-12-2026, tarde) · ideas tanda 10
 - Propuestas 3 ideas del nicho de guerras (fórmula 80/82, pasadas por `quejas_usuario.md` A): espejo de barbería («la presumida»), cacharros en la alambrada («el chatarrero»), beicon en tierra de nadie («el chef»). Archivo: `textos/ideas_2026-12-10_guerras_tanda10.txt`.
 - Estado: esperando que el usuario elija. Siguiente: guion de 180–200 palabras → bocetos → clip de prueba de 8–10 s → vídeo sin voz.
+- El usuario pidió «5 ideas muy buenas» → tanda 11 (`textos/ideas_2026-12-10_guerras_tanda11.txt`): el helado (nieve en la boca), el trapecista (somier contra granadas), el cangrejo (andar hacia atrás), el enterrador (ataúd con «TIFUS») y la presumida (espejo). Esperando su elección.
