@@ -281,3 +281,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - **84 · El helado**: guion v1 hecho (`textos/guion_84_helado.txt`, ~199 palabras ≈ 67 s). Esperando su «sí» al guion. Siguiente: bocetos/fotos (trinchera nevada + roca enemiga) → clip de prueba 8–10 s → vídeo sin voz.
 - Guion 84: «está bien menos el ejemplo de la ducha, que no me convence». Propuestas 3 comparaciones nuevas (chimenea, tetera, cristal del coche); esperando elección.
 - Eligió la comparación de la chimenea («bastante buena») → guion v2 aprobado. Siguiente: fotos/bocetos dentro del mundo 3D.
+- Pidió una **mega flecha** que señale al francotirador enemigo cuando se revela (en «sube una nubecita blanca»), «quedaría divertido». Detalle en `textos/guion_84_helado.txt` (final). No cambia el texto del guion.

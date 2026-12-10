@@ -27,3 +27,11 @@ RESUMEN (5 líneas):
 Sitios: trinchera nevada + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
 quejas_usuario.md (A) pasada: 200 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
 «Verás:» al ~60 %, cada frase dibujable con personajes, remata el que se burlaba.
+
+PEDIDO DEL USUARIO (10-12-2026) · LA MEGA FLECHA
+En «…detrás de la roca sube una nubecita blanca»: una FLECHA ENORME (roja con contorno de tinta grueso, estilo cómic) cae del cielo
+y se clava al lado de la roca señalando al francotirador enemigo, con rebote al clavarse (anticipación → impacto → vibra → se asienta)
+y un efecto de sonido cómico. «Quedaría divertido.»
+Reglas (estilo3d.md «Flechas en pantalla»): anclada al punto 3D de la roca/nube (proyectada, se mueve con la cámara), punta hacia
+el francotirador, curva limpia, dentro del encuadre. La función `arrow()` está en `antiguo/proyectos/64_palomas/scenes_p.js`.
+Se ve primero en las fotos y en el clip de prueba.
