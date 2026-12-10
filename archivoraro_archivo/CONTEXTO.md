@@ -285,3 +285,14 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Blender: el usuario creía que ya estaba instalado. Se instala en cada sesión nueva (contenedor nuevo): `python3 -m pip install --no-cache-dir bpy` (bpy 5.3.1, unos 2 min). Hecho en esta sesión.
 - **84 · Fotos v1 (10-12-2026)**: `proyectos/84_helado/boc/bocetos84_v1.jpg` (escenario, roca, reparto y 6 momentos: gancho, colleja, mote, francotirador, mega flecha y remate). Decorado: `blender/trinchera84.py` (la trinchera del 82 en invierno; roca del francotirador en (5, G, −46), suelo junto a ella y = 2.089). Escena: `three/scene84.js` (ambiente 'invierno', nieve que cae, llamas del bidón, cartel «¡NO ASOMES LA CABEZA!» y termómetro de −20º). Reparto: `three/chars84.js` (helado = bufanda roja; sargento = bigote y galones; gordo = gorro de lana azul con pompón; bajito = gafas; francotirador enemigo = traje y capucha BLANCOS). Fotos: `three/boc84_def.js` + `fx84.js` + `boc84.js` (rehacer el espacio con `three/preparar_84.sh`). Los fusiles se colocan en la mano REAL del dibujo (se busca `data-hand`).
 - Cosas que miré y mejorar en el vídeo: en la colleja no se ve bien la mano del sargento; en el remate, el fogonazo sale junto a la mano y no en la punta del cañón. Esperando el «sí» del usuario a las fotos. Siguiente: clip de prueba de 8–10 s (gancho + colleja) CON subtítulos, preguntando antes si se renderiza en su PC o en la nube.
+- **Opinión del usuario sobre las fotos v1 del 84 (10-12-2026, noche):**
+  1. La **mega flecha**: la quiere REALISTA, muy detallada y ANIMADA en 3D. Ejemplo que pasó: cartel-flecha de neón curvo con bombillas (rojo y blanco, letrero «DON'T HIT THIS TREE»), de un vídeo de referencia (captura `referencias/ref_flecha_neon.png`).
+  2. El gorro del gordo «parece un PNG quieto» → ponerle un **gorro de Papá Noel**, bien puesto.
+  3. El traje blanco del francotirador: «muy básico y aburrido».
+  4. El vaho de la boca: «nubecitas muy feas» → **humo realista**.
+  5. «No es obligatorio usar los mismos personajes siempre.»
+  6. Mejor **animación de disparo**.
+  7. **Más detalles en el escenario.**
+  8. La **nieve del casco** mejor (parece algo raro).
+  9. Pasó un vídeo de referencia del nicho guerras (a x2) que le encanta entero: movimientos, escenarios, animaciones y sobre todo cómo se mueven e interactúan los personajes entre sí y con el ambiente. Pidió analizarlo en detalle → `referencias/ref_guerra_x2_analisis.md`.
+- Análisis de la referencia x2 hecho: `referencias/ref_guerra_x2_analisis.md` (+ hojas en `referencias/ref_guerra_x2/`). Siguiente: fotos v2 del 84 aplicando sus 9 puntos y el análisis.
