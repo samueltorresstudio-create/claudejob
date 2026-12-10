@@ -1,10 +1,10 @@
 84 · EL HELADO (francotirador que come nieve) — guion v2 (10-12-2026, comparación de la chimenea elegida por el usuario). Inventada. Plantilla: 82.
-Voz: ElevenLabs «Stickmans», estabilidad «Natural». 204 palabras ≈ 69 s a 2,97 palabras/s.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». 200 palabras ≈ 67 s a 2,97 palabras/s.
 
 PARA ELEVENLABS (v2):
 Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte bajo cero.
-[angry] Su sargento le da una colleja: «¿Hay un francotirador ahí fuera cazándonos uno a uno… y tú merendando nieve?»
-Pero él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
+[angry] Su sargento le da una colleja: «¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
+Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
 Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.
 Desde ese día, la trinchera entera le llama «el helado».
 «Oye, helado, ¿hoy de qué sabor?»
@@ -25,5 +25,5 @@ RESUMEN (5 líneas):
 5. Detrás de la roca sube una nubecita; el sargento le quita el fusil, se mete nieve en la boca y dispara.
 
 Sitios: trinchera nevada + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
-quejas_usuario.md (A) pasada: 204 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
+quejas_usuario.md (A) pasada: 200 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
 «Verás:» al ~60 %, cada frase dibujable con personajes, remata el que se burlaba.
