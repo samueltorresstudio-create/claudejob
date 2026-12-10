@@ -263,3 +263,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Orden: guion → fotos → **clip de prueba de 8–10 s en movimiento con subtítulos** para aprobar el movimiento → vídeo entero sin voz (tiempos provisionales) → MP3 → reajuste y segundo render.
 - Render: en su PC (GPU) o en la nube, según diga él cada vez; si no lo dice, preguntar.
 - Historias inventadas permitidas (no hace falta comprobar datos en la web).
+
+## Limpieza (10-12-2026, permiso del usuario)
+- Todo lo anterior al 80 (vídeos ≤79 y pruebas viejas, 107 carpetas) está en `archivoraro_archivo/antiguo/proyectos/`; el motor viejo, SUCESOS, ejemplos y referencias viejas de la skill, en `archivoraro_archivo/antiguo/skill/`. Las rutas `proyectos/7x_…` que salgan más arriba ahora están en `antiguo/proyectos/`.
+- En `proyectos/` quedan solo: 80, 82 (PLANTILLA), 83 (abandonado, ejemplo de lo que no hay que hacer), 83b, y lo que usan: pirata_boceto, ref9_caras, caras_nuevas, logo, queso_escena, idea_tanque_cadenas.
