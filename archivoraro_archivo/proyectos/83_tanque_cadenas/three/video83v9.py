@@ -235,6 +235,9 @@ def frame(T, fps):
     if s["n"] in ("P20_manos", "P21_nadie"): sc = dict(V.STOPF, spinT=None)
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": s.get("sun", [.55, .42, .72]), "fov": fov, "p": p, "l": l, "hand": .02,
           "fill": s.get("fill", .6), "chars": [busy(V.life(c, t, k), t, k) for k, c in enumerate(chars)], "dust": round(dust, 3), "blur": round(blur, 3)}
+    for c in fr["chars"]:   # ESTILO: manos = bolas de tinta SIN DEDOS (nunca "open")
+        for v in (c.get("pose") or {}).values():
+            if isinstance(v, dict) and v.get("hand") == "open": v["hand"] = "fist"
     if s.get("boom"): fr["boom"] = s["boom"]
     if s.get("calle"): fr["calle"] = 1
     return fr

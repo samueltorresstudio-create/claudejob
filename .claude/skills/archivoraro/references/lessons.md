@@ -442,3 +442,6 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **`quieto83.py`**: por personaje, ventanas de 1 s sin cambio claro de pose ni de cara → QUIETO. Objetivo 0 antes de renderizar. Gestos pequeños (balanceo de 3–5 px) cuentan como quieto: en el móvil no se ven.
 - **Brazos invisibles**: (1) si otro personaje está más cerca de la cámara, tapa la mano que le agarra → el que hace el gesto va delante; (2) con `flip` el brazo R/L cambia de lado y en el sargento desaparecían → mejor sin flip y elegir el brazo del lado correcto; (3) brazos finos oscuros sobre uniforme y tanque oscuros no se leen → `armW: 40` y manos `hs: 1.7` en los gestos.
 - **Alambrada entre cámara y personajes** (x = -10 en el 83): la cámara va del mismo lado que ellos.
+
+## 83 · «¿Por qué las manos tienen dedos?» (10-12-2026)
+- En el estilo de soldados pjT las manos son **bolas de tinta SIN DEDOS** (estilo3d.md). NUNCA `hand: "open"` (dibuja dedos, y con `hs` grande se notan muchísimo). Usa siempre `"fist"`; `video83v9.py` lo fuerza al final de `frame()`.
