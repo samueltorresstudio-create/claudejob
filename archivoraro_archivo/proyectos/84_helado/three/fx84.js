@@ -42,7 +42,7 @@ window.FX84 = (() => {
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
     for (const f of B.fx || []) { const [kind, id] = f.split(':'), c = by(id);
       if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, 600, 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8})">${ACT.PROP.nieve(1)}</g>`; }
-      if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 760, 300); // nieve del casco que salta con el golpe + marquitas de impacto
+      if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 330, 470); // nieve del casco que salta con el golpe + marquitas de impacto
         for (let i = 0; i < 18; i++) { const a = -2.6 + i * .17, d = (60 + (i * 37 % 90)) * S * 2.4; ex += `<circle cx="${(x + Math.cos(a) * d).toFixed(0)}" cy="${(y + Math.sin(a) * d).toFixed(0)}" r="${(6 + i % 4 * 4) * S * 2.4}" fill="#ffffff" stroke="#8a9aac" stroke-width="2"/>`; }
         ex += [0, 1, 2].map(i => { const a = -1.9 + i * .5; return `<path d="M${x + Math.cos(a) * 90 * S * 2.4},${y + Math.sin(a) * 90 * S * 2.4} l${Math.cos(a) * 60 * S * 2.4},${Math.sin(a) * 60 * S * 2.4}" stroke="#1a1210" stroke-width="${10 * S * 2.4}" stroke-linecap="round"/>`; }).join(''); }
       if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 95 * S * g);
