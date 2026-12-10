@@ -163,7 +163,7 @@ def mina15(u, t):   # un soldado va a pisar una de las minas de la bayoneta y se
 from_old("P15_mina", chars=mina15, sc=V.DRIVE, t0=11.0, p0=[-4.4, 2.6, 1.2], p1=[-4.9, 2.3, .6], l0=[-8.6, .5, -3.0], l1=[-8.6, .4, -3.1])
 def ciego(u, t):
     lx = -5.0 + 1.6 * u; ph = (lx + 5) * 6 / .4
-    return [W2({"who": "ci", "foot": CWf(lx, .16, 4.3), "face": "k_contento", "look": [-10, 2], "flip": True, "brot": -113 + 9 * math.sin(ph),
+    return [W2({"who": "ci", "foot": CWf(lx, .16, 4.3), "face": "k_contento", "look": [-10, 2], "flip": True, "wdir": [math.cos(V.CTH), -math.sin(V.CTH)], "brot": -113 + 9 * math.sin(ph),
                 "pose": {"L": {"d": [-10, 470]}, "R": {"d": [240 + 25 * math.sin(ph), 285 - 20 * abs(math.sin(ph))], "hand": "fist", "prop": "baston", "ps": 1, "front": 1}}}, 1.6 * u, .6)]
 CWf = V.CW
 from_old("P16_ciego", chars=ciego, cut_in=1)
@@ -259,6 +259,17 @@ def frame(T, fps):
     if s["n"] in ("P20_manos", "P21_nadie"): sc = dict(V.STOPF, spinT=None)
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": s.get("sun", [.55, .42, .72]), "fov": fov, "p": p, "l": l, "hand": .02,
           "fill": s.get("fill", .6), "chars": [busy(V.life(c, t, k), t, k) for k, c in enumerate(chars)], "dust": round(dust, 3), "blur": round(blur, 3)}
+    # ANDAR según el ángulo de cámara: el dibujo es plano, así que el paso hacia los lados solo vale si anda de lado.
+    # De frente → pasos en el sitio (levanta pies, rodillas abiertas), nunca piernas en X; y el paso siempre va hacia donde avanza.
+    fv = [l[0] - p[0], l[2] - p[2]]; n = math.hypot(*fv) or 1; rgt = [-fv[1] / n, fv[0] / n]
+    for c in fr["chars"]:
+        lg = c.get("legIK")
+        if not lg or "L" not in lg: continue
+        wd = c.get("wdir", [1, 0]); f = (wd[0] * rgt[0] + wd[1] * rgt[1]) * (-1 if c.get("flip") else 1)
+        sg_ = 1 if f >= 0 else -1; a = abs(f)
+        lg = dict(lg); lg["L"] = [lg["L"][0] * f, lg["L"][1] * (1 + .35 * (1 - a))]; lg["R"] = [lg["R"][0] * f, lg["R"][1] * (1 + .35 * (1 - a))]
+        lg["rotL"] = lg.get("rotL", 0) * sg_ * a; lg["rotR"] = lg.get("rotR", 0) * sg_ * a
+        lg["kneeOut"] = max(lg.get("kneeOut", .35), .35 + .45 * (1 - a)); c["legIK"] = lg
     for c in fr["chars"]:   # ESTILO: manos = bolas de tinta SIN DEDOS (nunca "open")
         for v in (c.get("pose") or {}).values():
             if isinstance(v, dict) and v.get("hand") == "open": v["hand"] = "fist"
