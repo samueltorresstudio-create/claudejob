@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import GLB from './glb84.js';
+import PUNTOS from './puntos84.js';
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.toneMapping=THREE.NoToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
@@ -39,7 +40,7 @@ const MAT={
  rust:{color:0xa05c34},metal:{color:0x5c6068},tin:{color:0xa4a49c},water:{color:0x6a9cc0},dark:{color:0x1c1410},wire:{color:0x2a2420},
  candle:{color:0xf6ecd2,emissive:0x6a4010,emissiveIntensity:.5},flame:{color:0xffe090,emissive:0xffb040,emissiveIntensity:2.5},
  tuft:{color:0x6aa83c},leaf:{color:0xeef3f8},leaf2:{color:0x2f6e4c},hill:{color:0xe8eef6},hill2:{color:0xd6e2ee},poppy:{color:0xe8342a},
- roof:{color:0xb4503a},snow:{map:T.snow},snowcap:{map:T.snow},rock:{map:T.rock},pine:{color:0x2f6e4c},ice:{color:0xd8f0fc,emissive:0x406070,emissiveIntensity:.35},sign:{map:T.sign},thermo:{map:T.thermo},fire:{color:0xffb040,emissive:0xff7a10,emissiveIntensity:2.2},balloon:{color:0xd8c696},flagb:{color:0x2a4ea8},flagw:{color:0xf4f4f0},flagr:{color:0xd8302a}};
+ roof:{color:0xb4503a},snow:{map:T.snow},snowcap:{map:T.snow},rock:{map:T.rock},pine:{color:0x2f6e4c},ice:{color:0xd8f0fc,emissive:0x406070,emissiveIntensity:.35},sign:{map:T.sign},thermo:{map:T.thermo},fire:{color:0xffb040,emissive:0xff7a10,emissiveIntensity:2.2},chim:{color:0x8a4a3a},kettle:{color:0x3a5a7a},rope:{color:0xcdbb92},cloth1:{color:0xc8c0a8},cloth2:{color:0x7a8aa0},balloon:{color:0xd8c696},flagb:{color:0x2a4ea8},flagw:{color:0xf4f4f0},flagr:{color:0xd8302a}};
 const NOINK=/^(alambradas|campo|nomansland|behind|colinas|matas|tallos|amapolas|charcos|cables|llama|farol_luz|carambanos|ventisqueros)/;
 const NOSHADOW=/^(campo|nomansland|behind|colinas|charcos|cables)/;
 const gm=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);const GRAD=new THREE.DataTexture(gm,3,1,THREE.RGBAFormat);GRAD.minFilter=GRAD.magFilter=THREE.NearestFilter;GRAD.needsUpdate=true;
@@ -64,6 +65,50 @@ const flakes=new THREE.Points(flakeG,new THREE.PointsMaterial({map:flakeT,size:.
 function snowfall(t,on){flakes.visible=on!==false;const c=cam.position;for(let i=0;i<NF;i++){const [a,b,d,sp,ph]=flake0[i];const y=((b-t*.09*sp)%1+1)%1,x=a+.012*Math.sin(t*1.3+ph),z=d;
  const wx=((x*FB[0]-c.x)%FB[0]+FB[0])%FB[0],wz=((z*FB[2]-c.z)%FB[2]+FB[2])%FB[2],wy=((y*FB[1]-c.y)%FB[1]+FB[1])%FB[1];
  flakeP[i*3]=c.x-FB[0]/2+wx;flakeP[i*3+1]=c.y-FB[1]/2+wy;flakeP[i*3+2]=c.z-FB[2]/2+wz;}flakeG.attributes.position.needsUpdate=true;}
+// ---------- humo realista (chimeneas del pueblo y vapor del cazo): partículas suaves que suben, se abren, giran y se deshacen ----------
+const puffT=tex(128,128,(g,w,h)=>{for(let i=0;i<26;i++){const x=40+rnd()*48,y=40+rnd()*48,r=14+rnd()*26;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}});
+const EMIT=[];function emitter(p,o){const N=o.n||16,parts=[];for(let k=0;k<N;k++){const m=new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:o.col||0xffffff,opacity:0});const sp=new THREE.Sprite(m);scene.add(sp);parts.push({sp,k,ph:rnd()*6,rot:rnd()*6});}EMIT.push({p,o,parts});}
+(PUNTOS.chimeneas||[]).forEach(c=>emitter(c,{n:14,rise:7,size:[.5,3.2],life:6,wind:[1.4,0,.3],col:0xe6e8ee,op:.85}));
+if(PUNTOS.cazo)emitter(PUNTOS.cazo,{n:10,rise:.9,size:[.05,.45],life:2.2,wind:[.15,0,.05],col:0xffffff,op:.6});
+function smokes(t){EMIT.forEach(E=>{const o=E.o,N=E.parts.length;E.parts.forEach(q=>{const u=((q.k/N)+t/o.life)%1,sz=o.size[0]+(o.size[1]-o.size[0])*Math.pow(u,.7);
+ q.sp.position.set(E.p[0]+o.wind[0]*u*o.rise*.4+Math.sin(q.ph+u*4)*.08*sz,E.p[1]+u*o.rise,E.p[2]+o.wind[2]*u*o.rise*.4);q.sp.scale.set(sz,sz,1);q.sp.material.rotation=q.rot+u*1.5;
+ q.sp.material.opacity=o.op*Math.min(1,u*6)*Math.pow(1-u,1.4);});});}
+// ---------- MEGA FLECHA 3D (cartel de neón con bombillas, como la referencia del usuario) ----------
+const ARROW=new THREE.Group();ARROW.name='flecha';scene.add(ARROW);ARROW.visible=false;
+const AR={R0:1.02,R1:1.55,a0:.95,a1:5.0};   // radio interior/exterior y ángulos (rad) del arco
+function ringShape(r0,r1,a0,a1){const sh=new THREE.Shape();sh.absarc(0,0,r1,a0,a1,false);sh.absarc(0,0,r0,a1,a0,true);sh.closePath();return sh;}
+const redM=new THREE.MeshToonMaterial({color:0xe3242b,gradientMap:GRAD}),whiteM=new THREE.MeshToonMaterial({color:0xfff6e6,gradientMap:GRAD,emissive:0xfff0d0,emissiveIntensity:.35}),metM=new THREE.MeshToonMaterial({color:0x6a6e78,gradientMap:GRAD});
+function addInk(m){let g=m.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();const h=new THREE.Mesh(g,inkM);m.add(h);}
+{const band=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape(AR.R0,AR.R1,AR.a0,AR.a1),{depth:.22,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,curveSegments:64}),redM);ARROW.add(band);addInk(band);
+ const st=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape(AR.R0+.17,AR.R1-.17,AR.a0+.04,AR.a1),{depth:.05,bevelEnabled:false,curveSegments:64}),whiteM);st.position.z=.24;ARROW.add(st);
+ // punta: triángulo en el extremo, en la dirección de la tangente
+ const a=AR.a1,rm=(AR.R0+AR.R1)/2,P=[Math.cos(a)*rm,Math.sin(a)*rm],T=[-Math.sin(a),Math.cos(a)],N=[Math.cos(a),Math.sin(a)];
+ const hs=new THREE.Shape();const W=.62,L=.95;hs.moveTo(P[0]+N[0]*W,P[1]+N[1]*W);hs.lineTo(P[0]+T[0]*L,P[1]+T[1]*L);hs.lineTo(P[0]-N[0]*W,P[1]-N[1]*W);hs.closePath();
+ const head=new THREE.Mesh(new THREE.ExtrudeGeometry(hs,{depth:.22,bevelEnabled:true,bevelSize:.03,bevelThickness:.03}),redM);ARROW.add(head);addInk(head);
+ const hs2=new THREE.Shape();const W2=.36,L2=.62;hs2.moveTo(P[0]+N[0]*W2+T[0]*.08,P[1]+N[1]*W2+T[1]*.08);hs2.lineTo(P[0]+T[0]*L2,P[1]+T[1]*L2);hs2.lineTo(P[0]-N[0]*W2+T[0]*.08,P[1]-N[1]*W2+T[1]*.08);hs2.closePath();
+ const hw=new THREE.Mesh(new THREE.ExtrudeGeometry(hs2,{depth:.05,bevelEnabled:false}),whiteM);hw.position.z=.24;ARROW.add(hw);
+ window.__ARROW_TIP=[P[0]+T[0]*L,P[1]+T[1]*L];
+ // letrero central «¡AQUÍ!» con marco
+ const signT=tex(256,320,(g,w,h)=>{g.fillStyle='#fff4dc';g.fillRect(0,0,w,h);g.strokeStyle='#e3242b';g.lineWidth=22;g.strokeRect(11,11,w-22,h-22);g.fillStyle='#d01e24';g.textAlign='center';g.font='900 86px Inter, Arial Black, sans-serif';g.fillText('¡AQUÍ',w/2,150);g.font='900 60px Inter, Arial Black, sans-serif';g.fillText('ESTÁ!',w/2,235);});
+ const sg=new THREE.Mesh(new THREE.BoxGeometry(.95,1.18,.12),[metM,metM,metM,metM,new THREE.MeshBasicMaterial({map:signT}),metM]);sg.position.set(-.05,-.05,.1);ARROW.add(sg);addInk(sg);
+ for(const [x0,y0,x1,y1] of [[-.5,-.6,-1.05,-.2],[.45,-.6,1.0,-.9],[-.1,.6,-.5,1.1]]){const d=new THREE.Vector3(x1-x0,y1-y0,0),c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,d.length(),8),metM);c.position.set((x0+x1)/2,(y0+y1)/2,.05);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());ARROW.add(c);}
+ // plaquita de arriba «¡OJO!»
+ const okT=tex(256,96,(g,w,h)=>{g.fillStyle='#fff4dc';g.fillRect(0,0,w,h);g.strokeStyle='#e3242b';g.lineWidth=12;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#d01e24';g.textAlign='center';g.font='900 64px Inter, Arial Black, sans-serif';g.fillText('¡OJO!',w/2,70);});
+ const ok=new THREE.Mesh(new THREE.BoxGeometry(.8,.3,.08),[metM,metM,metM,metM,new THREE.MeshBasicMaterial({map:okT}),metM]);ok.position.set(Math.cos(AR.a0)*1.3+.05,Math.sin(AR.a0)*1.3+.32,.12);ARROW.add(ok);addInk(ok);
+ // patas que se clavan en la nieve
+ for(const x of [-.75,.6]){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.2,8),metM);leg.position.set(x,-2.0,0);ARROW.add(leg);}}
+const bulbT=tex(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,250,220,1)');gr.addColorStop(.25,'rgba(255,230,150,.9)');gr.addColorStop(1,'rgba(255,180,80,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const BULBS=[];{const onM=new THREE.MeshBasicMaterial({color:0xfffbe0}),offM=new THREE.MeshToonMaterial({color:0xb8a68a,gradientMap:GRAD}),geo=new THREE.SphereGeometry(.045,10,8);
+ for(const r of [AR.R1-.08,AR.R0+.08]){const n=Math.round((AR.a1-AR.a0)*r/.16);for(let i=0;i<=n;i++){const a=AR.a0+(AR.a1-AR.a0)*i/n,b=new THREE.Mesh(geo,onM);b.position.set(Math.cos(a)*r,Math.sin(a)*r,.27);ARROW.add(b);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:bulbT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));gl.scale.set(.32,.32,1);gl.position.copy(b.position);gl.position.z+=.02;ARROW.add(gl);BULBS.push({b,gl,i:BULBS.length,onM,offM});}}}
+// nieve que salta al clavarse
+const SNOWB=[];for(let i=0;i<40;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xffffff,opacity:0}));scene.add(sp);SNOWB.push({sp,a:rnd()*6.28,v:.6+rnd()*1.4,up:1+rnd()*2});}
+const ARROW_BASE=[5.0,0,-46.3];   // x, (y del suelo + altura), z; la punta queda junto al francotirador
+function arrow(o,t){ARROW.visible=!!o;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.1,yF=yG+1.9;const d=Math.min(1,Math.max(0,o.drop??1));
+ const bounce=x=>{const n=7.5625,k=2.75;if(x<1/k)return n*x*x;if(x<2/k)return n*(x-=1.5/k)*x+.75;if(x<2.5/k)return n*(x-=2.25/k)*x+.9375;return n*(x-=2.625/k)*x+.984375;};
+ ARROW.position.set(ARROW_BASE[0],yF+(1-bounce(d))*22,ARROW_BASE[2]);ARROW.rotation.set(0,-.05,(o.wob||0)*.12*Math.sin(t*18));
+ const ph=Math.floor(t*10);BULBS.forEach(B=>{const on=o.lights!==false&&((B.i+ph)%3!==0);B.b.material=on?B.onM:B.offM;B.gl.visible=on;});
+ const bu=o.burst||0;SNOWB.forEach(q=>{if(bu<=0||bu>=1)return;const r=q.v*bu*1.6;q.sp.position.set(ARROW_BASE[0]+Math.cos(q.a)*r,yG+q.up*bu*(1-bu)*2.2,ARROW_BASE[2]+Math.sin(q.a)*r*.6+.4);const sz=.3+bu*.9;q.sp.scale.set(sz,sz,1);q.sp.material.opacity=.9*(1-bu);});}
 // ---------- cielo pintado ----------
 const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},hor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color()},sunSize:{value:.02},glow:{value:.3},stars:{value:0}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(700,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
@@ -94,7 +139,7 @@ const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:moonT,transparent:true
 const MOODS={
  dia:{top:'#3f8fe0',mid:'#7fbdf0',hor:'#d6ecf6',sun:[-.45,.62,.55],sunCol:'#fff6d8',sunI:2.4,sunL:'#fff0d4',hemi:['#d8ecff','#9a7a56',1.25],fog:['#d6e8f0',40,260],glow:.25,ss:.0,cl:['#ffffff',1],stars:0,smoke:.6},
  tarde:{top:'#5a5aa0',mid:'#e8909a',hor:'#ffc276',sun:[.15,.12,-1],sunCol:'#ffd890',sunI:2.6,sunL:'#ffb070',hemi:['#ffc8c0','#7a5040',1.0],fog:['#f2b08c',35,230],glow:.9,ss:.035,cl:['#ffd0c0',1],stars:0,smoke:.85},
- invierno:{top:'#6d97c4',mid:'#a9c4e0',hor:'#e6eef6',sun:[-.5,.42,.5],sunCol:'#fff4e0',sunI:1.9,sunL:'#fff2e0',hemi:['#e6eeff','#7c8494',1.45],fog:['#dde7f1',28,170],glow:.2,ss:0,cl:['#f2f4f8',1],stars:0,smoke:.55},
+ invierno:{top:'#6d97c4',mid:'#a9c4e0',hor:'#e6eef6',sun:[-.55,.3,.55],sunCol:'#ffe8c8',sunI:2.1,sunL:'#ffe6c8',hemi:['#e6eeff','#7c8494',1.4],fog:['#dfe6ef',22,120],glow:.2,ss:0,cl:['#f2f4f8',1],stars:0,smoke:.55},
  noche:{top:'#0c1638',mid:'#1e3068',hor:'#3a508a',sun:[-.75,.42,-.3],sunCol:'#c8d8ff',sunI:.9,sunL:'#9ab4ff',hemi:['#5a72c0','#1e1a28',.75],fog:['#22305a',25,200],glow:.15,ss:0,cl:['#6a7ab0',.8],stars:1,smoke:.35}};
 let MOOD='invierno';
 // mood(m): m = 'dia' | 'tarde' | 'noche' o [a, b, k] (mezcla de a hacia b, k 0..1) para pasar de un ambiente a otro SIN corte
@@ -175,6 +220,6 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);flames(t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);flames(t);smokes(t);arrow(s.arrow,t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};

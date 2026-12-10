@@ -8,7 +8,7 @@ const src = fs.readFileSync(D + '/boc84_def.js', 'utf8'); const GROUND = +(proce
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('PAGE ERROR', e.message));
   await p.goto('file://' + W + '/page_q.html?s=scene84'); await p.waitForFunction(() => window.DONE, null, { timeout: 600000 }); const meta = {};
-  for (const k of only) { const s = Object.assign({ t: 2 }, BOCS[k].cam); const d = await p.evaluate(s => window.SHOT(s), s); fs.writeFileSync(`${W}/boc84/bg_${k}.jpg`, Buffer.from(d.img.split(',')[1], 'base64')); meta[k] = d.cam; }
+  for (const k of only) { const s = Object.assign({ t: 2 }, BOCS[k].cam, BOCS[k].scene || {}); const d = await p.evaluate(s => window.SHOT(s), s); fs.writeFileSync(`${W}/boc84/bg_${k}.jpg`, Buffer.from(d.img.split(',')[1], 'base64')); meta[k] = d.cam; }
   await p.close();
   const q = await b.newPage({ viewport: { width: 1080, height: 1920 } }); q.on('pageerror', e => console.log('PAGE ERROR', e.message)); q.on('console', m => { if (m.type() === 'error' && !/ERR_FILE/.test(m.text())) console.log(m.text()); });
   fs.copyFileSync(D + '/comp84.html', W + '/comp84.html'); for (const f of ['chars84.js', 'fx84.js']) fs.copyFileSync(D + '/' + f, W + '/' + f);

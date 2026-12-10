@@ -7,7 +7,23 @@ window.FX84 = (() => {
     const a = (ch.rot || 0) * Math.PI / 180, dx = ((ch.flip ? -1 : 1) * (x - pv[0])) * S, dy = (y - pv[1]) * S; return [f[0] + dx * Math.cos(a) - dy * Math.sin(a), f[1] + dx * Math.sin(a) + dy * Math.cos(a), S]; }
   function burst(x, y, r, col = '#fff3b0') { let p = ''; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1); }
     return `<path d="${p}Z" fill="${col}" stroke="#1a1210" stroke-width="8" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${r * .3}" fill="#ffffff"/>`; }
-  const cloud = (x, y, r, op = .95) => `<g opacity="${op}"><path d="M${x - r},${y} a${r * .55},${r * .55} 0 0 1 ${r * .5},${-r * .55} a${r * .6},${r * .6} 0 0 1 ${r},${-r * .2} a${r * .5},${r * .5} 0 0 1 ${r * .6},${r * .6} a${r * .4},${r * .4} 0 0 1 ${-r * .2},${r * .55} L${x - r * .8},${y + r * .4} a${r * .35},${r * .35} 0 0 1 ${-r * .2},${-r * .4}Z" fill="#ffffff" stroke="#3a4a5a" stroke-width="${Math.max(3, r * .08)}" stroke-linejoin="round"/></g>`;
+  // HUMO REALISTA (v2): muchas bocanadas translúcidas con degradado radial, deformadas por turbulencia y desenfocadas.
+  // dir = [dx,dy] hacia donde sale; len = largo en px; r0 = grosor en la boca; k = fase (0..1) para animar.
+  const FXDEFS = `<defs><filter id="humoF" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5"/></filter>
+    <filter id="blurF"><feGaussianBlur stdDeviation="3"/></filter>
+    <radialGradient id="humoG"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#eef3f8" stop-opacity=".6"/><stop offset="1" stop-color="#dfe7ef" stop-opacity="0"/></radialGradient>
+    <radialGradient id="humoS"><stop offset="0" stop-color="#b9c4d0" stop-opacity=".5"/><stop offset="1" stop-color="#b9c4d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="flashG"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#fff6c0"/><stop offset=".55" stop-color="#ffb02a" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient></defs>`;
+  function humo(x, y, dir, len, r0, k = .5, op = 1) { let o = ''; const n = 16, ang = Math.atan2(dir[1], dir[0]);
+    for (let i = 0; i < n; i++) { const f = (i / n + k * .37) % 1, d = f * len, r = r0 * (1 + f * 2.6), sw = Math.sin(f * 7 + i) * r * .5;
+      const px = x + Math.cos(ang) * d - Math.sin(ang) * sw, py = y + Math.sin(ang) * d + Math.cos(ang) * sw - f * f * len * .35, a = op * (1 - f) * (.55 + .45 * Math.sin(i * 2.3) ** 2);
+      o += `<circle cx="${px.toFixed(1)}" cy="${(py + r * .25).toFixed(1)}" r="${(r * .9).toFixed(1)}" fill="url(#humoS)" opacity="${(a * .6).toFixed(2)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#humoG)" opacity="${a.toFixed(2)}"/>`; }
+    return `<g filter="url(#humoF)">${o}</g>`; }
+  // FOGONAZO: estrella de luz con degradado (no recortable de cómic) + cono de llama alargado en la dirección del cañón
+  function fogonazo(x, y, ang, s) { const a = ang * 180 / Math.PI; return `<g transform="translate(${x},${y}) rotate(${a})"><circle r="${150 * s}" fill="url(#flashG)" opacity=".9"/>
+    <path d="M0,0 L${260 * s},${-34 * s} L${200 * s},0 L${260 * s},${34 * s}Z" fill="#fff3b0"/><path d="M0,0 L${150 * s},${-70 * s} L${110 * s},0 L${150 * s},${70 * s}Z" fill="#ffd060" opacity=".9"/>
+    <circle r="${45 * s}" fill="#ffffff"/></g>`; }
   function shot(k, meta, ground) {
     const B = BOC[k], cam = meta[k]; document.getElementById('bg').src = 'boc84/bg_' + k + '.jpg';
     const chars = B.chars().map(c => { if (c.foot[1] === 'SUELO') c.foot = [c.foot[0], ground, c.foot[2]]; if (c.foot[1] === 'SUELO-') { c.foot = [c.foot[0], ground - 1.0, c.foot[2]]; c.buried = ground; } return c; }); let ex = '', pre = '';
@@ -16,27 +32,24 @@ window.FX84 = (() => {
     // fusil SIEMPRE en una mano: se dibuja el personaje solo, se busca su mano (data-hand) y el fusil se coloca ahí; la mano se repite encima
     chars.filter(c => c.gun).forEach(c => { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, html: e.outerHTML, e }; }).sort((p, q) => p.x - q.x);
       const side = c.gun.hand || 'R', h = H[(side === 'R') !== !!c.flip ? H.length - 1 : 0]; const [, , S] = pt(cam, c, 595, 1000); const a = c.gun.ang, fl = Math.abs(a) > 90, k = S * c.gun.ps;
-      const ar = a * Math.PI / 180, L = window.__RIF[0] * k; c.muzzle = [h.x + Math.cos(ar) * L, h.y + Math.sin(ar) * L];
+      const ar = a * Math.PI / 180, L = window.__RIF[0] * k; c.handXY = [h.x, h.y]; c.muzzle = [h.x + Math.cos(ar) * L, h.y + Math.sin(ar) * L];
       const m = h.e.parentNode.getCTM(), handSvg = `<g transform="matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})">${h.html}</g>`;
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
     for (const f of B.fx || []) { const [kind, id] = f.split(':'), c = by(id);
       if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, 600, 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8})">${ACT.PROP.nieve(1)}</g>`; }
-      if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 720, 240); ex += burst(x, y, 150 * S / .5 * .35) + [0, 1, 2].map(i => `<circle cx="${x - 80 + i * 70}" cy="${y + 60 + i * 30}" r="${14 - i * 3}" fill="#fff" stroke="#1a1210" stroke-width="5"/>`).join(''); }
-      if (kind === 'alientoG') { const [x, y, S] = pt(cam, c, 540, 680), s = 1.5; ex += cloud(x - 70 * s, y - 70 * s, 40 * s) + cloud(x - 95 * s, y - 120 * s, 34 * s, .85) + cloud(x - 120 * s, y - 200 * s, 24 * s, .65); }
-      if (kind === 'aliento') { const [x, y, S] = pt(cam, c, c.flip ? 540 : 650, 680), s = Math.max(.35, S * 2.2); const sg = c.flip ? -1 : 1; ex += cloud(x + sg * 45 * s, y - 25 * s, 34 * s) + cloud(x + sg * 85 * s, y - 95 * s, 26 * s, .8) + cloud(x + sg * 110 * s, y - 160 * s, 18 * s, .6); }
+      if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 760, 300); // nieve del casco que salta con el golpe + marquitas de impacto
+        for (let i = 0; i < 18; i++) { const a = -2.6 + i * .17, d = (60 + (i * 37 % 90)) * S * 2.4; ex += `<circle cx="${(x + Math.cos(a) * d).toFixed(0)}" cy="${(y + Math.sin(a) * d).toFixed(0)}" r="${(6 + i % 4 * 4) * S * 2.4}" fill="#ffffff" stroke="#8a9aac" stroke-width="2"/>`; }
+        ex += [0, 1, 2].map(i => { const a = -1.9 + i * .5; return `<path d="M${x + Math.cos(a) * 90 * S * 2.4},${y + Math.sin(a) * 90 * S * 2.4} l${Math.cos(a) * 60 * S * 2.4},${Math.sin(a) * 60 * S * 2.4}" stroke="#1a1210" stroke-width="${10 * S * 2.4}" stroke-linecap="round"/>`; }).join(''); }
+      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.4 : 1, r0 = Math.max(10, 40 * S * g);
+        ex += humo(x, y, [sg * .6, -1], Math.max(120, 900 * S * g), r0, B.k ?? .5, .95); }
       if (kind === 'enterrado') { const gy = c.buried ?? c.foot[1] + .55, g = proj(cam, [c.foot[0], gy + .05, c.foot[2]]), g2 = proj(cam, [c.foot[0] + .6, gy, c.foot[2]]), w = Math.abs(g2[0] - g[0]);
         c.clipY = g[1]; let d = `M${g[0] - w * 1.6},${g[1] + w * .35}`; for (let i = 0; i < 5; i++) { const x0 = g[0] - w * 1.6 + i * w * .64; d += ` Q${x0 + w * .32},${g[1] - w * (.28 + .1 * (i % 2))} ${x0 + w * .64},${g[1] + (i === 4 ? w * .35 : -w * .05)}`; } ex = `<path d="${d}Z" fill="#f6f9fc" stroke="#5a6a7c" stroke-width="${Math.max(3, w * .03)}" stroke-linejoin="round"/>` + ex; }
-      if (kind === 'flecha') { const [x, y, S] = pt(cam, c, 595, 700), tip = [x - 60 * S * 3, y - 520 * S * 3 * .55];
-        const tx = Math.min(980, Math.max(120, x - 40)), ty = y - 330 * S * 2.2, A = [tx - 330, 120], C = [tx - 380, ty - 260], Bp = [tx, ty];
-        const ang = Math.atan2(Bp[1] - C[1], Bp[0] - C[0]), hx = Bp[0] - Math.cos(ang) * 130, hy = Bp[1] - Math.sin(ang) * 130;
-        const d = `M${A[0]},${A[1]} Q${C[0]},${C[1]} ${hx},${hy}`, n = [Math.cos(ang + Math.PI / 2), Math.sin(ang + Math.PI / 2)];
-        const head = `M${Bp[0]},${Bp[1]} L${hx + n[0] * 125 - Math.cos(ang) * 30},${hy + n[1] * 125 - Math.sin(ang) * 30} L${hx - n[0] * 125 - Math.cos(ang) * 30},${hy - n[1] * 125 - Math.sin(ang) * 30}Z`;
-        ex += `<path d="${d}" stroke="#1a1210" stroke-width="128" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#e8282a" stroke-width="92" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ff8a7a" stroke-width="14" fill="none" stroke-linecap="round" transform="translate(-10,-10)" opacity=".7"/>
-          <path d="${head}" fill="#e8282a" stroke="#1a1210" stroke-width="16" stroke-linejoin="round"/>
-          ${[0, 1, 2].map(i => `<path d="M${Bp[0] + 40 + i * 30},${Bp[1] - 70 + i * 50} l${50 + i * 10},${-20 + i * 20}" stroke="#1a1210" stroke-width="10" stroke-linecap="round"/>`).join('')}`; }
-      if (kind === 'disparo') { const [x, y] = c.muzzle; ex += burst(x, y, 110); }
+      if (kind === 'disparo') { const [x, y] = c.muzzle, a = c.gun.ang * Math.PI / 180, s = c.gun.ps * .9; // fogonazo + humo del cañón + casquillo + nieve que salta del parapeto
+        ex += humo(x + Math.cos(a) * 40, y + Math.sin(a) * 40, [Math.cos(a), Math.sin(a) - .4], 320, 26, .3, .8) + fogonazo(x, y, a, s);
+        const [hx, hy] = c.handXY || [x - 300, y]; ex += `<g transform="translate(${hx + 60},${hy - 120}) rotate(35)"><rect x="-9" y="-22" width="18" height="44" rx="5" fill="#d8a640" stroke="#1a1210" stroke-width="5"/><rect x="-9" y="-22" width="18" height="10" fill="#b07a20"/></g>`;
+        for (let i = 0; i < 14; i++) { const px = x + 40 + i * 22, py = y + 140 + Math.sin(i * 1.7) * 40 - (i % 3) * 30; ex += `<circle cx="${px}" cy="${py}" r="${8 + i % 3 * 5}" fill="#ffffff" opacity=".9" stroke="#9aa8b8" stroke-width="2"/>`; } }
     }
-    DRAW(cam, chars, ex + wordSVG(B.word));
+    DRAW(cam, chars, FXDEFS + ex + wordSVG(B.word));
   }
   return { shot };
 })();

@@ -19,7 +19,7 @@ random.seed(84)
 G = 2.2; HW = 1.0   # semiancho de la trinchera
 def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'mudwall', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'tree', 'water', 'canvas',
-                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire']}
+                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):   # elipsoide girado (sacos)
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -239,7 +239,13 @@ def house(x, z, w, d, h, ry=0):
     y = hgt(x, z, False) - .2; vil.box((x, y + h / 2, z), (w, h, d), M['wall'], ry=ry)
     vs = vil.prism([(-w / 2 - .25, 0), (w / 2 + .25, 0), (0, h * .6)], -d / 2 - .25, d / 2 + .25, M['roof'])
     bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
-for (x, z, w, d, h, ry) in [(-36, 34, 4, 3, 2.6, .2), (-30, 38, 3.4, 3, 2.2, -.1), (-42, 40, 3.6, 3.2, 2.4, .4), (30, -100, 5, 4, 3.5, .1), (37, -104, 4, 4, 3, -.2), (24, -106, 4.5, 4, 3.2, .3)]:
+    vs = vil.prism([(-w / 2 - .32, -.02), (w / 2 + .32, -.02), (0, h * .6 + .12)], -d / 2 - .3, d / 2 + .3, M['snowcap'])   # nieve en el tejado
+    bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h + .1, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
+    cx_, cz_ = x + w * .25 * math.cos(ry), z - w * .25 * math.sin(ry); ch_y = y + h + h * .45     # chimenea (el humo lo pone three)
+    vil.box((cx_, ch_y, cz_), (.45, h * .5, .45), M['chim']); vil.box((cx_, ch_y + h * .25 + .05, cz_), (.55, .1, .55), M['chim'])
+    CHIM.append((round(cx_, 2), round(ch_y + h * .25 + .1, 2), round(cz_, 2)))
+CHIM = []
+for (x, z, w, d, h, ry) in [(-14, 22, 4.2, 3.4, 2.8, .1), (-6, 25, 3.6, 3, 2.4, -.2), (3, 23, 4, 3.2, 2.6, .25), (11, 27, 3.8, 3, 2.5, -.1), (-20, 28, 3.4, 3, 2.3, .3), (-36, 34, 4, 3, 2.6, .2), (-30, 38, 3.4, 3, 2.2, -.1), (-42, 40, 3.6, 3.2, 2.4, .4), (30, -100, 5, 4, 3.5, .1), (37, -104, 4, 4, 3, -.2), (24, -106, 4.5, 4, 3.2, .3)]:
     house(x, z, w, d, h, ry)
 cx, cz = -24, 42; y = hgt(cx, cz, False) - .2           # campanario detrás (el pueblo propio)
 vil.box((cx, y + 4, cz), (2.4, 8, 2.4), M['wall']); vil.cyl((cx, y + 8, cz), (cx, y + 11.5, cz), 1.9, M['roof'], seg=4, r1=.02)
@@ -319,5 +325,47 @@ for (x, z) in [(2.0, .7), (-7.4, .68), (-9.0, .66)]:
     ell(tp, (x, .28, z), (.25, .2, .17), .3, M['canvas'])
 for k in range(8): x = random.uniform(-14, 8); tp.cyl((x, .12, random.uniform(-.3, .3)), (x, .2, random.uniform(-.3, .3)), .05, M['tin'], seg=8)
 tp.finish()
+# ---------------- (84 v2) MÁS DETALLE: bosque de abetos, postes de telégrafo, ropa tendida helada, estufa con cazo ----------------
+random.seed(842)
+lv = OB('abetos', 0, smooth=True); tk = OB('abetos_troncos', .02)
+for i in range(260):
+    x = random.uniform(-60, 60); z = random.choice([random.uniform(9, 40), random.uniform(-75, -52)])
+    if any(abs(x - hx) < 4 and abs(z - hz) < 4 for (hx, hz) in [(-14, 22), (-6, 25), (3, 23), (11, 27), (-20, 28), (-24, 42)]): continue
+    pine_tree(x, z, random.uniform(.9, 1.7))
+for (x, z) in [(13, -47), (16, -44), (-3, -50), (9, -53), (-6, -45), (19, -51)]: pine_tree(x, z, random.uniform(1.0, 1.4))   # abetos junto a la roca
+lv.finish(); tk.finish()
+tg = OB('telegrafo', .01); tw = OB('telegrafo_cables', 0)
+PT = []
+for k in range(-6, 7):
+    x = k * 9.0 + 1.5; z = 7.5; y0 = hgt(x, z, False); PT.append((x, y0 + 6.2, z))
+    tg.cyl((x, y0 - .3, z), (x, y0 + 6.4, z), .13, M['post'], seg=10, r1=.1); tg.box((x, y0 + 6.0, z), (1.5, .12, .14), M['post'])
+    for dx in (-.6, -.2, .2, .6): tg.cyl((x + dx, y0 + 6.06, z), (x + dx, y0 + 6.22, z), .04, M['tin'], seg=6)
+for a, b in zip(PT[:-1], PT[1:]):
+    for dx in (-.6, -.2, .2, .6):
+        n = 8
+        for i in range(n):
+            t0, t1 = i / n, (i + 1) / n; sag = lambda t: -.55 * 4 * t * (1 - t)
+            tw.cyl((a[0] + (b[0] - a[0]) * t0 + dx, a[1] + (b[1] - a[1]) * t0 + sag(t0), a[2]), (a[0] + (b[0] - a[0]) * t1 + dx, a[1] + (b[1] - a[1]) * t1 + sag(t1), a[2]), .018, M['wire'], seg=4)
+tw.finish(); tg.finish()
+rp = OB('ropa_tendida', .01)            # cuerda entre dos postes de la pared de atrás con ropa CONGELADA (tiesa) y nieve encima
+x0, x1, yr, zr = -8.0, -5.0, 1.85, .78
+rp.cyl((x0, yr, zr), (x1, yr - .05, zr), .012, M['rope'], seg=5)
+for (x, kind) in [(-7.6, 'cal'), (-7.0, 'cam'), (-6.2, 'cal2'), (-5.6, 'cam2')]:
+    if kind.startswith('cal'):
+        rp.box((x, yr - .22, zr), (.12, .4, .04), M['cloth1' if kind == 'cal' else 'cloth2'], rz=.05); rp.box((x + .07, yr - .42, zr), (.2, .1, .04), M['cloth1' if kind == 'cal' else 'cloth2'])
+    else:
+        rp.box((x, yr - .25, zr), (.46, .42, .04), M['cloth2' if kind == 'cam' else 'cloth1']); rp.box((x - .3, yr - .1, zr), (.18, .12, .04), M['cloth2' if kind == 'cam' else 'cloth1'], rz=-.5); rp.box((x + .3, yr - .1, zr), (.18, .12, .04), M['cloth2' if kind == 'cam' else 'cloth1'], rz=.5)
+    rp.box((x, yr + .02, zr), (.14, .04, .05), M['metal'])   # pinza
+    ell(rp, (x, yr - .02, zr), (.2, .03, .04), 0, M['snowcap'], seg=8, rings=4)
+rp.finish()
+sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)
+sx, sz = 0.55, .66
+sv.cyl((sx, 0, sz), (sx, .5, sz), .2, M['metal'], seg=16); sv.cyl((sx, .5, sz), (sx, .54, sz), .23, M['dark'], seg=16)
+sv.cyl((sx + .08, .54, sz + .05), (sx + .08, 2.4, sz + .12), .05, M['metal'], seg=10)
+sv.box((sx, .18, sz - .2), (.14, .1, .02), M['fire'])
+sv.cyl((sx - .06, .54, sz - .04), (sx - .06, .7, sz - .04), .11, M['kettle'], seg=14, r1=.09); sv.cyl((sx - .06, .7, sz - .04), (sx - .06, .73, sz - .04), .05, M['kettle'], seg=10)
+sv.cyl((sx + .03, .6, sz - .04), (sx + .17, .72, sz - .04), .022, M['kettle'], seg=6)
+sv.finish()
+import json; json.dump({'chimeneas': CHIM, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera84.glb'), export_format='GLB', export_apply=True)
 print('OK')
