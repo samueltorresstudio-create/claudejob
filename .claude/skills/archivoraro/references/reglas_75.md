@@ -22,7 +22,7 @@ Críticas del usuario al vídeo 75 («errores un poco básicos»). **No se rehac
 - Revisar cada tramo de caminata en fotogramas consecutivos antes de entregar; si patina o se ve rígido, rehacerlo.
 
 ## 5. Cámara y cortes
-> **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
+> **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA DENTRO DEL MISMO SITIO (giro, alejarse/acercarse, seguir una acción) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Nada de vuelos largos entre sitios lejanos (83: «malas transiciones»). Los cortes solo para un cambio de lugar real.
 - **La cámara NO puede estar quieta más de 1–2 s**: movimiento constante (empuje, órbita, travelling, paneo) en TODOS los planos.
 - **Los cambios de plano llevan transición de cámara** (whip, desplazamiento, zoom que conecta con el siguiente); prohibido el corte seco «porque sí». Ya se acordó así: si no hay movimiento de transición, no está terminado.
 - En la lista de planos, anotar para cada corte: cómo se mueve la cámara al salir y al entrar.

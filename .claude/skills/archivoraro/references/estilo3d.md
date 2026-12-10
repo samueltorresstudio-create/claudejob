@@ -124,7 +124,7 @@ Por eso:
 ## Mundo, cámara y montaje (de las referencias)
 
 - **Escenarios llenos de objetos.** Un color de acento por historia (rosa en la cárcel, rojo en el cañón, neón de noche).
-- **MÁXIMO 2 CORTES POR VÍDEO (regla del usuario). Todo lo demás, la cámara VIAJA de un plano al siguiente (vuelo, giro, alejarse y acercarse, con desenfoque de movimiento). Cámara siempre en movimiento; dentro de ese viaje caben:**
+- **MÁXIMO 2 CORTES POR VÍDEO (regla del usuario). Todo lo demás, la cámara VIAJA de un plano al siguiente DENTRO DEL MISMO SITIO (giro, alejarse y acercarse, seguir una acción; nada de vuelos largos entre sitios lejanos, 83). Cámara siempre en movimiento; dentro de ese viaje caben:**
   - picados, contrapicados, cenitales y planos subjetivos;
   - por encima del hombro;
   - **primerísimos planos de objetos** (el botón, el rasca, la tarjeta, la bala).
@@ -235,7 +235,7 @@ El usuario dijo que en las palomas «se mueven mal». En la referencia:
 4. **De pose a pose**: pose fija y, en la palabra clave, cambio rápido (2–4 fotogramas) a otra pose, que se mantiene. En medio solo hay respiración o un balanceo muy sutil del cuerpo (±1–2°). Nada de rebotes constantes.
 5. **Pose de esfuerzo**: rodillas dobladas, cuerpo inclinado y cara apretada (ojos «> <», dientes). Para hablar: boca abierta en las frases entre comillas («¡oye, la helada!»).
 6. **Tamaño**: plano medio o de cuerpo entero (el personaje ocupa del 40 al 60 % del alto), dentro del escenario. Primer plano solo para una reacción. Muchos planos **sin personaje**: el objeto que importa (termómetro, naranja helada, reloj) con un acercamiento lento de la cámara.
-7. **Cámara**: acercamiento o deriva lenta y constante en cada plano. Entre planos, barrido o vuelo largo con desenfoque.
+7. **Cámara**: acercamiento o deriva lenta y constante en cada plano. Entre planos, barrido corto o giro dentro del mismo sitio (no vuelos largos, 83).
 8. **Aspecto del mundo**: low-poly estilizado, pero con **textura pintada a pinceladas** en todo (suelo, troncos, arbustos con trazos). Paleta de un solo ambiente por tramo (noche azul y violeta → amanecer rosa), luz cálida puntual (hogueras, farol). Por eso no parece plastilina.
 9. Subtítulos de la referencia: 1–2 palabras, en minúscula, blanco con contorno negro, a media altura (los nuestros van en mayúscula y en color: no cambiar sin preguntar).
 
