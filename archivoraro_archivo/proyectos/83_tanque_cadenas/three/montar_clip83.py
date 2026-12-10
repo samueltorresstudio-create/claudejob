@@ -6,7 +6,7 @@ from PIL import Image, ImageFilter, ImageChops
 S = json.load(open(sys.argv[1])); D = sys.argv[2]; OUT = sys.argv[3]; fps = sys.argv[4] if len(sys.argv) > 4 else '30'
 tmp = D.rstrip('/') + '_post'; os.makedirs(tmp, exist_ok=True)
 random.seed(3)
-def nube(w, h, k):   # polvo marrón con grumos que se mueve con k
+def nube(w, h, k=0):   # polvo marrón con grumos que se mueve con k
     im = Image.new('L', (w // 8, h // 8), 0); px = im.load()
     for _ in range(260):
         x, y, r = random.random() * w / 8, random.random() * h / 8, 4 + random.random() * 22
