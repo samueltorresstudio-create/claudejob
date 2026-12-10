@@ -1,4 +1,5 @@
 # Ideas y guiones para Archivo Raro
+> **Desde el 09-12-2026 el nicho es GUERRAS con la fórmula del 80/82** (ver `SKILL.md` y CONTEXTO.md «NICHO»). Lo de abajo sobre supervivencia/misterio/series es histórico; las fórmulas de gancho, «Verás:» y bucle siguen valiendo.
 
 ## Qué funciona en este canal
 
@@ -9,7 +10,7 @@ Historias de supervivencia, misterio y terror suave en segunda o tercera persona
 | | TikTok (series) | YouTube (vídeos sueltos) |
 |---|---|---|
 | estructura | partes de una serie, cada una acaba en cliffhanger | historia completa con gancho, giro y final cerrado o inquietante |
-| duración | 60–90 s (lo que pida el usuario; parte 6 del tsunami: 82 s) | **más de 60 s**, 60–70 s (por debajo del minuto YouTube no lo cuenta como vídeo de más de un minuto) |
+| duración | (series ya no se hacen; antes 60–90 s) | **SIEMPRE 61–70 s** (180–200 palabras) (por debajo del minuto YouTube no lo cuenta como vídeo de más de un minuto) |
 | portada | etiqueta «PARTE N» | sin parte |
 
 Si el audio se queda corto, `extend_total.py` alarga la última escena sin voz (por ejemplo, la cámara de seguridad congelada con estática). Avísale de cuánto dura.
@@ -73,7 +74,7 @@ Voz del usuario: **Eleven v3, «Edoardo – Dark Measured Natural», estabilidad
   - Si una etiqueta exagera, quítala y regenera solo esa frase. No alargar letras («maaala»).
 - Diálogos entre «comillas españolas».
 - Números con letra si se leen («cinco y doce», «veintidós horas»); en los subtítulos van en cifras.
-- Longitud: ≈2,4 palabras por segundo con las pausas de esta voz. 60–70 s ≈ 150–170 palabras; 80–90 s ≈ 200–215 palabras.
+- Longitud: ≈3 palabras por segundo con «Stickmans» (medido: 2,97). **61–70 s ≈ 180–200 palabras**, siempre (regla del usuario, dic-2026; sin series nuevas).
 
 Cuando el usuario pida ideas, da 3 opciones de 2–3 líneas cada una (gancho, giro, final). Cuando elija, escribe el guion. Si pide el resumen, da 5 líneas.
 
@@ -168,3 +169,25 @@ Frases reales, tal cual: «Gambling is illegal in Japan. Yet there's a gambling 
 6. **Final**: o termina justo en la explicación, con frase rotunda, o con **una frase de diálogo que da la vuelta** (la madre). Sin moraleja ni epílogo.
 7. Números exactos y redondos para la imagen: 47 arañazos, 30 segundos, tres estados, cinco pavos.
 8. Visual: primer plano con acción (una bala volando a cámara lenta), caídas cómicas a cámara lenta en la tierra, primerísimos planos de manos y objetos, vista aérea que se abre para mostrar el sitio entero.
+
+## Frase de gancho estilo «fusil curvo / queso / barco cebra / cárcel rosa» (usuario, 06-12-2026)
+Como la referencia: «Dobló el cañón de un fusil nuevecito… hasta que apuntó al suelo.»
+- Empieza **en mitad de la acción absurda**, en pasado y en tercera persona: «Este soldado…», «Este general…», «Este capitán…» o directamente el verbo («Dobló…», «Pintó…»).
+- **Sin fecha, sin país, sin nombre y sin explicar**: solo la imagen ilógica. Puntos suspensivos y un remate que la hace más absurda.
+- La 2.ª frase es **la reacción**: alguien le grita o se ríe y dice por qué es una locura (con el peligro concreto). La explicación llega al final.
+
+## Análisis de los 4 guiones de referencia (fusil curvo, barco cebra, queso-cañón, cárcel rosa) — 06-12-2026
+Transcripciones en `archivoraro_archivo/referencias/guiones_ref_dic/`. Son 200–230 palabras cada uno (≈ 60–75 s a velocidad normal; los vídeos que pasó el usuario iban acelerados).
+1. **Gancho = el acto absurdo en una frase**, en pasado, «Él/Ellos», sin nombre ni fecha: «He painted a warship in crazy zebra stripes», «He loaded his cannon with cheese», «They painted the jail cell pink».
+2. **El peligro en la misma frase o en la siguiente**, con un dato concreto: «right in the middle of a war», «while subs sink 20 ships a week», «enemy warships coming straight for his ship».
+3. **Burla con chiste de un superior**: «Are we going to war? To the circus», «Are we fighting them or making them a sandwich?», «Barbie's gonna love it in here».
+4. **El protagonista no discute**: no levanta la vista y suelta una frase corta y misteriosa: «They'll see us, they just won't understand us», «I'm not gonna lean», «One drop of water gets in there and we're all dead».
+5. **«Y se pone más raro»** («But it gets weirder»): 2–3 detalles absurdos más, muy concretos (el queso más viejo, la caja que nadie puede tocar, una pinta de rojo exacta, el cronómetro de 15 minutos). Cada uno tiene su explicación al final (pistola de Chéjov).
+6. **Mote o burla de los compañeros**: «Zebra Boy», «Jazz Ship», el marinero al que le da un manotazo.
+7. **El punto de vista del enemigo**: «the gunner is having the easiest day of his war», el capitán del submarino mirando por el periscopio.
+8. **Tensión**: todos le gritan que dispare y él espera; o el detalle cotidiano de un preso enorme riéndose de las paredes.
+9. **Resultado en una acción**: el disparo, el torpedo que pasa de largo, el guardia flaco que gana el pulso.
+10. **«Verás:»** («You see,») + **una comparación de andar por casa**: el cañón es una manguera; atrapar una mosca que hace zigzag; el queso seco es como una piedra. Una o dos frases, no más.
+11. **Remate con escala o giro**: «más de 4.000 barcos pintados… y nadie volvió a llamarlo circo»; la cárcel rosa: «solo funciona 15 minutos; si te pasas, hace lo contrario».
+12. **Bucle** en las referencias (la última frase se corta y enlaza con la primera). **El usuario NO lo quiere: la frase del gancho va entera al principio y sin bucle**, como en el 80 y el 82.
+13. **Estilo**: presente narrativo después del gancho, frases cortas, mucho diálogo directo, cifras exactas, cero fechas y cero lecciones de historia. Lo real se queda en el mecanismo; los personajes y las anécdotas son fábula.

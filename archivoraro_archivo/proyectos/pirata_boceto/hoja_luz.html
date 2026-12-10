@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font-family:Inter,sans-serif}</style></head><body><svg id="s" width="2400" height="1300" viewBox="0 0 4800 2600">
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa8e8"/><stop offset=".55" stop-color="#8ad8f4"/><stop offset=".56" stop-color="#b06a30"/><stop offset="1" stop-color="#6a3a18"/></linearGradient></defs>
+<rect width="4800" height="2600" fill="url(#cielo)"/><g id="g"></g></svg>
+<script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="pirata2d.js"></script>
+<script>const L=[['confiado',0,'antes'],['confiado',1,'luz nueva'],['enfadado',1,'luz nueva'],['risa',1,'luz nueva']];
+document.getElementById('g').innerHTML=L.map(([f,l,t],i)=>`<g transform="translate(${i*1190},100)">${(l?pirata2dLuz:pirata2d)({face:f,id:'q'+i})}</g><text x="${i*1190+595}" y="2520" text-anchor="middle" font-size="100" font-weight="800" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke">${t}</text>`).join('');</script></body></html>

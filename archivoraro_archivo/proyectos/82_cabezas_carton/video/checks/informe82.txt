@@ -1,0 +1,36 @@
+COMPROBADOR · 82_nuevo.mp4 · 70.43 s · 1080x1920 · 30 fps · 78 MB · ligera: 82_nuevo_VER.mp4
+11 ERRORES · 13 AVISOS
+
+ERRORES (no se entrega así):
+    7.30–  8.40 s  [SUPERPUESTOS] la cara de sar queda tapada por otro personaje mientras habla
+    9.10–  9.70 s  [CÁMARA] la cámara es distinta de la versión APROBADA: no se entrega sin preguntar al usuario
+    9.10– 10.10 s  [SUPERPUESTOS] la cara de sar queda tapada por un objeto mientras habla
+    9.90– 10.10 s  [CÁMARA] la cámara es distinta de la versión APROBADA: no se entrega sin preguntar al usuario
+   15.70         s  [BUGS] hh aparece/desaparece de golpe en mitad del plano
+   25.70– 25.90 s  [LÓGICA] tit sujeta algo con una mano que NO se ve (tapada): parece que flota
+   27.40– 29.60 s  [SUPERPUESTOS] la cara de baj queda tapada por otro personaje mientras habla
+   52.40– 52.50 s  [LÓGICA] lo que sujeta tit está lejos de su mano: FLOTA sin que nadie lo sujete
+   66.30– 66.40 s  [SUPERPUESTOS] la cara de sar queda tapada por otro personaje mientras habla
+   67.70         s  [BUGS] fr aparece/desaparece de golpe en mitad del plano
+   68.20– 68.30 s  [PLANOS] cabeza/casco de fra cortado por arriba
+
+AVISOS (míralos uno a uno):
+    3.80–  4.20 s  [SUPERPUESTOS] la cara de fra queda medio tapada
+    8.20–  9.10 s  [PLANOS] cara de tit cortada por el lado
+   11.10– 11.30 s  [SUPERPUESTOS] la cara de sar queda medio tapada
+   12.60– 15.00 s  [PLANOS] cara de sar cortada por el lado
+   19.40– 19.70 s  [PLANOS] cara de sar cortada por el lado
+   23.40– 24.00 s  [PLANOS] cara de sar cortada por el lado
+   25.67– 25.90 s  [LUCES] salto de luz sin corte (parpadeo); si no es un fogonazo buscado, es un fallo
+   28.00– 28.90 s  [SUPERPUESTOS] la cara de gor queda medio tapada
+   34.67– 34.73 s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
+   42.17         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
+   55.50– 58.70 s  [LÓGICA] tit está por encima del suelo sobre «bx» (dibujo 2D): comprueba que lo pisa de verdad
+   58.80– 62.60 s  [PLANOS] 3.9 s sin nadie reconocible (todos diminutos)
+   65.70– 67.60 s  [LÓGICA] tit está por encima del suelo sobre «bx» (dibujo 2D): comprueba que lo pisa de verdad
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas

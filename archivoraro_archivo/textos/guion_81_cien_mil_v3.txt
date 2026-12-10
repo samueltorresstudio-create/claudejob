@@ -1,0 +1,42 @@
+81 · CIEN MIL vs UN MILLÓN — guion v3: LA BOLA DE NIEVE (05-12-2026)
+Arranque pedido por el usuario: «¿Por qué es más difícil conseguir cien mil euros que un millón? Verás, imagina una bola de nieve».
+Pedido del usuario: «explicarlo visualmente con un ejemplo entretenido», sin datos. Ejemplo elegido: la bola de nieve.
+Los ahorros son una bola de nieve: los primeros 100.000 € son empujarla cuesta arriba siendo diminuta; desde la cima rueda sola y en cada vuelta coge más nieve porque es más grande (interés compuesto), así que llega al millón casi sin ayuda.
+Solo hay dos números, en carteles: «100.000 €» en la cima y «1.000.000 €» abajo.
+≈ 190 palabras ≈ 62–66 s con ritmo rápido.
+
+PARA ELEVENLABS:
+¿Por qué es más difícil conseguir cien mil euros que un millón?
+Verás, imagina una bola de nieve.
+Tus ahorros son una bolita así de pequeña… y tienes que empujarla cuesta arriba.
+Cada mes le pegas un puñado de nieve con la mano.
+Pero pesa, se te escurre… y en cada vuelta casi no coge nieve, porque es diminuta.
+Se te rompe el coche: un mordisco a la bola. Una boda: otro mordisco.
+[sarcastic] Y el perro del vecino… mejor no hablar.
+Tardas años en subirla hasta la cima. Ahí arriba pone «cien mil».
+Y entonces la sueltas.
+Y aquí está el truco: una bola grande, en cada vuelta, coge mucha más nieve que una pequeña.
+Y cuanta más nieve coge, más grande es… y más nieve coge en la siguiente vuelta.
+Tú sigues echándole tu puñado al mes, igual que antes.
+Pero ya da igual: la bola baja sola, cada vez más rápido y cada vez más gorda.
+Se lleva por delante un muñeco de nieve, un pino… y la caseta del perro del vecino.
+[deadpan] Y abajo del todo, donde pone «un millón», llega ella sola.
+[deadpan] Por eso lo difícil no es el millón… es subir la primera bola.
+
+PLANOS (se ajustan al MP3)
+1 Gancho (0–4 s): una bola de nieve gigante con billetes asomando baja rodando hacia la cámara. Corte a él, arriba del todo, con una bolita del tamaño de una canica en la mano.
+2 «Tus ahorros»: primer plano de la bolita en su guante, con un billete enrollado dentro. Al fondo, una ladera enorme.
+3 «Empujarla cuesta arriba»: plano lateral de la ladera. Él, a cuatro patas, empuja la bolita con la nariz y la cara roja de frío.
+4 «Un puñado al mes»: coge nieve del suelo y la aplasta contra la bola, que apenas crece. Hojas de calendario que vuelan.
+5 «Pesa, se te escurre»: la bola rueda medio metro hacia atrás; él resbala y se cae de culo.
+6 Golpes, uno por palabra: el coche humeando le da un bocado a la bola, la tarta de boda otro.
+7 El perro del vecino levanta la pata junto a la bola. Él, con cara de asco, la gira para no verlo (nieve amarilla, sin mostrar nada más).
+8 «Tardas años»: montaje rápido; le crece la barba y lleva la bufanda rota. Llega a la cima, donde hay un cartel de madera: «100.000 €». Se tumba agotado.
+9 «La sueltas»: le da un toquecito con el dedo y la bola empieza a rodar ladera abajo.
+10 «Aquí está el truco»: plano detalle a ras de nieve. En cada vuelta, la bola grande arrastra una capa gruesa, y al lado una bolita pequeña apenas coge una pizca (las dos ruedan en paralelo).
+11 «Cuanta más nieve coge…»: travelling que sigue a la bola; crece a cada vuelta y van saliendo billetes pegados.
+12 «Tu puñado al mes»: él corre detrás y le tira su puñado de nieve. En comparación ya es una pulga.
+13 «Baja sola»: plano general en picado. La bola, enorme, deja un surco y salpica nieve.
+14 Se lleva por delante un muñeco de nieve (sale volando la zanahoria), un pino y la caseta del perro (el perro sale volando con la caseta puesta).
+15 Abajo del todo: cartel «1.000.000 €». La bola, del tamaño de una casa, se para justo al lado. Él llega mucho después, jadeando, y mira hacia arriba.
+16 Cierre: él, con cara de póker, mira a cámara. Atrás, en la cima, otro chaval empieza a empujar su bolita. Corte a negro.

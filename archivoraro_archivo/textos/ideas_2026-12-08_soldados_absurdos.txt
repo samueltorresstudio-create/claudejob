@@ -1,0 +1,149 @@
+IDEAS DEL USUARIO (08-12-2026) · soldados que hacen algo absurdo, se ríen de él… y funciona
+(misma fórmula que el 80 «cañón curvo» y el 82 «cabezas de cartón»)
+
+1. El francotirador arbusto: se disfraza de un arbusto gigante y ridículo en medio de un campo pelado; todos se ríen, pero el enemigo dispara a todo menos a su arbusto y logra el tiro.
+2. El escudo de sartenes: se ata sartenes y ollas por todo el cuerpo; el sargento le grita, pero las balas rebotan con sonido metálico y sigue en pie.
+3. El espejo en el casco: pega un espejo hacia atrás en el casco; creen que es vanidad, pero ve venir a un enemigo por la espalda y lo neutraliza.
+4. La bandera blanca falsa: saca una bandera blanca en plena batalla; el sargento casi infarta, pero cuando el enemigo baja la guardia sale su pelotón por sorpresa.
+5. El altavoz con música suave: pone música relajante en mitad del tiroteo; los enemigos se paran confundidos y bajan el ritmo.
+6. La trinchera en zigzag exagerado: cava curvas imposibles y bucles; se ríen, pero las explosiones se pierden en los giros y él avanza intacto.
+7. El señuelo de muñecos de paja: planta muñecos asomando por el muro; el enemigo gasta toda la munición en ellos y se queda sin balas.
+8. La carretilla de almohadas: empuja una carretilla llena de almohadas al frente; se burlan de su «blindaje», pero amortigua un impacto que habría tumbado a cualquiera.
+9. El silbato de árbitro: pita «falta» en plena carga enemiga; el rival frena en seco por el desconcierto y pierde el impulso.
+10. La cuchara gigante: lleva un cazo enorme en plena guerra; el sargento cree que se ha equivocado de sitio, pero le sirve para sacar a su equipo de un apuro.
+
+PROMPT DEL USUARIO PARA GENERAR MÁS
+Genera ideas de YouTube Shorts ambientadas en campos de batalla, guerras, ejércitos o soldados siguiendo estrictamente esta estructura y tono:
+1. FORMATO DE SALIDA POR CADA IDEA:
+- Gancho: una frase corta que empiece por "Este soldado..." (o "Este francotirador...") describiendo una acción visualmente ilógica, absurda o chocante a primera vista en plena guerra.
+- Razón: una frase corta explicando por qué lo hace y cómo al final funciona o ayuda al soldado o a su equipo tras la burla o el regaño inicial.
+2. REGLAS DE CALIDAD PARA YOUTUBE SHORTS:
+- Alta retención visual: la acción del gancho tiene que ser fácil de imaginar en 1 segundo y tener contraste fuerte.
+- Evita ideas flojas, aburridas o sin lógica interna (nada de enemigos que se vuelven tontos sin motivo ni acciones sin impacto visual).
+- El giro debe aprovechar el propio absurdo o un detalle concreto de la escena para dar ventaja real.
+- Frases cortas y directas, sin relleno.
+
+MI VALORACIÓN (con sus propias reglas)
+Fuertes (truco con lógica real, se entiende en 1 s):
+- 1 Arbusto: muy visual; el giro necesita un porqué (p. ej. el enemigo lleva días viendo ese arbusto «ridículo» y lo da por decorado; o hay 20 arbustos falsos y él está en el único real).
+- 3 Espejo en el casco: lógica clara (periscopio). Ojo: muy parecido al 80 (fusil con espejo).
+- 6 Zigzag: es REAL (las trincheras de la 1.ª GM se cavaban en zigzag para que una explosión o un disparo de enfilada no barriera toda la línea). Buen dato de verdad.
+- 7 Muñecos: real y lógico, pero es casi el 82 (cabezas de cartón): solo como parte 2.
+Flojas según sus reglas (el enemigo se vuelve tonto o el giro no se sostiene):
+- 2 Sartenes (una sartén no para una bala: el usuario notará la mentira), 5 Altavoz, 8 Almohadas, 9 Silbato, 10 Cuchara (giro vago).
+- 4 Bandera blanca falsa: usarla para engañar es un crimen de guerra (perfidia); el giro choca. Mejor no.
+
+TANDA 2 (mía, 08-12-2026) · todas basadas en trucos que se usaron DE VERDAD (comprobar en la web antes del guion)
+1. Fusiles que disparan solos (Galípoli, 1915): Este soldado cuelga latas con agua goteando encima de los gatillos y se va. Razón: el agua llena otra lata que tira del gatillo; el enemigo oye disparos toda la noche mientras el ejército entero se escapa sin una baja.
+2. Pañuelo meado (Ypres, 1915): Este soldado se mea en un pañuelo y se lo pone en la cara. Razón: llega una nube de gas de cloro y el pañuelo empapado le deja respirar mientras los demás se asfixian.
+3. Tanque de goma (Ejército Fantasma, 1944): Este soldado levanta un tanque de 40 toneladas con una mano. Razón: es hinchable; desde el aire el enemigo ve un ejército entero donde no hay nadie y manda sus tropas al sitio equivocado.
+4. Árbol de metal (1.ª Guerra Mundial): Este soldado tala de noche el único árbol muerto de tierra de nadie. Razón: lo cambia por una copia de acero hueca idéntica y se mete dentro a espiar al enemigo a pocos metros.
+5. Cañones de madera (Guerra de Secesión): Este soldado pinta troncos de negro y los apunta al enemigo. Razón: desde lejos parecen cañones y el enemigo no se atreve a atacar un fuerte que está vacío.
+6. Sábana blanca (Finlandia, 1939): Este soldado va a la guerra envuelto en una sábana de cama. Razón: en la nieve es invisible y el enemigo, con uniforme oscuro, es un blanco perfecto.
+7. Haz de leña gigante (Cambrai, 1917): Este tanque lleva encima un fardo de ramas enorme, como un burro de carga. Razón: al llegar a una trinchera ancha lo suelta dentro y cruza por encima sin atascarse.
+8. Paloma en el bolsillo (Argonne, 1918): Este soldado va a la batalla con una paloma. Razón: sus propios cañones les están bombardeando por error, la radio no llega y la paloma lleva el mensaje que les salva.
+9. Barco cutre con sorpresa (barcos Q, 1915): Este capitán lleva un barco viejo, lento y desarmado justo donde cazan los submarinos. Razón: es un cebo; cuando el submarino sale a hundirlo, caen las paredes falsas y aparecen los cañones.
+10. Lluvia de papel de plata (Hamburgo, 1943): Este piloto tira miles de tiras de papel de aluminio desde el avión. Razón: en el radar enemigo cada tira parece un avión y no saben a cuál disparar.
+
+YA VISTAS EN OTROS CANALES (el usuario, 08-12-2026): las latas que disparan solas (Galípoli) y el árbol de metal. No proponerlas.
+
+TANDA 3 (08-12-2026) · trucos menos conocidos (comprobar datos; las marcadas LEYENDA no son seguras)
+1. Cerdos contra elefantes (Mégara, 266 a. C.): Este soldado lleva cerdos a una batalla contra elefantes de guerra. Razón: los chillidos de los cerdos aterrorizan a los elefantes, que se dan la vuelta y aplastan a su propio ejército.
+2. Bueyes con antorchas (Aníbal, 217 a. C.): Este general ata ramas ardiendo a los cuernos de 2.000 bueyes en plena noche. Razón: los romanos ven miles de luces subiendo por el monte, creen que es el ejército huyendo y abandonan el paso que lo tenía encerrado.
+3. La pulsera de señora (1.ª Guerra Mundial): Este oficial se pone una «pulsera de mujer» en plena guerra y todos se burlan. Razón: es un reloj de pulsera; con todos sincronizados, avanzan justo detrás de su propia lluvia de artillería sin que les caiga encima.
+4. La oreja de hormigón (Inglaterra, años 20-30): Estos soldados construyen una oreja gigante de hormigón mirando al mar. Razón: amplifica el ruido de los motores y oyen llegar a los aviones enemigos minutos antes de verlos.
+5. El chalet con cañón (Suiza): Este soldado vive en una casita de montaña con flores en las ventanas. Razón: es un búnker; las ventanas se abren y sale un cañón apuntando al valle.
+6. El tanque disfrazado de camión (El Alamein, 1942): Este soldado tapa su tanque con una lona de camión. Razón: desde el aire el enemigo ve solo camiones de suministros y no espera el ataque por ese lado.
+7. Muñecos paracaidistas (Normandía, 1944): Este piloto tira muñecos de trapo en paracaídas. Razón: al caer explotan petardos y suenan disparos grabados; el enemigo manda sus tropas a perseguir muñecos lejos del desembarco real.
+8. La paloma fotógrafa (1.ª Guerra Mundial): Este soldado le ata una cámara diminuta a una paloma. Razón: la paloma sobrevuela al enemigo y la cámara saca fotos sola; espionaje aéreo sin piloto.
+9. Gatos en primera fila (Pelusio, 525 a. C. · LEYENDA): Este rey pone gatos delante de su ejército. Razón: los egipcios veneran a los gatos y no se atreven a disparar.
+10. El fuerte con las puertas abiertas (China · LEYENDA de los Tres Reinos): Este general, sin soldados, abre las puertas de la ciudad y se sienta a tocar música en la muralla. Razón: el enemigo cree que es una trampa y se retira.
+
+El usuario (08-12): la de los cerdos «es muy visual pero no es una razón muy entretenida» → el GIRO tiene que ser un «¡ahhh!» listo, no solo un efecto.
+
+TANDA 4 (08-12-2026) · 20 con giro «¡ahhh!» (comprobar datos; LEYENDA = no es seguro)
+1. Condón en el fusil (Normandía, 1944): Este soldado pone un preservativo en la punta de su fusil antes del desembarco. Razón: entra agua y arena en todos los fusiles menos en el suyo; es el único que dispara en la playa.
+2. Nieve en la boca (Simo Häyhä, Finlandia, 1940): Este francotirador se mete nieve en la boca antes de disparar. Razón: a -40 °C el vaho de la respiración delata a cualquiera; el suyo no se ve. (Extra: quita la mira telescópica porque el brillo del cristal le delataría.)
+3. Pregunta de béisbol (Ardenas, 1944): Este centinela para a un general y le pregunta quién ganó la liga de béisbol. Razón: hay alemanes infiltrados con uniforme americano y un inglés perfecto, pero ninguno sabe de béisbol (llegaron a retener a un general de verdad).
+4. Clic-clac de juguete (paracaidistas del Día D): Este paracaidista salta a la guerra con un juguete de niño que hace clic. Razón: de noche, un clic se contesta con dos; así saben si el de enfrente es amigo sin gritar.
+5. El doble del general (1944): Este soldado se pasea por Gibraltar vestido de su general. Razón: es un actor idéntico; los espías avisan de que el general está de viaje y el enemigo cree que el desembarco aún no va a empezar.
+6. La mochila ensangrentada (Palestina, 1917): Este oficial huye del enemigo y «pierde» su mochila manchada de sangre. Razón: está llena de planes falsos; el enemigo se los cree y defiende la ciudad equivocada.
+7. Motor apagado en pleno vuelo (las «Brujas de la noche», 1942): Esta piloto apaga el motor de su avión encima del enemigo. Razón: baja planeando sin hacer ruido; nadie la oye hasta que caen las bombas.
+8. Hablar por radio con nadie (1944): Este soldado se pasa el día entero hablando por radio con un ejército que no existe. Razón: el enemigo escucha todo y cree que hay un ejército gigante listo para atacar por otro sitio.
+9. Bomba de madera (LEYENDA): Estos soldados construyen un aeródromo con aviones de madera. Razón: quieren que el enemigo gaste bombas en ellos… y el enemigo les tira una bomba de madera.
+10. Loros en la Torre Eiffel (LEYENDA, 1914): Estos soldados suben loros a lo alto de la Torre Eiffel. Razón: los loros oyen los aviones enemigos antes que nadie y empiezan a chillar.
+11. Andar hacia atrás en la nieve: Este soldado huye caminando de espaldas. Razón: las huellas apuntan al revés y sus perseguidores se van en la dirección contraria.
+12. Dar vueltas a la colina (truco de «ejército de teatro», LEYENDA): Este general hace que sus 500 hombres den vueltas a una colina una y otra vez. Razón: el enemigo los ve pasar sin parar, cree que son 10.000 y se rinde.
+13. El mago del desierto (Jasper Maskelyne, en parte exagerado): Este soldado es mago de profesión y el ejército lo pone a hacer trucos. Razón: con luces y decorados crea un puerto falso en el desierto y los bombarderos bombardean arena.
+14. El perro que estornuda (Stubby, 1918): Este soldado se fía de los estornudos de un perro. Razón: el perro huele el gas antes que nadie, estornuda y ladra; toda la trinchera se pone la máscara a tiempo.
+15. Los cuernos del tanque (Normandía, 1944): Este soldado suelda los hierros de los obstáculos de la playa al morro de su tanque. Razón: los setos de Normandía atascaban a los tanques; con esos «cuernos» los atraviesa como un cuchillo.
+16. Patadas en la cabeza (tanques, 2.ª GM): Este soldado le da patadas en los hombros a su compañero todo el rato. Razón: dentro del tanque no se oye nada; patada izquierda, gira a la izquierda.
+17. Afeitarse en el frente (1.ª GM): Este soldado se afeita cada mañana en plena trinchera y se ríen de su coquetería. Razón: llega el gas; su máscara cierra perfecta y la de los barbudos no.
+18. Empujar un misil con el ala (V-1, 1944): Este piloto se pega a un misil enemigo y le da un toque con la punta del ala. Razón: le desequilibra el giroscopio y el misil cae en el campo en vez de en Londres.
+19. Tirachinas gigante (1915): Este soldado lanza granadas con un tirachinas enorme. Razón: no tienen morteros y la trinchera enemiga está demasiado lejos para lanzarlas a mano.
+20. El barco isla (1942): Esta tripulación cubre su barco entero de árboles y ramas. Razón: de día se queda quieto pegado a la costa; los aviones enemigos ven una isla más y no lo encuentran.
+
+El usuario (08-12): tanda 4 «aburridas y sin retención». LECCIÓN: anécdotas históricas de logística (radio, espías, relojes, béisbol) NO enganchan.
+Lo que engancha (como el 80 y el 82): UN soldado, UNA imagen loca y física desde el segundo 1, burla/bronca, TENSIÓN con un enemigo concreto (francotirador, patrulla) y un final visual que se ve, no que se explica.
+
+TANDA 5 (08-12-2026) · con ese patrón
+1. La cuchara: Este soldado cava con una cuchara de postre hacia la trinchera enemiga y todos se ríen durante meses. Giro: llega justo debajo, la rellena de explosivos y hace la explosión más grande de la guerra (base real: minas de Messines, 1917, se oyeron en Londres).
+2. La vaca muerta: Este soldado se mete dentro de una vaca muerta en tierra de nadie y se queda ahí tres días. Giro: el francotirador enemigo, que vigila todo, nunca mira a una vaca muerta; el soldado ve dónde se esconde y lo señala (base real: puestos de observación dentro de caballos falsos).
+3. La piedra que anda: Cada noche, la piedra de tierra de nadie está un metro más cerca del búnker enemigo. Giro: dentro va el soldado; cuando llega a la puerta, la piedra se levanta.
+4. Enterrado con una pajita: Sus compañeros entierran vivo a este soldado con solo una pajita asomando. Giro: la patrulla enemiga pasa por encima, y él sale del suelo detrás de ellos.
+5. La escalera: Este soldado cruza tierra de nadie cargando una escalera de mano y el enemigo se parte de risa. Giro: la tumba encima de la alambrada de espino y todo su pelotón cruza por ella como un puente.
+6. El muerto de pintura: Este soldado se echa un bote de pintura roja por encima y se tumba en tierra de nadie. Giro: los enemigos salen a registrar «al muerto» y vuelve a su trinchera con cinco prisioneros.
+7. El camarero: Este soldado entra en la trinchera enemiga con una bandeja de cafés. Giro: nadie desconfía de un camarero; sirve el café, mira el mapa de la mesa y vuelve con todos los planes del ataque.
+8. La caña: Este soldado se tira al río helado delante del centinela y todos creen que se ha ahogado. Giro: respira por una caña y cruza todo el río por debajo del agua hasta la otra orilla.
+
+El usuario (08-12): tanda 5 «muy malas… ¿qué sentido tiene cavar con una cuchara? la razón es solo cavar».
+LECCIÓN CLAVE: lo absurdo tiene que SER la solución. El detalle raro (la cuchara, la sartén…) tiene que ser JUSTO lo que hace que funcione;
+si se puede cambiar por algo normal y la historia sigue igual, la idea no vale. (80: doblar el cañón ES lo que deja disparar tras la esquina;
+82: la cabeza de cartón ES el cebo y sus dos agujeros SON la línea hacia el francotirador.)
+
+TANDA 6 (08-12-2026) · lo raro ES el truco
+1. El parche de pirata: Este soldado lleva un parche de pirata sin estar tuerto y toda la trinchera se burla. Giro: ese ojo lleva horas a oscuras; cuando asaltan el búnker y se apaga la luz, se cambia el parche y es el único que ve.
+2. El cubo de agua: Este soldado se pasa el día mirando un cubo de agua. Giro: el agua tiembla; el enemigo está cavando un túnel justo debajo y lo descubren antes de que lo vuele.
+3. Regar tierra de nadie: Este soldado sale cada noche de invierno a regar tierra de nadie con una regadera. Giro: el agua se congela; cuando el enemigo carga, todos resbalan y caen.
+4. Harina en el suelo: Este soldado espolvorea harina por toda la trinchera antes de dormir. Giro: por la mañana las huellas llevan directas al infiltrado que se esconde entre ellos.
+5. Pompas de jabón: Este francotirador sopla pompas de jabón hacia el enemigo. Giro: el viento se las lleva; así sabe exactamente cuánto corregir y acierta un disparo imposible.
+6. Cien agujeros pintados: Este soldado pinta cien puntos negros en los sacos de su trinchera. Giro: el francotirador enemigo busca la tronera por la que asoma el fusil y ahora hay cien; dispara a todas menos a la de verdad.
+7. Las cacerolas de las 3: Este soldado golpea cacerolas cada noche a las 3 de la mañana durante semanas y el enemigo ya ni se asoma. Giro: la noche del ataque hacen el mismo ruido y nadie sale a mirar.
+
+El usuario (08-12): «¿por qué no piensas como la de las latas, que fue buena?»
+POR QUÉ FUNCIONA LA DE LAS LATAS: (1) problema desesperado y claro (escapar todos sin que el enemigo se entere); (2) un ARTILUGIO casero
+con cosas normales (latas, agua, cuerda) cuyo funcionamiento se VE paso a paso; (3) un engaño con lógica (el enemigo oye disparos → cree
+que siguen ahí); (4) es real; (5) final grande (se van todos sin una baja).
+
+TANDA 7 (08-12-2026) · como la de las latas (todas reales, comprobar datos)
+1. El potro de gimnasia (Stalag Luft III, 1943): Estos prisioneros sacan un potro de gimnasia al patio y saltan en el mismo sitio todos los días; los guardias se ríen. Giro: dentro del potro hay un hombre cavando un túnel; los saltos tapan el ruido y cada día lo devuelven con la arena dentro. Tres se escaparon hasta casa.
+2. Arena por los pantalones (la Gran Evasión, 1944): Estos prisioneros se pasean por el patio arrastrando los pies. Giro: llevan bolsas de arena del túnel dentro de los pantalones; tiran de un hilo, la arena cae por la pernera y la mezclan con la tierra pisando.
+3. El Monopoly (2.ª GM): Este prisionero recibe de regalo un Monopoly y los guardias se lo dejan pasar. Giro: dentro del tablero hay un mapa de seda, una brújula y dinero de verdad escondido entre los billetes del juego.
+4. El pañuelo con sangre de conejo (Dinamarca/Suecia, 1943): Este pescador frota sus pañuelos con sangre de conejo antes de que suban los alemanes con perros. Giro: los perros van a olerlos, pero llevan cocaína en polvo; se les duerme el olfato y no encuentran a la gente escondida bajo la cubierta.
+5. Las ratas explosivas (SOE británico, 1941): Este espía rellena ratas muertas de explosivo. Giro: el fogonero de la fábrica tira la rata asquerosa a la caldera con la pala… y la caldera revienta. (Los alemanes las encontraron y se volvieron locos buscando ratas por todo el país.)
+6. El planeador del desván (castillo de Colditz, 1945): Estos prisioneros construyen un avión en el desván con tablas de cama y sacos de dormir. Giro: planean despegar desde el tejado del castillo y cruzar el río volando; la guerra acaba antes, pero en 2012 hicieron una copia y voló.
+
+El usuario (08-12): la del potro ya la vio. «Piensa más, te las puedes inventar.»
+TANDA 8 (inventadas o basadas en leyendas; patrón latas)
+1. Ovejas con faroles: atan farolillos a 200 ovejas de noche; el enemigo cree que ataca un ejército, gasta toda la munición; al amanecer atacan los de verdad.
+2. La colina de hielo: en invierno echan cubos de agua por la ladera toda la noche; por la mañana el enemigo carga cuesta arriba y resbala hasta abajo.
+3. Perros con despertador: atan despertadores a perros callejeros y los sueltan en el campamento enemigo a las 3 de la mañana, varias noches; atacan cuando están agotados.
+4. El gramófono que ronca: graban sus ronquidos y los dejan sonando en la tienda; los guardias los oyen dormir; ya están a kilómetros.
+5. Botas de vaca: se clavan pezuñas en las botas para cruzar la nieve; el enemigo ve huellas de vaca y no las sigue.
+6. Raíles enjabonados: enjabonan la vía en la cuesta; el tren blindado enemigo patina y no puede subir.
+7. Cascos en palos: tres soldados contra una compañía; cascos en palos unidos con una cuerda; los suben y bajan y el enemigo cuenta 40 hombres y se retira.
+8. Colmenas de munición: sin balas, lanzan colmenas a la trinchera enemiga; el enemigo sale corriendo.
+
+TANDA 9 (09-12-2026) · NICHO GUERRAS, el usuario dice que el arbusto es muy común. Todas reales (comprobar datos antes del guion)
+1. El portaaviones de hielo (Pykrete, 1943): un oficial lleva un bloque de hielo a una reunión de generales y le dispara con una pistola. La bala rebota. Hielo + serrín = casi indestructible; querían un portaaviones. Ojo: la versión del rebote (¿quién lo recibió?) varía.
+2. Los bueyes con antorchas (Aníbal, 217 a.C.): cercado en un valle por los romanos; ata ramas ardiendo a los cuernos de 2.000 bueyes y los suelta de noche cuesta arriba. Los romanos creen que el ejército huye por el monte, dejan el paso... y Aníbal sale por donde se habían ido.
+3. Los cañones de tronco (Manassas, 1862): un ejército pinta troncos negros como cañones y los coloca en el frente. El enemigo, con muchísima más gente, se queda meses sin atacar. Giro: cuando por fin avanzan, descubren los troncos (y se ríen de ellos todos los periódicos).
+4. El tanque con cadenas (Hobart's Funnies, 1944): un general mete un tambor con cadenas en un tanque y lo manda por un campo de minas. Todos se ríen; las cadenas golpean el suelo y hacen explotar las minas delante. Se usó en el Día D.
+5. El tanque hinchable (Ejército Fantasma, 1944): cuatro soldados sacan un tanque de goma de un camión, lo hinchan y lo colocan en el bosque; el enemigo lo cuenta desde el aire. Los altavoces suenan a motores. Ojo: es conocida; ventaja, mucho visual.
+
+GANCHOS TANDA 9 (09-12-2026)
+1. Hielo: «Este oficial entra en una reunión de generales con un bloque de hielo… y le dispara con una pistola.» / «Este oficial quiere construir un portaaviones de hielo, y para demostrarlo le pega un tiro a un bloque delante de los generales.»
+2. Bueyes: «Este general está rodeado, sin salida, y su plan es atarle antorchas a los cuernos de dos mil bueyes.» / «Dos mil bueyes con el fuego en la cabeza suben corriendo la montaña… y esa es la única forma de salvar a un ejército.»
+3. Troncos: «Este ejército lleva meses sin atacar porque le tiene miedo a unos cañones… que son troncos pintados de negro.»
+4. Cadenas: «Este general le atornilla un tambor de cadenas a un tanque, y lo manda a un campo de minas mientras sus soldados se ríen.»
+5. Hinchable: «Estos cuatro soldados sacan un tanque de un camión… y lo inflan con una bomba.»

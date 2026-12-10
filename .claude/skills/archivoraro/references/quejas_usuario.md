@@ -1,0 +1,46 @@
+# TODAS LAS QUEJAS DEL USUARIO · lista OBLIGATORIA (10-12-2026)
+Se pasa **3 veces**: (A) al terminar el guion, (B) con los bocetos/fotos y (C) con el vídeo renderizado EN MOVIMIENTO, antes de
+enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada queja en `lessons.md`. El listón es el 82 «el titiritero».
+
+## A · GUION
+- [ ] 61–70 s: **180–200 palabras** a ≈3 palabras/s de «Stickmans». Contarlo antes de animar (el 83 dio 1:34).
+- [ ] Fórmula 80/82: absurdo → **burla con chiste o mote** → punto de vista del enemigo → **«Verás:»** + comparación de casa → funciona y **remata el que se burlaba**.
+- [ ] Gancho = la acción rara en una frase completa (no telegráfica, no de ambiente, sin el resultado). La razón se guarda hasta el 60–70 %.
+- [ ] Sin fechas ni países en el gancho, sin nombres que no aporten, sin bucle final, sin series nuevas.
+- [ ] Historias INVENTADAS permitidas (el usuario, 10-12-2026): no hace falta comprobar datos en la web; solo que la historia tenga lógica y se entienda.
+- [ ] Cada frase tiene una imagen que se puede dibujar con personajes (si una frase solo se puede ilustrar con paisaje u objeto, se reescribe).
+
+## B · PLANOS Y BOCETOS (fotos dentro del mundo 3D, nunca fondos planos)
+- [ ] **Gancho visual: el PROTAGONISTA haciendo lo absurdo en el fotograma 0** (nunca un vehículo, objeto o paisaje solo).
+- [ ] **Personajes protagonistas**: grandes (plano medio o primer plano), reaccionando; máximo 2–3 s seguidos sin personajes. Vehículos y paisaje = fondo.
+- [ ] **Pocos sitios y cercanos** (como la trinchera del 82). Máximo **2 cortes**; el resto, cámara que se mueve DENTRO del sitio (giro, acercarse, seguir una acción). **Nada de vuelos largos** entre sitios ni objetos que cambian de sitio durante el movimiento.
+- [ ] **Escenas con detalles** en cada plano: atrezo de época, humo, gente al fondo, objetos en primer término, carteles con texto en español. Nada de campo vacío, pared vacía, suelo vacío en la mitad de abajo, ni fondo negro.
+- [ ] Lo que dice cada frase SE VE a la vez (sobre todo el truco y el giro).
+- [ ] Geografía con lógica: quién ve a quién, dónde está cada cosa, cámara del lado de los personajes (nada de alambradas delante).
+- [ ] Nadie cortado por el borde, cabezas y manos dentro, caras sin tapar (> 30 %), subtítulo sin tapar caras.
+- [ ] Colores atractivos y saturados en lo protagonista; noche oscura pero legible.
+- [ ] Ningún rótulo flotante, ni HUD, ni nube de pensamiento, ni bocadillos.
+
+## B2 · PERSONAJES
+- [ ] Solo los personajes pjT aprobados; distintos por silueta (casco, gorra, boina, gafas, bigote, altura), no solo por color.
+- [ ] Caras: SOLO k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza). Sin cambiar piel ni color de rasgos.
+- [ ] **Manos = bolas de tinta SIN DEDOS** (nunca `hand:"open"`), tamaño normal (`hs` ≤ 1,2).
+- [ ] Gafas centradas en el ojo con todas las caras; sombreros y cascos asentados en la cabeza.
+- [ ] Objetos al tamaño real y siempre con una mano que los sujete; brazos que se vean (`front:1`, el que gesticula delante).
+- [ ] Pies en el suelo o en la cara de arriba de la caja EN PANTALLA; agachados con hip +60–80, nunca colgando de patas largas.
+
+## C · ANIMACIÓN (se revisa EN MOVIMIENTO: clip de 2–3 s de cada tipo de acción, no fotogramas sueltos)
+- [ ] **Andar natural**: pie de apoyo clavado, bote, peso, brazos al contrario; de frente pasos en el sitio, nunca piernas en X, nunca patinar ni flotar. Tira de 8–16 fotogramas seguidos.
+- [ ] **Nada robótico ni repetitivo**: cada gesto dirigido a mano por la frase (anticipación → acción → exceso → asentamiento). Prohibidos los bucles automáticos de gestos y los vaivenes con senos.
+- [ ] Nadie quieto más de 1 s (con acciones grandes que se vean en el móvil, no respiración).
+- [ ] Cara distinta cada 1–2 s y que encaje con lo que pasa (nada de sonreír al recibir un disparo); el que habla mueve la boca.
+- [ ] Algo nuevo en pantalla cada 2–3 s; cámara nunca quieta más de 1 s.
+- [ ] Sin parpadeos, fotogramas rotos ni cámara atravesando cosas (`spikes.py`, COMPROBADOR).
+
+## D · ENTREGA
+- [ ] **Subtítulos SIEMPRE**, también en las pruebas sin voz.
+- [ ] Sonido: efecto por acción, música, nada de silencios.
+- [ ] Revisión final del MP4 entero a 3 fps + COMPROBADOR sin ERROR.
+- [ ] No cambiar nada que el usuario ya vio sin preguntar (foto antes/después).
+- [ ] Tres archivos: `_VER.mp4` (ligero), `_SUBIR.mp4` (≈35 MB) y el completo. Todo en español. Todo en GitHub.
+- [ ] Comparación final lado a lado con el 82: ¿engancha igual? ¿hay tantas caras? ¿tanto detalle? Si no, no se enseña.

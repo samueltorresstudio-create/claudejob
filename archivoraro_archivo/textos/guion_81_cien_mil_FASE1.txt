@@ -1,0 +1,39 @@
+81 · ¿POR QUÉ ES MÁS DIFÍCIL JUNTAR 100.000 € QUE 1 MILLÓN? — FASE 1 (05-12-2026)
+Idea del usuario, pasada a nuestra fórmula: gancho de contradicción, «tú» dentro de la acción, «Verás», humor seco, carteles DENTRO del mundo y bucle final.
+Datos (calculados): 1.000 €/mes al 7 % anual con capitalización mensual, sin inflación ni impuestos.
+  0→100k: 6,7 años (aportas 80.000; intereses 21.600) · 2.º tramo 4,4 · 3.º 3,4 · … · último (900k→1M) 1,2 años.
+  Millón a los 27,6 años: aportado 331.000 (≈ un tercio), intereses 673.000. Intereses del primer año: ≈ 393 €.
+Cita: Charlie Munger (Berkshire, finales de los 90): «the first $100,000 is a b***h»; parafraseada, sin palabrota.
+Ojo de honestidad: el millón tarda MÁS en total; lo «difícil» es el esfuerzo propio por cada 100k.
+
+GUION PARA ELEVENLABS (≈171 palabras, 65–68 s)
+Juntar cien mil euros es más difícil que juntar un millón.
+Lo decía Charlie Munger, el socio de Warren Buffett.
+Ahorras mil euros al mes y los inviertes al siete por ciento.
+Y subes la montaña fajo a fajo, a la espalda.
+Se rompe el coche, se casa tu primo… y la montaña casi ni crece.
+[sarcastic] El primer año, los intereses te dan para dos cenas.
+Tardas casi siete años en llegar a cien mil.
+Pero ahí arriba pasa algo raro.
+Verás: cada fajo te da un fajito al año… y ese fajito también da fajitos.
+Tu dinero empieza a tener hijos, y los hijos, nietos.
+Los siguientes cien mil tardan cuatro años y medio. Los terceros, tres y pico.
+Tú subes lo mismo, pero la montaña crece cada vez más rápido.
+Y los últimos cien mil llegan en poco más de un año.
+Al llegar al millón, solo un tercio lo has subido tú.
+[deadpan] El resto lo han subido los fajos solos.
+[deadpan] [slowly] Por eso… juntar cien mil euros es más difícil que juntar un millón.
+
+DESGLOSE POR BLOQUES (tiempos estimados; se ajustan al MP3)
+B1 0,0–7,5 · GANCHO. Plano general en contrapicado: montaña de fajos con dos tramos. Abajo, pared casi vertical con cartel «100.000 €»; arriba, ladera suave que crece sola hasta una cumbre con cartel «1.000.000 €». TÚ (sudadera azul, mochila) colgado de la pared con un fajo entre los dientes; ojos como platos al ver la cima crecer. Corte (3,5 s) a placa de bronce al pie: «Los primeros 100.000 son lo más duro — C. Munger». Cámara: grúa que sube de tu cara a la cima (1 s) y zoom rápido a la placa.
+B2 7,5–15,5 · Cajero con hucha-marcador «+1.000 €/mes» y tablón «7 % AL AÑO». Metes el fajo, sale un recibo (cara de orgullo, puño). Corte a la pared: subes a pulso con la mochila llena, fajo a fajo; esfuerzo (dientes apretados, sudor). Cámara: plano medio lateral con paneo hacia arriba siguiendo la subida.
+B3 15,5–21 · Tres golpes en 5 s, uno por palabra: el coche humeando le roba 2 fajos (un mecánico los coge), invitación de boda (otro fajo vuela), muela (dentista). Cada vez resbalas medio metro. Frustración (cejas abajo, boca torcida). Cámara: sacudida en cada golpe, plano medio.
+B4 21–28 · Fin del año 1: tu montón al lado de una mesa de bar: los intereses (393 €) son DOS cenas que te traen en plato. Cara sarcástica de decepción. Corte: calendario de taco que vuela de 1 a 7 años mientras repites la escalada (montaje rápido, ropa más gastada, barba) y llegas al cartel «100.000 €»: te tumbas agotado. Cámara: zoom rápido al calendario, paneo hasta el cartel.
+B5 28–35 · «Algo raro»: te incorporas; un fajo a tu lado tiembla y de él sale un fajito con un «pop». Ojos abiertos de sorpresa. «Verás»: el fajito tiembla y suelta otro. Cámara: dolly in muy cerca de los fajos (macro), destellos dorados.
+B6 35–40 · «Hijos y nietos»: árbol familiar de fajos (fajo grande → 3 medianos → 9 pequeños, con fajas de colores) creciendo en cadena. Tú, atónito, retrocedes. Cámara: tirón hacia atrás que revela la cadena entera.
+B7 40–46 · La ladera de arriba se convierte en escalera mecánica de fajos «INTERÉS COMPUESTO» con engranajes. Carteles en la ladera: «200.000 · 4,5 años», «300.000 · 3,4 años». Tú subes andando con la misma mochila mientras la escalera te adelanta. Asombro. Cámara: travelling lateral subiendo la montaña.
+B8 46–51 · Comparación en pantalla partida DENTRO del mundo: tu mochila sigue igual (cartel «1.000 €/mes»), pero la montaña sube como una ola de billetes. Cámara: plano general que se aleja rápido.
+B9 51–56 · Cartel «900.000 → 1.000.000 · 1,2 años»: el calendario apenas pasa 14 hojas y la cima ya llega. Revelación (boca abierta, brazos arriba). Cámara: zoom de énfasis al cartel, giro hacia la cumbre.
+B10 56–62 · Cumbre «1.000.000 €»: la montaña coloreada en dos partes: un tercio azul (lo tuyo, 331.000) y dos tercios dorados (intereses, 673.000). Tú en la cima con la mochila vacía; los fajos dorados «saludan». Cara de póker. Cámara: grúa en órbita alrededor de la cumbre.
+B11 62–67 · Bucle: miras hacia abajo, a la pared del primer tramo, donde otro TÚ empieza a subir con un fajo entre los dientes (el plano del segundo 0). Corte a negro en «millón».
+Ritmo: cambio de plano o acción cada 2–4 s; nadie quieto. Todo el texto va en carteles del decorado; los subtítulos, de una palabra.

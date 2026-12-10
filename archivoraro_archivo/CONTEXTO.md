@@ -12,7 +12,9 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
 - Metricool conectado (blogId 7875099, Europe/Madrid).
   - Mejores horas en TikTok: 10:00 y 18:00 entre semana.
   - Las series pierden apoyo en cada parte: Apagón 2 tuvo 49 mil; Apagón 3, 827 «me gusta» en 9 h.
-- **Voz:** el usuario genera el MP3 en ElevenLabs.
+- **Evitar aviones/vehículos como protagonistas en 3D** (23-11-2026: «los aviones los haces bastante mal»). Propuesta actual del 77: el testamento del derby de la cigüeña (`textos/guion_77_stork_derby_PROPUESTA.txt`).
+- **Personajes (23-11-2026):** más detalle, mejores cabezas y rasgos faciales; **nunca rubor rosa en las mejillas** (ver `reglas_75.md`, «Personajes»).
+- **Voz (estado actual, dic-2026): el usuario manda él el MP3 de ElevenLabs (voz «Stickmans»); mientras no llega, el vídeo se hace SIN VOZ y se resincroniza al llegar. La voz clonada en local solo si la pide.** Historial: el usuario genera el MP3 en ElevenLabs. **Tras el 76 dijo que la voz clonada en local era «muy robótica»: ver `voz_local.md` (frases largas, una referencia, más temperatura, 3 tomas, sin atempo, muestra antes de hacer el vídeo).** **23-11-2026: eligió la toma «alegre» generada en bloques largos sin trocear → voz por defecto de los próximos vídeos (método al principio de `voz_local.md`).** **Ojo: el modelo OmniVoice es CC-BY-NC (no comercial); si el canal monetiza, hay que volver a ElevenLabs de pago (se le avisó el 23-11-2026). Respuesta: **el canal NO está monetizado** → se sigue usando la voz alegre; si algún día monetiza, cambiar a ElevenLabs.**
   - Historias de miedo/suspense: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
   - **Curiosidades nuevas: quiere OTRA voz más alegre y rápida**, y la elegirá él. Haz los vídeos **sin voz** hasta que la mande.
   - No clonar la voz de Edoardo. Nada de susurros.
@@ -35,10 +37,11 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
   - piernas fantasma bajo el agua;
   - un personaje encima de la canoa en vez de dentro.
 - Primeros 2 s: el personaje o lo más interesante, en cámara y con acción. Gancho fortísimo.
-- Datos reales: **compruébalos en la web** antes de darlos. Si las fuentes no coinciden, di la cifra prudente y cuenta como «leyenda» lo que lo sea.
+- (ANULADO el 10-12-2026: las historias se pueden inventar, no hace falta comprobar en la web.) Antes: datos reales comprobados en la web. Si las fuentes no coinciden, di la cifra prudente y cuenta como «leyenda» lo que lo sea.
 - Al entregar: vídeo con `SendUserFile` (attach), título y descripción de YouTube y TikTok en bloques de código y TAMBIÉN en un .txt de texto plano (copiar el bloque y pegarlo en YouTube Studio lo pega con fondo negro), y comentario para fijar con una pregunta. TikTok: descripción corta.
 - **Flechas bien hechas**: ancladas al objeto que señalan, apuntando a la dirección real, curvas limpias con contorno; nada fuera de sitio (ver estilo3d.md → «Flechas»).
 - **NUNCA recuadros/etiquetas de texto arriba** («1943», «U.S. ARMY», «FRED SKINNER», «COMITÉ CIENTÍFICO»…): ni uno. Solo el subtítulo palabra a palabra. (12-11-2026)
+  - **Aclaración del usuario (24-11-2026)**: eso se refiere a rótulos flotantes encima del vídeo. **Texto escrito en objetos del decorado SÍ** (calendario «1995», carrete «CADUCA 1989», tele con la noticia, cartel luminoso), en español y en 2–4 objetos clave por vídeo, como en las referencias (`referencias/shorts_2026-11-24/`). Antes lo interpreté mal y quité todo el texto del mundo.
 - Vídeo de las palomas (64) rechazado: «fondos y misil parecen plastilina, detalles mal puestos, movimientos mal». Causas vistas: objetos lisos sin textura ni detalle (misil = huevo gris), todo bañado en naranja y desenfocado (DOF/bloom), personajes en primerísimo plano tapando el escenario, motas de polvo que parecen manchas, bandera de España en el uniforme de un oficial de EE. UU. La referencia tiene escenarios nítidos con textura pintada a mano, luz de día, colores variados y planos medios con el personaje dentro del escenario.
 - Todo lo que aprendas, **guárdalo en la skill y haz commit y push** en la rama `claude/archivoraro-skill`.
 
@@ -54,9 +57,10 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
 2. **SUCESOS** (`references/sucesos.md`, `engine_sucesos/`): historias reales de una parte con siluetas sin rostro y texturas. «La cuerda» (Joe Simpson) está hecha así, **sin voz, esperando el MP3**.
 3. **Estilo 2D antiguo** (`engine/`, personajes redondos con HUD amarillo): solo para retocar vídeos o series antiguos.
 
-### Lo último que se estaba haciendo: transiciones de cámara (pedido del usuario)
+### Cámara: MÁXIMO 2 CORTES POR VÍDEO (regla firme del usuario)
 
-- Quiere que, como en la cuenta de referencia, **entre toma y toma la cámara no corte**: debe alejarse mucho, girar o acercarse y viajar al siguiente plano, con desenfoque de movimiento.
+- **El usuario lo dejó claro y se enfadó en el 83 (09-12-2026) porque salió todo con cortes:** como mucho 2 cortes en todo el vídeo; todo lo demás, la cámara se mueve de un plano al siguiente. Varias guías de la skill decían «corte seco entre planos» y se corrigieron ese día.
+- Historial: quiere que, como en la cuenta de referencia, **entre toma y toma la cámara no corte**: debe alejarse mucho, girar o acercarse y viajar al siguiente plano, con desenfoque de movimiento.
 - **Ya está implementado en `engine_3d/core3d.js`.**
   - Config: `CFG.trans = { escena: 'fly'|'pull'|'push'|'whip'|'cut' }`, `CFG.transDefault`, `CFG.transDur` (0,55 s).
   - La cámara vuela de la última toma de la escena anterior a la primera de la nueva.
@@ -81,13 +85,17 @@ Este documento resume TODO lo hablado y hecho con el usuario en la sesión larga
 
 ## 5. Estado de los proyectos (pendientes primero)
 
+> **Lo más reciente está al final de este archivo** (80, 82, 83 y el NICHO de guerras). Los pendientes de la tabla (61 Faisanes, 60 hipopótamos, 52 La cuerda) son de antes del cambio de nicho: no proponerlos salvo que el usuario los pida.
+
 | proyecto | estado | siguiente paso |
 |---|---|---|
 | **68 · La red de la portería** (Liverpool 1889-1891, John Brodie) | Idea copiada de un vídeo de referencia del usuario con guion propio en español (`textos/guion_68_red_porteria_BORRADOR.txt`, versión propia). Estadio 3D `world_futbol.js`, público de sprites, futbolistas de 1889. **Entregado SIN VOZ el 13/11/2026; v2 con los primeros 11 s rehechos (gancho: chut, portero a cámara lenta, balonazo en la grada; larguero legible; matojo)** (68 s, `entregas/68_red_porteria_v2.mp4`; textos en `textos/publicar_68_red_porteria.txt`). **13/11/2026: entregado CON VOZ (voz «Stickmans», 66 s, `entregas/68_red_porteria_CON_VOZ.mp4`)**: sincronizado con `sync_voice.py` (0 líneas dudosas), matojo en «nada», balón colgado en la red hasta «red» | Hecho. Pendiente solo si el usuario pide cambios |
 | **69 · Casas gratis en Japón** (akiya) | Referencia del usuario (@JapanimationCLIPS, «Why Japan Houses are FREE»), analizada fotograma a fotograma (`referencias/ref_akiya_analisis.md`). Guion PROPIO en español (`textos/guion_69_casas_gratis_japon.txt`), mismas escenas y orden. Mundo nuevo `world_akiya.js` (pueblo, interior, piso, ayuntamiento con mapa, inmobiliaria, Tokio, concesionario, casa que envejece). El usuario pidió coches mejores dos veces («parecen de plastilina») → coches v2 con carrocería loft y reflejos. Después coches toon (estilo dibujo, no plástico) y concesionario con dos peanas separadas (coche delante, casa detrás). Entregado SIN VOZ el 14/11/2026. **Entregado CON VOZ el 14/11/2026** (MP3 «Stickmans», 24 líneas sincronizadas, 0 dudosas; 69,8 s, `entregas/69_casas_gratis_CON_VOZ.mp4`; textos en `textos/publicar_69_casas_gratis.txt`) | Esperar opinión del usuario |
 | **70 · El preso que pidió cinco años más** | Referencia del usuario (@Celyxi, «He Begged to Stay in Prison for 5 More Years!»), analizada fotograma a fotograma (`referencias/ref_carcel_analisis.md`). Historia inventada (fábula): el usuario dijo «da igual que no sea real». Guion PROPIO en español (`textos/guion_70_preso_cinco_anos.txt`), misma historia y estructura. Mundo nuevo `world_carcel.js` (juzgado, galería y celda, comedor, callejón, banco, cámara acorazada, túnel en vista de corte). Bocetos enviados 14/11/2026. El usuario pidió rehacer el gateo («muy malo, realista y fluido») → figura de perfil propia (`crawl70.js`). Revisión fotograma a fotograma antes de entregar (pidió «revisa fallos, imágenes superpuestas o bugeadas»). **Entregado SIN VOZ el 14/11/2026** (72 s). El usuario vio las lágrimas del principio «descoordinadas y mal» → lágrimas dentro de la cabeza (`cry`) y manos juntas → **v2** (`entregas/70_preso_cinco_anos_SIN_VOZ_v2.mp4`; textos en `textos/publicar_70_preso_cinco_anos.txt`) Con el MP3 «Stickmans» (`LINE_STARTS` a mano: el sync se comía «hasta el váter»), contador de condena 2 → 7 y corte a la noche. **Entregado CON VOZ el 15/11/2026** (70,1 s, `entregas/70_preso_cinco_anos_CON_VOZ.mp4`) | Esperar opinión del usuario |
 | **71 · El que siempre pierde al póker** | Idea propia (del top de ideas inventadas; el usuario eligió la del póker: «¿la de póker no te mola?»). Historia inventada. Guion B de `textos/guiones_propuestas_71.txt` → guion final para ElevenLabs en `textos/guion_71_poker.txt`. Mundo nuevo `world_bar.js` (bar de barrio, mesa de póker, mesa de cenar, caja, pizarra, foto de 1995, licencia del cuñado) en `proyectos/71_poker/`. Durante el trabajo el usuario pidió: sentarlos de verdad («parece que están de pie en la silla»), arreglar las gafas («están bug») y una torre de billetes «mucho más bonita y visual» → torre 3D de fajos con faja roja que cuenta hasta 100.000 €. Revisión fotograma a fotograma; se rehicieron condición, cena, caja, hambre, brindis, gin-tonic y guiño (nada tapa caras). **Entregado SIN VOZ el 15/11/2026** (72,4 s, `entregas/71_poker_SIN_VOZ.mp4`; textos en `textos/publicar_71_poker.txt`). El usuario vio el trofeo «AL PEOR», la copa de gin-tonic y la botella «rarísimos y feos» → rehechos con torno (`LatheGeometry`) y copa 2D del brindis nueva → **v2** (`entregas/71_poker_SIN_VOZ_v2.mp4`). Con el MP3 «Stickmans» la revisión encontró más fallos (también en la v2): manos encadenadas entre vecinos, cabezas que se rozaban en la cena, Toni de espaldas tapando a Pepe, brindis con destello en la frente de Luis, cartera fuera de plano y polilla diminuta → poses seguras (brazos colgando), comensales a 1,02 m con mesa de 2,4 m, cámaras más altas, brindis con copas al costado. **Entregado CON VOZ el 15/11/2026** (72,8 s, `entregas/71_poker_CON_VOZ.mp4`) | Esperar opinión del usuario; siguiente vídeo |
-| **72 · El chiste más peligroso de Francia** (el bufón y Felipe VI, batalla de La Esclusa, 1340) | Copia en nuestro estilo del Short de referencia @Emuuexplains «The deadliest joke in French history» (analizado fotograma a fotograma: `referencias/ref_bufon_analisis.md`). Guion v3 en español, de 63–67 s (`textos/guion_72_bufon.txt`); el usuario pidió: gancho como el de la referencia, buena retención, movimiento, revisar todo lo feo (como la copa del póker) y buenos detalles en los trajes. Bocetos de rey, bufón, reparto y sala enviados el 16/11/2026. Mundo nuevo `world_corte.js` (salón del trono, banquete, sala de guerra con mapa, plaza con horca, puerto con cocas, fondo del mar) en `proyectos/72_bufon/`. Inserto de recorte de papel para los marineros. Primera revisión: planos demasiado pegados (cabeza = 0,8 m) → `frame.py`; rayas de cristal del rim, mapa quemado, llamas-cono, horizonte bajo el agua, mano-mancha → arreglados. Render SIN VOZ en curso el 17/11/2026 | Entregar SIN VOZ; luego montar con el MP3 «Stickmans» |
+| **72 · El chiste más peligroso de Francia** (el bufón y Felipe VI, batalla de La Esclusa, 1340) | Copia en nuestro estilo del Short de referencia @Emuuexplains «The deadliest joke in French history» (analizado fotograma a fotograma: `referencias/ref_bufon_analisis.md`). Guion v3 en español, de 63–67 s (`textos/guion_72_bufon.txt`); el usuario pidió: gancho como el de la referencia, buena retención, movimiento, revisar todo lo feo (como la copa del póker) y buenos detalles en los trajes. Bocetos de rey, bufón, reparto y sala enviados el 16/11/2026. Mundo nuevo `world_corte.js` (salón del trono, banquete, sala de guerra con mapa, plaza con horca, puerto con cocas, fondo del mar) en `proyectos/72_bufon/`. Inserto de recorte de papel para los marineros. Primera revisión: planos demasiado pegados (cabeza = 0,8 m) → `frame.py`; rayas de cristal del rim, mapa quemado, llamas-cono, horizonte bajo el agua, mano-mancha → arreglados. Feedback del 17/11: «el bufón es raro» → bufón v2 (gorro de 3 puntas con cascabeles); el rey sentado «superpuesto / bug» → trono rehecho y capa FG que tapa el cuerpo con los brazos del trono; «escenarios de plastilina» → materiales PBR con relieve, mapa de entorno, oclusión ambiental (GTAO). El usuario pasó el MP3 «Stickmans» (69,4 s) y pidió «hazlo todo bien»: pausas largas recortadas (sin acelerar) → 66,9 s. La revisión del render final encontró y arregló: nobles decapitados por el borde en la sala de guerra (ahora entran andando), barrido de cámara que cruzaba la ciudad y bloques negros (NaN del bloom → pase de saneado; corte seco a la flota), cabezas de nobles tapadas por las puntas del gorro (empujan/entra) y el bucle final encuadrado. **Entregado CON VOZ el 17/11/2026** (66,9 s, `entregas/72_bufon_CON_VOZ.mp4`; textos en `textos/publicar_72_bufon.txt`) | Esperar opinión del usuario; siguiente vídeo |
+| **73 · El hombre que se mandó por correo** (Reg Spiers, Londres → Perth, 1964) | Idea propia del banco (#50), elegida por el usuario el 18-11-2026 tras varias rondas de ideas (gusto: imagen imposible que se entiende en 2 s, plan que escala, nada rebuscado; ver «Gusto del usuario» en `banco_ideas.md`). Guion v1 de 195 palabras (≈ 65 s) en `textos/guion_73_caja.txt`, con 3 etiquetas ligeras y bucle final («Y todo empezó el día en que…» → «Este hombre se metió en una caja…») El usuario pasó el MP3 (18-11) y pidió vídeo entretenido, buenos gráficos 3D y gancho visual potente; mundo nuevo `world_caja.js` (avión en corte sobre nubes con la caja en la bodega, Londres con niebla, taller, almacén Londres/Perth, pista de Bombay, salón del cumpleaños). Pidió la caja y el escenario «más bonitos» y que Reg no estuviera superpuesto → caja con herrajes, etiquetas y tablones bajos en capa FG, Reg sentado dentro con sombra y linterna. Revisión: buzón que tapaba a Reg, «fantasmas» por detrás de la caja, cara triste de verdad al llorar (lágrimas nuevas) y negro total con solo los ojos (pedido por el usuario). **Entregado CON VOZ el 18-11-2026** (68,2 s, `entregas/73_caja_CON_VOZ.mp4`; la 1.ª versión cortaba «Este hombre…» al quitar un silencio que no lo era → voz entera y escena 1 re-renderizada) | Esperar opinión; descripciones y portada si las pide |
+| **77 · Las tres reglas secretas de los casinos** (relojes, ventanas, laberinto, pérdida disfrazada de ganancia) | Guion propio con datos comprobados (`textos/guion_77_casino_PROPUESTA.txt`), voz clonada «alegre», decorados de Blender (sala, despacho, cristal, laberinto, laboratorio). Correcciones del usuario: pantalones de la científica, paso de frente (no tijeras), parpadeo por caras coplanarias (+ MSAA), director detrás de la mesa; en revisión propia: taburetes en el pasillo y cámara que atravesaba al jugador. **Entregado CON VOZ el 24-11-2026** (64,7 s). Solo YouTube (sin TikTok). Portada 3D (`proyectos/77_casino/cover77.js`) y textos (`textos/publicar_77_casino.txt`) entregados | Esperar opinión |
 | **65 · ¿Y si tu compañero de piso fuera un asesino?** (ficción, estilo 2D original `engine/`) | Vídeo CON VOZ entregado el 13-11-2026 (75 s; `entregas/65_companero_CON_VOZ.mp4`). Idea del usuario; él cambió el router por «Dani te quita el móvil». Proyecto en `proyectos/65_companero/` (escenas en `scenes_p.js` + `scenes_s.js`); textos en `textos/publicar_65_companero.txt` | Hecho (falta que lo publique). Posible serie: «Cómo salir de un piso con un asesino» |
 | **62 · Las vacas cebra** (Japón, 2019; Ig Nobel 2025) | Vídeo CON VOZ entregado el 12-11-2026 (73,5 s; `entregas/62_vacas_cebra_CON_VOZ.mp4`); 2.ª versión: boca del vecino sincronizada con la voz, voz del vecino «grave y rasposa» (`char_voice.py`), brazos en la valla, palo de barbería arreglado, fondo con casita detrás del vecino: granja japonesa 3D (`world_kenji.js`), vacas 2D (`cow2d.js`), IK en brazos, transiciones lentas y suaves, cámara siempre en movimiento, subtítulos nítidos en las transiciones. Proyecto en `proyectos/62_vacas/`; guion y textos en `textos/` | Hecho (falta solo que el usuario lo publique) |
 | **61 · Isla de los Faisanes** (España/Francia, cambia de país cada 6 meses) | **Guion ya escrito y con datos comprobados, con 4 etiquetas v3: `textos/guion_61_faisanes.txt`. Se espera el MP3.** Bocetos aprobados: mundo `world_bidasoa.js` (río, isla, monumento de 1659 «Paz de los Pirineos», casas vascas, banderas, puente) y personajes oficial español (`outfit:'navy'`, `hat:'peaked'`) y marinero francés (`outfit:'marin'`, `hat:'bachi'`). Bocetos en `proyectos/61_faisanes_bocetos/` | Escribir el guion con la fórmula viral (comprobar datos: tratado de Bayona de 1856; España del 1 de febrero al 31 de julio y Francia del 1 de agosto al 31 de enero; traspaso entre las armadas; Paz de los Pirineos de 1659 firmada allí; deshabitada y no visitable). Dárselo, esperar el «sí», hacer el vídeo **sin voz con transiciones de cámara** |
@@ -157,3 +165,110 @@ Numeración de entregas:
 - Suscriptores: 90 (04-11) → 676 (17-11). Ganados 25-10→14-11: 492; perdidos: 80. Conversión ≈0,22 % (suscriptores por visualización).
 - Metricool no da todavía vídeo a vídeo (visualizaciones/retención salen vacías), ni fuentes de tráfico ni demografía; la lista de vídeos solo llega al 04-11.
 - Mejor hora (Europe/Madrid): martes–viernes a las 16:00 (pico miércoles y jueves); 2.ª franja 10:00; sábado y domingo rinden la mitad.
+
+## Decisión del usuario (19-11-2026): todo el 3D con Blender
+A partir del próximo vídeo, **todo el 3D se hace con Blender** (no con three.js).
+- En este entorno no hay Blender instalado. download.blender.org está bloqueado (403), pero pip ofrece **`bpy` 5.3.0** (Blender como módulo de Python 3.13): `pip install bpy`.
+- No hay GPU (4 núcleos): EEVEE puede no funcionar sin pantalla, y Cycles por CPU es lento.
+- **Instalado el 21-11-2026:** `pip install --no-cache-dir bpy` (Blender 5.3.0, unos 1,5 GB de disco; en un contenedor nuevo hay que reinstalarlo).
+- **Prueba de render (1080×1920):** Cycles por CPU tarda 32 s en una escena mínima (32 muestras + eliminador de ruido). EEVEE y Workbench no arrancan sin GPU.
+- Para liberar disco se borraron los PNG de los fotogramas de 62, 68, 70 y 71 (con permiso del usuario). El código sigue en `proyectos/` y los MP4 siguen en entregas. Antes del primer vídeo hay que medir cuánto tarda un fotograma 1080×1920 y avisar al usuario del tiempo total de render.
+- Los personajes 2D, los subtítulos y los efectos se pueden seguir componiendo encima (render de Blender a PNG + capa SVG), o pasar a planos dentro de Blender. Decidirlo con una prueba.
+
+## Errores del 73 que no se pueden repetir (el usuario lo pidió: «aprende de tus errores»)
+1. **Audio:** no recortar el principio del MP3 sin medir que es silencio. Se cortó «Este hombre…».
+2. **Sincronía:** no forzar tiempos de una sincronización vieja. Comprobar las líneas contra las pausas reales y, antes de enviar, mirar en el MP4 FINAL que cada subtítulo sale con su frase.
+3. **Renders:** comprobar el disco (`df -h /tmp`) antes de lanzar. Vigilar que el render avanza de verdad y no decir «va bien» sin mirarlo. Usar un bucle con reintento si se cae.
+4. **Imagen:** revisar caras y efectos antes que el usuario (lágrimas raras, el chico visible tras los ojos «a oscuras»).
+5. **Idioma:** contestar SIEMPRE en español.
+6. **Tokens:** no gastar en pruebas inútiles; avisar del tiempo real y no prometer horas que no se pueden cumplir.
+
+## Cómo se usa Blender (decisión del usuario, 21-11-2026)
+**Blender se usa para hacer los ESCENARIOS 3D.** Los personajes 2D, subtítulos y efectos siguen como hasta ahora, sobre el render rápido en three.js.
+- Flujo: modelar el decorado en Blender con `bpy` (script `.py` por vídeo) → exportar a **glTF/GLB** (`bpy.ops.export_scene.gltf`, probado: funciona) → cargarlo en el mundo de three.js (`GLTFLoader`) en lugar de construirlo con código.
+- Así el decorado gana calidad (modelado, materiales, luz horneada si hace falta) y el render sigue en unas 3 h por vídeo. Cycles por CPU (32 s por fotograma mínimo) solo para fotogramas sueltos (portadas, planos fijos).
+- Disco liberado el 21-11-2026: 23 GB libres tras borrar los fotogramas de 62, 68, 70, 71, 72 y 73.
+
+## Reglas obligatorias tras el 75 (23-11-2026)
+El usuario listó fallos «básicos» del 75 (no hay que rehacerlo; aplicar desde el 76): palmera en mitad del camino (todo tiene que ser lógico, nada en zonas de paso), personajes que pasan «por encima» de objetos (profundidad), agua/figuras que parpadean (z-fighting), andar muy malo, cortes de plano sin movimiento de cámara (cámara nunca quieta > 1–2 s), expresiones faciales que cambien con la historia, fondos vacíos en algunos planos y detalle desigual, escenarios «cutres» (diseñarlos mucho mejor). Detalle y lista de comprobación en `.claude/skills/archivoraro/references/reglas_75.md` (enlazado desde SKILL.md).
+
+## Mejora extrema de cámara, animación y calidad (28-11-2026, aplica desde el 79)
+El usuario pidió: cámara dinámica SIEMPRE (prioridad absoluta, nada quieto ≥ 1,5 s), animación de personajes viva (andar completo, brazos, cabeza, ojos, labial), PROHIBIDO recortar personajes, mejor luz/color y fluidez. Convertido en herramientas y reglas: `.claude/skills/archivoraro/references/camara_animacion.md` (análisis del 78: 16,8 s de cámara quieta y recortes en casi todas las escenas), `engine_3d/followcam.js` (cámara calculada desde las posiciones de los personajes), `engine_3d/check_cam.js`+`.py` (auditoría sin renderizar), `engine_3d/pj99/pjt.js` (animación ampliada) y `pj99/life.js` (parpadeo, mirada, labial, gestos). `new_3d.sh` los copia a cada proyecto. El 78 NO se rehizo con esto por orden del usuario («esto es para los siguientes vídeos»).
+
+## 29-11-2026 · A LA PRIMERA
+El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo que quiero es que lo hagas a la primera en cada vídeo». Desde el 80 es obligatorio `.claude/skills/archivoraro/references/primera_vez.md`: método v2 (`scripts/new_v2.sh`), auditor `node auditar.js` con 0 BLOQUEA y revisión a ojo escrita antes de enseñar nada.
+- **79 · Vacas con gafas VR**: ENTREGADO CON VOZ el 30-11-2026 (69,7 s; voz de ElevenLabs con pausas recortadas, música nueva acústica más suave y baja, efectos). Portada y textos en `textos/publicar_79_vacas.txt`. Listo para publicar.
+
+- **80 · El cañón curvo** (copia en nuestro estilo de la referencia del fusil doblado con espejo; fábula, no hecho real):
+  - Bocetos v4 de los 21 planos (04-12-2026, `proyectos/80_canon_curvo/bocetos_80_v4.jpg`): caras A2, fusil gordo, ladrillo/adoquín/tierra/yeso con relieve.
+  - Animación del disparo aprobada a medias («mejorable»): `video/anim/disparo.mp4` (actuación con pista `act`, cañón doblado en HORIZONTAL rodeando la esquina, cámara alta, sombra en L). También `palo.mp4` e `impacto.mp4` re-renderizados con todo lo nuevo.
+  - Preferencias del 04-12: caras A2 (ojos grandes con pupila SOLO negra, sin lengua, dientes finos); fusil gordo y oscuro (no de juguete); el cañón nunca apunta al suelo; cabeza casi quieta, la actuación va en el cuerpo; nada de texturas planas.
+  - Caras copiadas de la referencia: ojos y contorno a mano alzada con temblor, cabeza blanca, enfado en «> <» y bigote plano. Ver `lessons.md`.
+  - También: fusil cel con espejo, ametralladora nueva (`mg3d.js`), casco con dos agujeros, ametrallador sentado tras los sacos y manguera doblada.
+  - Estándar de producción obligatorio en `references/estandar.md`.
+  - Guion v3 (04-12-2026): traducción FIEL de la voz de la referencia, pedida por el usuario (la v2 propia queda descartada).
+  - MP3 del usuario recibido (`video/voz80.mp3`, 83,2 s). `sc80.js` tiene 34 planos cortados en las pausas de la voz, copiados plano a plano de la referencia tras su queja («cada movimiento y escena igual»). Auditor a 0 BLOQUEA, sonido en `audio.py` y render en la nube (su app de Windows no tiene Remote Control). Si quiere renderizar en su PC: `video/RENDER_LOCAL.md` y `render_con_voz.bat`.
+
+## Diciembre de 2026 · 82 (cabezas de cartón) y COMPROBADOR · cómo seguir EXACTAMENTE igual
+**Lo que pidió el usuario (dic-2026) y no se puede olvidar:**
+- **Todo se guarda en GitHub a medida que se hace** (rama `claude/archivoraro-skill`, commit + push tras cada paso): va a cambiar de cuenta y quiere seguir trabajando EXACTAMENTE igual.
+- **Siempre en español**, también los mensajes cortos de estado. Nunca inglés.
+- **No cambiar planos ni cámara que ya vio sin preguntar** (en el 82 le cambié la cámara y se enfadó mucho). Se pregunta con foto antes/después.
+- **COMPROBADOR antes de cada entrega** (`SKILL.md` 4b): con un ERROR no se entrega. Lo pidió: «haz el comprobador con todo lo necesario… errores de cosas superpuestas o bugs, errores de lógica, luces».
+- **Tres archivos en cada entrega**: `_VER.mp4` (ligero, verlo en el móvil), `_SUBIR.mp4` (1080×1920 a ≈35 MB, para subir; el de 75 MB no se le abría ni para subirlo) y el completo.
+- Fallos «lógicos» que él ve enseguida y yo no veía: objeto que vuela sin mano que lo sujete, varilla que entra por otro agujero, personajes que flotan o que parecen estar de pie encima de otro. Ahora los detecta el comprobador si el dibujo lleva las marcas (`data-hand`, `data-held`+`data-anchor`, `data-rod`, `data-hole`, `window.__SCENE/__THREE`).
+
+**Estado del 82 · Cabezas de cartón (francotirador y titiritero, 1.ª Guerra Mundial):**
+- **ENTREGADO el 08-12-2026** con los fallos de lógica arreglados (mano del sargento visible al sujetar la cabeza, varilla por la nuca con la línea recta al francotirador, cajas apiladas hasta los pies, sargento que anda y sube a su caja, el de gafas ya no queda debajo del soldado).
+  - Archivos: `proyectos/82_cabezas_carton/video/82_cabezas_carton_CON_VOZ.mp4` (completo), `_CON_VOZ_VER.mp4` (ligero) y `82_cabezas_carton_SUBIR.mp4` (34 MB); 70,4 s.
+  - Informe del comprobador: `video/checks/informe82.txt`.
+  - Auditorías: `checks/audit82_aprobada.json` (la versión con la cámara que vio) y `checks/audit82_v2.json` (esta).
+- El comprobador aún marca fallos pequeños que ya estaban en lo que vio. Le pregunté y no los pidió:
+  - caras tapadas a 7–10 s y 27–29 s;
+  - fallos de 1 fotograma a 15,7, 66,3, 67,7 y 68,2 s;
+  - mano tapada un instante a 25,7 y 52,4 s.
+- Pendiente: si da el 82 por bueno, guardar `checks/audit82_v2.json` como `audit82_aprobada.json`.
+- **Para volver a renderizar o tocar el 82 en una cuenta nueva:** `bash archivoraro_archivo/proyectos/82_cabezas_carton/video/preparar_3d.sh <scratchpad>/3d`.
+  - Instala three 0.170, copia los archivos y regenera `glb82.js` desde `blender/trinchera82.glb`; da el mismo fotograma bit a bit.
+  - Render: `FR82=<frames> FORCE=1 TMPDIR=/dev/shm/tmp node render82.js full 4 <w> [f0 f1]` (4 procesos, w = 0..3).
+  - Montaje con `audio82.wav` (ffmpeg, crf 18).
+  - Los fotogramas 451 y 1892 salen rotos por el propio cálculo de cámara: se copian del anterior (`cp f_00450.jpg f_00451.jpg; cp f_01891.jpg f_01892.jpg`).
+  - Los fotogramas NO van en `/dev/shm` (se borra al reiniciar): van al scratchpad.
+
+## RESULTADOS (09-12-2026) — LA FÓRMULA QUE FUNCIONA
+- 80 · Fusil doblado: 300.000 visitas en 4 días.
+- 82 · Las cabezas de cartón («el titiritero»): 420.000 visitas en 14 horas. El mejor vídeo del canal hasta ahora.
+- Fórmula común: un soldado hace algo absurdo → se ríen de él (burla con chiste, mote) → punto de vista del enemigo → «Verás:» + explicación con comparación de casa → el truco funciona y el que se burlaba remata. Gancho en plena acción, sin fecha ni país. Trinchera/guerra, ESTILO 3D con soldados pjT.
+- Seguir con esta serie: siguiente idea de soldados con el patrón «latas» (artilugio casero visible + engaño lógico + final grande). Ver textos/ideas_2026-12-08_soldados_absurdos.txt (tanda 8).
+
+## NICHO DEL CANAL (decisión del usuario, 09-12-2026)
+- A partir de ahora el canal es de GUERRAS y cosas de ese estilo (soldados, trincheras, espías, prisioneros, batallas, trucos militares).
+- Todas las ideas nuevas deben ser de este nicho y seguir la fórmula del 80/82 (absurdo → burla → enemigo → «Verás:» → funciona).
+- Se pueden inventar historias (el usuario lo permite), mejor si están inspiradas en hechos o leyendas reales.
+
+## 83 · El tanque con cadenas (Sherman Crab) · ABANDONADO por el usuario el 10-12-2026 (ver lessons.md «83 · ABANDONADO»)
+- Proyecto: `proyectos/83_tanque_cadenas/` (PLAN.md, three/, render/ con kit para el PC del usuario, bocetos/video_v8/).
+- El usuario renderizó en su PC la versión SIN VOZ a 60 fps (91,6 s, tiempos provisionales). Comprobador: solo «sin sonido» (normal, falta el MP3).
+- **Lo que vio mal: todo son cortes.** Hay que rehacer la cámara como en el 82: una cámara global que viaja de plano a plano, máximo 2 cortes (entrar y salir de la calle del ciego, P16). El usuario iba a decir más fallos antes de tocar nada: esperar su lista.
+- Arreglado ya: P20 manos arriba visibles (brazos en V delante de la cabeza).
+- Falta: MP3 del guion v5 → sync, render, sonido, comprobador, entrega (_VER, _SUBIR y completo).
+
+### 83 · v9 (09-12-2026, tras las críticas del usuario al render del PC)
+- `three/video83v9.py` sustituye a `video83.py` para el montaje: UNA cámara que viaja entre planos (vuelos de 1 s con arco y barrido `blur`), solo 2 cortes (entrar y salir de la calle del ciego), 66 s, andar `walk2` con pies clavados, capa `busy` (gesto nuevo cada ~1 s y cara alternativa cada 1,7 s), gancho y escena del cuello del clip83.
+- Guion: ahora **v7** (`textos/guion_83_tanque_cadenas_v7.txt`, 21 frases, ~69 s: burla «¡El tanque con fregona!», «Verás:» antes del ciego, remate del sargento pisando detrás). Antes v6 (`textos/guion_83_tanque_cadenas_v6.txt`): el v5 daba 93 s. **La voz hay que hacerla con el v6.**
+- `render/render83.js` aplica en el PC el polvo (`dust`) y el barrido (`blur`) de cada fotograma.
+- Comprobaciones: `quieto83.py` = 0 tramos quietos. Siguiente: render en el PC con `frames60.json` (v9) → voz v6 → resincronizar tiempos de `video83v9.py` (dur de cada segmento) → sonido → COMPROBADOR → 3 archivos.
+
+## Forma de trabajar (decisión del usuario, 10-12-2026)
+- Orden: guion → fotos → **clip de prueba de 8–10 s en movimiento con subtítulos** para aprobar el movimiento → vídeo entero sin voz (tiempos provisionales) → MP3 → reajuste y segundo render.
+- Render: en su PC (GPU) o en la nube, según diga él cada vez; si no lo dice, preguntar.
+- Historias inventadas permitidas (no hace falta comprobar datos en la web).
+
+## Limpieza (10-12-2026, permiso del usuario)
+- Todo lo anterior al 80 (vídeos ≤79 y pruebas viejas, 107 carpetas) está en `archivoraro_archivo/antiguo/proyectos/`; el motor viejo, SUCESOS, ejemplos y referencias viejas de la skill, en `archivoraro_archivo/antiguo/skill/`. Las rutas `proyectos/7x_…` que salgan más arriba ahora están en `antiguo/proyectos/`.
+- En `proyectos/` quedan solo: 80, 82 (PLANTILLA), 83 (abandonado, ejemplo de lo que no hay que hacer), 83b, y lo que usan: pirata_boceto, ref9_caras, caras_nuevas, logo, queso_escena, idea_tanque_cadenas.
+
+## Sesiones (10-12-2026)
+- Una sesión por vídeo. Todo se guarda en GitHub en el momento (la sesión nueva solo sabe lo escrito). Sesión larga (≈400k tokens) → guardar estado y proponer sesión nueva. Detalle en `CLAUDE.md` «Sesiones y memoria».
+- En el primer mensaje de cada sesión nueva hay que recordarle que active el autocompact (está en `CLAUDE.md`).
+- Estado al cerrar esta sesión: no hay vídeo en curso. 83 abandonado. Siguiente paso: ideas nuevas del nicho de guerras con la fórmula 80/82 y el 82 como plantilla, pasando `quejas_usuario.md` en cada etapa.

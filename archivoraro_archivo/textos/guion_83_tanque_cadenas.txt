@@ -1,0 +1,135 @@
+83 · EL TANQUE CON CADENAS — guion v5 «perfecto» (09-12-2026), estilo del 80.
+Mejoras sobre la v4: (1) el sargento ya no dice «te cargas el tanque» (no tenía lógica con colgar cadenas) → «le estás colgando cadenas»; (2) el bombardeo obliga a cruzar:
+quedarse quieto es peor; (3) el enemigo «espera oír una pisada» y se paga al final con el tanque en su trinchera; (4) el BUM llega antes del «Verás» (retención);
+(5) remate con callback del soldado de la bayoneta (la prueba del peligro se paga); (6) las 43 cadenas se pagan en «43 bastones». ≈ 215 palabras ≈ 60–65 s.
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque. Inventado: sargento, diálogos. Sin cifras no comprobadas.
+
+PARA ELEVENLABS (v5):
+Le colgó cuarenta y tres cadenas a un tanque… y las puso a girar.
+[angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas ahí delante, y tú le estás colgando cadenas al único tanque que nos queda!»
+Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».
+El sargento le cuenta que todos los que se metieron en ese campo no volvieron a salir.
+Y lo único que le contesta es: «Yo no voy a pisar ninguna».
+Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y quedarse quieto es peor que cruzar.
+Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.
+Y al otro lado, el enemigo está teniendo el día más fácil de su guerra.
+Solo tiene que esperar a que alguien pise una mina.
+Así que el sargento manda a un soldado a pinchar el suelo con una bayoneta… y vuelve con las manos temblando: tres minas, en un solo metro.
+Entonces el de las cadenas arranca el motor, y se mete en el campo.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Verás: una mina solo explota si alguien la pisa.
+Imagina a un ciego que va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+Así que el tanque cruza el campo entero, y detrás queda un camino limpio.
+Y el enemigo, que solo esperaba oír una pisada… se encuentra el tanque encima de su trinchera.
+[deadpan] Así que levanta las manos… y nadie ha pisado una sola mina.
+
+---------------------------------------------------------------- v4 (superada) ----------------------------------------------------------------
+83 · EL TANQUE CON CADENAS — guion v4 (09-12-2026): MISMO ESTILO Y ESTRUCTURA QUE EL 80 (cañón curvo), que es el «guion de siempre» del usuario.
+Gancho = acto en pasado, sin «este soldado», frases cortas con «Así que», «Pero entonces», sargento que lo agarra del cuello, «Pero él ni levanta la vista»,
+la prueba del peligro (soldado que tantea y vuelve), «Y al otro lado, el enemigo está teniendo el día más fácil», «Verás:» + comparación, remate [deadpan] con «Así que».
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque. Inventado: sargento, diálogos. NO se dicen cifras no comprobadas (velocidad, nº de minas).
+
+PARA ELEVENLABS (v4):
+Le colgó cuarenta y tres cadenas a un tanque… y las puso a girar.
+[angry] Su sargento lo agarra del cuello y le suelta: «¡Hay un campo de minas delante de esa colina, y tú te estás cargando el único tanque que nos queda!»
+Pero él ni levanta la vista. Solo aprieta un tornillo… y dice: «Llévame a ese campo».
+El sargento le cuenta que todos los que se metieron en ese campo no volvieron a salir.
+Y lo único que le contesta es: «Yo no voy a pisar ninguna».
+Pero entonces el enemigo empieza a bombardear la colina donde se esconden, y ya no hay otro camino.
+Así que el sargento lleva a todo el pelotón arrastrándose hasta el borde del campo.
+Y al otro lado, el enemigo está teniendo el día más fácil de su guerra.
+Solo tiene que esperar a que alguien pise una mina.
+Así que el sargento manda a un soldado a tantear el suelo con una bayoneta… y vuelve con las manos temblando: tres minas, en un solo metro.
+Entonces el de las cadenas arranca el motor, y se mete en el campo, con las cadenas restallando.
+Verás: una mina solo explota si alguien la pisa.
+Un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+Así que las minas van reventando delante del tanque, una tras otra… y detrás queda un camino limpio.
+[deadpan] Así que el pelotón cruza el campo de pie… y el tanque llega a las trincheras enemigas antes que el café del sargento.
+
+---------------------------------------------------------------- v3 (descartada: no seguía el estilo del 80) ----------------------------------------------------------------
+83 · EL DOMADOR (tanque con cadenas) — guion v3 (09-12-2026)
+El usuario exige el formato de SIEMPRE: «Este soldado ...» + acto absurdo + peligro, sargento que se lo arranca, «Pero él ni levanta la vista», «Y se pone más raro»,
+mote de la trinchera, burla con chiste, enemigo, bum, «Verás:» y remate deadpan del sargento. Protagonista = SOLDADO (no ingeniero).
+Datos reales: Sherman Crab, 43 cadenas, motor del tanque, cuchillas para alambre (ver v1). Inventado: soldado, sargento, diálogos, mote.
+
+PARA ELEVENLABS (v3):
+Este soldado se pasó la noche colgándole cadenas a un tanque, con un campo de minas delante de su trinchera.
+[angry] Su sargento se las arranca de las manos: «¿Nos están matando de uno en uno en ese campo… y tú jugando con cadenas?»
+Pero él ni levanta la vista. Solo dice: «Las minas quieren un pie. Pues les vamos a dar cadenas».
+Y se pone más raro. Le monta un rodillo delante del tanque… le cuelga cuarenta y tres cadenas… y le clava unas cuchillas para cortar alambre.
+Desde ese día, la trinchera entera le llama «el domador».
+«Oye, domador, ¿y si la mina muerde?»
+Mientras, al otro lado, el enemigo duerme tranquilo: ha llenado el campo de minas y sabe que por ahí no pasa nadie.
+Así que el domador arranca el motor, y el rodillo empieza a girar, con las cadenas restallando como látigos.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Y los que se reían ya no se ríen.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es igual, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El tanque cruza el campo entero… y detrás, los mismos soldados caminan de pie.
+[deadpan] El sargento le pide las llaves del tanque… y le pregunta si tiene más cadenas.
+
+---------------------------------------------------------------- v2 (descartada: protagonista ingeniero, no seguía el formato) ----------------------------------------------------------------
+83 · EL DOMADOR (tanque con cadenas) — guion v2 (09-12-2026)
+Rehecho: el usuario dijo que la v1 no era buena ni lo de la escoba. Cambios: problema desesperado y humano al principio (soldados arrastrándose
+con bayonetas), protagonista = el ingeniero, burla con el comandante, mote «el domador» (cadenas como látigos), remate con contraste
+«ellos toda la noche / el tanque lo cruza» y final con chiste del comandante.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+Datos reales (ver v1 abajo): Sherman Crab, 43 cadenas, motor del tanque, cuchillas para alambre. Inventado: ingeniero, diálogos, mote.
+
+PARA ELEVENLABS (v2):
+Este ingeniero ve a sus compañeros arrastrándose toda la noche por un campo de minas, buscándolas con la punta de una bayoneta… y decide atarle cadenas a un tanque.
+[angry] El comandante se lo arranca de las manos: «¿Cadenas? Si una mina revienta ahí abajo, nos quedamos sin tanque y sin ingeniero».
+Pero él ni levanta la vista. Solo dice: «No va a reventar debajo. Va a reventar delante».
+Y se pone más raro. Cuelga cuarenta y tres cadenas de un rodillo… le clava unas cuchillas para cortar alambre… y lo conecta al motor del tanque.
+Desde ese día, la tropa le llama «el domador».
+«Oye, domador, ¿y si la mina muerde?»
+Mientras, al otro lado, el enemigo duerme tranquilo: sabe que cada mina de ese campo cuesta horas… y hombres.
+Así que el domador arranca el motor, y el rodillo empieza a girar, con las cadenas restallando como látigos.
+¡Bum! La primera mina explota… delante del tanque. Y otra. Y otra.
+Los soldados dejan de reírse.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es igual, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El tanque cruza el campo entero, corta el alambre del final… y detrás, los mismos soldados caminan de pie.
+[deadpan] El comandante se quita el casco: «Domador… ¿tienes más cadenas?»
+
+---------------------------------------------------------------- v1 (descartada) ----------------------------------------------------------------
+83 · EL CANGREJO (tanque con cadenas) — guion v1 (09-12-2026)
+Fórmula del 80/82: acto absurdo + peligro, burla con chiste, frase misteriosa, «y se pone más raro» con detalles que se pagan al final,
+mote, punto de vista del enemigo, «Verás:» + comparación de casa (el bastón del ciego), remate. ≈ 225 palabras ≈ 60–70 s.
+Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
+
+DATOS COMPROBADOS EN LA WEB (IWM, Wikipedia «Crab flail tank / Hobart's Funnies», dday-overlord.com):
+- Sherman Crab: Sherman con un rodillo giratorio cubierto de cadenas movido por el motor del tanque.
+- El rotor llevaba 43 cadenas (flails), giraba a 142 rpm, y llevaba cuchillas para cortar alambre de espino.
+- Despejaba un camino del ancho del tanque haciendo explotar las minas con las cadenas; además llevaba un cañón de 75 mm.
+- Producido a petición del general Percy Hobart (79.ª División Acorazada); «Hobart's Funnies». Idea original: el sudafricano A. S. du Toit (Matilda Scorpion).
+- Los americanos rechazaron casi todos los «Funnies» (solo aceptaron el DD, el tanque anfibio); se critica que en Omaha habrían salvado vidas (juicio de historiadores, no hecho cerrado).
+INVENTADO (licencia narrativa, como en el 82): el diálogo, la burla, el chiste del cangrejo que pesca, el enemigo durmiendo tranquilo. «Cangrejo» es el nombre real del tanque.
+NO está comprobado y NO se dice: velocidad al barrer, número de minas, ancho exacto del camino.
+
+PARA ELEVENLABS (v1):
+Este general le monta a un tanque una rueda de cadenas, y lo manda a un campo de minas mientras sus soldados se ríen.
+[angry] Un oficial se le planta delante: «¿Vamos a la guerra con una escoba?»
+Pero el general ni se inmuta. Solo dice: «Una mina no sabe si la pisa un hombre… o una cadena».
+Y se pone más raro. Le cuelga cuarenta y tres cadenas al rodillo… le clava unas cuchillas para cortar alambre… y lo conecta al motor, para que gire a toda velocidad.
+Desde ese día, los soldados llaman al tanque «el cangrejo».
+«Oye, general, ¿el cangrejo también pesca?»
+Mientras, al otro lado, el enemigo duerme tranquilo: ha llenado el campo de minas y está seguro de que por ahí no pasa nadie.
+Así que el cangrejo arranca y baja al campo, con las cadenas girando.
+¡Bum! La primera mina explota… delante del tanque. Y detrás, otra. Y otra.
+Los soldados dejan de reírse.
+Verás: un ciego va dando golpecitos con el bastón para encontrar lo que hay delante, antes de pisarlo.
+Pues esto es lo mismo, pero con cuarenta y tres bastones a la vez… y lo que encuentran explota.
+El cangrejo sale al otro lado entero, y detrás queda un camino limpio.
+[deadpan] Y los soldados que se reían… ahora van pegados a su cangrejo.
+
+(Sin [whispers]. La cuchilla para el alambre se paga si en el remate el cangrejo corta también la valla. Las 43 cadenas se pagan en el «Verás».)
+
+RESUMEN (5 líneas):
+1. Gancho: tanque con una rueda de cadenas girando; el general lo manda al campo de minas y los soldados se ríen.
+2. Burla: el oficial dice que es una escoba; frase misteriosa del general; mote «el cangrejo».
+3. Detalles que se pagan: 43 cadenas, cuchillas para alambre, motor.
+4. Punto de vista del enemigo, tranquilo; el tanque baja y las minas explotan delante; los soldados dejan de reírse.
+5. «Verás» con el bastón del ciego (43 bastones) y remate: camino limpio, los que se reían van pegados al tanque.
