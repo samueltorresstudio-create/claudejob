@@ -444,7 +444,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - **Alambrada entre cámara y personajes** (x = -10 en el 83): la cámara va del mismo lado que ellos.
 
 ## 83 · «¿Por qué las manos tienen dedos?» (10-12-2026)
-- En el estilo de soldados pjT las manos son **bolas de tinta SIN DEDOS** (estilo3d.md). NUNCA `hand: "open"` (dibuja dedos, y con `hs` grande se notan muchísimo). Usa siempre `"fist"`; `video83v9.py` lo fuerza al final de `frame()`.
+- En el estilo de soldados pjT las manos son **bolas de tinta SIN DEDOS** y de tamaño normal (`hs` máximo 1,2: a 1,7 el usuario las vio grandes) (estilo3d.md). NUNCA `hand: "open"` (dibuja dedos, y con `hs` grande se notan muchísimo). Usa siempre `"fist"`; `video83v9.py` lo fuerza al final de `frame()`.
 
 ## 83 · «Andaban fatal, parecían robots» (10-12-2026)
 - Causas: (1) el andar viejo `walkF` arrastraba los pies (patinaban/flotaban); (2) el dibujo es PLANO: si el personaje anda hacia la cámara y el paso se dibuja hacia los lados, las piernas se cruzan en X.

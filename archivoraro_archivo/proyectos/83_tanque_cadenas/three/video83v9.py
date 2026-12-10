@@ -273,6 +273,7 @@ def frame(T, fps):
     for c in fr["chars"]:   # ESTILO: manos = bolas de tinta SIN DEDOS (nunca "open")
         for v in (c.get("pose") or {}).values():
             if isinstance(v, dict) and v.get("hand") == "open": v["hand"] = "fist"
+            if isinstance(v, dict) and v.get("hs", 1) > 1.2: v["hs"] = 1.2   # manos no demasiado grandes (usuario, 10-12)
     if s.get("boom"): fr["boom"] = s["boom"]
     if s.get("calle"): fr["calle"] = 1
     return fr
