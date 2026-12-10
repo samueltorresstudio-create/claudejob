@@ -450,3 +450,12 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Causas: (1) el andar viejo `walkF` arrastraba los pies (patinaban/flotaban); (2) el dibujo es PLANO: si el personaje anda hacia la cámara y el paso se dibuja hacia los lados, las piernas se cruzan en X.
 - Arreglo (video83v9.py): `walk2` (pie de apoyo clavado al suelo, el paso depende de los metros andados, cabeceo, peso de un pie a otro, brazos al contrario) + al final de `frame()` el paso se multiplica por el ángulo entre la dirección de marcha (`wdir`) y la cámara: de lado → zancadas; de frente → pasos en el sitio levantando los pies con las rodillas abiertas; y siempre hacia donde avanza (nunca hacia atrás).
 - Comprobar SIEMPRE el andar con una tira de 8–16 fotogramas seguidos antes de entregar.
+
+## 83 · ABANDONADO por el usuario: «una completa basura» (10-12-2026) — NO REPETIR NADA DE ESTO
+1. **Gancho**: un tanque feo moviéndose no engancha. El gancho tiene que enseñar AL PROTAGONISTA HACIENDO LO ABSURDO (aquí: alguien colgando las cadenas). Primer segundo = personaje + acción rara, nunca un objeto solo.
+2. **Subtítulos**: SIEMPRE, también en los renders de prueba sin voz (con tiempos provisionales). Un render sin subtítulos se ve roto.
+3. **Movimientos robóticos y repetitivos**: los gestos en bucle (busy cada ~1 s con la misma lista) y los vaivenes con senos se notan enseguida. Cada gesto tiene que tener un MOTIVO en la frase (acting dirigido plano a plano), con anticipación, exceso y asentamiento; nada de bucles automáticos.
+4. **Escenas básicas sin detalles**: campo vacío y hierba no bastan. Cada plano necesita algo que llame la atención (objetos, humo, gente al fondo, atrezo de época, primer término).
+5. **Poco protagonismo de los personajes**: el titiritero (82) era casi todo CARAS en primer plano. El tanque y el campo tienen que ser fondo; los personajes, siempre grandes y reaccionando.
+6. **Malas transiciones**: los vuelos de cámara entre sitios lejanos (con objetos que saltan de posición) quedan peor que un corte. Mejor transiciones cortas y motivadas (barrido a un personaje, objeto que tapa, seguir una acción) dentro del mismo sitio.
+7. Lección general: no enseñar NADA hasta que yo mismo lo haya visto EN MOVIMIENTO y compararlo con el 82 lado a lado. Hojas de fotogramas sueltos no detectan lo robótico ni lo aburrido.

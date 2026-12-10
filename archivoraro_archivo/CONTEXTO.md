@@ -246,7 +246,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Todas las ideas nuevas deben ser de este nicho y seguir la fórmula del 80/82 (absurdo → burla → enemigo → «Verás:» → funciona).
 - Se pueden inventar historias (el usuario lo permite), mejor si están inspiradas en hechos o leyendas reales.
 
-## 83 · El tanque con cadenas (Sherman Crab) · estado (09-12-2026)
+## 83 · El tanque con cadenas (Sherman Crab) · ABANDONADO por el usuario el 10-12-2026 (ver lessons.md «83 · ABANDONADO»)
 - Proyecto: `proyectos/83_tanque_cadenas/` (PLAN.md, three/, render/ con kit para el PC del usuario, bocetos/video_v8/).
 - El usuario renderizó en su PC la versión SIN VOZ a 60 fps (91,6 s, tiempos provisionales). Comprobador: solo «sin sonido» (normal, falta el MP3).
 - **Lo que vio mal: todo son cortes.** Hay que rehacer la cámara como en el 82: una cámara global que viaja de plano a plano, máximo 2 cortes (entrar y salir de la calle del ciego, P16). El usuario iba a decir más fallos antes de tocar nada: esperar su lista.
