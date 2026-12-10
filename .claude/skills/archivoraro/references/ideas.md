@@ -10,7 +10,7 @@ Historias de supervivencia, misterio y terror suave en segunda o tercera persona
 | | TikTok (series) | YouTube (vídeos sueltos) |
 |---|---|---|
 | estructura | partes de una serie, cada una acaba en cliffhanger | historia completa con gancho, giro y final cerrado o inquietante |
-| duración | 60–90 s (lo que pida el usuario; parte 6 del tsunami: 82 s) | **más de 60 s**, 60–70 s (por debajo del minuto YouTube no lo cuenta como vídeo de más de un minuto) |
+| duración | (series ya no se hacen; antes 60–90 s) | **SIEMPRE 61–70 s** (180–200 palabras) (por debajo del minuto YouTube no lo cuenta como vídeo de más de un minuto) |
 | portada | etiqueta «PARTE N» | sin parte |
 
 Si el audio se queda corto, `extend_total.py` alarga la última escena sin voz (por ejemplo, la cámara de seguridad congelada con estática). Avísale de cuánto dura.
@@ -74,7 +74,7 @@ Voz del usuario: **Eleven v3, «Edoardo – Dark Measured Natural», estabilidad
   - Si una etiqueta exagera, quítala y regenera solo esa frase. No alargar letras («maaala»).
 - Diálogos entre «comillas españolas».
 - Números con letra si se leen («cinco y doce», «veintidós horas»); en los subtítulos van en cifras.
-- Longitud: ≈2,4 palabras por segundo con las pausas de esta voz. 60–70 s ≈ 150–170 palabras; 80–90 s ≈ 200–215 palabras.
+- Longitud: ≈3 palabras por segundo con «Stickmans» (medido: 2,97). **61–70 s ≈ 180–200 palabras**, siempre (regla del usuario, dic-2026; sin series nuevas).
 
 Cuando el usuario pida ideas, da 3 opciones de 2–3 líneas cada una (gancho, giro, final). Cuando elija, escribe el guion. Si pide el resumen, da 5 líneas.
 

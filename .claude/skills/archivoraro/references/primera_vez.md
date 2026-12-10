@@ -80,7 +80,7 @@ Además:
 - Pasa `spikes.py` sobre el render completo.
 
 ## 6. Cortes
-- **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
+- **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara se mueve DENTRO DEL MISMO SITIO (giro, alejarse/acercarse, seguir una acción; nada de vuelos largos entre sitios, 83) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
 - «Plano» = encuadre de la lista de planos, NO un corte: se llega a él moviendo la cámara.
 - (Antes ponía «corte seco entre planos» porque el «glide» del motor viejo sacó un fotograma negro en el 79. Era un fallo de ese motor; con la cámara global no pasa. ANULADO.)
 - El movimiento lo pone la cámara dentro de cada plano, nunca quieta.

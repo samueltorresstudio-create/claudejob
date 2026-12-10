@@ -13,7 +13,7 @@ Canal: Shorts de ritmo rápido (estilo Rick's Clips / Troskyindalo).
    - Todo lo que dice el guion se ve en escena. Ejemplo: «cada vez que se asoman los matan» → el sargento le regaña y señala la esquina y la pared.
    - El que habla abre la boca (`talk`) y gesticula.
 5. **Cámara siempre en movimiento suave.**
-   - **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara VIAJA (vuelo, giro, alejarse/acercarse) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
+   - **⛔ Regla del usuario (09-12-2026, manda sobre todo lo demás): MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre planos la cámara se mueve DENTRO DEL MISMO SITIO (giro, alejarse/acercarse, seguir una acción; nada de vuelos largos entre sitios, 83) con una cámara global encadenada (`mv`/`fly`, ver `lessons.md` «82 v2 · Sin cortes»). Los cortes solo para un cambio de lugar real.
    - Ni planos quietos ni giros de más de 12–15° en un fotograma (parece un corte).
 6. **Cero fallos de capas, posturas y colisiones.**
    - Nada superpuesto de forma ilógica. Ejemplo: el ametrallador delante o detrás de los sacos.

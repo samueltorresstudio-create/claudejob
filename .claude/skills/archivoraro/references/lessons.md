@@ -399,7 +399,7 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 ## Proceso para no repetir fallos (dic-2026, el usuario lo pidió tras el 82)
 1. **Fotos de todos los planos antes del render**; lo que el usuario aprueba queda bloqueado. Cambiarlo = preguntar con antes/después.
 2. **Comprobador** sin errores antes de cada entrega, y `--aprobada` contra la última versión que vio.
-3. **Siempre dos archivos**: `_VER.mp4` ligero (≈20 MB, se ve en el móvil; el de 75 MB no le cargaba) y el completo para subir.
+3. **Siempre TRES archivos**: `_VER.mp4` ligero (se ve en el móvil), `_SUBIR.mp4` (≈35 MB) y el completo (ver punto 7).
 4. **Fotogramas en un sitio que sobreviva a un reinicio** (`<proyecto>/frames` o el scratchpad, NO `/dev/shm`): en el 82 se borraron al reiniciarse el contenedor.
 5. **Siempre en español**, también los mensajes cortos.
 6. **Lógica física, que el usuario ve enseguida** (82, no se arregló a petición suya, pero no se repite): la cabeza de cartón volaba con el jefe enfadado porque la mano que la sujetaba quedaba tapada; la varilla entraba por otro agujero en vez de por la nuca; personajes que flotaban (el jefe al ir a disparar, el sargento sobre la caja al meter la varilla). Marca manos, objetos sujetos, varillas, agujeros y escena (`SKILL.md` 4b) y el comprobador lo detecta. Al subir a alguien a una caja dibujada en 2D, sus pies deben tocar la cara de arriba de la caja EN PANTALLA, no solo en 3D.
@@ -427,20 +427,20 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 - Revisar en el vídeo el momento de la acción, no solo el fotograma clave del boceto (P20 salió sin manos arriba en el render del PC).
 
 ## 83 · Opinión del usuario del render sin voz (09-12-2026): «muy cutre y soso todo»
-1. **Todo eran cortes** (había 20). Máximo 2 por vídeo; la cámara viaja entre planos.
+1. **Todo eran cortes** (había 20). Máximo 2 por vídeo; la cámara se mueve entre planos DENTRO del mismo sitio (los vuelos largos de la v9 también fallaron).
 2. **Personajes casi quietos**: la respiración y las miradas de `life()` no se notan en el móvil. Hacen falta acciones grandes y continuas: andar, señalar, agarrar, saltar del susto, agacharse, correr, encogerse.
 3. **Andar malísimo, flotan por el suelo, robótico**: el pie que apoya tiene que quedarse CLAVADO en el suelo mientras el cuerpo avanza (velocidad del paso = velocidad del cuerpo), con bote del cuerpo, balanceo de brazos opuesto y peso. Comprobarlo en fotogramas seguidos.
-4. **Sin gancho visual**: el primer segundo tiene que ser lo más espectacular del vídeo.
+4. **Sin gancho visual**: el primer segundo tiene que ser lo más espectacular del vídeo, y con el PROTAGONISTA haciendo lo absurdo (el tanque solo tampoco valió).
 5. **Duró 1:34**: los tiempos provisionales eran demasiado lentos. Siempre 61–70 s.
 6. **Colores del tanque sin atractivo**: verde oliva apagado. Más saturado, con brillos, luz de borde cálida y cadenas metálicas que brillen.
 7. **Retención visual floja**: cada 2–3 s algo nuevo en pantalla.
 8. **El usuario insistió (09-12-2026):** lo que dice el guion tiene que pasar visualmente casi siempre; la cara cambia cada poco tiempo; personajes siempre haciendo algo y **nunca quietos más de 1 s**.
 
-## 83 · Herramientas nuevas tras «muy cutre y soso» (09-12-2026) — usar en TODOS los vídeos pjT
+## 83 · Herramientas del 83 (09-12-2026) — ⚠️ el 83 acabó en «basura»: usar SOLO walk2 (con la corrección por ángulo de cámara), encuadre83 y quieto83 (para DETECTAR huecos). La capa automática de gestos `busy` y los vuelos largos NO se usan
 - **Andar con pies clavados** (`proyectos/83_tanque_cadenas/three/clip83.py`, `walk2(dist, sgn)`): la fase del paso sale de los METROS andados, no del tiempo; el pie de apoyo retrocede respecto al cuerpo justo lo que avanza el cuerpo (queda quieto en el suelo), el otro va por el aire; bote del cuerpo, peso al pie de apoyo y brazos al contrario. De frente, paso corto (STEP ≈ 200 de 2000) o las piernas se cruzan en X.
-- **Cámara que gira alrededor de los personajes** (`cam_p02`): mira siempre al centro del grupo y las claves son (azimut, distancia, altura). Así nadie se sale del plano. `encuadre83.py` calcula sin renderizar dónde cae cada cabeza (|x| > 0,75 = borde/fuera).
+- **Cámara que gira alrededor de los personajes** (`cam_p02`; con mesura: 8 s girando alrededor de los mismos dos se hizo repetitivo): mira siempre al centro del grupo y las claves son (azimut, distancia, altura). Así nadie se sale del plano. `encuadre83.py` calcula sin renderizar dónde cae cada cabeza (|x| > 0,75 = borde/fuera).
 - **`quieto83.py`**: por personaje, ventanas de 1 s sin cambio claro de pose ni de cara → QUIETO. Objetivo 0 antes de renderizar. Gestos pequeños (balanceo de 3–5 px) cuentan como quieto: en el móvil no se ven.
-- **Brazos invisibles**: (1) si otro personaje está más cerca de la cámara, tapa la mano que le agarra → el que hace el gesto va delante; (2) con `flip` el brazo R/L cambia de lado y en el sargento desaparecían → mejor sin flip y elegir el brazo del lado correcto; (3) brazos finos oscuros sobre uniforme y tanque oscuros no se leen → `armW: 40` y manos `hs: 1.7` en los gestos.
+- **Brazos invisibles**: (1) si otro personaje está más cerca de la cámara, tapa la mano que le agarra → el que hace el gesto va delante; (2) con `flip` el brazo R/L cambia de lado y en el sargento desaparecían → mejor sin flip y elegir el brazo del lado correcto; (3) brazos finos oscuros sobre uniforme y tanque oscuros no se leen → `armW: 40` y manos `hs` ≤ 1,2 (a 1,7 el usuario las vio grandes).
 - **Alambrada entre cámara y personajes** (x = -10 en el 83): la cámara va del mismo lado que ellos.
 
 ## 83 · «¿Por qué las manos tienen dedos?» (10-12-2026)

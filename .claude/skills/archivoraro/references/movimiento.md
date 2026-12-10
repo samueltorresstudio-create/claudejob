@@ -48,7 +48,7 @@ Conclusión: en la referencia **siempre** se mueve algo, unas 4–5 veces más q
 
 ## 3. Reglas para nuestros vídeos (desde el 06-12-2026)
 - **Prohibido un personaje congelado.** Siempre lleva idle: respiración, balanceo y cabeza, parpadeo y cambio de cara cuando habla. Encima va la acción de la frase, con anticipación, pasarse un poco y asentarse.
-- **Prohibido un plano con la cámara fija.** Mínimo empuje lento y deriva lateral con paralaje. Entre planos, la cámara viaja (barrido o vuelo con desenfoque de movimiento); máximo 2 cortes en todo el vídeo.
+- **Prohibido un plano con la cámara fija.** Mínimo empuje lento y deriva lateral con paralaje. Entre planos, la cámara se mueve dentro del mismo sitio (barrido corto, giro o seguir una acción); nada de vuelos largos entre sitios (83).
 - **Planos de 1–1,5 s** a velocidad real; dentro del plano, algo cambia cada 0,5 s.
 - **Escenario vivo:**
   - mínimo 3 cosas animadas por plano (tela, agua, partículas, fondo con gente);
