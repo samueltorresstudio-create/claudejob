@@ -118,11 +118,21 @@ for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
             t += random.uniform(.45, .6)
         t = random.uniform(0, 1)
         while t < L - .3:                  # montoncitos de nieve al pie de la pared (no tapan las tarimas del centro)
-            x, z = P(t, off - side * .12); ell(vt, (x, .1, z), (random.uniform(.35, .7), random.uniform(.08, .16), .2), ry, M['snow'], seg=12, rings=6); t += random.uniform(.9, 2.2)
+            x, z = P(t, off - side * .2); ell(vt, (x, .12, z), (random.uniform(.5, .9), random.uniform(.1, .2), .3), ry, M['snow'], seg=12, rings=6); t += random.uniform(.5, 1.2)
+        t = random.uniform(0, .5)
+        while t < L - .2:                  # nieve en lo alto de cada poste
+            x, z = P(t, off - side * .09); t += 1.6
+        if (ax, az) == (-21, 0) and side == 1:
+            t = .3
+            while t < L - .3:              # nieve pisada encima del escalón de tiro
+                x, z = P(t, .78); ell(vt, (x, .5, z), (random.uniform(.4, .7), .05, .19), ry, M['snow'], seg=12, rings=6); t += random.uniform(.6, 1.3)
         if side == -1 or si == 2:
             t = .3
             while t < L - .2:              # carámbanos colgando del borde de las tablas de arriba
                 x, z = P(t, off - side * .07); h = random.uniform(.08, .26); ic.cyl((x, 2.06, z), (x, 2.06 - h, z), .028, M['ice'], seg=6, r1=.002); t += random.uniform(.18, .5)
+        t = .8
+        while t < L - .2:                  # gorrito de nieve en cada poste
+            x, z = P(t, off - side * .09); ell(sn, (x, G + .25, z), (.12, .06, .12), 0, M['snowcap'], seg=10, rings=5); t += 1.6
 for o in (sn, vt, ic): o.finish()
 # matas de hierba y amapolas
 tf = OB('matas', 0); pp = OB('amapolas', 0, smooth=True); stl = OB('tallos', 0)
@@ -201,7 +211,7 @@ def dead_tree(name, base, h, br, seed, big=False):
 rk = OB('roca', .0, smooth=True); y0 = hgt(5, -46)
 rk.ico((5, y0 + .55, -46), 1, M['rock'], sc=(1.55, 1.15, 1.2), sub=2); rk.ico((4.0, y0 + .3, -45.7), 1, M['rock'], sc=(.75, .6, .7), sub=2); rk.ico((5.9, y0 + .2, -46.6), 1, M['rock'], sc=(.6, .45, .55), sub=2)
 rk.finish()
-rc = OB('roca_nieve', 0, smooth=True); rc.ico((4.95, y0 + 1.42, -46.05), 1, M['snowcap'], sc=(1.25, .32, 1.0), sub=2); rc.ico((3.95, y0 + .78, -45.7), 1, M['snowcap'], sc=(.55, .16, .5), sub=2); rc.finish()
+rc = OB('roca_nieve', 0, smooth=True); rc.ico((4.95, y0 + 1.4, -46.05), 1, M['snowcap'], sc=(1.2, .45, 1.0), sub=3); rc.ico((3.95, y0 + .7, -45.7), 1, M['snowcap'], sc=(.66, .25, .6), sub=3); rc.finish()
 for i, (x, z, h) in enumerate([(-14, -30, 3.5), (22, -38, 4), (-30, -55, 5), (32, -60, 5.5), (-36, -20, 3), (18, 14, 3.2)]):
     dead_tree(f'arbol{i}', (x, z), h, [(h * .6, random.uniform(0, 6), 1.2), (h * .75, random.uniform(0, 6), .9)], 20 + i)
 # ---------------- fondo de cuento: colinas, árboles de copa redonda, pueblo con campanario ----------------
@@ -279,6 +289,7 @@ x, z = 3.2, -45.4; dt.sph((x, hgt(x, z) + .05, z), .2, M['metal'], sc=(1, .55, 1
 dt.finish()
 wr2 = OB('alambradas2', .005)               # alambrada en zigzag delante del árbol, a lo ancho
 for x in range(-14, 26, 3):
+    if -3 <= x <= 10: continue                # (84) sin alambrada delante de la roca: la flecha y el aliento se ven limpios
     zz = -41.0 + (1.2 if (x // 3) % 2 else 0); y0 = hgt(x, zz)
     wr2.cyl((x, y0 - .2, zz), (x + random.uniform(-.2, .2), y0 + .95, zz), .055, M['post'], seg=8)
     for dy in (.35, .75): wr2.cyl((x, y0 + dy, zz), (x + 3, hgt(x + 3, -41.0 + (0 if (x // 3) % 2 else 1.2)) + dy, -41.0 + (0 if (x // 3) % 2 else 1.2)), .012, M['wire'], seg=5)
@@ -302,7 +313,8 @@ for (x, z) in [(-3.0, .62), (6.2, .62), (-12.5, .6)]:
 tp.box((-0.5, 1.7, .93), (1.1, .42, .04), M['sign'])                       # cartel «¡NO ASOMES LA CABEZA!»
 tp.box((2.4, 1.45, .93), (.16, .62, .04), M['thermo'])                      # termómetro de −20
 tp.cyl((1.75, 0, .62), (1.75, .62, .62), .24, M['rust'], seg=16)            # bidón con fuego para calentarse las manos
-for k in range(6): tp.cyl((1.75 + .12 * math.cos(k), .55, .62 + .12 * math.sin(k)), (1.75 + .05 * math.cos(k), .85 + .1 * (k % 2), .62 + .05 * math.sin(k)), .07, M['fire'], seg=6, r1=.005)
+tp.cyl((1.75, .5, .62), (1.75, .56, .62), .22, M['fire'], seg=16)        # brasas (las llamas son sprites en three)
+for (x, z, r) in [(-1.6, .55, .2), (-1.0, .62, -.3), (2.8, .6, .1), (-8.5, .6, .4)]: ell(tp, (x, .52, z), (.3, .05, .17), r, M['snowcap'], seg=10, rings=5)   # nieve encima de las cajas
 for (x, z) in [(2.0, .7), (-7.4, .68), (-9.0, .66)]:
     ell(tp, (x, .28, z), (.25, .2, .17), .3, M['canvas'])
 for k in range(8): x = random.uniform(-14, 8); tp.cyl((x, .12, random.uniform(-.3, .3)), (x, .2, random.uniform(-.3, .3)), .05, M['tin'], seg=8)
