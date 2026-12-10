@@ -270,4 +270,5 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 
 ## Sesiones (10-12-2026)
 - Una sesión por vídeo. Todo se guarda en GitHub en el momento (la sesión nueva solo sabe lo escrito). Sesión larga (≈400k tokens) → guardar estado y proponer sesión nueva. Detalle en `CLAUDE.md` «Sesiones y memoria».
+- En el primer mensaje de cada sesión nueva hay que recordarle que active el autocompact (está en `CLAUDE.md`).
 - Estado al cerrar esta sesión: no hay vídeo en curso. 83 abandonado. Siguiente paso: ideas nuevas del nicho de guerras con la fórmula 80/82 y el 82 como plantilla, pasando `quejas_usuario.md` en cada etapa.

@@ -2,6 +2,8 @@
 
 Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y YouTube). **Nicho desde el 09-12-2026: GUERRAS** (soldados, trucos militares, espías, prisioneros) con la fórmula del 80/82; ver CONTEXTO.md.
 
+**⛔ PRIMER MENSAJE DE CADA SESIÓN NUEVA: empieza tu respuesta recordándole al usuario que active el autocompact (resumen automático de la sesión, para que no gaste tanto uso), y después responde a lo que pida.**
+
 **Antes de responder al usuario en una sesión nueva, lee `archivoraro_archivo/CONTEXTO.md`:** recoge toda la historia, las preferencias y el estado de los proyectos (traspaso desde otra cuenta). Continúa como si nada hubiera cambiado.
 
 - Responde siempre en **español de España, directo y breve**. NUNCA en inglés, ni siquiera en mensajes cortos de estado («todo bien», «subiendo…»): el usuario lo pidió expresamente.
