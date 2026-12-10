@@ -7,7 +7,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Fórmula 80/82: absurdo → **burla con chiste o mote** → punto de vista del enemigo → **«Verás:»** + comparación de casa → funciona y **remata el que se burlaba**.
 - [ ] Gancho = la acción rara en una frase completa (no telegráfica, no de ambiente, sin el resultado). La razón se guarda hasta el 60–70 %.
 - [ ] Sin fechas ni países en el gancho, sin nombres que no aporten, sin bucle final, sin series nuevas.
-- [ ] Datos reales comprobados en la web.
+- [ ] Historias INVENTADAS permitidas (el usuario, 10-12-2026): no hace falta comprobar datos en la web; solo que la historia tenga lógica y se entienda.
 - [ ] Cada frase tiene una imagen que se puede dibujar con personajes (si una frase solo se puede ilustrar con paisaje u objeto, se reescribe).
 
 ## B · PLANOS Y BOCETOS (fotos dentro del mundo 3D, nunca fondos planos)

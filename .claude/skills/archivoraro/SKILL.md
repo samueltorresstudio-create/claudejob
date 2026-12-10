@@ -179,6 +179,6 @@ Espera en segundo plano con `until grep -q "^DONE" finish.log …` (el render de
 - Portada con el protagonista visible y sin rótulos encima.
 - Personajes distinguibles por silueta, no solo por color (casco, gorra, boina, gafas, bigote).
 - **No cambiar planos ni cámara que el usuario ya vio sin preguntar** (foto antes/después).
-- Datos reales comprobados en la web.
+- Historias INVENTADAS permitidas (el usuario, 10-12-2026): no hace falta comprobar datos en la web; solo que la historia tenga lógica y se entienda.
 - Con cada descripción, da también un comentario para fijar con una pregunta.
 - Si algo ya está publicado y tiene un fallo, no propongas resubirlo: corrígelo en la parte siguiente o con un comentario fijado.

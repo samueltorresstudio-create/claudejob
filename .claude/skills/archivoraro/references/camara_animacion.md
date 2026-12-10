@@ -98,7 +98,7 @@ Con el guion y los bocetos, y otra vez con los fotogramas del montaje, se lanzan
 1. **Luces y color** (plan de luz por ambiente, separación personaje/fondo, sobreexposición, emoción del color).
 2. **Cámara** (movimiento por plano, nunca > 1 s quieta, nada recortado, sin atravesar paredes, sin mareo).
 3. **Personajes y escenarios** (detalle, siluetas, animación, decorados y objetos que faltan, escala, nada delante de un personaje).
-4. **Lógica y bugs** (continuidad, datos comprobados en la web, recorte de palabras, errores de código).
+4. **Lógica y bugs** (continuidad, lógica de la historia, recorte de palabras, errores de código).
 Sus informes se aplican antes de enseñar el guion/vídeo al usuario.
 
 ## 8 · Orden de trabajo y lista de comprobación (cada vídeo)
