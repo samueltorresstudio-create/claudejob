@@ -277,3 +277,5 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Propuestas 3 ideas del nicho de guerras (fórmula 80/82, pasadas por `quejas_usuario.md` A): espejo de barbería («la presumida»), cacharros en la alambrada («el chatarrero»), beicon en tierra de nadie («el chef»). Archivo: `textos/ideas_2026-12-10_guerras_tanda10.txt`.
 - Estado: esperando que el usuario elija. Siguiente: guion de 180–200 palabras → bocetos → clip de prueba de 8–10 s → vídeo sin voz.
 - El usuario pidió «5 ideas muy buenas» → tanda 11 (`textos/ideas_2026-12-10_guerras_tanda11.txt`): el helado (nieve en la boca), el trapecista (somier contra granadas), el cangrejo (andar hacia atrás), el enterrador (ataúd con «TIFUS») y la presumida (espejo). Esperando su elección.
+- Respuesta del usuario a la tanda 11: «la 5 la repetiste» (no repetir ideas), «la 1 me gusta», «la 4 no la entiendo». Apuntado en `quejas_usuario.md`.
+- **84 · El helado**: guion v1 hecho (`textos/guion_84_helado.txt`, ~199 palabras ≈ 67 s). Esperando su «sí» al guion. Siguiente: bocetos/fotos (trinchera nevada + roca enemiga) → clip de prueba 8–10 s → vídeo sin voz.

@@ -8,6 +8,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Gancho = la acción rara en una frase completa (no telegráfica, no de ambiente, sin el resultado). La razón se guarda hasta el 60–70 %.
 - [ ] Sin fechas ni países en el gancho, sin nombres que no aporten, sin bucle final, sin series nuevas.
 - [ ] Historias INVENTADAS permitidas (el usuario, 10-12-2026): no hace falta comprobar datos en la web; solo que la historia tenga lógica y se entienda.
+- [ ] **Ideas: nunca repetir una ya propuesta en otra tanda** (el usuario, 10-12-2026: «la 5 la repetiste»). Mirar `textos/ideas_*` antes.
+- [ ] **Idea que se entiende en una línea**: el objetivo del protagonista (escapar, cazar al francotirador…) dicho claro desde el gancho (la del ataúd «no la entiendo»).
 - [ ] Cada frase tiene una imagen que se puede dibujar con personajes (si una frase solo se puede ilustrar con paisaje u objeto, se reescribe).
 
 ## B · PLANOS Y BOCETOS (fotos dentro del mundo 3D, nunca fondos planos)

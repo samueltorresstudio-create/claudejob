@@ -1,0 +1,29 @@
+84 · EL HELADO (francotirador que come nieve) — guion v1 (10-12-2026). Inventada. Plantilla: 82.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». 199 palabras ≈ 67 s a 2,97 palabras/s.
+
+PARA ELEVENLABS (v1):
+Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte bajo cero.
+[angry] Su sargento le da una colleja: «¿Hay un francotirador ahí fuera cazándonos uno a uno… y tú merendando nieve?»
+Pero él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
+Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.
+Desde ese día, la trinchera entera le llama «el helado».
+«Oye, helado, ¿hoy de qué sabor?»
+Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.
+Solo tiene que esperar a que alguien asome… y respirar tranquilo.
+Y ese es justo su error.
+Verás: con este frío, cada vez que respiras te sale una nube, como cuando sales de la ducha en invierno.
+Desde lejos, esa nube es un cartel que dice: «Estoy aquí».
+Con la boca llena de nieve, el aliento del helado sale frío… y no hace nube.
+Así que el helado espera… espera… y detrás de la roca sube una nubecita blanca.
+[deadpan] El sargento le quita el fusil, se mete un puñado de nieve en la boca… y dispara.
+
+RESUMEN (5 líneas):
+1. Gancho: un francotirador se llena la boca de nieve antes de apuntar; el sargento le da una colleja y se burla.
+2. Él ni contesta y mira horas una sola roca; la trinchera le llama «el helado».
+3. Punto de vista enemigo: francotirador blanco sobre blanco bajo la nieve, invisible, esperando.
+4. Verás: con frío el aliento hace nube (como al salir de la ducha) y delata; con nieve en la boca no sale.
+5. Detrás de la roca sube una nubecita; el sargento le quita el fusil, se mete nieve en la boca y dispara.
+
+Sitios: trinchera nevada + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
+quejas_usuario.md (A) pasada: 199 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
+«Verás:» al ~60 %, cada frase dibujable con personajes, remata el que se burlaba.
