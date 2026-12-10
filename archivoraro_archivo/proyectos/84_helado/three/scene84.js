@@ -220,7 +220,7 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);flames(t);smokes(t);arrow(s.arrow,t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);FLAMES.forEach(([sp])=>sp.visible=!s.noFire);flames(t);smokes(t);arrow(s.arrow,t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
 window.PICK=(px,py)=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/1080*2-1,1-py/1920*2),cam);return r.intersectObjects(scene.children,true).filter(h=>h.object.isMesh).slice(0,3).map(h=>{let o=h.object,n=[];while(o){if(o.name)n.push(o.name);o=o.parent;}return n.join('<')+' @'+h.point.toArray().map(v=>v.toFixed(1));});};

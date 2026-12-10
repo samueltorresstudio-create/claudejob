@@ -24,7 +24,7 @@
 
   const CAM = [[0, { p: [3.0, 1.38, 0.25], l: [-0.6, 1.55, -0.62], fov: 38 }], [2.6, { p: [3.3, 1.42, 0.45], l: [-0.4, 1.6, -0.45], fov: 42 }], [6, { p: [3.35, 1.48, 0.62], l: [-0.8, 1.55, 0.05], fov: 52 }]];
   function cam(t) { const ks = k => CAM.map(([tt, c]) => [tt, c[k]]); const sh = pulse(t, HIT, 7) * .025;
-    const p = K(t, ks('p')), l = K(t, ks('l')); return { p: [p[0], p[1] + sh * Math.sin(t * 90), p[2]], l, fov: K(t, CAM.map(([tt, c]) => [tt, c.fov])) }; }
+    const p = K(t, ks('p')), l = K(t, ks('l')); return { noFire: true, p: [p[0], p[1] + sh * Math.sin(t * 90), p[2]], l, fov: K(t, CAM.map(([tt, c]) => [tt, c.fov])) }; }
 
   const WORDS = [[0, 'ESTE'], [.3, 'FRANCOTIRADOR'], [.95, 'SE LLENA'], [1.35, 'LA BOCA'], [1.75, 'DE NIEVE'], [2.55, ''], [2.95, '¿Y TÚ'], [3.4, 'MERENDANDO'], [4.15, 'NIEVE?'], [4.85, 'ÉL'], [5.15, 'NI CONTESTA']];
   const word = t => { let w = ''; for (const [a, s] of WORDS) if (t >= a) w = s; return w; };
@@ -38,7 +38,7 @@
     const hel = { who: 'hel', id: 'h', foot: [-0.6, STEPY, -0.72], face: (t > HIT && t < 3.5) ? 'k_sorpresa' : 'k_chulo',
       look: t < 1.2 ? [18, -2] : (t > 5.2 ? [30, -12] : [10, -4]), lean: 2 * N(t, 1) - 14 * p, squash: .12 * p,
       head: [N(t, 2) * 3 + 14 * p, -6 * p, -12 * p + (t > 5.2 ? -6 : 0)], blink: (t % 3.1) < .1 ? 1 : 0, talk: comiendo ? .12 + .08 * Math.abs(Math.sin(t * 11)) : 0,
-      pose: { L: { d: [-140, 60] }, R: { d: handR, prop: nieveMano ? 'nieve' : undefined, ps: .9, front: 1 } }, gun: { ang: -118 + 6 * p, ps: 1.15, hand: 'L' } };
+      pose: { L: { d: [-140, 60] }, R: { d: handR, front: 1 } }, gun: { ang: -118 + 6 * p, ps: 1.15, hand: 'L' } };
     // ---------- EL SARGENTO ----------
     const sx = K(t, [[1.2, 0.9], [2.3, -0.05]]), sz = K(t, [[1.2, 0.95], [2.3, 0.25]]), andando = t > 1.2 && t < 2.3;   // entra por la izquierda, pegado a la pared
     const rojo = u(t, 1.9, 3.1);
@@ -65,7 +65,7 @@
     const s2 = { who: 'sol2', id: 'f2', foot: [-3.2, FY, -0.1], face: gira > .5 ? 'k_contento' : 'k_chulo', look: [14, 0], flip: true,
       head: [0, -gira * 4 * Math.abs(Math.sin(t * 15 + 1)), 0], talk: gira * (.3 + .3 * Math.abs(Math.sin(t * 15 + 1))),
       pose: { L: { d: [-260, -60 + 20 * Math.sin(t * 3 + 1)], front: 1 }, R: { d: [-120, -40], front: 1 } } };
-    const fx = [{ k: 'bocaNieve', id: 'h', a: comiendo }, { k: 'colleja', id: 'h', a: t > HIT ? 1 - u(t, HIT, HIT + .55) : 0 },
+    const fx = [{ k: 'manoNieve', id: 'h', a: t < 1.1 ? 1 - u(t, .95, 1.1) : u(t, 4.9, 5.05) }, { k: 'bocaNieve', id: 'h', a: comiendo }, { k: 'colleja', id: 'h', a: t > HIT ? 1 - u(t, HIT, HIT + .55) : 0 },
       { k: 'aliento', id: 's', a: grita ? 1 : (t > 4.6 ? 1 - u(t, 4.6, 5.3) : 0) }];
     return { chars: () => [hel, sar, gor, s1, s2].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t), k: (t * .45) % 1 };
   }
