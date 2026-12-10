@@ -255,6 +255,6 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 
 ### 83 · v9 (09-12-2026, tras las críticas del usuario al render del PC)
 - `three/video83v9.py` sustituye a `video83.py` para el montaje: UNA cámara que viaja entre planos (vuelos de 1 s con arco y barrido `blur`), solo 2 cortes (entrar y salir de la calle del ciego), 66 s, andar `walk2` con pies clavados, capa `busy` (gesto nuevo cada ~1 s y cara alternativa cada 1,7 s), gancho y escena del cuello del clip83.
-- Guion recortado a **v6** (`textos/guion_83_tanque_cadenas_v6.txt`): el v5 daba 93 s. **La voz hay que hacerla con el v6.**
+- Guion: ahora **v7** (`textos/guion_83_tanque_cadenas_v7.txt`, 21 frases, ~69 s: burla «¡El tanque con fregona!», «Verás:» antes del ciego, remate del sargento pisando detrás). Antes v6 (`textos/guion_83_tanque_cadenas_v6.txt`): el v5 daba 93 s. **La voz hay que hacerla con el v6.**
 - `render/render83.js` aplica en el PC el polvo (`dust`) y el barrido (`blur`) de cada fotograma.
 - Comprobaciones: `quieto83.py` = 0 tramos quietos. Siguiente: render en el PC con `frames60.json` (v9) → voz v6 → resincronizar tiempos de `video83v9.py` (dur de cada segmento) → sonido → COMPROBADOR → 3 archivos.

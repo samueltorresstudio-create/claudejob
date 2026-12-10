@@ -13,28 +13,29 @@ ease, spring, mix, faces, walk2, along = V.ease, V.spring, V.mix, C.faces, C.wal
 WPS = 3.3                                  # palabras por segundo de la voz (provisional hasta el MP3)
 FL = 1.0                                   # duración de un vuelo de cámara entre planos
 OLD = {p["n"]: p for p in V.P}
-NEW = {   # GUION v6 (recortado para 61–70 s; el v5 daba 93 s)
+NEW = {   # GUION v7: v6 + burla con mote, «Verás:» antes del ciego y remate del sargento (fórmula 80/82)
  "P01_gancho": "Le colgó cuarenta y tres cadenas a un tanque… y las puso a girar.",
  "P02_cuello": "[angry] Su sargento lo agarra del cuello: «¡Ahí delante hay un campo de minas!»",
  "P04_tornillo": "Pero él ni le mira. Aprieta un tornillo y dice: «Llévame a ese campo».",
- "P05_no_volvieron": "Nadie que haya entrado ahí ha vuelto a salir.",
+ "P05_no_volvieron": "Nadie que entra ahí vuelve a salir.",
  "P06_ninguna": "Y él contesta: «Yo no voy a pisar ninguna».",
- "P07_bombardeo": "Entonces el enemigo bombardea la colina: quedarse es peor que cruzar.",
+ "P06b_burla": "[laughs] El pelotón entero se parte de risa: «¡El tanque con fregona!»",
+ "P07_bombardeo": "Entonces bombardean la colina: quedarse es peor que cruzar.",
  "P08_arrastrandose": "El pelotón se arrastra hasta el borde del campo.",
  "P09_enemigo": "Al otro lado, el enemigo está tranquilo:",
  "P10_esperar": "solo tiene que esperar a que alguien pise una mina.",
  "P11_bayoneta": "Un soldado pincha el suelo con la bayoneta…",
- "P12_tres_minas": "y vuelve temblando: tres minas en un solo metro.",
+ "P12_tres_minas": "y vuelve temblando: tres minas en un metro.",
  "P13_arranca": "Entonces él arranca el motor y se mete en el campo.",
  "P14_bum": "¡Bum! Una mina explota delante del tanque. Y otra. Y otra.",
  "P15_mina": "Una mina solo explota si alguien la pisa.",
- "P16_ciego": "Imagina a un ciego tanteando con el bastón antes de pisar.",
+ "P16_ciego": "Verás: imagina a un ciego tanteando con el bastón antes de pisar.",
  "P17_43_bastones": "Pues son cuarenta y tres bastones a la vez… y lo que encuentran, explota.",
- "P18_camino": "El tanque cruza el campo entero y deja detrás un camino limpio.",
- "P19_trinchera": "Y el enemigo, que esperaba oír una pisada… tiene el tanque encima de su trinchera.",
+ "P18_camino": "El tanque cruza el campo y deja detrás un camino limpio.",
+ "P19_trinchera": "Y el enemigo, que esperaba una pisada… tiene el tanque encima.",
  "P20_manos": "[deadpan] Así que levanta las manos…",
- "P21_nadie": "y nadie ha pisado una sola mina."}
-def dur_of(text): return max(2.0, round(len(text.replace('[angry]', '').replace('[deadpan]', '').split()) / WPS + .15, 2))
+ "P21_nadie": "Y el sargento que se reía… ahora pisa justo detrás del de la fregona."}
+def dur_of(text): return max(2.0, round(len(text.replace('[angry]', '').replace('[deadpan]', '').replace('[laughs]', '').split()) / WPS + .15, 2))
 
 # ---------- personajes: capa «nunca quieto» ----------
 ALT = {"k_rabia": "k_sorpresa", "k_chulo": "k_contento", "k_sorpresa": "k_rabia", "k_contento": "k_chulo"}
@@ -123,6 +124,17 @@ seg("P02_P04_cuello", text=" / ".join(B_TXT), dur=sum(dB), sc=V.STILL, t0=1.0,
 from_old("P05_no_volvieron", p0=[-9.5, 4.5, 1.0], p1=[-5.0, 6.0, -2.5])
 seg("P06_ninguna", sc=V.STILL, t0=4.0, orb=[(0, 30, 6.0, 2.2, 42), (1.5, 10, 5.0, 1.6, 40), (3.6, -8, 4.8, 1.5, 40)],
     pchars=lambda T: [dict(c, fixface=0) for c in pareja(T + 20, (.01, .02, .03, 20, 99))])
+def burla(T):   # todos se parten de risa señalando las cadenas; el de las cadenas, chulo, sigue a lo suyo
+    tq, sg = [dict(c, fixface=0) for c in pareja(T + 20, (.01, .02, .03, 20, 99))]
+    tq.update(face="k_chulo", look=[-16, 6]); sg = {"who": "sg", "foot": [-11.82, 2.75], "face": "k_contento", "risa": 1, "habla": 1, "look": [14, 0], "armW": 40,
+                                                   "pose": {"L": {"d": [140, 160], "hand": "fist", "front": 1}, "R": {"d": [520 + 60 * max(0, math.sin(T * 8)), -300], "hand": "fist", "front": 1}}}
+    out = [tq, sg]
+    for k, (w, x, z) in enumerate((("s1", -13.0, 3.7), ("by", -9.9, 3.5), ("s2", -13.6, 2.3))):
+        jab = max(0, math.sin(T * 7 + k)) ** 2
+        out.append({"who": w, "foot": [x, z], "face": "k_contento", "risa": 1, "habla": 1, "look": [12 if x < -11 else -12, 0], "lean": -6 + 10 * jab,
+                    "pose": {"L": {"d": [120, 180 + 40 * jab], "hand": "fist", "front": 1}, "R": {"d": [480 + 80 * jab, -260 - 60 * jab], "hand": "fist", "front": 1}}})
+    return out
+seg("P06b_burla", sc=V.STILL, t0=6.0, orb=[(0, -8, 5.8, 1.6, 42), (1.6, -22, 6.2, 1.8, 43), (3.2, -34, 6.4, 2.0, 44)], pchars=burla)
 def run07(u, t):
     return [W2({"who": w, "foot": [-24.6 + 3.4 * u + dx, z], "face": "k_sorpresa", "lean": 12, "look": [12, 0], "sacude": [[5.2, 6.9, 8.0, 9.6], 1.0]}, -24.6 + 3.4 * u, 1.25)
             for w, dx, z in (("sg", .8, 2.0), ("s1", -.4, 3.4), ("by", .2, .6), ("s2", -1.0, 1.4))]
@@ -169,14 +181,25 @@ def manos20(u, t):   # rendición: manos arriba temblando, se miran entre ellos
         c["face"] = "k_sorpresa" if (t + k * .5) % 1.6 < 1.0 else "k_contento"; out.append(c)
     return out
 from_old("P20_manos", chars=manos20, p0=[57.0, 2.9, 9.8], p1=[57.4, 3.0, 10.2], l0=[49.6, 3.1, 2.7], l1=[49.6, 3.1, 2.7])
-from_old("P21_nadie", chars=lambda u, t: peloton9(u, t, 33.0 + 1.1 * (t - 10.4)))
+def remate21(u, t):   # el sargento que se reía va el primero, de puntillas, pisando justo en las huellas del tanque
+    out = peloton9(u, t, 33.0 + 1.1 * (t - 10.4))
+    for c in out:
+        if c["who"] == "sg":
+            c.update(face="k_sorpresa", look=[8, 12], lean=12, habla=0); c["legIK"] = walk2(c["foot"][0] * .7, 1, 1.7, .55)[0]
+            c["pose"] = {"L": {"d": [-200, 120], "hand": "fist", "front": 1}, "R": {"d": [260, 100], "hand": "fist", "front": 1}}
+    return out
+def cam21(tau, chars):   # a la altura del sargento, de lado y algo por delante, con el tanque al fondo
+    sg = next((c for c in chars if c["who"] == "sg"), None); x, z = (sg["foot"][0], sg["foot"][1]) if sg else (36.0, .7)
+    g = C.V_HG(x, z); a = tau / 4.4
+    return [x + 3.6 - .5 * a, g + 1.4, z + 3.4 - .3 * a], [x - .6, g + 1.0, z - .3], 42
+from_old("P21_nadie", chars=remate21, camfn=cam21)
 
 # ---------- tiempos reales de la voz ----------
-# Con el MP3 del guion v6: DURS="d1,d2,…,d20" (segundos de cada una de las 20 frases, en orden). La 2.ª y 3.ª frase
+# Con el MP3 del guion v6: DURS="d1,…,d21" (segundos de cada una de las 21 frases, en orden). La 2.ª y 3.ª frase
 # (cuello + tornillo) van en el mismo bloque. Así se resincroniza TODO sin tocar nada más.
 import os
 if os.environ.get("DURS"):
-    d = [float(x) for x in os.environ["DURS"].split(",")]; assert len(d) == 20, "hacen falta 20 duraciones"
+    d = [float(x) for x in os.environ["DURS"].split(",")]; assert len(d) == 21, "hacen falta 21 duraciones (una por frase del guion v7)"
     d = [d[0], d[1] + d[2]] + d[3:]
     for sg_, x in zip(S, d): sg_["dur"] = x
     dB[:] = [d[1] * 0.5, d[1] * 0.5]; PH = (1.3, d[1] * .3, d[1] * .45, d[1] - 2.0, d[1])
@@ -189,6 +212,7 @@ def seg_cam(s, tau, chars):
         k = 2.25 / s["dur"] * 1.0; keys = [(a / k if a else 0, p, l, f) for a, p, l, f in C.CAM_HOOK]
         keys = [(0.0, [-1.6, .95, 2.6], [-8.2, 1.9, -.2], 48), (s["dur"] * .55, [-1.0, 1.15, 3.2], [-7.2, 1.7, -.1], 46), (s["dur"] + .3, [.2, 2.2, 5.2], [-5.0, 1.0, .4], 50)]
         return C.path(keys, tau)
+    if "camfn" in s: return s["camfn"](tau, chars)
     if "orb" in s: return orbit(s["orb"], chars or [{"foot": [-11.5, 2.5]}], tau)
     u = tau / s["dur"]; p = [a + (b - a) * u for a, b in zip(s["p0"], s["p1"])]; l = [a + (b - a) * u for a, b in zip(s["l0"], s["l1"])]
     if s.get("follow"):
