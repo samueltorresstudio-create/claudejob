@@ -19,7 +19,7 @@ random.seed(84)
 G = 2.2; HW = 1.0   # semiancho de la trinchera
 def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'mudwall', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'tree', 'water', 'canvas',
-                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2', 'stone', 'brick', 'sheet', 'hay', 'stone2', 'stone3']}
+                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2', 'stone', 'brick', 'sheet', 'hay', 'stone2', 'stone3', 'mortar', 'ventana', 'contra']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):   # elipsoide girado (sacos)
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -241,6 +241,16 @@ def house(x, z, w, d, h, ry=0):
     bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
     vs = vil.prism([(-w / 2 - .32, -.02), (w / 2 + .32, -.02), (0, h * .6 + .12)], -d / 2 - .3, d / 2 + .3, M['snowcap'])   # nieve en el tejado
     bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h + .1, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
+    def L(lx, ly, lz, sz, m): vil.box((x + lx * math.cos(ry) + lz * math.sin(ry), y + ly, z - lx * math.sin(ry) + lz * math.cos(ry)), sz, M[m], ry=ry)
+    L(0, .2, 0, (w + .08, .4, d + .08), 'stone2')                                   # zócalo de piedra
+    for sg in (-1, 1):
+        for lx in ((-w * .27, w * .27) if sg < 0 else (-w * .3, w * .3)):
+            L(lx, h * .58, sg * (d / 2 + .02), (.5, .55, .05), 'ventana')               # ventana con luz cálida
+            L(lx, h * .58, sg * (d / 2 + .05), (.06, .6, .04), 'post'); L(lx, h * .58, sg * (d / 2 + .05), (.56, .06, .04), 'post')
+            L(lx, h * .58 - .32, sg * (d / 2 + .07), (.66, .07, .12), 'post')             # alféizar
+            L(lx, h * .58 + .36, sg * (d / 2 + .08), (.62, .05, .1), 'snowcap')           # nieve en el alféizar de arriba
+            for dx in (-.38, .38): L(lx + dx, h * .58, sg * (d / 2 + .04), (.2, .6, .04), 'contra')   # contraventanas
+        if sg > 0: L(0, .65, sg * (d / 2 + .03), (.62, 1.2, .06), 'plank'); L(0, 1.3, sg * (d / 2 + .06), (.74, .08, .1), 'post')   # puerta
     cx_, cz_ = x + w * .25 * math.cos(ry), z - w * .25 * math.sin(ry); ch_y = y + h + h * .45     # chimenea (el humo lo pone three)
     vil.box((cx_, ch_y, cz_), (.45, h * .5, .45), M['chim']); vil.box((cx_, ch_y + h * .25 + .05, cz_), (.55, .1, .55), M['chim'])
     CHIM.append((round(cx_, 2), round(ch_y + h * .25 + .1, 2), round(cz_, 2)))
@@ -366,24 +376,53 @@ rp.finish()
 random.seed(843)
 gj = OB('granja', .015); gs = OB('granja_nieve', 0, smooth=True)
 GX0, GX1, GZ = -0.2, 7.2, -17.5; GY = hgt(3.5, -15, False)
-def col(x, z, h, w=.36, d=.5, y0=0., ax='x'):
+def stoneb(o, c, size, m, ry=0.):                              # piedra tallada a mano: bloque con las esquinas desplazadas al azar
+    r = bmesh.ops.create_cube(o.bm, size=1.); vs = r['verts']
+    for v in vs: v.co = Vector((v.co.x * (1 + random.uniform(-.07, .07)), v.co.y * (1 + random.uniform(-.14, .14)), v.co.z * (1 + random.uniform(-.25, .25))))
+    M = Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(random.uniform(-.022, .022), 4, 'Z') @ Matrix.Rotation(random.uniform(-.05, .05), 4, 'X') @ Matrix.Diagonal((*size, 1))
+    o._fin(vs, m, M)
+SM = ['stone', 'stone2', 'stone3', 'stone2', 'stone']
+def col(x, z, h, w=.36, d=.5, y0=0., ax='x', face=True):
     sz = (w, h - y0, d) if ax == 'x' else (d, h - y0, w)
-    gj.box((x, GY - .2 + (h + y0) / 2 + .1, z), (sz[0], sz[1] + .2, sz[2]), M['stone'], ry=random.uniform(-.03, .03))
-    faces = [(0, -.25)] if ax == 'x' else [(-.25, 0), (.25, 0)]  # mampostería de piedras irregulares (delante; en las paredes de los lados, por las dos caras)
-    for (fx, fz) in faces:
-        for k in range(int((h - y0) / .2)):
-            for j in (-1, 1):
-                if random.random() < .88:
-                    m = M[random.choice(['stone', 'stone2', 'stone3', 'stone2', 'stone3' if random.random() < .3 else 'stone'])]
-                    ox, oz = (j * .085, 0) if ax == 'x' else (0, j * .085)
-                    sc = (random.uniform(.09, .12), random.uniform(.075, .1), .045) if ax == 'x' else (.045, random.uniform(.075, .1), random.uniform(.09, .12))
-                    gj.ico((x + fx + ox + random.uniform(-.03, .03), GY + y0 + .11 + k * .2 + random.uniform(-.03, .03), z + fz + oz), 1, m, sc=sc, sub=2)
-    c = (x, GY + h + .02, z); gs.ico(c, 1, M['snowcap'], sc=((w * .62, .1, d * .62) if ax == 'x' else (d * .62, .1, w * .62)), sub=2)
+    gj.box((x, GY - .2 + (h + y0) / 2 + .1, z), (sz[0] - .03, sz[1] + .2, sz[2] - .04), M['mortar'], ry=random.uniform(-.02, .02))
+    faces = ([(0, -.25, -1), (0, .25, 1)] if ax == 'x' else [(-.25, 0, -1), (.25, 0, 1)]) if face else []   # mampostería: hiladas de piedras planas, juntas finas
+    for (fx, fz, sg) in faces:
+        yy = GY + y0 - .02
+        while yy < GY + h - .06:
+            ch = min(random.choice([.1, .12, .14, .17, .2]), GY + h - yy); xx = -w / 2
+            while xx < w / 2 - .04:
+                L = min(random.uniform(.2, .36), w / 2 - xx)
+                if w / 2 - xx - L < .09: L = w / 2 - xx
+                cx = xx + L / 2; dd = random.uniform(.12, .17); cy = yy + ch / 2
+                if ax == 'x': c = (x + cx, cy, z + fz - sg * dd / 2 + sg * random.uniform(.0, .035)); size = (L - .022, ch - .022, dd)
+                else: c = (x + fx - sg * dd / 2 + sg * random.uniform(.0, .035), cy, z + cx); size = (dd, ch - .022, L - .022)
+                stoneb(gj, c, size, M[random.choice(SM)])
+                xx += L
+            yy += ch
+    # remate: losas planas encima y nieve
+    for j in (-1, 1):
+        L = w / 2; c = (x + j * w / 4, GY + h + .03, z) if ax == 'x' else (x, GY + h + .03, z + j * w / 4)
+        stoneb(gj, c, (L - .01, .07, d + .06) if ax == 'x' else (d + .06, .07, L - .01), M[random.choice(SM)])
+    c = (x, GY + h + .08, z); gs.ico(c, 1, M['snowcap'], sc=((w * .62, .1, d * .62) if ax == 'x' else (d * .62, .1, w * .62)), sub=2)
+FH = []
 x = GX0                                                        # muro de delante, con la TRONERA en x≈3.0
 while x <= GX1:
     h = 1.05 + random.uniform(-.12, .14) - (.45 if x > 6.3 else 0)
-    col(x, GZ, h)                                             # (sin tronera: asoman por encima del muro)
+    col(x, GZ, h, face=False); FH.append((x, h))              # (sin tronera: asoman por encima del muro)
     x += .36
+def hmin(a, b): return min((h for (x_, h) in FH if x_ + .18 > a and x_ - .18 < b), default=0.)
+for (fz, sg) in ((-.25, -1), (.25, 1)):                         # piedras del muro de delante en hiladas SEGUIDAS (juntas trabadas)
+    yy = GY - .02
+    while yy < GY + max(h for _, h in FH) - .06:
+        ch = random.choice([.1, .12, .14, .17, .2]); xx = GX0 - .18 + random.uniform(0, .15) * (sg < 0)
+        while xx < GX1 + .14:
+            L = min(random.uniform(.2, .44), GX1 + .18 - xx); top = GY + hmin(xx, xx + L)
+            che = min(ch, top - yy)
+            if che > .05:
+                dd = random.uniform(.12, .17)
+                stoneb(gj, (xx + L / 2, yy + che / 2, GZ + fz - sg * dd / 2 + sg * random.uniform(0, .035)), (L - .022, che - .022, dd), M[random.choice(SM)])
+            xx += L
+        yy += ch
 z = GZ                                                         # pared izquierda, alta en la esquina y rota hacia atrás, con ventana
 while z <= -11.6:
     f = (z - GZ) / 5.9; h = 2.7 - 1.9 * f + random.uniform(-.25, .25)
@@ -421,7 +460,7 @@ gj.box((9.6, GY + .55, -12.2), (2.3, .07, .05), M['post'], rz=.15)
 for i in range(46):                                            # carámbanos colgando del borde del muro de delante
     x = random.uniform(GX0, 6.2)
     if 2.75 < x < 3.3: continue
-    hh = random.uniform(.06, .22); gj.cyl((x, GY + .98, GZ - .25), (x, GY + .98 - hh, GZ - .25), .022, M['ice'], seg=6, r1=.002)
+    hh = random.uniform(.06, .22); gj.cyl((x, GY + .98, GZ - .31), (x, GY + .98 - hh, GZ - .31), .022, M['ice'], seg=6, r1=.002)
 for i in range(16):                                            # nieve amontonada contra el pie del muro
     x = GX0 + i * .5 + random.uniform(-.1, .1); gs.ico((x, GY - .05, GZ - .45), 1, M['snowcap'], sc=(random.uniform(.45, .7), random.uniform(.2, .34), .4), sub=2)
 gj.cyl((6.0, GY - .2, -18.6), (6.15, GY + .9, -18.5), .035, M['post'], seg=6); gj.box((6.15, GY + .98, -18.5), (.2, .26, .04), M['metal'])   # pala clavada en la nieve
