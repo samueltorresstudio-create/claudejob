@@ -155,8 +155,5 @@ const capucha3 = id => { const O = `M590,288 C800,288 960,400 1010,600 C1050,770
   <path d="${H}" fill="none" stroke="${TKc}" stroke-width="10"/>
   <path d="M296,830 C300,930 380,1040 470,1080" stroke="#8a6a44" stroke-width="10" fill="none" opacity=".0"/>
   ${[-1, 1].map(sd => `<path d="M${590 + sd * 70},1080 C${590 + sd * 80},1140 ${590 + sd * 60},1190 ${590 + sd * 74},1250" stroke="#d9cdb4" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="${590 + sd * 74 - 14}" y="1240" width="28" height="44" rx="10" fill="#8a5e36" stroke="${TKc}" stroke-width="5"/>`).join('')}
-  <path d="M300,330 C380,250 500,226 590,226 C690,226 800,250 880,330 C850,350 820,334 790,348 C750,370 720,346 680,356 C640,372 600,350 560,360 C520,372 480,350 440,360 C400,370 370,350 340,360 C320,366 306,350 300,330Z" fill="#f7fbff" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
-  <path d="M330,346 C380,362 430,356 480,364 C540,374 600,358 660,366 C720,374 790,356 860,344" stroke="#c9d8ea" stroke-width="13" fill="none" stroke-linecap="round"/>
-  <path d="M420,268 C470,248 520,240 570,240" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"/>
-  <path d="M368,362 C366,388 384,394 386,370" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/><path d="M760,356 C758,384 776,390 778,364" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/>`; };
+`; };   // (11-12) SIN el montón de nieve encima de la cabeza (al usuario no le gusta)
 CAST82.ene.hat = id => capucha3(id);

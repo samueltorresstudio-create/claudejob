@@ -52,3 +52,5 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Comparación final lado a lado con el 82: ¿engancha igual? ¿hay tantas caras? ¿tanto detalle? Si no, no se enseña.
 - (11-12, escena del cazador) «Muy parado, aburrido y robótico»: la cámara NO puede ir de punto a punto frenando en cada uno (smoothstep por tramo). Usar curva continua (Catmull-Rom), algo de cámara al hombro, y que los personajes ACTÚEN (gestos, reacciones, cambios de cara) en todo momento.
 - (11-12) Humo de chimenea: el usuario lo quiere NEGRO (casi negro arriba, gris carbón al salir para que se lea sobre los abetos).
+- (11-12) «Se corta el francotirador»: cuando la cámara se aleja de un personaje, que salga del plano limpio (por abajo y centrado en una grúa), nunca medio cortado por un lado ni con la cabeza cortada arriba.
+- (11-12) Capucha del francotirador: NADA encima de la cabeza (quitado el montón de nieve).
