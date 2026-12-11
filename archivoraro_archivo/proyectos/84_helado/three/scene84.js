@@ -133,7 +133,7 @@ const BULBS=[];{const onM=new THREE.MeshBasicMaterial({color:0xfffbe8}),offM=std
 const arrowL=new THREE.PointLight(0xffc880,0,9,1.6);arrowL.position.set(0,0,1.2);ARROW.add(arrowL);
 // nieve que salta al clavarse
 const SNOWB=[];for(let i=0;i<46;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xffffff,opacity:0}));scene.add(sp);SNOWB.push({sp,a:rnd()*6.28,v:.6+rnd()*1.6,up:1+rnd()*2.4});}
-const ARROW_K=1.15,ARROW_TARGET=[6.4,2.85,-45.25];   // la punta queda justo encima del francotirador (x 6.6)
+const ARROW_K=1.15,ARROW_TARGET=[6.4,3.45,-45.25];   // la punta queda por ENCIMA de la cabeza del francotirador, con aire (11-12, el usuario: «parece que le pincha la cabeza»; antes y=2.85)
 const ARROW_BASE=[ARROW_TARGET[0]-ATIP.tip[0]*ARROW_K,0,ARROW_TARGET[2]];ARROW.scale.setScalar(ARROW_K);
 function arrow(o,t){ARROW.visible=!!o;arrowL.intensity=0;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.08,yF=ARROW_TARGET[1]-ATIP.tip[1]*ARROW_K;const d=Math.min(1,Math.max(0,o.drop??1));
  const bounce=x=>{const n=7.5625,k=2.75;if(x<1/k)return n*x*x;if(x<2/k)return n*(x-=1.5/k)*x+.75;if(x<2.5/k)return n*(x-=2.25/k)*x+.9375;return n*(x-=2.625/k)*x+.984375;};
