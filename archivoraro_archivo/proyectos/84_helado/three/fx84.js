@@ -28,7 +28,8 @@ window.FX84 = (() => {
   function shot(k, meta, ground) { document.getElementById('bg').src = 'boc84/bg_' + k + '.jpg'; draw(BOC[k], meta[k], ground); }
   // draw(B, cam, ground): B = { chars: () => [...], fx: ['tipo:id' | {k, id, a}], word, k } — lo usan las fotos y el clip (clip84.js)
   function draw(B, cam, ground) {
-    const chars = B.chars().map(c => { if (c.foot[1] === 'SUELO') c.foot = [c.foot[0], ground, c.foot[2]]; if (c.foot[1] === 'SUELO-') { c.foot = [c.foot[0], ground - 1.0, c.foot[2]]; c.buried = ground; } return c; }); let ex = '', pre = '';
+    const chars = B.chars().map(c => { if (c.wall) { const w = proj(cam, [c.foot[0], c.wall, -17.75]); c.clipY = w[1]; }   // escondido detrás del muro: se corta en el borde de arriba del muro
+      if (c.foot[1] === 'SUELO') c.foot = [c.foot[0], ground, c.foot[2]]; if (c.foot[1] === 'SUELO-') { c.foot = [c.foot[0], ground - 1.0, c.foot[2]]; c.buried = ground; } return c; }); let ex = '', pre = '';
     const by = id => chars.find(c => c.id === id);
     // mano que va a un punto de OTRO personaje (p. ej. la colleja: la mano del sargento sobre el casco del helado): pose.R.to = [id, x, y]
     chars.forEach(c => ['L', 'R'].forEach(sd => { const a = c.pose && c.pose[sd]; if (!a || !a.to) return; const [tid, tx, ty] = a.to, T = pt(cam, by(tid), tx, ty);

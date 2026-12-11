@@ -3,10 +3,10 @@ Voz: ElevenLabs «Stickmans», estabilidad «Natural». 200 palabras ≈ 67 s a 
 
 PARA ELEVENLABS (v2):
 Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte bajo cero.
-[angry] Su sargento le da una colleja: «¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
+[angry] Su compañero le da una colleja: «¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
 Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
 Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.
-Desde ese día, la trinchera entera le llama «el helado».
+Desde ese día, todos le llaman «el helado».
 «Oye, helado, ¿hoy de qué sabor?»
 Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.
 Solo tiene que esperar a que alguien asome… y respirar tranquilo.
@@ -15,16 +15,16 @@ Verás: con este frío, cada vez que respiras te sale humo, como a una chimenea.
 Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.
 Con la boca llena de nieve, el aliento del helado sale frío… y no echa humo.
 Así que el helado espera… espera… y detrás de la roca sube una nubecita blanca.
-[deadpan] El sargento le quita el fusil, se mete un puñado de nieve en la boca… y dispara.
+[deadpan] Su compañero le quita el fusil, se mete un puñado de nieve en la boca… y dispara.
 
 RESUMEN (5 líneas):
-1. Gancho: un francotirador se llena la boca de nieve antes de apuntar; el sargento le da una colleja y se burla.
-2. Él ni contesta y mira horas una sola roca; la trinchera le llama «el helado».
+1. Gancho: un francotirador se llena la boca de nieve antes de apuntar; su compañero le da una colleja y se burla.
+2. Él ni contesta y mira horas una sola roca; todos le llaman «el helado».
 3. Punto de vista enemigo: francotirador blanco sobre blanco bajo la nieve, invisible, esperando.
 4. Verás: con frío el aliento hace nube (como el humo de una chimenea) y delata; con nieve en la boca no sale.
-5. Detrás de la roca sube una nubecita; el sargento le quita el fusil, se mete nieve en la boca y dispara.
+5. Detrás de la roca sube una nubecita; su compañero le quita el fusil, se mete nieve en la boca y dispara.
 
-Sitios: trinchera nevada + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
+Sitios: escondite en las ruinas de una granja en la tierra de nadie nevada (los dos tumbados bajo sábanas blancas tras un muro roto) + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
 quejas_usuario.md (A) pasada: 200 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
 «Verás:» al ~60 %, cada frase dibujable con personajes, remata el que se burlaba.
 

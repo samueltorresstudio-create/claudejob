@@ -48,6 +48,26 @@ Object.assign(CAST82, {
   baj4: { tipo: 'bajito', ropa: 'guerrera', pal: 'KAKI', hat: id => `<g transform="translate(0,-70) rotate(5,590,600)">${brodie(id, PAL82.KAKI)}${snowHat()}</g>`, faceTop: (id, f) => glasses2(f, '#3a2a20', 80) },
   ene: { tipo: 'normal', ropa: 'nieve', pal: 'NIEVE', hat: id => capucha(id) },
 });
+// ---------- (v3, 11-12) EL COMPAÑERO del helado: personaje NUEVO pedido por el usuario. Alto y flaco, gorro de piel con orejeras
+// (ushanka) atadas con cordones, prismáticos al cuello y, como el helado, una SÁBANA BLANCA de camuflaje echada por los hombros.
+const capa = (P, y0, sheet = '#f3f5f8') => { const w = (P.wt || 220) + 70, yb = y0 + P.h * .62;   // sábana abierta por delante (dos faldones)
+  return [-1, 1].map(sd => { const X = v => 595 + sd * v; return `<path d="M${X(w * .42)},${y0 - 25} C${X(w * .8)},${y0 - 40} ${X(w)},${y0} ${X(w + 25)},${y0 + 60} L${X(w + 45)},${yb} q${-sd * 35},26 ${-sd * 70},0 q${-sd * 35},26 ${-sd * 70},2 q${-sd * 30},22 ${-sd * 60},-4 C${X(w * .5)},${y0 + 300} ${X(w * .52)},${y0 + 120} ${X(w * .42)},${y0 - 25}Z" fill="${sheet}" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M${X(w * .8)},${y0 + 70} C${X(w * .78)},${y0 + 220} ${X(w * .86)},${y0 + 330} ${X(w * .8)},${yb - 15}" stroke="#c9d3df" stroke-width="12" fill="none" stroke-linecap="round"/>`; }).join(''); };
+const prismaticos = (y) => `<path d="M480,${y - 260} L560,${y - 20} M710,${y - 260} L630,${y - 20}" stroke="#4a3a2a" stroke-width="12" fill="none"/>
+  ${[-1, 1].map(sd => `<rect x="${595 + sd * 48 - 38}" y="${y - 30}" width="76" height="120" rx="18" fill="#2e2a26" stroke="${TKc}" stroke-width="8"/><ellipse cx="${595 + sd * 48}" cy="${y + 90}" rx="34" ry="12" fill="#7fa6c8" stroke="${TKc}" stroke-width="6"/>`).join('')}
+  <rect x="567" y="${y + 10}" width="56" height="36" fill="#4a443c" stroke="${TKc}" stroke-width="6"/>`;
+ROPA.com = (P, y0, y1) => ROPA.guerrera(P, y0, y1) + capa(P, y0) + prismaticos(y0 + P.h * .3);
+ROPA.helado3 = (P, y0, y1) => ROPA.helado(P, y0, y1) + capa(P, y0);
+const ushanka = id => { const fur = (x0, x1, y, r, c) => { let o = ''; for (let x = x0; x <= x1; x += r * 1.05) o += `<circle cx="${x}" cy="${y + Math.sin(x * .09) * 7}" r="${r + (x * 7 % 8)}" fill="${c}"/>`; return o; };
+  return `<defs><radialGradient id="${id}Us" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7a5a3e"/><stop offset="1" stop-color="#4e3624"/></radialGradient></defs>
+  ${[-1, 1].map(sd => `<path d="M${590 + sd * 270},530 C${590 + sd * 330},560 ${590 + sd * 345},700 ${590 + sd * 330},860 C${590 + sd * 300},900 ${590 + sd * 240},900 ${590 + sd * 225},860 L${590 + sd * 225},560Z" fill="#c9b08e" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M${590 + sd * 285},870 C${590 + sd * 290},930 ${590 + sd * 270},960 ${590 + sd * 280},1010" stroke="#3a2a1c" stroke-width="7" fill="none"/>`).join('')}
+  <path d="M290,560 C280,420 400,330 590,325 C780,330 900,420 890,560 Z" fill="url(#${id}Us)" stroke="${TKc}" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M590,330 L590,470" stroke="#3a2818" stroke-width="10"/><path d="M420,380 C470,350 520,340 560,340" stroke="#9a7a58" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <rect x="250" y="500" width="680" height="110" rx="50" fill="#c9b08e" stroke="${TKc}" stroke-width="12"/>${fur(270, 910, 505, 20, '#dcc6a4')}${fur(280, 900, 590, 16, '#b89c78')}
+  <path d="M400,330 C470,300 560,296 640,300 C720,306 800,340 850,380" stroke="#f7fbff" stroke-width="28" fill="none" stroke-linecap="round"/>`; };
+CAST82.com = { tipo: 'flaco', ropa: 'com', pal: 'KAKI2', hat: id => `<g transform="translate(0,-30)">${ushanka(id)}</g>` };
+CAST82.hel3 = Object.assign({}, CAST82.hel, { ropa: 'helado3' });
 // puñado de nieve en la mano (bola irregular con contorno y migas)
 if (window.ACT && ACT.PROP) {
   ACT.PROP.nieve = s => `<g transform="scale(${s})"><path d="M-70,10 C-80,-40 -40,-75 0,-70 C40,-85 85,-45 75,0 C90,40 45,80 0,70 C-45,85 -85,50 -70,10Z" fill="#ffffff" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>

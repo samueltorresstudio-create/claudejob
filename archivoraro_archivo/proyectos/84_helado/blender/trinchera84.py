@@ -19,7 +19,7 @@ random.seed(84)
 G = 2.2; HW = 1.0   # semiancho de la trinchera
 def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'mudwall', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'tree', 'water', 'canvas',
-                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2']}
+                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2', 'stone', 'brick', 'sheet', 'hay', 'stone2', 'stone3']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):   # elipsoide girado (sacos)
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -338,7 +338,7 @@ lv.finish(); tk.finish()
 tg = OB('telegrafo', .01); tw = OB('telegrafo_cables', 0)
 PT = []
 for k in range(-6, 7):
-    x = k * 9.0 + 1.5; z = 7.5; y0 = hgt(x, z, False); PT.append((x, y0 + 6.2, z))
+    x = k * 9.0 + 1.5; z = 14.5; y0 = hgt(x, z, False); PT.append((x, y0 + 6.2, z))
     tg.cyl((x, y0 - .3, z), (x, y0 + 6.4, z), .13, M['post'], seg=10, r1=.1); tg.box((x, y0 + 6.0, z), (1.5, .12, .14), M['post'])
     for dx in (-.6, -.2, .2, .6): tg.cyl((x + dx, y0 + 6.06, z), (x + dx, y0 + 6.22, z), .04, M['tin'], seg=6)
 for a, b in zip(PT[:-1], PT[1:]):
@@ -359,6 +359,74 @@ for (x, kind) in [(-7.6, 'cal'), (-7.0, 'cam'), (-6.2, 'cal2'), (-5.6, 'cam2')]:
     rp.box((x, yr + .02, zr), (.14, .04, .05), M['metal'])   # pinza
     ell(rp, (x, yr - .02, zr), (.2, .03, .04), 0, M['snowcap'], seg=8, rings=4)
 rp.finish()
+
+# ---------------- (84 v3, 11-12) ESCONDITE DEL HELADO: RUINAS DE UNA GRANJA EN LA TIERRA DE NADIE ----------------
+# El usuario: un francotirador no está en la trinchera, está escondido en el campo. Muro bajo delante (cara al enemigo, -z) con una
+# tronera por donde asoma el fusil; paredes laterales rotas, vigas del tejado caídas, tejas, ladrillos, balas de paja, rueda de carro.
+random.seed(843)
+gj = OB('granja', .015); gs = OB('granja_nieve', 0, smooth=True)
+GX0, GX1, GZ = -0.2, 7.2, -17.5; GY = hgt(3.5, -15, False)
+def col(x, z, h, w=.36, d=.5, y0=0., ax='x'):
+    sz = (w, h - y0, d) if ax == 'x' else (d, h - y0, w)
+    gj.box((x, GY - .2 + (h + y0) / 2 + .1, z), (sz[0], sz[1] + .2, sz[2]), M['stone'], ry=random.uniform(-.03, .03))
+    if ax == 'x':                                               # cara de delante (hacia el enemigo): mampostería de piedras irregulares
+        for k in range(int((h - y0) / .2)):
+            for j in (-1, 1):
+                if random.random() < .88:
+                    m = M[random.choice(['stone', 'stone2', 'stone3', 'stone2', 'rock' if random.random() < .15 else 'stone'])]
+                    gj.ico((x + j * .085 + random.uniform(-.03, .03), GY + y0 + .11 + k * .2 + random.uniform(-.03, .03), z - .25), 1, m, sc=(random.uniform(.09, .12), random.uniform(.075, .1), .05), sub=1)
+    c = (x, GY + h + .02, z); gs.ico(c, 1, M['snowcap'], sc=((w * .62, .1, d * .62) if ax == 'x' else (d * .62, .1, w * .62)), sub=2)
+x = GX0                                                        # muro de delante, con la TRONERA en x≈3.0
+while x <= GX1:
+    h = 1.05 + random.uniform(-.12, .14) - (.45 if x > 6.3 else 0)
+    if 2.8 < x < 3.25: col(x, GZ, .52); col(x, GZ, h, y0=.82)
+    else: col(x, GZ, h)
+    x += .36
+z = GZ                                                         # pared izquierda, alta en la esquina y rota hacia atrás, con ventana
+while z <= -11.6:
+    f = (z - GZ) / 5.9; h = 2.7 - 1.9 * f + random.uniform(-.25, .25)
+    if -15.6 < z < -14.6: col(GX0, z, .9, ax='z'); col(GX0, z, h, y0=1.75, ax='z')
+    else: col(GX0, z, max(.3, h), ax='z')
+    z += .36
+z = GZ                                                         # esquina derecha: muñón alto que se acaba enseguida
+while z <= -14.2:
+    h = 3.1 - (z - GZ) * .9 + random.uniform(-.3, .2); col(GX1, z, max(.25, h), ax='z'); z += .36
+x = GX0                                                        # pared de atrás casi caída (muñones)
+while x <= GX1:
+    if random.random() < .7: col(x, -11.5, random.uniform(.15, .65))
+    x += .36
+gj.box((GX0, GY + 1.3, -15.1), (.6, .08, 1.0), M['post']); gj.box((GX0, GY + 1.72, -15.1), (.6, .08, 1.0), M['post'])   # marco de la ventana rota
+gj.box((GX0 + .05, GY + 1.5, -15.1), (.08, .45, .06), M['post'], rx=.3)
+for (a, b, r) in [((.1, 2.65, -16.8), (3.2, .15, -13.6), .13), ((7.0, 2.9, -17.2), (4.6, .1, -14.2), .12), ((.0, 2.0, -13.0), (2.2, .1, -11.9), .11), ((5.5, .9, -12.0), (6.8, .1, -15.5), .1)]:
+    p0 = (a[0], GY + a[1], a[2]); p1 = (b[0], GY + b[1], b[2]); gj.cyl(p0, p1, r, M['post'], seg=8)    # vigas del tejado caídas
+    gs.cyl((p0[0], p0[1] + r * .8, p0[2]), (p1[0], p1[1] + r * .8, p1[2]), r * .75, M['snowcap'], seg=8)
+for i in range(40):                                            # tejas y ladrillos por el suelo, montones de escombro
+    x, z = random.uniform(.3, 6.8), random.uniform(-16.4, -11.8)
+    if 2.2 < x < 4.8 and z < -15.6: continue                      # sitio de los dos tiradores, libre
+    gj.box((x, GY + .05, z), (.32, .04, .2) if i % 2 else (.22, .1, .12), M['roof' if i % 2 else 'brick'], ry=random.uniform(0, 3), rx=random.uniform(-.4, .4))
+for (x, z, r) in [(1.1, -12.6, .7), (6.0, -12.4, .55), (.8, -16.6, .45)]:
+    gj.ico((x, GY - .1, z), 1, M['stone'], sc=(r, r * .55, r * .8), sub=1); gs.ico((x, GY + r * .3, z), 1, M['snowcap'], sc=(r * .8, r * .25, r * .7), sub=2)
+for (x, z) in [(5.6, -13.3), (6.3, -13.6)]:                    # balas de paja con nieve
+    gj.cyl((x - .45, GY + .3, z), (x + .45, GY + .3, z), .32, M['hay'], seg=14); gs.cyl((x - .47, GY + .58, z), (x + .47, GY + .58, z), .14, M['snowcap'], seg=10)
+gj.torus((1.6, GY + .55, -12.3), .55, .06, M['post'], seg=22, axis='X')       # rueda de carro apoyada
+for k in range(8): a = k / 8 * 6.283; gj.cyl((1.6, GY + .55, -12.3), (1.6, GY + .55 + .5 * math.sin(a), -12.3 + .5 * math.cos(a)), .025, M['post'], seg=5)
+gj.cyl((4.9, GY, -12.8), (4.9, GY + .32, -12.8), .16, M['tin'], seg=14, r1=.19)     # cubo
+gj.box((2.0, GY + .06, -13.2), (1.0, .05, 1.9), M['plank'], ry=.4)            # puerta tirada en el suelo
+gj.box((5.2, GY + .15, -16.5), (.55, .3, .32), M['crate'], ry=.2)             # caja de munición junto a los tiradores
+for (x, z, h) in [(8.5, -12, .9), (9.6, -12.3, 1.0), (10.7, -12.2, .7), (-1.5, -11.2, .8)]:   # restos de valla
+    gj.cyl((x, GY - .3, z), (x + .05, GY + h, z), .06, M['post'], seg=6)
+gj.box((9.6, GY + .55, -12.2), (2.3, .07, .05), M['post'], rz=.15)
+for i in range(46):                                            # carámbanos colgando del borde del muro de delante
+    x = random.uniform(GX0, 6.2)
+    if 2.75 < x < 3.3: continue
+    hh = random.uniform(.06, .22); gj.cyl((x, GY + .98, GZ - .25), (x, GY + .98 - hh, GZ - .25), .022, M['ice'], seg=6, r1=.002)
+for i in range(16):                                            # nieve amontonada contra el pie del muro
+    x = GX0 + i * .5 + random.uniform(-.1, .1); gs.ico((x, GY - .05, GZ - .45), 1, M['snowcap'], sc=(random.uniform(.45, .7), random.uniform(.2, .34), .4), sub=2)
+for k, (x0, w, dr) in enumerate([(4.75, .9, .7), (.9, .7, .45)]):   # sábanas blancas echadas por encima del muro
+    gj.box((x0, GY + 1.1, GZ), (w, .05, .62), M['sheet']); gj.box((x0, GY + 1.08 - dr / 2, GZ - .31), (w * .96, dr, .04), M['sheet'], rx=-.08)
+    gj.box((x0 - w * .3, GY + 1.06 - dr * .55, GZ - .34), (.06, dr * .9, .05), M['sheet'])
+gj.cyl((6.0, GY - .2, -18.6), (6.15, GY + .9, -18.5), .035, M['post'], seg=6); gj.box((6.15, GY + .98, -18.5), (.2, .26, .04), M['metal'])   # pala clavada en la nieve
+gj.finish(); gs.finish()
 sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)
 sx, sz = -2.6, .66                     # junto a los soldados que se calientan (b1)
 sv.cyl((sx, 0, sz), (sx, .5, sz), .2, M['metal'], seg=16); sv.cyl((sx, .5, sz), (sx, .54, sz), .23, M['dark'], seg=16)
@@ -367,6 +435,6 @@ sv.box((sx, .18, sz - .2), (.14, .1, .02), M['fire'])
 sv.cyl((sx - .06, .54, sz - .04), (sx - .06, .7, sz - .04), .11, M['kettle'], seg=14, r1=.09); sv.cyl((sx - .06, .7, sz - .04), (sx - .06, .73, sz - .04), .05, M['kettle'], seg=10)
 sv.cyl((sx + .03, .6, sz - .04), (sx + .17, .72, sz - .04), .022, M['kettle'], seg=6)
 sv.finish()
-import json; json.dump({'chimeneas': CHIM, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
+import json; json.dump({'granjaY': round(GY, 3), 'chimeneas': CHIM, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera84.glb'), export_format='GLB', export_apply=True)
 print('OK')
