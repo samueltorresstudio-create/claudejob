@@ -1,2 +1,142 @@
 /home/user/claudejob/archivoraro_archivo/proyectos/84_helado/blender/trinchera84.py:16: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
   m = bpy.data.materials.new(name); m.use_nodes = True; MATS[name] = m; return m
+SUELO_SNIPER 2.089 BASE_ARBOL 2.147
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+13:14:23 | INFO: Starting glTF 2.0 export
+13:14:23 | INFO: Extracting primitive: abetos
+13:14:23 | INFO: Primitives created: 2
+13:14:23 | INFO: Extracting primitive: abetos_troncos
+13:14:23 | INFO: Primitives created: 1
+13:14:23 | INFO: Extracting primitive: alambrada_granja
+13:14:23 | INFO: Primitives created: 2
+13:14:23 | INFO: Extracting primitive: alambradas
+13:14:24 | INFO: Primitives created: 3
+13:14:24 | INFO: Extracting primitive: alambradas2
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: amapolas
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'amapolas' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: amapolas2
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'amapolas2' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: arbol0
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: arbol1
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: arbol2
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: arbol3
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: arbol4
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: arbol5
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: bandera
+13:14:24 | INFO: Primitives created: 4
+13:14:24 | INFO: Extracting primitive: behind
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: bosque_abetos
+13:14:24 | INFO: Primitives created: 4
+13:14:24 | INFO: Extracting primitive: bosque_nieve
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: bosque_troncos
+13:14:24 | INFO: Primitives created: 3
+13:14:24 | INFO: Extracting primitive: cabana
+13:14:24 | INFO: Primitives created: 11
+13:14:24 | INFO: Extracting primitive: cabana_nieve
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: cables
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: campo
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: carambanos
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: charcos
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: colinas
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: copas
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: cortina
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: duck
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: dugout
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: enemigo
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: estufa
+13:14:24 | INFO: Primitives created: 4
+13:14:24 | INFO: Extracting primitive: farol
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: farol_luz
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: firestep
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: globos
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: granja
+13:14:24 | INFO: Primitives created: 3
+13:14:24 | INFO: Extracting primitive: granja.001
+13:14:24 | INFO: Primitives created: 13
+13:14:24 | INFO: Extracting primitive: granja_extra
+13:14:24 | INFO: Primitives created: 14
+13:14:24 | INFO: Extracting primitive: granja_extra_nieve
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: granja_nieve
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: llama
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: loophole
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: matas
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'matas' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: matas2
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'matas2' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: nieve_sacos
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: nomansland
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: postes
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: props
+13:14:24 | INFO: Primitives created: 7
+13:14:24 | INFO: Extracting primitive: pueblo
+13:14:24 | INFO: Primitives created: 9
+13:14:24 | INFO: Extracting primitive: restos
+13:14:24 | INFO: Primitives created: 4
+13:14:24 | INFO: Extracting primitive: revest
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: roca
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: roca_nieve
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: ropa_tendida
+13:14:24 | INFO: Primitives created: 5
+13:14:24 | INFO: Extracting primitive: sandbags
+13:14:24 | INFO: Primitives created: 2
+13:14:24 | INFO: Extracting primitive: tallos
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'tallos' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: tallos2
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'tallos2' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: telegrafo
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'telegrafo' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: telegrafo_cables
+13:14:24 | INFO: Primitives created: 0
+13:14:24 | WARNING: Mesh 'telegrafo_cables' has no primitives and will be omitted.
+13:14:24 | INFO: Extracting primitive: trinchera_extra
+13:14:24 | INFO: Primitives created: 8
+13:14:24 | INFO: Extracting primitive: troncos
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Extracting primitive: ventisqueros
+13:14:24 | INFO: Primitives created: 1
+13:14:24 | INFO: Finished glTF 2.0 export in 1.0414230823516846 s
+
+OK
+FIN
