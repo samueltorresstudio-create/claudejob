@@ -165,6 +165,24 @@ window.PRONE = function (ch) {
   const id = ch.id, L = ch.len || 620, by = 2060, k = ch.breath || 0, kick = ch.kick || 0;
   const head = PJ82(Object.assign({}, ch, { pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
   const ink = '#1a1210', W1 = '#f4f6f8', W2 = '#dde4ea', W3 = '#b9c4ce';
+  // (v3) VISTO DE FRENTE (planos desde la granja): mira y apunta HACIA la cámara. Detrás asoma la espalda y las suelas de las botas;
+  // brazos finos con los codos en la nieve; fusil de frente (boca del cañón y lente de la mira); metido en la nieve, con sombra.
+  if (ch.front) { const TK = '#261717', cx = 595; let o = `<ellipse cx="${cx}" cy="${by + 10}" rx="620" ry="70" fill="#8a96a6" opacity=".35"/>`;
+    o += `<path d="M${cx - 430},${by - 60} C${cx - 420},${by - 330} ${cx + 420},${by - 330} ${cx + 430},${by - 60} Z" fill="${W2}" stroke="${ink}" stroke-width="16"/>
+      <path d="M${cx - 360},${by - 230} C${cx - 200},${by - 330} ${cx + 200},${by - 330} ${cx + 360},${by - 230}" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/>`;
+    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 230},${by - 330 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 12})"><rect x="-55" y="-70" width="110" height="140" rx="40" fill="#3a2618" stroke="${ink}" stroke-width="12"/><path d="M-35,-40 h70 M-35,-10 h70 M-35,20 h70" stroke="#6a5444" stroke-width="9"/></g>`;
+    o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})">${head}</g></g>`;
+    const arm = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1]} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="26" fill="none" stroke-linecap="round"/>`, hd = ([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${TK}"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".8"/>`;
+    const HL = [cx - 110, by - 175], HR_ = [cx + 120, by - 200];
+    o += arm([cx - 330, by - 60], [cx - 300, by - 40], HL) + arm([cx + 330, by - 60], [cx + 300, by - 40], HR_);
+    o += `<path d="M${cx - 30},${by - 170} L${cx - 110},${by - 50} M${cx - 30},${by - 170} L${cx + 50},${by - 50}" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
+      <rect x="${cx - 95}" y="${by - 260}" width="130" height="90" rx="20" fill="#9a6030" stroke="${ink}" stroke-width="12"/>
+      <circle cx="${cx - 30}" cy="${by - 200}" r="34" fill="#4a5058" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 200}" r="14" fill="#111"/>
+      <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    o += hd(HL) + hd(HR_);
+    o += `<path d="M${cx - 640},${by + 30} C${cx - 560},${by - 120} ${cx - 300},${by - 95} ${cx - 120},${by - 100} C${cx + 100},${by - 125} ${cx + 380},${by - 90} ${cx + 560},${by - 110} C${cx + 640},${by - 60} ${cx + 660},${by} ${cx + 640},${by + 30} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M${cx - 500},${by - 70} q120,-40 260,-20 M${cx + 160},${by - 90} q140,-30 300,-10" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+    return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath></defs>` + o; }
   const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
   let s = `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath>
     <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
@@ -173,6 +191,7 @@ window.PRONE = function (ch) {
   const sh = [x0 + 30, by - 235 - 10 * k], hip = [x0 + L * .62, by - 175 - 6 * k], kn1 = [x0 + L * .9, by - 95], ft1 = [x1 + 150, by - 70], kn2 = [x0 + L * .88, by - 40], ft2 = [x1 + 190, by - 25];
   const leg = (h, kn, ft, c) => `<path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${ink}" stroke-width="150" fill="none" stroke-linecap="round"/><path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${c}" stroke-width="124" fill="none" stroke-linecap="round"/>`;
   const boot = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(.68)"><path d="M-55,-60 L60,-60 C90,-60 100,-20 100,10 L100,70 L-55,70 Z" fill="#4a3020" stroke="${ink}" stroke-width="13" stroke-linejoin="round"/><rect x="88" y="-62" width="34" height="136" rx="10" fill="#241812" stroke="${ink}" stroke-width="10"/><path d="M95,-40 h24 M95,-10 h24 M95,20 h24 M95,50 h24" stroke="#5a4636" stroke-width="7"/></g>`;
+  s += `<ellipse cx="${x0 + L * .45}" cy="${by + 6}" rx="${L * .85}" ry="40" fill="#8a96a6" opacity=".35"/>`;   // sombra en la nieve (que no parezca pegado)
   s += leg(hip, kn2, ft2, W3) + boot(ft2[0] + 20, ft2[1] - 10, -20 + 6 * kick);
   s += leg(hip, kn1, ft1, W2) + boot(ft1[0] + 20, ft1[1] - 20, -35 - 30 * kick);
   // tronco: hombros redondos → espalda que baja → culo → muslo; pegado al suelo
@@ -213,7 +232,7 @@ window.PRONE = function (ch) {
      <path d="M-640,-14 C-600,-40 -540,-40 -500,-14 C-540,0 -600,0 -640,-14 Z" fill="#f4f6f8" stroke="${ink}" stroke-width="7"/></g>`;
   s += handP(RH) + armP([x0 - 150, by - 26], [x0 - 330, by - 6], FH) + handP(FH);
   // nieve amontonada delante del cuerpo (está metido en un hoyo de nieve)
-  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 30} ${x0 + 120},${by - 22} ${x0 + 300},${by - 20} C${x0 + 600},${by - 45} ${x0 + 900},${by - 22} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 62} ${x0 + 120},${by - 50} ${x0 + 300},${by - 48} C${x0 + 600},${by - 78} ${x0 + 900},${by - 50} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
   const sc = 1.75, g = inner => `<g transform="translate(${x0},${by}) scale(${sc}) translate(${-x0},${-by})">${inner}</g>`;
   const parts = s.split('<!--C-->');
   return g(body) + parts[0] + g(parts[1] || '');
@@ -314,6 +333,17 @@ window.FXX = (() => {
     if (a > 0 && a < 1) { const x = A[0] + (B[0] - A[0]) * a, y = A[1] + (B[1] - A[1]) * a - Math.sin(a * Math.PI) * 260 * S; o += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(70 * S)}" fill="#ffffff" stroke="#6a7a8c" stroke-width="${n(8 * S)}"/>`; }
     const h = f.hit || 0; if (h > 0 && h < 1) for (let i = 0; i < 16; i++) { const an = -Math.PI / 2 + (i / 15 - .5) * 3.2, v = (160 + (i * 47 % 120)) * S * 2.2, px = B[0] + Math.cos(an) * v * h, py = B[1] + Math.sin(an) * v * h + 500 * S * 2 * h * h;
       o += `<circle cx="${n(px)}" cy="${n(py)}" r="${n((14 + i % 4 * 8) * S * 2)}" fill="#ffffff" stroke="#8a9aac" stroke-width="${n(3 * S * 2)}" opacity="${(1 - h).toFixed(2)}"/>`; }
+    return o; };
+  // (v3) IMPACTO cómico del balazo (sin sangre): estallido amarillo con borde rojo y «¡PLAF!»; f.x/f.y en el dibujo del personaje, a 0→1
+  F.impacto = (cam, c, f, a, pt) => { if (a <= 0) return ''; const [x, y, S] = pt(cam, c, f.x ?? 595, f.y ?? 1350), k = a < .25 ? a / .25 * 1.25 : 1.25 - .25 * Math.min(1, (a - .25) / .2), R = 330 * S * k, op = a > .8 ? 1 - (a - .8) / .2 : 1;
+    let pts = ''; for (let i = 0; i < 24; i++) { const r = i % 2 ? R * .55 : R * (1 + .12 * Math.sin(i * 2.3)), an = i / 24 * 2 * Math.PI; pts += `${n(x + r * Math.cos(an))},${n(y + r * Math.sin(an))} `; }
+    return `<g opacity="${n(op)}"><polygon points="${pts}" fill="#fff3a0" stroke="#e8402a" stroke-width="${n(16 * S * k)}" stroke-linejoin="round"/>
+      <text x="${n(x)}" y="${n(y + 34 * S * k)}" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="${n(120 * S * k)}" fill="#e8402a" stroke="#1a1210" stroke-width="${n(8 * S * k)}" paint-order="stroke" transform="rotate(-8 ${n(x)} ${n(y)})">¡PLAF!</text></g>`; };
+  // ESTRELLITAS de mareo girando alrededor de la cabeza (KO cómico); f.t tiempo, f.y altura en el dibujo
+  F.estrellas = (cam, c, f, a, pt) => { if (a <= 0) return ''; const [x, y, S] = pt(cam, c, 595, f.y ?? 1220); let o = '';
+    for (let i = 0; i < 4; i++) { const an = (f.t || 0) * 5 + i * Math.PI / 2, ex = x + Math.cos(an) * 330 * S, ey = y + Math.sin(an) * 70 * S, r = (52 + 14 * Math.sin(an)) * S * Math.min(1, a * 3);
+      let p = ''; for (let j = 0; j < 10; j++) { const rr = j % 2 ? r * .45 : r, b = j / 10 * 2 * Math.PI - Math.PI / 2; p += `${n(ex + rr * Math.cos(b))},${n(ey + rr * Math.sin(b))} `; }
+      o += `<polygon points="${p}" fill="#ffd84a" stroke="#1a1210" stroke-width="${n(8 * S)}" stroke-linejoin="round"/>`; }
     return o; };
   return F;
 })();

@@ -82,19 +82,20 @@ scoop(S0['C'] + .7 * kC, .05); crunch(S0['C'] + 1.35 * kC, .14); gulp(tw(2, 'tra
 D0 = S0['D']; HOR = tw(3, 'horas'); MIR = tw(3, 'mirando')
 m.amb(m.bed_noise(300, 2500, .6, .3), D0, S0['E'], .01)
 whoosh(D0 + .55, .05, .35); m.add(m.noise(.12, 600, 6000, .001, .09), D0 + 1.0, .12); thud(D0 + 1.0, .08)
-flap(HOR - .3, 7); [peck(HOR + .5 + k * .28) for k in range(5)]
-tick(HOR - .55, MIR); snore(HOR + .9, S0['E'])
+TL0 = HOR - .45; TL1 = MIR - .12                                  # (v3) cámara rápida: día → noche → día
+m.add(m.sweep(300, 1400, TL1 - TL0, .3), TL0, .05); tick(TL0, TL1, .06, .03); whoosh(TL0, .05, .4); whoosh(TL1 - .1, .06, .35)
+for k in range(int((TL1 - TL0) / .11)): m.add(m.noise(.05, 900, 4000, .005, .03), TL0 + k * .11, .025, .2 * ((k % 2) * 2 - 1))   # el compañero a toda velocidad
 # E · el apodo: cartel, risas, cucurucho, el pájaro se va
 HEL = tw(4, 'heladero'); OYE = tw(5, 'oye'); SAB = tw(5, 'sabor')
 thud(HEL - .2, .1); clank(HEL + .3, .05); sparkle(HEL + .4, .03)
 laugh(HEL + .1, .05); laugh(tw(5, 'heladero') + .15, .05); laugh(SAB + .3, .045)
-m.ding(OYE + .1, .04, 1568); flap(SAB + .15, 9, .05)
+m.ding(OYE + .1, .04, 1568)
 # F · CORTE 1 al enemigo: el conejo salta hasta él, olfatea y se le sube a la espalda; la mira se cierra
 m.sting(F0 + .05, .08); m.heartbeat(F0 + 1.5, G0 + 2.5, 70, .05)
 BLA = tw(6, 'blanco'); NAD = tw(6, 'nadie'); VE = tw(6, 'lo') - .16
-k = F0 + .3
-while k < BLA - .1: hop(k, .04); k += .42
-sniff(BLA + .1, .04); boing(NAD + .05, .06); hop(NAD + .45, .05)
+whoosh(F0 + .05, .07, 1.6); whoosh(F0 + 2.0, .04, .8)              # vuelo rasante largo por la tierra de nadie
+m.add(m.noise(.6, 500, 5000, .05, .4), BLA - .2, .05)                # le cae nieve encima
+m.ding(NAD + .15, .03, 2093)                                         # guiño
 whoosh(VE, .05, .6); clank(F0 + 7.75, .08)
 # G · por la mira: asoma el casco de cebo; fuera, vaho y ¡ERROR!
 ASO = tw(7, 'asome'); RES = tw(7, 'respirar'); ERR = tw(8, 'error')
@@ -103,7 +104,9 @@ whoosh(RES - .25, .05, .4)
 for k in range(3): breath(RES + k * 1.0, .06)
 squeak(ERR - 1.2, .6); thud(ERR - .12, .2); slap(ERR - .1, .2); m.sting(ERR, .07)
 # H · «Verás»: el vaho sube y la cámara vuela al bosque
-whoosh(H0 + .9, .06, 1.2)
+RS = tw(9, 'respiras'); HU = tw(9, 'humo'); CHM = tw(9, 'chimenea')
+for w_, g_ in ((RS, .05), (HU, .06), (CHM, .08)): m.add(m.noise(.35, 300, 2000, .15, .15), w_ - .45, .03); breath(w_, g_, 1.0)
+m.sting(S0['I'] + .02, .05)                                          # CORTE a la cabaña (otro escenario)
 # I · el cazador olfatea y el humo de la chimenea crepita
 sniff(S0['I'] + .45 * ST['I'] / 7.0, .06)
 k = S0['I'] + 2.5
@@ -124,7 +127,9 @@ L0 = S0['L']; FIRE = tw(13, 'dispara') + .12
 m.sting(L0 + .02, .05); whoosh(L0 + .5, .07, .3); clank(L0 + .85, .08)
 scoop(tw(13, 'mete') - .1, .05); crunch(tw(13, 'boca') - .1, .13); clank(FIRE - .55, .06); click(FIRE - .35, .07)
 crack(FIRE, .6); boom(FIRE, .15); m.add(m.echo(m.noise(.5, 200, 2000, .002, .45)), FIRE + .05, .14)
-whoosh(FIRE + .1, .09, .9); thud(L0 + 5.63, .12)
+whoosh(FIRE + .1, .09, .9)
+HITA = FIRE + 1.3; slap(HITA, .35); thud(HITA, .2); boing(HITA + .1, .12)   # (v3) ¡PLAF! el enemigo recibe el balazo
+for k in range(6): m.ding(HITA + .5 + k * .16, .025, (2637, 3136, 3520)[k % 3])   # estrellitas de mareo
 
 # ---------- mezcla con la voz ----------
 a, sr = sf.read(HERE + '/voz84_recortada.wav'); a = a if a.ndim == 1 else a.mean(1)

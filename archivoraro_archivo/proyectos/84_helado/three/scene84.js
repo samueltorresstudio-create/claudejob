@@ -49,8 +49,8 @@ const MAT={
  candle:{color:0xf6ecd2,emissive:0x6a4010,emissiveIntensity:.5},flame:{color:0xffe090,emissive:0xffb040,emissiveIntensity:2.5},
  tuft:{color:0xc9a66a},leaf:{color:0xeef3f8},leaf2:{color:0x2f6e4c},hill:{color:0xe8eef6},hill2:{color:0xd6e2ee},poppy:{color:0xe8342a},
  roof:{color:0xb4503a},snow:{map:T.snow},snowcap:{map:T.snow},rock:{map:T.rock},pine:{color:0x2f6e4c},pine2:{color:0x1f5a40},pine3:{color:0x3f7f4e},bark:{color:0x4a3424,roughness:.95},logend:{color:0xe0b47a,roughness:.8},lantern:{color:0xffd27a,emissive:0xffa030,emissiveIntensity:2.2},bush:{color:0x2c5a3c},log:{map:T.post,color:0xa87a56,roughness:.9},shingle:{color:0x4a3428,roughness:.85},gable:{map:T.plank,color:0x8a6040},ice:{color:0xd8f0fc,emissive:0x406070,emissiveIntensity:.35},sign:{map:T.sign},thermo:{map:T.thermo},fire:{color:0xffb040,emissive:0xff7a10,emissiveIntensity:2.2},chim:{color:0x8a4a3a},kettle:{color:0x3a5a7a},rope:{color:0xcdbb92},cloth1:{color:0xc8c0a8},stone:{map:T.piedra,color:0xf2ebe0},stone2:{map:T.piedra,color:0xe2d4bc},stone3:{map:T.piedra,color:0xc2b298},mortar:{color:0x5a5248},ventana:{color:0xffd690,emissive:0xffa840,emissiveIntensity:.9},contra:{color:0x4f6b4a},brick:{color:0xa8583f},sheet:{color:0xf3f5f8},hay:{color:0xd8b25a},cloth2:{color:0x7a8aa0},balloon:{color:0xd8c696},flagb:{color:0x2a4ea8},flagw:{color:0xf4f4f0},flagr:{color:0xd8302a}};
-const NOINK=/^(alambradas|campo|nomansland|behind|colinas|matas|tallos|amapolas|charcos|cables|llama|farol_luz|carambanos|ventisqueros)/;
-const NOSHADOW=/^(campo|nomansland|behind|colinas|charcos|cables)/;
+const NOINK=/^(alambradas|campo|nomansland|bosque_suelo|behind|colinas|matas|tallos|amapolas|charcos|cables|llama|farol_luz|carambanos|ventisqueros)/;
+const NOSHADOW=/^(campo|nomansland|bosque_suelo|behind|colinas|charcos|cables)/;
 const gm=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);const GRAD=new THREE.DataTexture(gm,3,1,THREE.RGBAFormat);GRAD.minFilter=GRAD.magFilter=THREE.NearestFilter;GRAD.needsUpdate=true;
 function boxUV(geo,rep){const p=geo.attributes.position,n=geo.attributes.normal,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;
  if(ay>=ax&&ay>=az){u=p.getX(i);v=p.getZ(i);}else if(ax>=az){u=p.getZ(i);v=p.getY(i);}else{u=p.getX(i);v=p.getY(i);}uv[i*2]=u*rep;uv[i*2+1]=v*rep;}geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
@@ -133,7 +133,7 @@ const BULBS=[];{const onM=new THREE.MeshBasicMaterial({color:0xfffbe8}),offM=std
 const arrowL=new THREE.PointLight(0xffc880,0,9,1.6);arrowL.position.set(0,0,1.2);ARROW.add(arrowL);
 // nieve que salta al clavarse
 const SNOWB=[];for(let i=0;i<46;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xffffff,opacity:0}));scene.add(sp);SNOWB.push({sp,a:rnd()*6.28,v:.6+rnd()*1.6,up:1+rnd()*2.4});}
-const ARROW_K=1.15,ARROW_TARGET=[6.4,3.45,-45.25];   // la punta queda por ENCIMA de la cabeza del francotirador, con aire (11-12, el usuario: «parece que le pincha la cabeza»; antes y=2.85)
+const ARROW_K=1.15,ARROW_TARGET=[6.4,3.45,-73.25];   // (11-12 v3) enemigo 28 m más lejos   // la punta queda por ENCIMA de la cabeza del francotirador, con aire (11-12, el usuario: «parece que le pincha la cabeza»; antes y=2.85)
 const ARROW_BASE=[ARROW_TARGET[0]-ATIP.tip[0]*ARROW_K,0,ARROW_TARGET[2]];ARROW.scale.setScalar(ARROW_K);
 function arrow(o,t){ARROW.visible=!!o;arrowL.intensity=0;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.08,yF=ARROW_TARGET[1]-ATIP.tip[1]*ARROW_K;const d=Math.min(1,Math.max(0,o.drop??1));
  const bounce=x=>{const n=7.5625,k=2.75;if(x<1/k)return n*x*x;if(x<2/k)return n*(x-=1.5/k)*x+.75;if(x<2.5/k)return n*(x-=2.25/k)*x+.9375;return n*(x-=2.625/k)*x+.984375;};
@@ -236,7 +236,7 @@ function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float
 window.INFO={};
 new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',gl=>{const meshes=[];gl.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});
  gl.scene.updateMatrixWorld(true);meshes.forEach(o=>{const n=o.material.name;const pn=(o.parent&&o.parent.name&&o.parent.name!=='Scene'?o.parent.name:o.name);
-  if(/^(campo|nomansland|behind)/.test(pn)){boxUV(o.geometry,.2);terrainColors(o);o.material=REAL?new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96}):new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD});o.receiveShadow=true;return;}
+  if(/^(campo|nomansland|bosque_suelo|behind)/.test(pn)){boxUV(o.geometry,.2);terrainColors(o);o.material=REAL?new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96}):new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD});o.receiveShadow=true;return;}
  const d=MAT[n]||{color:0xff00ff};const rep=(d.map&&d.map.userData.rep)||1;
   if(d.map)boxUV(o.geometry,rep);
   if(n==='sign'||n==='thermo'){const g=o.geometry,p=g.attributes.position;g.computeBoundingBox();const b=g.boundingBox,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-b.min.x)/(b.max.x-b.min.x),(p.getY(i)-b.min.y)/(b.max.y-b.min.y));uv.needsUpdate=true;d.map.wrapS=d.map.wrapT=THREE.ClampToEdgeWrapping;}o.material=REAL?new THREE.MeshStandardMaterial(Object.assign({color:0xffffff,roughness:/metal|tin|kettle|rust/.test(n)?.45:.9,metalness:/metal|tin|kettle/.test(n)?.5:0},d)):new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},d));if(!d.map&&d.color!==undefined)o.material.color.set(d.color);

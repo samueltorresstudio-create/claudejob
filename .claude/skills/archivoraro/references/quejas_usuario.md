@@ -66,3 +66,5 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - (84) Un enemigo escondido tiene que estar LEJOS del protagonista (que se note la distancia); si está «muy cerca» no tiene sentido la historia.
 - (84) Cuando la historia salta a otro sitio (la cabaña del cazador, un ejemplo), tiene que ser OTRO ESCENARIO de verdad, no el mismo con la cámara movida; ahí se puede usar un corte.
 - (84) Si alguien dispara a alguien, se tiene que ver que le da (el impacto, cómico, sin sangre).
+- (84) «Te dije que lo alejaras pero que se viera; lo estás complicando todo»: alejar = que se note la distancia, pero el personaje tiene que VERSE bien en el plano (teleobjetivo). Cambios simples, no rehacer medio decorado.
+- (84) El francotirador «mira hacia el lado contrario» y «parece superpuesto»: un personaje que apunta a alguien tiene que mirar/apuntar HACIA él en el plano (desde la granja: de frente, fusil a cámara) y estar METIDO en el suelo (nieve delante, sombra), nunca como una pegatina encima.
