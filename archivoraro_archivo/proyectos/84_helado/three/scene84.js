@@ -140,26 +140,46 @@ function arrow(o,t){ARROW.visible=!!o;arrowL.intensity=0;SNOWB.forEach(q=>q.sp.m
  const gl=(yG-.4-yF)/ARROW_K;POLES.forEach(p=>{const top=.6,len=top-gl;p.scale.y=len;p.position.y=gl+len/2;});
  const ph=Math.floor(t*12);BULBS.forEach(B=>{const on=o.lights!==false&&((B.i+ph)%4!==0);B.b.material=on?B.onM:B.offM;B.gl.visible=on;});arrowL.intensity=o.lights===false?0:6;
  const bu=o.burst||0;SNOWB.forEach(q=>{if(bu<=0||bu>=1)return;const r=q.v*bu*1.8;q.sp.position.set(ARROW_BASE[0]-.3+Math.cos(q.a)*r,yG+q.up*bu*(1-bu)*2.4,ARROW_BASE[2]+Math.sin(q.a)*r*.6+.4);const sz=.35+bu*1.1;q.sp.scale.set(sz,sz,1);q.sp.material.opacity=.95*(1-bu);});}
-// ---------- TERMÓMETRO GRANDE clavado en un poste junto a los dos (gancho, 11-12): el mercurio baja hasta −20 y se escarcha ----------
+// ---------- TERMÓMETRO GRANDE v2 (11-12, el usuario: «mejora un poco el termómetro»): termómetro antiguo de latón con la
+// parte de arriba redonda, placa esmaltada, tornillos, tubo de cristal con brillo, bulbo rojo, nieve encima y carámbanos debajo;
+// cuelga de un clavo del poste con un alambre, un poco torcido. El mercurio baja hasta −20 y el cristal se escarcha.
 const THERMO=new THREE.Group();scene.add(THERMO);THERMO.visible=false;
-const thT=tex(160,640,(g,w,h)=>{g.fillStyle='#efe4cc';g.fillRect(0,0,w,h);g.strokeStyle='#5a3a22';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
- g.fillStyle='#3a2416';g.font='900 30px Inter, Arial Black, sans-serif';g.textAlign='right';
- for(let v=30;v>=-30;v-=10){const y=60+(30-v)/60*480;g.fillRect(96,y-2,28,4);g.fillText((v>0?'+':v<0?'−':'')+Math.abs(v),88,y+10);}
- for(let v=30;v>=-30;v-=2){const y=60+(30-v)/60*480;g.fillRect(104,y-1,14,2);}
- g.fillStyle='#c81e24';g.font='900 34px Inter, Arial Black, sans-serif';g.textAlign='center';g.fillText('°C',w/2,40);
- const y20=60+50/60*480;g.strokeStyle='#c81e24';g.lineWidth=6;g.strokeRect(14,y20-24,140,48);});
-{const pl=new THREE.Mesh(new THREE.BoxGeometry(.3,1.2,.04),[stdM(0x6a4a30),stdM(0x6a4a30),stdM(0x6a4a30),stdM(0x6a4a30),new THREE.MeshStandardMaterial({map:thT,roughness:.6}),stdM(0x6a4a30)]);pl.rotation.y=Math.PI;THERMO.add(pl);
- const glass=window.GLASS=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.95,14),new THREE.MeshStandardMaterial({color:0xdfefff,transparent:true,opacity:.45,roughness:.1,metalness:.2}));glass.position.set(-.045,-.02,-.04);THERMO.add(glass);
- const bulb=window.BULB=new THREE.Mesh(new THREE.SphereGeometry(.058,16,12),stdM(0xd8262c,{roughness:.25,emissive:0x400000}));bulb.position.set(-.045,-.52,-.04);THERMO.add(bulb);
- const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,2.6,10),stdM(0x5a4030,{roughness:.9}));post.position.set(0,-.55,.08);THERMO.add(post);
- const cap=new THREE.Mesh(new THREE.SphereGeometry(.11,12,8),stdM(0xf4f8fc));cap.scale.set(1,.45,1);cap.position.set(0,.76,.08);THERMO.add(cap);}
-const MERC=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,10),stdM(0xe0242a,{roughness:.25,emissive:0x500000}));THERMO.add(MERC);
-const frostT=tex(160,640,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(240,250,255,.85)');gr.addColorStop(.25,'rgba(240,250,255,.25)');gr.addColorStop(.75,'rgba(240,250,255,.2)');gr.addColorStop(1,'rgba(240,250,255,.8)');g.fillStyle=gr;g.fillRect(0,0,w,h);
- for(let i=0;i<1400;i++){const x=Math.random()*w,y=Math.random()*h,e=Math.min(x,w-x,y,h-y);if(Math.random()*60<e-10)continue;g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.5)+')';g.beginPath();g.arc(x,y,.8+Math.random()*2.2,0,6.3);g.fill();}
- for(let i=0;i<40;i++){const side=i%4,x=side===0?4:side===1?w-4:Math.random()*w,y=side===2?4:side===3?h-4:Math.random()*h;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y);let a=Math.atan2(h/2-y,w/2-x),px=x,py=y;for(let k=0;k<5;k++){a+=(Math.random()-.5)*.8;px+=Math.cos(a)*7;py+=Math.sin(a)*7;g.lineTo(px,py);}g.stroke();}});
-const FROST=new THREE.Mesh(new THREE.PlaneGeometry(.31,1.21),new THREE.MeshBasicMaterial({map:frostT,transparent:true,opacity:0,depthWrite:false}));FROST.rotation.y=Math.PI;FROST.position.z=-.06;THERMO.add(FROST);
-function thermo(o){THERMO.visible=!!o;if(!o)return;THERMO.position.set(...(o.pos||[4.85,4.0,-17.32]));THERMO.rotation.set(0,o.ry||0,0);
- const v=o.v??-20,y0=-.5,top=.4875-(30-v)/60*.9,gx=o.gx??-.094; MERC.scale.y=Math.max(.01,top-y0);MERC.position.set(gx,(top+y0)/2,-.045);GLASS.position.x=gx;BULB.position.x=gx;FROST.material.opacity=o.frost??0;}
+const TW=.34,TH=1.22,thShape=(w,h)=>{const sh=new THREE.Shape(),r=w/2;sh.moveTo(-r,-h/2+.04);sh.quadraticCurveTo(-r,-h/2,-r+.04,-h/2);sh.lineTo(r-.04,-h/2);sh.quadraticCurveTo(r,-h/2,r,-h/2+.04);sh.lineTo(r,h/2-r);sh.absarc(0,h/2-r,r,0,Math.PI,false);sh.closePath();return sh;};
+const thT=tex(200,720,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#e9dcc0');gr.addColorStop(.5,'#f7efdd');gr.addColorStop(1,'#e4d4b4');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<140;i++){g.fillStyle='rgba(150,110,60,'+(Math.random()*.12)+')';g.beginPath();g.arc(Math.random()*w,Math.random()*h,1+Math.random()*5,0,6.3);g.fill();}
+ const Y=v=>120+(30-v)/60*480;g.fillStyle='#2e1c10';g.textAlign='right';
+ for(let v=30;v>=-30;v-=2){const y=Y(v),big=v%10===0;g.fillRect(big?108:120,y-(big?2.5:1.2),big?36:22,big?5:2.4);if(big){g.font='900 34px Inter, Arial Black, sans-serif';g.fillText((v>0?'+':v<0?'−':'')+Math.abs(v),100,y+12);}}
+ g.fillStyle='rgba(200,30,36,.18)';g.fillRect(14,Y(-20)-26,w-28,52);g.strokeStyle='#c81e24';g.lineWidth=5;g.strokeRect(14,Y(-20)-26,w-28,52);
+ g.fillStyle='#c81e24';g.textAlign='center';g.font='900 40px Inter, Arial Black, sans-serif';g.fillText('°C',w/2,78);
+ g.fillStyle='#4a6ea8';g.fillRect(150,Y(0)+4,8,Y(-30)-Y(0)-4);g.fillStyle='#c84a30';g.fillRect(150,Y(30),8,Y(0)-Y(30)-4);
+ g.font='700 15px Inter, Arial, sans-serif';g.fillStyle='#5a4030';g.fillText('HIELO',w/2+10,Y(0)-10);});
+thT.repeat.set(1/TW,1/TH);thT.offset.set(.5,.5);
+const TG=new THREE.Group();TG.rotation.y=Math.PI;THERMO.add(TG);   // la cara de delante (+z) mira a la cámara (−z)
+const brass=stdM(0xc0913a,{metalness:.85,roughness:.3});
+{const fr=new THREE.Mesh(new THREE.ExtrudeGeometry(thShape(TW+.05,TH+.05),{depth:.035,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:32}),brass);fr.position.z=-.035;fr.castShadow=true;TG.add(fr);
+ const pl=new THREE.Mesh(new THREE.ShapeGeometry(thShape(TW,TH),32),new THREE.MeshStandardMaterial({map:thT,roughness:.55}));pl.position.z=.014;TG.add(pl);
+ for(const [x,y] of [[-.125,-.56],[.125,-.56],[-.125,.42],[.125,.42],[0,.6]]){const sc=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.01,12),brass);sc.rotation.x=Math.PI/2;sc.position.set(x,y,.02);TG.add(sc);}}
+const TX=.095;
+const GLASS=new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.92,16),new THREE.MeshStandardMaterial({color:0xe6f4ff,transparent:true,opacity:.35,roughness:.05,metalness:.1}));GLASS.position.set(TX,-.01,.045);TG.add(GLASS);
+{const hl=new THREE.Mesh(new THREE.PlaneGeometry(.006,.86),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8}));hl.position.set(TX-.01,-.01,.07);TG.add(hl);
+ for(const y of [-.46,.45]){const cl=new THREE.Mesh(new THREE.BoxGeometry(.07,.02,.03),brass);cl.position.set(TX,y,.04);TG.add(cl);}}
+const BULB=new THREE.Mesh(new THREE.SphereGeometry(.042,18,14),stdM(0xd01e24,{roughness:.15,metalness:.1,emissive:0x5a0000}));BULB.position.set(TX,-.5,.045);TG.add(BULB);
+{const hb=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));hb.position.set(TX-.016,-.485,.082);TG.add(hb);}
+const MERC=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,1,10),stdM(0xe0242a,{roughness:.2,emissive:0x600000}));TG.add(MERC);
+// nieve encima, carámbanos debajo, poste, clavo y alambre
+{const sn=new THREE.Mesh(new THREE.SphereGeometry(.2,18,10,0,Math.PI*2,0,Math.PI/2),stdM(0xf6f9fc,{roughness:.9}));sn.scale.set(.95,.55,.75);sn.position.set(0,.6,.02);TG.add(sn);
+ for(let k=0;k<6;k++){const L=.05+((k*37)%5)*.025,ic=new THREE.Mesh(new THREE.ConeGeometry(.012,L,6),stdM(0xd8f0fc,{roughness:.1,transparent:true,opacity:.85,emissive:0x203040}));ic.rotation.x=Math.PI;ic.position.set(-.14+k*.056,-.635-L/2,.0);TG.add(ic);}
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.075,.085,3.0,10),stdM(0x5a4030,{roughness:.95}));post.position.set(0,-.65,.16);THERMO.add(post);
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(.12,12,8),stdM(0xf4f8fc));cap.scale.set(1,.45,1);cap.position.set(0,.85,.16);THERMO.add(cap);
+ const nail=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.09,6),darkM);nail.rotation.x=Math.PI/2;nail.position.set(0,.8,.06);THERMO.add(nail);
+ for(const sx of [-1,1]){const a=new THREE.Vector3(0,.8,.03),b=new THREE.Vector3(sx*.08,.66,.0),d=b.clone().sub(a),w=new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,d.length(),5),metM);w.position.copy(a).add(b).multiplyScalar(.5);w.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());THERMO.add(w);}}
+const frostT=tex(200,720,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(240,250,255,.85)');gr.addColorStop(.25,'rgba(240,250,255,.22)');gr.addColorStop(.75,'rgba(240,250,255,.18)');gr.addColorStop(1,'rgba(240,250,255,.8)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<1600;i++){const x=Math.random()*w,y=Math.random()*h,e=Math.min(x,w-x,y,h-y);if(Math.random()*70<e-10)continue;g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.5)+')';g.beginPath();g.arc(x,y,.8+Math.random()*2.4,0,6.3);g.fill();}
+ for(let i=0;i<50;i++){const side=i%4,x=side===0?4:side===1?w-4:Math.random()*w,y=side===2?4:side===3?h-4:Math.random()*h;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y);let a=Math.atan2(h/2-y,w/2-x),px=x,py=y;for(let k=0;k<5;k++){a+=(Math.random()-.5)*.8;px+=Math.cos(a)*8;py+=Math.sin(a)*8;g.lineTo(px,py);}g.stroke();}});
+frostT.repeat.set(1/TW,1/TH);frostT.offset.set(.5,.5);
+const FROST=new THREE.Mesh(new THREE.ShapeGeometry(thShape(TW,TH),32),new THREE.MeshBasicMaterial({map:frostT,transparent:true,opacity:0,depthWrite:false}));FROST.position.z=.075;TG.add(FROST);
+function thermo(o){THERMO.visible=!!o;if(!o)return;THERMO.position.set(...(o.pos||[4.85,4.0,-17.32]));THERMO.rotation.set(0,o.ry||0,0);TG.rotation.z=o.tilt??.05;TG.position.set(0,0,-.02);
+ const v=o.v??-20,y0=-.49,top=-.4+(v+30)/60*.8;MERC.scale.y=Math.max(.01,top-y0);MERC.position.set(TX,(top+y0)/2,.045);FROST.material.opacity=o.frost??0;}
 // ---------- cielo pintado ----------
 const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},hor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color()},sunSize:{value:.02},glow:{value:.3},stars:{value:0}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(700,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
