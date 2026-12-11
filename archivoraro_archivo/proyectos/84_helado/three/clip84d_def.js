@@ -1,29 +1,44 @@
-// clip84d_def.js — COMPARACIÓN DE LA CHIMENEA (11-12, idea del usuario): «como si hubiera un cazador; delante un bosque con muchos
-// árboles, detrás se ve el humo, y la cámara vuela hasta la casa echando humo». El cazador es el francotirador enemigo (capucha blanca).
-// Un solo plano: 0–2,2 el cazador en el borde del bosque señala el hilo de humo que asoma por encima de las copas; sonríe.
-//   2,2–4,4 la cámara sube y vuela por encima de los abetos siguiendo el humo; 4,4–5,6 baja a la cabaña escondida (ventanas con luz, chimenea);
-//   5,6–7,0 sube por la columna de humo (transición a la granja: al salir del humo se verá el vaho del compañero).
+// clip84d_def.js v2 (11-12) — COMPARACIÓN DE LA CHIMENEA. El usuario (v1): «muy parado, aburrido y robótico; mejora casa, árboles…».
+// v2: cámara en CURVA CONTINUA (Catmull-Rom, sin frenar en cada punto) + cámara al hombro; el cazador ACTÚA (olfatea, gira la cabeza
+// de golpe, sorpresa, sonrisa, se agacha y apunta). Un solo plano: 0–1,6 el cazador agachado junto a la roca; 1,6–2,3 latigazo de
+// cámara hacia el humo; 2,3–3,9 vuelo rápido entre los abetos por el pasillo; 3,9–4,8 sale al claro y rodea la cabaña (ventanas y farol
+// encendidos); 4,8–6,3 sube junto a la chimenea; 6,3–7 se mete en el humo NEGRO (transición a la granja).
 // Voz: «Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.»
 (function (G) {
   const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, u = (t, a, b) => sm((t - a) / (b - a));
   function K(t, keys) { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) { const [t1, v1] = keys[i], [t0, v0] = keys[i - 1];
       if (t <= t1) { const k = sm((t - t0) / (t1 - t0)); return Array.isArray(v0) ? v0.map((a, j) => a + (v1[j] - a) * k) : v0 + (v1 - v0) * k; } } return keys[keys.length - 1][1]; }
+  // Catmull-Rom (velocidad continua: la cámara no se para en cada punto)
+  function CR(t, keys) { const n = keys.length; if (t <= keys[0][0]) return keys[0][1]; if (t >= keys[n - 1][0]) return keys[n - 1][1];
+    let i = 0; while (keys[i + 1][0] < t) i++; const P = j => keys[Math.max(0, Math.min(n - 1, j))][1], s = (t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]);
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2), f = (a, b, c, d) => .5 * (2 * b + (-a + c) * s + (2 * a - 5 * b + 4 * c - d) * s * s + (-a + 3 * b - 3 * c + d) * s * s * s);
+    return Array.isArray(p1) ? p1.map((_, j) => f(p0[j], p1[j], p2[j], p3[j])) : f(p0, p1, p2, p3); }
   const N = (t, s) => Math.sin(t * 1.7 + s) * .6 + Math.sin(t * 2.9 + s * 2.1) * .4;
   const T = 7;
-  const CAM = [[0, { p: [-56.0, 4.0, -10.8], l: [-64.2, 7.0, -34], fov: 54 }], [2.0, { p: [-56.3, 4.3, -11.6], l: [-64.5, 7.6, -34], fov: 52 }],
-    [2.9, { p: [-58.0, 11.5, -16.5], l: [-64.8, 8, -34], fov: 50 }], [3.9, { p: [-62.0, 13, -26.0], l: [-65.5, 4.5, -35.5], fov: 50 }],
-    [5.2, { p: [-63.0, 7.4, -29.2], l: [-66, 3.6, -36], fov: 50 }], [6.2, { p: [-63.2, 8.2, -31.0], l: [-64.8, 8.5, -35.6], fov: 56 }], [T, { p: [-64.3, 8.3, -33.6], l: [-64.5, 11.5, -35.4], fov: 62 }]];
-  function cam(t) { const ks = k => CAM.map(([tt, c]) => [tt, c[k]]); return { p: K(t, ks('p')), l: K(t, ks('l')), fov: K(t, CAM.map(([tt, c]) => [tt, c.fov])), noFire: true }; }
+  const P = [[0, [-56.5, 2.85, -13.4]], [1.55, [-56.95, 2.9, -14.3]], [2.15, [-57.4, 3.2, -15.6]], [2.6, [-58.6, 2.85, -19.6]], [3.2, [-57.2, 2.75, -25.2]],
+    [3.85, [-58.4, 2.9, -30.4]], [4.6, [-61.0, 3.9, -31.2]], [5.4, [-61.8, 6.4, -33.3]], [6.1, [-63.0, 7.8, -34.6]], [6.8, [-64.4, 8.6, -35.2]], [T, [-64.5, 9.0, -35.3]]];
+  const L = [[0, [-59.3, 3.0, -18.4]], [1.55, [-59.4, 2.95, -18.3]], [2.15, [-61.5, 8.5, -32.0]], [2.6, [-58.4, 4.0, -27.0]], [3.2, [-57.6, 3.3, -31.5]],
+    [3.85, [-64.0, 3.0, -34.2]], [4.6, [-65.6, 3.3, -35.6]], [5.4, [-64.8, 7.0, -35.6]], [6.1, [-64.8, 8.7, -35.6]], [6.8, [-64.7, 11.5, -35.5]], [T, [-64.7, 12.5, -35.5]]];
+  const F = [[0, 38], [1.55, 31], [1.75, 33], [2.15, 46], [2.6, 58], [3.2, 62], [3.85, 56], [4.6, 50], [5.4, 50], [6.1, 56], [6.8, 64], [T, 66]];
+  function cam(t) { const p = CR(t, P), l = CR(t, L), fov = K(t, F);
+    const sh = .03 + .09 * u(t, 2.2, 2.6) * (1 - u(t, 3.8, 4.4)) + .05 * Math.exp(-Math.pow((t - 1.9) / .12, 2));   // al hombro; más temblor en el vuelo
+    const j = [N(t * 3.1, 1) * sh, N(t * 2.7, 4) * sh * .8, N(t * 3.3, 7) * sh];
+    return { p: p.map((v, i) => v + j[i]), l: l.map((v, i) => v + j[i] * 1.6), fov, noFire: true }; }
   const WORDS = [[0, 'Y DESDE'], [.4, 'LEJOS'], [.9, 'IGUAL QUE'], [1.4, 'SABES'], [1.8, 'QUÉ CASA'], [2.3, 'TIENE GENTE'], [2.9, 'POR EL HUMO'], [3.5, 'DEL TEJADO'], [4.6, 'SE SABE'], [5.1, 'DÓNDE HAY'], [5.6, 'ALGUIEN'], [6.0, 'RESPIRANDO']];
   const word = t => { let w = ''; for (const [a, s] of WORDS) if (t >= a) w = s; return w; };
+  const CROUCH = { hip: [0, 170], L: [-70, 0], R: [70, 0], kneeOut: .55, rotL: -10, rotR: 10 };
   function scene(t) {
-    const se = u(t, .5, .9), ri = u(t, 1.3, 1.6);
-    const caz = { who: 'ene', id: 'z', foot: [-59.2, 2.187, -17.0], face: ri > .5 ? 'k_contento' : 'k_chulo', look: [K(t, [[0, 0], [.5, 14]]), -8],
-      lean: N(t, 2) * 2 + 3 * se, head: [N(t, 1) * 2 + 6 * ri * Math.sin(t * 14), -ri * 6 * Math.abs(Math.sin(t * 14)), 6 * se],
-      pose: { L: { d: [-120, 150] }, R: { d: K(t, [[0, [120, 150]], [.5, [120, 150]], [.9, [250, -380]]]), front: 1 } },
-      gun: { ang: -78, ps: 1.2, hand: 'L' } };
-    const fx = t < 2.6 ? [{ k: 'aliento', id: 'z', a: 1 }] : [];
-    return { chars: () => (t < 2.6 ? [caz] : []).map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t), k: (t * .45) % 1 };
+    const sniff = t < .55 ? Math.max(0, Math.sin(t * 22)) * (1 - u(t, .4, .55)) : 0;     // olfatea (dos tirones de cabeza hacia arriba)
+    const snap = u(t, .55, .68), aim = u(t, .95, 1.35), crouch = K(t, [[0, 150], [.55, 150], [.7, 110], [1.0, 175], [1.3, 200]]);
+    const face = t < .55 ? 'k_chulo' : t < .92 ? 'k_sorpresa' : 'k_chulo';
+    const caz = { who: 'ene', id: 'z', foot: [-59.5, 2.162, -18.2], flip: true, face,
+      look: [K(t, [[0, 6], [.55, 6], [.68, -18]]), K(t, [[0, 4], [.55, 4], [.68, -12], [1.2, -8]])],
+      lean: N(t, 2) * 1.5 - 6 * aim + 4 * snap * (1 - aim), legIK: Object.assign({}, CROUCH, { hip: [0, crouch] }),
+      head: [N(t, 1) * 1.5 - 8 * snap, -26 * sniff + 6 * u(t, .55, .62) * (1 - u(t, .62, .75)), -5 * snap],
+      pose: { L: { d: K(t, [[0, [-60, 250]], [.95, [-60, 250]], [1.35, [-330, -80]]]) }, R: { d: K(t, [[0, [80, 260]], [.95, [80, 260]], [1.35, [-120, -60]]]) } },
+      gun: { ang: K(t, [[0, -100], [.95, -100], [1.35, 16]]), ps: 1.25, hand: 'L' } };
+    const fx = [{ k: t > .95 ? 'alientoG' : 'aliento', id: 'z', a: 1 }];
+    return { chars: () => (t < 2.35 ? [caz] : []).map(c => JSON.parse(JSON.stringify(c))), fx: t < 2.35 ? fx : [], word: word(t), k: (t * .45) % 1 };
   }
   G.CLIP84 = { T, FPS: 30, cam, scene };
 })(window);

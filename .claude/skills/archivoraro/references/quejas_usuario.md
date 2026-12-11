@@ -50,3 +50,5 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] No cambiar nada que el usuario ya vio sin preguntar (foto antes/después).
 - [ ] Tres archivos: `_VER.mp4` (ligero), `_SUBIR.mp4` (≈35 MB) y el completo. Todo en español. Todo en GitHub.
 - [ ] Comparación final lado a lado con el 82: ¿engancha igual? ¿hay tantas caras? ¿tanto detalle? Si no, no se enseña.
+- (11-12, escena del cazador) «Muy parado, aburrido y robótico»: la cámara NO puede ir de punto a punto frenando en cada uno (smoothstep por tramo). Usar curva continua (Catmull-Rom), algo de cámara al hombro, y que los personajes ACTÚEN (gestos, reacciones, cambios de cara) en todo momento.
+- (11-12) Humo de chimenea: el usuario lo quiere NEGRO (casi negro arriba, gris carbón al salir para que se lea sobre los abetos).
