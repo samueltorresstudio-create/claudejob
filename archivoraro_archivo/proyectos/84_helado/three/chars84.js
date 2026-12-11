@@ -170,7 +170,7 @@ window.PRONE = function (ch) {
   if (ch.front) { const TK = '#261717', cx = 595; let o = `<ellipse cx="${cx}" cy="${by + 10}" rx="620" ry="70" fill="#8a96a6" opacity=".35"/>`;
     o += `<path d="M${cx - 430},${by - 60} C${cx - 420},${by - 330} ${cx + 420},${by - 330} ${cx + 430},${by - 60} Z" fill="${W2}" stroke="${ink}" stroke-width="16"/>
       <path d="M${cx - 360},${by - 230} C${cx - 200},${by - 330} ${cx + 200},${by - 330} ${cx + 360},${by - 230}" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/>`;
-    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 200},${by - 300 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><ellipse cx="0" cy="0" rx="42" ry="52" fill="#2e2018" stroke="#261717" stroke-width="9"/></g>`;
+    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 200},${by - 300 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><rect x="-58" y="-40" width="116" height="100" rx="22" fill="#2a2a24" stroke="#261717" stroke-width="10"/><rect x="-50" y="-110" width="100" height="84" rx="14" fill="#e6d9ac" stroke="#261717" stroke-width="10"/><path d="M-36,-68 h72" stroke="#b9a877" stroke-width="6"/><path d="M0,-110 L0,-170" stroke="#261717" stroke-width="26" stroke-linecap="round"/></g>`;
     o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})">${head}</g></g>`;
     const arm = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1]} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="26" fill="none" stroke-linecap="round"/>`, hd = ([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${TK}"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".8"/>`;
     const HL = [cx - 110, by - 175], HR_ = [cx + 120, by - 200];
@@ -188,11 +188,18 @@ window.PRONE = function (ch) {
     <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
   // (v4, 11-12, el usuario: «esa postura es muy rara») AL ESTILO DEL REPARTO: chaqueta blanca (como la de pie) tumbada detrás de la cabeza,
   // piernas finas oscuras y botitas, como las de los personajes de pie; sombra en la nieve.
-  const TKb = '#261717', LW = 26 / 1.75, tx0 = x0 - 60, tx1 = x0 + 300, tt = by - 235 - 10 * k, hipX = tx1 - 20;
-  s += `<ellipse cx="${x0 + 200}" cy="${by + 4}" rx="460" ry="34" fill="#8a96a6" opacity=".35"/>`;
-  const legS = (x1, y1, r) => `<path d="M${hipX},${by - 70} Q${(hipX + x1) / 2},${by - 50} ${x1},${y1}" stroke="${TKb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>
-     <g transform="translate(${x1},${y1}) rotate(${r})"><path d="M-6,-26 C30,-30 46,-6 40,16 L-14,16 Z" fill="#2e2018" stroke="${TKb}" stroke-width="5"/></g>`;
-  s += legS(x0 + 610, by - 28, -95 + 8 * kick) + legS(x0 + 600, by - 70 - 10 * kick, -80 - 25 * kick);
+  const TKb = '#261717', LW = 26 / 1.75, tx0 = x0 - 60, tx1 = x0 + 430, tt = by - 235 - 10 * k, hipX = tx1 - 20;
+  s += `<ellipse cx="${x0 + 300}" cy="${by + 4}" rx="560" ry="34" fill="#8a96a6" opacity=".35"/>`;
+  // botas COMO LAS DEL VÍDEO DEL TANQUE (referencia del usuario, 11-12: «igualitas»): polaina crema de borde oscuro con una raya en medio
+  // y zapato oscuro debajo; aquí tumbado: la polaina sigue a la pierna y la punta del zapato se clava en la nieve.
+  const bootT = (x, y, ang) => `<g transform="translate(${x},${y}) rotate(${ang}) scale(2.2)">
+     <path d="M44,-19 L76,-19 C86,-19 90,-10 90,0 L90,18 C90,34 80,44 66,44 L52,44 C46,44 44,38 44,32 Z" fill="#2a2a24" stroke="${TKb}" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M86,-12 L86,30" stroke="#14120e" stroke-width="7" stroke-linecap="round"/>
+     <rect x="0" y="-18" width="48" height="36" rx="7" fill="#e6d9ac" stroke="${TKb}" stroke-width="5"/>
+     <path d="M24,-14 L24,14" stroke="#b9a877" stroke-width="3"/><path d="M6,-11 L42,-11" stroke="#fff6d6" stroke-width="3" opacity=".7"/></g>`;
+  const legS = (x1, y1, wob) => { const ang = Math.atan2(y1 - (by - 95), x1 - hipX) * 180 / Math.PI + wob;
+    return `<path d="M${hipX},${by - 95} Q${(hipX + x1) / 2},${(by - 95 + y1) / 2 + 6} ${x1},${y1}" stroke="${TKb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>` + bootT(x1, y1, ang); };
+  s += legS(x0 + 640, by - 122 - 10 * kick, -4 - 10 * kick) + legS(x0 + 665, by - 100, 2 * kick);   // pierna de atrás (más arriba) y la de delante; puntas en la nieve
   // chaqueta: rectángulo redondeado tumbado, con pliegues, botones, correaje y cinturón con cartucheras (como la de pie)
   s += `<rect x="${tx0}" y="${tt}" width="${tx1 - tx0}" height="${by - 4 - tt}" rx="70" fill="url(#pg${id})" stroke="${ink}" stroke-width="10"/>`;
   for (let i = 0; i < 4; i++) s += `<path d="M${tx0 + 90 + i * 55},${tt + 18} q10,40 -4,80" stroke="${W3}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
