@@ -288,7 +288,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         if (ff && fi % 6 === 1) fx.push({ k: 'migas', id: 'c', a: .5 });
         const rel = u(t, TL0 - .1, TL0 + .1) * (1 - u(t, TL1, TL1 + .15));
         const over = [{ k: 'bola', onId: 'h', fromId: 'c', fx: 1300, fy: 760, a: cl((t - TH0) / (HIT - TH0)), hit: cl((t - HIT) / .5) }]; if (rel > 0) over.push({ k: 'reloj', a: rel, t: (t - TL0) * 6 });
-        const eD = ENE({ front: true, look: [0, 4], face: 'k_picaro', breath: .5 + .5 * Math.sin(t * 2) });
+        const eD = ENE({ front: true, haze: .35, look: [0, 4], face: 'k_picaro', breath: .5 + .5 * Math.sin(t * 2) });
         return { chars: () => [hel, com, ...(t > MIR - .4 ? [eD] : [])].map(c => JSON.parse(JSON.stringify(c))), fx: t > MIR - .4 ? [...fx, { k: 'aliento', id: 'e', a: .5 }] : fx, over, word: word(t), snow: 1 + 2.5 * (q > 0 && q < 1 ? 1 : 0) }; }); }
 
   // ===== E · EL APODO — «Desde ese día, todos le llaman el heladero. —Oye, heladero, ¿hoy de qué sabor?»
@@ -308,7 +308,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const fx = [{ k: 'aliento', id: 'c', a: 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: t > OYE + .05 ? 'alientoG' : 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) },
           { k: 'nieveCabeza', id: 'h', a: 1 }, { k: 'carambano', id: 'h', a: .8 }];
         if (t > OYE - .1) fx.push({ k: 'cono', id: 'g', x: 888 + 120 + 260 * ofrece, y: 1270 + 150 - 590 * ofrece - 120, r: -20, s: 2.4 });
-        if (t < 1.2) chars.push(ENE({ front: true, look: [0, 4], face: 'k_picaro' }));
+        if (t < 1.2) chars.push(ENE({ front: true, haze: .35, look: [0, 4], face: 'k_picaro' }));
         return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, over: [{ k: 'cartel', q: [2.2, GY + 1.95, 4.8, GY + 2.45, -16.3], post: 900, a: u(t, HEL - .25, HEL + .7) }], word: word(t) }; }); }
 
   // ===== CORTE 1 → F · EL ENEMIGO — «Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.»

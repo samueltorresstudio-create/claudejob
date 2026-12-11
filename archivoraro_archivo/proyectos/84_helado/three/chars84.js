@@ -161,13 +161,14 @@ CAST82.ene.hat = id => capucha3(id);
 // Dibujo en coordenadas del personaje (pies del dibujo en 595,2100; 1700 = altura). Cabeza del reparto (PJ82 recortada) levantada delante
 // y el cuerpo TUMBADO detrás en horizontal: bata blanca con pliegues, cinturón, piernas, botas con suela, sábana con nieve por encima,
 // antebrazos delante sujetando el fusil. o = { ...ch, len: largo del cuerpo (def. 1500), breath: 0-1 (el pecho sube), kick: 0-1 (mueve un pie) }
+const TONE = h => { const k = (1 - h), f = [.91, .894, .878]; return [0, 1, 2].map(i => [0, 1, 2].map(j => i === j ? (.86 * k).toFixed(3) : 0).join(' ') + ' 0 ' + (.02 * k + h * f[i]).toFixed(3)).join('  ') + '  0 0 0 1 0'; };
 window.PRONE = function (ch) {
   const id = ch.id, L = ch.len || 620, by = 2060, k = ch.breath || 0, kick = ch.kick || 0;
   const head = PJ82(Object.assign({}, ch, { pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
   const ink = '#1a1210', W1 = '#f4f6f8', W2 = '#dde4ea', W3 = '#b9c4ce';
   // (v3) VISTO DE FRENTE (planos desde la granja): mira y apunta HACIA la cámara. Detrás asoma la espalda y las suelas de las botas;
   // brazos finos con los codos en la nieve; fusil de frente (boca del cañón y lente de la mira); metido en la nieve, con sombra.
-  if (ch.front) { const TK = '#261717', cx = 595; let o = `<ellipse cx="${cx}" cy="${by + 10}" rx="620" ry="70" fill="#8a96a6" opacity=".35"/>`;
+  if (ch.front) { const TK = '#261717', cx = 595; let o = '';
     o += `<path d="M${cx - 640},${by - 60} C${cx - 640},${by - 480} ${cx + 640},${by - 480} ${cx + 640},${by - 60} Z" fill="${W2}" stroke="${ink}" stroke-width="16"/>
       <path d="M${cx - 560},${by - 300} C${cx - 300},${by - 440} ${cx + 300},${by - 440} ${cx + 560},${by - 300}" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/>`;
     for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 500},${by - 400 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><rect x="-58" y="-40" width="116" height="100" rx="22" fill="#2a2a24" stroke="#261717" stroke-width="10"/><rect x="-50" y="-110" width="100" height="84" rx="14" fill="#e6d9ac" stroke="#261717" stroke-width="10"/><path d="M-36,-68 h72" stroke="#b9a877" stroke-width="6"/><path d="M0,-110 L0,-170" stroke="#261717" stroke-width="26" stroke-linecap="round"/></g>`;
@@ -180,16 +181,16 @@ window.PRONE = function (ch) {
       <circle cx="${cx - 30}" cy="${by - 200}" r="34" fill="#4a5058" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 200}" r="14" fill="#111"/>
       <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     o += hd(HL) + hd(HR_);
-    o += `<path d="M${cx - 640},${by + 30} C${cx - 560},${by - 120} ${cx - 300},${by - 95} ${cx - 120},${by - 100} C${cx + 100},${by - 125} ${cx + 380},${by - 90} ${cx + 560},${by - 110} C${cx + 640},${by - 60} ${cx + 700},${by + 60} ${cx + 760},${by + 200} L${cx - 760},${by + 200} C${cx - 700},${by + 80} ${cx - 660},${by + 40} ${cx - 640},${by + 30} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>
+    o += `<path d="M${cx - 640},${by + 30} C${cx - 560},${by - 120} ${cx - 300},${by - 95} ${cx - 120},${by - 100} C${cx + 100},${by - 125} ${cx + 380},${by - 90} ${cx + 560},${by - 110} C${cx + 640},${by - 60} ${cx + 700},${by + 60} ${cx + 760},${by + 200} L${cx - 760},${by + 200} C${cx - 700},${by + 80} ${cx - 660},${by + 40} ${cx - 640},${by + 30} Z" fill="url(#bm${id})"/>
       <path d="M${cx - 500},${by - 70} q120,-40 260,-20 M${cx + 160},${by - 90} q140,-30 300,-10" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round"/>`;
-    return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath></defs>` + o; }
+    return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath><linearGradient id="bm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceae4"/><stop offset=".35" stop-color="#e2dfd8"/><stop offset=".8" stop-color="#dedbd4"/><stop offset="1" stop-color="#dedbd4" stop-opacity="0"/></linearGradient><filter id="tn${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${TONE(ch.haze || 0)}"/></filter><radialGradient id="sh${id}"><stop offset="0" stop-color="#6a6660" stop-opacity=".55"/><stop offset="1" stop-color="#6a6660" stop-opacity="0"/></radialGradient></defs><ellipse cx="595" cy="${by + 40}" rx="760" ry="110" fill="url(#sh${id})"/><g filter="url(#tn${id})">` + o + `</g>`; }
   const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
   let s = `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath>
     <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
   // (v4, 11-12, el usuario: «esa postura es muy rara») AL ESTILO DEL REPARTO: chaqueta blanca (como la de pie) tumbada detrás de la cabeza,
   // piernas finas oscuras y botitas, como las de los personajes de pie; sombra en la nieve.
   const TKb = '#261717', LW = 26 / 1.75, tx0 = x0 - 60, tx1 = x0 + 430, tt = by - 235 - 10 * k, hipX = tx1 - 20;
-  s += `<ellipse cx="${x0 + 300}" cy="${by + 4}" rx="560" ry="34" fill="#8a96a6" opacity=".35"/>`;
+  s += ``;
   // botas COMO LAS DEL VÍDEO DEL TANQUE (referencia del usuario, 11-12: «igualitas»): polaina crema de borde oscuro con una raya en medio
   // y zapato oscuro debajo; aquí tumbado: la polaina sigue a la pierna y la punta del zapato se clava en la nieve.
   const bootT = (x, y, ang) => `<g transform="translate(${x},${y}) rotate(${ang}) scale(2.2)">
@@ -231,10 +232,10 @@ window.PRONE = function (ch) {
      <path d="M-640,-14 C-600,-40 -540,-40 -500,-14 C-540,0 -600,0 -640,-14 Z" fill="#f4f6f8" stroke="${ink}" stroke-width="7"/></g>`;
   s += handP(RH) + armP([x0 - 150, by - 26], [x0 - 330, by - 6], FH) + handP(FH);
   // nieve amontonada delante del cuerpo (está metido en un hoyo de nieve)
-  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 58} ${x0 + 60},${by - 34} ${x0 + 300},${by - 24} C${x0 + 600},${by - 30} ${x0 + 900},${by - 22} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 58} ${x0 + 60},${by - 34} ${x0 + 300},${by - 24} C${x0 + 600},${by - 30} ${x0 + 900},${by - 22} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="url(#bm${id})"/>`;
   const sc = 1.75, g = inner => `<g transform="translate(${x0},${by}) scale(${sc}) translate(${-x0},${-by})">${inner}</g>`;
   const parts = s.split('<!--C-->');
-  return g(body) + parts[0] + g(parts[1] || '');
+  return `<defs><linearGradient id="bm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceae4"/><stop offset=".35" stop-color="#e2dfd8"/><stop offset=".8" stop-color="#dedbd4"/><stop offset="1" stop-color="#dedbd4" stop-opacity="0"/></linearGradient><filter id="tn${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${TONE(ch.haze || 0)}"/></filter><radialGradient id="sh${id}"><stop offset="0" stop-color="#6a6660" stop-opacity=".55"/><stop offset="1" stop-color="#6a6660" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x0 + 450}" cy="${by + 30}" rx="1250" ry="110" fill="url(#sh${id})"/><g filter="url(#tn${id})">` + g(body) + parts[0] + g(parts[1] || '') + '</g>';
 };
 // ---- (11-12) EFECTOS NUEVOS del 84 v2 «que pase algo constantemente» (los llama fx84: B.fx {k,id,a} con personaje, B.over / B.top sin personaje)
 // Coordenadas del dibujo del personaje: pies (595,2100); copa del gorro ≈ y 90; ojos ≈ y 470; nariz ≈ y 560; boca ≈ y 690.

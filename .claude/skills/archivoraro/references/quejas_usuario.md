@@ -68,3 +68,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - (84) Si alguien dispara a alguien, se tiene que ver que le da (el impacto, cómico, sin sangre).
 - (84) «Te dije que lo alejaras pero que se viera; lo estás complicando todo»: alejar = que se note la distancia, pero el personaje tiene que VERSE bien en el plano (teleobjetivo). Cambios simples, no rehacer medio decorado.
 - (84) El francotirador «mira hacia el lado contrario» y «parece superpuesto»: un personaje que apunta a alguien tiene que mirar/apuntar HACIA él en el plano (desde la granja: de frente, fusil a cámara) y estar METIDO en el suelo (nieve delante, sombra), nunca como una pegatina encima.
+- (84) «El personaje parece que no está dentro del escenario, muy superpuesto»: un dibujo 2D metido en el 3D necesita el TONO de la luz de la escena (nada de blanco puro), nieve/suelo delante SIN borde y del color del suelo, sombra suave y niebla si está lejos.
