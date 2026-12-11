@@ -170,7 +170,7 @@ window.PRONE = function (ch) {
   if (ch.front) { const TK = '#261717', cx = 595; let o = `<ellipse cx="${cx}" cy="${by + 10}" rx="620" ry="70" fill="#8a96a6" opacity=".35"/>`;
     o += `<path d="M${cx - 430},${by - 60} C${cx - 420},${by - 330} ${cx + 420},${by - 330} ${cx + 430},${by - 60} Z" fill="${W2}" stroke="${ink}" stroke-width="16"/>
       <path d="M${cx - 360},${by - 230} C${cx - 200},${by - 330} ${cx + 200},${by - 330} ${cx + 360},${by - 230}" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/>`;
-    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 230},${by - 330 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 12})"><rect x="-55" y="-70" width="110" height="140" rx="40" fill="#3a2618" stroke="${ink}" stroke-width="12"/><path d="M-35,-40 h70 M-35,-10 h70 M-35,20 h70" stroke="#6a5444" stroke-width="9"/></g>`;
+    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 200},${by - 300 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><ellipse cx="0" cy="0" rx="42" ry="52" fill="#2e2018" stroke="#261717" stroke-width="9"/></g>`;
     o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})">${head}</g></g>`;
     const arm = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1]} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="26" fill="none" stroke-linecap="round"/>`, hd = ([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${TK}"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".8"/>`;
     const HL = [cx - 110, by - 175], HR_ = [cx + 120, by - 200];
@@ -186,31 +186,23 @@ window.PRONE = function (ch) {
   const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
   let s = `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath>
     <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
-  // (v3, 11-12, el usuario: «la posición de tumbado no me gusta») TIRADOR TUMBADO DE PERFIL de verdad: hombros, espalda baja, culo,
-  // dos piernas abiertas por el suelo y las botas con la suela hacia arriba; todo pegado a la nieve.
-  const sh = [x0 + 30, by - 235 - 10 * k], hip = [x0 + L * .62, by - 175 - 6 * k], kn1 = [x0 + L * .9, by - 95], ft1 = [x1 + 150, by - 70], kn2 = [x0 + L * .88, by - 40], ft2 = [x1 + 190, by - 25];
-  const leg = (h, kn, ft, c) => `<path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${ink}" stroke-width="150" fill="none" stroke-linecap="round"/><path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${c}" stroke-width="124" fill="none" stroke-linecap="round"/>`;
-  const boot = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(.68)"><path d="M-55,-60 L60,-60 C90,-60 100,-20 100,10 L100,70 L-55,70 Z" fill="#4a3020" stroke="${ink}" stroke-width="13" stroke-linejoin="round"/><rect x="88" y="-62" width="34" height="136" rx="10" fill="#241812" stroke="${ink}" stroke-width="10"/><path d="M95,-40 h24 M95,-10 h24 M95,20 h24 M95,50 h24" stroke="#5a4636" stroke-width="7"/></g>`;
-  s += `<ellipse cx="${x0 + L * .45}" cy="${by + 6}" rx="${L * .85}" ry="40" fill="#8a96a6" opacity=".35"/>`;   // sombra en la nieve (que no parezca pegado)
-  s += leg(hip, kn2, ft2, W3) + boot(ft2[0] + 20, ft2[1] - 10, -20 + 6 * kick);
-  s += leg(hip, kn1, ft1, W2) + boot(ft1[0] + 20, ft1[1] - 20, -35 - 30 * kick);
-  // tronco: hombros redondos → espalda que baja → culo → muslo; pegado al suelo
-  s += `<path d="M${x0 - 120},${by - 20} C${x0 - 150},${sh[1] + 30} ${sh[0] - 60},${sh[1] - 30} ${sh[0] + 90},${sh[1] - 25} C${x0 + L * .3},${sh[1] - 15} ${x0 + L * .45},${hip[1] - 20} ${hip[0] - 40},${hip[1] - 10}
-     C${hip[0] + 30},${hip[1] - 60} ${hip[0] + 130},${hip[1] - 40} ${hip[0] + 150},${hip[1] + 40} C${hip[0] + 160},${by - 60} ${hip[0] + 120},${by - 15} ${hip[0] + 60},${by - 12} L${x0 - 60},${by - 5} Z"
-     fill="url(#pg${id})" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>`;
-  // pliegues de la bata y manchas de camuflaje suaves
-  for (let i = 0; i < 5; i++) { const x = x0 + 120 + i * L * .1; s += `<path d="M${x},${sh[1] + 10 + i * 8} q24,50 -6,95" stroke="${W3}" stroke-width="9" fill="none" stroke-linecap="round"/>`; }
-  for (let i = 0; i < 6; i++) { const x = x0 + 80 + (i * 137) % (L * .55), y = sh[1] + 60 + (i * 47) % 110; s += `<ellipse cx="${x}" cy="${y}" rx="${40 + i % 3 * 16}" ry="${18 + i % 2 * 8}" fill="#cfd8e0" opacity=".7"/>`; }
-  // cinturón con cartucheras a la altura de la cintura
-  const bx = x0 + L * .5; s += `<path d="M${bx - 20},${hip[1] - 25} L${bx + 10},${by - 14}" stroke="#6a4a2a" stroke-width="40"/>`;
-  for (let i = 0; i < 2; i++) s += `<rect x="${bx - 95 - i * 80}" y="${by - 140}" width="62" height="72" rx="10" fill="#8a6038" stroke="${ink}" stroke-width="8"/>`;
-  // sábana blanca de camuflaje sobre la espalda con una capa de nieve encima
-  s += `<path d="M${sh[0] - 40},${sh[1] + 20} C${sh[0]},${sh[1] - 60} ${x0 + L * .45},${sh[1] - 50} ${hip[0] + 60},${hip[1] - 40} C${hip[0] + 90},${hip[1] + 20} ${hip[0] + 40},${by - 70} ${hip[0] - 30},${by - 60}
-     C${x0 + L * .35},${by - 40} ${x0 + 200},${by - 70} ${sh[0] + 40},${by - 60} Z" fill="#fbfcfd" stroke="${ink}" stroke-width="11" stroke-linejoin="round" opacity=".96"/>
-     <path d="M${sh[0] + 20},${sh[1] - 18} C${x0 + 200},${sh[1] - 62} ${x0 + L * .42},${sh[1] - 52} ${hip[0] + 30},${hip[1] - 52}" stroke="#ffffff" stroke-width="36" fill="none" stroke-linecap="round"/>`;
+  // (v4, 11-12, el usuario: «esa postura es muy rara») AL ESTILO DEL REPARTO: chaqueta blanca (como la de pie) tumbada detrás de la cabeza,
+  // piernas finas oscuras y botitas, como las de los personajes de pie; sombra en la nieve.
+  const TKb = '#261717', LW = 26 / 1.75, tx0 = x0 - 60, tx1 = x0 + 300, tt = by - 235 - 10 * k, hipX = tx1 - 20;
+  s += `<ellipse cx="${x0 + 200}" cy="${by + 4}" rx="460" ry="34" fill="#8a96a6" opacity=".35"/>`;
+  const legS = (x1, y1, r) => `<path d="M${hipX},${by - 70} Q${(hipX + x1) / 2},${by - 50} ${x1},${y1}" stroke="${TKb}" stroke-width="${LW}" fill="none" stroke-linecap="round"/>
+     <g transform="translate(${x1},${y1}) rotate(${r})"><path d="M-6,-26 C30,-30 46,-6 40,16 L-14,16 Z" fill="#2e2018" stroke="${TKb}" stroke-width="5"/></g>`;
+  s += legS(x0 + 610, by - 28, -95 + 8 * kick) + legS(x0 + 600, by - 70 - 10 * kick, -80 - 25 * kick);
+  // chaqueta: rectángulo redondeado tumbado, con pliegues, botones, correaje y cinturón con cartucheras (como la de pie)
+  s += `<rect x="${tx0}" y="${tt}" width="${tx1 - tx0}" height="${by - 4 - tt}" rx="70" fill="url(#pg${id})" stroke="${ink}" stroke-width="10"/>`;
+  for (let i = 0; i < 4; i++) s += `<path d="M${tx0 + 90 + i * 55},${tt + 18} q10,40 -4,80" stroke="${W3}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  for (let i = 0; i < 3; i++) s += `<rect x="${tx0 + 70 + i * 70}" y="${tt + 120}" width="20" height="13" rx="5" fill="#8a6a4a" stroke="${ink}" stroke-width="3"/>`;
+  s += `<rect x="${tx1 - 90}" y="${tt + 4}" width="26" height="${by - 10 - tt}" fill="#7a5530" stroke="${ink}" stroke-width="4"/><rect x="${tx1 - 96}" y="${tt + 70}" width="38" height="30" rx="5" fill="#c8a040" stroke="${ink}" stroke-width="4"/>`;
+  for (let i = 0; i < 2; i++) s += `<rect x="${tx1 - 150 - i * 50}" y="${by - 70}" width="40" height="46" rx="6" fill="#8a6038" stroke="${ink}" stroke-width="5"/>`;
+  s += `<path d="M${tx0 + 40},${tt + 10} C${tx0 + 120},${tt - 22} ${tx1 - 120},${tt - 22} ${tx1 - 30},${tt + 8}" stroke="#ffffff" stroke-width="24" fill="none" stroke-linecap="round"/>`;
   const body = s; s = '';
   // cabeza levantada delante (la del reparto, recortada por el cuello) y bajada hasta el suelo
-  s += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})" transform="translate(0,-${0})">${head}</g></g>`;
+  s += `<g transform="translate(0,${by - 860 - 30 + 10 * k}) rotate(-9 595 860)"><g clip-path="url(#pc${id})">${head}</g></g>`;
   // brazos: codo clavado en la nieve y antebrazo que sube al fusil (mano de atrás en la culata, mano de delante bajo el guardamanos)
   s += '<!--C-->';
   // (v3, el usuario: «esas manos y esos brazos, así no») brazos y manos como los del resto del reparto (pjt.js): brazo fino oscuro y mano redonda.
@@ -232,7 +224,7 @@ window.PRONE = function (ch) {
      <path d="M-640,-14 C-600,-40 -540,-40 -500,-14 C-540,0 -600,0 -640,-14 Z" fill="#f4f6f8" stroke="${ink}" stroke-width="7"/></g>`;
   s += handP(RH) + armP([x0 - 150, by - 26], [x0 - 330, by - 6], FH) + handP(FH);
   // nieve amontonada delante del cuerpo (está metido en un hoyo de nieve)
-  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 62} ${x0 + 120},${by - 50} ${x0 + 300},${by - 48} C${x0 + 600},${by - 78} ${x0 + 900},${by - 50} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 58} ${x0 + 60},${by - 34} ${x0 + 300},${by - 24} C${x0 + 600},${by - 30} ${x0 + 900},${by - 22} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
   const sc = 1.75, g = inner => `<g transform="translate(${x0},${by}) scale(${sc}) translate(${-x0},${-by})">${inner}</g>`;
   const parts = s.split('<!--C-->');
   return g(body) + parts[0] + g(parts[1] || '');
