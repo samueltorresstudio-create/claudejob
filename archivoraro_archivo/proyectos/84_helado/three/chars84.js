@@ -363,16 +363,21 @@ window.FXX = (() => {
   // f.p 0→1 = vida de la bocanada, f.g = tamaño, f.dir = hacia dónde va, f.hold = no se deshace (se queda arriba para el ¡ERROR!)
   F.bocanada = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = f.p ?? a; if (p <= 0 || (p >= 1 && !f.hold)) return '';
     const [mx, my, S] = pt(cam, f.on, f.x ?? 595, f.y ?? 1870), g = f.g || 1, d0 = f.dir || [-.55, -1], dl = Math.hypot(...d0), dir = [d0[0] / dl, d0[1] / dl];
-    const q = Math.min(p, 1), e = 1 - Math.pow(1 - q, 3), tr = (f.len ?? 1000) * g * S * e, cx = mx + dir[0] * tr, cy = my + dir[1] * tr, R = (35 + 290 * Math.pow(q, 1.2)) * g * S;   // sale rápido de la cara y crece fuera
+    const q = Math.min(p, 1), e = 1 - Math.pow(1 - q, 3), Lf = (f.len ?? 1000) * g * S, sgx = dir[0] < 0 ? -1 : 1;
+    // CURVA: sale de la boca hacia un LADO (no cruza la cara) y luego sube hasta el destino
+    const Dx = mx + dir[0] * Lf, Dy = my + dir[1] * Lf, Cx = mx + sgx * Lf * .5, Cy = my - Lf * .04, Bz = b => [(1 - b) * (1 - b) * mx + 2 * (1 - b) * b * Cx + b * b * Dx, (1 - b) * (1 - b) * my + 2 * (1 - b) * b * Cy + b * b * Dy];
+    const [cx, cy] = Bz(e), tr = Lf * e, R = (35 + 290 * Math.pow(q, 1.2)) * g * S;   // sale rápido de la cara y crece fuera
     const op = f.hold ? 1 : q < .8 ? 1 : 1 - (q - .8) / .2, sd = f.seed || 1, wob = f.t || 0, L = [];
     for (let i = 0; i < 7; i++) { const an = i / 7 * 6.283 + sd + .2 * Math.sin(wob * 2 + i), rr = R * (.5 + .12 * Math.sin(i * 2.3 + sd)); L.push([cx + Math.cos(an) * R * .55, cy + Math.sin(an) * R * .42, rr]); }
     L.push([cx, cy, R * .62]);
-    if (q < .45) for (let k = 1; k <= 3; k++) { const b = k / 4 * (1 - q / .45); L.push([cx - dir[0] * tr * b, cy - dir[1] * tr * b, R * (.42 - k * .08)]); }   // cola hasta la boca
+    // chorro CONTINUO por la curva: bolitas MUY solapadas que crecen (un solo bulto con contorno) y que se despega de la boca al final
+    let tailI = '', tailW = ''; { const b0 = Math.max(0, Math.min(1, (q - .2) / .35)) * e; let b = b0, guard = 0;
+      while (b < e * .97 && guard++ < 80) { const k = e > 0 ? b / e : 1, rr = (28 * g * S + (R * .55 - 28 * g * S) * Math.pow(k, 1.6)), [x, y] = Bz(b); L.push([x, y, rr]); b += Math.max(.004, .5 * rr / Math.max(1, Lf * 1.15)); } }
     const w = Math.max(3, 9 * S * Math.min(1.4, g));
     const ink = L.map(([x, y, r]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r + w)}" fill="#1a1210"/>`).join(''), wh = L.map(([x, y, r]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#ffffff"/>`).join('');
     const sh = `<ellipse cx="${n(cx + R * .1)}" cy="${n(cy + R * .4)}" rx="${n(R * .7)}" ry="${n(R * .18)}" fill="#e9f1f9"/>`, hi = '';   // sombra suave abajo, sin «lunares»
     let ring = ''; if (f.ring > 0) { const RR = R * 1.35, LL = 2 * Math.PI * RR; ring = `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(RR)}" fill="none" stroke="#e8281e" stroke-width="22" stroke-linecap="round" stroke-dasharray="${n(LL * Math.min(1, f.ring))} ${n(LL)}" transform="rotate(-100,${n(cx)},${n(cy)})"/>`; }
-    return `<g opacity="${op.toFixed(2)}">${ink}${wh}${sh}${hi}</g>${ring}`; };
+    return `<g opacity="${op.toFixed(2)}">${tailI}${ink}${tailW}${wh}${sh}${hi}</g>${ring}`; };
   // COPO DE NIEVE grande que baja hasta la nariz (f.p 0→1) y se queda (f.p > 1)
   F.copo = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = Math.min(1, f.p ?? a); if (p <= 0 || f.off) return '';
     const x = 595 + 300 * (1 - p) + 60 * Math.sin(p * 9), y = 1050 + (1795 - 1050) * p, [X, Y, S] = pt(cam, f.on, x, y), r = 46 * S, rot = p * 200;

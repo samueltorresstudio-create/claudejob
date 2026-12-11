@@ -202,7 +202,7 @@
         const e = EB({ front: true, face: frio > .5 ? 'k_esfuerzo' : sopla ? 'k_esfuerzo' : t < CON ? 'k_chulo' : 'k_contento', look: t < CON ? [8, 0] : [-4, -6], talk: sopla ? .9 : t < .7 ? .4 * Math.abs(Math.sin(t * 12)) : 0,
           skin: mixC(PIEL, AZUL, frio * .7), head: frio > 0 ? [6 * frio * Math.sin(t * 55), 0, 0] : sopla ? [0, 0, 8] : [N(t, 4) * 2, 0, 0] });
         const over = PUFF.map(([w, g, dir, sd]) => BOC(w - .02, 1.3, { g, dir, len: 900, seed: sd })(t));
-        for (let k = 0; k < CHN; k++) over.push(BOC(CH0 + k * .19, 1.5, { g: .85 + .05 * k, dir: [-.5 + .06 * Math.sin(k * 1.7), -1], len: 1700, seed: k + 5 })(t));
+        for (let k = 0; k < CHN; k++) over.push(BOC(CH0 + k * .19, 1.5, { g: .85 + .05 * k, dir: [-1 + .08 * Math.sin(k * 1.7), -.8], len: 1500, seed: k + 5 })(t));
         return { chars: () => [JSON.parse(JSON.stringify(e))], fx: [{ k: 'escalofrio', id: 'e', a: frio }], over, word: word(t) }; }); }
 
   // ===== CORTE → I · EL CAZADOR (aprobado, clip84d) — «Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.»
