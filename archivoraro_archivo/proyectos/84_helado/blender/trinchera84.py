@@ -156,13 +156,13 @@ lp = OB('loophole', .02); lp.box((1.5, G + .4, -1.12), (.46, .3, .08), M['rust']
 # alambrada de concertina (v5, 11-12, el usuario: «mucho más realista la alambrada»): espiral de alambre fino que avanza a lo largo,
 # con púas cruzadas cada pocos centímetros, piquetes de hierro y dos hilos tensos; nada de aros perfectos.
 def concertina(o, x0, x1, z, r, ground, pick=2.6, th=.008):
-    L = x1 - x0; turns = max(2, int(L / .22)); n = turns * 12; prev = None
+    L = x1 - x0; turns = max(2, int(L / .22)); n = turns * 8; prev = None
     for i in range(n + 1):
-        t = i / n; a = i / 12 * 2 * math.pi; x = x0 + L * t + .07 * math.sin(a)
+        t = i / n; a = i / 8 * 2 * math.pi; x = x0 + L * t + .07 * math.sin(a)
         rr = r * (1 + .1 * math.sin(i * .37) + .06 * math.sin(i * 1.3)); yc = ground(x, z) + r * .92
         p = (x, yc + rr * math.cos(a), z + rr * math.sin(a))
-        if prev: o.cyl(prev, p, th, M['wire'], seg=4)
-        if i % 3 == 0:
+        if prev: o.cyl(prev, p, th, M['wire'], seg=3)
+        if i % 2 == 0:
             for (u, v) in ((1, 1), (1, -1)):
                 d = (.026 * u, .026 * v, .02 * random.uniform(-1, 1)); o.cyl((p[0] - d[0], p[1] - d[1], p[2] - d[2]), (p[0] + d[0], p[1] + d[1], p[2] + d[2]), th * .8, M['wire'], seg=3)
         prev = p
@@ -174,7 +174,7 @@ def concertina(o, x0, x1, z, r, ground, pick=2.6, th=.008):
         pts = [(xx, ground(xx, z) + r * hy, z - r * .7) for xx in [x0 + k * (L / 12) for k in range(13)]]
         for a_, b_ in zip(pts, pts[1:]): o.cyl(a_, b_, th, M['wire'], seg=4)
 # alambre de espino enrollado encima del parapeto (como la referencia del atardecer)
-wr = OB('alambradas', .005)
+wr = OB('alambradas', 0)
 concertina(wr, -20, 9, -3.1, .38, lambda x, z: G - .02)
 for x in range(-30, 31, 4):                # postes y alambre en tierra de nadie
     xx = x + random.uniform(-.3, .3); zz = -6.5; y0 = hgt(xx, zz)
@@ -322,7 +322,7 @@ x, z = 11.8, -47.2; y = hgt(x, z); dt.torus((x, y + .15, z), .55, .06, M['post']
 for k in range(5): a = k * 1.25; dt.cyl((x, y + .15, z), (x + .5 * math.cos(a), y + .15 + .05, z + .5 * math.sin(a)), .03, M['post'], seg=5)
 x, z = 3.2, -45.4; dt.sph((x, hgt(x, z) + .05, z), .2, M['metal'], sc=(1, .55, 1.15), seg=12, rings=6)
 dt.finish()
-wr2 = OB('alambradas2', .005)               # alambrada en zigzag delante del árbol, a lo ancho
+wr2 = OB('alambradas2', 0)               # alambrada en zigzag delante del árbol, a lo ancho
 for x in range(-14, 26, 3):
     if -3 <= x <= 10: continue                # (84) sin alambrada delante de la roca: la flecha y el aliento se ven limpios
     zz = -41.0 + (1.2 if (x // 3) % 2 else 0); y0 = hgt(x, zz)
@@ -528,7 +528,7 @@ for i in range(240):                                             # hierba seca q
     for k in range(5): a = random.uniform(0, 6.28); L = random.uniform(.15, .38); gx.cyl((x, GY - .03, z), (x + L * .3 * math.cos(a), GY + L, z + L * .3 * math.sin(a)), .012, M['tuft'], seg=3, r1=.002)
 for (x, z) in [(1.5, -20.5), (4.8, -21.2), (8.0, -20.0)]:           # estacas con alambre de espino delante (primer término)
     gx.cyl((x, GY - .3, z), (x + .05, GY + .9, z), .045, M['post'], seg=6)
-concertina(gx, .8, 9.4, -20.8, .4, lambda x, z: GY - .06, pick=2.15)
+wg = OB('alambrada_granja', 0); concertina(wg, .8, 9.4, -20.8, .4, lambda x, z: GY - .06, pick=2.15); wg.finish()
 for (cx, cz, R) in [(-1.2, -25.5, 1.3), (9.5, -28.0, 1.6), (2.2, -33.5, 1.1), (12.5, -36.0, 1.4)]:   # cráteres de obús: tierra removida asomando entre la nieve
     g = hgt(cx, cz, False)
     for k in range(18):

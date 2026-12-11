@@ -7,16 +7,17 @@ const MOUTH_R = [-290, -330], MOUTH_L = [-290, -330];       // mano a la boca (b
 const BOC = {
  escenario: { cam: { p: [-1.5, GY + 4.6, -27.5], l: [3.6, GY + 1.0, -15], fov: 50 }, word: '', chars: () => [] },
  roca: { cam: { p: [11.5, 4.2, -38.5], l: [5.2, 2.6, -46.3], fov: 44 }, word: '', chars: () => [] },
- reparto: { cam: { p: [-20, 3.0, -12.5], l: [-20, 2.85, -24], fov: 34 }, word: '',
+ // reparto y nuevo (11-12): en la calle del pueblo propio (casas con ventanas y humo), no en un campo vacío
+ reparto: { cam: { p: [0, 3.15, 7.5], l: [0, 3.35, 19], fov: 34 }, word: '',
    chars: () => [
-     { who: 'gor4', id: 'r1', foot: [-21.5, 'SUELO', -24], face: 'k_contento', look: [8, 0], pose: { L: { d: [-120, 150] }, R: { d: [120, 150] } } },
-     { who: 'sar4', id: 'r2', foot: [-20.75, 'SUELO', -24], face: 'k_rabia', skin: ROJA, pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } },
-     { who: 'hel', id: 'r3', foot: [-20, 'SUELO', -24], face: 'k_chulo', pose: { L: { d: [-10, 470] }, R: { d: [180, -40], prop: 'nieve', ps: 1, front: 1 } } },
-     { who: 'baj4', id: 'r4', foot: [-19.25, 'SUELO', -24], face: 'k_sorpresa', pose: { L: { d: [-120, 150] }, R: { d: [120, 150] } } },
-     { who: 'ene', id: 'r5', foot: [-18.5, 'SUELO', -24], face: 'k_chulo', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
- nuevo: { cam: { p: [-20, 3.0, -17.5], l: [-20, 2.9, -24], fov: 26 }, word: '',
-   chars: () => [{ who: 'hel', id: 'n1', foot: [-20.5, 'SUELO', -24], face: 'k_chulo', pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } },
-     { who: 'com', id: 'n2', foot: [-19.5, 'SUELO', -24], face: 'k_contento', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
+     { who: 'gor4', id: 'r1', foot: [1.5, 2.05, 18.5], face: 'k_contento', look: [8, 0], pose: { L: { d: [-120, 150] }, R: { d: [120, 150] } } },
+     { who: 'sar4', id: 'r2', foot: [0.75, 2.032, 18.5], face: 'k_rabia', skin: ROJA, pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } },
+     { who: 'hel', id: 'r3', foot: [0, 2.062, 18.5], face: 'k_chulo', pose: { L: { d: [-10, 470] }, R: { d: [180, -40], prop: 'nieve', ps: 1, front: 1 } } },
+     { who: 'baj4', id: 'r4', foot: [-0.75, 2.135, 18.5], face: 'k_sorpresa', pose: { L: { d: [-120, 150] }, R: { d: [120, 150] } } },
+     { who: 'ene', id: 'r5', foot: [-1.5, 2.211, 18.5], face: 'k_chulo', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
+ nuevo: { cam: { p: [0, 3.1, 11.0], l: [0, 2.95, 17.5], fov: 26 }, word: '',
+   chars: () => [{ who: 'hel', id: 'n1', foot: [0.5, 2.1, 17.5], face: 'k_chulo', pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } },
+     { who: 'com', id: 'n2', foot: [-0.5, 2.192, 17.5], face: 'k_contento', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
  // ---- v3 (11-12): ESCONDITE EN LAS RUINAS DE LA GRANJA (tierra de nadie). Muro de delante en z=-17.5 con tronera en x≈3.0; suelo GY.
  granja: { cam: { p: [4.2, GY + 3.0, -25], l: [3.4, GY + 1.0, -15], fov: 44 }, word: '',
    chars: () => [{ who: 'hel', id: 'h0', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', pose: { L: { d: [-140, 60] }, R: { d: [140, 60] } } }, { who: 'com', id: 'c0', foot: [4.05, KN, -16.7], wall: WT, face: 'k_chulo', look: [-12, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }] },

@@ -22,7 +22,7 @@
   const WORDS = [[0, 'ESTE'], [.35, 'FRANCOTIRADOR'], [1.05, 'SE LLENA'], [1.45, 'LA BOCA'], [1.85, 'DE NIEVE'], [2.45, 'CADA VEZ'], [2.85, 'QUE VA'], [3.2, 'A APUNTAR'], [3.8, 'A VEINTE'], [4.25, 'BAJO CERO']];
   const word = t => { let w = ''; for (const [a, s] of WORDS) if (t >= a) w = s; return w; };
   function scene(t) {
-    const handR = K(t, [[0, [140, 60]], [.55, [140, 60]], [.85, [40, 230]], [.95, [40, 230]], [1.25, [-240, -260]], [BITE - .05, [-250, -270]], [BITE + .05, MOUTH_R], [1.6, MOUTH_R], [1.95, [140, 60]]]);
+    const handR = K(t, [[0, [140, 60]], [.55, [140, 60]], [.85, [40, 230]], [.92, [40, 230]], [1.08, [-120, -90]], [1.25, [-240, -260]], [BITE - .05, [-250, -270]], [BITE + .05, MOUTH_R], [1.6, MOUTH_R], [1.95, [140, 60]]]);
     const conNieve = t > .9 && t < BITE + .05, comiendo = t > BITE && t < 3.0;
     const frio = u(t, 2.35, 2.55) * (1 - u(t, 2.8, 3.05)), traga = u(t, 2.85, 3.0) * (1 - u(t, 3.0, 3.2));
     const face = t < 1.15 ? 'k_chulo' : t < BITE ? 'k_sorpresa' : t < 2.35 ? 'k_contento' : t < 2.85 ? 'k_ahogo' : 'k_chulo';
@@ -39,7 +39,7 @@
     const fx = [{ k: 'puff', id: 'h', a: t > .85 && t < 1.45 ? (t - .85) / .6 : 0 }, { k: 'manoNieve', id: 'h', a: conNieve ? 1 : 0, s: 1.8 },
       { k: 'bocaNieve', id: 'h', a: t > BITE && t < BITE + .14 ? 1 - (t - BITE) / .2 : (comiendo && t < 2.35 ? .35 + .1 * chew : 0), s: 1.6 },
       { k: 'migas', id: 'h', a: t > BITE && t < BITE + .8 ? (t - BITE) / .8 : 0 },
-      { k: 'mejillas', id: 'h', a: comiendo && t < 2.95 ? (.85 + .2 * chew) * u(t, BITE, BITE + .08) * (1 - u(t, 2.85, 2.95)) : 0 },
+      // (sin carrillos hinchados: el usuario 11-12 «están fatal animados»)
       { k: 'escalofrio', id: 'h', a: frio }, { k: 'aliento', id: 'c', a: 1 }];
     return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t), k: (t * .45) % 1 };
   }
