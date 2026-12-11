@@ -140,6 +140,26 @@ function arrow(o,t){ARROW.visible=!!o;arrowL.intensity=0;SNOWB.forEach(q=>q.sp.m
  const gl=(yG-.4-yF)/ARROW_K;POLES.forEach(p=>{const top=.6,len=top-gl;p.scale.y=len;p.position.y=gl+len/2;});
  const ph=Math.floor(t*12);BULBS.forEach(B=>{const on=o.lights!==false&&((B.i+ph)%4!==0);B.b.material=on?B.onM:B.offM;B.gl.visible=on;});arrowL.intensity=o.lights===false?0:6;
  const bu=o.burst||0;SNOWB.forEach(q=>{if(bu<=0||bu>=1)return;const r=q.v*bu*1.8;q.sp.position.set(ARROW_BASE[0]-.3+Math.cos(q.a)*r,yG+q.up*bu*(1-bu)*2.4,ARROW_BASE[2]+Math.sin(q.a)*r*.6+.4);const sz=.35+bu*1.1;q.sp.scale.set(sz,sz,1);q.sp.material.opacity=.95*(1-bu);});}
+// ---------- TERMÓMETRO GRANDE clavado en un poste junto a los dos (gancho, 11-12): el mercurio baja hasta −20 y se escarcha ----------
+const THERMO=new THREE.Group();scene.add(THERMO);THERMO.visible=false;
+const thT=tex(160,640,(g,w,h)=>{g.fillStyle='#efe4cc';g.fillRect(0,0,w,h);g.strokeStyle='#5a3a22';g.lineWidth=10;g.strokeRect(5,5,w-10,h-10);
+ g.fillStyle='#3a2416';g.font='900 30px Inter, Arial Black, sans-serif';g.textAlign='right';
+ for(let v=30;v>=-30;v-=10){const y=60+(30-v)/60*480;g.fillRect(96,y-2,28,4);g.fillText((v>0?'+':v<0?'−':'')+Math.abs(v),88,y+10);}
+ for(let v=30;v>=-30;v-=2){const y=60+(30-v)/60*480;g.fillRect(104,y-1,14,2);}
+ g.fillStyle='#c81e24';g.font='900 34px Inter, Arial Black, sans-serif';g.textAlign='center';g.fillText('°C',w/2,40);
+ const y20=60+50/60*480;g.strokeStyle='#c81e24';g.lineWidth=6;g.strokeRect(14,y20-24,140,48);});
+{const pl=new THREE.Mesh(new THREE.BoxGeometry(.3,1.2,.04),[stdM(0x6a4a30),stdM(0x6a4a30),stdM(0x6a4a30),stdM(0x6a4a30),new THREE.MeshStandardMaterial({map:thT,roughness:.6}),stdM(0x6a4a30)]);pl.rotation.y=Math.PI;THERMO.add(pl);
+ const glass=window.GLASS=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.95,14),new THREE.MeshStandardMaterial({color:0xdfefff,transparent:true,opacity:.45,roughness:.1,metalness:.2}));glass.position.set(-.045,-.02,-.04);THERMO.add(glass);
+ const bulb=window.BULB=new THREE.Mesh(new THREE.SphereGeometry(.058,16,12),stdM(0xd8262c,{roughness:.25,emissive:0x400000}));bulb.position.set(-.045,-.52,-.04);THERMO.add(bulb);
+ const post=new THREE.Mesh(new THREE.CylinderGeometry(.07,.08,2.6,10),stdM(0x5a4030,{roughness:.9}));post.position.set(0,-.55,.08);THERMO.add(post);
+ const cap=new THREE.Mesh(new THREE.SphereGeometry(.11,12,8),stdM(0xf4f8fc));cap.scale.set(1,.45,1);cap.position.set(0,.76,.08);THERMO.add(cap);}
+const MERC=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,1,10),stdM(0xe0242a,{roughness:.25,emissive:0x500000}));THERMO.add(MERC);
+const frostT=tex(160,640,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(240,250,255,.85)');gr.addColorStop(.25,'rgba(240,250,255,.25)');gr.addColorStop(.75,'rgba(240,250,255,.2)');gr.addColorStop(1,'rgba(240,250,255,.8)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<1400;i++){const x=Math.random()*w,y=Math.random()*h,e=Math.min(x,w-x,y,h-y);if(Math.random()*60<e-10)continue;g.fillStyle='rgba(255,255,255,'+(.4+Math.random()*.5)+')';g.beginPath();g.arc(x,y,.8+Math.random()*2.2,0,6.3);g.fill();}
+ for(let i=0;i<40;i++){const side=i%4,x=side===0?4:side===1?w-4:Math.random()*w,y=side===2?4:side===3?h-4:Math.random()*h;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y);let a=Math.atan2(h/2-y,w/2-x),px=x,py=y;for(let k=0;k<5;k++){a+=(Math.random()-.5)*.8;px+=Math.cos(a)*7;py+=Math.sin(a)*7;g.lineTo(px,py);}g.stroke();}});
+const FROST=new THREE.Mesh(new THREE.PlaneGeometry(.31,1.21),new THREE.MeshBasicMaterial({map:frostT,transparent:true,opacity:0,depthWrite:false}));FROST.rotation.y=Math.PI;FROST.position.z=-.06;THERMO.add(FROST);
+function thermo(o){THERMO.visible=!!o;if(!o)return;THERMO.position.set(...(o.pos||[4.85,4.0,-17.32]));THERMO.rotation.set(0,o.ry||0,0);
+ const v=o.v??-20,y0=-.5,top=.4875-(30-v)/60*.9,gx=o.gx??-.094; MERC.scale.y=Math.max(.01,top-y0);MERC.position.set(gx,(top+y0)/2,-.045);GLASS.position.x=gx;BULB.position.x=gx;FROST.material.opacity=o.frost??0;}
 // ---------- cielo pintado ----------
 const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},hor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color()},sunSize:{value:.02},glow:{value:.3},stars:{value:0}};
 const sky=new THREE.Mesh(new THREE.SphereGeometry(700,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
@@ -250,7 +270,7 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);FLAMES.forEach(([sp])=>sp.visible=!s.noFire);flames(t);smokes(t);arrow(s.arrow,t);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);FLAMES.forEach(([sp])=>sp.visible=!s.noFire);flames(t);smokes(t);arrow(s.arrow,t);thermo(s.thermo);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  if(REAL&&s.dof!==0){const L=new THREE.Vector3(...s.l);bokeh.uniforms.focus.value=s.focus??cam.position.distanceTo(L);bokeh.uniforms.aperture.value=s.ap??.00035;bokeh.uniforms.maxblur.value=s.maxblur??.007;composer.render();}
  else r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.92),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};

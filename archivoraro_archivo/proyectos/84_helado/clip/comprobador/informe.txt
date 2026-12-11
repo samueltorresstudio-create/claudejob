@@ -1,0 +1,13 @@
+COMPROBADOR · clip84_gancho_6s.mp4 · 6.00 s · 1080x1920 · 30 fps · 6 MB · ligera: clip84_gancho_6s_VER.mp4
+1 ERRORES · 0 AVISOS
+
+ERRORES (no se entrega así):
+    0.00         s  [ENTREGA] el vídeo NO tiene sonido
+
+AVISOS (míralos uno a uno):
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas
