@@ -118,8 +118,7 @@ const signT=tex(320,400,(g,w,h)=>{g.fillStyle='#fff3dc';g.fillRect(0,0,w,h);g.st
  const fr=stdM(0xd8262c,{roughness:.32});for(const [x,y,w,h] of [[0,.8,1.2,.1],[0,-.6,1.2,.1],[-.6,.1,.1,1.5],[.6,.1,.1,1.5]])AM(new THREE.BoxGeometry(w,h,.2),fr,.14).position.set(x,y,.14);}
 // plaquita «¡OJO!» encima del extremo de arriba
 const okT=tex(256,110,(g,w,h)=>{g.fillStyle='#fff3dc';g.fillRect(0,0,w,h);g.strokeStyle='#d8262c';g.lineWidth=14;g.strokeRect(7,7,w-14,h-14);g.fillStyle='#c81e24';g.textAlign='center';g.font='900 70px Inter, Arial Black, sans-serif';g.fillText('¡OJO!',w/2,80);});
-{const a=AR.a0,rm=(AR.R0+AR.R1)/2,ok=new THREE.Mesh(new THREE.BoxGeometry(1.0,.42,.12),[metM,metM,metM,metM,new THREE.MeshStandardMaterial({map:okT,roughness:.6,emissive:0xffffff,emissiveMap:okT,emissiveIntensity:.25}),metM]);ok.position.set(Math.cos(a)*rm,Math.sin(a)*rm-.62,.14);ARROW.add(ok);
- for(const dx of [-.3,.3])AM(new THREE.CylinderGeometry(.025,.025,.3,8),metM,.1).position.set(Math.cos(a)*rm+dx,Math.sin(a)*rm-.3,.1);}
+// (11-12) el usuario: «el ¡OJO! quítalo» → plaquita quitada
 // postes de acero detrás y tirantes
 const AGROUND=-3.3;   // (local) altura del suelo respecto al centro de la flecha; se recalcula al colocarla
 const POLES=[];for(const x of [-1.05,.45]){const pl=AM(new THREE.CylinderGeometry(.07,.08,1,12),darkM,-.25);pl.position.x=x;POLES.push(pl);}
