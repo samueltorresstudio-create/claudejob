@@ -14,7 +14,7 @@ const W = process.argv[2], mode = process.argv[3], GROUND = +(process.env.SUELO 
   async function frame(t, out) {
     const c = await q.evaluate(t => CLIP84.cam(t), t);
     const d = await p.evaluate(s => window.SHOT(s), Object.assign({ t }, c));
-    await q.evaluate(async ([t, img, cam, g]) => { const el = document.getElementById('bg'); el.src = img; await el.decode(); FX84.draw(CLIP84.scene(t), cam, g); }, [t, d.img, d.cam, GROUND]);
+    await q.evaluate(async ([t, img, fg, cam, g]) => { const el = document.getElementById('bg'); el.src = img; await el.decode(); window.__FG = fg; FX84.draw(CLIP84.scene(t), cam, g); }, [t, d.img, d.fg, d.cam, GROUND]);
     await q.screenshot({ path: out, type: 'jpeg', quality: 92 });
   }
   if (mode === 'preview') for (const t of process.argv[4].split(',').map(Number)) { await frame(t, `${OUT}/p_${t.toFixed(2)}.jpg`); console.log('p', t); }
