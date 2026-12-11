@@ -15,6 +15,8 @@ const BOC = {
      { who: 'hel', id: 'r3', foot: [0, 2.062, 18.5], face: 'k_chulo', pose: { L: { d: [-10, 470] }, R: { d: [180, -40], prop: 'nieve', ps: 1, front: 1 } } },
      { who: 'baj4', id: 'r4', foot: [-0.75, 2.135, 18.5], face: 'k_sorpresa', pose: { L: { d: [-120, 150] }, R: { d: [120, 150] } } },
      { who: 'ene', id: 'r5', foot: [-1.5, 2.211, 18.5], face: 'k_chulo', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
+ traje: { cam: { p: [0, 3.15, 12.0], l: [0, 3.15, 17.5], fov: 25 }, word: '',
+   chars: () => [{ who: 'ene', id: 'tj', foot: [0, 2.1, 17.5], face: 'k_chulo', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },
  nuevo: { cam: { p: [0, 3.1, 11.0], l: [0, 2.95, 17.5], fov: 26 }, word: '',
    chars: () => [{ who: 'hel', id: 'n1', foot: [0.5, 2.1, 17.5], face: 'k_chulo', pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } },
      { who: 'com', id: 'n2', foot: [-0.5, 2.192, 17.5], face: 'k_contento', look: [-10, 0], pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } } }] },

@@ -108,3 +108,55 @@ CAST82.com.hat = id => `<g transform="translate(0,-30)">${ushanka1(id)}</g>`;
 for (const k of ['hel', 'hel3', 'sar4', 'sol1', 'sol2', 'baj4']) if (CAST82[k]) { const f = CAST82[k].hat.toString(); const m = f.match(/translate\(0,(-?\d+)\)(?: rotate\((-?[\d.]+),590,600\))?/); const ty = m ? m[1] : -70, rt = m && m[2] ? m[2] : 0, pal = /KAKI2/.test(f) ? 'KAKI2' : 'KAKI';
   CAST82[k].hat = id => `<g transform="translate(0,${ty}) rotate(${rt},590,600)">${casco1(id, PAL82[pal])}</g>`; }
 // (11-12) k_sorpresa ORIGINAL (ojos de aro con puntito): al usuario le GUSTA así; no tocarla.
+// ---- traje del francotirador v3 (11-12, el usuario: «mejora muchísimo el traje del francotirador»): bata de nieve (maskhalat)
+// de tela con volumen (sombreado de cilindro), pliegues fruncidos por el cinturón, camuflaje roto muy suave, tapeta con botones,
+// correaje de cuero en Y con hebillas, cinturón con cartucheras de cinco peines, funda de la mira colgando, nieve en los hombros
+// y tiras de arpillera blanca colgando. La capucha es de TELA (una sola pieza): borde fruncido con cordón y dos cordones con
+// pasadores, sombra profunda alrededor de la cara, pliegues, nieve encima y un braga de lana bajo la barbilla.
+ROPA.nieve = (P, y0, y1) => { const X = 595, by = y0 + P.h * .62, W = P.wt, id = 'rnv3' + Math.round(P.h);
+  const cam = [[440, .18, 70, -.4], [730, .26, 55, .5], [500, .47, 48, .2], [690, .55, 62, -.3], [560, .8, 44, .6], [770, .82, 40, .1], [400, .74, 46, -.2]];
+  const blob = (x, y, r, a) => `<path transform="rotate(${a * 60},${x},${y})" d="M${x - r},${y} c${r * .2},${-r * .7} ${r * .9},${-r * .8} ${r * 1.2},${-r * .45} c${r * .5},${-r * .3} ${r * 1.1},${r * .1} ${r * .8},${r * .5} c${-r * .1},${r * .5} ${-r * .7},${r * .7} ${-r * 1.1},${r * .45} c${-r * .4},${r * .2} ${-r * 1},${r * .1} ${-r * .9},${-r * .5}z"/>`;
+  const fold = (x, ya, yb, b) => `<path d="M${x},${ya} C${x + b},${(ya * 2 + yb) / 3} ${x - b * .6},${(ya + yb * 2) / 3} ${x + b * .3},${yb}"/>`;
+  return `<defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#aebbcc"/><stop offset=".22" stop-color="#e8edf3"/><stop offset=".45" stop-color="#fbfcfe"/><stop offset=".7" stop-color="#e4e9f0"/><stop offset="1" stop-color="#9eabbe"/></linearGradient>
+    <linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5e3a1e"/></linearGradient></defs>
+  <rect x="150" y="${y0 - 60}" width="900" height="${P.h + 140}" fill="url(#${id}g)"/>
+  <g fill="#b8c4d2" opacity=".55">${cam.map(([x, f, r, a]) => blob(x, y0 + P.h * f, r, a)).join('')}</g>
+  <g fill="#ffffff" opacity=".7">${cam.slice(0, 4).map(([x, f, r, a]) => blob(x + 30, y0 + P.h * f + 10, r * .45, -a)).join('')}</g>
+  <g stroke="#9aa8ba" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8">${fold(X - W * .55, y0 + 120, by - 20, 26)}${fold(X + W * .5, y0 + 140, by - 30, -24)}${fold(X - W * .2, y0 + 260, by - 10, 14)}
+    ${[-3, -2, -1, 1, 2, 3].map(i => `<path d="M${X + i * 62},${by + 64} q${i * 6},${50} ${i * 14},${110 + Math.abs(i) * 12}"/>`).join('')}
+    ${[-3, -2, -1, 1, 2, 3].map(i => `<path d="M${X + i * 58},${by - 4} q${i * 3},-40 ${i * 9},-${70 + Math.abs(i) * 10}"/>`).join('')}</g>
+  <path d="M${X + 4},${y0 + 60} L${X + 4},${by}" stroke="#a6b2c2" stroke-width="10"/><path d="M${X - 6},${y0 + 60} L${X - 6},${by}" stroke="#ffffff" stroke-width="6"/>
+  ${[0, 1, 2].map(i => `<rect x="${X - 13}" y="${y0 + 150 + i * 110}" width="26" height="40" rx="9" fill="#e7dcc4" stroke="${TKc}" stroke-width="5"/>`).join('')}
+  ${[-1, 1].map(sd => `<path d="M${X + sd * W * .62},${y0 + 10} C${X + sd * W * .5},${y0 + 160} ${X + sd * 130},${by - 160} ${X + sd * 105},${by + 4}" stroke="url(#${id}c)" stroke-width="34" fill="none"/>
+    <path d="M${X + sd * W * .62},${y0 + 10} C${X + sd * W * .5},${y0 + 160} ${X + sd * 130},${by - 160} ${X + sd * 105},${by + 4}" stroke="${TKc}" stroke-width="44" fill="none" opacity=".0"/>
+    <path d="M${X + sd * W * .6 - 2},${y0 + 30} C${X + sd * W * .48},${y0 + 170} ${X + sd * 128},${by - 150} ${X + sd * 104},${by - 10}" stroke="#b08454" stroke-width="5" fill="none" stroke-dasharray="10 12"/>
+    <rect x="${X + sd * 150 - 26}" y="${y0 + 205}" width="52" height="40" rx="6" fill="none" stroke="#c9a24a" stroke-width="9"/>`).join('')}
+  <path d="M${X - W * .62 - 17},${y0 + 10} l0,0" stroke="none"/>
+  <rect x="150" y="${by}" width="900" height="62" fill="url(#${id}c)" stroke="${TKc}" stroke-width="8"/><path d="M150,${by + 14} H1050 M150,${by + 48} H1050" stroke="#b08454" stroke-width="4" stroke-dasharray="12 10"/>
+  <rect x="${X - 44}" y="${by - 10}" width="88" height="82" rx="10" fill="none" stroke="#d8b450" stroke-width="13"/><path d="M${X},${by + 4} V${by + 58}" stroke="#d8b450" stroke-width="10"/>
+  ${[-2, -1, 1, 2].map(i => { const x = X + i * 120 - (i > 0 ? 40 : 60); return `<g><rect x="${x}" y="${by - 26}" width="100" height="112" rx="12" fill="#6e4a2a" stroke="${TKc}" stroke-width="7"/><path d="M${x + 4},${by - 22} h92 v44 q-46,16 -92,0z" fill="#8a5e36" stroke="${TKc}" stroke-width="6"/><circle cx="${x + 50}" cy="${by + 22}" r="9" fill="#d8b450" stroke="${TKc}" stroke-width="4"/><path d="M${x + 14},${by + 56} h72" stroke="#4e321a" stroke-width="5"/></g>`; }).join('')}
+  <g transform="rotate(-8,${X + W * .85},${by + 60})"><rect x="${X + W * .85 - 34}" y="${by + 50}" width="68" height="210" rx="22" fill="#5b4a36" stroke="${TKc}" stroke-width="7"/><rect x="${X + W * .85 - 38}" y="${by + 44}" width="76" height="46" rx="14" fill="#7a6448" stroke="${TKc}" stroke-width="6"/><path d="M${X + W * .85 - 20},${by + 120} v120" stroke="#3c3022" stroke-width="5"/></g>
+  ${[[-1, .8, 0], [1, .74, 1], [-1, .5, 2]].map(([sd, f, i]) => { const x = X + sd * W * f, w = 34 - i * 6, L = 330 + i * 60; return `<path d="M${x - w},${y0 + 30} C${x - w + sd * 10},${y0 + L * .4} ${x - w - sd * 14},${y0 + L * .7} ${x - w + sd * 4},${y0 + L} l${w * .4},-18 l${w * .4},22 l${w * .4},-20 l${w * .4},16 l${w * .4},-12 C${x + w + sd * 10},${y0 + L * .7} ${x + w - sd * 12},${y0 + L * .4} ${x + w},${y0 + 30}Z" fill="#f2f5f9" stroke="#9fb0c4" stroke-width="5" stroke-linejoin="round"/><path d="M${x - 4},${y0 + 50} C${x + sd * 8},${y0 + L * .5} ${x - sd * 8},${y0 + L * .7} ${x},${y0 + L - 30}" stroke="#c4cfdc" stroke-width="5" fill="none"/>`; }).join('')}
+  <path d="M150,${y1 - 40} q60,30 120,0 q60,30 120,0 q60,30 120,0 q60,30 120,0 q60,30 120,0 q60,30 120,0 q60,30 120,0 q60,30 120,0" stroke="#9aa8ba" stroke-width="10" fill="none"/>`; };
+const capucha3 = id => { const O = `M590,288 C800,288 960,400 1010,600 C1050,770 1030,960 960,1090 C930,1140 880,1166 820,1166 L360,1166 C300,1166 250,1140 220,1090 C150,960 130,770 170,600 C220,400 380,288 590,288Z`;
+  const H = `M590,452 C410,452 290,590 292,790 C294,970 420,1072 590,1072 C760,1072 886,970 888,790 C890,590 770,452 590,452Z`;
+  return `<defs><clipPath id="${id}Cp3Hc"><path d="${O} ${H}" clip-rule="evenodd"/></clipPath>
+    <radialGradient id="${id}Cp3Hg" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f7"/><stop offset="1" stop-color="#a9b6c8"/></radialGradient>
+    <radialGradient id="${id}Cp3Hs" cx=".5" cy=".52" r=".5"><stop offset=".84" stop-color="#5c6a80" stop-opacity="0"/><stop offset=".93" stop-color="#4a566a" stop-opacity=".55"/><stop offset="1" stop-color="#3a4456" stop-opacity=".85"/></radialGradient></defs>
+  <g clip-path="url(#${id}Cp3Hc)"><rect x="100" y="260" width="1000" height="940" fill="url(#${id}Cp3Hg)"/>
+    <g fill="#b9c5d4" opacity=".5"><path d="M240,640 q50,-70 120,-40 q40,40 -10,90 q-70,20 -110,-50z"/><path d="M830,560 q70,-20 110,50 q-10,60 -80,40 q-50,-30 -30,-90z"/><path d="M450,330 q80,-40 140,0 q-30,50 -110,40z"/></g>
+    <g stroke="#a3b1c3" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => { const a = -2.6 + i * .47, c = Math.cos(a), s = Math.sin(a); return `<path d="M${590 + c * 312},${770 + s * 330} q${c * 30 + s * 12},${s * 30 - c * 12} ${c * 70},${s * 74}"/>`; }).join('')}
+      <path d="M590,300 C585,360 590,410 600,450"/><path d="M380,350 C340,420 300,500 285,600"/><path d="M800,350 C840,420 880,500 895,600"/></g>
+    <path d="M330,380 C400,320 480,300 560,298" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M200,1060 C300,1120 420,1150 590,1150 C760,1150 880,1120 980,1060" stroke="#9aa8ba" stroke-width="12" fill="none"/></g>
+  <path d="${O}" fill="none" stroke="${TKc}" stroke-width="15" stroke-linejoin="round"/>
+  <path d="${H}" fill="url(#${id}Cp3Hs)" stroke="none"/>
+  <path d="${H}" fill="none" stroke="#e6ecf3" stroke-width="40"/><path d="${H}" fill="none" stroke="#b6c3d3" stroke-width="40" stroke-dasharray="26 30" opacity=".9"/>
+  <path d="${H}" fill="none" stroke="${TKc}" stroke-width="10"/>
+  <path d="M296,830 C300,930 380,1040 470,1080" stroke="#8a6a44" stroke-width="10" fill="none" opacity=".0"/>
+  ${[-1, 1].map(sd => `<path d="M${590 + sd * 70},1080 C${590 + sd * 80},1140 ${590 + sd * 60},1190 ${590 + sd * 74},1250" stroke="#d9cdb4" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="${590 + sd * 74 - 14}" y="1240" width="28" height="44" rx="10" fill="#8a5e36" stroke="${TKc}" stroke-width="5"/>`).join('')}
+  <path d="M300,330 C380,250 500,226 590,226 C690,226 800,250 880,330 C850,350 820,334 790,348 C750,370 720,346 680,356 C640,372 600,350 560,360 C520,372 480,350 440,360 C400,370 370,350 340,360 C320,366 306,350 300,330Z" fill="#f7fbff" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M330,346 C380,362 430,356 480,364 C540,374 600,358 660,366 C720,374 790,356 860,344" stroke="#c9d8ea" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M420,268 C470,248 520,240 570,240" stroke="#ffffff" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <path d="M368,362 C366,388 384,394 386,370" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/><path d="M760,356 C758,384 776,390 778,364" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/>`; };
+CAST82.ene.hat = id => capucha3(id);
