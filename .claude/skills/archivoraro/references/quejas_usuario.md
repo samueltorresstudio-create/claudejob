@@ -31,7 +31,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Objetos al tamaño real y siempre con una mano que los sujete; brazos que se vean (`front:1`, el que gesticula delante).
 - [ ] Pies en el suelo o en la cara de arriba de la caja EN PANTALLA; agachados con hip +60–80, nunca colgando de patas largas.
 
-- [ ] **NUNCA los ojos de SORPRESA de aro con puntito (k_sorpresa: dos círculos con pupila, parecen gafas)** (84, 11-12: «esa extensión es horrible, no la uses… digo los ojos»). Para sorpresa usar otra cara aprobada sin esos aros.
+- [ ] **La cara k_sorpresa original (ojos de aro con puntito) GUSTA: no cambiarla** (84, 11-12: la cambié por error y se enfadó: «usa la que estabas usando antes, así estaba muy bien»). Si una queja no está clara, PREGUNTAR antes de cambiar algo ya aprobado.
 
 ## C · ANIMACIÓN (se revisa EN MOVIMIENTO: clip de 2–3 s de cada tipo de acción, no fotogramas sueltos)
 - [ ] **Andar natural**: pie de apoyo clavado, bote, peso, brazos al contrario; de frente pasos en el sitio, nunca piernas en X, nunca patinar ni flotar. Tira de 8–16 fotogramas seguidos.

@@ -107,5 +107,4 @@ const casco1 = (id, c) => { const O = `M90,560 C120,530 230,522 252,520 C262,372
 CAST82.com.hat = id => `<g transform="translate(0,-30)">${ushanka1(id)}</g>`;
 for (const k of ['hel', 'hel3', 'sar4', 'sol1', 'sol2', 'baj4']) if (CAST82[k]) { const f = CAST82[k].hat.toString(); const m = f.match(/translate\(0,(-?\d+)\)(?: rotate\((-?[\d.]+),590,600\))?/); const ty = m ? m[1] : -70, rt = m && m[2] ? m[2] : 0, pal = /KAKI2/.test(f) ? 'KAKI2' : 'KAKI';
   CAST82[k].hat = id => `<g transform="translate(0,${ty}) rotate(${rt},590,600)">${casco1(id, PAL82[pal])}</g>`; }
-// (11-12) los ojos de sorpresa de aro con puntito NO gustan («parecen gafas, es horrible, no la uses»): k_sorpresa = k_sorpresa2 (sin aros)
-(function () { if (typeof CARAS_CALCO === 'undefined' || !CARAS_CALCO.k_sorpresa2) return; CARAS_CALCO.k_sorpresa0 = CARAS_CALCO.k_sorpresa; CARAS_CALCO.k_sorpresa = CARAS_CALCO.k_sorpresa2; })();
+// (11-12) k_sorpresa ORIGINAL (ojos de aro con puntito): al usuario le GUSTA así; no tocarla.
