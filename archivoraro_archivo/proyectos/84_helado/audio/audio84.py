@@ -45,6 +45,21 @@ def sniff(w, g=.06):
 def laugh(w, g=.05):
     for k in range(5): m.add(MO.pluck(MO.NT(7 + 2 * k, 392)), w + k * .11, g)
 
+def flap(w, n=6, g=.04):           # aleteo del pájaro
+    for k in range(n): m.add(m.noise(.06, 400, 3000, .005, .05), w + k * .07, g * (1 - k / (n + 2)), .2)
+def peck(w, g=.05): m.add(m.layer(m.hit(1400, 900, .04, .03), m.noise(.02, 2500, 8000, .0005, .015)), w, g, .1)
+def tick(t0, t1, every=.12, g=.035):
+    k, i = t0, 0
+    while k < t1: m.add(m.tone(2600 if i % 2 else 2000, .02, .0005, .015), k, g, .15); k += every; i += 1
+def snore(t0, t1, g=.04):
+    k = t0
+    while k < t1 - .5: m.add(m.layer(m.noise(.7, 80, 600, .3, .35), m.sweep(90, 70, .7, .35) * .5), k, g, -.2); m.add(m.sweep(900, 1500, .3, .2), k + .85, g * .4, -.2); k += 1.4
+def hop(w, g=.05): m.add(m.layer(m.hit(160, 70, .1, .07), m.noise(.06, 300, 2500, .002, .05) * .6), w, g, .1)
+def buzz(w, g=.05): m.add(m.tone(140, .4, .01, .1, harm=(1, .6, .4, .3, .2)), w, g)
+def poof(w, g=.12): m.add(m.layer(m.noise(.5, 200, 3000, .005, .4), m.hit(120, 50, .3, .2) * .5), w, g)
+def blow(w, d, g=.06): m.add(m.noise(d, 800, 6000, .08, d * .4), w, g, .1)
+def squeak(w, d, g=.025): m.add(m.sweep(1800, 2600, d, .05), w, g)
+
 # ---------- música (A del 82) y ambiente ----------
 F0, G0, H0 = S0['F'], S0['G'], S0['H']
 MO.optA(m, 0, F0, 1.0)
@@ -63,25 +78,45 @@ whoosh(S0['B'] + tw(1, 'colleja') - S0['B'] - .2, .05, .25)
 # C · come otro puñado (clip84b: bocado en 1.35 de 5 s)
 kC = ST['C'] / 5.0
 scoop(S0['C'] + .7 * kC, .05); crunch(S0['C'] + 1.35 * kC, .14); gulp(tw(2, 'traga') + .1, .08)
-# D · horas quieto: el viento sube un poco y un tintineo de escarcha
-m.amb(m.bed_noise(300, 2500, .6, .3), S0['D'], S0['E'], .01); sparkle(tw(3, 'horas'), .025)
-# E · el apodo: risas
-laugh(tw(4, 'heladero') + .1, .05); laugh(tw(5, 'heladero') + .15, .05); laugh(tw(5, 'sabor') + .3, .045)
-# F · CORTE 1 al enemigo: golpe grave de cambio de sitio y latido muy suave
-m.sting(F0 + .05, .08); m.heartbeat(F0 + 1.5, G0 + 2.5, 70, .05); click(tw(6, 'nadie') - .1, .04)
-# G · respira tranquilo
-for k in range(3): breath(tw(7, 'respirar') + k * 1.0, .05)
-m.sting(tw(8, 'error'), .07)
+# D · bola de nieve al casco, pájaro que picotea, reloj, el compañero se duerme
+D0 = S0['D']; HOR = tw(3, 'horas'); MIR = tw(3, 'mirando')
+m.amb(m.bed_noise(300, 2500, .6, .3), D0, S0['E'], .01)
+whoosh(D0 + .55, .05, .35); m.add(m.noise(.12, 600, 6000, .001, .09), D0 + 1.0, .12); thud(D0 + 1.0, .08)
+flap(HOR - .3, 7); [peck(HOR + .5 + k * .28) for k in range(5)]
+tick(HOR - .55, MIR); snore(HOR + .9, S0['E'])
+# E · el apodo: cartel, risas, cucurucho, el pájaro se va
+HEL = tw(4, 'heladero'); OYE = tw(5, 'oye'); SAB = tw(5, 'sabor')
+thud(HEL - .2, .1); clank(HEL + .3, .05); sparkle(HEL + .4, .03)
+laugh(HEL + .1, .05); laugh(tw(5, 'heladero') + .15, .05); laugh(SAB + .3, .045)
+m.ding(OYE + .1, .04, 1568); flap(SAB + .15, 9, .05)
+# F · CORTE 1 al enemigo: el conejo salta hasta él, olfatea y se le sube a la espalda; la mira se cierra
+m.sting(F0 + .05, .08); m.heartbeat(F0 + 1.5, G0 + 2.5, 70, .05)
+BLA = tw(6, 'blanco'); NAD = tw(6, 'nadie'); VE = tw(6, 'lo') - .16
+k = F0 + .3
+while k < BLA - .1: hop(k, .04); k += .42
+sniff(BLA + .1, .04); boing(NAD + .05, .06); hop(NAD + .45, .05)
+whoosh(VE, .05, .6); clank(F0 + 7.75, .08)
+# G · por la mira: asoma el casco de cebo; fuera, vaho y ¡ERROR!
+ASO = tw(7, 'asome'); RES = tw(7, 'respirar'); ERR = tw(8, 'error')
+m.add(m.noise(.25, 400, 3000, .02, .15), ASO - .65, .04); click(ASO - .2, .06)
+whoosh(RES - .25, .05, .4)
+for k in range(3): breath(RES + k * 1.0, .06)
+squeak(ERR - 1.2, .6); thud(ERR - .12, .2); slap(ERR - .1, .2); m.sting(ERR, .07)
 # H · «Verás»: el vaho sube y la cámara vuela al bosque
 whoosh(H0 + .9, .06, 1.2)
 # I · el cazador olfatea y el humo de la chimenea crepita
 sniff(S0['I'] + .45 * ST['I'] / 7.0, .06)
 k = S0['I'] + 2.5
 while k < S0['J'] - .3: m.add(m.noise(.02, 1000, 6000, .001, .01), k, .02 + .015 * rng.random()); k += .2 + .3 * rng.random()
-# J · vuelta a la granja (fundido)
-m.whoosh(S0['J'] - .15, .04, .5)
+# J · bocado; ✗ al compañero; el heladero sopla copos ✓; el compañero aguanta… y le explota la nube
+J0 = S0['J']; ALI = tw(11, 'aliento'); SAL = tw(11, 'sale'); NO = tw(11, 'no')
+m.whoosh(J0 - .15, .04, .5); crunch(J0 + .95, .13); gulp(J0 + 1.4, .06)
+breath(ALI - .1, .07, .7); buzz(ALI + .3, .05)
+blow(SAL - .05, NO + .35 - SAL, .06); sparkle(SAL + .1, .05)
+m.add(m.sweep(300, 600, .6, .2), NO, .03); poof(NO + .8, .12); laugh(NO + .9, .04)
 # K · espera… espera… y la MEGA FLECHA cae del cielo (drop .55 s), rebota y se encienden las bombillas
-DROP = tw(12, 'sube')
+DROP = tw(12, 'sube'); K0 = S0['K']
+tick(K0 + .6, tw(12, 'espera', 1) + .6); snore(K0 + .6, K0 + 2.9)
 m.ding(tw(12, 'espera', 0), .03, 1175); m.ding(tw(12, 'espera', 1), .03, 1047)
 whistle_fall(DROP, .55, .07); thud(DROP + .55, .3); boing(DROP + .58, .13); sparkle(DROP + .95, .05)
 # L · CORTE 2: le quita el fusil, se mete nieve y DISPARA (+ la bala hasta la roca)
