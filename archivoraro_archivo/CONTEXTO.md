@@ -390,3 +390,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Siguiente paso: esperar lo que diga el usuario; después, portada y descripciones.
 - **Pendiente (el usuario, 11-12): «el suelo se ve transparente en el plano del francotirador tumbado»** (unas formas grises redondas gigantes bajo las rocas, en 27–33 s y en el final). Viene de la v3 (cuando se movió todo 28 m atrás). El comprobador no lo detecta y yo no lo vi en las hojas. **NO arreglarlo hasta que el usuario lo diga.**
 - **Comprobador ampliado (11-12):** nuevas pruebas de suelo transparente, bordes, tirones, agujeros, borrosa, cortes, subtítulos, silencios y entrega. Con la v9: 0 errores, 8 avisos; el SUELO salta en 26–29, 41–43, 48,8 (tejado, falso) y 60,5–61,3.
+- **v10 (11-12, en render):** el usuario: colleja no se ve, HELADERÍA fea, primer plano del enemigo muy rápido, enemigo de frente raro, vaho por sitios raros, cámaras lentas con planos vacíos, cosa rara en la mira. Arreglos:
+  - SUELO TRANSPARENTE: la malla `nomansland` tenía las caras hacia abajo → `side:DoubleSide` en el material del terreno (scene84). Capa delantera: suelo solo en profundidad (sin escalón ni rocas «reflejadas»).
+  - Colleja: plano de los dos antes del golpe. HELADERÍA: pintada en el muro (sin tablón). Cebo: casco en un palo.
+  - Enemigo SIEMPRE de frente (F, G, H): sin cúpula ni botas, sin nieve encima, fusil a un lado de la cara; vaho desde la boca.
+  - Giros rápidos (`chain`) en D, E, K, L en vez de vuelos lentos; zoom desde la granja en K y L (sin desenfoque y con near=1 para que no salgan rayas).
+  - La mira muestra ya su vista al entrar.
