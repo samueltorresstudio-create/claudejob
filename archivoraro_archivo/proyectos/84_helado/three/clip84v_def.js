@@ -266,7 +266,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
   // ===== D · MIRANDO UNA SOLA ROCA — «Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.»
   // v2 (acción constante): el compañero le pasa la mano por delante de los ojos (ni parpadea) → reloj a toda velocidad, la nieve le cubre el casco,
   // un petirrojo se le posa encima y picotea, le crece un carámbano en la nariz, el compañero bosteza y se duerme → latigazo a la roca.
-  const ROCA = { p: [4.6, GY + 1.9, -20.2], l: [5.2, 2.7, -74.3], f: 9 };
+  const ROCA = { p: [4.6, GY + 1.9, -20.2], l: [6.0, 2.5, -74.0], f: 4.2 };
   { const T = TT('D'), HOR = wl('D', 'horas'), MIR = wl('D', 'mirando'), word = () => '';
     const pc = path([C(Cend), { p: [3.3, GY + 1.66, -20.4], l: [3.15, GY + 1.6, -16.7], f: 30 }, { p: [3.35, GY + 1.75, -20.8], l: [3.3, GY + 1.75, -16.7], f: 33 }, { p: [3.6, GY + 2.5, -19.6], l: [4.0, GY + 1.8, -28], f: 34 }, ROCA], T,
       x => x < .62 ? .2 : .2 + 2.0 * sm((x - .62) / .12) * sm((1 - x) / .2));
@@ -288,7 +288,8 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         if (ff && fi % 6 === 1) fx.push({ k: 'migas', id: 'c', a: .5 });
         const rel = u(t, TL0 - .1, TL0 + .1) * (1 - u(t, TL1, TL1 + .15));
         const over = [{ k: 'bola', onId: 'h', fromId: 'c', fx: 1300, fy: 760, a: cl((t - TH0) / (HIT - TH0)), hit: cl((t - HIT) / .5) }]; if (rel > 0) over.push({ k: 'reloj', a: rel, t: (t - TL0) * 6 });
-        return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, over, word: word(t), snow: 1 + 2.5 * (q > 0 && q < 1 ? 1 : 0) }; }); }
+        const eD = ENE({ front: true, look: [0, 4], face: 'k_chulo', breath: .5 + .5 * Math.sin(t * 2) });
+        return { chars: () => [hel, com, ...(t > MIR - .4 ? [eD] : [])].map(c => JSON.parse(JSON.stringify(c))), fx: t > MIR - .4 ? [...fx, { k: 'aliento', id: 'e', a: .5 }] : fx, over, word: word(t), snow: 1 + 2.5 * (q > 0 && q < 1 ? 1 : 0) }; }); }
 
   // ===== E · EL APODO — «Desde ese día, todos le llaman el heladero. —Oye, heladero, ¿hoy de qué sabor?»
   // v2: sigue con la nieve, el pájaro y el carámbano; los compañeros asoman riéndose, «HELADERÍA» se pinta sola en el muro letra a letra,
@@ -307,6 +308,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const fx = [{ k: 'aliento', id: 'c', a: 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: t > OYE + .05 ? 'alientoG' : 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) },
           { k: 'nieveCabeza', id: 'h', a: 1 }, { k: 'carambano', id: 'h', a: .8 }];
         if (t > OYE - .1) fx.push({ k: 'cono', id: 'g', x: 888 + 120 + 260 * ofrece, y: 1270 + 150 - 590 * ofrece - 120, r: -20, s: 2.4 });
+        if (t < 1.2) chars.push(ENE({ front: true, look: [0, 4], face: 'k_chulo' }));
         return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, over: [{ k: 'cartel', q: [2.2, GY + 1.95, 4.8, GY + 2.45, -16.3], post: 900, a: u(t, HEL - .25, HEL + .7) }], word: word(t) }; }); }
 
   // ===== CORTE 1 → F · EL ENEMIGO — «Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.»
@@ -323,7 +325,8 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     add('F_enemigo', T, t => { if (t > SCOPE_IN) return Object.assign(POV(2.2 + 1.2 * sm((t - SCOPE_IN) / 1.2)), {}); const c = pc(t), j = hand(t, .01); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
       t => { if (t > SCOPE_IN) return { chars: () => [], fx: [], top: [{ k: 'mira', r: 120 + 350 * sm((t - SCOPE_IN) / .35) }], word: word(t) };
         const abre = u(t, ENEM - .15, ENEM + .05), guino = t > NAD + .1 && t < NAD + .55;
-        const e = ENE({ blink: abre < .5 ? 1 : 0, look: t > NAD - .1 && t < NAD + .7 ? [10, 0] : [-18, 4], face: guino ? 'k_guino' : 'k_chulo', kick: t > ENEM + .6 && t < BLA ? Math.abs(Math.sin(t * 5)) : 0, breath: .5 + .5 * Math.sin(t * 2) });
+        const cc = pc(t), frente = Math.abs(Math.atan2(cc.p[0] - 6.6, cc.p[2] - EZ)) < .8;
+        const e = ENE({ front: frente, blink: abre < .5 ? 1 : 0, look: t > NAD - .1 && t < NAD + .7 ? [10, 0] : [-18, 4], face: guino ? 'k_guino' : 'k_chulo', kick: t > ENEM + .6 && t < BLA ? Math.abs(Math.sin(t * 5)) : 0, breath: .5 + .5 * Math.sin(t * 2) });
         const r = t > VE + .25 ? 120 + 1480 * (1 - sm((t - VE - .25) / (SCOPE_IN - VE - .25))) : 0;
         const fx = [{ k: 'aliento', id: 'e', a: .45 * abre }, { k: 'nieveCabeza', id: 'e', y: 1225, a: .15 + .5 * u(t, BLA - .2, BLA + .6) }];
         return { chars: () => [JSON.parse(JSON.stringify(e))], fx, top: r > 0 ? [{ k: 'mira', r }] : [], word: word(t), snow: t > BLA - .3 && t < BLA + .8 ? 3 : 1 }; }, { cut: true }); }
@@ -391,7 +394,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       t => { const E2 = wl('K', 'espera', 1), duerme = u(t, .5, .9);
         // v2: espera… le crece un carámbano en la nariz y le cae nieve en el casco; reloj a toda velocidad; el compañero se duerme (zetas y pompa)
         const hel = hel0({ face: 'k_chulo', look: [0, 4], head: [4, 0, -4], flip: true, blink: 0, pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' } });
-        const com = com0({ face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = ENE({ flip: true, look: [-10, 4], face: 'k_contento', breath: .5 + .5 * Math.sin(t * 3) });
+        const com = com0({ face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = ENE({ front: true, look: [0, 4], face: 'k_contento', breath: .5 + .5 * Math.sin(t * 3) });
         const enGranja = t < 2.9, rel = u(t, .6, .85) * (1 - u(t, E2 + .5, E2 + .7));
         return { chars: () => (enGranja ? [hel, com] : [e]).map(c => JSON.parse(JSON.stringify(c))),
           fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 - duerme }, { k: 'zzz', id: 'c', a: duerme, t }, { k: 'carambano', id: 'h', a: u(t, .2, E2 + .4) }, { k: 'nieveCabeza', id: 'h', a: .25 + .6 * u(t, .3, E2 + .4) }] : [{ k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }],
@@ -402,7 +405,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     // el tramo se diseñó con el disparo en 5.0: hasta el disparo se acelera un poco para que caiga en «dispara», después va a su ritmo
     const addWarp = (name, T0, F0, Fn, cam, scene, ex) => { const d = F0 - Fn, w = t => t < Fn ? t * F0 / Fn : t + d; add(name, T0 - d, t => cam(w(t)), t => scene(w(t)), ex); };
     const F1 = { p: [2.6, GY + 1.75, -21.6], l: [2.6, GY + 1.6, -16.7], f: 40 };
-    const pc = path([F1, { p: [2.6, GY + 1.75, -21.2], l: [2.6, GY + 1.6, -16.7], f: 37 }, { p: [2.5, GY + 1.72, -21.0], l: [2.7, GY + 1.6, -16.7], f: 36 }, { p: [2.4, GY + 1.9, -21.6], l: [3.0, GY + 1.7, -30], f: 44 }, { p: [4.4, 3.5, -40.0], l: [6.0, 3.6, -74], f: 40 }, ARW], T,
+    const pc = path([F1, { p: [2.6, GY + 1.75, -21.2], l: [2.6, GY + 1.6, -16.7], f: 37 }, { p: [2.5, GY + 1.72, -21.0], l: [2.7, GY + 1.6, -16.7], f: 36 }, { p: [2.4, GY + 1.9, -21.6], l: [3.0, GY + 1.7, -30], f: 44 }, { p: [4.4, 3.5, -40.0], l: [6.0, 3.6, -74], f: 40 }, ARW, { p: [6.5, 3.1, -66.0], l: [6.55, 2.9, -73.6], f: 38 }], T,   // (v3) acaba CERCA del enemigo para ver el balazo
       x => x < .66 ? .04 : .04 + 2.2 * sm((x - .66) / .06) * sm((1 - x) / .2));
     addWarp('L_final', T, FIRE, wl('L', 'dispara') + .12, t => { const c = pc(t), j = hand(t, .015), sh = t > FIRE && t < FIRE + .35 ? .05 * Math.exp(-(t - FIRE) * 9) * Math.sin(t * 95) : 0;
       return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: { drop: 1, burst: 0, wob: 0 } }; },
@@ -416,9 +419,9 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const enRoca = t > 6.1, HITL = 6.3, golpe = t > HITL ? t - HITL : -1;
         const fx = enRoca ? [] : [{ k: 'bocaNieve', id: 'c', a: t > 2.2 && t < FIRE + .6 ? .5 : 0, s: 1.6 }, { k: 'escalofrio', id: 'c', a: frio * (1 - u(t, 4.0, 4.4)) }, { k: 'aliento', id: 'c', a: t < 2.2 ? 1 : 0 }, { k: 'disparo', id: 'c', a: t > FIRE && t < FIRE + .5 ? 1 - (t - FIRE) / .5 : 0 }];
         // (v3, el usuario: «al final, cuando dispara, no recibe el balazo») → ¡PLAF! en la capucha, sacudida, cara de pasmo, KO con estrellitas
-        const e = ENE({ flip: true, look: golpe < 0 ? [-10, 4] : [0, 0], face: golpe < 0 ? 'k_contento' : golpe < .35 ? 'k_saltones' : 'k_pasmado', blink: golpe > .45 ? 1 : 0,
+        const e = ENE({ front: true, look: golpe < 0 ? [-10, 4] : [0, 0], face: golpe < 0 ? 'k_contento' : golpe < .35 ? 'k_saltones' : 'k_pasmado', blink: golpe > .45 ? 1 : 0,
           head: golpe > 0 ? [18 * Math.exp(-golpe * 6) * Math.sin(golpe * 40), -30 * Math.exp(-golpe * 5), 14 * Math.exp(-golpe * 4)] : [0, 0, 0], breath: golpe < 0 ? .5 + .5 * Math.sin(t * 3) : 0 });
-        const fxE = enRoca ? [{ k: 'alientoG', id: 'e', a: golpe < 0 ? 1 : 0 }, { k: 'impacto', id: 'e', x: 560, y: 1330, a: golpe < 0 ? 0 : cl(golpe / .7) }, { k: 'estrellas', id: 'e', y: 1180, a: golpe > .4 ? u(t, HITL + .4, HITL + .6) : 0, t }, { k: 'nieveCabeza', id: 'e', y: 1225, a: golpe > 0 ? .3 + .4 * u(t, HITL, HITL + .3) : .2 }] : fx;
+        const fxE = enRoca ? [{ k: 'alientoG', id: 'e', a: golpe < 0 ? 1 : 0 }, { k: 'impacto', id: 'e', x: 900, y: 1100, a: golpe < 0 ? 0 : cl(golpe / .7) }, { k: 'estrellas', id: 'e', y: 1150, a: golpe > .4 ? u(t, HITL + .4, HITL + .6) : 0, t }] : fx;
         return { chars: () => (enRoca ? [e] : [hel, com]).map(c => JSON.parse(JSON.stringify(c))), fx: fxE, word: word(t) }; }, { cut: true }); }
 
   // ---------- montaje ----------

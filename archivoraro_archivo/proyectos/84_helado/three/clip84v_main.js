@@ -88,7 +88,7 @@
   // ===== D · MIRANDO UNA SOLA ROCA — «Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.»
   // v2 (acción constante): el compañero le pasa la mano por delante de los ojos (ni parpadea) → reloj a toda velocidad, la nieve le cubre el casco,
   // un petirrojo se le posa encima y picotea, le crece un carámbano en la nariz, el compañero bosteza y se duerme → latigazo a la roca.
-  const ROCA = { p: [4.6, GY + 1.9, -20.2], l: [5.6, 2.55, -74.0], f: 4.2 };
+  const ROCA = { p: [4.6, GY + 1.9, -20.2], l: [6.0, 2.5, -74.0], f: 4.2 };
   { const T = TT('D'), HOR = wl('D', 'horas'), MIR = wl('D', 'mirando'), word = () => '';
     const pc = path([C(Cend), { p: [3.3, GY + 1.66, -20.4], l: [3.15, GY + 1.6, -16.7], f: 30 }, { p: [3.35, GY + 1.75, -20.8], l: [3.3, GY + 1.75, -16.7], f: 33 }, { p: [3.6, GY + 2.5, -19.6], l: [4.0, GY + 1.8, -28], f: 34 }, ROCA], T,
       x => x < .62 ? .2 : .2 + 2.0 * sm((x - .62) / .12) * sm((1 - x) / .2));
@@ -227,7 +227,7 @@
     // el tramo se diseñó con el disparo en 5.0: hasta el disparo se acelera un poco para que caiga en «dispara», después va a su ritmo
     const addWarp = (name, T0, F0, Fn, cam, scene, ex) => { const d = F0 - Fn, w = t => t < Fn ? t * F0 / Fn : t + d; add(name, T0 - d, t => cam(w(t)), t => scene(w(t)), ex); };
     const F1 = { p: [2.6, GY + 1.75, -21.6], l: [2.6, GY + 1.6, -16.7], f: 40 };
-    const pc = path([F1, { p: [2.6, GY + 1.75, -21.2], l: [2.6, GY + 1.6, -16.7], f: 37 }, { p: [2.5, GY + 1.72, -21.0], l: [2.7, GY + 1.6, -16.7], f: 36 }, { p: [2.4, GY + 1.9, -21.6], l: [3.0, GY + 1.7, -30], f: 44 }, { p: [4.4, 3.5, -40.0], l: [6.0, 3.6, -74], f: 40 }, ARW], T,
+    const pc = path([F1, { p: [2.6, GY + 1.75, -21.2], l: [2.6, GY + 1.6, -16.7], f: 37 }, { p: [2.5, GY + 1.72, -21.0], l: [2.7, GY + 1.6, -16.7], f: 36 }, { p: [2.4, GY + 1.9, -21.6], l: [3.0, GY + 1.7, -30], f: 44 }, { p: [4.4, 3.5, -40.0], l: [6.0, 3.6, -74], f: 40 }, ARW, { p: [6.5, 3.1, -66.0], l: [6.55, 2.9, -73.6], f: 38 }], T,   // (v3) acaba CERCA del enemigo para ver el balazo
       x => x < .66 ? .04 : .04 + 2.2 * sm((x - .66) / .06) * sm((1 - x) / .2));
     addWarp('L_final', T, FIRE, wl('L', 'dispara') + .12, t => { const c = pc(t), j = hand(t, .015), sh = t > FIRE && t < FIRE + .35 ? .05 * Math.exp(-(t - FIRE) * 9) * Math.sin(t * 95) : 0;
       return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: { drop: 1, burst: 0, wob: 0 } }; },
@@ -243,7 +243,7 @@
         // (v3, el usuario: «al final, cuando dispara, no recibe el balazo») → ¡PLAF! en la capucha, sacudida, cara de pasmo, KO con estrellitas
         const e = ENE({ front: true, look: golpe < 0 ? [-10, 4] : [0, 0], face: golpe < 0 ? 'k_contento' : golpe < .35 ? 'k_saltones' : 'k_pasmado', blink: golpe > .45 ? 1 : 0,
           head: golpe > 0 ? [18 * Math.exp(-golpe * 6) * Math.sin(golpe * 40), -30 * Math.exp(-golpe * 5), 14 * Math.exp(-golpe * 4)] : [0, 0, 0], breath: golpe < 0 ? .5 + .5 * Math.sin(t * 3) : 0 });
-        const fxE = enRoca ? [{ k: 'alientoG', id: 'e', a: golpe < 0 ? 1 : 0 }, { k: 'impacto', id: 'e', x: 560, y: 1330, a: golpe < 0 ? 0 : cl(golpe / .7) }, { k: 'estrellas', id: 'e', y: 1180, a: golpe > .4 ? u(t, HITL + .4, HITL + .6) : 0, t }, { k: 'nieveCabeza', id: 'e', y: 1225, a: golpe > 0 ? .3 + .4 * u(t, HITL, HITL + .3) : .2 }] : fx;
+        const fxE = enRoca ? [{ k: 'alientoG', id: 'e', a: golpe < 0 ? 1 : 0 }, { k: 'impacto', id: 'e', x: 900, y: 1100, a: golpe < 0 ? 0 : cl(golpe / .7) }, { k: 'estrellas', id: 'e', y: 1150, a: golpe > .4 ? u(t, HITL + .4, HITL + .6) : 0, t }] : fx;
         return { chars: () => (enRoca ? [e] : [hel, com]).map(c => JSON.parse(JSON.stringify(c))), fx: fxE, word: word(t) }; }, { cut: true }); }
 
   // ---------- montaje ----------

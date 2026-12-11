@@ -180,7 +180,7 @@ window.PRONE = function (ch) {
       <circle cx="${cx - 30}" cy="${by - 200}" r="34" fill="#4a5058" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 200}" r="14" fill="#111"/>
       <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     o += hd(HL) + hd(HR_);
-    o += `<path d="M${cx - 640},${by + 30} C${cx - 560},${by - 120} ${cx - 300},${by - 95} ${cx - 120},${by - 100} C${cx + 100},${by - 125} ${cx + 380},${by - 90} ${cx + 560},${by - 110} C${cx + 640},${by - 60} ${cx + 660},${by} ${cx + 640},${by + 30} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>
+    o += `<path d="M${cx - 640},${by + 30} C${cx - 560},${by - 120} ${cx - 300},${by - 95} ${cx - 120},${by - 100} C${cx + 100},${by - 125} ${cx + 380},${by - 90} ${cx + 560},${by - 110} C${cx + 640},${by - 60} ${cx + 700},${by + 60} ${cx + 760},${by + 200} L${cx - 760},${by + 200} C${cx - 700},${by + 80} ${cx - 660},${by + 40} ${cx - 640},${by + 30} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>
       <path d="M${cx - 500},${by - 70} q120,-40 260,-20 M${cx + 160},${by - 90} q140,-30 300,-10" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round"/>`;
     return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath></defs>` + o; }
   const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
@@ -335,13 +335,13 @@ window.FXX = (() => {
       o += `<circle cx="${n(px)}" cy="${n(py)}" r="${n((14 + i % 4 * 8) * S * 2)}" fill="#ffffff" stroke="#8a9aac" stroke-width="${n(3 * S * 2)}" opacity="${(1 - h).toFixed(2)}"/>`; }
     return o; };
   // (v3) IMPACTO cómico del balazo (sin sangre): estallido amarillo con borde rojo y «¡PLAF!»; f.x/f.y en el dibujo del personaje, a 0→1
-  F.impacto = (cam, c, f, a, pt) => { if (a <= 0) return ''; const [x, y, S] = pt(cam, c, f.x ?? 595, f.y ?? 1350), k = a < .25 ? a / .25 * 1.25 : 1.25 - .25 * Math.min(1, (a - .25) / .2), R = 330 * S * k, op = a > .8 ? 1 - (a - .8) / .2 : 1;
+  F.impacto = (cam, c, f, a, pt) => { if (a <= 0) return ''; const [x, y, S] = pt(cam, c, f.x ?? 595, f.y ?? 1350), k = a < .25 ? a / .25 * 1.25 : 1.25 - .25 * Math.min(1, (a - .25) / .2), R = 620 * S * k, op = a > .8 ? 1 - (a - .8) / .2 : 1;
     let pts = ''; for (let i = 0; i < 24; i++) { const r = i % 2 ? R * .55 : R * (1 + .12 * Math.sin(i * 2.3)), an = i / 24 * 2 * Math.PI; pts += `${n(x + r * Math.cos(an))},${n(y + r * Math.sin(an))} `; }
     return `<g opacity="${n(op)}"><polygon points="${pts}" fill="#fff3a0" stroke="#e8402a" stroke-width="${n(16 * S * k)}" stroke-linejoin="round"/>
-      <text x="${n(x)}" y="${n(y + 34 * S * k)}" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="${n(120 * S * k)}" fill="#e8402a" stroke="#1a1210" stroke-width="${n(8 * S * k)}" paint-order="stroke" transform="rotate(-8 ${n(x)} ${n(y)})">¡PLAF!</text></g>`; };
+      <text x="${n(x)}" y="${n(y + 70 * S * k)}" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="${n(230 * S * k)}" fill="#e8402a" stroke="#1a1210" stroke-width="${n(8 * S * k)}" paint-order="stroke" transform="rotate(-8 ${n(x)} ${n(y)})">¡PLAF!</text></g>`; };
   // ESTRELLITAS de mareo girando alrededor de la cabeza (KO cómico); f.t tiempo, f.y altura en el dibujo
   F.estrellas = (cam, c, f, a, pt) => { if (a <= 0) return ''; const [x, y, S] = pt(cam, c, 595, f.y ?? 1220); let o = '';
-    for (let i = 0; i < 4; i++) { const an = (f.t || 0) * 5 + i * Math.PI / 2, ex = x + Math.cos(an) * 330 * S, ey = y + Math.sin(an) * 70 * S, r = (52 + 14 * Math.sin(an)) * S * Math.min(1, a * 3);
+    for (let i = 0; i < 4; i++) { const an = (f.t || 0) * 5 + i * Math.PI / 2, ex = x + Math.cos(an) * 480 * S, ey = y + Math.sin(an) * 110 * S, r = (95 + 25 * Math.sin(an)) * S * Math.min(1, a * 3);
       let p = ''; for (let j = 0; j < 10; j++) { const rr = j % 2 ? r * .45 : r, b = j / 10 * 2 * Math.PI - Math.PI / 2; p += `${n(ex + rr * Math.cos(b))},${n(ey + rr * Math.sin(b))} `; }
       o += `<polygon points="${p}" fill="#ffd84a" stroke="#1a1210" stroke-width="${n(8 * S)}" stroke-linejoin="round"/>`; }
     return o; };
