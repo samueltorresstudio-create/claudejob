@@ -20,6 +20,7 @@ def tw(line, s, n=0):
             if c == n: return w[0]
             c += 1
     raise ValueError(s)
+sys.dont_write_bytecode = True
 import musopts as MO
 
 # ---------- efectos ----------
