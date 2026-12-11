@@ -397,3 +397,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Giros rápidos (`chain`) en D, E, K, L en vez de vuelos lentos; zoom desde la granja en K y L (sin desenfoque y con near=1 para que no salgan rayas).
   - La mira muestra ya su vista al entrar.
 - **v10b (11-12):** el usuario: «del 28 al 44 fatal, no pasa nada, el vaho no se ve y sale por el pecho, el guion lo tapa». F/G/H REHECHOS con gags por frase, nube de vaho de dibujo (`FXX.bocanada`), copo, estallido, prismáticos; enemigo 12 cm más alto (`EB`) y encuadres con la cara por encima del subtítulo. Copia de la v10 en scratchpad/clip84v_main_v10.js.
+- **v11 (11-12):** el usuario: «del 8 al 16 muy parado, tiene que tener retención» y «nada de círculos, X ni ticks».
+  - B (final) y C rehechos en `clip84v_main.js`. C ya NO usa el clip84b: el compañero bota de rabia y le zarandea en «cazándonos»; él se come una bola en «nieve?»; en «ni contesta» mastica girando la cara; en «traga» se pone azul y tiembla; en «otro puñado» coge uno gigante y el compañero levanta los brazos; al final niega con la cabeza. La cámara se mueve con cada palabra y acaba en `Cend`, donde arranca D.
+  - Quitados: el círculo rojo y el sello ERROR (G), los iconos ✓/✗ (J), los relojes (D y K) y las «zzz» (K).
+  - Copia de la v10b en scratchpad/clip84v_main_v10b.js.
