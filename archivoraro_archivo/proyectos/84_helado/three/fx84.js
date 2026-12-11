@@ -40,9 +40,10 @@ window.FX84 = (() => {
       const f = proj(cam, c.foot), [, , S] = pt(cam, c, 595, 1000), pv = c.pivot || [595, 2100], xd = pv[0] + (T[0] - f[0]) / S * (c.flip ? -1 : 1), yd = pv[1] + (T[1] - f[1]) / S;
       const sh = (sd === 'R') ? [888, 1270] : [305, 1260], m = a.toMix ?? 1, d0 = a.d || [xd - sh[0], yd - sh[1]]; a.d = [d0[0] + (xd - sh[0] - d0[0]) * m, d0[1] + (yd - sh[1] - d0[1]) * m]; }));
     if (!window.__RIF) { const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); t.innerHTML = '<g>' + ACT.PROP.rifle(1) + '</g>'; document.body.appendChild(t); const bb = t.firstChild.getBBox(); window.__RIF = [bb.x + bb.width - 150, bb.y + bb.height * .3]; t.remove(); }
+    // (11-12) si el personaje está fuera de cuadro y no hay mano visible, no se dibuja el fusil (if (!h) return)
     // fusil SIEMPRE en una mano: se dibuja el personaje solo, se busca su mano (data-hand) y el fusil se coloca ahí; la mano se repite encima
     chars.filter(c => c.gun).forEach(c => { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, html: e.outerHTML, e }; }).sort((p, q) => p.x - q.x);
-      const side = c.gun.hand || 'R', h = H[(side === 'R') !== !!c.flip ? H.length - 1 : 0]; const [, , S] = pt(cam, c, 595, 1000); const a = c.gun.ang, fl = Math.abs(a) > 90, k = S * c.gun.ps;
+      const side = c.gun.hand || 'R', h = H[(side === 'R') !== !!c.flip ? H.length - 1 : 0]; if (!h) return; const [, , S] = pt(cam, c, 595, 1000); const a = c.gun.ang, fl = Math.abs(a) > 90, k = S * c.gun.ps;
       const ar = a * Math.PI / 180, L = window.__RIF[0] * k; c.handXY = [h.x, h.y]; c.muzzle = [h.x + Math.cos(ar) * L, h.y + Math.sin(ar) * L];
       const m = h.e.parentNode.getCTM(), handSvg = `<g transform="matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})">${h.html}</g>`;
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
@@ -81,7 +82,7 @@ window.FX84 = (() => {
     chars.filter(c => c.wall).forEach(c => { const a = pt(cam, c, 60, 0)[0], b = pt(cam, c, 1130, 0)[0], [, , S] = pt(cam, c, 595, 1000), y = c.clipY, r = Math.max(8, 80 * S), n = Math.max(4, Math.round((b - a) / (r * 1.6)));
       let d = `M${a},${y + r * .5}`; for (let i = 0; i < n; i++) { const x0 = a + (b - a) * i / n, x1 = a + (b - a) * (i + 1) / n; d += ` Q${(x0 + x1) / 2},${y - r * (.55 + .35 * ((i * 7 + c.id.length) % 3) / 2)} ${x1},${y + r * .05}`; }
       lip += `<path d="${d} L${b},${y + r * 1.1} L${a},${y + r * 1.1}Z" fill="#f4f8fc"/><path d="${d}" fill="none" stroke="#2a1a14" stroke-width="${Math.max(2, r * .1)}" stroke-linejoin="round" stroke-linecap="round"/>`; });
-    DRAW(cam, chars, FXDEFS + ex + lip + wordSVG(B.word));
+    DRAW(cam, chars, FXDEFS + ex + lip + (B.fade > 0 ? `<rect x="-50" y="-50" width="1200" height="2050" fill="#141418" opacity="${Math.min(1, B.fade).toFixed(3)}"/>` : '') + wordSVG(B.word));   // B.fade: fundido a negro (transición por el humo)
   }
   return { shot, draw, wordSVG };
 })();
