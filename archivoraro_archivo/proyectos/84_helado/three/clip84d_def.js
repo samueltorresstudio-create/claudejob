@@ -17,11 +17,14 @@
   const T = 7;
   // v3 (11-12, el usuario: «que la cámara suba por encima de los árboles; se corta el francotirador»): grúa hacia arriba desde el
   // cazador (sale por ABAJO del plano, nunca cortado de lado), vuelo rasante por encima de las copas hacia el humo y picado al claro.
+  // v4 (11-12, el usuario: «algo no me gusta cuando se acerca a la casa»): antes bajaba pegada al tejado, se metía en la esquina
+  // y volvía a subir (sube-baja). Ahora: bajada limpia a una vista 3/4 DE FRENTE a la altura de una persona (puerta, porche, farol,
+  // ventanas encendidas, humo detrás), empuje lento y la cámara sube siguiendo el humo hasta meterse en él. Pantalla gris solo al final.
   const P = [[0, [-56.5, 2.85, -13.4]], [1.45, [-56.95, 2.9, -14.3]], [2.15, [-57.1, 9.5, -14.8]], [2.85, [-58.8, 13.1, -20.3]], [3.7, [-61.3, 13.0, -27.0]],
-    [4.4, [-62.6, 10.5, -30.6]], [5.1, [-61.6, 5.0, -31.2]], [5.8, [-61.8, 6.6, -33.4]], [6.4, [-63.0, 7.8, -34.6]], [6.9, [-64.4, 8.6, -35.2]], [T, [-64.5, 9.0, -35.3]]];
+    [4.4, [-60.0, 7.5, -29.0]], [5.0, [-60.2, 3.4, -30.2]], [5.6, [-60.5, 3.4, -30.5]], [6.2, [-61.6, 4.6, -31.6]], [6.7, [-63.2, 7.4, -32.8]], [T, [-63.9, 10.6, -35.0]]];
   const L = [[0, [-59.3, 3.0, -18.4]], [1.45, [-59.7, 3.15, -18.2]], [2.15, [-60.5, 8.6, -21.5]], [2.85, [-63.4, 9.5, -33.0]], [3.7, [-65.0, 7.5, -35.5]],
-    [4.4, [-65.8, 4.0, -36.0]], [5.1, [-65.6, 3.4, -35.6]], [5.8, [-64.8, 7.0, -35.6]], [6.4, [-64.8, 8.7, -35.6]], [6.9, [-64.7, 11.5, -35.5]], [T, [-64.7, 12.5, -35.5]]];
-  const F = [[0, 38], [1.45, 35], [2.15, 44], [2.85, 56], [3.7, 58], [4.4, 54], [5.1, 50], [5.8, 50], [6.4, 56], [6.9, 64], [T, 66]];
+    [4.4, [-65.6, 4.2, -35.6]], [5.0, [-65.6, 3.6, -35.2]], [5.6, [-65.4, 4.0, -35.2]], [6.2, [-64.9, 8.5, -35.6]], [6.7, [-64.3, 11.5, -35.4]], [T, [-63.6, 14.5, -35.1]]];
+  const F = [[0, 38], [1.45, 35], [2.15, 44], [2.85, 56], [3.7, 58], [4.4, 50], [5.0, 50], [5.6, 47], [6.2, 50], [6.7, 58], [T, 64]];
   function cam(t) { const p = CR(t, P), l = CR(t, L), fov = K(t, F);
     const sh = .03 + .05 * u(t, 2.2, 2.8) * (1 - u(t, 4.4, 5.0));   // al hombro; más temblor en el vuelo
     const j = [N(t * 3.1, 1) * sh, N(t * 2.7, 4) * sh * .8, N(t * 3.3, 7) * sh];
