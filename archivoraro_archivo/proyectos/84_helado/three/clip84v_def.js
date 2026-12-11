@@ -193,7 +193,19 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
   const W = (list) => { const a = list.map(x => x); return t => { let w = ''; for (const [s, txt] of a) if (t >= s) w = txt; return w; }; };
   const spread = (T0, T1, words) => words.map((w, i) => [T0 + (T1 - T0) * i / words.length, w]);       // palabras repartidas (sin voz aún)
   // ---------- cámara: curva por longitud de arco + perfil de velocidad vel(x), x ∈ [0,1] ----------
+  // la cámara mira en DIRECCIÓN (punto a 8 m), no a un punto que se cruza con ella: en los giros grandes se mete un punto intermedio
+  // girado por el lado (si no, el punto de mira pasaba por la cámara y la imagen se volvía loca: fotogramas 551, 1767, 1994 de la 1.ª versión con voz)
+  function fixLook(keys) { const nz = v => { const d = Math.hypot(...v); return v.map(x => x / d); }, out = [];
+    const K2 = keys.map(o => { const d = nz(o.l.map((v, i) => v - o.p[i])); return { p: o.p, d, f: o.f }; });
+    K2.forEach((k, i) => { if (i) { const a = K2[i - 1], dot = a.d[0] * k.d[0] + a.d[1] * k.d[1] + a.d[2] * k.d[2];
+        if (dot < .2) { const a0 = Math.atan2(a.d[0], a.d[2]); let da = Math.atan2(k.d[0], k.d[2]) - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+          if (Math.abs(Math.abs(da) - Math.PI) < .35) da = Math.sign(Math.sin(a0 + da / 2) || 1) * Math.abs(da);
+          const am = a0 + da / 2, y = (a.d[1] + k.d[1]) / 2, h = Math.sqrt(Math.max(0, 1 - y * y));
+          out.push({ p: a.p.map((v, j) => (v + k.p[j]) / 2), d: [Math.sin(am) * h, y, Math.cos(am) * h], f: (a.f + k.f) / 2 }); } }
+      out.push(k); });
+    return out.map(k => ({ p: k.p, l: k.p.map((v, j) => v + 8 * k.d[j]), f: k.f })); }
   function path(keys, T, vel = x => 1) {
+    keys = fixLook(keys);
     const KV = keys.map(o => [...o.p, ...o.l, o.f]), n = KV.length;
     const spl = s => { const i = Math.min(n - 2, Math.floor(s)), q = s - i, P = j => KV[Math.max(0, Math.min(n - 1, j))], a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
       return b.map((_, j) => .5 * (2 * b[j] + (-a[j] + c[j]) * q + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * q * q + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * q * q * q)); };
