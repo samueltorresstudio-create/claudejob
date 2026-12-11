@@ -169,18 +169,27 @@ window.PRONE = function (ch) {
   // (v3) VISTO DE FRENTE (planos desde la granja): mira y apunta HACIA la cámara. Detrás asoma la espalda y las suelas de las botas;
   // brazos finos con los codos en la nieve; fusil de frente (boca del cañón y lente de la mira); metido en la nieve, con sombra.
   if (ch.front) { const TK = '#261717', cx = 595; let o = '';
-    o += `<path d="M${cx - 640},${by - 60} C${cx - 640},${by - 480} ${cx + 640},${by - 480} ${cx + 640},${by - 60} Z" fill="${W2}" stroke="${ink}" stroke-width="16"/>
-      <path d="M${cx - 560},${by - 300} C${cx - 300},${by - 440} ${cx + 300},${by - 440} ${cx + 560},${by - 300}" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/>`;
-    for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 500},${by - 400 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><rect x="-58" y="-40" width="116" height="100" rx="22" fill="#2a2a24" stroke="#261717" stroke-width="10"/><rect x="-50" y="-110" width="100" height="84" rx="14" fill="#e6d9ac" stroke="#261717" stroke-width="10"/><path d="M-36,-68 h72" stroke="#b9a877" stroke-width="6"/><path d="M0,-110 L0,-170" stroke="#261717" stroke-width="26" stroke-linecap="round"/></g>`;
+    // (v10, el usuario: «de frente se ve súper raro») fuera la cúpula blanca (parecía un huevo / un iglú) y las suelas a los lados (parecían cajas):
+    // solo HOMBROS bajos con la chaqueta blanca, como un soldado tumbado visto de frente
+    o += `<path d="M${cx - 470},${by - 40} C${cx - 470},${by - 250} ${cx - 360},${by - 330} ${cx - 200},${by - 340} L${cx + 200},${by - 340} C${cx + 360},${by - 330} ${cx + 470},${by - 250} ${cx + 470},${by - 40} Z" fill="${W2}" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>
+      <path d="M${cx - 400},${by - 230} C${cx - 340},${by - 300} ${cx - 260},${by - 315} ${cx - 190},${by - 318}" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/>`;
+    if (0) for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 500},${by - 400 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><rect x="-58" y="-40" width="116" height="100" rx="22" fill="#2a2a24" stroke="#261717" stroke-width="10"/><rect x="-50" y="-110" width="100" height="84" rx="14" fill="#e6d9ac" stroke="#261717" stroke-width="10"/><path d="M-36,-68 h72" stroke="#b9a877" stroke-width="6"/><path d="M0,-110 L0,-170" stroke="#261717" stroke-width="26" stroke-linecap="round"/></g>`;
     o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})">${head}</g></g>`;
     const arm = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1]} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="26" fill="none" stroke-linecap="round"/>`, hd = ([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${TK}"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".8"/>`;
-    const HL = [cx - 110, by - 175], HR_ = [cx + 120, by - 200];
-    o += arm([cx - 330, by - 60], [cx - 300, by - 40], HL) + arm([cx + 330, by - 60], [cx + 300, by - 40], HR_);
-    o += `<path d="M${cx - 30},${by - 170} L${cx - 110},${by - 50} M${cx - 30},${by - 170} L${cx + 50},${by - 50}" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
+    // (v10) el fusil va a SU DERECHA, bajo la mejilla (antes la lente de la mira le tapaba la boca: parecía un chupete)
+    const RX = 300, RY = 90, HL = [cx - 110 + RX, by - 175 + RY], HR_ = [cx + 120 + RX, by - 200 + RY];
+    if (0) o += arm([cx - 330, by - 60], [cx - 300, by - 40], HL) + arm([cx + 330, by - 60], [cx + 300, by - 40], HR_);   // (v10) de frente: sin brazos ni fusil (el fusil parecía un chupete / una lupa y el bípode unas X en la nieve)
+    if (0) o += `<g transform="translate(${RX},${RY})"><path d="M${cx - 30},${by - 170} L${cx - 110},${by - 50} M${cx - 30},${by - 170} L${cx + 50},${by - 50}" stroke="${ink}" stroke-width="22" stroke-linecap="round"/>
       <rect x="${cx - 95}" y="${by - 260}" width="130" height="90" rx="20" fill="#9a6030" stroke="${ink}" stroke-width="12"/>
       <circle cx="${cx - 30}" cy="${by - 200}" r="34" fill="#4a5058" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 200}" r="14" fill="#111"/>
-      <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-    o += hd(HL) + hd(HR_);
+      <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+    if (0) o += hd(HL) + hd(HR_);
+    // (v10) fusil APUNTANDO A CÁMARA pero a un lado de la cara, pegado a la mejilla derecha: boca del cañón + mira pequeña oscura (sin lente brillante) + manos
+    { const fx = cx + 335, fy = by - 235, H1 = [fx - 95, fy + 70], H2 = [fx + 90, fy + 62];
+      o += arm([cx + 180, by - 30], [cx + 200, by - 60], H1) + arm([cx + 470, by - 40], [cx + 470, by - 90], H2)
+        + `<rect x="${fx - 62}" y="${fy - 58}" width="124" height="96" rx="20" fill="#9a6030" stroke="${ink}" stroke-width="12"/>
+        <circle cx="${fx}" cy="${fy - 118}" r="40" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${fx}" cy="${fy - 118}" r="20" fill="#34465a"/>
+        <circle cx="${fx}" cy="${fy - 6}" r="30" fill="#4a5058" stroke="${ink}" stroke-width="11"/><circle cx="${fx}" cy="${fy - 6}" r="13" fill="#111"/>` + hd(H1) + hd(H2); }
     // (v6) la nieve de delante ya NO es dibujo: la pone el montón 3D de scene84 (capa delantera)
 
     return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath><linearGradient id="bm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceae4"/><stop offset=".35" stop-color="#e2dfd8"/><stop offset=".8" stop-color="#dedbd4"/><stop offset="1" stop-color="#dedbd4" stop-opacity="0"/></linearGradient><filter id="tn${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${TONE(ch.haze || 0)}"/></filter><radialGradient id="sh${id}"><stop offset="0" stop-color="#6a6660" stop-opacity=".55"/><stop offset="1" stop-color="#6a6660" stop-opacity="0"/></radialGradient></defs><ellipse cx="595" cy="${by - 20}" rx="720" ry="95" fill="url(#sh${id})"/><g filter="url(#tn${id})">` + o + `</g>`; }
@@ -277,6 +286,9 @@ window.FXX = (() => {
     const txt = 'HELADERÍA', k = Math.floor((f.a ?? 1) * txt.length + .001); if (k <= 0) return '';
     const cone = (f.a ?? 1) >= 1 ? `<g transform="translate(905,120) scale(.9)"><path d="M-40,-10 L40,-10 L0,110 Z" fill="#d8a052" stroke="${ink}" stroke-width="8" stroke-linejoin="round"/><path d="M-28,10 L20,60 M-10,-10 L30,40" stroke="#a8702a" stroke-width="5"/><circle cx="0" cy="-40" r="48" fill="#f7b7c8" stroke="${ink}" stroke-width="8"/><circle cx="-14" cy="-56" r="10" fill="#fff" opacity=".8"/></g>` : '';
     const board = `<rect x="-20" y="-10" width="1040" height="280" rx="18" fill="#a8784a" stroke="${ink}" stroke-width="14"/><path d="M0,90 L1000,96 M0,180 L1000,174" stroke="#7a5230" stroke-width="8"/><rect x="120" y="270" width="40" height="${f.post || 600}" fill="#7a5230" stroke="${ink}" stroke-width="10"/><rect x="840" y="270" width="40" height="${f.post || 600}" fill="#7a5230" stroke="${ink}" stroke-width="10"/>`;
+    // (v10, el usuario: «lo de heladería está muy raro y feo») ya NO es un tablón con postes flotando: PINTADA a brochazos en las piedras del muro, con chorretones
+    if (f.pintada) return `<g transform="matrix(${mt})" opacity=".9"><g font-family="Inter" font-weight="900" font-style="italic"><text x="20" y="190" fill="#fbfaf4" stroke="#2a2420" stroke-width="5" paint-order="stroke" letter-spacing="0" font-size="138" transform="rotate(-2 500 130)">${txt.slice(0, k)}</text>
+      ${txt.slice(0, k).split('').map((ch, i) => `<path d="M${50 + i * 88},${196 - i * 3} q3,24 -1,${34 + (i * 37) % 40}" stroke="#fbfaf4" stroke-width="10" stroke-linecap="round"/>`).join('')}</g></g>`;
     return `<g transform="matrix(${mt})">${board}<g font-family="Inter" font-weight="900" font-size="170" opacity=".93">
       <text x="40" y="200" fill="#f4f0e4" stroke="#3a2010" stroke-width="10" paint-order="stroke" letter-spacing="2" font-size="150">${txt.slice(0, k)}</text>
       ${txt.slice(0, k).split('').map((ch, i) => `<path d="M${70 + i * 88},205 q4,26 -2,${30 + (i * 37) % 30}" stroke="#f4f0e4" stroke-width="9" stroke-linecap="round"/>`).join('')}</g>${cone}</g>`; };
@@ -327,7 +339,7 @@ window.FXX = (() => {
     return o; };
   // casco de cebo que asoma por encima del muro (en el mundo): f.p base, f.up 0-1
   F.cebo = (cam, c, f) => { const [x, y, m] = pxm(cam, f.p), s = m * .0026, up = f.up || 0;
-    return `<g transform="translate(${n(x)},${n(y - up * 140 * s)}) scale(${n(s)})"><path d="M-80,40 L80,40 L80,120 L-80,120 Z" fill="#6a4a30" stroke="${ink}" stroke-width="7"/><path d="M-130,20 C-120,-90 120,-90 130,20 Z" fill="#7a8060" stroke="${ink}" stroke-width="8"/><path d="M-170,22 L170,22" stroke="${ink}" stroke-width="22" stroke-linecap="round"/><path d="M-170,22 L170,22" stroke="#8a9070" stroke-width="12" stroke-linecap="round"/></g>`; };
+    return `<g transform="translate(${n(x)},${n(y - up * 140 * s)}) scale(${n(s)})"><path d="M-9,10 L9,10 L9,${n(30 + up * 140)} L-9,${n(30 + up * 140)} Z" fill="#7a5230" stroke="${ink}" stroke-width="6"/><path d="M-130,20 C-120,-90 120,-90 130,20 Z" fill="#7a8060" stroke="${ink}" stroke-width="8"/><path d="M-170,22 L170,22" stroke="${ink}" stroke-width="22" stroke-linecap="round"/><path d="M-170,22 L170,22" stroke="#8a9070" stroke-width="12" stroke-linecap="round"/></g>`; };
   // BOLA DE NIEVE de f.from (mano levantada) a f.on (copa del gorro): f.a 0→1 vuelo, f.hit 0→1 explosión de nieve en la cabeza
   F.bola = (cam, c, f, a, pt) => { if (!f.on || !f.from) return ''; const A = pt(cam, f.from, f.fx ?? 1150, f.fy ?? 700), B = pt(cam, f.on, 600, 180), S = B[2]; let o = '';
     if (a > 0 && a < 1) { const x = A[0] + (B[0] - A[0]) * a, y = A[1] + (B[1] - A[1]) * a - Math.sin(a * Math.PI) * 260 * S; o += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(70 * S)}" fill="#ffffff" stroke="#6a7a8c" stroke-width="${n(8 * S)}"/>`; }

@@ -258,7 +258,7 @@ function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float
 window.INFO={};
 new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',gl=>{const meshes=[];gl.scene.traverse(o=>{if(o.isMesh)meshes.push(o);});
  gl.scene.updateMatrixWorld(true);meshes.forEach(o=>{const n=o.material.name;const pn=(o.parent&&o.parent.name&&o.parent.name!=='Scene'?o.parent.name:o.name);
-  if(/^(campo|nomansland|bosque_suelo|behind)/.test(pn)){boxUV(o.geometry,.2);terrainColors(o);o.material=REAL?new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96}):new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD});o.receiveShadow=true;return;}
+  if(/^(campo|nomansland|bosque_suelo|behind)/.test(pn)){boxUV(o.geometry,.2);terrainColors(o);o.material=REAL?new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96,side:THREE.DoubleSide}):new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD,side:THREE.DoubleSide});o.receiveShadow=true;o.layers.enable(1);(window.__TERR=window.__TERR||[]).push(o);return;}   // (v10) DoubleSide: la tierra de nadie salía con las caras hacia abajo y no se pintaba (el «suelo transparente»: se veía el cielo y las colinas por debajo)
  const d=MAT[n]||{color:0xff00ff};const rep=(d.map&&d.map.userData.rep)||1;
   if(d.map)boxUV(o.geometry,rep);
   if(n==='sign'||n==='thermo'){const g=o.geometry,p=g.attributes.position;g.computeBoundingBox();const b=g.boundingBox,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)-b.min.x)/(b.max.x-b.min.x),(p.getY(i)-b.min.y)/(b.max.y-b.min.y));uv.needsUpdate=true;d.map.wrapS=d.map.wrapT=THREE.ClampToEdgeWrapping;}o.material=REAL?new THREE.MeshStandardMaterial(Object.assign({color:0xffffff,roughness:/metal|tin|kettle|rust/.test(n)?.45:.9,metalness:/metal|tin|kettle/.test(n)?.5:0},d)):new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},d));if(!d.map&&d.color!==undefined)o.material.color.set(d.color);
@@ -309,18 +309,20 @@ waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
 const composer=new EffectComposer(r);composer.setPixelRatio(1);composer.setSize(W,H);composer.addPass(new RenderPass(scene,cam));
 const bokeh=new BokehPass(scene,cam,{focus:6,aperture:.0004,maxblur:.008});composer.addPass(bokeh);composer.addPass(new OutputPass());
-window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();const t=s.t||0;
+window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov<16?1:.05;cam.updateProjectionMatrix();const t=s.t||0;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);snowfall(t,s.snow);FLAMES.forEach(([sp])=>sp.visible=!s.noFire);flames(t);smokes(t);arrow(s.arrow,t);thermo(s.thermo);fireL.intensity=3.5*(1+.15*Math.sin(t*19)+.1*Math.sin(t*31));waveFlag(t);uprightFlag();
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
- if(REAL&&s.dof!==0){const L=new THREE.Vector3(...s.l);bokeh.uniforms.focus.value=s.focus??cam.position.distanceTo(L);bokeh.uniforms.aperture.value=s.ap??.00035;bokeh.uniforms.maxblur.value=s.maxblur??.007;composer.render();}
+ if(REAL&&s.dof!==0){const L=new THREE.Vector3(...s.l);bokeh.uniforms.focus.value=s.focus??cam.position.distanceTo(L);bokeh.uniforms.aperture.value=s.ap??(cam.fov<16?0:.00035);bokeh.uniforms.maxblur.value=s.maxblur??(cam.fov<16?.001:.007);composer.render();}
  else r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();const img=s.noimg?null:r.domElement.toDataURL('image/jpeg',.92);let fg=null;
  // (v7) CAPA DELANTERA por PROFUNDIDAD: se vuelve a pintar la escena recortada por un plano a la distancia del enemigo; lo que esté MÁS CERCA
  // que él (el suelo de delante, la roca…) queda en la capa y le tapa. El enemigo va un poco hundido (tumbado en un hoyo) → el suelo real le tapa el cuerpo.
  {const EP=new THREE.Vector3(6.6,2.05,-73.6),pr=EP.clone().project(cam);if(!s.noimg&&Math.abs(pr.x)<1.4&&Math.abs(pr.y)<1.4&&pr.z<1){const n=EP.clone().sub(cam.position).normalize();
-  const pl=new THREE.Plane(n.clone().negate(),n.dot(EP)-.12),pf=new THREE.Plane(n.clone(),-(n.dot(EP)-3.5));sky.visible=false;const bg=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();r.clippingPlanes=[pl,pf];
-  r.render(scene,cam);fg=r.domElement.toDataURL('image/png');r.clippingPlanes=[];sky.visible=true;scene.background=bg;}}   // solo lo que está entre 3,5 m delante de él y él (nido, rocas, suelo cercano), con el mismo desenfoque
+  const pl=new THREE.Plane(n.clone().negate(),n.dot(EP)-.12),pf=new THREE.Plane(n.clone(),-(n.dot(EP)-3.5));sky.visible=false;const bg=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();   // (v10) el SUELO va solo en profundidad, sin recortar y sin color: tapa la parte enterrada de las rocas (antes se veía «reflejada» bajo el suelo)
+  // y no deja el escalón de color donde empezaba la capa (se notaba una raya en la nieve a 3,5 m delante de él)
+  const TR=window.__TERR||[],ac=r.autoClear;TR.forEach(m=>m.material.colorWrite=false);cam.layers.set(1);r.render(scene,cam);cam.layers.set(0);r.autoClear=false;r.clippingPlanes=[pl,pf];
+  r.render(scene,cam);r.autoClear=ac;TR.forEach(m=>m.material.colorWrite=true);fg=r.domElement.toDataURL('image/png');r.clippingPlanes=[];sky.visible=true;scene.background=bg;}}   // solo lo que está entre 3,5 m delante de él y él (nido, rocas, suelo cercano), con el mismo desenfoque
  return {img,fg,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
 window.PICK=(px,py)=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/1080*2-1,1-py/1920*2),cam);return r.intersectObjects(scene.children,true).filter(h=>h.object.isMesh).slice(0,3).map(h=>{let o=h.object,n=[];while(o){if(o.name)n.push(o.name);o=o.parent;}return n.join('<')+' @'+h.point.toArray().map(v=>v.toFixed(1));});};
