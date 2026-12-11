@@ -357,7 +357,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     const IN0 = SOUT + .25, EX0 = TRA - .05, B2 = EX0 + .8;
     const pc = path([{ p: [7.1, 2.8, -68.3], l: [6.55, 2.38, -73.6], f: 32 }, { p: [7.1, 2.82, -68.2], l: [6.55, 2.44, -73.6], f: 32 }, { p: [7.2, 2.95, -67.7], l: [6.35, 2.9, -73.6], f: 38 }, { p: [7.25, 3.0, -67.5], l: [6.3, 3.0, -73.6], f: 40 }], T - IN0, x => .25 + 1.2 * sm((x - .3) / .25) * (1 - sm((x - .8) / .15)) + .05);
     const xs = t => t < ASO - .5 ? 3.4 + 1.0 * Math.sin(t * 1.6) : K(t, [[ASO - .5, 3.4 + Math.sin((ASO - .5) * 1.6)], [ASO - .2, 4.6]]);
-    const b1 = BOC(EX0, 1.7, { g: 1.8, dir: [-.42, -1], len: 1000, hold: 1, seed: 1 }), b2 = BOC(B2, 1.4, { g: 1.3, dir: [-.2, -1], len: 650, hold: 1, seed: 3 });
+    const b1 = BOC(EX0, 1.7, { g: 1.8, dir: [-.42, -1], len: 1000, hold: 1, seed: 1 }), b2 = BOC(B2, 1.4, { g: 1.3, dir: [1, -.75], len: 750, hold: 1, seed: 3 });
     add('G_respira', T, t => { if (t < IN0) { const c = POV(xs(t)); c.p = c.p.map((v, i) => v + (i === 1 ? .002 * Math.sin(t * 7) : 0)); return c; } const c = pc(t - IN0), j = hand(t, .006); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
       t => { if (t < IN0) { const up = u(t, ASO - .65, ASO - .45) * (1 - u(t, ASO + .2, ASO + .4)), r = t < SOUT ? 470 : 120 + 350 * (1 - sm((t - SOUT) / .25));
           return { chars: () => [], fx: [], over: [{ k: 'cebo', p: [4.6, GY + .98, -17.15], up }], top: [{ k: 'mira', r, sx: 6 * Math.sin(t * 2.1), sy: 4 * Math.sin(t * 2.7) }], word: word(t) }; }
