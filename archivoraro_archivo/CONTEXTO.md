@@ -388,3 +388,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Comprobador: 0 errores. Avisos: la mira en 33,9 s y el fundido en 51,3 s, los dos buscados.
   - Arreglo: en L, tras el disparo, sin compañeros (su nieve dibujada flotaba en el cielo al volar la cámara).
   - Siguiente paso: esperar lo que diga el usuario; después, portada y descripciones.
+- **Pendiente (el usuario, 11-12): «el suelo se ve transparente en el plano del francotirador tumbado»** (unas formas grises redondas gigantes bajo las rocas, en 27–33 s y en el final). Viene de la v3 (cuando se movió todo 28 m atrás). El comprobador no lo detecta y yo no lo vi en las hojas. **NO arreglarlo hasta que el usuario lo diga.**
