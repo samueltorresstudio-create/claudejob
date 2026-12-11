@@ -31,6 +31,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Objetos al tamaño real y siempre con una mano que los sujete; brazos que se vean (`front:1`, el que gesticula delante).
 - [ ] Pies en el suelo o en la cara de arriba de la caja EN PANTALLA; agachados con hip +60–80, nunca colgando de patas largas.
 
+- [ ] **NUNCA un brazo-línea cruzando la cara** (84, 11-12: «esa extensión es horrible, no la uses»: el brazo del helado iba de la boca hacia el lado por encima de la cara). Mano a la boca = solo la mano, subiendo desde abajo, con el brazo escondido (detrás del muro o del cuerpo).
+
 ## C · ANIMACIÓN (se revisa EN MOVIMIENTO: clip de 2–3 s de cada tipo de acción, no fotogramas sueltos)
 - [ ] **Andar natural**: pie de apoyo clavado, bote, peso, brazos al contrario; de frente pasos en el sitio, nunca piernas en X, nunca patinar ni flotar. Tira de 8–16 fotogramas seguidos.
 - [ ] **Nada robótico ni repetitivo**: cada gesto dirigido a mano por la frase (anticipación → acción → exceso → asentamiento). Prohibidos los bucles automáticos de gestos y los vaivenes con senos.
@@ -40,7 +42,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Sin parpadeos, fotogramas rotos ni cámara atravesando cosas (`spikes.py`, COMPROBADOR).
 
 ## D · ENTREGA
-- [ ] **Subtítulos SIEMPRE**, también en las pruebas sin voz.
+- [ ] **Subtítulos SIEMPRE, y SIEMPRE BLANCOS con borde negro, NUNCA amarillos** (repetido el 06-12 y el 11-12: en el 84 salieron amarillos y se quejó), también en las pruebas sin voz.
 - [ ] Sonido: efecto por acción, música, nada de silencios.
 - [ ] Revisión final del MP4 entero a 3 fps + COMPROBADOR sin ERROR.
 - [ ] No cambiar nada que el usuario ya vio sin preguntar (foto antes/después).
