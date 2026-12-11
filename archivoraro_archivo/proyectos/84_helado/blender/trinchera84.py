@@ -426,6 +426,51 @@ for i in range(16):                                            # nieve amontonad
     x = GX0 + i * .5 + random.uniform(-.1, .1); gs.ico((x, GY - .05, GZ - .45), 1, M['snowcap'], sc=(random.uniform(.45, .7), random.uniform(.2, .34), .4), sub=2)
 gj.cyl((6.0, GY - .2, -18.6), (6.15, GY + .9, -18.5), .035, M['post'], seg=6); gj.box((6.15, GY + .98, -18.5), (.2, .26, .04), M['metal'])   # pala clavada en la nieve
 gj.finish(); gs.finish()
+
+# ---- (v4) MÁS CAPAS alrededor de la granja (referencia @segmentzero: 6–10 cosas que mirar en cada plano) ----
+random.seed(844)
+gx = OB('granja_extra', .015); gxs = OB('granja_extra_nieve', 0, smooth=True)
+cx_, cz_ = 6.7, -12.2                                           # chimenea de ladrillo que sigue en pie
+for k in range(22): gx.box((cx_, GY + .1 + k * .2, cz_), (.7 - (k > 17) * .1, .2, .7 - (k > 17) * .1), M['brick' if k % 3 else 'chim'], ry=(k % 2) * .02)
+gxs.ico((cx_, GY + 4.55, cz_), 1, M['snowcap'], sc=(.42, .12, .42), sub=2)
+for (x0, x1) in []:                                              # (esqueleto del tejado quitado: tapaba el cielo en los planos de frente)
+    for z in (-13.2, -14.8):
+        gx.cyl((x0, GY + 2.3, z), ((x0 + x1) / 2, GY + 3.6, z), .09, M['post'], seg=8); gx.cyl((x1 - 1.4, GY + 2.6, z), ((x0 + x1) / 2, GY + 3.6, z), .09, M['post'], seg=8)
+        gxs.cyl((x0, GY + 2.4, z), ((x0 + x1) / 2, GY + 3.7, z), .06, M['snowcap'], seg=6)
+    gx.cyl(((x0 + x1) / 2, GY + 3.6, -13.0), ((x0 + x1) / 2, GY + 3.6, -15.0), .08, M['post'], seg=8)
+    gx.cyl((x0, GY + 2.3, -13.2), (x0, GY + .0, -13.2), .1, M['post'], seg=8)
+for (x, z, h) in [(9.4, -15.0, .0)]:                             # pozo de piedra con tejadillo y cubo
+    for k in range(14): a = k / 14 * 6.283; gx.box((x + math.cos(a) * .6, GY + .35, z + math.sin(a) * .6), (.3, .7, .22), M['stone2' if k % 2 else 'stone3'], ry=-a)
+    gxs.torus((x, GY + .74, z), .6, .1, M['snowcap'], seg=18, axis='Y')
+    for dx in (-.65, .65): gx.cyl((x + dx, GY, z), (x + dx, GY + 1.9, z), .06, M['post'], seg=8)
+    gx.cyl((x - .7, GY + 1.75, z), (x + .7, GY + 1.75, z), .05, M['post'], seg=8)
+    vs = gx.prism([(-.9, 0), (.9, 0), (0, .5)], -.5, .5, M['roof']); bmesh.ops.transform(gx.bm, matrix=Matrix.Translation(Vector((x, GY + 1.9, z))), verts=vs)
+    vs = gxs.prism([(-.95, .02), (.95, .02), (0, .58)], -.52, .52, M['snowcap']); bmesh.ops.transform(gxs.bm, matrix=Matrix.Translation(Vector((x, GY + 1.95, z))), verts=vs)
+    gx.cyl((x + .1, GY + 1.75, z), (x + .1, GY + 1.25, z), .008, M['rope'], seg=4); gx.cyl((x + .1, GY + 1.05, z), (x + .1, GY + 1.25, z), .12, M['tin'], seg=12, r1=.14)
+x, z = -2.4, -15.5                                               # carro de granja volcado, una rueda rota
+gx.box((x, GY + .55, z), (1.9, .12, 1.1), M['plank'], rz=.35, ry=.3); gx.box((x - .2, GY + .9, z - .5), (1.9, .4, .06), M['plank'], rz=.35, ry=.3)
+gx.torus((x + .7, GY + .5, z + .7), .5, .06, M['post'], seg=20, axis='Z'); gxs.ico((x, GY + .85, z), 1, M['snowcap'], sc=(.8, .1, .5), sub=2)
+gx.cyl((x - 1.0, GY + .2, z + .2), (x - 2.2, GY + .45, z + .5), .05, M['post'], seg=6)
+def dtree(x, z, h, seed):                                         # árbol seco retorcido
+    random.seed(seed); y0 = GY - .2; gx.cyl((x, y0, z), (x + .2, y0 + h * .6, z), .2, M['tree'], seg=10, r1=.14); gx.cyl((x + .2, y0 + h * .6, z), (x - .1, y0 + h, z), .14, M['tree'], seg=8, r1=.05)
+    for k in range(7):
+        fy = random.uniform(.35, .95) * h; a = random.uniform(0, 6.28); L = random.uniform(.6, 1.4); p0 = (x + .1, y0 + fy, z); p1 = (p0[0] + L * math.cos(a), p0[1] + L * .5, p0[2] + L * math.sin(a))
+        gx.cyl(p0, p1, .06, M['tree'], seg=6, r1=.015); gxs.cyl((p0[0], p0[1] + .05, p0[2]), (p1[0], p1[1] + .04, p1[2]), .035, M['snowcap'], seg=5, r1=.01)
+dtree(-3.6, -19.5, 4.2, 1); dtree(11.5, -18.5, 3.4, 2); dtree(-6.5, -12.5, 3.8, 3)
+for i in range(9):                                               # valla de madera rota que sale de la granja
+    x = 7.6 + i * 1.1; z = -18.2 + i * .25; h = random.uniform(.6, 1.0)
+    if i % 4 == 3: continue
+    gx.cyl((x, GY - .2, z), (x + random.uniform(-.1, .1), GY + h, z), .055, M['post'], seg=6); gxs.ico((x, GY + h + .04, z), 1, M['snowcap'], sc=(.08, .05, .08), sub=1)
+    if i % 4 != 2: gx.box((x + .55, GY + .55, z + .12), (1.15, .07, .04), M['post'], ry=-.22, rz=random.uniform(-.1, .1))
+for (x, z) in [(7.9, -16.6), (8.3, -16.1), (-1.0, -17.9)]:        # barriles
+    gx.cyl((x, GY - .02, z), (x, GY + .85, z), .3, M['rust'], seg=16, r1=.3); gxs.ico((x, GY + .87, z), 1, M['snowcap'], sc=(.28, .06, .28), sub=2)
+for i in range(240):                                             # hierba seca que asoma de la nieve (primer término y alrededores)
+    x = random.uniform(-6, 14); z = random.uniform(-24, -10)
+    if GX0 - .3 < x < GX1 + .3 and -17.6 < z < -11.4: continue
+    for k in range(5): a = random.uniform(0, 6.28); L = random.uniform(.15, .38); gx.cyl((x, GY - .03, z), (x + L * .3 * math.cos(a), GY + L, z + L * .3 * math.sin(a)), .012, M['tuft'], seg=3, r1=.002)
+for (x, z) in [(1.5, -20.5), (4.8, -21.2), (8.0, -20.0)]:           # estacas con alambre de espino delante (primer término)
+    gx.cyl((x, GY - .3, z), (x + .05, GY + .9, z), .045, M['post'], seg=6); gx.torus((x + .5, GY + .45, z), .35, .01, M['wire'], seg=12, axis='X')
+gx.finish(); gxs.finish()
 sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)
 sx, sz = -2.6, .66                     # junto a los soldados que se calientan (b1)
 sv.cyl((sx, 0, sz), (sx, .5, sz), .2, M['metal'], seg=16); sv.cyl((sx, .5, sz), (sx, .54, sz), .23, M['dark'], seg=16)

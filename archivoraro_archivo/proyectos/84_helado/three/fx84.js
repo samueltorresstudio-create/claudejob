@@ -13,14 +13,18 @@ window.FX84 = (() => {
     <feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5"/></filter>
     <filter id="blurF"><feGaussianBlur stdDeviation="3"/></filter>
     <radialGradient id="humoG"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#eef3f8" stop-opacity=".6"/><stop offset="1" stop-color="#dfe7ef" stop-opacity="0"/></radialGradient>
-    <radialGradient id="humoS"><stop offset="0" stop-color="#b9c4d0" stop-opacity=".5"/><stop offset="1" stop-color="#b9c4d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="humoS"><stop offset="0" stop-color="#8496aa" stop-opacity=".55"/><stop offset=".6" stop-color="#9aaabb" stop-opacity=".25"/><stop offset="1" stop-color="#9aaabb" stop-opacity="0"/></radialGradient>
     <radialGradient id="flashG"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#fff6c0"/><stop offset=".55" stop-color="#ffb02a" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a00" stop-opacity="0"/></radialGradient></defs>`;
-  function humo(x, y, dir, len, r0, k = .5, op = 1) { let o = ''; const n = 16, ang = Math.atan2(dir[1], dir[0]);
-    for (let i = 0; i < n; i++) { const f = (i / n + k * .37) % 1, d = f * len, r = r0 * (1 + f * 2.6), sw = Math.sin(f * 7 + i) * r * .5;
-      const px = x + Math.cos(ang) * d - Math.sin(ang) * sw, py = y + Math.sin(ang) * d + Math.cos(ang) * sw - f * f * len * .35, a = op * (1 - f) * (.55 + .45 * Math.sin(i * 2.3) ** 2);
-      o += `<circle cx="${px.toFixed(1)}" cy="${(py + r * .25).toFixed(1)}" r="${(r * .9).toFixed(1)}" fill="url(#humoS)" opacity="${(a * .6).toFixed(2)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#humoG)" opacity="${a.toFixed(2)}"/>`; }
-    const id = 'hF' + (humo.n = (humo.n || 0) + 1), sc = Math.max(6, r0 * 1.1), bl = Math.max(1.2, r0 * .12);   // deformación y desenfoque proporcionales al tamaño (si no, se deshace)
-    return `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="${(.9 / r0).toFixed(4)}" numOctaves="3" seed="${humo.n}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${bl.toFixed(1)}"/></filter><g filter="url(#${id})">${o}</g>`; }
+  // VAHO / HUMO v4: chorro que sale estrecho y denso de la boca, se abre, se enrosca con el viento y se deshace.
+  // Tres capas: sombra gris-azulada (da volumen sobre fondos claros), cuerpo blanco y núcleo brillante; turbulencia + desenfoque.
+  function humo(x, y, dir, len, r0, k = .5, op = 1) { let sh = '', bo = '', co = ''; const n = 26, ang = Math.atan2(dir[1], dir[0]);
+    for (let i = 0; i < n; i++) { const f = (i / n + k * .37) % 1, e = Math.pow(f, .8), d = e * len, r = r0 * (.55 + e * 3.1), sw = Math.sin(f * 9 + i * 1.7) * r * .55 * e;
+      const px = x + Math.cos(ang) * d - Math.sin(ang) * sw, py = y + Math.sin(ang) * d + Math.cos(ang) * sw - e * e * len * .45, a = op * Math.pow(1 - f, 1.3) * (.6 + .4 * Math.sin(i * 2.3) ** 2);
+      sh += `<circle cx="${(px + r * .18).toFixed(1)}" cy="${(py + r * .3).toFixed(1)}" r="${(r * .95).toFixed(1)}" fill="url(#humoS)" opacity="${(a * .9).toFixed(2)}"/>`;
+      bo += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="url(#humoG)" opacity="${a.toFixed(2)}"/>`;
+      if (f < .35) co += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(r * .45).toFixed(1)}" fill="#ffffff" opacity="${(a * .8).toFixed(2)}"/>`; }
+    const id = 'hF' + (humo.n = (humo.n || 0) + 1), sc = Math.max(6, r0 * 1.5), bl = Math.max(1.2, r0 * .16);
+    return `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="${(.7 / r0).toFixed(4)}" numOctaves="3" seed="${humo.n}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc.toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${bl.toFixed(1)}"/></filter><g filter="url(#${id})">${sh}${bo}${co}</g>`; }
   // FOGONAZO: estrella de luz con degradado (no recortable de cómic) + cono de llama alargado en la dirección del cañón
   function fogonazo(x, y, ang, s) { const a = ang * 180 / Math.PI; return `<g transform="translate(${x},${y}) rotate(${a})"><circle r="${150 * s}" fill="url(#flashG)" opacity=".9"/>
     <path d="M0,0 L${260 * s},${-34 * s} L${200 * s},0 L${260 * s},${34 * s}Z" fill="#fff3b0"/><path d="M0,0 L${150 * s},${-70 * s} L${110 * s},0 L${150 * s},${70 * s}Z" fill="#ffd060" opacity=".9"/>
@@ -50,7 +54,7 @@ window.FX84 = (() => {
         const sp = .4 + 1.2 * (1 - amt), opc = Math.min(1, amt * 1.5); ex += `<g opacity="${opc.toFixed(2)}">`;
         for (let i = 0; i < 18; i++) { const a = -2.6 + i * .17, d = (60 + (i * 37 % 90)) * S * 2.4 * sp; ex += `<circle cx="${(x + Math.cos(a) * d).toFixed(0)}" cy="${(y + Math.sin(a) * d).toFixed(0)}" r="${(6 + i % 4 * 4) * S * 2.4}" fill="#ffffff" stroke="#8a9aac" stroke-width="2"/>`; }
         ex += [0, 1, 2].map(i => { const a = -1.9 + i * .5; return `<path d="M${x + Math.cos(a) * 90 * S * 2.4},${y + Math.sin(a) * 90 * S * 2.4} l${Math.cos(a) * 60 * S * 2.4},${Math.sin(a) * 60 * S * 2.4}" stroke="#1a1210" stroke-width="${10 * S * 2.4}" stroke-linecap="round"/>`; }).join('') + '</g>'; }
-      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 95 * S * g);
+      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 80 * S * g);
         ex += humo(x + sg * r0 * 1.2, y + r0 * .3, [sg, -.45], Math.max(110, 1300 * S * g), r0, B.k ?? .5, amt * .75); }   // sale de la boca hacia un lado (sin tapar la cara)
       if (kind === 'enterrado') { const gy = c.buried ?? c.foot[1] + .55, g = proj(cam, [c.foot[0], gy + .05, c.foot[2]]), g2 = proj(cam, [c.foot[0] + .6, gy, c.foot[2]]), w = Math.abs(g2[0] - g[0]);
         c.clipY = g[1]; let d = `M${g[0] - w * 1.6},${g[1] + w * .35}`; for (let i = 0; i < 5; i++) { const x0 = g[0] - w * 1.6 + i * w * .64; d += ` Q${x0 + w * .32},${g[1] - w * (.28 + .1 * (i % 2))} ${x0 + w * .64},${g[1] + (i === 4 ? w * .35 : -w * .05)}`; } ex = `<path d="${d}Z" fill="#f6f9fc" stroke="#5a6a7c" stroke-width="${Math.max(3, w * .03)}" stroke-linejoin="round"/>` + ex; }
