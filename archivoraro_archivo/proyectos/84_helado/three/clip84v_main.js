@@ -1,4 +1,4 @@
-// clip84v_main.js — VÍDEO ENTERO del 84 «El helado» (sin voz, 11-12). Lo monta scripts/montar84.py: delante pega los clips ya aprobados
+// clip84v_main.js — VÍDEO ENTERO del 84 «El heladero» (con la voz del usuario, 11-12). VOZ (palabras con tiempo) la pega montar84.py. Lo monta scripts/montar84.py: delante pega los clips ya aprobados
 // (gancho clip84c, comer nieve clip84b, cazador clip84d) envueltos en SRC.c / SRC.b / SRC.d, y detrás este archivo.
 // Un solo corte (CORTE 1: de la granja al enemigo) y una transición por el humo negro (cazador → granja). El resto, la cámara viaja.
 // Cada tramo nuevo usa path(): curva Catmull-Rom recorrida por longitud de arco (sin parones) con un perfil de velocidad propio.
@@ -33,17 +33,26 @@
   const hel0 = (o = {}) => Object.assign({ who: 'hel', id: 'h', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', look: [0, 4], pose: { L: { d: [-140, 60] }, R: { d: [140, 60] } } }, o);
   const com0 = (o = {}) => Object.assign({ who: 'com', id: 'c', foot: [4.05, KN, -16.7], wall: WT, face: 'k_chulo', look: [-12, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }, o);
   const ENE = (o = {}) => Object.assign({ who: 'ene', id: 'e', foot: [6.6, 'SUELO-', -45.6], face: 'k_chulo', look: [-18, 4], head: [-6, 0, -6], legIK: CROUCH, pose: { L: { d: [400, 60] }, R: { d: [-10, 470] } }, gun: { ang: 172, ps: 1.3, hand: 'L' } }, o);
+  // ---------- VOZ: cada tramo dura lo que su frase (cortes en mitad de la pausa); acciones en su palabra ----------
+  const GRP = { A: [0], B: [1], C: [2], D: [3], E: [4, 5], F: [6], G: [7, 8], H: [9], I: [10], J: [11], K: [12], L: [13] }, ORD = Object.keys(GRP);
+  const LN = {}; VOZ.forEach(w => (LN[w[3]] = LN[w[3]] || []).push(w));
+  const first = n => LN[GRP[n][0]][0][0], last = n => { const l = LN[GRP[n][GRP[n].length - 1]]; return l[l.length - 1][1]; };
+  const B0 = {}; ORD.forEach((n, i) => B0[n] = i ? (last(ORD[i - 1]) + first(n)) / 2 : 0);
+  const TT = n => B0[ORD[ORD.indexOf(n) + 1]] - B0[n];
+  const nrm = x => x.toLowerCase().normalize('NFD').replace(/[^a-zñ]/g, '');
+  const wl = (n, txt, k = 0) => { const ws = GRP[n].flatMap(l => LN[l]).filter(w => nrm(w[2]) === nrm(txt)); return ws[k][0] - B0[n]; };   // segundo local de la palabra
+  const lin = (src, Tn) => t => src(t * src.T0 / Tn);                                                      // clip aprobado estirado/encogido a la frase
   const SEG = [];
   const add = (name, T, cam, scene, extra = {}) => SEG.push(Object.assign({ name, T, cam, scene }, extra));
 
   // ===== A · GANCHO (aprobado, clip84c) — «Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte bajo cero.»
-  add('A_gancho', SRC.c.CLIP84.T, SRC.c.CLIP84.cam, SRC.c.CLIP84.scene);
+  { const Tn = TT('A'), k = SRC.c.CLIP84.T / Tn; add('A_gancho', Tn, t => SRC.c.CLIP84.cam(t * k), t => SRC.c.CLIP84.scene(t * k)); }
   const Aend = SRC.c.CLIP84.cam(SRC.c.CLIP84.T);
 
   // ===== B · LA COLLEJA — «Su compañero le da una colleja: ¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
-  { const T = 6.0, Bst = SRC.b.CLIP84.cam(0);
+  { const T = TT('B'), Bst = SRC.b.CLIP84.cam(0);
     const pc = path([C(Aend), { p: [3.6, GY + 1.75, -21.0], l: [3.55, GY + 1.6, -16.7], f: 38 }, { p: [3.45, GY + 1.72, -20.8], l: [3.5, GY + 1.6, -16.7], f: 35 }, C(Bst)], T, easeIO(.12, .25, .2));
-    const HIT = 1.25, word = W(spread(0, 5.7, ['SU COMPAÑERO', 'LE DA', 'UNA COLLEJA', '¿HAY UN', 'FRANCOTIRADOR', 'AHÍ FUERA', 'CAZÁNDONOS…', '¿Y TÚ', 'MERENDANDO', 'NIEVE?']));
+    const HIT = wl('B', 'colleja') + .05, word = W(spread(0, 5.7, ['SU COMPAÑERO', 'LE DA', 'UNA COLLEJA', '¿HAY UN', 'FRANCOTIRADOR', 'AHÍ FUERA', 'CAZÁNDONOS…', '¿Y TÚ', 'MERENDANDO', 'NIEVE?']));
     add('B_colleja', T, t => { const c = pc(t), j = hand(t); const sh = t > HIT && t < HIT + .3 ? .03 * Math.exp(-(t - HIT) * 10) * Math.sin(t * 90) : 0;
       return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH }; },
       t => { const golpe = t > HIT && t < HIT + .45, grita = u(t, 1.9, 2.1) * (1 - u(t, 5.3, 5.7)), rojo = u(t, 2.0, 3.0) * (1 - u(t, 5.2, 5.9));
@@ -57,13 +66,13 @@
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t) }; }); }
 
   // ===== C · COMER NIEVE (aprobado, clip84b) — «Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.»
-  { const wC = W([[0, 'ÉL NI'], [.4, 'CONTESTA'], [1.0, 'TRAGA'], [1.5, 'COGE OTRO'], [2.0, 'PUÑADO…'], [3.0, 'Y VUELVE'], [3.5, 'A MIRAR'], [4.0, 'LA COLINA']]);
-    add('C_comer', SRC.b.CLIP84.T, t => Object.assign(SRC.b.CLIP84.cam(t), { thermo: TH }), t => Object.assign(SRC.b.CLIP84.scene(t), { word: wC(t) })); }
+  { const Tn = TT('C'), k = SRC.b.CLIP84.T / Tn;
+    add('C_comer', Tn, t => Object.assign(SRC.b.CLIP84.cam(t * k), { thermo: TH }), t => SRC.b.CLIP84.scene(t * k)); }
   const Cend = SRC.b.CLIP84.cam(SRC.b.CLIP84.T);
 
   // ===== D · MIRANDO UNA SOLA ROCA — «Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.»
   const ROCA = { p: [4.6, GY + 1.9, -20.2], l: [5.2, 2.7, -46.3], f: 15 };
-  { const T = 4.5, word = W(spread(0, 4.3, ['Y SE PONE', 'MÁS RARO', 'SE PASA', 'HORAS', 'SIN MOVERSE', 'MIRANDO', 'UNA SOLA', 'ROCA']));
+  { const T = TT('D'), word = W(spread(0, 4.3, ['Y SE PONE', 'MÁS RARO', 'SE PASA', 'HORAS', 'SIN MOVERSE', 'MIRANDO', 'UNA SOLA', 'ROCA']));
     const pc = path([C(Cend), { p: [3.3, GY + 1.66, -20.4], l: [3.15, GY + 1.6, -16.7], f: 30 }, { p: [3.6, GY + 2.5, -19.6], l: [4.0, GY + 1.8, -28], f: 34 }, ROCA], T,
       x => x < .42 ? .25 : .25 + 1.6 * sm((x - .42) / .2) * sm((1 - x) / .25));
     add('D_roca', T, t => { const c = pc(t), j = hand(t, .012); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH }; },
@@ -72,22 +81,22 @@
         const sn = u(t, .2, 1.8);       // «horas»: se le acumula la nieve encima y se le hace un carámbano en la nariz (bocaNieve congelada)
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx: [{ k: 'bocaNieve', id: 'h', a: .3 + .2 * sn, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 }], word: word(t), snow: 1 + sn }; }); }
 
-  // ===== E · EL APODO — «Desde ese día, todos le llaman el helado. —Oye, helado, ¿hoy de qué sabor?»
-  { const T = 5.5, word = W(spread(0, 5.3, ['DESDE', 'ESE DÍA', 'TODOS', 'LE LLAMAN', '«EL HELADO»', 'OYE, HELADO', '¿HOY DE', 'QUÉ SABOR?']));
+  // ===== E · EL APODO — «Desde ese día, todos le llaman el heladero. —Oye, heladero, ¿hoy de qué sabor?»
+  { const T = TT('E'), OYE = wl('E', 'oye'), word = () => '';
     const WIDE = { p: [4.1, GY + 2.1, -24.6], l: [4.1, GY + 1.6, -16.7], f: 50 };
     const pc = path([ROCA, { p: [4.6, GY + 2.6, -21.4], l: [10.0, GY + 2.6, -19.0], f: 42 }, WIDE, { p: [4.05, GY + 2.05, -24.0], l: [4.1, GY + 1.6, -16.7], f: 48 }], T,
       x => x < .25 ? .35 + 1.3 * sm(x / .08) : .35 * (1 - sm((x - .25) / .15)) + .12);
     add('E_apodo', T, t => { const c = pc(t), j = hand(t); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH }; },
       t => { const up = k => u(t, .9 + k * .25, 1.3 + k * .25), rie = t > 1.6 ? Math.abs(Math.sin(t * 10)) : 0;
         const otro = (who, id, x, k, face) => ({ who, id, foot: [x, KN - 1.1 * (1 - up(k)), -16.65], wall: WT, face, talk: rie * .6, head: [N(t, k) * 3 + rie * 4, -rie * 6, 0], look: [x < 3.05 ? 14 : -14, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } });
-        const gor = otro('gor4', 'g', 5.25, 0, t > 3.3 ? 'k_contento' : 'k_contento'); if (t > 3.3) { gor.talk = .9; gor.face = 'k_chulo'; }
-        const chars = [hel0({ face: 'k_chulo', look: [0, 6] }), com0({ face: 'k_contento', talk: t < 3.2 ? rie * .5 : 0, look: [-16, 0] }), otro('baj4', 'b', 1.85, 1, 'k_contento'), gor, otro('sar4', 's', 6.4, 2, 'k_contento')];
-        const fx = [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: t > 3.3 ? 'alientoG' : 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) }];
+        const gor = otro('gor4', 'g', 5.25, 0, t > 3.3 ? 'k_contento' : 'k_contento'); if (t > OYE + .05) { gor.talk = .9; gor.face = 'k_chulo'; }
+        const chars = [hel0({ face: 'k_chulo', look: [0, 6] }), com0({ face: 'k_contento', talk: t < OYE ? rie * .5 : 0, look: [-16, 0] }), otro('baj4', 'b', 1.85, 1, 'k_contento'), gor, otro('sar4', 's', 6.4, 2, 'k_contento')];
+        const fx = [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: t > OYE + .05 ? 'alientoG' : 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) }];
         return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t) }; }); }
 
   // ===== CORTE 1 → F · EL ENEMIGO — «Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.»
   const EYE = { p: [9.0, 3.05, -42.2], l: [6.4, 2.65, -45.6], f: 36 };
-  { const T = 8.5, word = W(spread(0, 8.2, ['MIENTRAS', 'AL OTRO LADO', 'EL FRANCOTIRADOR', 'ENEMIGO', 'ESTÁ TUMBADO', 'BAJO LA NIEVE', 'BLANCO', 'SOBRE BLANCO', 'NADIE LE VE', 'ÉL LO', 'VE TODO']));
+  { const T = TT('F'), word = W(spread(0, 8.2, ['MIENTRAS', 'AL OTRO LADO', 'EL FRANCOTIRADOR', 'ENEMIGO', 'ESTÁ TUMBADO', 'BAJO LA NIEVE', 'BLANCO', 'SOBRE BLANCO', 'NADIE LE VE', 'ÉL LO', 'VE TODO']));
     const pc = path([{ p: [13.5, 5.2, -35.0], l: [5.4, 2.3, -46], f: 42 }, { p: [11.6, 4.0, -38.6], l: [5.6, 2.5, -46], f: 40 }, { p: [9.6, 3.15, -41.6], l: [5.8, 2.7, -46.1], f: 38 }, EYE], T, easeIO(.1, .2, .45));
     add('F_enemigo', T, t => { const c = pc(t), j = hand(t, .015); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
       t => { const abre = u(t, 2.4, 2.6), mira = t > 6.9 ? K(t, [[6.9, [-18, 4]], [7.3, [10, 2]], [7.7, [-14, 6]], [8.1, [-18, 4]]]) : [-18, 4];
@@ -96,7 +105,7 @@
 
   // ===== G · RESPIRA TRANQUILO — «Solo tiene que esperar a que alguien asome… y respirar tranquilo. Y ese es justo su error.»
   const NUBE = { p: [8.4, 3.4, -42.6], l: [6.2, 3.3, -45.6], f: 36 };
-  { const T = 6.4, word = W([[0, 'SOLO TIENE'], [.6, 'QUE ESPERAR'], [1.2, 'A QUE ALGUIEN'], [1.8, 'ASOME…'], [2.6, 'Y RESPIRAR'], [3.2, 'TRANQUILO'], [4.2, 'Y ESE ES'], [4.8, 'JUSTO'], [5.3, 'SU ERROR']]);
+  { const T = TT('G'), word = W([[0, 'SOLO TIENE'], [.6, 'QUE ESPERAR'], [1.2, 'A QUE ALGUIEN'], [1.8, 'ASOME…'], [2.6, 'Y RESPIRAR'], [3.2, 'TRANQUILO'], [4.2, 'Y ESE ES'], [4.8, 'JUSTO'], [5.3, 'SU ERROR']]);
     const pc = path([EYE, { p: [8.8, 3.1, -42.4], l: [6.4, 2.75, -45.6], f: 36 }, { p: [8.6, 3.25, -42.5], l: [6.3, 3.0, -45.6], f: 36 }, NUBE], T, x => x < .65 ? .15 : .15 + 1.2 * sm((x - .65) / .2));
     add('G_respira', T, t => { const c = pc(t), j = hand(t, .012); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
       t => { const resp = t > 2.6 ? .55 + .45 * Math.sin((t - 2.6) * 3.2) : .5, e = ENE({ face: t > 2.6 ? 'k_contento' : 'k_chulo', look: K(t, [[0, [-18, 4]], [1.0, [-6, 2]], [1.8, [-18, 4]]]), head: [-6, -4 * Math.max(0, Math.sin((t - 2.6) * 3.2)), -6] });
@@ -104,7 +113,7 @@
 
   // ===== H · VERÁS — «Verás: con este frío, cada vez que respiras te sale humo, como a una chimenea.» La cámara sigue el vaho hacia el cielo y vuela al bosque.
   const Dst = SRC.d.CLIP84.cam(0);
-  { const T = 5.3, word = W(spread(0, 5.1, ['VERÁS', 'CON ESTE FRÍO', 'CADA VEZ', 'QUE RESPIRAS', 'TE SALE', 'HUMO', 'COMO A UNA', 'CHIMENEA']));
+  { const T = TT('H'), word = W(spread(0, 5.1, ['VERÁS', 'CON ESTE FRÍO', 'CADA VEZ', 'QUE RESPIRAS', 'TE SALE', 'HUMO', 'COMO A UNA', 'CHIMENEA']));
     const pc = path([NUBE, { p: [7.6, 6.0, -42.2], l: [2.0, 8.5, -40.0], f: 44 }, { p: [0, 20, -36], l: [-30, 12, -30], f: 50 }, { p: [-36, 18, -24], l: [-62, 8, -28], f: 52 },
       { p: [-52, 7.5, -15.5], l: [-59, 3.6, -18.4], f: 44 }, C(Dst)], T, x => .06 + 1.4 * sm(x / .2) * sm((1 - x) / .4));
     add('H_veras', T, t => { const c = pc(t); return { p: c.p, l: c.l, fov: c.fov, noFire: true }; },
@@ -113,23 +122,23 @@
         return { chars: () => [...chars.map(c => JSON.parse(JSON.stringify(c))), ...(caz ? caz.chars() : [])], fx: [...(t < 1.6 ? [{ k: 'enterrado', id: 'e', a: 1 }, { k: 'alientoG', id: 'e', a: 1 }] : []), ...(caz ? caz.fx : [])], word: word(t) }; }); }
 
   // ===== I · EL CAZADOR (aprobado, clip84d) — «Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.»
-  add('I_cazador', SRC.d.CLIP84.T, SRC.d.CLIP84.cam, SRC.d.CLIP84.scene);
+  { const Tn = TT('I'), k = SRC.d.CLIP84.T / Tn; add('I_cazador', Tn, t => SRC.d.CLIP84.cam(t * k), t => SRC.d.CLIP84.scene(t * k)); }
 
-  // ===== J · NO ECHA HUMO — «Con la boca llena de nieve, el aliento del helado sale frío… y no echa humo.» Del negro del humo al vaho del compañero.
+  // ===== J · NO ECHA HUMO — «Con la boca llena de nieve, el aliento del heladero sale frío… y no echa humo.» Del negro del humo al vaho del compañero.
   const S1 = { p: [3.55, GY + 1.85, -21.2], l: [3.55, GY + 1.85, -16.7], f: 40 };
-  { const T = 5.5, word = W(spread(.3, 5.3, ['CON LA BOCA', 'LLENA', 'DE NIEVE', 'EL ALIENTO', 'DEL HELADO', 'SALE FRÍO…', 'Y NO', 'ECHA HUMO']));
+  { const T = TT('J'), word = () => '';
     const pc = path([{ p: [3.9, GY + 2.1, -21.4], l: [3.95, GY + 2.45, -16.7], f: 40 }, { p: [3.8, GY + 1.95, -21.3], l: [3.85, GY + 1.9, -16.7], f: 40 }, { p: [3.6, GY + 1.85, -20.6], l: [3.55, GY + 1.85, -16.7], f: 38 }, S1], T, easeIO(.05, .3, .3));
     add('J_nohumo', T, t => { const c = pc(t), j = hand(t); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH }; },
       t => { const hel = hel0({ face: 'k_chulo', look: [4, 2] }), com = com0({ face: t > 3.4 ? 'k_sorpresa' : 'k_chulo', look: t > 3.4 ? [-16, 0] : [-6, 2], pose: { L: { d: [-120, 120] }, R: { d: t > 3.6 ? [-240, -330] : [120, 150], front: 1 } } });
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx: [{ k: 'alientoG', id: 'c', a: 1 }, { k: 'bocaNieve', id: 'h', a: .45, s: 1.6 }], word: word(t), fade: 1 - u(t, 0, .7) }; }); }
 
-  // ===== K · ESPERA… Y LA NUBECITA — «Así que el helado espera… espera… y detrás de la roca sube una nubecita blanca.» (+ MEGA FLECHA)
+  // ===== K · ESPERA… Y LA NUBECITA — «Así que el heladero espera… espera… y detrás de la roca sube una nubecita blanca.» (+ MEGA FLECHA)
   const ARW = { p: [6.6, 3.8, -35.4], l: [7.9, 4.6, -46], f: 42 };
-  { const T = 6.0, word = W([[0, 'ASÍ QUE'], [.4, 'EL HELADO'], [.9, 'ESPERA…'], [1.7, 'ESPERA…'], [2.6, 'Y DETRÁS'], [3.1, 'DE LA ROCA'], [3.6, 'SUBE'], [3.95, 'UNA NUBECITA'], [4.6, 'BLANCA']]);
+  { const T = TT('K'), word = () => '';
     const S2 = { p: [3.0, GY + 1.75, -21.4], l: [3.35, GY + 1.6, -16.7], f: 40 };
     const pc = path([S1, S2, { p: [2.9, GY + 1.7, -21.0], l: [3.25, GY + 1.6, -16.7], f: 36 }, { p: [3.4, GY + 2.6, -22.6], l: [4.6, GY + 1.6, -30], f: 44 }, { p: [4.4, 3.4, -31.0], l: [6.0, 3.6, -46], f: 42 }, ARW], T,
       x => x < .4 ? .12 : .12 + 1.6 * sm((x - .4) / .1) * sm((1 - x) / .25));
-    const DROP = 4.3;
+    const DROP = wl('K', 'sube');
     add('K_nubecita', T, t => { const c = pc(t), j = hand(t, .015), d = cl((t - DROP) / .55), sh = t > DROP + .5 && t < DROP + .8 ? .04 * Math.sin(t * 90) * Math.exp(-(t - DROP - .5) * 8) : 0;
       return { p: c.p.map((v, i) => v + j[i] + (i === 1 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: t > DROP - .05 ? { drop: d, burst: cl((t - DROP - .45) / .8), wob: 1, wobT: Math.max(0, t - DROP - .5) } : undefined }; },
       t => { const hel = hel0({ face: 'k_chulo', look: [0, 4], head: [4, 0, -4], flip: true, pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' } });
@@ -138,11 +147,13 @@
         return { chars: () => (enGranja ? [hel, com] : [e]).map(c => JSON.parse(JSON.stringify(c))), fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 }] : [{ k: 'enterrado', id: 'e', a: 1 }, { k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }], word: word(t) }; }); }
 
   // ===== CORTE 2 → L · FINAL — «Su compañero le quita el fusil, se mete un puñado de nieve en la boca… y dispara.» + la cámara sigue la bala hasta la roca
-  { const T = 7.5, FIRE = 5.0, word = W([[0, 'SU COMPAÑERO'], [.6, 'LE QUITA'], [1.1, 'EL FUSIL'], [1.8, 'SE METE'], [2.3, 'UN PUÑADO'], [2.8, 'DE NIEVE'], [3.3, 'EN LA BOCA…'], [4.5, 'Y DISPARA'], [5.6, '']]);
+  { const T = 7.5, FIRE = 5.0, word = () => '';
+    // el tramo se diseñó con el disparo en 5.0: hasta el disparo se acelera un poco para que caiga en «dispara», después va a su ritmo
+    const addWarp = (name, T0, F0, Fn, cam, scene, ex) => { const d = F0 - Fn, w = t => t < Fn ? t * F0 / Fn : t + d; add(name, T0 - d, t => cam(w(t)), t => scene(w(t)), ex); };
     const F1 = { p: [2.6, GY + 1.75, -21.6], l: [2.6, GY + 1.6, -16.7], f: 40 };
     const pc = path([F1, { p: [2.6, GY + 1.75, -21.2], l: [2.6, GY + 1.6, -16.7], f: 37 }, { p: [2.5, GY + 1.72, -21.0], l: [2.7, GY + 1.6, -16.7], f: 36 }, { p: [2.4, GY + 1.9, -21.6], l: [3.0, GY + 1.7, -30], f: 44 }, { p: [4.2, 3.5, -30.5], l: [6.0, 3.6, -46], f: 40 }, ARW], T,
       x => x < .66 ? .08 : .08 + 2.2 * sm((x - .66) / .06) * sm((1 - x) / .2));
-    add('L_final', T, t => { const c = pc(t), j = hand(t, .015), sh = t > FIRE && t < FIRE + .35 ? .05 * Math.exp(-(t - FIRE) * 9) * Math.sin(t * 95) : 0;
+    addWarp('L_final', T, FIRE, wl('L', 'dispara') + .12, t => { const c = pc(t), j = hand(t, .015), sh = t > FIRE && t < FIRE + .35 ? .05 * Math.exp(-(t - FIRE) * 9) * Math.sin(t * 95) : 0;
       return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: { drop: 1, burst: 0, wob: 0 } }; },
       t => { const quita = u(t, .5, .9), frio = u(t, 2.6, 3.0), apunta = u(t, 3.9, 4.4);
         const com = com0({ foot: [3.1, KN, -16.75], flip: true, face: t < 1.0 ? 'k_esfuerzo' : t < 2.4 ? 'k_chulo' : t < FIRE - .4 ? 'k_ahogo' : 'k_esfuerzo', look: [-18, 0], lean: t < 1.0 ? 10 * quita : 4,
@@ -160,6 +171,13 @@
   const T = acc;
   const at = t => { let s = SEG[0]; for (const x of SEG) if (t >= x.t0) s = x; return [s, Math.min(s.T, t - s.t0)]; };
   function cam(t) { const [s, lt] = at(t); return s.cam(lt); }
-  function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; return r; }
-  G.CLIP84 = { T, FPS: 30, cam, scene, SEG: SEG.map(s => [s.name, +s.t0.toFixed(2), s.T]) };
+  // subtítulos BLANCOS palabra a palabra con los tiempos reales de la voz: trozos de 1–2 palabras (las cortitas van con la siguiente)
+  const CH = []; { let cur = [];
+    const flush = () => { if (cur.length) CH.push([cur[0][0], cur[cur.length - 1][1], cur.map(w => w[2]).join(' ').replace(/[,.:]+$/, '').toUpperCase()]); cur = []; };
+    VOZ.forEach((w, i) => { const nx = VOZ[i + 1]; if (cur.length && (cur.map(x => x[2]).join(' ') + ' ' + w[2]).length > 17) flush(); cur.push(w);
+      const txt = cur.map(x => x[2]).join(' '), corta = nrm(w[2]).length <= 3 && !/[,.:…?!»]$/.test(w[2]);
+      if (!nx || nx[3] !== w[3] || /[.:…?!»]$/.test(w[2]) || (/,$/.test(w[2]) && !/^«/.test(txt)) || (!corta && (cur.length >= 2 || nrm(w[2]).length >= 9)) || (nx && nrm(nx[2]).length >= 9 && !corta) || cur.length >= 3) flush(); }); }
+  const sub = t => { let r = ''; for (let i = 0; i < CH.length; i++) { const c = CH[i], nx = CH[i + 1]; if (t >= c[0] - .04 && (!nx || t < nx[0] - .04)) r = (nx && nx[0] - c[1] > .7 && t > c[1] + .35) || (!nx && t > c[1] + .5) ? '' : c[2]; } return r; };
+  function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; r.word = sub(t); return r; }
+  G.CLIP84 = { T, FPS: 30, cam, scene, SEG: SEG.map(s => [s.name, +s.t0.toFixed(2), s.T]), CH };
 })(window);

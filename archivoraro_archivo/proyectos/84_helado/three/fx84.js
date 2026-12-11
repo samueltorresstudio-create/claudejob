@@ -1,6 +1,6 @@
 // fx84.js — monta un boceto del 84: fondo + personajes (DRAW) + efectos + palabra de subtítulo
 window.FX84 = (() => {
-  const wordSVG = w => !w ? '' : `<g font-family="Inter" font-weight="900" font-size="112" text-anchor="middle">
+  const wordSVG = w => !w ? '' : `<g font-family="Inter" font-weight="900" font-size="${Math.min(112, Math.floor(960 / (w.length * .68)))}" text-anchor="middle">
     <text x="540" y="1460" fill="#1a1210" stroke="#1a1210" stroke-width="26" stroke-linejoin="round" paint-order="stroke">${w}</text>
     <text x="540" y="1460" fill="#ffffff">${w}</text></g>`;
   function pt(cam, ch, x, y) { const f = proj(cam, ch.foot), u = proj(cam, [ch.foot[0], ch.foot[1] + 1, ch.foot[2]]); const S = Math.hypot(u[0] - f[0], u[1] - f[1]) * (ch.H || 1.6) / 1700; const pv = ch.pivot || [595, 2100];
