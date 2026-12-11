@@ -357,5 +357,36 @@ window.FXX = (() => {
       let p = ''; for (let j = 0; j < 10; j++) { const rr = j % 2 ? r * .45 : r, b = j / 10 * 2 * Math.PI - Math.PI / 2; p += `${n(ex + rr * Math.cos(b))},${n(ey + rr * Math.sin(b))} `; }
       o += `<polygon points="${p}" fill="#ffd84a" stroke="#1a1210" stroke-width="${n(8 * S)}" stroke-linejoin="round"/>`; }
     return o; };
+
+  // ===== (v10b) 28–44 s del 84: el usuario «no pasa nada, el vaho no se aprecia y sale por el pecho» =====
+  // NUBE DE VAHO DE DIBUJO (con contorno de tinta, como el reparto): sale de la BOCA (f.x, f.y en coordenadas del dibujo; de frente boca en 595,1870),
+  // f.p 0→1 = vida de la bocanada, f.g = tamaño, f.dir = hacia dónde va, f.hold = no se deshace (se queda arriba para el ¡ERROR!)
+  F.bocanada = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = f.p ?? a; if (p <= 0 || (p >= 1 && !f.hold)) return '';
+    const [mx, my, S] = pt(cam, f.on, f.x ?? 595, f.y ?? 1870), g = f.g || 1, d0 = f.dir || [-.55, -1], dl = Math.hypot(...d0), dir = [d0[0] / dl, d0[1] / dl];
+    const q = Math.min(p, 1), e = 1 - Math.pow(1 - q, 3), tr = (f.len ?? 1000) * g * S * e, cx = mx + dir[0] * tr, cy = my + dir[1] * tr, R = (35 + 290 * Math.pow(q, 1.2)) * g * S;   // sale rápido de la cara y crece fuera
+    const op = f.hold ? 1 : q < .8 ? 1 : 1 - (q - .8) / .2, sd = f.seed || 1, wob = f.t || 0, L = [];
+    for (let i = 0; i < 7; i++) { const an = i / 7 * 6.283 + sd + .2 * Math.sin(wob * 2 + i), rr = R * (.5 + .12 * Math.sin(i * 2.3 + sd)); L.push([cx + Math.cos(an) * R * .55, cy + Math.sin(an) * R * .42, rr]); }
+    L.push([cx, cy, R * .62]);
+    if (q < .45) for (let k = 1; k <= 3; k++) { const b = k / 4 * (1 - q / .45); L.push([cx - dir[0] * tr * b, cy - dir[1] * tr * b, R * (.42 - k * .08)]); }   // cola hasta la boca
+    const w = Math.max(3, 9 * S * Math.min(1.4, g));
+    const ink = L.map(([x, y, r]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r + w)}" fill="#1a1210"/>`).join(''), wh = L.map(([x, y, r]) => `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="#ffffff"/>`).join('');
+    const sh = `<ellipse cx="${n(cx + R * .1)}" cy="${n(cy + R * .4)}" rx="${n(R * .7)}" ry="${n(R * .18)}" fill="#e9f1f9"/>`, hi = '';   // sombra suave abajo, sin «lunares»
+    let ring = ''; if (f.ring > 0) { const RR = R * 1.35, LL = 2 * Math.PI * RR; ring = `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(RR)}" fill="none" stroke="#e8281e" stroke-width="22" stroke-linecap="round" stroke-dasharray="${n(LL * Math.min(1, f.ring))} ${n(LL)}" transform="rotate(-100,${n(cx)},${n(cy)})"/>`; }
+    return `<g opacity="${op.toFixed(2)}">${ink}${wh}${sh}${hi}</g>${ring}`; };
+  // COPO DE NIEVE grande que baja hasta la nariz (f.p 0→1) y se queda (f.p > 1)
+  F.copo = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = Math.min(1, f.p ?? a); if (p <= 0 || f.off) return '';
+    const x = 595 + 300 * (1 - p) + 60 * Math.sin(p * 9), y = 1050 + (1795 - 1050) * p, [X, Y, S] = pt(cam, f.on, x, y), r = 46 * S, rot = p * 200;
+    let l = ''; for (let i = 0; i < 6; i++) { const an = (i * 60 + rot) * Math.PI / 180, ex = X + Math.cos(an) * r, ey = Y + Math.sin(an) * r; l += `M${n(X)},${n(Y)} L${n(ex)},${n(ey)} M${n(X + Math.cos(an) * r * .6 + Math.cos(an + 1) * r * .25)},${n(Y + Math.sin(an) * r * .6 + Math.sin(an + 1) * r * .25)} L${n(X + Math.cos(an) * r * .6)},${n(Y + Math.sin(an) * r * .6)} L${n(X + Math.cos(an) * r * .6 + Math.cos(an - 1) * r * .25)},${n(Y + Math.sin(an) * r * .6 + Math.sin(an - 1) * r * .25)} `; }
+    return `<path d="${l}" stroke="#1a1210" stroke-width="${n(13 * S)}" stroke-linecap="round" fill="none"/><path d="${l}" stroke="#ffffff" stroke-width="${n(6 * S)}" stroke-linecap="round" fill="none"/>`; };
+  // NIEVE QUE SALTA de un punto del dibujo (f.x, f.y), f.p 0→1
+  F.estallido = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = f.p ?? a; if (p <= 0 || p >= 1) return ''; const [X, Y, S] = pt(cam, f.on, f.x ?? 595, f.y ?? 1300), sz = f.s || 1; let o = '';
+    for (let i = 0; i < 18; i++) { const an = -Math.PI / 2 + (i / 17 - .5) * (f.wide ?? 3.4), v = (220 + (i * 47 % 160)) * S * sz, px = X + Math.cos(an) * v * p, py = Y + Math.sin(an) * v * p + 600 * S * sz * p * p;
+      o += `<circle cx="${n(px)}" cy="${n(py)}" r="${n((16 + i % 4 * 9) * S * sz)}" fill="#ffffff" stroke="#7d8da0" stroke-width="${n(4 * S)}" opacity="${(1 - p * p).toFixed(2)}"/>`; }
+    return o; };
+  // PRISMÁTICOS (vista de un soldado de la granja): dos círculos, el resto negro
+  F.prismaticos = (cam, c, f) => { const r = f.r ?? 330, cy = 800, d = r * .62;
+    return `<defs><mask id="prM"><rect x="-10" y="-10" width="1100" height="1940" fill="#fff"/><circle cx="${n(540 - d)}" cy="${cy}" r="${n(r)}" fill="#000"/><circle cx="${n(540 + d)}" cy="${cy}" r="${n(r)}" fill="#000"/></mask>
+      <radialGradient id="prV"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs>
+      <circle cx="${n(540 - d)}" cy="${cy}" r="${n(r)}" fill="url(#prV)"/><circle cx="${n(540 + d)}" cy="${cy}" r="${n(r)}" fill="url(#prV)"/><rect x="-10" y="-10" width="1100" height="1940" fill="#08080a" mask="url(#prM)"/>`; };
   return F;
 })();

@@ -64,7 +64,7 @@ window.FX84 = (() => {
       if (kind === 'mejillas') { const [, , S] = pt(cam, c, 595, 1000); // carrillos hinchados con la nieve dentro (bultos del color de la piel con brillo y contorno)
         for (const sd of [-1, 1]) { const [x, y] = pt(cam, c, 595 + sd * 225, 640), rx = 105 * S * amt, ry = 95 * S * amt;
           ex += `<ellipse cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#f8e6c4" stroke="#1a1210" stroke-width="${(9 * S).toFixed(1)}"/><ellipse cx="${x - sd * rx * .2}" cy="${y - ry * .35}" rx="${(rx * .35).toFixed(1)}" ry="${(ry * .22).toFixed(1)}" fill="#ffffff" opacity=".7"/><ellipse cx="${x}" cy="${y + ry * .15}" rx="${(rx * .55).toFixed(1)}" ry="${(ry * .35).toFixed(1)}" fill="#ff9a88" opacity=".35"/>`; } }
-      if (kind === 'escalofrio') { const [x, y, S] = pt(cam, c, 595, 470); // rayitas de frío alrededor de la cabeza (cerebro congelado)
+      if (kind === 'escalofrio') { const [x, y, S] = pt(cam, c, 595, c.who === 'ene' && c.front ? 1680 : 470); // rayitas de frío alrededor de la cabeza (cerebro congelado)
         ex += [0, 1, 2, 3, 4, 5].map(i => { const a = -Math.PI + i * Math.PI / 5, r0 = 340 * S, r1 = 420 * S + 20 * S * Math.sin(i + amt * 30); return `<path d="M${x + Math.cos(a) * r0},${y + Math.sin(a) * r0 * .9} L${x + Math.cos(a) * r1},${y + Math.sin(a) * r1 * .9}" stroke="#4aa8e8" stroke-width="${12 * S}" stroke-linecap="round" opacity="${Math.min(1, amt).toFixed(2)}"/>`; }).join(''); }
       if (kind === 'colleja') { const [x, y, S] = pt(cam, c, 330, 470); // nieve del casco que salta con el golpe + marquitas de impacto
         const sp = .4 + 1.2 * (1 - amt), opc = Math.min(1, amt * 1.5); ex += `<g opacity="${opc.toFixed(2)}">`;

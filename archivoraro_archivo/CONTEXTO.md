@@ -396,3 +396,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Enemigo SIEMPRE de frente (F, G, H): sin cúpula ni botas, sin nieve encima, fusil a un lado de la cara; vaho desde la boca.
   - Giros rápidos (`chain`) en D, E, K, L en vez de vuelos lentos; zoom desde la granja en K y L (sin desenfoque y con near=1 para que no salgan rayas).
   - La mira muestra ya su vista al entrar.
+- **v10b (11-12):** el usuario: «del 28 al 44 fatal, no pasa nada, el vaho no se ve y sale por el pecho, el guion lo tapa». F/G/H REHECHOS con gags por frase, nube de vaho de dibujo (`FXX.bocanada`), copo, estallido, prismáticos; enemigo 12 cm más alto (`EB`) y encuadres con la cara por encima del subtítulo. Copia de la v10 en scratchpad/clip84v_main_v10.js.
