@@ -245,27 +245,85 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
   { const Tn = TT('A'), k = SRC.c.CLIP84.T / Tn; add('A_gancho', Tn, t => SRC.c.CLIP84.cam(t * k), t => SRC.c.CLIP84.scene(t * k)); }
   const Aend = SRC.c.CLIP84.cam(SRC.c.CLIP84.T);
 
+  const Cend = SRC.b.CLIP84.cam(SRC.b.CLIP84.T), BEND = { p: [3.3, GY + 1.69, -20.95], l: [3.22, GY + 1.59, -16.7], f: 31 };
   // ===== B · LA COLLEJA — «Su compañero le da una colleja: ¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
-  { const T = TT('B'), Bst = SRC.b.CLIP84.cam(0);
-    const DOS = { p: [3.55, GY + 1.72, -21.0], l: [3.55, GY + 1.55, -16.7], f: 42 }, HIT0 = wl('B', 'colleja');   // (v10) los DOS en plano antes del golpe (el termómetro tapaba al compañero)
-    const pc = chain([[path([C(Aend), DOS], HIT0 - .45, easeIO(.3, .4, .1)), HIT0 - .45], [path([DOS, { p: [3.5, GY + 1.72, -20.8], l: [3.5, GY + 1.58, -16.7], f: 38 }, C(Bst)], T - HIT0 + .45, easeIO(.3, .3, .3)), T - HIT0 + .45]]);
-    const HIT = wl('B', 'colleja') + .05, word = W(spread(0, 5.7, ['SU COMPAÑERO', 'LE DA', 'UNA COLLEJA', '¿HAY UN', 'FRANCOTIRADOR', 'AHÍ FUERA', 'CAZÁNDONOS…', '¿Y TÚ', 'MERENDANDO', 'NIEVE?']));
+  // (v11) el usuario: «del 8 al 16 es muy parado». Ahora pasa algo en cada frase y la cámara se mueve con la voz:
+  //  «francotirador ahí fuera»: el compañero, rojo, señala la colina (cámara se le acerca) · él, feliz, coge un puñado de nieve
+  //  «cazándonos»: le agarra del cuello y lo zarandea (golpe de cámara) · él sigue con su bola, encantado
+  //  «merendando»: el compañero señala la bola · «nieve?»: ¡ÑAM!, se la mete entera delante de él (zoom rápido a su cara)
+  { const T = TT('B'), DOS = { p: [3.55, GY + 1.72, -21.0], l: [3.55, GY + 1.55, -16.7], f: 42 }, HIT0 = wl('B', 'colleja');
+    const FR = wl('B', 'francotirador'), FU = wl('B', 'fuera'), CAZ = wl('B', 'cazándonos'), MER = wl('B', 'merendando'), NIE = wl('B', 'nieve');
+    const DOS2 = { p: [3.5, GY + 1.72, -20.8], l: [3.5, GY + 1.58, -16.7], f: 38 }, GRI = { p: [3.7, GY + 1.76, -21.3], l: [3.65, GY + 1.66, -16.7], f: 42 };
+    const ANCHO = { p: [3.55, GY + 1.76, -21.2], l: [3.55, GY + 1.58, -16.7], f: 40 }, ANCHO2 = { p: [3.5, GY + 1.74, -21.05], l: [3.5, GY + 1.58, -16.7], f: 38 };
+    const HELB = { p: [3.35, GY + 1.7, -20.95], l: [3.3, GY + 1.6, -16.7], f: 34 };
+    const t1 = HIT0 - .45, t2 = FR - .1, t3 = CAZ - .05, t4 = CAZ + .22, t5 = MER - .05, t6 = NIE - .05;
+    const pc = chain([[path([C(Aend), DOS], t1, easeIO(.3, .4, .1)), t1], [path([DOS, DOS2], t2 - t1, easeIO(.2, .3, .3)), t2 - t1],
+      [path([DOS2, GRI], t3 - t2, easeIO(.15, .3, .3)), t3 - t2], [path([GRI, ANCHO], t4 - t3, easeIO(.2, .3, .3)), t4 - t3],
+      [path([ANCHO, ANCHO2], t5 - t4, easeIO(.2, .3, .3)), t5 - t4], [path([ANCHO2, HELB], t6 - t5, easeIO(.2, .3, .3)), t6 - t5],
+      [path([HELB, BEND], T - t6, easeIO(.12, .4, .2)), T - t6]]);
+    const HIT = HIT0 + .05, word = () => '';
     add('B_colleja', T, t => { const c = pc(t), j = hand(t); const sh = t > HIT && t < HIT + .3 ? .03 * Math.exp(-(t - HIT) * 10) * Math.sin(t * 90) : 0;
-      return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH }; },
-      t => { const golpe = t > HIT && t < HIT + .45, grita = u(t, 1.9, 2.1) * (1 - u(t, 5.3, 5.7)), rojo = u(t, 2.0, 3.0) * (1 - u(t, 5.2, 5.9));
-        const comR = t < .55 ? { d: [120, 150] } : t < HIT - .12 ? { d: K(t, [[.55, [120, 150]], [HIT - .12, [160, -330]]]) } : t < HIT + .3 ? { to: ['h', 330, 560], front: 1 } : { d: K(t, [[HIT + .3, [160, -200]], [1.9, [120, 150]], [2.4, [-420, -200]], [5.4, [-420, -200]], [5.9, [120, 150]]]) };
-        const hel = hel0({ face: golpe ? 'k_sorpresa' : t < HIT ? 'k_chulo' : 'k_contento', look: t < HIT ? [0, 4] : [K(t, [[HIT, 0], [HIT + .5, 10], [3, 0]]), 2],
-          head: golpe ? [10, -6, 12] : [N(t, 1) * 2 + 3 * Math.abs(Math.sin(t * 9)) * (t > 1.8 ? 1 : 0), 0, 0], lean: golpe ? 8 : 0, talk: t > 1.8 ? .2 * Math.abs(Math.sin(t * 9)) : 0,
-          pose: { L: { d: [-140, 60] }, R: { d: K(t, [[0, [120, -180]], [HIT, [120, -180]], [HIT + .3, [140, 60]]]) } }, gun: t < HIT + .15 ? { ang: -6, ps: 1.2, hand: 'R' } : undefined });
-        const com = com0({ face: t < HIT + .4 ? 'k_rabia' : grita > .3 ? 'k_rabia' : 'k_chulo', talk: grita > .3 ? .8 + .2 * Math.sin(t * 14) : 0, lean: -6 * grita + (t > .55 && t < HIT + .3 ? -10 : 0),
-          look: [-16, 0], skin: mixC(PIEL, ROJA, rojo * .8), head: [N(t, 3) * 2 + grita * 4 * Math.sin(t * 13), 0, -6 * grita], pose: { L: { d: [-120, 120] }, R: comR } });
-        const fx = [{ k: 'colleja', id: 'h', a: golpe ? (t - HIT) / .45 : 0 }, { k: 'bocaNieve', id: 'h', a: .35, s: 1.6 }, { k: grita > .3 ? 'alientoG' : 'aliento', id: 'c', a: 1 }];
+      const zar = t > CAZ && t < CAZ + .6 ? .012 * Math.sin(t * 60) * (1 - (t - CAZ) / .6) : 0, nam = t > NIE && t < NIE + .2 ? .006 * Math.sin(t * 80) : 0;
+      return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh + zar + nam : 0)), l: c.l, fov: c.fov, thermo: TH }; },
+      t => { const golpe = t > HIT && t < HIT + .45, grita = u(t, 1.9, 2.1) * (1 - u(t, 5.5, 5.9)), rojo = u(t, 2.0, 3.0);
+        const zarandea = t > CAZ && t < CAZ + .6, zz = zarandea ? Math.sin((t - CAZ) * 32) * (1 - (t - CAZ) / .6) : 0;
+        const comR = t < .55 ? { d: [120, 150] } : t < HIT - .12 ? { d: K(t, [[.55, [120, 150]], [HIT - .12, [160, -330]]]) } : t < HIT + .3 ? { to: ['h', 330, 560], front: 1 }
+          : zarandea ? { to: ['h', 360 + 40 * zz, 960], front: 1 }
+          : t < CAZ ? { d: K(t, [[HIT + .3, [160, -200]], [FR - .25, [120, 150]]]) }   // con la izquierda señala la colina
+          : t < MER ? { d: K(t, [[CAZ + .6, [200, -500]], [CAZ + .9, [260, -420]], [MER - .1, [200, -500]]]) }                                 // brazos al cielo
+          : { d: K(t, [[MER, [200, -500]], [MER + .25, [-420, -200]], [NIE + .2, [-420, -200]], [NIE + .5, [160, -300]]]) };                     // señala la bola
+        const comL = zarandea ? { d: [-200, -500] } : t > CAZ + .6 && t < MER ? { d: K(t, [[CAZ + .6, [-200, -500]], [CAZ + .9, [-260, -420]], [MER - .1, [-200, -500]]]) } : { d: [-120, 120] };
+        const handR = K(t, [[0, [120, -180]], [HIT, [120, -180]], [HIT + .3, [140, 60]], [FR - .1, [140, 60]], [FR + .2, [40, 230]], [FR + .27, [40, 230]], [FR + .45, [-120, -90]], [FR + .65, [-200, -170]],
+          [NIE - .25, [-210, -190]], [NIE - .1, [-250, -270]], [NIE + .02, MOUTH_R], [NIE + .3, MOUTH_R], [T, [140, 60]]]);
+        const conNieve = t > FR + .25 && t < NIE + .02, abre = t > NIE - .28 && t < NIE + .02, chew = t > NIE + .1 ? Math.abs(Math.sin((t - NIE) * 11)) : 0;
+        const hface = golpe ? 'k_sorpresa' : t < HIT ? 'k_chulo' : abre ? 'k_sorpresa' : 'k_contento';
+        const hel = hel0({ face: hface, look: t < HIT ? [0, 4] : conNieve && !abre ? [4, 9] : [K(t, [[HIT, 0], [HIT + .5, 10], [3, 0]]), 2],
+          foot: [3.05 + .02 * zz, KN, -16.75],
+          head: golpe ? [10, -6, 12] : [N(t, 1) * 2 + 16 * zz + 4 * chew, abre ? -10 : -5 * chew, abre ? -8 : 0], lean: golpe ? 8 : t > NIE - .05 && t < NIE + .15 ? 6 : 0,
+          talk: abre ? .95 : chew * .25, squash: t > NIE && t < NIE + .15 ? .06 : 0,
+          pose: { L: { d: [-140, 60] }, R: { d: handR, front: t < NIE - .15 || t > NIE + .45 ? 1 : 0 } }, gun: t < HIT + .15 ? { ang: -6, ps: 1.2, hand: 'R' } : undefined });
+        const bota = t > FR && t < CAZ - .05 ? Math.abs(Math.sin((t - FR) * 11)) : 0;   // bota de rabia mientras grita
+        const com = com0({ foot: [4.05, KN + .07 * bota, -16.7], face: t < HIT + .4 ? 'k_rabia' : t > NIE + .05 ? 'k_sorpresa' : grita > .3 ? 'k_rabia' : 'k_chulo', talk: grita > .3 && !(t > NIE + .05) ? .8 + .2 * Math.sin(t * 14) : 0,
+          lean: -6 * grita + (t > .55 && t < HIT + .3 ? -10 : 0) + (zarandea ? -10 : 0) + (t > NIE + .05 ? 6 : 0),
+          look: [-16, 0], skin: mixC(PIEL, ROJA, rojo * .8), head: [N(t, 3) * 2 + grita * 4 * Math.sin(t * 13), 0, -6 * grita], pose: { L: comL, R: comR } });
+        const fx = [{ k: 'colleja', id: 'h', a: golpe ? (t - HIT) / .45 : 0 }, { k: 'puff', id: 'h', a: t > FR + .2 && t < FR + .8 ? (t - FR - .2) / .6 : 0 }, { k: 'manoNieve', id: 'h', a: conNieve ? 1 : 0, s: 1.8 },
+          { k: 'bocaNieve', id: 'h', a: t < FR ? .35 : t > NIE && t < NIE + .14 ? 1 - (t - NIE) / .2 : t > NIE ? .35 + .1 * chew : 0, s: 1.6 },
+          { k: 'migas', id: 'h', a: t > NIE && t < NIE + .8 ? (t - NIE) / .8 : 0 }, { k: grita > .3 ? 'alientoG' : 'aliento', id: 'c', a: 1 }];
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t) }; }); }
 
-  // ===== C · COMER NIEVE (aprobado, clip84b) — «Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.»
-  { const Tn = TT('C'), k = SRC.b.CLIP84.T / Tn;
-    add('C_comer', Tn, t => Object.assign(SRC.b.CLIP84.cam(t * k), { thermo: TH }), t => SRC.b.CLIP84.scene(t * k)); }
-  const Cend = SRC.b.CLIP84.cam(SRC.b.CLIP84.T);
+  // ===== C · NI CONTESTA — «Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.»
+  // (v11) antes era el clip84b casi quieto. Ahora: «ni contesta» el compañero le grita a la oreja y él mastica girando la cara ·
+  //  «traga»: tragón enorme, se pone azul y tiembla (golpe de zoom) · «otro puñado»: puñado GIGANTE, ¡ÑAM!, el compañero levanta los brazos ·
+  //  «vuelve a mirar la colina»: mira al frente, tan tranquilo; el compañero se tapa la cara con la mano. La cámara acaba donde arranca D.
+  { const T = TT('C'), CON = wl('C', 'contesta'), TRG = wl('C', 'traga'), COG = wl('C', 'coge'), PUN = wl('C', 'puñado'), VUE = wl('C', 'vuelve'), BITE = PUN + .35;
+    const OREJA = { p: [3.5, GY + 1.74, -20.9], l: [3.45, GY + 1.58, -16.7], f: 36 }, TRAGA = { p: [3.25, GY + 1.68, -20.95], l: [3.15, GY + 1.6, -16.7], f: 30 };
+    const PUNA = { p: [3.6, GY + 1.78, -21.4], l: [3.55, GY + 1.56, -16.7], f: 40 }, PUNA2 = { p: [3.5, GY + 1.75, -21.25], l: [3.45, GY + 1.57, -16.7], f: 38 };
+    const s1 = TRG - .1, s2 = TRG + .15, s3 = COG - .05, s4 = COG + .3, s5 = VUE;
+    const pc = chain([[path([BEND, OREJA], s1, easeIO(.2, .3, .3)), s1], [path([OREJA, TRAGA], s2 - s1, easeIO(.2, .3, .3)), s2 - s1], [path([TRAGA, Object.assign({}, TRAGA, { f: 29 })], s3 - s2), s3 - s2],
+      [path([TRAGA, PUNA], s4 - s3, easeIO(.2, .3, .3)), s4 - s3], [path([PUNA, PUNA2], s5 - s4, easeIO(.2, .3, .3)), s5 - s4], [path([PUNA2, C(Cend)], T - s5, easeIO(.2, .35, .2)), T - s5]]);
+    add('C_comer', T, t => { const c = pc(t), j = hand(t); const sh = (t > TRG + .1 && t < TRG + .3) || (t > BITE && t < BITE + .2) ? .006 * Math.sin(t * 80) : 0;
+      return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH }; },
+      t => { const chewA = t < TRG ? 1 : t > BITE + .1 && t < VUE + .6 ? 1 : 0, chew = chewA * Math.abs(Math.sin(t * 11));
+        const traga = u(t, TRG, TRG + .15) * (1 - u(t, TRG + .3, TRG + .5)), frio = u(t, TRG + .3, TRG + .45) * (1 - u(t, COG - .1, COG + .1));
+        const handR = K(t, [[0, [140, 60]], [COG, [140, 60]], [COG + .25, [40, 230]], [COG + .32, [40, 230]], [COG + .5, [-120, -90]], [PUN, [-240, -260]], [BITE - .05, [-250, -270]], [BITE + .05, MOUTH_R], [BITE + .3, MOUTH_R], [BITE + .65, [140, 60]]]);
+        const conNieve = t > COG + .3 && t < BITE + .05, abre = t > BITE - .25 && t < BITE + .02;
+        const hface = abre ? 'k_sorpresa' : frio > .3 ? 'k_ahogo' : t > VUE ? 'k_chulo' : t > COG && t < BITE ? 'k_chulo' : 'k_contento';
+        const look = K(t, [[0, [0, 2]], [CON - .1, [0, 2]], [CON + .1, [-16, -4]], [TRG, [-16, -4]], [TRG + .2, [0, -6]], [COG + .3, [4, 9]], [BITE, [2, 4]], [VUE, [2, 4]], [VUE + .25, [0, 6]]]);
+        const hel = hel0({ face: hface, look, foot: [3.05 + frio * .012 * Math.sin(t * 70), KN, -16.75], skin: mixC(PIEL, AZUL, frio * .85),
+          head: [N(t, 1) * 2 + 4 * chew + (t > CON && t < TRG ? -8 : 0), -6 * chew - 14 * traga + (abre ? -10 : 0) + (t > CON && t < TRG ? -6 : 0), -6 * traga + (abre ? -8 : 0)],
+          lean: K(t, [[COG, 0], [COG + .25, 10], [COG + .4, 4], [BITE - .1, -7], [BITE + .05, 5], [BITE + .3, 0]]), talk: abre ? .95 : chew * .25,
+          squash: (t > BITE && t < BITE + .15) || traga > .5 ? .06 : 0, blink: t > VUE + .6 && (t % 2.6) < .1 ? 1 : 0,
+          pose: { L: { d: [-140, 60] }, R: { d: handR, front: t < BITE - .13 || t > BITE + .4 ? 1 : 0 } } });
+        const grita = 1 - u(t, CON + .4, CON + .7), brazos = u(t, COG + .1, COG + .3) * (1 - u(t, VUE - .1, VUE + .1)), tapa = t > VUE + .1 && t < T - .35;
+        const com = com0({ face: tapa ? 'k_ahogo' : brazos > .5 ? 'k_rabia' : grita > .3 ? 'k_rabia' : 'k_sorpresa', talk: grita > .3 ? .85 + .15 * Math.sin(t * 14) : brazos > .5 ? .6 * Math.abs(Math.sin(t * 8)) : 0,
+          look: [-16, 0], skin: mixC(PIEL, ROJA, .8 * (1 - u(t, VUE, VUE + .8))), lean: -12 * grita + 4 * (1 - grita) * (1 - brazos) + (tapa ? 4 : 0),
+          head: [N(t, 3) * 2 + grita * 4 * Math.sin(t * 13) + (tapa ? 9 * Math.sin(t * 9) : 0), tapa ? 8 : 0, -6 * grita],
+          pose: brazos > .02 ? { L: { d: K(t, [[COG + .1, [-120, 120]], [COG + .3, [-200, -500]], [VUE - .3, [-260, -440]]]) }, R: { d: K(t, [[COG + .1, [120, 150]], [COG + .3, [200, -500]], [VUE - .3, [260, -440]]]) } }
+            : { L: { d: [-120, 120] }, R: { d: [120, 150] } } });
+        const fx = [{ k: 'bocaNieve', id: 'h', a: t < TRG + .1 ? .35 + .1 * chew : t > BITE && t < BITE + .14 ? 1 - (t - BITE) / .2 : t > BITE ? .35 + .1 * chew : 0, s: 1.6 },
+          { k: 'puff', id: 'h', a: t > COG + .25 && t < COG + .85 ? (t - COG - .25) / .6 : 0 }, { k: 'manoNieve', id: 'h', a: conNieve ? 1 : 0, s: 2.6 },
+          { k: 'migas', id: 'h', a: t > BITE && t < BITE + .8 ? (t - BITE) / .8 : 0 }, { k: 'escalofrio', id: 'h', a: frio }, { k: grita > .3 ? 'alientoG' : 'aliento', id: 'c', a: 1 }];
+        return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: '' }; }); }
 
   // ===== D · MIRANDO UNA SOLA ROCA — «Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.»
   // v2 (acción constante): el compañero le pasa la mano por delante de los ojos (ni parpadea) → reloj a toda velocidad, la nieve le cubre el casco,
@@ -292,7 +350,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
           { k: 'carambano', id: 'h', a: .8 * cl(q * 1.2) }];
         if (ff && fi % 6 === 1) fx.push({ k: 'migas', id: 'c', a: .5 });
         const rel = u(t, TL0 - .1, TL0 + .1) * (1 - u(t, TL1, TL1 + .15));
-        const over = [{ k: 'bola', onId: 'h', fromId: 'c', fx: 1300, fy: 760, a: cl((t - TH0) / (HIT - TH0)), hit: cl((t - HIT) / .5) }]; if (rel > 0) over.push({ k: 'reloj', a: rel, t: (t - TL0) * 6 });
+        const over = [{ k: 'bola', onId: 'h', fromId: 'c', fx: 1300, fy: 760, a: cl((t - TH0) / (HIT - TH0)), hit: cl((t - HIT) / .5) }];
         const eD = ENE({ front: true, haze: .35, look: [0, 4], face: 'k_picaro', breath: .5 + .5 * Math.sin(t * 2) });
         return { chars: () => [hel, com, ...(t > MIR - .4 ? [eD] : [])].map(c => JSON.parse(JSON.stringify(c))), fx: t > MIR - .4 ? [...fx, { k: 'aliento', id: 'e', a: .5 }] : fx, over, word: word(t), snow: 1 + 2.5 * (q > 0 && q < 1 ? 1 : 0) }; }); }
 
@@ -364,8 +422,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const inh = t > IN0 + .1 && t < EX0, sopla = t > EX0 && t < EX0 + .9 || t > B2 && t < B2 + .6;
         const e = EB({ front: true, face: inh ? 'k_contento' : sopla ? 'k_esfuerzo' : t > ERR - .2 ? 'k_sonrisa' : 'k_contento', blink: inh ? 1 : 0, look: [-6, -8], talk: sopla ? .9 : 0,
           head: inh ? [0, 0, -22 * u(t, IN0 + .1, EX0)] : sopla ? [2 * Math.sin(t * 30), 0, 10] : [N(t, 3) * 2, 0, 0], breath: inh ? 1 : .2 });
-        const over = [Object.assign(b1(t), { ring: u(t, ERR - 1.1, ERR - .45) }), b2(t)];
-        if (t > ERR - .2) over.push({ k: 'sello', xy: [0, 0], c: 0, s: u(t, ERR - .15, ERR + .12), sxy: [560, 420] });
+        const over = [b1(t), b2(t)];   // (v11) sin círculo rojo ni sello: el usuario no quiere círculos, X ni ticks
         const r = 120 + 1580 * sm((t - IN0) / .35);
         return { chars: () => [JSON.parse(JSON.stringify(e))], fx: [], over, top: r < 1690 ? [{ k: 'mira', r }] : [], word: word(t) }; }); }
 
@@ -405,7 +462,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const com = com0({ face: aguanta > .1 ? 'k_ahogo' : explota ? 'k_sorpresa' : t > ALI ? 'k_contento' : 'k_chulo', look: t > SAL ? [-16, 0] : [-6, 2], skin: mixC(PIEL, ROJA, aguanta * .9), lean: explota ? -8 : 0,
           head: [N(t, 3) * 2 + aguanta * 3 * Math.sin(t * 40), 0, 0], pose: { L: { d: [-120, 120] }, R: { d: t > ALI && t < SAL ? [-200, -300] : [120, 150], front: 1 } } });
         const fx = [{ k: t > ALI - .1 && t < SAL + .4 ? 'alientoG' : 'aliento', id: 'c', a: aguanta > .3 ? 0 : 1 }, { k: 'migas', id: 'h', a: t > BITE ? cl((t - BITE) / .6) : 0 }, { k: 'bocaNieve', id: 'h', a: t > BITE ? .45 : 0, s: 1.6 },
-          { k: 'icono', id: 'c', ok: 0, a: u(t, ALI + .3, ALI + .55) }, { k: 'copos', id: 'h', a: sopla ? 1 : 0, t }, { k: 'icono', id: 'h', ok: 1, a: u(t, SAL + .1, SAL + .35) }];
+          { k: 'copos', id: 'h', a: sopla ? 1 : 0, t }];
         if (explota) fx.push({ k: 'alientoG', id: 'c', a: 1 }, { k: 'migas', id: 'c', a: cl((t - NO - .8) / .5) });
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t), fade: 1 - u(t, 0, .7) }; }); }
 
@@ -426,8 +483,8 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const com = com0({ face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = ENE({ front: true, look: [0, 4], face: 'k_sonrisa', breath: .5 + .5 * Math.sin(t * 3) });
         const enGranja = t < 2.8, rel = u(t, .6, .85) * (1 - u(t, E2 + .5, E2 + .7));
         return { chars: () => (enGranja ? [hel, com] : [e]).map(c => JSON.parse(JSON.stringify(c))),
-          fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 - duerme }, { k: 'zzz', id: 'c', a: duerme, t }, { k: 'carambano', id: 'h', a: u(t, .2, E2 + .4) }, { k: 'nieveCabeza', id: 'h', a: .25 + .6 * u(t, .3, E2 + .4) }] : [{ k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }],
-          over: enGranja && rel > 0 ? [{ k: 'reloj', a: rel, t }] : [], word: word(t) }; }); }
+          fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 - duerme }, { k: 'carambano', id: 'h', a: u(t, .2, E2 + .4) }, { k: 'nieveCabeza', id: 'h', a: .25 + .6 * u(t, .3, E2 + .4) }] : [{ k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }],
+          over: [], word: word(t) }; }); }
 
   // ===== CORTE 2 → L · FINAL — «Su compañero le quita el fusil, se mete un puñado de nieve en la boca… y dispara.» + la cámara sigue la bala hasta la roca
   { const T = 7.5, FIRE = 5.0, word = () => '';
