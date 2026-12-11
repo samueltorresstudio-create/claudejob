@@ -384,3 +384,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - una roca pequeña nevada DELANTE de él con el fusil apoyado encima, y otra a su derecha (Blender, `boulder`);
     - capa delantera por profundidad: rocas y suelo cercano le tapan el cuerpo;
     - sombra radial suave bajo el dibujo de frente.
+- **v9 ENTREGADA (11-12):** `video/84_el_heladero{,_VER,_SUBIR}.mp4`.
+  - Comprobador: 0 errores. Avisos: la mira en 33,9 s y el fundido en 51,3 s, los dos buscados.
+  - Arreglo: en L, tras el disparo, sin compañeros (su nieve dibujada flotaba en el cielo al volar la cámara).
+  - Siguiente paso: esperar lo que diga el usuario; después, portada y descripciones.

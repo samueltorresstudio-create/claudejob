@@ -423,7 +423,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const e = ENE({ front: true, look: golpe < 0 ? [-10, 4] : [0, 0], face: golpe < 0 ? 'k_sonrisa' : golpe < .35 ? 'k_saltones' : 'k_pasmado', blink: golpe > .45 ? 1 : 0,
           head: golpe > 0 ? [18 * Math.exp(-golpe * 6) * Math.sin(golpe * 40), -30 * Math.exp(-golpe * 5), 14 * Math.exp(-golpe * 4)] : [0, 0, 0], breath: golpe < 0 ? .5 + .5 * Math.sin(t * 3) : 0 });
         const fxE = enRoca ? [{ k: 'alientoG', id: 'e', a: golpe < 0 ? 1 : 0 }, { k: 'impacto', id: 'e', x: 900, y: 1100, a: golpe < 0 ? 0 : cl(golpe / .7) }, { k: 'estrellas', id: 'e', y: 1150, a: golpe > .4 ? u(t, HITL + .4, HITL + .6) : 0, t }] : fx;
-        return { chars: () => (enRoca ? [e] : [hel, com]).map(c => JSON.parse(JSON.stringify(c))), fx: fxE, word: word(t) }; }, { cut: true }); }
+        return { chars: () => (enRoca ? [e] : t > FIRE + .15 ? [] : [hel, com]).map(c => JSON.parse(JSON.stringify(c))), fx: fxE, word: word(t) }; }, { cut: true }); }   // (v9) tras el disparo la cámara vuela: sin compañeros (su nieve dibujada se quedaba flotando en el cielo)
 
   // ---------- montaje ----------
   let acc = 0; SEG.forEach(s => { s.t0 = acc; acc += s.T; });
