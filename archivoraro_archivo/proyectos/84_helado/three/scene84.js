@@ -138,7 +138,7 @@ const ARROW_K=1.15,ARROW_TARGET=[6.4,3.45,-74.6];   // (11-12 v3) enemigo 28 m m
 const ARROW_BASE=[ARROW_TARGET[0]-ATIP.tip[0]*ARROW_K,0,ARROW_TARGET[2]];ARROW.scale.setScalar(ARROW_K);
 function arrow(o,t){ARROW.visible=!!o;arrowL.intensity=0;SNOWB.forEach(q=>q.sp.material.opacity=0);if(!o)return;const yG=2.08,yF=ARROW_TARGET[1]-ATIP.tip[1]*ARROW_K;const d=Math.min(1,Math.max(0,o.drop??1));
  const bounce=x=>{const n=7.5625,k=2.75;if(x<1/k)return n*x*x;if(x<2/k)return n*(x-=1.5/k)*x+.75;if(x<2.5/k)return n*(x-=2.25/k)*x+.9375;return n*(x-=2.625/k)*x+.984375;};
- ARROW.position.set(ARROW_BASE[0],yF+(1-bounce(d))*22,ARROW_BASE[2]);ARROW.rotation.set(0,-.06,(o.wob||0)*.1*Math.sin(t*18)*Math.exp(-(o.wobT||0)*2));
+ ARROW.position.set(ARROW_BASE[0],yF+(1-bounce(d))*(d<.364?22:5),ARROW_BASE[2]);   // (v10) el rebote más bajo: con el zoom se salía de la imagen y parpadeabaARROW.rotation.set(0,-.06,(o.wob||0)*.1*Math.sin(t*18)*Math.exp(-(o.wobT||0)*2));
  const gl=(yG-.4-yF)/ARROW_K;POLES.forEach(p=>{const top=.6,len=top-gl;p.scale.y=len;p.position.y=gl+len/2;});
  const ph=Math.floor(t*12);BULBS.forEach(B=>{const on=o.lights!==false&&((B.i+ph)%4!==0);B.b.material=on?B.onM:B.offM;B.gl.visible=on;});arrowL.intensity=o.lights===false?0:6;
  const bu=o.burst||0;SNOWB.forEach(q=>{if(bu<=0||bu>=1)return;const r=q.v*bu*1.8;q.sp.position.set(ARROW_BASE[0]-.3+Math.cos(q.a)*r,yG+q.up*bu*(1-bu)*2.4,ARROW_BASE[2]+Math.sin(q.a)*r*.6+.4);const sz=.35+bu*1.1;q.sp.scale.set(sz,sz,1);q.sp.material.opacity=.95*(1-bu);});}
