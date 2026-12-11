@@ -47,11 +47,11 @@ window.FX84 = (() => {
       const m = h.e.parentNode.getCTM(), handSvg = `<g transform="matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})">${h.html}</g>`;
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
     for (const f of B.fx || []) { const [kind, id, amt] = typeof f === 'string' ? [...f.split(':'), 1] : [f.k, f.id, f.a ?? 1], c = by(id); if (!c || amt <= 0) continue;
-      if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt})">${ACT.PROP.nieve(1)}</g>`; }
+      if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }
       if (kind === 'manoNieve') { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }).sort((p, q) => p[0] - q[0]);
-        const [x, y] = H[c.flip ? 0 : H.length - 1], [, , S] = pt(cam, c, 595, 1000); ex += `<g transform="translate(${x},${y - 10 * S}) scale(${S * .75 * amt})">${ACT.PROP.nieve(1)}</g>`; }   // puñado de nieve en la mano derecha
+        const [x, y] = H[c.flip ? 0 : H.length - 1], [, , S] = pt(cam, c, 595, 1000); ex += `<g transform="translate(${x},${y - 10 * S}) scale(${S * .75 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }   // puñado de nieve en la mano derecha
       // ---- comer nieve v2 (11-12, el usuario: «mejora muchísimo la animación de comer nieve») ----
-      if (kind === 'migas') { const [x, y, S] = pt(cam, c, 605, 690), g = S * 2.4, ph = amt; // migas que saltan de la boca al morder y caen con gravedad
+      if (kind === 'migas') { const [x, y, S] = pt(cam, c, 605, 690), g = S * 3.8, ph = amt; // migas que saltan de la boca al morder y caen con gravedad
         for (let i = 0; i < 22; i++) { const a = -Math.PI / 2 + (i / 21 - .5) * 2.6 + Math.sin(i * 3.1) * .2, v = (120 + (i * 53 % 110)) * g, tt = ph * (.8 + (i % 5) * .08);
           const px = x + Math.cos(a) * v * tt, py = y + Math.sin(a) * v * tt + 520 * g * tt * tt, r = (5 + (i * 7 % 6)) * g * (1 - ph * .5), o = Math.max(0, 1 - ph * 1.1);
           ex += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="#ffffff" stroke="#8a9aac" stroke-width="${(1.5 * g).toFixed(1)}" opacity="${o.toFixed(2)}"/>`; } }
@@ -60,7 +60,7 @@ window.FX84 = (() => {
         for (let i = 0; i < 16; i++) { const a = -Math.PI / 2 + (i / 15 - .5) * 2.4, v = (60 + (i * 41 % 80)) * g, px = hx + Math.cos(a) * v * ph, py = y - 10 * g + Math.sin(a) * v * ph + 300 * g * ph * ph, o = Math.max(0, 1 - ph);
           ex += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${((6 + i % 4 * 4) * g).toFixed(1)}" fill="#ffffff" opacity="${(o * .95).toFixed(2)}"/>`; } }
       if (kind === 'mejillas') { const [, , S] = pt(cam, c, 595, 1000); // carrillos hinchados con la nieve dentro (bultos del color de la piel con brillo y contorno)
-        for (const sd of [-1, 1]) { const [x, y] = pt(cam, c, 595 + sd * 165, 650), rx = 95 * S * amt, ry = 80 * S * amt;
+        for (const sd of [-1, 1]) { const [x, y] = pt(cam, c, 595 + sd * 225, 640), rx = 105 * S * amt, ry = 95 * S * amt;
           ex += `<ellipse cx="${x}" cy="${y}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" fill="#f8e6c4" stroke="#1a1210" stroke-width="${(9 * S).toFixed(1)}"/><ellipse cx="${x - sd * rx * .2}" cy="${y - ry * .35}" rx="${(rx * .35).toFixed(1)}" ry="${(ry * .22).toFixed(1)}" fill="#ffffff" opacity=".7"/><ellipse cx="${x}" cy="${y + ry * .15}" rx="${(rx * .55).toFixed(1)}" ry="${(ry * .35).toFixed(1)}" fill="#ff9a88" opacity=".35"/>`; } }
       if (kind === 'escalofrio') { const [x, y, S] = pt(cam, c, 595, 470); // rayitas de frío alrededor de la cabeza (cerebro congelado)
         ex += [0, 1, 2, 3, 4, 5].map(i => { const a = -Math.PI + i * Math.PI / 5, r0 = 340 * S, r1 = 420 * S + 20 * S * Math.sin(i + amt * 30); return `<path d="M${x + Math.cos(a) * r0},${y + Math.sin(a) * r0 * .9} L${x + Math.cos(a) * r1},${y + Math.sin(a) * r1 * .9}" stroke="#4aa8e8" stroke-width="${12 * S}" stroke-linecap="round" opacity="${Math.min(1, amt).toFixed(2)}"/>`; }).join(''); }
