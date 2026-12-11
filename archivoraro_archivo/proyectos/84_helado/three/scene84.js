@@ -78,6 +78,7 @@ function snowfall(t,on){flakes.visible=on!==false;const c=cam.position;for(let i
 const puffT=tex(128,128,(g,w,h)=>{for(let i=0;i<26;i++){const x=40+rnd()*48,y=40+rnd()*48,r=14+rnd()*26;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);}});
 const EMIT=[];function emitter(p,o){const N=o.n||16,parts=[];for(let k=0;k<N;k++){const m=new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:o.col||0xffffff,opacity:0});const sp=new THREE.Sprite(m);scene.add(sp);parts.push({sp,k,ph:rnd()*6,rot:rnd()*6});}EMIT.push({p,o,parts});}
 (PUNTOS.chimeneas||[]).forEach(c=>emitter(c,{n:14,rise:7,size:[.5,3.2],life:6,wind:[1.4,0,.3],col:0xe6e8ee,op:.85}));
+(PUNTOS.chimeneaBosque||[]).forEach(c=>emitter(c,{n:40,rise:16,size:[.9,7],life:7,wind:[.7,0,.35],col:0xc2c7d0,op:1}));   // cabaña del bosque del cazador: columna alta que asoma por encima de los abetos
 if(PUNTOS.cazo)emitter(PUNTOS.cazo,{n:10,rise:.9,size:[.05,.45],life:2.2,wind:[.15,0,.05],col:0xffffff,op:.6});
 function smokes(t){EMIT.forEach(E=>{const o=E.o,N=E.parts.length;E.parts.forEach(q=>{const u=((q.k/N)+t/o.life)%1,sz=o.size[0]+(o.size[1]-o.size[0])*Math.pow(u,.7);
  q.sp.position.set(E.p[0]+o.wind[0]*u*o.rise*.4+Math.sin(q.ph+u*4)*.08*sz,E.p[1]+u*o.rise,E.p[2]+o.wind[2]*u*o.rise*.4);q.sp.scale.set(sz,sz,1);q.sp.material.rotation=q.rot+u*1.5;

@@ -546,6 +546,48 @@ sv.box((sx, .18, sz - .2), (.14, .1, .02), M['fire'])
 sv.cyl((sx - .06, .54, sz - .04), (sx - .06, .7, sz - .04), .11, M['kettle'], seg=14, r1=.09); sv.cyl((sx - .06, .7, sz - .04), (sx - .06, .73, sz - .04), .05, M['kettle'], seg=10)
 sv.cyl((sx + .03, .6, sz - .04), (sx + .17, .72, sz - .04), .022, M['kettle'], seg=6)
 sv.finish()
-import json; json.dump({'granjaY': round(GY, 3), 'chimeneas': CHIM, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
+# ---------------- (84, 11-12) BOSQUE DEL CAZADOR: comparación de la chimenea (idea del usuario) ----------------
+# Un bosque espeso de abetos tapa una CABAÑA de troncos; desde fuera solo se ve el humo de su chimenea por encima de las copas.
+# El francotirador enemigo, en el borde del bosque (≈ -60.5, -19.5), señala el humo; la cámara vuela por encima de los árboles hasta la cabaña.
+random.seed(845)
+CBX, CBZ = -66.0, -36.0; CBY = hgt(CBX, CBZ, False) - .1
+lv = OB('bosque_abetos', 0, smooth=True); tk = OB('bosque_troncos', .02); cb = OB('cabana', .03); cbs = OB('cabana_nieve', 0, smooth=True)
+n = 0
+while n < 150:
+    x = random.uniform(-82, -50); z = random.uniform(-52, -23)
+    d = math.hypot(x - CBX, z - CBZ)
+    if d < 6.2 or (math.hypot(x + 60.5, z + 19.5) < 4): continue
+    pine_tree(x, z, random.uniform(1.25, 1.9)); n += 1
+for k in range(16):                                            # fila muy espesa delante (lo que ve el cazador): tapa la cabaña
+    x = -72 + k * 1.05 + random.uniform(-.3, .3); z = -24.5 + random.uniform(-1.2, 1.2); pine_tree(x, z, random.uniform(1.4, 1.9))
+lv.finish(); tk.finish()
+# cabaña de troncos: paredes de troncos horizontales, tejado a dos aguas con nieve, chimenea de piedra, ventanas con luz, puerta, leña
+W_, D_, H_ = 4.2, 3.4, 2.3
+for k in range(9):
+    y = CBY + .13 + k * .26
+    for sgn in (-1, 1):
+        cb.cyl((CBX - W_ / 2 - .15, y, CBZ + sgn * D_ / 2), (CBX + W_ / 2 + .15, y, CBZ + sgn * D_ / 2), .14, M['post'], seg=8)
+        cb.cyl((CBX + sgn * W_ / 2, y + .13, CBZ - D_ / 2 - .15), (CBX + sgn * W_ / 2, y + .13, CBZ + D_ / 2 + .15), .14, M['post'], seg=8)
+cb.box((CBX, CBY + H_ / 2, CBZ), (W_ - .1, H_, D_ - .1), M['plank'])
+vs = cb.prism([(-D_ / 2 - .5, 0), (D_ / 2 + .5, 0), (0, 1.6)], -W_ / 2 - .45, W_ / 2 + .45, M['roof'])
+bmesh.ops.transform(cb.bm, matrix=Matrix.Translation(Vector((CBX, CBY + H_ + .05, CBZ))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
+vs = cbs.prism([(-D_ / 2 - .58, -.02), (D_ / 2 + .58, -.02), (0, 1.75)], -W_ / 2 - .5, W_ / 2 + .5, M['snowcap'])
+bmesh.ops.transform(cbs.bm, matrix=Matrix.Translation(Vector((CBX, CBY + H_ + .14, CBZ))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
+chx, chz = CBX + 1.2, CBZ + .4
+for k in range(14): cb.box((chx, CBY + .25 + k * .33, chz), (.75 - (k % 2) * .04, .3, .75 - ((k + 1) % 2) * .04), M['stone2' if k % 2 else 'stone3'])
+CHIMB = [(round(chx, 2), round(CBY + .25 + 14 * .33, 2), round(chz, 2))]
+cbs.ico((chx, CBY + .25 + 14 * .33 - .1, chz), 1, M['snowcap'], sc=(.45, .08, .45), sub=2)
+for (sx, sz, ry) in [(-1, 0, 0), (1, 0, 0)]:
+    for lx in (-1.0, 1.0):
+        cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .16)), (.75, .65, .05), M['ventana'])
+        cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .2)), (.08, .7, .05), M['post']); cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .2)), (.8, .08, .05), M['post'])
+        cbs.box((CBX + lx, CBY + 1.62, CBZ + sx * (D_ / 2 + .24)), (.85, .06, .14), M['snowcap'])
+cb.box((CBX, CBY + .65, CBZ + D_ / 2 + .17), (.8, 1.3, .06), M['crate'])
+for k in range(12):                                            # leña apilada junto a la puerta
+    r_, c_ = divmod(k, 4); cb.cyl((CBX + 1.6 + c_ * .2, CBY + .12 + r_ * .2, CBZ + D_ / 2 + .5), (CBX + 1.6 + c_ * .2, CBY + .12 + r_ * .2, CBZ + D_ / 2 + 1.2), .1, M['post'], seg=7)
+cbs.box((CBX + 1.9, CBY + .7, CBZ + D_ / 2 + .85), (.9, .08, .8), M['snowcap'])
+cb.box((CBX - 2.6, CBY + .4, CBZ + 2.4), (.5, .8, .5), M['plank'], ry=.3); cb.cyl((CBX - 2.6, CBY + .82, CBZ + 2.4), (CBX - 2.45, CBY + 1.25, CBZ + 2.2), .025, M['post'], seg=5)   # tocón con hacha
+cb.finish(); cbs.finish()
+import json; json.dump({'granjaY': round(GY, 3), 'chimeneas': CHIM, 'chimeneaBosque': CHIMB, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera84.glb'), export_format='GLB', export_apply=True)
 print('OK')
