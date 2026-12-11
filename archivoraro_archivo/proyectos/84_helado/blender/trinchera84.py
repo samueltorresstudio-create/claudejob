@@ -249,6 +249,9 @@ boulder(rk, rc, (4.85, y0 + .42, -74.3), 1, (1.55, 1.12, 1.25), 1.3, .3)
 boulder(rk, rc, (3.75, y0 + .22, -73.55), 1, (.82, .62, .72), 4.1, -.5)
 boulder(rk, rc, (5.9, y0 + .12, -75.25), 1, (.62, .42, .55), 2.2, .9)
 boulder(rk, rc, (3.2, y0 + .05, -72.8), 1, (.32, .22, .28), 5.5, .2)
+# (11-12 v9) ROCA PEQUEÑA DELANTE del francotirador (pies en 6.6, -73.6; mira a +z): le tapa el cuerpo tumbado y apoya el fusil encima
+gE = hgt(6.6, -73.05); boulder(rk, rc, (6.62, gE - .02, -73.02), 1, (.5, .21, .3), 3.3, .15)
+boulder(rk, rc, (7.25, hgt(7.25, -73.35) - .02, -73.35), 1, (.3, .17, .26), 6.1, -.4)
 rk.finish(); rc.finish()
 # (11-12 v8) sin nido de sacos (al usuario le pareció feo): el francotirador enemigo es ahora un MODELO 3D en scene84 (SNIPER)
 for i, (x, z, h) in enumerate([(-14, -30, 3.5), (22, -38, 4), (-30, -55, 5), (32, -60, 5.5), (-36, -20, 3), (18, 14, 3.2)]):

@@ -377,3 +377,10 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - cabeza girada hacia la cámara (±0,85 rad).
   - clip84.js saca el personaje `ene` de `CLIP84.scene(t)` y lo manda a SHOT (`ene`); el enemigo 2D ya no se dibuja (`__ENE3D`).
   - Quitados: el nido de sacos y la capa delantera. Se quedan las rocas nuevas.
+- **v9 (11-12, en render):**
+  - El usuario rechazó el muñeco 3D («¿por qué has cambiado el estilo de dibujo? no, no y no»): queja apuntada. Se volvió al dibujo 2D de la v5 (scene84, comp84, clip84 y fx84 = commit d1108b6).
+  - El usuario eligió: «como la v5, pero que no parezca un PNG, que esté dentro del vídeo» + **las rocas nuevas**.
+  - Hecho:
+    - una roca pequeña nevada DELANTE de él con el fusil apoyado encima, y otra a su derecha (Blender, `boulder`);
+    - capa delantera por profundidad: rocas y suelo cercano le tapan el cuerpo;
+    - sombra radial suave bajo el dibujo de frente.

@@ -251,77 +251,6 @@ function fitMonton(){const P=[];const v=new THREE.Vector3();scene.traverse(o=>{i
  g.computeVertexNormals();MONTON.position.set(6.6,0,-73.6);const m=new THREE.Mesh(g);MONTON.add(m);MONTON.updateMatrixWorld(true);
  // MISMO material y color que el suelo (11-12 v7, el usuario: «esa línea blanca de nieve»): textura, escala y colores por vértice del terreno
  boxUV(g,.2);terrainColors(m);m.material=MONTON.userData.mat=new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96});m.castShadow=false;m.receiveShadow=true;}
-// ================= (11-12 v8) FRANCOTIRADOR ENEMIGO EN 3D =================
-// El usuario: «súper feo, se traspasa, superpuesto» → ya NO es un dibujo plano tumbado: es un muñeco 3D con la misma luz, sombras y niebla que la
-// escena, al estilo del reparto: capucha blanca redonda con contorno negro, la CARA del reparto (textura que manda comp84 en cada fotograma:
-// parpadeo, miradas, gestos), brazos finos oscuros con manos redondas, chaqueta blanca con correaje marrón, botas del vídeo del tanque
-// (polaina crema + zapato oscuro) y fusil con mira y bípode. Tumbado en (6.6, suelo, -73.6) mirando hacia +z (hacia la granja).
-const sInk=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{k:{value:.0065},col:{value:new THREE.Color('#1a1210')}},
- vertexShader:'uniform float k;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);mv.xyz+=n*(-mv.z)*k/projectionMatrix[1][1];gl_Position=projectionMatrix*mv;}',
- fragmentShader:'uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}'});
-function sAddInk(m){let g=m.geometry.clone();['uv'].forEach(a=>g.deleteAttribute(a));g.deleteAttribute('normal');g=mergeVertices(g,1e-4);g.computeVertexNormals();const h=new THREE.Mesh(g,sInk);h.castShadow=false;m.add(h);return m;}
-const SN=new THREE.Group();SN.name='sniper3d';scene.add(SN);SN.visible=false;
-const snM={white:new THREE.MeshStandardMaterial({color:0xf3f6f9,roughness:.85}),white2:new THREE.MeshStandardMaterial({color:0xdde5ec,roughness:.9}),
- dark:new THREE.MeshStandardMaterial({color:0x261717,roughness:.7}),leather:new THREE.MeshStandardMaterial({color:0x8a5a2c,roughness:.7}),
- brass:new THREE.MeshStandardMaterial({color:0xd8b040,roughness:.35,metalness:.6}),gaiter:new THREE.MeshStandardMaterial({color:0xe6d9ac,roughness:.8}),
- shoe:new THREE.MeshStandardMaterial({color:0x2a2a24,roughness:.6}),wood:new THREE.MeshStandardMaterial({color:0x9a6030,roughness:.6}),
- metal:new THREE.MeshStandardMaterial({color:0x3a3e44,roughness:.35,metalness:.7}),lens:new THREE.MeshStandardMaterial({color:0x6c8aa8,roughness:.1,metalness:.3,emissive:0x203048}),
- snow:new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95})};
-const SM=(geo,mat,ink=true)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;if(ink)sAddInk(m);return m;};
-const tube=(a,b,r,mat,ink=true,r1)=>{a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const d=b.clone().sub(a),L=d.length();const m=SM(new THREE.CylinderGeometry(r1??r,r,L,16,1),mat,ink);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;};
-const capsule=(a,b,r,mat,ink=true)=>{a=new THREE.Vector3(...a);b=new THREE.Vector3(...b);const d=b.clone().sub(a),L=d.length();const m=SM(new THREE.CapsuleGeometry(r,L,8,20),mat,ink);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;};
-const SNB=new THREE.Group();SN.add(SNB);            // cuerpo (respira)
-// chaqueta tumbada (cápsula a lo largo de z), correaje y cartucheras
-SNB.add(capsule([0,.2,-.25],[0,.2,-.95],.23,snM.white));
-{const belt=SM(new THREE.TorusGeometry(.232,.028,8,40),snM.leather,false);belt.position.set(0,.2,-.78);SNB.add(belt);
- for(const x of [-.12,.12]){const p=SM(new THREE.BoxGeometry(.09,.07,.08),snM.leather);p.position.set(x,.08+.0,-.7);p.rotation.x=.2;SNB.add(p);}
- const buck=SM(new THREE.BoxGeometry(.06,.05,.02),snM.brass,false);buck.position.set(0,.2+.232,-.78);buck.rotation.x=-Math.PI/2;SNB.add(buck);
- const strap=tube([.16,.38,-.3],[-.12,.4,-.78],.018,snM.leather,false);SNB.add(strap);}
-// nieve por encima de la espalda (blanco sobre blanco)
-for(const [x,z,s] of [[-.05,-.55,.16],[.08,-.8,.13],[-.1,-.95,.1]]){const m=SM(new THREE.SphereGeometry(1,16,10),snM.snow,false);m.scale.set(s,s*.35,s*1.2);m.position.set(x,.42,z);SNB.add(m);}
-// piernas finas oscuras abiertas y BOTAS DEL TANQUE (polaina crema con raya + zapato oscuro con la punta clavada en la nieve)
-const LEGS=[];for(const sx of [-1,1]){const g=new THREE.Group();g.position.set(sx*.1,.14,-1.12);SN.add(g);LEGS.push(g);
- g.add(tube([0,0,0],[sx*.14,-.04,-.5],.045,snM.white2));
- const gt=tube([sx*.14,-.04,-.48],[sx*.17,-.05,-.66],.07,snM.gaiter);g.add(gt);
- const ln=tube([sx*.145,-.04,-.53],[sx*.16,-.045,-.6],.074,new THREE.MeshStandardMaterial({color:0xb9a877,roughness:.8}),false);g.add(ln);
- const sh=SM(new THREE.CapsuleGeometry(.075,.12,6,14),snM.shoe);sh.position.set(sx*.18,-.08,-.72);sh.rotation.x=.25;g.add(sh);}
-// CABEZA: capucha blanca grande y redonda (como la del reparto) + cara del reparto en textura proyectada de frente
-const HEAD=new THREE.Group();HEAD.position.set(0,.34,.0);SN.add(HEAD);
-const HS=[.36,.35,.3];
-{const h=SM(new THREE.SphereGeometry(1,48,32),snM.white);h.scale.set(...HS);HEAD.add(h);
- const cap=SM(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),snM.snow,false);cap.position.set(0,HS[1]*.82,-.03);HEAD.add(cap);HEAD.userData.cap=cap;}
-const faceCv=document.createElement('canvas');faceCv.width=faceCv.height=512;const faceT=new THREE.CanvasTexture(faceCv);faceT.colorSpace=THREE.SRGBColorSpace;
-const FR=.27;   // radio de la cara (con su aro negro)
-{const g=new THREE.SphereGeometry(1,64,48,0,Math.PI*2,0,Math.PI);g.scale(HS[0]*1.006,HS[1]*1.006,HS[2]*1.006);const p=g.attributes.position,uv=g.attributes.uv;
- for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/(2*FR)+.5,p.getY(i)/(2*FR)+.5+.0);
- const fm=new THREE.MeshStandardMaterial({map:faceT,emissive:0xffffff,emissiveMap:faceT,emissiveIntensity:.55,transparent:true,alphaTest:.5,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2});
- fm.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vFz;varying vec2 vFp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFz=position.z;vFp=position.xy;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFz;varying vec2 vFp;').replace('#include <map_fragment>','if(vFz<0.||length(vFp/vec2('+FR.toFixed(3)+','+(FR*1.03).toFixed(3)+'))>1.)discard;\n#include <map_fragment>');};
- const f=new THREE.Mesh(g,fm);f.position.z=.0;f.receiveShadow=true;HEAD.add(f);}
-// brazos finos oscuros (como el reparto) con los codos en la nieve y manos redondas sujetando el fusil
-const ARMS=new THREE.Group();SN.add(ARMS);
-const HANDL=[.05,.1,.42],HANDR=[.22,.12,.12];
-ARMS.add(tube([-.2,.26,-.3],[-.16,.05,.18],.028,snM.dark,false),tube([-.16,.05,.18],HANDL,.028,snM.dark,false),tube([.22,.26,-.3],[.27,.05,-.02],.028,snM.dark,false),tube([.27,.05,-.02],HANDR,.028,snM.dark,false));
-for(const h of [HANDL,HANDR]){const m=SM(new THREE.SphereGeometry(.055,16,12),snM.dark,false);m.position.set(...h);ARMS.add(m);}
-// FUSIL apuntando hacia +z: culata y madera, cañón, mira telescópica con lente azul, bípode y trapo blanco
-const RIFLE=new THREE.Group();RIFLE.position.set(.17,.1,.1);SN.add(RIFLE);
-{const st=SM(new THREE.BoxGeometry(.07,.09,.62),snM.wood);st.position.set(0,-.01,.12);RIFLE.add(st);
- RIFLE.add(tube([0,.02,.4],[0,.02,1.15],.016,snM.metal));
- const sc=tube([0,.1,.02],[0,.1,.42],.033,snM.metal);RIFLE.add(sc);
- const ln=SM(new THREE.CircleGeometry(.03,20),snM.lens,false);ln.position.set(0,.1,.425);RIFLE.add(ln);
- RIFLE.add(tube([0,.06,.12],[0,.1,.12],.012,snM.metal,false),tube([0,.06,.3],[0,.1,.3],.012,snM.metal,false));
- RIFLE.add(tube([0,.0,.95],[-.12,-.2,1.0],.009,snM.metal,false),tube([0,.0,.95],[.12,-.2,1.0],.009,snM.metal,false));
- const cl=SM(new THREE.CylinderGeometry(.03,.03,.12,12),snM.white2);cl.rotation.x=Math.PI/2;cl.position.set(0,.02,.75);RIFLE.add(cl);}
-SN.traverse(o=>{if(o.isMesh&&o.material!==sInk){o.castShadow=true;o.receiveShadow=true;}});
-let faceSrc=null;const faceImg=new Image();
-// e = { face: dataURL de la cara, breath 0-1, kick 0-1, head [giroY,giroX,giroZ] (grados), hit 0-1 (balazo), y: altura del suelo }
-window.SNIPER=async (e,cp)=>{SN.visible=!!e;if(!e)return;SN.position.set(6.6,(e.y??2.05),-73.6);
- SNB.scale.set(1,1+.04*(e.breath||0),1);SNB.position.y=-.004*(e.breath||0);
- LEGS[1].rotation.x=-.25*(e.kick||0);
- const hd=e.head||[0,0,0],hit=e.hit||0;const yaw=cp?Math.max(-.85,Math.min(.85,Math.atan2(cp[0]-6.6,cp[2]+73.6)*.9)):0;   // gira la cabeza hacia la cámara (como los dibujos)
- HEAD.rotation.set((hd[1]||0)*.012,yaw+THREE.MathUtils.degToRad((hd[2]||0)*.6),THREE.MathUtils.degToRad(hd[0]||0));   // misma sacudida que tenía el dibujo (head del reparto)HEAD.position.set(0,.34+.02*(e.breath||0),-.06*hit);
- RIFLE.position.z=.1-.05*(e.recoil||0);{const a=e.snowHead||0,cp=HEAD.userData.cap;cp.visible=a>.02;cp.scale.set(.2+.12*a,.03+.16*a,.18+.1*a);}
- if(e.face&&e.face!==faceSrc){faceSrc=e.face;faceImg.src=e.face;await faceImg.decode();const g=faceCv.getContext('2d');g.clearRect(0,0,512,512);g.drawImage(faceImg,0,0,512,512);faceT.needsUpdate=true;}};
 function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float32Array(p.count*3),v=new THREE.Vector3(),col=new THREE.Color();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);let d=.55*(v.z<-9?ss(.5,1.1,nz(v.x,v.z)):ss(.6,1.2,nz(v.x,v.z)));for(const [cx,cz,r] of CR){d=Math.max(d,.7*(1-ss(r*.45,r*.8,Math.hypot(v.x-cx,v.z-cz))));}
   if(v.y<1.95){col.copy(CW).lerp(CD,ss(.0,.15,-v.y+.15));}else col.copy(CG).lerp(CD,d);c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b;}
@@ -380,7 +309,7 @@ waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
 const composer=new EffectComposer(r);composer.setPixelRatio(1);composer.setSize(W,H);composer.addPass(new RenderPass(scene,cam));
 const bokeh=new BokehPass(scene,cam,{focus:6,aperture:.0004,maxblur:.008});composer.addPass(bokeh);composer.addPass(new OutputPass());
-window.SHOT=async s=>{await window.SNIPER(s.ene||null,s.p);mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();const t=s.t||0;
+window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.updateProjectionMatrix();const t=s.t||0;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
@@ -390,7 +319,7 @@ window.SHOT=async s=>{await window.SNIPER(s.ene||null,s.p);mood(s.mood||'inviern
  else r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();const img=s.noimg?null:r.domElement.toDataURL('image/jpeg',.92);let fg=null;
  // (v7) CAPA DELANTERA por PROFUNDIDAD: se vuelve a pintar la escena recortada por un plano a la distancia del enemigo; lo que esté MÁS CERCA
  // que él (el suelo de delante, la roca…) queda en la capa y le tapa. El enemigo va un poco hundido (tumbado en un hoyo) → el suelo real le tapa el cuerpo.
- {const EP=new THREE.Vector3(6.6,2.05,-73.6),pr=EP.clone().project(cam);if(false&&!s.noimg&&Math.abs(pr.x)<1.4&&Math.abs(pr.y)<1.4&&pr.z<1){const n=EP.clone().sub(cam.position).normalize();
+ {const EP=new THREE.Vector3(6.6,2.05,-73.6),pr=EP.clone().project(cam);if(!s.noimg&&Math.abs(pr.x)<1.4&&Math.abs(pr.y)<1.4&&pr.z<1){const n=EP.clone().sub(cam.position).normalize();
   const pl=new THREE.Plane(n.clone().negate(),n.dot(EP)-.12),pf=new THREE.Plane(n.clone(),-(n.dot(EP)-3.5));sky.visible=false;const bg=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();r.clippingPlanes=[pl,pf];
   r.render(scene,cam);fg=r.domElement.toDataURL('image/png');r.clippingPlanes=[];sky.visible=true;scene.background=bg;}}   // solo lo que está entre 3,5 m delante de él y él (nido, rocas, suelo cercano), con el mismo desenfoque
  return {img,fg,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};

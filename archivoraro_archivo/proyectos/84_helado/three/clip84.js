@@ -13,11 +13,7 @@ const W = process.argv[2], mode = process.argv[3], GROUND = +(process.env.SUELO 
   await q.goto('file://' + W + '/comp84.html'); await q.addScriptTag({ path: W + '/fx84.js' }); await q.addScriptTag({ path: W + '/' + DEF });
   async function frame(t, out) {
     const c = await q.evaluate(t => CLIP84.cam(t), t);
-    // (v8) francotirador enemigo en 3D: su cara (textura) y su movimiento salen del personaje 'ene' del guion
-    const ene = await q.evaluate(async t => { window.__ENE3D = true; const S = CLIP84.scene(t); const ch = (S.chars ? S.chars() : []).find(c => c.who === 'ene'); if (!ch) return null;
-      const nv = (S.fx || []).find(f => typeof f === 'object' && f.k === 'nieveCabeza' && f.id === 'e');
-      return { face: await FACE84(ch), breath: ch.breath || 0, kick: ch.kick || 0, head: ch.head || [0, 0, 0], y: 2.04, snowHead: nv ? (nv.a ?? 1) : 0 }; }, t);
-    const d = await p.evaluate(s => window.SHOT(s), Object.assign({ t }, c, { ene }));
+    const d = await p.evaluate(s => window.SHOT(s), Object.assign({ t }, c));
     await q.evaluate(async ([t, img, fg, cam, g]) => { const el = document.getElementById('bg'); el.src = img; await el.decode(); window.__FG = fg; FX84.draw(CLIP84.scene(t), cam, g); }, [t, d.img, d.fg, d.cam, GROUND]);
     await q.screenshot({ path: out, type: 'jpeg', quality: 92 });
   }
