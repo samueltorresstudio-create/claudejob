@@ -82,6 +82,7 @@ Sigue el ORDEN DE TRABAJO de arriba y pasa `references/quejas_usuario.md` en cad
 Escribe `audio.py` siguiendo `references/sound.md` (cama musical, ambiente por escena, un efecto por cada acción, stings en las revelaciones, riser al final) y pruébalo: `python3 -I audio.py --voice`.
 
 ### 4b. COMPROBADOR (obligatorio antes de CADA entrega, dic-2026)
+Pruebas que pasa (11-12-2026): SUELO (formas grises lisas = se transparenta algo), bordes negros, tirones/congelados, agujeros negros, imagen borrosa, nº de cortes (máx. 2), huecos sin subtítulo y subtítulos de color, silencios, y la entrega (_SUBIR presente, <50 MB, al día; duración 12–95 s). Aunque no salte nada: en cada hoja mira SUELO y CIELO.
 
 ```bash
 node engine_3d/pjT/audit_pjT.js <carpeta_video> <N> <WS>/comp<N>/audit<N>.json 0.1     # vídeos pjT: cámara, personajes, caras

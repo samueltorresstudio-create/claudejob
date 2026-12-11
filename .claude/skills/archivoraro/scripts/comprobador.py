@@ -23,6 +23,12 @@ Qué mira (ERROR = no se entrega; AVISO = míralo y decide):
   CARAS    cara que se rompe al hablar · transición entre caras rota
   CÁMARA   cambios respecto a la versión aprobada
   ENTREGA  duración, resolución, fps, sonido (sin audio, saturado, muy bajo), peso → versión ligera _VER.mp4
+  (11-12) SUELO     formas grises lisas en el suelo: algo que se transparenta a través del suelo / sombra rara
+          IMAGEN+   franjas negras en los bordes · tirones (fotograma repetido) · manchas negras macizas · imagen borrosa
+          PLANOS+   más de 2 cortes de cámara (regla del canal)
+          SUBTÍTULOS  tramos sin subtítulo · subtítulos que no son blancos
+          SONIDO+   silencios largos en mitad del vídeo
+          ENTREGA+  falta el _SUBIR, pesa demasiado o es viejo · duración rara
 
 Sale con código 1 si hay algún ERROR. Escribe informe.txt y hoja_fallos.jpg (fotogramas de cada fallo).
 """
@@ -105,6 +111,83 @@ for i in range(1, NF - 1):
     struct = np.abs((Y[i][mask] - lum[i]) - (Y[i - 1][mask] - lum[i - 1])).mean()
     if j > 10 and struct < j * .6: flick.append(tf(i))
 for t0, t1 in runs(flick): avi(t0, t1, 'LUCES', 'salto de luz sin corte (parpadeo); si no es un fogonazo buscado, es un fallo')
+
+# ---------------------------------------------------------------- PRUEBAS NUEVAS (11-12-2026, el usuario: «añade al comprobador todo tipo de errores»)
+# SUELO: formas grandes grises, lisas y sombreadas en la mitad de abajo, más oscuras que la nieve/suelo de alrededor → algo que se
+# TRANSPARENTA a través del suelo (lección del 84: rocas/colinas gigantes que se veían a través de la nieve) o una sombra/forma rara.
+def ghost(y):
+    y0 = int(sh * .5); reg = y[y0:]; s0, s1 = int(sh * .62) - y0, int(sh * .76) - y0
+    gx = np.zeros_like(reg); gx[:, 1:-1] = np.abs(reg[:, 2:] - reg[:, :-2]) / 2; gz = np.zeros_like(reg); gz[1:-1] = np.abs(reg[2:] - reg[:-2]) / 2
+    g = np.maximum(gx, gz); hh = np.bincount(np.clip(reg, 0, 255).astype(int).ravel() // 4, minlength=64); mode = hh.argmax() * 4 + 2
+    if mode < 150: return 0, 0
+    m = (g < 5) & (reg < mode - 25) & (reg > mode - 140); m[s0:s1] = False
+    seen = np.zeros_like(m); best = (0, 0); RR, CC = m.shape
+    for r0 in range(RR):
+        for c0 in range(CC):
+            if m[r0, c0] and not seen[r0, c0]:
+                st = [(r0, c0)]; seen[r0, c0] = 1; px = []
+                while st:
+                    a, b = st.pop(); px.append(reg[a, b])
+                    for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        x, z = a + da, b + db
+                        if 0 <= x < RR and 0 <= z < CC and m[x, z] and not seen[x, z]: seen[x, z] = 1; st.append((x, z))
+                if len(px) > best[0]: best = (len(px), float(np.ptp(px)))
+    return best[0] / (sw * sh), best[1]
+stp = max(1, int(round(FPS / 4))); gh = []
+for i in range(0, NF, stp):
+    a, rg = ghost(Y[i])
+    if a > .025 and rg >= 35: gh.append(tf(i))
+for t0, t1 in runs(gh, .3):
+    if t1 - t0 >= .45: avi(t0, t1, 'SUELO', 'forma grande gris y lisa en el suelo: ¿se TRANSPARENTA algo a través del suelo? ¿sombra o mancha rara? Míralo a tamaño real')
+# BORDES: franjas negras en los lados (vídeo mal escalado / encuadre roto)
+def _band(y):   # franja negra FINA en algún borde (no la mira ni un fundido: justo dentro del borde hay imagen)
+    for e, inn in ((y[:, :2], y[:, 5:12]), (y[:, -2:], y[:, -12:-5]), (y[:2], y[5:12]), (y[-2:], y[-12:-5])):
+        if e.mean() < 8 and inn.mean() > 45: return True
+    return False
+bord = [tf(i) for i in range(NF) if lum[i] > 40 and _band(Y[i])]
+for t0, t1 in runs(bord):
+    if t1 - t0 >= .3: err(t0, t1, 'IMAGEN', 'franja negra en un borde de la imagen (¿mal escalado o recortado?)')
+# TIRÓN: fotograma repetido en mitad de un movimiento (se ve un saltito)
+tir = [tf(i) for i in range(2, NF - 1) if dn[i] < .05 and dn[i - 1] > 1.5 and dn[i + 1] > 1.5]
+for t0, t1 in runs(tir, .5): avi(t0, t1, 'IMAGEN', 'tirón: fotograma repetido en mitad del movimiento (¿falta un fotograma del render?)')
+# AGUJERO NEGRO: mancha negra maciza grande en una escena clara (textura que falta, hueco en el decorado, cámara dentro de algo)
+blk = Y[:, :sh // 6 * 6, :sw // 6 * 6].reshape(NF, sh // 6, 6, sw // 6, 6).max((2, 4))   # bloques 6x6 TODO negro puro (no el contorno de tinta, que es #1a1210)
+hole = [tf(i) for i in range(NF) if lum[i] > 90 and (blk[i] < 9).mean() > .02 and tf(i) < DUR - 1.3]
+for t0, t1 in runs(hole):
+    if t1 - t0 >= .2: avi(t0, t1, 'IMAGEN', 'mancha negra maciza en escena clara (¿textura que falta? ¿agujero en el decorado?)')
+# BORROSA: mucho menos detalle que el resto del vídeo durante más de 1 s (desenfoque exagerado, cámara pegada a algo)
+gmed = float(np.median(gy)); blur = [tf(i) for i in range(NF) if lum[i] > 40 and gy[i] < .3 * gmed and tf(i) < DUR - 1.3]
+for t0, t1 in runs(blur):
+    if t1 - t0 >= 1.0: avi(t0, t1, 'IMAGEN', 'imagen borrosa / sin detalle más de 1 s')
+# CORTES por imagen: regla del canal, máximo 2 (más los que el usuario autorice)
+# corte = salto grande entre dos fotogramas quietos (un vuelo rápido cambia mucho en TODOS los fotogramas, un corte solo en uno)
+dd2 = lambda a, b: np.abs(Y[a] - Y[b]).mean()
+cuts_img = [tf(i) for i in range(2, NF - 1) if dn[i] > 22 and dd2(i, i + 1) < 8 and dd2(i - 1, i - 2) < 8 and lum[i] > 20 and lum[i - 1] > 20]
+if len(cuts_img) > 2: avi(0, 0, 'PLANOS', f'{len(cuts_img)} cortes de cámara ({", ".join(f"{t:.1f}" for t in cuts_img)} s): la regla es máximo 2 salvo los que autorice el usuario')
+# SUBTÍTULOS: que haya (texto blanco con borde oscuro en la franja) y que sean BLANCOS
+band = F[:, SUB[0], :, :]; bY = Y[:, SUB[0], :]; sat = band.max(3) - band.min(3)
+white = ((bY > 232) & (sat < 25)).mean((1, 2)); dark = (bY < 45).mean((1, 2)); colr = ((bY > 120) & (sat > 90)).mean((1, 2))
+nosub = [tf(i) for i in range(NF) if not (white[i] > .01 and dark[i] > .01) and .5 < tf(i) < DUR - 1.0]
+for t0, t1 in runs(nosub, .2):
+    if t1 - t0 >= 1.5: avi(t0, t1, 'SUBTÍTULOS', f'{t1 - t0:.1f} s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)')
+colsub = [tf(i) for i in range(NF) if colr[i] > .02 and white[i] < .005]
+for t0, t1 in runs(colsub, .2):
+    if t1 - t0 >= .5: avi(t0, t1, 'SUBTÍTULOS', 'subtítulo de color: la regla es subtítulos BLANCOS')
+# SONIDO: silencios largos en mitad del vídeo (voz que se corta, audio que falta)
+if au:
+    sd = subprocess.run(['ffmpeg', '-v', 'info', '-i', V, '-af', 'silencedetect=n=-45dB:d=1.0', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    st_ = [float(x.split('silence_start:')[1].split()[0]) for x in sd.splitlines() if 'silence_start:' in x]
+    en_ = [float(x.split('silence_end:')[1].split()[0]) for x in sd.splitlines() if 'silence_end:' in x]
+    for a, b in zip(st_, en_ + [DUR] * (len(st_) - len(en_))):
+        if a > .3 and b < DUR - .5: avi(a, b, 'SONIDO', f'silencio de {b - a:.1f} s en mitad del vídeo (¿se corta la voz o falta audio?)')
+# ENTREGA: los tres archivos (_VER ligero, _SUBIR ≈35 MB, completo), duración razonable
+if not V.endswith(('_VER.mp4', '_SUBIR.mp4')):
+    sub_ = V.replace('.mp4', '_SUBIR.mp4')
+    if not os.path.exists(sub_): avi(0, 0, 'ENTREGA', 'falta el _SUBIR.mp4 (regla: entregar _VER, _SUBIR y el completo)')
+    elif os.path.getsize(sub_) / 1e6 > 50: avi(0, 0, 'ENTREGA', f'el _SUBIR pesa {os.path.getsize(sub_) / 1e6:.0f} MB (debe rondar 35)')
+    elif os.path.getmtime(sub_) < os.path.getmtime(V): avi(0, 0, 'ENTREGA', 'el _SUBIR es más viejo que el vídeo completo: vuelve a sacarlo')
+if DUR > 95: avi(0, 0, 'ENTREGA', f'dura {DUR:.0f} s: más de lo normal para TikTok')
+if DUR < 12: avi(0, 0, 'ENTREGA', f'dura solo {DUR:.0f} s')
 
 # ---------------------------------------------------------------- PLANOS / SUPERPUESTOS / BUGS / LÓGICA / CARAS (con audit)
 SHOT_T = []
@@ -329,7 +412,7 @@ for name, X in (('ERRORES (no se entrega así)', ERR), ('AVISOS (míralos uno a 
     for t0, t1, k, s in X: L.append(f'  {t0:6.2f}' + (f'–{t1:6.2f}' if t1 - t0 > .05 else '        ') + f' s  [{k}] {s}')
     L.append('')
 L += ['A MANO (lo que el programa no puede saber):', '  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)', '  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga',
-      '  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después', '  · revision_final.py: mira TODAS las hojas']
+      '  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después', '  · revision_final.py: mira TODAS las hojas', '  · en cada hoja mira el SUELO y el CIELO: formas fantasma, cosas que se transparentan o flotan, agujeros, dibujos sueltos']
 open(os.path.join(OUT, 'informe.txt'), 'w').write('\n'.join(L)); print('\n'.join(L))
 marks = [(a, k, s) for a, b, k, s in ERR + AVI if a > 0 or b > 0][:48]
 if marks:
