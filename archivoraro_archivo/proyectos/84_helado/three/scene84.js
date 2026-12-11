@@ -45,7 +45,7 @@ const T={
 const MAT={
  plank:{map:T.plank},post:{map:T.post},duck:{map:T.duck},sandbag:{map:T.sandbag},sandbag2:{map:T.sandbag2},grass:{map:T.grass},dirt:{map:T.dirt},mudwall:{map:T.mudwall},
  crate:{map:T.crate},tree:{map:T.tree},canvas:{map:T.canvas},wall:{map:T.wall},
- rust:{color:0xa05c34},metal:{color:0x5c6068},tin:{color:0xa4a49c},water:{color:0x6a9cc0},dark:{color:0x1c1410},wire:{color:0x2a2420},
+ rust:{color:0xa05c34},metal:{color:0x5c6068},tin:{color:0xa4a49c},water:{color:0x6a9cc0},dark:{color:0x1c1410},wire:{color:0x5a544c,metalness:.6,roughness:.45},
  candle:{color:0xf6ecd2,emissive:0x6a4010,emissiveIntensity:.5},flame:{color:0xffe090,emissive:0xffb040,emissiveIntensity:2.5},
  tuft:{color:0xc9a66a},leaf:{color:0xeef3f8},leaf2:{color:0x2f6e4c},hill:{color:0xe8eef6},hill2:{color:0xd6e2ee},poppy:{color:0xe8342a},
  roof:{color:0xb4503a},snow:{map:T.snow},snowcap:{map:T.snow},rock:{map:T.rock},pine:{color:0x2f6e4c},ice:{color:0xd8f0fc,emissive:0x406070,emissiveIntensity:.35},sign:{map:T.sign},thermo:{map:T.thermo},fire:{color:0xffb040,emissive:0xff7a10,emissiveIntensity:2.2},chim:{color:0x8a4a3a},kettle:{color:0x3a5a7a},rope:{color:0xcdbb92},cloth1:{color:0xc8c0a8},stone:{map:T.piedra,color:0xf2ebe0},stone2:{map:T.piedra,color:0xe2d4bc},stone3:{map:T.piedra,color:0xc2b298},mortar:{color:0x5a5248},ventana:{color:0xffd690,emissive:0xffa840,emissiveIntensity:.9},contra:{color:0x4f6b4a},brick:{color:0xa8583f},sheet:{color:0xf3f5f8},hay:{color:0xd8b25a},cloth2:{color:0x7a8aa0},balloon:{color:0xd8c696},flagb:{color:0x2a4ea8},flagw:{color:0xf4f4f0},flagr:{color:0xd8302a}};

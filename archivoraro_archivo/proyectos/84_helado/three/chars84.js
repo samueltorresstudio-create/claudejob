@@ -77,3 +77,41 @@ if (window.ACT && ACT.PROP) {
   ACT.PROP.nieve = s => `<g transform="scale(${s})"><path d="M-70,10 C-80,-40 -40,-75 0,-70 C40,-85 85,-45 75,0 C90,40 45,80 0,70 C-45,85 -85,50 -70,10Z" fill="#ffffff" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
     <path d="M-35,-35 C-15,-50 10,-50 25,-40" stroke="#dbe6f2" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-90" cy="70" r="12" fill="#fff" stroke="${TKc}" stroke-width="6"/><circle cx="70" cy="95" r="9" fill="#fff" stroke="${TKc}" stroke-width="5"/></g>`;
 }
+// ---- gorros v3 (11-12, el usuario: «que los gorros sean UNA SOLA PIEZA»): una sola silueta con un único contorno;
+// las partes (copa, ribete de piel, orejeras / ala, nieve) van pintadas DENTRO con recorte, sin contornos negros propios.
+const ushanka1 = id => { const O = `M245,852 C232,760 236,660 262,600 C248,560 262,520 285,505 C300,400 420,330 590,326 C760,330 880,400 895,505 C918,520 932,560 918,600 C944,660 948,760 935,852 C922,884 880,886 868,852 C872,780 874,700 866,640 C760,660 420,660 314,640 C306,700 308,780 312,852 C300,886 258,884 245,852Z`;
+  let fur = ''; for (let i = 0; i < 46; i++) { const x = 250 + i * 15, y = 515 + (i * 37 % 11); fur += `<circle cx="${x}" cy="${y}" r="${16 + (i * 7 % 6)}" fill="#efdfc4"/>`; }
+  for (let i = 0; i < 40; i++) { const x = 262 + i * 17, y = 630 + (i * 23 % 9); fur += `<circle cx="${x}" cy="${y}" r="${12 + (i * 5 % 5)}" fill="#b19a7a"/>`; }
+  return `<defs><clipPath id="${id}Uc"><path d="${O}"/></clipPath><radialGradient id="${id}Us" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#8d6847"/><stop offset="1" stop-color="#553b26"/></radialGradient>
+    <linearGradient id="${id}Uf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d2b2"/><stop offset="1" stop-color="#b2967a"/></linearGradient></defs>
+  <g clip-path="url(#${id}Uc)"><rect x="200" y="300" width="780" height="600" fill="url(#${id}Uf)"/>
+    <path d="M250,520 C262,410 410,330 590,330 C770,330 918,410 930,520 C780,500 400,500 250,520Z" fill="url(#${id}Us)"/>
+    <path d="M590,336 C586,410 588,460 590,505 M455,370 C468,430 472,470 470,508 M725,370 C712,430 708,470 710,508" stroke="#3e2a1a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M430,372 C480,350 530,342 570,342" stroke="#a5835e" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M440,356 C500,334 680,332 740,356 C700,372 650,362 600,374 C550,362 490,374 440,356Z" fill="#f4f8fc"/>
+    ${fur}<path d="M262,600 C270,700 268,780 270,850 M918,600 C910,700 912,780 910,850" stroke="#9c8466" stroke-width="10" fill="none" opacity=".6"/></g>
+  <path d="${O}" fill="none" stroke="${TKc}" stroke-width="13" stroke-linejoin="round"/>
+  ${[-1, 1].map(sd => `<path d="M${590 + sd * 300},870 C${590 + sd * 304},905 ${590 + sd * 296},935 ${590 + sd * 302},970" stroke="#3a2a1c" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}`; };
+const casco1 = (id, c) => { const O = `M90,560 C120,530 230,522 252,520 C262,372 404,298 590,296 C776,298 918,372 928,520 C950,522 1060,530 1090,560 C1110,600 1060,625 590,628 C120,625 70,600 90,560Z`;
+  return `<defs><clipPath id="${id}Cc"><path d="${O}"/></clipPath><radialGradient id="${id}Cb" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="${c[4]}"/><stop offset=".4" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient></defs>
+  <g clip-path="url(#${id}Cc)"><rect x="60" y="280" width="1060" height="380" fill="${c[1]}"/>
+    <path d="M252,540 C262,372 404,298 590,296 C776,298 918,372 928,540 C800,575 380,575 252,540Z" fill="url(#${id}Cb)"/>
+    <path d="M258,545 C380,575 800,575 922,545" stroke="${c[3]}" stroke-width="12" fill="none" opacity=".8"/>
+    <path d="M150,585 C400,612 780,612 1030,585" stroke="${c[3]}" stroke-width="8" fill="none" opacity=".35"/>
+    <path d="M240,470 C262,360 420,292 590,290 C760,292 918,360 940,470 C900,488 872,470 846,486 C810,504 772,484 736,492 C700,512 660,490 624,498 C590,516 550,494 514,502 C476,512 444,488 408,496 C372,506 340,486 304,494 C280,500 256,488 240,470Z" fill="#f7fbff"/>
+    <path d="M262,474 C300,492 340,484 380,494 C440,508 500,494 560,500 C640,512 720,490 800,492 C850,494 890,486 920,474" stroke="#c9d8ea" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M380,372 C430,338 500,322 560,320" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <path d="M110,566 C300,548 420,560 470,566 C520,560 640,556 700,566 C800,556 980,552 1074,566" stroke="#f7fbff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".9"/></g>
+  <path d="${O}" fill="none" stroke="${TKc}" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M478,500 C476,528 494,534 496,508" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/><path d="M770,494 C768,522 786,528 788,500" fill="#f7fbff" stroke="${TKc}" stroke-width="6"/>`; };
+CAST82.com.hat = id => `<g transform="translate(0,-30)">${ushanka1(id)}</g>`;
+for (const k of ['hel', 'hel3', 'sar4', 'sol1', 'sol2', 'baj4']) if (CAST82[k]) { const f = CAST82[k].hat.toString(); const m = f.match(/translate\(0,(-?\d+)\)(?: rotate\((-?[\d.]+),590,600\))?/); const ty = m ? m[1] : -70, rt = m && m[2] ? m[2] : 0, pal = /KAKI2/.test(f) ? 'KAKI2' : 'KAKI';
+  CAST82[k].hat = id => `<g transform="translate(0,${ty}) rotate(${rt},590,600)">${casco1(id, PAL82[pal])}</g>`; }
+// ojos de SORPRESA más pequeños y separados (11-12, el usuario veía «gafas»: los dos aros grandes casi se tocaban)
+(function () { if (typeof CARAS_CALCO === 'undefined' || !CARAS_CALCO.k_sorpresa) return; CARAS_CALCO.k_sorpresa0 = CARAS_CALCO.k_sorpresa;
+  const S = CARAS_CALCO.k_sorpresa.split(/(?=M)/), info = S.map(q => { const n = q.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; });
+  const cy = info.map(o => (o.y0 + o.y1) / 2), up = info.map((o, i) => i).filter(i => info[i].y0 < 880).sort((a, b) => cy[a] - cy[b]).slice(0, 2);
+  const map = (q, fn) => q.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => { const r = fn(+x, +y); return r[0].toFixed(1) + ',' + r[1].toFixed(1); });
+  CARAS_CALCO.k_sorpresa = S.map((q, i) => { const b = info[i]; if (b.y0 > 880 || up.includes(i)) return q; const cx = (b.x0 + b.x1) / 2, c2 = (b.y0 + b.y1) / 2, k = .66, dx = cx < 640 ? -12 : 12;
+    return map(q, (x, y) => [cx + dx + (x - cx) * k, c2 + 6 + (y - c2) * k]); }).join(''); })();

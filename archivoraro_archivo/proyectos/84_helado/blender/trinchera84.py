@@ -153,15 +153,34 @@ for i in range(160):                       # matas en los bordes de la bahía
 tf.finish(); pp.finish(); stl.finish()
 # aspillera con chapa en el parapeto de la bahía principal
 lp = OB('loophole', .02); lp.box((1.5, G + .4, -1.12), (.46, .3, .08), M['rust']); lp.box((1.5, G + .4, -1.08), (.14, .08, .1), M['dark']); lp.finish()
+# alambrada de concertina (v5, 11-12, el usuario: «mucho más realista la alambrada»): espiral de alambre fino que avanza a lo largo,
+# con púas cruzadas cada pocos centímetros, piquetes de hierro y dos hilos tensos; nada de aros perfectos.
+def concertina(o, x0, x1, z, r, ground, pick=2.6, th=.008):
+    L = x1 - x0; turns = max(2, int(L / .22)); n = turns * 12; prev = None
+    for i in range(n + 1):
+        t = i / n; a = i / 12 * 2 * math.pi; x = x0 + L * t + .07 * math.sin(a)
+        rr = r * (1 + .1 * math.sin(i * .37) + .06 * math.sin(i * 1.3)); yc = ground(x, z) + r * .92
+        p = (x, yc + rr * math.cos(a), z + rr * math.sin(a))
+        if prev: o.cyl(prev, p, th, M['wire'], seg=4)
+        if i % 3 == 0:
+            for (u, v) in ((1, 1), (1, -1)):
+                d = (.026 * u, .026 * v, .02 * random.uniform(-1, 1)); o.cyl((p[0] - d[0], p[1] - d[1], p[2] - d[2]), (p[0] + d[0], p[1] + d[1], p[2] + d[2]), th * .8, M['wire'], seg=3)
+        prev = p
+    x = x0
+    while x <= x1 + .01:                                         # piquetes de hierro retorcido
+        g = ground(x, z); o.cyl((x, g - .2, z - r * .7), (x + .03, g + 2 * r + .05, z - r * .7), .018, M['rust'], seg=5)
+        o.cyl((x, g + 2 * r + .02, z - r * .7), (x + .06, g + 2 * r + .1, z - r * .7 - .03), .016, M['rust'], seg=4); x += pick
+    for hy in (.35, 1.65):                                       # hilos tensos de lado a lado
+        pts = [(xx, ground(xx, z) + r * hy, z - r * .7) for xx in [x0 + k * (L / 12) for k in range(13)]]
+        for a_, b_ in zip(pts, pts[1:]): o.cyl(a_, b_, th, M['wire'], seg=4)
 # alambre de espino enrollado encima del parapeto (como la referencia del atardecer)
 wr = OB('alambradas', .005)
-for x in range(-20, 9):
-    wr.torus((x + .5, G + .36, -3.1), .38, .012, M['wire'], seg=14, axis='X')
+concertina(wr, -20, 9, -3.1, .38, lambda x, z: G - .02)
 for x in range(-30, 31, 4):                # postes y alambre en tierra de nadie
     xx = x + random.uniform(-.3, .3); zz = -6.5; y0 = hgt(xx, zz)
     wr.cyl((xx, y0 - .2, zz), (xx + random.uniform(-.15, .15), y0 + 1.1, zz), .06, M['post'], seg=8)
     for dy in (.4, .8): wr.cyl((xx, y0 + dy, zz), (xx + 4, hgt(xx + 4, zz) + dy, zz), .012, M['wire'], seg=5)
-    for k in range(4): wr.torus((xx + .5 + k, y0 + .4, zz - .4), .4, .012, M['wire'], seg=12, axis='X')
+    concertina(wr, xx + .1, xx + 3.9, zz - .45, .42, lambda x, z: hgt(x, z), pick=1.9)
 wr.finish()
 # ---------------- refugio, atrezo, farolillos ----------------
 dg = OB('dugout', .03)
@@ -508,7 +527,16 @@ for i in range(240):                                             # hierba seca q
     if GX0 - .3 < x < GX1 + .3 and -17.6 < z < -11.4: continue
     for k in range(5): a = random.uniform(0, 6.28); L = random.uniform(.15, .38); gx.cyl((x, GY - .03, z), (x + L * .3 * math.cos(a), GY + L, z + L * .3 * math.sin(a)), .012, M['tuft'], seg=3, r1=.002)
 for (x, z) in [(1.5, -20.5), (4.8, -21.2), (8.0, -20.0)]:           # estacas con alambre de espino delante (primer término)
-    gx.cyl((x, GY - .3, z), (x + .05, GY + .9, z), .045, M['post'], seg=6); gx.torus((x + .5, GY + .45, z), .35, .01, M['wire'], seg=12, axis='X')
+    gx.cyl((x, GY - .3, z), (x + .05, GY + .9, z), .045, M['post'], seg=6)
+concertina(gx, .8, 9.4, -20.8, .4, lambda x, z: GY - .06, pick=2.15)
+for (cx, cz, R) in [(-1.2, -25.5, 1.3), (9.5, -28.0, 1.6), (2.2, -33.5, 1.1), (12.5, -36.0, 1.4)]:   # cráteres de obús: tierra removida asomando entre la nieve
+    g = hgt(cx, cz, False)
+    for k in range(18):
+        a = k / 18 * 6.283 + random.uniform(-.1, .1); rr = R * random.uniform(.85, 1.1)
+        gx.ico((cx + math.cos(a) * rr, g + .02, cz + math.sin(a) * rr), 1, M['dirt'], sc=(random.uniform(.25, .45), random.uniform(.08, .16), random.uniform(.2, .35)), sub=1)
+        if random.random() < .6: gxs.ico((cx + math.cos(a) * rr * 1.05, g + .1, cz + math.sin(a) * rr * 1.05), 1, M['snowcap'], sc=(.28, .06, .22), sub=2)
+    gx.ico((cx, g - .12, cz), 1, M['dirt'], sc=(R * .8, .1, R * .8), sub=2)
+    for k in range(5): gx.box((cx + random.uniform(-R, R) * .7, g + .03, cz + random.uniform(-R, R) * .7), (random.uniform(.1, .3), .03, random.uniform(.05, .12)), M['metal'], ry=random.uniform(0, 3), rx=random.uniform(-.5, .5))   # metralla
 gx.finish(); gxs.finish()
 sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)
 sx, sz = -2.6, .66                     # junto a los soldados que se calientan (b1)
