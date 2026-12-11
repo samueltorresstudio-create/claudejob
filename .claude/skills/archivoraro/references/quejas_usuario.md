@@ -33,6 +33,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 
 - [ ] **La cara k_sorpresa original (ojos de aro con puntito) GUSTA: no cambiarla** (84, 11-12: la cambié por error y se enfadó: «usa la que estabas usando antes, así estaba muy bien»). Si una queja no está clara, PREGUNTAR antes de cambiar algo ya aprobado.
 
+- [ ] **Nada de planos demasiado cerca** (84 gancho: «has hecho al principio un plano muy grande»): primer plano = cabeza entera con el gorro + hombros + algo de fondo; nunca la cara llenando la pantalla.
+
 ## C · ANIMACIÓN (se revisa EN MOVIMIENTO: clip de 2–3 s de cada tipo de acción, no fotogramas sueltos)
 - [ ] **Andar natural**: pie de apoyo clavado, bote, peso, brazos al contrario; de frente pasos en el sitio, nunca piernas en X, nunca patinar ni flotar. Tira de 8–16 fotogramas seguidos.
 - [ ] **Nada robótico ni repetitivo**: cada gesto dirigido a mano por la frase (anticipación → acción → exceso → asentamiento). Prohibidos los bucles automáticos de gestos y los vaivenes con senos.
