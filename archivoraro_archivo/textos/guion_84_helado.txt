@@ -1,4 +1,4 @@
-84 · EL HELADO (francotirador que come nieve) — guion v2 (10-12-2026, comparación de la chimenea elegida por el usuario). Inventada. Plantilla: 82.
+84 · EL HELADERO (francotirador que come nieve) — guion v2 (10-12-2026, comparación de la chimenea elegida por el usuario). Inventada. Plantilla: 82.
 Voz: ElevenLabs «Stickmans», estabilidad «Natural». 200 palabras ≈ 67 s a 2,97 palabras/s.
 
 PARA ELEVENLABS (v2):
@@ -6,20 +6,20 @@ Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte
 [angry] Su compañero le da una colleja: «¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
 Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
 Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.
-Desde ese día, todos le llaman «el helado».
-«Oye, helado, ¿hoy de qué sabor?»
+Desde ese día, todos le llaman «el heladero».
+«Oye, heladero, ¿hoy de qué sabor?»
 Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.
 Solo tiene que esperar a que alguien asome… y respirar tranquilo.
 Y ese es justo su error.
 Verás: con este frío, cada vez que respiras te sale humo, como a una chimenea.
 Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.
-Con la boca llena de nieve, el aliento del helado sale frío… y no echa humo.
-Así que el helado espera… espera… y detrás de la roca sube una nubecita blanca.
+Con la boca llena de nieve, el aliento del heladero sale frío… y no echa humo.
+Así que el heladero espera… espera… y detrás de la roca sube una nubecita blanca.
 [deadpan] Su compañero le quita el fusil, se mete un puñado de nieve en la boca… y dispara.
 
 RESUMEN (5 líneas):
 1. Gancho: un francotirador se llena la boca de nieve antes de apuntar; su compañero le da una colleja y se burla.
-2. Él ni contesta y mira horas una sola roca; todos le llaman «el helado».
+2. Él ni contesta y mira horas una sola roca; todos le llaman «el heladero».
 3. Punto de vista enemigo: francotirador blanco sobre blanco bajo la nieve, invisible, esperando.
 4. Verás: con frío el aliento hace nube (como el humo de una chimenea) y delata; con nieve en la boca no sale.
 5. Detrás de la roca sube una nubecita; su compañero le quita el fusil, se mete nieve en la boca y dispara.
