@@ -19,7 +19,7 @@ random.seed(84)
 G = 2.2; HW = 1.0   # semiancho de la trinchera
 def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'mudwall', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'tree', 'water', 'canvas',
-                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2', 'stone', 'brick', 'sheet', 'hay', 'stone2', 'stone3', 'mortar', 'ventana', 'contra', 'pine2', 'pine3', 'bark', 'logend', 'lantern', 'bush']}
+                         'dark', 'wire', 'candle', 'flame', 'rust', 'tuft', 'leaf', 'leaf2', 'poppy', 'hill', 'hill2', 'wall', 'roof', 'balloon', 'flagb', 'flagw', 'flagr', 'snow', 'snowcap', 'rock', 'pine', 'ice', 'sign', 'thermo', 'fire', 'chim', 'kettle', 'rope', 'cloth1', 'cloth2', 'stone', 'brick', 'sheet', 'hay', 'stone2', 'stone3', 'mortar', 'ventana', 'contra', 'pine2', 'pine3', 'bark', 'logend', 'lantern', 'bush', 'log', 'shingle', 'gable']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):   # elipsoide girado (sacos)
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -606,69 +606,106 @@ for k in range(30):                                            # montículos de 
     if math.hypot(x - CBX, z - CBZ) < 4.5: continue
     lvs.ico((x, hgt(x, z, False) - .05, z), 1, M['snowcap'], sc=(random.uniform(1.2, 2.6), random.uniform(.18, .35), random.uniform(1, 2)), sub=2)
 lv.finish(); lvs.finish(); tk.finish()
-# cabaña de troncos: paredes de troncos horizontales, tejado a dos aguas con nieve, chimenea de piedra, ventanas con luz, puerta, leña
-W_, D_, H_ = 4.2, 3.4, 2.3
-for k in range(9):
-    y = CBY + .13 + k * .26
+# CABAÑA v2 (11-12, el usuario: «no me gusta mucho la casa»): base de piedra, troncos marrones naturales con testas, tejado EMPINADO
+# de tejas de madera oscura con nieve gruesa que deja ver el borde, frontones de tablas con ventanita redonda encendida, contraventanas,
+# chimenea de PIEDRAS irregulares que sobresale del tejado, porche con farol, leñero adosado, carámbanos, valla.
+W_, D_, H_ = 4.4, 3.6, 2.2
+Y0 = CBY + .38; WT = Y0 + H_; RH = 2.5; OV = .65                    # arranque de troncos, alto de pared, alto del tejado, vuelo del alero
+cb.box((CBX, CBY + .1, CBZ), (W_ + .5, .56, D_ + .5), M['mortar'])
+for (x0, x1, z0, z1) in [(-1, 1, 1, 1), (-1, 1, -1, -1), (-1, -1, -1, 1), (1, 1, -1, 1)]:              # zócalo de piedras
+    L_ = abs((x1 - x0) * (W_ + .5) / 2) + abs((z1 - z0) * (D_ + .5) / 2); n_ = int(L_ / .42)
+    for r_ in range(2):
+        for i in range(n_):
+            f = (i + .5 + (r_ % 2) * .5) / n_
+            if f > 1: continue
+            x = CBX + (x0 + (x1 - x0) * f) * (W_ + .5) / 2; z = CBZ + (z0 + (z1 - z0) * f) * (D_ + .5) / 2
+            stoneb(cb, (x, CBY - .05 + r_ * .2 + .1, z), (.4 if z0 == z1 else .22, .19, .22 if z0 == z1 else .4), M[random.choice(SM)])
+NL = int(H_ / .3)
+for k in range(NL):
+    y = Y0 + .15 + k * .3
     for sgn in (-1, 1):
-        cb.cyl((CBX - W_ / 2 - .15, y, CBZ + sgn * D_ / 2), (CBX + W_ / 2 + .15, y, CBZ + sgn * D_ / 2), .14, M['post'], seg=8)
-        cb.cyl((CBX + sgn * W_ / 2, y + .13, CBZ - D_ / 2 - .15), (CBX + sgn * W_ / 2, y + .13, CBZ + D_ / 2 + .15), .14, M['post'], seg=8)
-cb.box((CBX, CBY + H_ / 2, CBZ), (W_ - .1, H_, D_ - .1), M['plank'])
-vs = cb.prism([(-D_ / 2 - .5, 0), (D_ / 2 + .5, 0), (0, 1.6)], -W_ / 2 - .45, W_ / 2 + .45, M['roof'])
-bmesh.ops.transform(cb.bm, matrix=Matrix.Translation(Vector((CBX, CBY + H_ + .05, CBZ))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
-vs = cbs.prism([(-D_ / 2 - .58, -.02), (D_ / 2 + .58, -.02), (0, 1.75)], -W_ / 2 - .5, W_ / 2 + .5, M['snowcap'])
-bmesh.ops.transform(cbs.bm, matrix=Matrix.Translation(Vector((CBX, CBY + H_ + .14, CBZ))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
-chx, chz = CBX + 1.2, CBZ + .4
-for k in range(14): cb.box((chx, CBY + .25 + k * .33, chz), (.75 - (k % 2) * .04, .3, .75 - ((k + 1) % 2) * .04), M['stone2' if k % 2 else 'stone3'])
-CHIMB = [(round(chx, 2), round(CBY + .25 + 14 * .33, 2), round(chz, 2))]
-CT_ = CBY + .25 + 14 * .33
-cb.box((chx, CT_ - .02, chz), (.86, .1, .86), M['stone3']); cb.box((chx, CT_ + .02, chz), (.5, .04, .5), M['dark'])                    # boca de la chimenea (negra)
-for (ox, oz, sx_, sz_) in [(-.36, 0, .16, .86), (.36, 0, .16, .86), (0, -.36, .86, .16), (0, .36, .86, .16)]: cbs.box((chx + ox, CT_ + .07, chz + oz), (sx_, .07, sz_), M['snowcap'])
-for (sx, sz, ry) in [(-1, 0, 0), (1, 0, 0)]:
-    for lx in (-1.0, 1.0):
-        cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .16)), (.75, .65, .05), M['ventana'])
-        cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .2)), (.08, .7, .05), M['post']); cb.box((CBX + lx, CBY + 1.25, CBZ + sx * (D_ / 2 + .2)), (.8, .08, .05), M['post'])
-        cbs.box((CBX + lx, CBY + 1.62, CBZ + sx * (D_ / 2 + .24)), (.85, .06, .14), M['snowcap'])
-cb.box((CBX, CBY + .65, CBZ + D_ / 2 + .17), (.8, 1.3, .06), M['crate'])
-for k in range(12):                                            # leña apilada junto a la puerta
-    r_, c_ = divmod(k, 4); cb.cyl((CBX + 1.6 + c_ * .2, CBY + .12 + r_ * .2, CBZ + D_ / 2 + .5), (CBX + 1.6 + c_ * .2, CBY + .12 + r_ * .2, CBZ + D_ / 2 + 1.2), .1, M['post'], seg=7)
-cbs.box((CBX + 1.9, CBY + .7, CBZ + D_ / 2 + .85), (.9, .08, .8), M['snowcap'])
-cb.box((CBX - 2.6, CBY + .4, CBZ + 2.4), (.5, .8, .5), M['plank'], ry=.3); cb.cyl((CBX - 2.6, CBY + .82, CBZ + 2.4), (CBX - 2.45, CBY + 1.25, CBZ + 2.2), .025, M['post'], seg=5)   # tocón con hacha
-# (11-12 v2) detalles de la cabaña: testas de los troncos, carámbanos, labio de nieve en el alero, porche con farol, nieve amontonada, valla
-for k in range(9):
-    y = CBY + .13 + k * .26
-    for sgn in (-1, 1):
+        cb.cyl((CBX - W_ / 2 - .25, y, CBZ + sgn * D_ / 2), (CBX + W_ / 2 + .25, y, CBZ + sgn * D_ / 2), .16, M['log'], seg=10)
+        cb.cyl((CBX + sgn * W_ / 2, y + .15, CBZ - D_ / 2 - .25), (CBX + sgn * W_ / 2, y + .15, CBZ + D_ / 2 + .25), .16, M['log'], seg=10)
         for e in (-1, 1):
-            cb.cyl((CBX + e * (W_ / 2 + .16), y, CBZ + sgn * D_ / 2), (CBX + e * (W_ / 2 + .17), y, CBZ + sgn * D_ / 2), .135, M['logend'], seg=8)
-            cb.cyl((CBX + sgn * W_ / 2, y + .13, CBZ + e * (D_ / 2 + .16)), (CBX + sgn * W_ / 2, y + .13, CBZ + e * (D_ / 2 + .17)), .135, M['logend'], seg=8)
+            cb.cyl((CBX + e * (W_ / 2 + .25), y, CBZ + sgn * D_ / 2), (CBX + e * (W_ / 2 + .27), y, CBZ + sgn * D_ / 2), .15, M['logend'], seg=10)
+            cb.cyl((CBX + sgn * W_ / 2, y + .15, CBZ + e * (D_ / 2 + .25)), (CBX + sgn * W_ / 2, y + .15, CBZ + e * (D_ / 2 + .27)), .15, M['logend'], seg=10)
+cb.box((CBX, Y0 + H_ / 2, CBZ), (W_ - .1, H_, D_ - .1), M['plank'])
+for sgn in (-1, 1):                                                     # frontones de tablas verticales
+    xg = CBX + sgn * (W_ / 2 + .02)
+    vs = cb.prism([(-D_ / 2, 0), (D_ / 2, 0), (0, RH - .1)], -.06, .06, M['gable'])
+    bmesh.ops.transform(cb.bm, matrix=Matrix.Translation(Vector((xg, WT, CBZ))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
+    for j in range(-7, 8):
+        zz = CBZ + j * .24; hh = (RH - .1) * (1 - abs(j * .24) / (D_ / 2))
+        if hh > .1: cb.box((xg + sgn * .07, WT + hh / 2, zz), (.03, hh, .035), M['log'])
+cb.cyl((CBX + W_ / 2 + .06, WT + .95, CBZ), (CBX + W_ / 2 + .1, WT + .95, CBZ), .3, M['ventana'], seg=16)                 # ojo de buey encendido
+cb.cyl((CBX + W_ / 2 + .1, WT + .95, CBZ), (CBX + W_ / 2 + .14, WT + .95, CBZ), .36, M['log'], seg=16, caps=False)
+# tejado de tejas: dos faldones con filas de tejas escalonadas; nieve gruesa encima dejando ver 15 cm de borde oscuro
+half = D_ / 2 + OV; slope = math.atan2(RH, D_ / 2); Ls = math.hypot(half, RH * half / (D_ / 2))
 for sgn in (-1, 1):
-    zE = CBZ + sgn * (D_ / 2 + .55)
-    cbs.cyl((CBX - W_ / 2 - .5, CBY + H_ + .12, zE), (CBX + W_ / 2 + .5, CBY + H_ + .12, zE), .11, M['snowcap'], seg=10)
-    xx = CBX - W_ / 2 - .4
-    while xx < CBX + W_ / 2 + .4:
-        L_ = random.uniform(.15, .65); cbs.cyl((xx, CBY + H_ + .06, zE), (xx, CBY + H_ + .06 - L_, zE), .045, M['ice'], seg=6, r1=.004); xx += random.uniform(.12, .26)
+    for r_ in range(9):
+        f = (r_ + .5) / 9; zc = CBZ + sgn * (half - f * half); yc = WT - RH * OV / (D_ / 2) + RH * half / (D_ / 2) * f + .04
+        cb.box((CBX, yc + (r_ % 2) * .025, zc), (W_ + 2 * OV, .07 + (r_ % 2) * .04, Ls / 9 + .1), M['shingle'], rx=sgn * slope)
+    f = .61; zc = CBZ + sgn * (half - f * half); yc = WT - RH * OV / (D_ / 2) + RH * half / (D_ / 2) * f
+    cbs.box((CBX, yc + .19 * math.cos(slope), zc + sgn * .19 * math.sin(slope)), (W_ + 2 * OV - .16, .26, Ls * .79), M['snowcap'], rx=sgn * slope)   # deja ver una franja de tejas oscuras abajo
+    xx = CBX - W_ / 2 - OV + .15; ye = WT - RH * OV / (D_ / 2) + .05
+    while xx < CBX + W_ / 2 + OV - .15:
+        L_ = random.uniform(.15, .7); cbs.cyl((xx, ye, CBZ + sgn * (half - .02)), (xx, ye - L_, CBZ + sgn * (half - .02)), .05, M['ice'], seg=6, r1=.004); xx += random.uniform(.12, .26)
+for sgn in (-1, 1):                                                     # tablas de remate del alero (borde oscuro) en los frontones
+    for s2 in (-1, 1):
+        cb.box((CBX + sgn * (W_ / 2 + OV), WT + RH / 2 - RH * OV / (D_ / 2) / 2 + .05, CBZ + s2 * half / 2), (.08, .16, Ls + .1), M['log'], rx=s2 * slope)
+# chimenea de piedras irregulares (atraviesa el faldón de delante y sobresale)
+chx, chz = CBX + 1.25, CBZ + .55
+CT_ = WT + RH - .55 * RH / (D_ / 2) + .95
+cb.box((chx, (CBY + CT_) / 2, chz), (.78, CT_ - CBY, .78), M['mortar'])
+y = CBY; r_ = 0
+while y < CT_ - .1:
+    hh = random.choice([.17, .2, .23])
+    for (dx, dz, ax) in [(0, .41, 'x'), (0, -.41, 'x'), (.41, 0, 'z'), (-.41, 0, 'z')]:
+        n_ = 2; off = (r_ % 2) * .2
+        for i in range(n_):
+            t_ = -.2 + i * .4 + off - .1
+            if abs(t_) > .3: t_ = math.copysign(.3, t_)
+            pos = (chx + dx + (t_ if ax == 'x' else 0), y + hh / 2, chz + dz + (t_ if ax == 'z' else 0))
+            stoneb(cb, pos, (.4, hh - .02, .08) if ax == 'x' else (.08, hh - .02, .4), M[random.choice(['stone3', 'rock', 'stone3', 'rock', 'stone2'])])
+    y += hh; r_ += 1
+cb.box((chx, CT_ + .03, chz), (.98, .1, .98), M['stone3']); cb.box((chx, CT_ + .08, chz), (.5, .04, .5), M['dark'])
+for (ox, oz, sx_, sz_) in [(-.4, 0, .18, .98), (.4, 0, .18, .98), (0, -.4, .98, .18), (0, .4, .98, .18)]: cbs.box((chx + ox, CT_ + .13, chz + oz), (sx_, .08, sz_), M['snowcap'])
+CHIMB = [(round(chx, 2), round(CT_ + .1, 2), round(chz, 2))]
+# fachada de delante (+z): puerta de tablas con marco, dos ventanas con contraventanas verdes y jardinera con nieve
 zF = CBZ + D_ / 2
-for ex in (-.75, .75): cb.cyl((CBX + ex, CBY, zF + 1.15), (CBX + ex, CBY + 2.0, zF + 1.15), .07, M['post'], seg=8)
-cb.box((CBX, CBY + 2.12, zF + .62), (1.9, .07, 1.35), M['plank'], rx=-.22); cbs.box((CBX, CBY + 2.2, zF + .62), (1.95, .08, 1.38), M['snowcap'], rx=-.22)
-xx = CBX - .9
-while xx < CBX + .9:
-    L_ = random.uniform(.1, .35); cbs.cyl((xx, CBY + 1.98, zF + 1.3), (xx, CBY + 1.98 - L_, zF + 1.3), .03, M['ice'], seg=6, r1=.003); xx += random.uniform(.1, .2)
-cb.box((CBX + .62, CBY + 1.55, zF + .26), (.04, .04, .22), M['metal']); cb.box((CBX + .62, CBY + 1.42, zF + .36), (.17, .26, .17), M['lantern']); cb.box((CBX + .62, CBY + 1.57, zF + .36), (.21, .04, .21), M['metal'])
-for (sgn, ax) in [(1, 'z'), (-1, 'z'), (1, 'x'), (-1, 'x')]:                 # nieve amontonada contra las paredes
+cb.box((CBX, Y0 + .85, zF + .18), (.9, 1.7, .06), M['crate']); cb.box((CBX, Y0 + 1.75, zF + .2), (1.1, .12, .1), M['log'])
+for ex in (-.5, .5): cb.box((CBX + ex, Y0 + .85, zF + .2), (.1, 1.8, .1), M['log'])
+for lx in (-1.35, 1.35):
+    cb.box((CBX + lx, Y0 + 1.15, zF + .17), (.7, .7, .05), M['ventana'])
+    cb.box((CBX + lx, Y0 + 1.15, zF + .21), (.06, .74, .04), M['log']); cb.box((CBX + lx, Y0 + 1.15, zF + .21), (.74, .06, .04), M['log'])
+    for e in (-1, 1): cb.box((CBX + lx + e * .52, Y0 + 1.15, zF + .2), (.32, .76, .05), M['contra'], ry=e * .5)
+    cb.box((CBX + lx, Y0 + .72, zF + .3), (.8, .14, .2), M['log']); cbs.box((CBX + lx, Y0 + .82, zF + .3), (.82, .07, .22), M['snowcap'])
+    cb.box((CBX + lx, Y0 + 1.15, CBZ - D_ / 2 - .17), (.7, .7, .05), M['ventana'])
+# porche con tejadillo y farol
+for ex in (-.85, .85): cb.cyl((CBX + ex, CBY, zF + 1.25), (CBX + ex, Y0 + 2.0, zF + 1.25), .08, M['log'], seg=8)
+cb.box((CBX, Y0 + 2.12, zF + .66), (2.1, .08, 1.45), M['shingle'], rx=-.3); cbs.box((CBX, Y0 + 2.22, zF + .66), (2.05, .12, 1.38), M['snowcap'], rx=-.3)
+cb.box((CBX + .72, Y0 + 1.4, zF + .38), (.17, .26, .17), M['lantern']); cb.box((CBX + .72, Y0 + 1.55, zF + .38), (.21, .04, .21), M['metal']); cb.box((CBX + .72, Y0 + 1.56, zF + .27), (.04, .04, .2), M['metal'])
+# leñero adosado en el lado -x
+xs = CBX - W_ / 2 - .25
+for zz in (-1.2, 1.2): cb.cyl((xs - 1.1, CBY, CBZ + zz), (xs - 1.1, Y0 + 1.3, CBZ + zz), .07, M['log'], seg=8)
+cb.box((xs - .55, Y0 + 1.42, CBZ), (1.3, .07, 2.8), M['shingle'], rz=-.35); cbs.box((xs - .55, Y0 + 1.5, CBZ), (1.28, .1, 2.75), M['snowcap'], rz=-.35)
+for k in range(24):
+    r_, c_ = divmod(k, 8); cb.cyl((xs - .25 - r_ * .26, CBY + .14 + (k % 3) * .25, CBZ - 1.05 + c_ * .3), (xs - .9 + r_ * .0, CBY + .14 + (k % 3) * .25, CBZ - 1.05 + c_ * .3), .11, M['logend'], seg=7)
+for sgn in (1, -1):                                                     # nieve amontonada contra las paredes
     for j in range(4):
-        if ax == 'z': cx_, cz_ = CBX - W_ / 2 + .5 + j * (W_ - 1) / 3, CBZ + sgn * (D_ / 2 + .3)
-        else: cx_, cz_ = CBX + sgn * (W_ / 2 + .3), CBZ - D_ / 2 + .5 + j * (D_ - 1) / 3
-        if ax == 'z' and sgn > 0 and abs(cx_ - CBX) < .9: continue
-        cbs.ico((cx_, CBY + .05, cz_), 1, M['snowcap'], sc=(.75, .38, .6) if ax == 'z' else (.6, .38, .75), sub=2)
-xx = CBX - 4.2                                                     # valla de palos delante, con hueco en el camino
-while xx <= CBX + 4.2:
+        cx_, cz_ = CBX - W_ / 2 + .5 + j * (W_ - 1) / 3, CBZ + sgn * (D_ / 2 + .4)
+        if sgn > 0 and abs(cx_ - CBX) < 1.0: continue
+        cbs.ico((cx_, CBY + .05, cz_), 1, M['snowcap'], sc=(.8, .42, .6), sub=2)
+cb.box((CBX - 2.9, CBY + .35, CBZ + 2.9), (.5, .7, .5), M['logend'], ry=.3); cb.cyl((CBX - 2.9, CBY + .72, CBZ + 2.9), (CBX - 2.75, CBY + 1.15, CBZ + 2.7), .025, M['post'], seg=5)   # tocón con hacha
+xx = CBX - 4.4                                                          # valla de palos delante, con hueco en el camino
+while xx <= CBX + 4.4:
     if abs(xx - CBX) > 1.0:
-        yb = hgt(xx, CBZ + 4.3, False); cb.cyl((xx, yb - .2, CBZ + 4.3), (xx, yb + .95, CBZ + 4.3), .06, M['post'], seg=6); cbs.ico((xx, yb + .97, CBZ + 4.3), .09, M['snowcap'], sc=(1, .6, 1), sub=1)
+        yb = hgt(xx, CBZ + 4.5, False); cb.cyl((xx, yb - .2, CBZ + 4.5), (xx, yb + .95, CBZ + 4.5), .06, M['log'], seg=6); cbs.ico((xx, yb + .97, CBZ + 4.5), .09, M['snowcap'], sc=(1, .6, 1), sub=1)
     xx += .9
 for sd in (-1, 1):
     for hy in (.4, .78):
-        x0, x1 = CBX + sd * 1.0, CBX + sd * 4.2; yb = hgt(x0, CBZ + 4.3, False); cb.cyl((x0, yb + hy, CBZ + 4.32), (x1, yb + hy, CBZ + 4.32), .035, M['post'], seg=5)
-CABL = [[round(CBX + lx, 2), round(CBY + 1.25, 2), round(CBZ + D_ / 2 + .9, 2)] for lx in (-1.0, 1.0)] + [[round(CBX + .62, 2), round(CBY + 1.42, 2), round(zF + .6, 2)]]
+        x0, x1 = CBX + sd * 1.0, CBX + sd * 4.4; yb = hgt(x0, CBZ + 4.5, False); cb.cyl((x0, yb + hy, CBZ + 4.52), (x1, yb + hy, CBZ + 4.52), .035, M['log'], seg=5)
+CABL = [[round(CBX + lx, 2), round(Y0 + 1.15, 2), round(zF + .9, 2)] for lx in (-1.35, 1.35)] + [[round(CBX + .72, 2), round(Y0 + 1.4, 2), round(zF + .7, 2)], [round(CBX + W_ / 2 + .8, 2), round(WT + .95, 2), round(CBZ, 2)]]
 cb.finish(); cbs.finish()
 import json; json.dump({'granjaY': round(GY, 3), 'chimeneas': CHIM, 'chimeneaBosque': CHIMB, 'cabanaLuz': CABL, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera84.glb'), export_format='GLB', export_apply=True)

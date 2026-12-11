@@ -15,20 +15,34 @@
     return Array.isArray(p1) ? p1.map((_, j) => f(p0[j], p1[j], p2[j], p3[j])) : f(p0, p1, p2, p3); }
   const N = (t, s) => Math.sin(t * 1.7 + s) * .6 + Math.sin(t * 2.9 + s * 2.1) * .4;
   const T = 7;
-  // v3 (11-12, el usuario: «que la cámara suba por encima de los árboles; se corta el francotirador»): grúa hacia arriba desde el
-  // cazador (sale por ABAJO del plano, nunca cortado de lado), vuelo rasante por encima de las copas hacia el humo y picado al claro.
-  // v4 (11-12, el usuario: «algo no me gusta cuando se acerca a la casa»): antes bajaba pegada al tejado, se metía en la esquina
-  // y volvía a subir (sube-baja). Ahora: bajada limpia a una vista 3/4 DE FRENTE a la altura de una persona (puerta, porche, farol,
-  // ventanas encendidas, humo detrás), empuje lento y la cámara sube siguiendo el humo hasta meterse en él. Pantalla gris solo al final.
-  const P = [[0, [-56.5, 2.85, -13.4]], [1.45, [-56.95, 2.9, -14.3]], [2.15, [-57.1, 9.5, -14.8]], [2.85, [-58.8, 13.1, -20.3]], [3.7, [-61.3, 13.0, -27.0]],
-    [4.4, [-60.0, 7.5, -29.0]], [5.0, [-60.2, 3.4, -30.2]], [5.6, [-60.5, 3.4, -30.5]], [6.2, [-61.6, 4.6, -31.6]], [6.7, [-63.2, 7.4, -32.8]], [T, [-63.9, 10.6, -35.0]]];
-  const L = [[0, [-59.3, 3.0, -18.4]], [1.45, [-59.7, 3.15, -18.2]], [2.15, [-60.5, 8.6, -21.5]], [2.85, [-63.4, 9.5, -33.0]], [3.7, [-65.0, 7.5, -35.5]],
-    [4.4, [-65.6, 4.2, -35.6]], [5.0, [-65.6, 3.6, -35.2]], [5.6, [-65.4, 4.0, -35.2]], [6.2, [-64.9, 8.5, -35.6]], [6.7, [-64.3, 11.5, -35.4]], [T, [-63.6, 14.5, -35.1]]];
-  const F = [[0, 38], [1.45, 35], [2.15, 44], [2.85, 56], [3.7, 58], [4.4, 50], [5.0, 50], [5.6, 47], [6.2, 50], [6.7, 58], [T, 64]];
-  function cam(t) { const p = CR(t, P), l = CR(t, L), fov = K(t, F);
-    const sh = .03 + .05 * u(t, 2.2, 2.8) * (1 - u(t, 4.4, 5.0));   // al hombro; más temblor en el vuelo
-    const j = [N(t * 3.1, 1) * sh, N(t * 2.7, 4) * sh * .8, N(t * 3.3, 7) * sh];
-    return { p: p.map((v, i) => v + j[i]), l: l.map((v, i) => v + j[i] * 1.6), fov, noFire: true }; }
+  // v5 (11-12, el usuario: «no me gusta cuando baja al suelo enfrente de la casa; la cámara parece que va a parones»):
+  // la cámara ya NO baja al suelo: grúa desde el cazador, vuelo por encima de las copas, vista AÉREA 3/4 de la cabaña en su claro,
+  // giro alrededor hasta la chimenea y se mete en el humo. SIN PARONES: una sola curva (Catmull-Rom) recorrida por LONGITUD DE ARCO
+  // con un perfil de velocidad suave (arranca, corre sobre los árboles, más pausada en la cabaña); el zoom va en la misma curva.
+  const PRE = [[0, { p: [-56.5, 2.85, -13.4], l: [-59.3, 3.0, -18.4], f: 38 }], [1.45, { p: [-56.95, 2.9, -14.3], l: [-59.7, 3.15, -18.2], f: 35 }]];
+  const KS = [PRE[1][1],
+    { p: [-57.1, 9.5, -14.8], l: [-60.5, 8.6, -21.5], f: 44 }, { p: [-58.8, 13.1, -20.3], l: [-63.4, 9.5, -33.0], f: 54 },
+    { p: [-60.6, 13.4, -25.6], l: [-65.2, 6.5, -35.5], f: 56 }, { p: [-59.6, 8.4, -29.4], l: [-65.8, 4.3, -35.8], f: 54 },
+    { p: [-59.9, 9.6, -31.0], l: [-65.6, 5.0, -35.8], f: 56 }, { p: [-61.3, 10.6, -32.9], l: [-64.9, 7.4, -35.5], f: 54 },
+    { p: [-63.4, 10.9, -34.6], l: [-64.3, 14.0, -35.3], f: 58 }, { p: [-64.2, 11.6, -35.1], l: [-63.8, 15.5, -35.1], f: 64 }];
+  const KV = KS.map(o => [...o.p, ...o.l, o.f]);
+  function spl(s) { const n = KV.length, i = Math.min(n - 2, Math.floor(s)), q = s - i, P = j => KV[Math.max(0, Math.min(n - 1, j))];
+    const a = P(i - 1), b = P(i), c = P(i + 1), d = P(i + 2);
+    return b.map((_, j) => .5 * (2 * b[j] + (-a[j] + c[j]) * q + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * q * q + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * q * q * q)); }
+  const NS = 2000, SS = [0], ARC = [0]; { let prev = spl(0); for (let k = 1; k <= NS; k++) { const s = k / NS * (KV.length - 1), v = spl(s);
+      const dp = Math.hypot(v[0] - prev[0], v[1] - prev[1], v[2] - prev[2]), dl = Math.hypot(v[3] - prev[3], v[4] - prev[4], v[5] - prev[5]);
+      SS.push(s); ARC.push(ARC[k - 1] + dp + .35 * dl); prev = v; } }
+  const T0 = 1.45, vel = t => (.18 + .82 * sm((t - T0) / .8)) * (1 + .5 * Math.exp(-Math.pow((t - 3.2) / .9, 2))) * (1 - .5 * sm((t - 4.2) / .9) + .9 * sm((t - 6.1) / .6)) + .0001;
+  const DT = [0]; for (let k = 1; k <= 1000; k++) { const t = T0 + (T - T0) * k / 1000; DT.push(DT[k - 1] + vel(t)); }
+  function sAt(t) { const k = (t - T0) / (T - T0) * 1000, i = Math.min(999, Math.floor(k)), d = (DT[i] + (DT[i + 1] - DT[i]) * (k - i)) / DT[1000] * ARC[NS];
+    let lo = 0, hi = NS; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ARC[m] < d) lo = m; else hi = m; }
+    const r = (d - ARC[lo]) / Math.max(1e-9, ARC[hi] - ARC[lo]); return SS[lo] + (SS[hi] - SS[lo]) * r; }
+  function cam(t) { let p, l, fov;
+    if (t <= T0) { const x = t / T0, k = .5 * x + .5 * x * x, A = PRE[0][1], B = PRE[1][1]; p = A.p.map((v, i) => v + (B.p[i] - v) * k); l = A.l.map((v, i) => v + (B.l[i] - v) * k); fov = A.f + (B.f - A.f) * k; }
+    else { const v = spl(sAt(Math.min(t, T))); p = v.slice(0, 3); l = v.slice(3, 6); fov = v[6]; }
+    const sh = .025 + .02 * u(t, 2.2, 2.8) * (1 - u(t, 4.4, 5.0));          // temblor suave de cámara al hombro (lento, sin tirones)
+    const j = [N(t * 1.3, 1) * sh, N(t * 1.1, 4) * sh * .8, N(t * 1.2, 7) * sh];
+    return { p: p.map((v, i) => v + j[i]), l: l.map((v, i) => v + j[i] * 1.4), fov, noFire: true }; }
   const WORDS = [[0, 'Y DESDE'], [.4, 'LEJOS'], [.9, 'IGUAL QUE'], [1.4, 'SABES'], [1.8, 'QUÉ CASA'], [2.3, 'TIENE GENTE'], [2.9, 'POR EL HUMO'], [3.5, 'DEL TEJADO'], [4.6, 'SE SABE'], [5.1, 'DÓNDE HAY'], [5.6, 'ALGUIEN'], [6.0, 'RESPIRANDO']];
   const word = t => { let w = ''; for (const [a, s] of WORDS) if (t >= a) w = s; return w; };
   const CROUCH = { hip: [0, 170], L: [-70, 0], R: [70, 0], kneeOut: .55, rotL: -10, rotR: 10 };

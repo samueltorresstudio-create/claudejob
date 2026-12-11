@@ -55,3 +55,5 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - (11-12) «Se corta el francotirador»: cuando la cámara se aleja de un personaje, que salga del plano limpio (por abajo y centrado en una grúa), nunca medio cortado por un lado ni con la cabeza cortada arriba.
 - (11-12) Capucha del francotirador: NADA encima de la cabeza (quitado el montón de nieve).
 - (11-12) Al llegar a un edificio: nada de sube-baja de cámara ni de planos pegados a un tejado o una esquina. Llegar en un solo arco a una vista 3/4 de frente a la altura de una persona y de ahí seguir hacia el siguiente objetivo. Fundidos a negro/gris cortos (≤0,3 s).
+- (11-12) «La cámara parece que va a parones»: no interpolar con smoothstep por tramo (frena en cada punto) ni el zoom por tramos. Usar una sola curva recorrida por longitud de arco con perfil de velocidad suave, y COMPROBAR la velocidad por fotograma (que no baje a ~0 a mitad) antes de renderizar. Ejemplo: 84_helado/three/clip84d_def.js.
+- (11-12) No bajar la cámara al suelo delante de una casa: mejor vista aérea 3/4 desde arriba.
