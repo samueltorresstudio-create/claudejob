@@ -58,14 +58,18 @@ const prismaticos = (y) => `<path d="M480,${y - 260} L560,${y - 20} M710,${y - 2
   <rect x="567" y="${y + 10}" width="56" height="36" fill="#4a443c" stroke="${TKc}" stroke-width="6"/>`;
 ROPA.com = (P, y0, y1) => ROPA.guerrera(P, y0, y1) + capa(P, y0) + prismaticos(y0 + P.h * .3);
 ROPA.helado3 = (P, y0, y1) => ROPA.helado(P, y0, y1) + capa(P, y0);
-const ushanka = id => { const fur = (x0, x1, y, r, c) => { let o = ''; for (let x = x0; x <= x1; x += r * 1.05) o += `<circle cx="${x}" cy="${y + Math.sin(x * .09) * 7}" r="${r + (x * 7 % 8)}" fill="${c}"/>`; return o; };
-  return `<defs><radialGradient id="${id}Us" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7a5a3e"/><stop offset="1" stop-color="#4e3624"/></radialGradient></defs>
-  ${[-1, 1].map(sd => `<path d="M${590 + sd * 270},530 C${590 + sd * 330},560 ${590 + sd * 345},700 ${590 + sd * 330},860 C${590 + sd * 300},900 ${590 + sd * 240},900 ${590 + sd * 225},860 L${590 + sd * 225},560Z" fill="#c9b08e" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
-    <path d="M${590 + sd * 285},870 C${590 + sd * 290},930 ${590 + sd * 270},960 ${590 + sd * 280},1010" stroke="#3a2a1c" stroke-width="7" fill="none"/>`).join('')}
-  <path d="M290,560 C280,420 400,330 590,325 C780,330 900,420 890,560 Z" fill="url(#${id}Us)" stroke="${TKc}" stroke-width="14" stroke-linejoin="round"/>
-  <path d="M590,330 L590,470" stroke="#3a2818" stroke-width="10"/><path d="M420,380 C470,350 520,340 560,340" stroke="#9a7a58" stroke-width="16" fill="none" stroke-linecap="round"/>
-  <rect x="250" y="500" width="680" height="110" rx="50" fill="#c9b08e" stroke="${TKc}" stroke-width="12"/>${fur(270, 910, 505, 20, '#dcc6a4')}${fur(280, 900, 590, 16, '#b89c78')}
-  <path d="M400,330 C470,300 560,296 640,300 C720,306 800,340 850,380" stroke="#f7fbff" stroke-width="28" fill="none" stroke-linecap="round"/>`; };
+// ushanka v2 (11-12, el usuario: «el gorro está bug»): las orejeras cuelgan POR FUERA de la cabeza (no se cruzan con el contorno),
+// copa ajustada a la cabeza con dos costuras, ribete de piel ancho y esponjoso, y un poco de nieve DENTRO de la copa (nada flotando).
+const ushanka = id => { const fur = (x0, x1, y, r, c) => { let o = ''; for (let x = x0; x <= x1; x += r * 1.05) o += `<circle cx="${x}" cy="${y + Math.sin(x * .09) * 6}" r="${r + (x * 7 % 7)}" fill="${c}"/>`; return o; };
+  return `<defs><radialGradient id="${id}Us" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#8a6644"/><stop offset="1" stop-color="#553b26"/></radialGradient>
+    <linearGradient id="${id}Uf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2cfae"/><stop offset="1" stop-color="#b4977a"/></linearGradient></defs>
+  ${[-1, 1].map(sd => `<path d="M${590 + sd * 300},560 C${590 + sd * 360},600 ${590 + sd * 372},720 ${590 + sd * 352},840 C${590 + sd * 330},880 ${590 + sd * 290},876 ${590 + sd * 282},840 C${590 + sd * 300},760 ${590 + sd * 300},660 ${590 + sd * 282},580Z" fill="url(#${id}Uf)" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M${590 + sd * 318},850 C${590 + sd * 322},900 ${590 + sd * 312},930 ${590 + sd * 320},975" stroke="#3a2a1c" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}
+  <path d="M282,575 C270,430 400,338 590,334 C780,338 910,430 898,575 Z" fill="url(#${id}Us)" stroke="${TKc}" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M590,340 C585,420 588,480 590,540 M455,372 C470,440 476,500 470,550 M725,372 C710,440 704,500 710,550" stroke="#3e2a1a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M430,372 C480,350 530,344 570,344" stroke="#a5835e" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M470,352 C520,336 660,334 710,352 C680,370 640,362 600,372 C560,362 510,372 470,352Z" fill="#f4f8fc" stroke="${TKc}" stroke-width="6"/>
+  <rect x="250" y="510" width="680" height="120" rx="56" fill="url(#${id}Uf)" stroke="${TKc}" stroke-width="12"/>${fur(272, 908, 516, 19, '#ead9bc')}${fur(282, 898, 612, 15, '#b9a07f')}`; };
 CAST82.com = { tipo: 'flaco', ropa: 'com', pal: 'KAKI2', hat: id => `<g transform="translate(0,-30)">${ushanka(id)}</g>` };
 CAST82.hel3 = Object.assign({}, CAST82.hel, { ropa: 'helado3' });
 // puñado de nieve en la mano (bola irregular con contorno y migas)

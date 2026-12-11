@@ -337,7 +337,7 @@ for (x, z) in [(13, -47), (16, -44), (-3, -50), (9, -53), (-6, -45), (19, -51)]:
 lv.finish(); tk.finish()
 tg = OB('telegrafo', .01); tw = OB('telegrafo_cables', 0)
 PT = []
-for k in range(-6, 7):
+for k in range(0):
     x = k * 9.0 + 1.5; z = 14.5; y0 = hgt(x, z, False); PT.append((x, y0 + 6.2, z))
     tg.cyl((x, y0 - .3, z), (x, y0 + 6.4, z), .13, M['post'], seg=10, r1=.1); tg.box((x, y0 + 6.0, z), (1.5, .12, .14), M['post'])
     for dx in (-.6, -.2, .2, .6): tg.cyl((x + dx, y0 + 6.06, z), (x + dx, y0 + 6.22, z), .04, M['tin'], seg=6)
@@ -369,18 +369,20 @@ GX0, GX1, GZ = -0.2, 7.2, -17.5; GY = hgt(3.5, -15, False)
 def col(x, z, h, w=.36, d=.5, y0=0., ax='x'):
     sz = (w, h - y0, d) if ax == 'x' else (d, h - y0, w)
     gj.box((x, GY - .2 + (h + y0) / 2 + .1, z), (sz[0], sz[1] + .2, sz[2]), M['stone'], ry=random.uniform(-.03, .03))
-    if ax == 'x':                                               # cara de delante (hacia el enemigo): mampostería de piedras irregulares
+    faces = [(0, -.25)] if ax == 'x' else [(-.25, 0), (.25, 0)]  # mampostería de piedras irregulares (delante; en las paredes de los lados, por las dos caras)
+    for (fx, fz) in faces:
         for k in range(int((h - y0) / .2)):
             for j in (-1, 1):
                 if random.random() < .88:
-                    m = M[random.choice(['stone', 'stone2', 'stone3', 'stone2', 'rock' if random.random() < .15 else 'stone'])]
-                    gj.ico((x + j * .085 + random.uniform(-.03, .03), GY + y0 + .11 + k * .2 + random.uniform(-.03, .03), z - .25), 1, m, sc=(random.uniform(.09, .12), random.uniform(.075, .1), .05), sub=1)
+                    m = M[random.choice(['stone', 'stone2', 'stone3', 'stone2', 'stone3' if random.random() < .3 else 'stone'])]
+                    ox, oz = (j * .085, 0) if ax == 'x' else (0, j * .085)
+                    sc = (random.uniform(.09, .12), random.uniform(.075, .1), .045) if ax == 'x' else (.045, random.uniform(.075, .1), random.uniform(.09, .12))
+                    gj.ico((x + fx + ox + random.uniform(-.03, .03), GY + y0 + .11 + k * .2 + random.uniform(-.03, .03), z + fz + oz), 1, m, sc=sc, sub=2)
     c = (x, GY + h + .02, z); gs.ico(c, 1, M['snowcap'], sc=((w * .62, .1, d * .62) if ax == 'x' else (d * .62, .1, w * .62)), sub=2)
 x = GX0                                                        # muro de delante, con la TRONERA en x≈3.0
 while x <= GX1:
     h = 1.05 + random.uniform(-.12, .14) - (.45 if x > 6.3 else 0)
-    if 2.8 < x < 3.25: col(x, GZ, .52); col(x, GZ, h, y0=.82)
-    else: col(x, GZ, h)
+    col(x, GZ, h)                                             # (sin tronera: asoman por encima del muro)
     x += .36
 z = GZ                                                         # pared izquierda, alta en la esquina y rota hacia atrás, con ventana
 while z <= -11.6:
@@ -422,9 +424,6 @@ for i in range(46):                                            # carámbanos col
     hh = random.uniform(.06, .22); gj.cyl((x, GY + .98, GZ - .25), (x, GY + .98 - hh, GZ - .25), .022, M['ice'], seg=6, r1=.002)
 for i in range(16):                                            # nieve amontonada contra el pie del muro
     x = GX0 + i * .5 + random.uniform(-.1, .1); gs.ico((x, GY - .05, GZ - .45), 1, M['snowcap'], sc=(random.uniform(.45, .7), random.uniform(.2, .34), .4), sub=2)
-for k, (x0, w, dr) in enumerate([(4.75, .9, .7), (.9, .7, .45)]):   # sábanas blancas echadas por encima del muro
-    gj.box((x0, GY + 1.1, GZ), (w, .05, .62), M['sheet']); gj.box((x0, GY + 1.08 - dr / 2, GZ - .31), (w * .96, dr, .04), M['sheet'], rx=-.08)
-    gj.box((x0 - w * .3, GY + 1.06 - dr * .55, GZ - .34), (.06, dr * .9, .05), M['sheet'])
 gj.cyl((6.0, GY - .2, -18.6), (6.15, GY + .9, -18.5), .035, M['post'], seg=6); gj.box((6.15, GY + .98, -18.5), (.2, .26, .04), M['metal'])   # pala clavada en la nieve
 gj.finish(); gs.finish()
 sv = OB('estufa', .015)                 # estufa de hierro con tubo y cazo humeando (el vapor lo pone three)

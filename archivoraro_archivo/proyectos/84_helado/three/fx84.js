@@ -28,7 +28,7 @@ window.FX84 = (() => {
   function shot(k, meta, ground) { document.getElementById('bg').src = 'boc84/bg_' + k + '.jpg'; draw(BOC[k], meta[k], ground); }
   // draw(B, cam, ground): B = { chars: () => [...], fx: ['tipo:id' | {k, id, a}], word, k } — lo usan las fotos y el clip (clip84.js)
   function draw(B, cam, ground) {
-    const chars = B.chars().map(c => { if (c.wall) { const w = proj(cam, [c.foot[0], c.wall, -17.75]); c.clipY = w[1]; }   // escondido detrás del muro: se corta en el borde de arriba del muro
+    const chars = B.chars().map(c => { if (c.wall) { const w = proj(cam, [c.foot[0], c.wall + .06, -17.3]); c.clipY = w[1]; }   // escondido detrás del muro: se corta en el borde de arriba del muro
       if (c.foot[1] === 'SUELO') c.foot = [c.foot[0], ground, c.foot[2]]; if (c.foot[1] === 'SUELO-') { c.foot = [c.foot[0], ground - 1.0, c.foot[2]]; c.buried = ground; } return c; }); let ex = '', pre = '';
     const by = id => chars.find(c => c.id === id);
     // mano que va a un punto de OTRO personaje (p. ej. la colleja: la mano del sargento sobre el casco del helado): pose.R.to = [id, x, y]
@@ -59,7 +59,11 @@ window.FX84 = (() => {
         const [hx, hy] = c.handXY || [x - 300, y]; ex += `<g transform="translate(${hx + 60},${hy - 120}) rotate(35)"><rect x="-9" y="-22" width="18" height="44" rx="5" fill="#d8a640" stroke="#1a1210" stroke-width="5"/><rect x="-9" y="-22" width="18" height="10" fill="#b07a20"/></g>`;
         for (let i = 0; i < 14; i++) { const px = x + 40 + i * 22, py = y + 140 + Math.sin(i * 1.7) * 40 - (i % 3) * 30; ex += `<circle cx="${px}" cy="${py}" r="${8 + i % 3 * 5}" fill="#ffffff" opacity=".9" stroke="#9aa8b8" stroke-width="2"/>`; } }
     }
-    DRAW(cam, chars, FXDEFS + ex + wordSVG(B.word));
+    let lip = '';                                                          // labio de nieve encima del corte del muro (tapa la raya recta)
+    chars.filter(c => c.wall).forEach(c => { const a = pt(cam, c, 60, 0)[0], b = pt(cam, c, 1130, 0)[0], [, , S] = pt(cam, c, 595, 1000), y = c.clipY, r = Math.max(8, 80 * S), n = Math.max(4, Math.round((b - a) / (r * 1.6)));
+      let d = `M${a},${y + r * .5}`; for (let i = 0; i < n; i++) { const x0 = a + (b - a) * i / n, x1 = a + (b - a) * (i + 1) / n; d += ` Q${(x0 + x1) / 2},${y - r * (.55 + .35 * ((i * 7 + c.id.length) % 3) / 2)} ${x1},${y + r * .05}`; }
+      lip += `<path d="${d} L${b},${y + r * 1.1} L${a},${y + r * 1.1}Z" fill="#f4f8fc"/><path d="${d}" fill="none" stroke="#2a1a14" stroke-width="${Math.max(2, r * .1)}" stroke-linejoin="round" stroke-linecap="round"/>`; });
+    DRAW(cam, chars, FXDEFS + ex + lip + wordSVG(B.word));
   }
   return { shot, draw, wordSVG };
 })();
