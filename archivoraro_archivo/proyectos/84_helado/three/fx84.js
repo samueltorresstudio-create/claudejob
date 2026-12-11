@@ -48,6 +48,7 @@ window.FX84 = (() => {
       const m = h.e.parentNode.getCTM(), handSvg = `<g transform="matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})">${h.html}</g>`;
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
     for (const f of B.fx || []) { const [kind, id, amt] = typeof f === 'string' ? [...f.split(':'), 1] : [f.k, f.id, f.a ?? 1], c = by(id); if (!c || amt <= 0) continue;
+      if (window.FXX && FXX[kind]) { ex += FXX[kind](cam, c, f, amt, pt); continue; }   // efectos nuevos del 84 v2 (chars84.js)
       if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }
       if (kind === 'manoNieve') { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }).sort((p, q) => p[0] - q[0]);
         const [x, y] = H[c.flip ? 0 : H.length - 1], [, , S] = pt(cam, c, 595, 1000); ex += `<g transform="translate(${x},${y - 10 * S}) scale(${S * .75 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }   // puñado de nieve en la mano derecha
@@ -69,7 +70,7 @@ window.FX84 = (() => {
         const sp = .4 + 1.2 * (1 - amt), opc = Math.min(1, amt * 1.5); ex += `<g opacity="${opc.toFixed(2)}">`;
         for (let i = 0; i < 18; i++) { const a = -2.6 + i * .17, d = (60 + (i * 37 % 90)) * S * 2.4 * sp; ex += `<circle cx="${(x + Math.cos(a) * d).toFixed(0)}" cy="${(y + Math.sin(a) * d).toFixed(0)}" r="${(6 + i % 4 * 4) * S * 2.4}" fill="#ffffff" stroke="#8a9aac" stroke-width="2"/>`; }
         ex += [0, 1, 2].map(i => { const a = -1.9 + i * .5; return `<path d="M${x + Math.cos(a) * 90 * S * 2.4},${y + Math.sin(a) * 90 * S * 2.4} l${Math.cos(a) * 60 * S * 2.4},${Math.sin(a) * 60 * S * 2.4}" stroke="#1a1210" stroke-width="${10 * S * 2.4}" stroke-linecap="round"/>`; }).join('') + '</g>'; }
-      if (kind === 'aliento' || kind === 'alientoG') { const sg = c.flip ? -1 : 1, [x, y, S] = pt(cam, c, 600 + sg * 60, 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 80 * S * g);
+      if (kind === 'aliento' || kind === 'alientoG') { const sg = (c.flip ? -1 : 1) * (c.breathDir || 1), [x, y, S] = pt(cam, c, 600 + sg * 60, c.mouthY ?? 690), g = kind === 'alientoG' ? 1.6 : 1, r0 = Math.max(10, 80 * S * g);
         ex += humo(x + sg * r0 * 1.2, y + r0 * .3, [sg, -.45], Math.max(110, 1300 * S * g), r0, B.k ?? .5, amt * .75); }   // sale de la boca hacia un lado (sin tapar la cara)
       if (kind === 'enterrado') { const gy = c.buried ?? c.foot[1] + .55, g = proj(cam, [c.foot[0], gy + .05, c.foot[2]]), g2 = proj(cam, [c.foot[0] + .6, gy, c.foot[2]]), w = Math.abs(g2[0] - g[0]);
         c.clipY = g[1]; let d = `M${g[0] - w * 1.6},${g[1] + w * .35}`; for (let i = 0; i < 5; i++) { const x0 = g[0] - w * 1.6 + i * w * .64; d += ` Q${x0 + w * .32},${g[1] - w * (.28 + .1 * (i % 2))} ${x0 + w * .64},${g[1] + (i === 4 ? w * .35 : -w * .05)}`; } ex = `<path d="${d}Z" fill="#f6f9fc" stroke="#5a6a7c" stroke-width="${Math.max(3, w * .03)}" stroke-linejoin="round"/>` + ex; }
@@ -78,11 +79,12 @@ window.FX84 = (() => {
         const [hx, hy] = c.handXY || [x - 300, y]; ex += `<g transform="translate(${hx + 60},${hy - 120}) rotate(35)"><rect x="-9" y="-22" width="18" height="44" rx="5" fill="#d8a640" stroke="#1a1210" stroke-width="5"/><rect x="-9" y="-22" width="18" height="10" fill="#b07a20"/></g>`;
         for (let i = 0; i < 14; i++) { const px = x + 40 + i * 22, py = y + 140 + Math.sin(i * 1.7) * 40 - (i % 3) * 30; ex += `<circle cx="${px}" cy="${py}" r="${8 + i % 3 * 5}" fill="#ffffff" opacity=".9" stroke="#9aa8b8" stroke-width="2"/>`; } }
     }
+    for (const o of B.over || []) if (window.FXX && FXX[o.k]) ex += FXX[o.k](cam, null, Object.assign({}, o, o.onId ? { on: by(o.onId) } : {}, o.fromId ? { from: by(o.fromId) } : {}), o.a ?? 1, pt);   // efectos sin personaje (mira, sello, conejo, cartel, reloj)
     let lip = '';                                                          // labio de nieve encima del corte del muro (tapa la raya recta)
     chars.filter(c => c.wall).forEach(c => { const a = pt(cam, c, 60, 0)[0], b = pt(cam, c, 1130, 0)[0], [, , S] = pt(cam, c, 595, 1000), y = c.clipY, r = Math.max(8, 80 * S), n = Math.max(4, Math.round((b - a) / (r * 1.6)));
       let d = `M${a},${y + r * .5}`; for (let i = 0; i < n; i++) { const x0 = a + (b - a) * i / n, x1 = a + (b - a) * (i + 1) / n; d += ` Q${(x0 + x1) / 2},${y - r * (.55 + .35 * ((i * 7 + c.id.length) % 3) / 2)} ${x1},${y + r * .05}`; }
       lip += `<path d="${d} L${b},${y + r * 1.1} L${a},${y + r * 1.1}Z" fill="#f4f8fc"/><path d="${d}" fill="none" stroke="#2a1a14" stroke-width="${Math.max(2, r * .1)}" stroke-linejoin="round" stroke-linecap="round"/>`; });
-    DRAW(cam, chars, FXDEFS + ex + lip + (B.fade > 0 ? `<rect x="-50" y="-50" width="1200" height="2050" fill="#141418" opacity="${Math.min(1, B.fade).toFixed(3)}"/>` : '') + wordSVG(B.word));   // B.fade: fundido a negro (transición por el humo)
+    DRAW(cam, chars, FXDEFS + ex + lip + (B.top || []).map(o => window.FXX && FXX[o.k] ? FXX[o.k](cam, null, o, o.a ?? 1, pt) : '').join('') + (B.fade > 0 ? `<rect x="-50" y="-50" width="1200" height="2050" fill="#141418" opacity="${Math.min(1, B.fade).toFixed(3)}"/>` : '') + wordSVG(B.word));   // B.fade: fundido a negro (transición por el humo)
   }
   return { shot, draw, wordSVG };
 })();

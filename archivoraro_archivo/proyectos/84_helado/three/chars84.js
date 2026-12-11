@@ -157,3 +157,147 @@ const capucha3 = id => { const O = `M590,288 C800,288 960,400 1010,600 C1050,770
   ${[-1, 1].map(sd => `<path d="M${590 + sd * 70},1080 C${590 + sd * 80},1140 ${590 + sd * 60},1190 ${590 + sd * 74},1250" stroke="#d9cdb4" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="${590 + sd * 74 - 14}" y="1240" width="28" height="44" rx="10" fill="#8a5e36" stroke="${TKc}" stroke-width="5"/>`).join('')}
 `; };   // (11-12) SIN el montón de nieve encima de la cabeza (al usuario no le gusta)
 CAST82.ene.hat = id => capucha3(id);
+// ---- (11-12) FRANCOTIRADOR TUMBADO con cuerpo (el usuario: «parece que solo tiene cabeza y no cuerpo, rarísimo»).
+// Dibujo en coordenadas del personaje (pies del dibujo en 595,2100; 1700 = altura). Cabeza del reparto (PJ82 recortada) levantada delante
+// y el cuerpo TUMBADO detrás en horizontal: bata blanca con pliegues, cinturón, piernas, botas con suela, sábana con nieve por encima,
+// antebrazos delante sujetando el fusil. o = { ...ch, len: largo del cuerpo (def. 1500), breath: 0-1 (el pecho sube), kick: 0-1 (mueve un pie) }
+window.PRONE = function (ch) {
+  const id = ch.id, L = ch.len || 620, by = 2060, k = ch.breath || 0, kick = ch.kick || 0;
+  const head = PJ82(Object.assign({}, ch, { pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
+  const ink = '#1a1210', W1 = '#f4f6f8', W2 = '#dde4ea', W3 = '#b9c4ce';
+  const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
+  let s = `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath>
+    <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
+  // botas (suelas hacia arriba-atrás)
+  const boot = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-40,-150 L70,-150 L80,40 L-50,40 Z" fill="#5a3a22" stroke="${ink}" stroke-width="14" stroke-linejoin="round"/><rect x="-62" y="20" width="150" height="40" rx="12" fill="#2e2018" stroke="${ink}" stroke-width="12"/></g>`;
+  s += boot(x1 + 60, by - 190, -78 + 10 * kick) + boot(x1 + 20, by - 80, -86);
+  // cuerpo: bata blanca (tubo tumbado), piernas separadas al final
+  s += `<path d="M${x0 - 60},${by - 40} C${x0 - 90},${top + 40} ${x0 + 40},${top - 20} ${x0 + 260},${top - 10} C${x0 + L * .45},${top + 10} ${x0 + L * .6},${top + 30} ${x1 - 120},${by - 250}
+     L${x1 + 40},${by - 230} C${x1 + 90},${by - 200} ${x1 + 80},${by - 130} ${x1 + 20},${by - 120} L${x1 - 60},${by - 140} L${x1 + 10},${by - 110} C${x1 + 60},${by - 90} ${x1 + 40},${by - 20} ${x1 - 20},${by - 15}
+     L${x0 + 40},${by - 10} Z" fill="url(#pg${id})" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>`;
+  // pliegues y camuflaje suave
+  for (let i = 0; i < 7; i++) { const x = x0 + 220 + i * L / 8; s += `<path d="M${x},${top + 30 + i * 6} q30,60 -10,120" stroke="${W3}" stroke-width="10" fill="none" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 9; i++) { const x = x0 + 150 + (i * 173) % (L - 200), y = top + 70 + (i * 61) % 160; s += `<ellipse cx="${x}" cy="${y}" rx="${50 + i % 3 * 20}" ry="${22 + i % 2 * 10}" fill="#cfd8e0" opacity=".7"/>`; }
+  // cinturón con cartucheras
+  const bx = x0 + L * .42; s += `<path d="M${bx},${top + 18} L${bx + 40},${by - 12}" stroke="#6a4a2a" stroke-width="44"/><path d="M${bx},${top + 18} L${bx + 40},${by - 12}" stroke="${ink}" stroke-width="6" fill="none" opacity=".5"/>`;
+  for (let i = 0; i < 2; i++) s += `<rect x="${bx - 80 - i * 90}" y="${top + 120}" width="70" height="80" rx="10" fill="#8a6038" stroke="${ink}" stroke-width="8"/>`;
+  // sábana de camuflaje por encima de la espalda, con nieve
+  s += `<path d="M${x0 + 120},${top + 40} C${x0 + 200},${top - 70} ${x0 + L * .5},${top - 60} ${x0 + L * .78},${top - 10} C${x0 + L * .82},${top + 60} ${x0 + L * .7},${top + 150} ${x0 + L * .55},${top + 140}
+     C${x0 + L * .4},${top + 175} ${x0 + 300},${top + 150} ${x0 + 180},${top + 170} Z" fill="#fbfcfd" stroke="${ink}" stroke-width="12" stroke-linejoin="round" opacity=".97"/>
+     <path d="M${x0 + 170},${top - 2} C${x0 + 300},${top - 75} ${x0 + L * .5},${top - 70} ${x0 + L * .74},${top - 22}" stroke="#ffffff" stroke-width="40" fill="none" stroke-linecap="round"/>
+     <path d="M${x0 + 300},${top + 160} l20,40 m120,-35 l10,45 m140,-40 l15,40 m150,-45 l5,40" stroke="${W3}" stroke-width="10" stroke-linecap="round"/>`;
+  const body = s; s = '';
+  // cabeza levantada delante (la del reparto, recortada por el cuello) y bajada hasta el suelo
+  s += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})" transform="translate(0,-${0})">${head}</g></g>`;
+  // antebrazos delante (mangas blancas) y manos con guante
+  s += '<!--C-->';
+  s += `<path d="M${x0 + 80},${by - 150} L${x0 - 360},${by - 120}" stroke="${ink}" stroke-width="130" stroke-linecap="round"/><path d="M${x0 + 80},${by - 150} L${x0 - 360},${by - 120}" stroke="${W2}" stroke-width="104" stroke-linecap="round"/>`;
+  // fusil tumbado delante, apuntando hacia delante
+  s += `<g transform="translate(${x0 - 260},${by - 170})"><path d="M-620,-14 L60,-14 L60,14 L-620,14 Z" fill="#6c727a" stroke="${ink}" stroke-width="10"/><rect x="-660" y="-20" width="60" height="40" rx="8" fill="#4a5058" stroke="${ink}" stroke-width="8"/>
+    <path d="M40,-30 C200,-40 360,-20 470,40 L470,120 C360,80 220,60 40,40 Z" fill="#9a6030" stroke="${ink}" stroke-width="12" stroke-linejoin="round"/><rect x="-140" y="-70" width="200" height="40" rx="14" fill="#3a3e44" stroke="${ink}" stroke-width="8"/></g>`;
+  s += `<ellipse data-hand="1" cx="${x0 - 330}" cy="${by - 130}" rx="62" ry="54" fill="#e8ece8" stroke="${ink}" stroke-width="12"/>`;
+  // nieve amontonada delante del cuerpo (está metido en un hoyo de nieve)
+  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 70} ${x0 + 120},${by - 50} ${x0 + 300},${by - 40} C${x0 + 600},${by - 90} ${x0 + 900},${by - 40} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
+  const sc = 1.75, g = inner => `<g transform="translate(${x0},${by}) scale(${sc}) translate(${-x0},${-by})">${inner}</g>`;
+  const parts = s.split('<!--C-->');
+  return g(body) + parts[0] + g(parts[1] || '');
+};
+// ---- (11-12) EFECTOS NUEVOS del 84 v2 «que pase algo constantemente» (los llama fx84: B.fx {k,id,a} con personaje, B.over / B.top sin personaje)
+// Coordenadas del dibujo del personaje: pies (595,2100); copa del gorro ≈ y 90; ojos ≈ y 470; nariz ≈ y 560; boca ≈ y 690.
+window.FXX = (() => {
+  const ink = '#1a1210', n = v => v.toFixed(1);
+  const S_ = (cam, c, pt) => pt(cam, c, 595, 1000)[2];
+  // escala en px por metro en un punto del mundo
+  const pxm = (cam, p) => { const a = proj(cam, p), b = proj(cam, [p[0], p[1] + 1, p[2]]); return [a[0], a[1], Math.hypot(b[0] - a[0], b[1] - a[1])]; };
+  const F = {};
+  // montón de nieve que crece encima del gorro («horas sin moverse»)
+  F.nieveCabeza = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, 595, f.y ?? 95), w = 360 * S, h = (60 + 420 * a) * S;
+    return `<path d="M${n(x - w)},${n(y + 20 * S)} C${n(x - w * .9)},${n(y - h * .9)} ${n(x - w * .3)},${n(y - h * 1.15)} ${n(x + w * .05)},${n(y - h)} C${n(x + w * .4)},${n(y - h * 1.1)} ${n(x + w * .95)},${n(y - h * .6)} ${n(x + w)},${n(y + 20 * S)} Z" fill="#eef4fa" stroke="#4a5a6c" stroke-width="${n(Math.max(2, 9 * S))}" stroke-linejoin="round"/>
+      <path d="M${n(x - w * .6)},${n(y - h * .55)} q${n(w * .3)},${n(-h * .35)} ${n(w * .7)},${n(-h * .25)}" stroke="#ffffff" stroke-width="${n(18 * S)}" fill="none" stroke-linecap="round"/>`; };
+  // pájaro (petirrojo) que llega volando y se posa en la cabeza: f.a 0→1 vuelo, f.t tiempo (aleteo, picotazos), f.fly = se va (0→1)
+  function bird(x, y, s, flap, peck, dir = 1) { const wa = flap ? Math.sin(flap * 38) * 55 : 0, pk = peck ? Math.max(0, Math.sin(peck * 14)) * 22 : 0;
+    return `<g transform="translate(${n(x)},${n(y)}) scale(${n(dir * s)},${n(s)})">
+      <path d="M-70,-20 L-120,-40 L-110,0 Z" fill="#6a4a30" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-30" rx="78" ry="62" fill="#8a6440" stroke="${ink}" stroke-width="7"/><ellipse cx="22" cy="-14" rx="46" ry="40" fill="#e8623a"/>
+      <g transform="translate(40,-70) rotate(${pk})"><circle r="40" fill="#8a6440" stroke="${ink}" stroke-width="7"/><circle cx="12" cy="-6" r="9" fill="${ink}"/><circle cx="15" cy="-9" r="3" fill="#fff"/><path d="M34,-2 L64,6 L34,14 Z" fill="#f2b230" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/></g>
+      <g transform="translate(-12,-40) rotate(${-wa})"><path d="M0,0 C-40,-20 -90,-10 -110,20 C-70,20 -30,25 0,15 Z" fill="#6a4a30" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/></g>
+      <path d="M-8,28 L-12,52 M14,28 L18,52" stroke="#c08a40" stroke-width="7" stroke-linecap="round"/></g>`; }
+  F.pajaro = (cam, c, f, a, pt) => { const [hx, hy, S] = pt(cam, c, f.x ?? 560, f.y ?? 60), s = 1.05 * S * (f.s || 1), t = f.t || 0, go = f.fly || 0;
+    const p0 = [hx + 900 * S, hy - 1400 * S], e = 1 - (1 - a) * (1 - a); let x = p0[0] + (hx - p0[0]) * e, y = p0[1] + (hy - p0[1]) * e - Math.sin(a * Math.PI) * 300 * S;
+    if (go > 0) { x = hx - go * 1400 * S; y = hy - go * go * 1600 * S + Math.sin(go * 3) * 0; }
+    const flying = a < .999 || go > 0; return bird(x, y, s, flying ? t : 0, flying ? 0 : (f.peck ? t : 0), go > 0 ? -1 : (a < .999 ? -1 : 1)); };
+  // pájaro en un punto del mundo (p. ej. en el cañón del fusil)
+  F.pajaroW = (cam, c, f) => { const [x, y, m] = pxm(cam, f.p); return bird(x, y, m * .0019 * (f.s || 1), f.flap ? f.t : 0, f.peck ? f.t : 0, f.dir || 1); };
+  // reloj que gira a toda velocidad (paso del tiempo); f.a = aparece (0-1), f.t = tiempo
+  F.reloj = (cam, c, f) => { const a = f.a ?? 1, sc = a < 1 ? 1.25 * Math.sin(a * Math.PI * .5) + .0 : 1, x = f.x ?? 820, y = f.y ?? 300, r = 120 * sc, h = (f.t || 0) * 720, m = (f.t || 0) * 8640;
+    if (a <= 0) return ''; let tk = ''; for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6; tk += `<line x1="${n(Math.cos(an) * r * .78)}" y1="${n(Math.sin(an) * r * .78)}" x2="${n(Math.cos(an) * r * .9)}" y2="${n(Math.sin(an) * r * .9)}" stroke="${ink}" stroke-width="${n(r * .05)}"/>`; }
+    return `<g transform="translate(${x},${y}) rotate(${Math.sin((f.t || 0) * 30) * 6})"><circle r="${n(r * 1.08)}" fill="#e2b43a" stroke="${ink}" stroke-width="${n(r * .09)}"/><circle r="${n(r * .92)}" fill="#fffaf0" stroke="${ink}" stroke-width="${n(r * .04)}"/>${tk}
+      <line x1="0" y1="0" x2="${n(Math.sin(h * Math.PI / 180) * r * .5)}" y2="${n(-Math.cos(h * Math.PI / 180) * r * .5)}" stroke="${ink}" stroke-width="${n(r * .1)}" stroke-linecap="round"/>
+      <line x1="0" y1="0" x2="${n(Math.sin(m * Math.PI / 180) * r * .75)}" y2="${n(-Math.cos(m * Math.PI / 180) * r * .75)}" stroke="#d8402a" stroke-width="${n(r * .06)}" stroke-linecap="round"/><circle r="${n(r * .08)}" fill="${ink}"/>
+      <rect x="${n(-r * .25)}" y="${n(-r * 1.35)}" width="${n(r * .5)}" height="${n(r * .22)}" rx="${n(r * .06)}" fill="#c8962a" stroke="${ink}" stroke-width="${n(r * .05)}"/>
+      ${[0, 1, 2].map(i => `<path d="M${n(-r * 1.3 - i * 18)},${n(-r * .6 + i * r * .6)} l${n(-r * .35)},0" stroke="${ink}" stroke-width="${n(r * .06)}" stroke-linecap="round" opacity=".7"/>`).join('')}</g>`; };
+  // cartel pintado en el muro «HELADERÍA» (f.a 0→1 = letras que aparecen), f.c = [x0, y0, x1, y1, z] en el mundo
+  F.cartel = (cam, c, f) => { const [x0, y0, x1, y1, z] = f.q, A = proj(cam, [x1, y1, z]), B = proj(cam, [x0, y1, z]), C = proj(cam, [x1, y0, z]);
+    const W = 1000, H = 260, mt = [(B[0] - A[0]) / W, (B[1] - A[1]) / W, (C[0] - A[0]) / H, (C[1] - A[1]) / H, A[0], A[1]].map(v => v.toFixed(4)).join(',');
+    const txt = 'HELADERÍA', k = Math.floor((f.a ?? 1) * txt.length + .001); if (k <= 0) return '';
+    const cone = (f.a ?? 1) >= 1 ? `<g transform="translate(905,120) scale(.9)"><path d="M-40,-10 L40,-10 L0,110 Z" fill="#d8a052" stroke="${ink}" stroke-width="8" stroke-linejoin="round"/><path d="M-28,10 L20,60 M-10,-10 L30,40" stroke="#a8702a" stroke-width="5"/><circle cx="0" cy="-40" r="48" fill="#f7b7c8" stroke="${ink}" stroke-width="8"/><circle cx="-14" cy="-56" r="10" fill="#fff" opacity=".8"/></g>` : '';
+    const board = `<rect x="-20" y="-10" width="1040" height="280" rx="18" fill="#a8784a" stroke="${ink}" stroke-width="14"/><path d="M0,90 L1000,96 M0,180 L1000,174" stroke="#7a5230" stroke-width="8"/><rect x="120" y="270" width="40" height="${f.post || 600}" fill="#7a5230" stroke="${ink}" stroke-width="10"/><rect x="840" y="270" width="40" height="${f.post || 600}" fill="#7a5230" stroke="${ink}" stroke-width="10"/>`;
+    return `<g transform="matrix(${mt})">${board}<g font-family="Inter" font-weight="900" font-size="170" opacity=".93">
+      <text x="40" y="200" fill="#f4f0e4" stroke="#3a2010" stroke-width="10" paint-order="stroke" letter-spacing="2" font-size="150">${txt.slice(0, k)}</text>
+      ${txt.slice(0, k).split('').map((ch, i) => `<path d="M${70 + i * 88},205 q4,26 -2,${30 + (i * 37) % 30}" stroke="#f4f0e4" stroke-width="9" stroke-linecap="round"/>`).join('')}</g>${cone}</g>`; };
+  // cucurucho de helado vacío (o con bola) en un punto del dibujo del personaje
+  F.cono = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, f.x, f.y), s = S * 1.5 * (f.s || 1);
+    return `<g transform="translate(${n(x)},${n(y)}) scale(${n(s)}) rotate(${f.r || 0})"><path d="M-55,-10 L55,-10 L0,160 Z" fill="#d8a052" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><path d="M-40,15 L25,100 M-15,-10 L42,60 M40,15 L-22,100" stroke="#a8702a" stroke-width="6"/>
+      ${f.bola ? `<circle cx="0" cy="-50" r="62" fill="${f.bola}" stroke="${ink}" stroke-width="9"/><circle cx="-20" cy="-72" r="14" fill="#fff" opacity=".8"/>` : `<ellipse cx="0" cy="-10" rx="55" ry="14" fill="#8a5a22" stroke="${ink}" stroke-width="7"/>`}</g>`; };
+  // ✓ / ✗ que salta encima de la cabeza
+  F.icono = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, 595, f.y ?? -120), sc = S * 2.2 * (a < 1 ? (a < .7 ? a / .7 * 1.2 : 1.2 - (a - .7) / .3 * .2) : 1), ok = f.ok;
+    return `<g transform="translate(${n(x)},${n(y)}) scale(${n(sc)})"><circle r="80" fill="${ok ? '#3aa858' : '#e0402e'}" stroke="${ink}" stroke-width="10"/>
+      ${ok ? '<path d="M-40,0 L-10,32 L44,-30" stroke="#fff" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M-32,-32 L32,32 M32,-32 L-32,32" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'}</g>`; };
+  // copitos de nieve que salen de la boca al soplar (en vez de vaho)
+  F.copos = (cam, c, f, a, pt) => { const [x, y, S0] = pt(cam, c, 640, 690), S = S0 * 1.7, dir = (c.flip ? -1 : 1) * (f.dir || 1); let s = '';
+    for (let i = 0; i < 12; i++) { const ph = ((f.t || 0) * 1.4 + i / 12) % 1, d = ph * 520 * S * 2.4, px = x + dir * d, py = y - ph * 120 * S * 2.4 + Math.sin(i * 2.3 + ph * 6) * 40 * S * 2.4, r = (14 + i % 3 * 6) * S * 2.4, o = a * (1 - ph);
+      s += `<g transform="translate(${n(px)},${n(py)}) rotate(${n(ph * 200 + i * 30)})" opacity="${o.toFixed(2)}"><path d="M${n(-r)},0 L${n(r)},0 M${n(-r * .5)},${n(-r * .87)} L${n(r * .5)},${n(r * .87)} M${n(-r * .5)},${n(r * .87)} L${n(r * .5)},${n(-r * .87)}" stroke="#ffffff" stroke-width="${n(r * .28)}" stroke-linecap="round"/><path d="M${n(-r)},0 L${n(r)},0 M${n(-r * .5)},${n(-r * .87)} L${n(r * .5)},${n(r * .87)} M${n(-r * .5)},${n(r * .87)} L${n(r * .5)},${n(-r * .87)}" stroke="#7ab0e0" stroke-width="${n(r * .1)}" stroke-linecap="round"/></g>`; }
+    return s; };
+  // dormido: zetas que suben + pompa de moco en la nariz
+  F.zzz = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, 760, 300), t = f.t || 0; let s = '';
+    for (let i = 0; i < 3; i++) { const ph = (t * .6 + i / 3) % 1, px = x + ph * 260 * S * 2 * (c.flip ? -1 : 1), py = y - ph * 520 * S * 2, sz = (60 + ph * 80) * S * 2;
+      s += `<text x="${n(px)}" y="${n(py)}" font-family="Inter" font-weight="900" font-size="${n(sz)}" fill="#ffffff" stroke="${ink}" stroke-width="${n(sz * .1)}" paint-order="stroke" opacity="${(a * Math.min(1, (1 - ph) * 3)).toFixed(2)}">Z</text>`; }
+    const [nx, ny] = pt(cam, c, 640, 520), br = (22 + 30 * (.5 + .5 * Math.sin(t * 3))) * S * 2 * a;
+    return s + `<circle cx="${n(nx + br * .6 * (c.flip ? -1 : 1))}" cy="${n(ny + br * .5)}" r="${n(br)}" fill="#cfeaff" fill-opacity=".55" stroke="#6aa0c8" stroke-width="${n(4 * S * 2)}"/><circle cx="${n(nx + br * .3 * (c.flip ? -1 : 1))}" cy="${n(ny + br * .1)}" r="${n(br * .2)}" fill="#fff" opacity=".8"/>`; };
+  // carámbano que crece colgando de la nariz
+  F.carambano = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, f.x ?? 612, f.y ?? 520), w = 26 * S * 2, l = a * 160 * S * 2;
+    return `<path d="M${n(x - w)},${n(y)} L${n(x + w)},${n(y)} L${n(x + w * .1)},${n(y + l)} Z" fill="#d8f0ff" stroke="#5a8ab0" stroke-width="${n(4 * S * 2)}" stroke-linejoin="round"/><path d="M${n(x - w * .4)},${n(y + 4)} L${n(x - w * .1)},${n(y + l * .7)}" stroke="#ffffff" stroke-width="${n(5 * S * 2)}" stroke-linecap="round"/>`; };
+  // conejo blanco en el mundo: f.p, f.dir (1/-1), f.hop (0-1 fase de salto), f.sniff
+  F.conejo = (cam, c, f, a, pt) => { let [x, y, m] = f.p ? pxm(cam, f.p) : [0, 0, 0]; if (f.on) { const ch = f.on; const q = pt(cam, ch, f.dx, f.dy); x = q[0]; y = q[1]; m = q[2] * 1700 / 1.6; } const s = m * .0021 * (f.s || 1), hp = Math.sin((f.hop || 0) * Math.PI), sn = f.sniff ? Math.sin(f.sniff * 40) * 4 : 0;
+    return `<g transform="translate(${n(x)},${n(y - hp * 90 * s)}) scale(${n((f.dir || 1) * s)},${n(s)})"><ellipse cx="0" cy="30" rx="70" ry="16" fill="#5a6878" opacity="${(.25 * (1 - hp)).toFixed(2)}" transform="translate(0,${n(hp * 90)})"/>
+      <ellipse cx="-10" cy="-40" rx="78" ry="58" fill="#ffffff" stroke="${ink}" stroke-width="7"/><circle cx="-84" cy="-50" r="22" fill="#ffffff" stroke="${ink}" stroke-width="6"/>
+      <g transform="translate(56,-86) rotate(${sn})"><ellipse cx="0" cy="0" rx="44" ry="40" fill="#ffffff" stroke="${ink}" stroke-width="7"/><circle cx="16" cy="-6" r="7" fill="${ink}"/><circle cx="40" cy="6" r="6" fill="#f08aa0"/>
+      <ellipse cx="-14" cy="-70" rx="14" ry="44" fill="#ffffff" stroke="${ink}" stroke-width="6" transform="rotate(-12)"/><ellipse cx="10" cy="-72" rx="13" ry="42" fill="#ffffff" stroke="${ink}" stroke-width="6" transform="rotate(14)"/><ellipse cx="10" cy="-72" rx="5" ry="28" fill="#f4b8c4" transform="rotate(14)"/></g>
+      <ellipse cx="40" cy="14" rx="20" ry="12" fill="#ffffff" stroke="${ink}" stroke-width="6"/><ellipse cx="-50" cy="12" rx="34" ry="16" fill="#ffffff" stroke="${ink}" stroke-width="6"/></g>`; };
+  // MIRA telescópica (vista del francotirador): f.r radio del círculo en px (0 = negro), f.sx/f.sy balanceo
+  F.mira = (cam, c, f) => { const r = f.r ?? 470, cx = 540 + (f.sx || 0), cy = 820 + (f.sy || 0), op = f.op ?? 1; if (op <= 0) return '';
+    let dots = ''; for (let i = -4; i <= 4; i++) if (i) dots += `<circle cx="${n(cx + i * r * .16)}" cy="${n(cy)}" r="${n(r * .012)}" fill="${ink}"/><circle cx="${n(cx)}" cy="${n(cy + i * r * .16)}" r="${n(r * .012)}" fill="${ink}"/>`;
+    return `<g opacity="${op.toFixed(2)}"><defs><radialGradient id="miraV"><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+      <mask id="miraM"><rect x="-10" y="-10" width="1100" height="1940" fill="#fff"/><circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="#000"/></mask></defs>
+      <circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="url(#miraV)"/><rect x="-10" y="-10" width="1100" height="1940" fill="#08080a" mask="url(#miraM)"/>
+      <path d="M${n(cx - r)},${n(cy)} L${n(cx - r * .06)},${n(cy)} M${n(cx + r * .06)},${n(cy)} L${n(cx + r)},${n(cy)} M${n(cx)},${n(cy - r)} L${n(cx)},${n(cy - r * .06)} M${n(cx)},${n(cy + r * .06)} L${n(cx)},${n(cy + r)}" stroke="${ink}" stroke-width="${n(r * .012)}"/>
+      <path d="M${n(cx - r)},${n(cy)} L${n(cx - r * .55)},${n(cy)} M${n(cx + r * .55)},${n(cy)} L${n(cx + r)},${n(cy)} M${n(cx)},${n(cy + r * .55)} L${n(cx)},${n(cy + r)}" stroke="${ink}" stroke-width="${n(r * .04)}"/>${dots}
+      <circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="none" stroke="#1c1c22" stroke-width="${n(r * .05)}"/></g>`; };
+  // SELLO «¡ERROR!» + círculo rojo alrededor de un punto del mundo (f.p, f.rr = radio en px); f.c 0→1 círculo, f.s 0→1 sello
+  F.sello = (cam, c, f, a, pt) => { const [x, y] = f.on ? pt(cam, f.on, 600 + (f.on.flip ? -1 : 1) * (f.dx ?? 600), f.dy ?? 1500) : f.xy || proj(cam, f.p), R = f.rr || 200, cc = Math.min(1, f.c || 0), L = 2 * Math.PI * R, ss = f.s || 0;
+    let o = `<circle cx="${n(x)}" cy="${n(y)}" r="${n(R)}" fill="none" stroke="#e8281e" stroke-width="22" stroke-linecap="round" stroke-dasharray="${n(L * cc)} ${n(L)}" transform="rotate(-100,${n(x)},${n(y)})"/>`;
+    if (ss > 0) { const sc = ss < 1 ? 2.2 - 1.2 * Math.min(1, ss) : 1, op = Math.min(1, ss * 2.5);
+      o += `<g transform="translate(${n(f.sxy ? f.sxy[0] : 540)},${n(f.sxy ? f.sxy[1] : 560)}) rotate(-12) scale(${n(sc)})" opacity="${op.toFixed(2)}"><rect x="-330" y="-100" width="660" height="200" rx="26" fill="#fff4ee" fill-opacity=".85" stroke="#e8281e" stroke-width="22"/>
+        <rect x="-306" y="-76" width="612" height="152" rx="14" fill="none" stroke="#e8281e" stroke-width="7"/><text x="0" y="52" text-anchor="middle" font-family="Inter" font-weight="900" font-size="150" fill="#e8281e" letter-spacing="6">¡ERROR!</text></g>`; }
+    return o; };
+  // casco de cebo que asoma por encima del muro (en el mundo): f.p base, f.up 0-1
+  F.cebo = (cam, c, f) => { const [x, y, m] = pxm(cam, f.p), s = m * .0026, up = f.up || 0;
+    return `<g transform="translate(${n(x)},${n(y - up * 140 * s)}) scale(${n(s)})"><path d="M-80,40 L80,40 L80,120 L-80,120 Z" fill="#6a4a30" stroke="${ink}" stroke-width="7"/><path d="M-130,20 C-120,-90 120,-90 130,20 Z" fill="#7a8060" stroke="${ink}" stroke-width="8"/><path d="M-170,22 L170,22" stroke="${ink}" stroke-width="22" stroke-linecap="round"/><path d="M-170,22 L170,22" stroke="#8a9070" stroke-width="12" stroke-linecap="round"/></g>`; };
+  // BOLA DE NIEVE de f.from (mano levantada) a f.on (copa del gorro): f.a 0→1 vuelo, f.hit 0→1 explosión de nieve en la cabeza
+  F.bola = (cam, c, f, a, pt) => { if (!f.on || !f.from) return ''; const A = pt(cam, f.from, f.fx ?? 1150, f.fy ?? 700), B = pt(cam, f.on, 600, 180), S = B[2]; let o = '';
+    if (a > 0 && a < 1) { const x = A[0] + (B[0] - A[0]) * a, y = A[1] + (B[1] - A[1]) * a - Math.sin(a * Math.PI) * 260 * S; o += `<circle cx="${n(x)}" cy="${n(y)}" r="${n(70 * S)}" fill="#ffffff" stroke="#6a7a8c" stroke-width="${n(8 * S)}"/>`; }
+    const h = f.hit || 0; if (h > 0 && h < 1) for (let i = 0; i < 16; i++) { const an = -Math.PI / 2 + (i / 15 - .5) * 3.2, v = (160 + (i * 47 % 120)) * S * 2.2, px = B[0] + Math.cos(an) * v * h, py = B[1] + Math.sin(an) * v * h + 500 * S * 2 * h * h;
+      o += `<circle cx="${n(px)}" cy="${n(py)}" r="${n((14 + i % 4 * 8) * S * 2)}" fill="#ffffff" stroke="#8a9aac" stroke-width="${n(3 * S * 2)}" opacity="${(1 - h).toFixed(2)}"/>`; }
+    return o; };
+  return F;
+})();
