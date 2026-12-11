@@ -168,36 +168,52 @@ window.PRONE = function (ch) {
   const x0 = 760, x1 = x0 + L, top = by - 330 - 18 * k;          // espalda
   let s = `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath>
     <linearGradient id="pg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${W1}"/><stop offset=".7" stop-color="${W2}"/><stop offset="1" stop-color="${W3}"/></linearGradient></defs>`;
-  // botas (suelas hacia arriba-atrás)
-  const boot = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r})"><path d="M-40,-150 L70,-150 L80,40 L-50,40 Z" fill="#5a3a22" stroke="${ink}" stroke-width="14" stroke-linejoin="round"/><rect x="-62" y="20" width="150" height="40" rx="12" fill="#2e2018" stroke="${ink}" stroke-width="12"/></g>`;
-  s += boot(x1 + 60, by - 190, -78 + 10 * kick) + boot(x1 + 20, by - 80, -86);
-  // cuerpo: bata blanca (tubo tumbado), piernas separadas al final
-  s += `<path d="M${x0 - 60},${by - 40} C${x0 - 90},${top + 40} ${x0 + 40},${top - 20} ${x0 + 260},${top - 10} C${x0 + L * .45},${top + 10} ${x0 + L * .6},${top + 30} ${x1 - 120},${by - 250}
-     L${x1 + 40},${by - 230} C${x1 + 90},${by - 200} ${x1 + 80},${by - 130} ${x1 + 20},${by - 120} L${x1 - 60},${by - 140} L${x1 + 10},${by - 110} C${x1 + 60},${by - 90} ${x1 + 40},${by - 20} ${x1 - 20},${by - 15}
-     L${x0 + 40},${by - 10} Z" fill="url(#pg${id})" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>`;
-  // pliegues y camuflaje suave
-  for (let i = 0; i < 7; i++) { const x = x0 + 220 + i * L / 8; s += `<path d="M${x},${top + 30 + i * 6} q30,60 -10,120" stroke="${W3}" stroke-width="10" fill="none" stroke-linecap="round"/>`; }
-  for (let i = 0; i < 9; i++) { const x = x0 + 150 + (i * 173) % (L - 200), y = top + 70 + (i * 61) % 160; s += `<ellipse cx="${x}" cy="${y}" rx="${50 + i % 3 * 20}" ry="${22 + i % 2 * 10}" fill="#cfd8e0" opacity=".7"/>`; }
-  // cinturón con cartucheras
-  const bx = x0 + L * .42; s += `<path d="M${bx},${top + 18} L${bx + 40},${by - 12}" stroke="#6a4a2a" stroke-width="44"/><path d="M${bx},${top + 18} L${bx + 40},${by - 12}" stroke="${ink}" stroke-width="6" fill="none" opacity=".5"/>`;
-  for (let i = 0; i < 2; i++) s += `<rect x="${bx - 80 - i * 90}" y="${top + 120}" width="70" height="80" rx="10" fill="#8a6038" stroke="${ink}" stroke-width="8"/>`;
-  // sábana de camuflaje por encima de la espalda, con nieve
-  s += `<path d="M${x0 + 120},${top + 40} C${x0 + 200},${top - 70} ${x0 + L * .5},${top - 60} ${x0 + L * .78},${top - 10} C${x0 + L * .82},${top + 60} ${x0 + L * .7},${top + 150} ${x0 + L * .55},${top + 140}
-     C${x0 + L * .4},${top + 175} ${x0 + 300},${top + 150} ${x0 + 180},${top + 170} Z" fill="#fbfcfd" stroke="${ink}" stroke-width="12" stroke-linejoin="round" opacity=".97"/>
-     <path d="M${x0 + 170},${top - 2} C${x0 + 300},${top - 75} ${x0 + L * .5},${top - 70} ${x0 + L * .74},${top - 22}" stroke="#ffffff" stroke-width="40" fill="none" stroke-linecap="round"/>
-     <path d="M${x0 + 300},${top + 160} l20,40 m120,-35 l10,45 m140,-40 l15,40 m150,-45 l5,40" stroke="${W3}" stroke-width="10" stroke-linecap="round"/>`;
+  // (v3, 11-12, el usuario: «la posición de tumbado no me gusta») TIRADOR TUMBADO DE PERFIL de verdad: hombros, espalda baja, culo,
+  // dos piernas abiertas por el suelo y las botas con la suela hacia arriba; todo pegado a la nieve.
+  const sh = [x0 + 30, by - 235 - 10 * k], hip = [x0 + L * .62, by - 175 - 6 * k], kn1 = [x0 + L * .9, by - 95], ft1 = [x1 + 150, by - 70], kn2 = [x0 + L * .88, by - 40], ft2 = [x1 + 190, by - 25];
+  const leg = (h, kn, ft, c) => `<path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${ink}" stroke-width="150" fill="none" stroke-linecap="round"/><path d="M${h[0]},${h[1] + 40} Q${kn[0]},${kn[1] - 30} ${ft[0]},${ft[1]}" stroke="${c}" stroke-width="124" fill="none" stroke-linecap="round"/>`;
+  const boot = (x, y, r) => `<g transform="translate(${x},${y}) rotate(${r}) scale(.68)"><path d="M-55,-60 L60,-60 C90,-60 100,-20 100,10 L100,70 L-55,70 Z" fill="#4a3020" stroke="${ink}" stroke-width="13" stroke-linejoin="round"/><rect x="88" y="-62" width="34" height="136" rx="10" fill="#241812" stroke="${ink}" stroke-width="10"/><path d="M95,-40 h24 M95,-10 h24 M95,20 h24 M95,50 h24" stroke="#5a4636" stroke-width="7"/></g>`;
+  s += leg(hip, kn2, ft2, W3) + boot(ft2[0] + 20, ft2[1] - 10, -20 + 6 * kick);
+  s += leg(hip, kn1, ft1, W2) + boot(ft1[0] + 20, ft1[1] - 20, -35 - 30 * kick);
+  // tronco: hombros redondos → espalda que baja → culo → muslo; pegado al suelo
+  s += `<path d="M${x0 - 120},${by - 20} C${x0 - 150},${sh[1] + 30} ${sh[0] - 60},${sh[1] - 30} ${sh[0] + 90},${sh[1] - 25} C${x0 + L * .3},${sh[1] - 15} ${x0 + L * .45},${hip[1] - 20} ${hip[0] - 40},${hip[1] - 10}
+     C${hip[0] + 30},${hip[1] - 60} ${hip[0] + 130},${hip[1] - 40} ${hip[0] + 150},${hip[1] + 40} C${hip[0] + 160},${by - 60} ${hip[0] + 120},${by - 15} ${hip[0] + 60},${by - 12} L${x0 - 60},${by - 5} Z"
+     fill="url(#pg${id})" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>`;
+  // pliegues de la bata y manchas de camuflaje suaves
+  for (let i = 0; i < 5; i++) { const x = x0 + 120 + i * L * .1; s += `<path d="M${x},${sh[1] + 10 + i * 8} q24,50 -6,95" stroke="${W3}" stroke-width="9" fill="none" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 6; i++) { const x = x0 + 80 + (i * 137) % (L * .55), y = sh[1] + 60 + (i * 47) % 110; s += `<ellipse cx="${x}" cy="${y}" rx="${40 + i % 3 * 16}" ry="${18 + i % 2 * 8}" fill="#cfd8e0" opacity=".7"/>`; }
+  // cinturón con cartucheras a la altura de la cintura
+  const bx = x0 + L * .5; s += `<path d="M${bx - 20},${hip[1] - 25} L${bx + 10},${by - 14}" stroke="#6a4a2a" stroke-width="40"/>`;
+  for (let i = 0; i < 2; i++) s += `<rect x="${bx - 95 - i * 80}" y="${by - 140}" width="62" height="72" rx="10" fill="#8a6038" stroke="${ink}" stroke-width="8"/>`;
+  // sábana blanca de camuflaje sobre la espalda con una capa de nieve encima
+  s += `<path d="M${sh[0] - 40},${sh[1] + 20} C${sh[0]},${sh[1] - 60} ${x0 + L * .45},${sh[1] - 50} ${hip[0] + 60},${hip[1] - 40} C${hip[0] + 90},${hip[1] + 20} ${hip[0] + 40},${by - 70} ${hip[0] - 30},${by - 60}
+     C${x0 + L * .35},${by - 40} ${x0 + 200},${by - 70} ${sh[0] + 40},${by - 60} Z" fill="#fbfcfd" stroke="${ink}" stroke-width="11" stroke-linejoin="round" opacity=".96"/>
+     <path d="M${sh[0] + 20},${sh[1] - 18} C${x0 + 200},${sh[1] - 62} ${x0 + L * .42},${sh[1] - 52} ${hip[0] + 30},${hip[1] - 52}" stroke="#ffffff" stroke-width="36" fill="none" stroke-linecap="round"/>`;
   const body = s; s = '';
   // cabeza levantada delante (la del reparto, recortada por el cuello) y bajada hasta el suelo
   s += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})" transform="translate(0,-${0})">${head}</g></g>`;
-  // antebrazos delante (mangas blancas) y manos con guante
+  // brazos: codo clavado en la nieve y antebrazo que sube al fusil (mano de atrás en la culata, mano de delante bajo el guardamanos)
   s += '<!--C-->';
-  s += `<path d="M${x0 + 80},${by - 150} L${x0 - 360},${by - 120}" stroke="${ink}" stroke-width="130" stroke-linecap="round"/><path d="M${x0 + 80},${by - 150} L${x0 - 360},${by - 120}" stroke="${W2}" stroke-width="104" stroke-linecap="round"/>`;
-  // fusil tumbado delante, apuntando hacia delante
-  s += `<g transform="translate(${x0 - 260},${by - 170})"><path d="M-620,-14 L60,-14 L60,14 L-620,14 Z" fill="#6c727a" stroke="${ink}" stroke-width="10"/><rect x="-660" y="-20" width="60" height="40" rx="8" fill="#4a5058" stroke="${ink}" stroke-width="8"/>
-    <path d="M40,-30 C200,-40 360,-20 470,40 L470,120 C360,80 220,60 40,40 Z" fill="#9a6030" stroke="${ink}" stroke-width="12" stroke-linejoin="round"/><rect x="-140" y="-70" width="200" height="40" rx="14" fill="#3a3e44" stroke="${ink}" stroke-width="8"/></g>`;
-  s += `<ellipse data-hand="1" cx="${x0 - 330}" cy="${by - 130}" rx="62" ry="54" fill="#e8ece8" stroke="${ink}" stroke-width="12"/>`;
+  // (v3, el usuario: «esas manos y esos brazos, así no») brazos y manos como los del resto del reparto (pjt.js): brazo fino oscuro y mano redonda.
+  // Codos clavados en la nieve, manos en el fusil (la de atrás en la empuñadura, la de delante bajo el guardamanos).
+  const TK = '#261717', AW = 26 / 1.75, HR = 44 / 1.75;
+  const armP = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1] + 30} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="${AW}" fill="none" stroke-linecap="round"/>`;
+  const handP = ([x, y]) => `<circle cx="${x}" cy="${y}" r="${HR}" fill="${TK}"/><circle cx="${x - 8}" cy="${y - 9}" r="7" fill="#5a4440" opacity=".8"/>`;
+  const FH = [x0 - 470, by - 70], RH = [x0 - 215, by - 66];
+  s += armP([x0 - 40, by - 30], [x0 - 120, by - 8], RH);
+  // fusil: culata al hombro, cañón largo hacia delante, mira telescópica encima y bípode apoyado en la nieve
+  const rx = x0 - 230, ry = by - 100;
+  s += `<g transform="translate(${rx},${ry})">
+     <path d="M-300,30 L-345,98 M-300,30 L-255,98" stroke="${ink}" stroke-width="26" stroke-linecap="round"/><path d="M-300,30 L-345,98 M-300,30 L-255,98" stroke="#4a5058" stroke-width="14" stroke-linecap="round"/>
+     <path d="M-780,-12 L40,-12 L40,16 L-780,16 Z" fill="#6c727a" stroke="${ink}" stroke-width="10"/><rect x="-830" y="-22" width="70" height="44" rx="8" fill="#4a5058" stroke="${ink}" stroke-width="8"/>
+     <path d="M-420,-16 L40,-16 L60,30 L-420,30 Z" fill="#9a6030" stroke="${ink}" stroke-width="10" stroke-linejoin="round"/>
+     <path d="M40,-26 C200,-36 330,-20 420,26 L420,110 C330,76 200,60 40,40 Z" fill="#9a6030" stroke="${ink}" stroke-width="12" stroke-linejoin="round"/>
+     <path d="M-180,-40 L-170,-18 M40,-40 L30,-18" stroke="${ink}" stroke-width="16"/>
+     <rect x="-230" y="-82" width="300" height="46" rx="18" fill="#3a3e44" stroke="${ink}" stroke-width="9"/><rect x="-250" y="-90" width="40" height="62" rx="10" fill="#2a2e34" stroke="${ink}" stroke-width="8"/><rect x="60" y="-88" width="34" height="58" rx="10" fill="#2a2e34" stroke="${ink}" stroke-width="8"/>
+     <path d="M-640,-14 C-600,-40 -540,-40 -500,-14 C-540,0 -600,0 -640,-14 Z" fill="#f4f6f8" stroke="${ink}" stroke-width="7"/></g>`;
+  s += handP(RH) + armP([x0 - 150, by - 26], [x0 - 330, by - 6], FH) + handP(FH);
   // nieve amontonada delante del cuerpo (está metido en un hoyo de nieve)
-  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 70} ${x0 + 120},${by - 50} ${x0 + 300},${by - 40} C${x0 + 600},${by - 90} ${x0 + 900},${by - 40} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<path d="M${x0 - 200},${by + 20} C${x0 - 120},${by - 30} ${x0 + 120},${by - 22} ${x0 + 300},${by - 20} C${x0 + 600},${by - 45} ${x0 + 900},${by - 22} ${x1 + 160},${by - 30} L${x1 + 200},${by + 30} L${x0 - 220},${by + 40} Z" fill="#f6f9fc" stroke="#7a8a9c" stroke-width="10" stroke-linejoin="round"/>`;
   const sc = 1.75, g = inner => `<g transform="translate(${x0},${by}) scale(${sc}) translate(${-x0},${-by})">${inner}</g>`;
   const parts = s.split('<!--C-->');
   return g(body) + parts[0] + g(parts[1] || '');

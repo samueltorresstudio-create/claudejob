@@ -31,9 +31,10 @@ def dseg(x, z):
         ax, az = a; bx, bz = b; dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz
         t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / L2)); best = min(best, math.hypot(x - ax - t * dx, z - az - t * dz))
     return best
-CR = [(1.2, -42.5, 1.6, .5), (10.5, -43.5, 1.9, .6), (-3.5, -48, 2.2, .6), (-9, -14, 2.6, .8), (12, -20, 3.2, .9), (-3, -27, 2.2, .6), (20, -10, 2.0, .5), (-18, -33, 3.5, 1.0), (9, -36, 2.4, .7), (-26, -13, 2.4, .6), (26, -30, 3, .8), (-12, 9, 2, .5), (6, 11, 1.8, .45)]
+CR = [(1.2, -70.5, 1.6, .5), (10.5, -71.5, 1.9, .6), (-3.5, -76, 2.2, .6), (2.5, -45, 2.4, .7), (11, -55, 2.0, .6), (-2, -60, 2.6, .7), (7, -50, 1.6, .5), (-9, -14, 2.6, .8), (12, -20, 3.2, .9), (-3, -27, 2.2, .6), (20, -10, 2.0, .5), (-18, -33, 3.5, 1.0), (9, -36, 2.4, .7), (-26, -13, 2.4, .6), (26, -30, 3, .8), (-12, 9, 2, .5), (6, 11, 1.8, .45)]
 def noise(x, z): return math.sin(x * .41 + 1.3) * math.sin(z * .53 - .7) + .6 * math.sin(x * .97 + z * .61) + .4 * math.sin(x * 1.9 - z * 1.3)
 def hgt(x, z, carve=True):
+    if x < -150: x += 220                                       # (11-12) el bosque del cazador está en OTRO sitio (x-220): mismo suelo que tenía
     y = G + .16 * math.sin(x * .35 + z * .21) * math.sin(z * .4) + .05 * math.sin(x * 1.3 + z * .9)
     for (cx, cz, r, d) in CR:
         q = math.hypot(x - cx, z - cz) / r
@@ -60,7 +61,8 @@ def grid(name, x0, x1, z0, z1, n, m, carve):
     for p in me.polygons: p.use_smooth = True
     bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
 grid('campo', -46, 52, -10, 10, 520, 110, True)
-grid('nomansland', -90, 90, -100, -10, 300, 150, False)
+grid('nomansland', -90, 90, -140, -10, 300, 220, False)
+grid('bosque_suelo', -330, -230, -100, 20, 160, 190, False)
 grid('behind', -90, 90, 10, 50, 120, 30, False)
 w = OB('charcos', 0)
 for (cx, cz, r, d) in CR[:6]: w.cyl((cx, G - d * .62, cz), (cx, G - d * .6, cz), r * .45, M['water'], seg=20)
@@ -227,10 +229,10 @@ def dead_tree(name, base, h, br, seed, big=False):
         t.cyl(p0, p1, rb * .3, M['tree'], seg=10, r1=rb * .14); t.cyl(p1, (p1[0] + L * .45 * math.cos(ang + .7), p1[1] + L * .4, p1[2]), rb * .14, M['tree'], seg=8, r1=.02)
     t.finish()
 # LA ROCA del francotirador (sustituye al árbol del 82): grande, redondeada, con capa de nieve; el tirador se tumba a su DERECHA (x≈6.55)
-rk = OB('roca', .0, smooth=True); y0 = hgt(5, -46)
-rk.ico((5, y0 + .55, -46), 1, M['rock'], sc=(1.55, 1.15, 1.2), sub=2); rk.ico((4.0, y0 + .3, -45.7), 1, M['rock'], sc=(.75, .6, .7), sub=2); rk.ico((5.9, y0 + .2, -46.6), 1, M['rock'], sc=(.6, .45, .55), sub=2)
+rk = OB('roca', .0, smooth=True); y0 = hgt(5, -74)
+rk.ico((5, y0 + .55, -74), 1, M['rock'], sc=(1.55, 1.15, 1.2), sub=2); rk.ico((4.0, y0 + .3, -73.7), 1, M['rock'], sc=(.75, .6, .7), sub=2); rk.ico((5.9, y0 + .2, -74.6), 1, M['rock'], sc=(.6, .45, .55), sub=2)
 rk.finish()
-rc = OB('roca_nieve', 0, smooth=True); rc.ico((4.95, y0 + 1.4, -46.05), 1, M['snowcap'], sc=(1.2, .45, 1.0), sub=3); rc.ico((3.95, y0 + .7, -45.7), 1, M['snowcap'], sc=(.66, .25, .6), sub=3); rc.finish()
+rc = OB('roca_nieve', 0, smooth=True); rc.ico((4.95, y0 + 1.4, -74.05), 1, M['snowcap'], sc=(1.2, .45, 1.0), sub=3); rc.ico((3.95, y0 + .7, -73.7), 1, M['snowcap'], sc=(.66, .25, .6), sub=3); rc.finish()
 for i, (x, z, h) in enumerate([(-14, -30, 3.5), (22, -38, 4), (-30, -55, 5), (32, -60, 5.5), (-36, -20, 3), (18, 14, 3.2)]):
     dead_tree(f'arbol{i}', (x, z), h, [(h * .6, random.uniform(0, 6), 1.2), (h * .75, random.uniform(0, 6), .9)], 20 + i)
 # ---------------- fondo de cuento: colinas, árboles de copa redonda, pueblo con campanario ----------------
@@ -250,7 +252,7 @@ def puffy_tree(x, z, s):
     y = hgt(x, z, False); tk.cyl((x, y - .3, z), (x, y + 2.2 * s, z), .22 * s, M['tree'], seg=8, r1=.16 * s)
     for (dx, dy, dz, r) in [(0, 3.0, 0, 1.3), (-.9, 2.5, .2, .95), (.9, 2.6, -.2, 1.0), (.2, 3.7, .3, .9), (-.3, 2.4, .8, .8)]:
         lv.sph((x + dx * s, y + dy * s, z + dz * s), r * s, M['leaf' if dy > 2.55 else 'leaf2'], seg=14, rings=9)
-for (x, z, s) in [(-46, -70, 1.6), (-34, -66, 1.3), (38, -74, 1.5), (52, -64, 1.2), (-52, -40, 1.4), (-40, -92, 2.2), (-22, -95, 1.8), (30, -92, 2.4), (48, -88, 1.9), (-58, -84, 2.0), (66, -95, 2.2), (-10, 30, 1.6), (22, 34, 1.9), (-30, 26, 1.5), (40, 28, 1.7)]:
+for (x, z, s) in [(-46, -98, 1.6), (-34, -94, 1.3), (38, -102, 1.5), (52, -92, 1.2), (-52, -40, 1.4), (-40, -120, 2.2), (-22, -123, 1.8), (30, -120, 2.4), (48, -116, 1.9), (-58, -112, 2.0), (66, -123, 2.2), (-10, 30, 1.6), (22, 34, 1.9), (-30, 26, 1.5), (40, 28, 1.7)]:
     pine_tree(x, z, s)
 lv.finish(); tk.finish()
 vil = OB('pueblo', .05)
@@ -295,12 +297,12 @@ for k, m in enumerate(['flagb', 'flagw', 'flagr']): fg2.box((-15.2 + .12 + k * .
 fg2.finish()
 # ---------------- línea enemiga al fondo ----------------
 en = OB('enemigo', 0, smooth=True)
-for i in range(150): ell(en, (-45 + i * .6, G + .12 + (i % 3) * .18, -78 + random.uniform(-.2, .2)), (.34, .13, .21), 0, M['sandbag2'], seg=10, rings=6)
+for i in range(150): ell(en, (-45 + i * .6, G + .12 + (i % 3) * .18, -108 + random.uniform(-.2, .2)), (.34, .13, .21), 0, M['sandbag2'], seg=10, rings=6)
 en.finish()
 
 # ---------------- detalles alrededor del árbol del francotirador y al fondo (v4, 06-12-2026) ----------------
-SX, SZ = 6.55, -46.0
-print('SUELO_SNIPER', round(hgt(SX, SZ), 3), 'BASE_ARBOL', round(hgt(5, -46), 3))
+SX, SZ = 6.55, -74.0
+print('SUELO_SNIPER', round(hgt(SX, SZ), 3), 'BASE_ARBOL', round(hgt(5, -74), 3))
 random.seed(821)
 tf = OB('matas2', 0); pp = OB('amapolas2', 0, smooth=True); stl = OB('tallos2', 0)
 for i in range(900):                         # matas y amapolas alrededor del árbol (sin tocar el tronco ni el sitio del tirador)
@@ -310,33 +312,33 @@ for i in range(900):                         # matas y amapolas alrededor del á
 tf.finish(); pp.finish(); stl.finish()
 # (82: nido de sacos) — en el 84 no: el francotirador está tumbado bajo la nieve, blanco sobre blanco
 dt = OB('restos', .02)
-for (x, z, L, a, r) in [(2.6, -44.6, 2.0, -.8, .1), (9.3, -48.6, 1.6, 1.9, .09), (3.4, -49.5, 2.3, 2.6, .12)]:   # ramas caídas
+for (x, z, L, a, r) in [(2.6, -72.6, 2.0, -.8, .1), (9.3, -76.6, 1.6, 1.9, .09), (3.4, -77.5, 2.3, 2.6, .12)]:   # ramas caídas
     y = hgt(x, z) + r * .6; dt.cyl((x - L / 2 * math.cos(a), y, z - L / 2 * math.sin(a)), (x + L / 2 * math.cos(a), y + .05, z + L / 2 * math.sin(a)), r, M['tree'], seg=8, r1=r * .5)
-for (x, z, h, r) in [(12.5, -40.5, .7, .28), (-1.5, -45.0, .5, .32), (14.5, -50.0, 1.1, .3), (0.5, -52.5, .8, .26), (-6, -40, .9, .3), (18, -44, .6, .34)]:   # tocones astillados
+for (x, z, h, r) in [(12.5, -68.5, .7, .28), (-1.5, -73.0, .5, .32), (14.5, -78.0, 1.1, .3), (0.5, -80.5, .8, .26), (-6, -68, .9, .3), (18, -72, .6, .34), (9.5, -47, .8, .3), (-4, -55, .6, .3), (14, -58, .9, .28)]:   # tocones astillados
     y = hgt(x, z) - .2; dt.cyl((x, y, z), (x, y + h, z), r, M['tree'], seg=10, r1=r * .8)
     for k in range(4): a = k * 1.6; dt.cyl((x + r * .6 * math.cos(a), y + h - .05, z + r * .6 * math.sin(a)), (x + r * .5 * math.cos(a), y + h + random.uniform(.15, .35), z + r * .5 * math.sin(a)), r * .25, M['tree'], seg=5, r1=.01)
-for (x, z, ry) in [(9.0, -46.6, .4), (4.0, -42.0, -.3)]:   # cajas de munición
+for (x, z, ry) in [(9.0, -74.6, .4), (4.0, -70.0, -.3)]:   # cajas de munición
     dt.box((x, hgt(x, z) + .15, z), (.55, .3, .32), M['crate'], ry=ry)
 # rueda de carro rota y casco tirado
-x, z = 11.8, -47.2; y = hgt(x, z); dt.torus((x, y + .15, z), .55, .06, M['post'], seg=20, axis='X')
+x, z = 11.8, -75.2; y = hgt(x, z); dt.torus((x, y + .15, z), .55, .06, M['post'], seg=20, axis='X')
 for k in range(5): a = k * 1.25; dt.cyl((x, y + .15, z), (x + .5 * math.cos(a), y + .15 + .05, z + .5 * math.sin(a)), .03, M['post'], seg=5)
-x, z = 3.2, -45.4; dt.sph((x, hgt(x, z) + .05, z), .2, M['metal'], sc=(1, .55, 1.15), seg=12, rings=6)
+x, z = 3.2, -73.4; dt.sph((x, hgt(x, z) + .05, z), .2, M['metal'], sc=(1, .55, 1.15), seg=12, rings=6)
 dt.finish()
 wr2 = OB('alambradas2', 0)               # alambrada en zigzag delante del árbol, a lo ancho
 for x in range(-14, 26, 3):
     if -3 <= x <= 10: continue                # (84) sin alambrada delante de la roca: la flecha y el aliento se ven limpios
-    zz = -41.0 + (1.2 if (x // 3) % 2 else 0); y0 = hgt(x, zz)
+    zz = -69.0 + (1.2 if (x // 3) % 2 else 0); y0 = hgt(x, zz)
     wr2.cyl((x, y0 - .2, zz), (x + random.uniform(-.2, .2), y0 + .95, zz), .055, M['post'], seg=8)
-    for dy in (.35, .75): wr2.cyl((x, y0 + dy, zz), (x + 3, hgt(x + 3, -41.0 + (0 if (x // 3) % 2 else 1.2)) + dy, -41.0 + (0 if (x // 3) % 2 else 1.2)), .012, M['wire'], seg=5)
+    for dy in (.35, .75): wr2.cyl((x, y0 + dy, zz), (x + 3, hgt(x + 3, -69.0 + (0 if (x // 3) % 2 else 1.2)) + dy, -69.0 + (0 if (x // 3) % 2 else 1.2)), .012, M['wire'], seg=5)
 wr2.finish()
 rb = OB('granja', .04)                       # granja en ruinas a media distancia (muros rotos de ladrillo y tejado hundido)
-for (x, z, w, h, ry) in [(-12, -60, 5, 2.6, .2), (-9.6, -62.3, 4, 1.8, 1.77), (-14.4, -62, 3, 1.2, 1.77), (-12.5, -64.2, 4.6, 2.1, .2)]:
+for (x, z, w, h, ry) in [(-12, -88, 5, 2.6, .2), (-9.6, -90.3, 4, 1.8, 1.77), (-14.4, -90, 3, 1.2, 1.77), (-12.5, -92.2, 4.6, 2.1, .2)]:
     y = hgt(x, z, False); 
     for k in range(5):
         hh = h * random.uniform(.55, 1); rb.box((x + (k - 2) * w / 5 * math.cos(ry), y + hh / 2, z - (k - 2) * w / 5 * math.sin(ry)), (w / 5 - .04, hh, .35), M['wall'], ry=ry)
-y = hgt(-12, -62, False); rb.box((-12, y + 1.3, -62), (4.2, .12, 3.4), M['roof'], ry=.2, rz=.35)
-for k in range(30): x = -12 + random.uniform(-4, 4); z = -62 + random.uniform(-3.5, 3.5); rb.box((x, hgt(x, z, False) + .08, z), (.35, .16, .22), M['wall'], ry=random.uniform(0, 3))
-x, z = 20, -66; y = hgt(x, z, False)        # molino roto
+y = hgt(-12, -90, False); rb.box((-12, y + 1.3, -90), (4.2, .12, 3.4), M['roof'], ry=.2, rz=.35)
+for k in range(30): x = -12 + random.uniform(-4, 4); z = -90 + random.uniform(-3.5, 3.5); rb.box((x, hgt(x, z, False) + .08, z), (.35, .16, .22), M['wall'], ry=random.uniform(0, 3))
+x, z = 20, -94; y = hgt(x, z, False)        # molino roto
 rb.cyl((x, y - .2, z), (x, y + 6, z), 1.5, M['wall'], seg=12, r1=1.1); rb.cyl((x, y + 6, z), (x, y + 7.4, z), 1.25, M['roof'], seg=12, r1=.05)
 for k in range(3): a = k * 2.1 + .5; rb.box((x + 2.2 * math.cos(a), y + 5.5 + 2.2 * math.sin(a), z + 1.4), (.35, 4.2, .08), M['post'], rz=a - math.pi / 2)
 rb.finish()
@@ -358,11 +360,11 @@ tp.finish()
 random.seed(842)
 lv = OB('abetos', 0, smooth=True); tk = OB('abetos_troncos', .02)
 for i in range(260):
-    x = random.uniform(-60, 60); z = random.choice([random.uniform(9, 46), random.uniform(-75, -52)])
+    x = random.uniform(-60, 60); z = random.choice([random.uniform(9, 46), random.uniform(-103, -80)])
     if 9 < z < 30 and -26 < x < 17: continue        # el pueblo se tiene que VER desde la trinchera (plano de las chimeneas)
     if any(abs(x - hx) < 4 and abs(z - hz) < 4 for (hx, hz) in [(-14, 22), (-6, 25), (3, 23), (11, 27), (-20, 28), (-24, 42)]): continue
     pine_tree(x, z, random.uniform(.9, 1.7))
-for (x, z) in [(13, -47), (16, -44), (-3, -50), (9, -53), (-6, -45), (19, -51)]: pine_tree(x, z, random.uniform(1.0, 1.4))   # abetos junto a la roca
+for (x, z) in [(13, -75), (16, -72), (-3, -78), (9, -81), (-6, -73), (19, -79)]: pine_tree(x, z, random.uniform(1.0, 1.4))   # abetos junto a la roca
 lv.finish(); tk.finish()
 tg = OB('telegrafo', .01); tw = OB('telegrafo_cables', 0)
 PT = []
@@ -707,6 +709,25 @@ for sd in (-1, 1):
         x0, x1 = CBX + sd * 1.0, CBX + sd * 4.4; yb = hgt(x0, CBZ + 4.5, False); cb.cyl((x0, yb + hy, CBZ + 4.52), (x1, yb + hy, CBZ + 4.52), .035, M['log'], seg=5)
 CABL = [[round(CBX + lx, 2), round(Y0 + 1.15, 2), round(zF + .9, 2)] for lx in (-1.35, 1.35)] + [[round(CBX + .72, 2), round(Y0 + 1.4, 2), round(zF + .7, 2)], [round(CBX + W_ / 2 + .8, 2), round(WT + .95, 2), round(CBZ, 2)]]
 cb.finish(); cbs.finish()
+DXC = -220.0
+for o_ in bpy.data.objects:
+    if o_.name.split('.')[0] in ('bosque_abetos', 'bosque_nieve', 'bosque_troncos', 'cabana', 'cabana_nieve'): o_.location.x += DXC
+CHIMB = [(round(x + DXC, 2), y, z) for (x, y, z) in CHIMB]; CABL = [[round(p[0] + DXC, 2), p[1], p[2]] for p in CABL]
+hl2 = OB('colinas_bosque', 0, smooth=True); random.seed(846)
+for i in range(16):
+    a = i / 16 * 2 * math.pi; R_ = random.uniform(75, 95); x = CBX + DXC + R_ * math.cos(a); z = CBZ + R_ * math.sin(a)
+    hl2.sph((x, G - 6, z), 1, M['hill' if i % 2 else 'hill2'], sc=(random.uniform(22, 32), random.uniform(14, 24), 20), seg=24, rings=12)
+hl2.finish()
+lv = OB('bosque_lejos', 0, smooth=False); lvs = OB('bosque_lejos_nieve', 0, smooth=True); tk = OB('bosque_lejos_troncos', .02); random.seed(847)
+n = 0
+while n < 140:
+    x = random.uniform(-330, -230); z = random.uniform(-100, 20)
+    if -312 < x < -260 and -58 < z < -14: continue                # ahí ya está el bosque espeso
+    if math.hypot(x - (-59.5 + DXC), z + 18.2) < 14: continue
+    pine2(x - DXC, z, random.uniform(1.2, 2.2)); n += 1
+lv.finish(); lvs.finish(); tk.finish()
+for o_ in bpy.data.objects:
+    if o_.name.split('.')[0] in ('bosque_lejos', 'bosque_lejos_nieve', 'bosque_lejos_troncos'): o_.location.x += DXC
 import json; json.dump({'granjaY': round(GY, 3), 'chimeneas': CHIM, 'chimeneaBosque': CHIMB, 'cabanaLuz': CABL, 'cazo': [round(sx + .18, 2), .74, round(sz - .04, 2)]}, open(os.path.join(OUT, 'puntos84.json'), 'w'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera84.glb'), export_format='GLB', export_apply=True)
 print('OK')
