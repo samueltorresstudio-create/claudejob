@@ -312,14 +312,14 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       x => x < .7 ? .9 - .55 * sm(x / .5) : .35 + 1.2 * sm((x - .82) / .1));
     const RP = t => { const a = [10.8, 2.09, -41.2], b = [7.75, 2.09, -44.85], k = cl(t / (BLA - .1)); return a.map((v, i) => v + (b[i] - v) * k); };
     add('F_enemigo', T, t => { if (t > SCOPE_IN) return Object.assign(POV(2.2 + 1.2 * sm((t - SCOPE_IN) / 1.2)), {}); const c = pc(t), j = hand(t, .012); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
-      t => { if (t > SCOPE_IN) return { chars: () => [], fx: [], top: [{ k: 'mira', r: 470 * sm((t - SCOPE_IN) / .35) }], word: word(t) };
+      t => { if (t > SCOPE_IN) return { chars: () => [], fx: [], top: [{ k: 'mira', r: 120 + 350 * sm((t - SCOPE_IN) / .35) }], word: word(t) };
         const abre = u(t, ENEM - .15, ENEM + .05), conejoMira = t > BLA - .2 && t < NAD + .2;
         const e = ENE({ blink: abre < .5 ? 1 : 0, look: conejoMira ? [16, 8] : t > NAD + .2 ? [-6, -10] : [-18, 4], face: t > NAD + .3 ? 'k_chulo' : abre > .5 ? 'k_chulo' : 'k_chulo', kick: t > ENEM + .6 && t < BLA ? Math.abs(Math.sin(t * 5)) : 0, breath: .5 + .5 * Math.sin(t * 2) });
         const sube = u(t, NAD - .15, NAD + .35), hopT = (t * 2.3) % 1, moving = t < BLA - .1;
         const rab = sube <= 0 ? { k: 'conejo', p: RP(t), dir: -1, hop: moving ? hopT : 0, sniff: moving ? 0 : t, s: 1.2 }
           : sube < 1 ? { k: 'conejo', p: RP(t).map((v, i) => i === 1 ? v + Math.sin(sube * Math.PI) * .5 + sube * .35 : i === 0 ? v - sube * .3 : v), dir: -1, hop: 0, s: 1.2 }
           : { k: 'conejo', onId: 'e', dx: RAB_BACK[0], dy: RAB_BACK[1], dir: 1, sniff: t, s: 1.2 };
-        const r = t > VE + .25 ? 1600 * (1 - sm((t - VE - .25) / (SCOPE_IN - VE - .25))) : 0;
+        const r = t > VE + .25 ? 120 + 1480 * (1 - sm((t - VE - .25) / (SCOPE_IN - VE - .25))) : 0;
         return { chars: () => [JSON.parse(JSON.stringify(e))], fx: [{ k: 'aliento', id: 'e', a: .45 * abre }], over: [rab], top: r > 0 ? [{ k: 'mira', r }] : [], word: word(t) }; }, { cut: true }); }
 
   // ===== G · RESPIRA TRANQUILO — «Solo tiene que esperar a que alguien asome… y respirar tranquilo. Y ese es justo su error.»
@@ -330,10 +330,10 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     const pc = path([{ p: [9.4, 3.05, -42.6], l: [6.6, 2.7, -45.6], f: 34 }, { p: [9.7, 3.25, -42.2], l: [6.55, 2.85, -45.6], f: 34 }, NUBE], T - SOUT - .2, x => .25 + .75 * sm(x / .3) * (1 - sm((x - .55) / .2)) + .02);
     const xs = t => t < ASO - .5 ? 3.4 + 1.0 * Math.sin(t * 1.6) : K(t, [[ASO - .5, 3.4 + Math.sin((ASO - .5) * 1.6)], [ASO - .2, 4.6]]);
     add('G_respira', T, t => { if (t < SOUT + .2) { const c = POV(xs(t)); c.p = c.p.map((v, i) => v + (i === 1 ? .002 * Math.sin(t * 7) : 0)); return c; } const c = pc(t - SOUT - .2), j = hand(t, t > ERR - 1.3 ? .002 : .01); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov }; },
-      t => { if (t < SOUT + .2) { const up = u(t, ASO - .65, ASO - .45) * (1 - u(t, ASO + .2, ASO + .4)), r = t < SOUT ? 470 : 470 * (1 - sm((t - SOUT) / .2));
+      t => { if (t < SOUT + .2) { const up = u(t, ASO - .65, ASO - .45) * (1 - u(t, ASO + .2, ASO + .4)), r = t < SOUT ? 470 : 120 + 350 * (1 - sm((t - SOUT) / .2));
           return { chars: () => [], fx: [], over: [{ k: 'cebo', p: [4.6, GY + .98, -17.15], up }], top: [{ k: 'mira', r, sx: 6 * Math.sin(t * 2.1), sy: 4 * Math.sin(t * 2.7) }], word: word(t) }; }
         const tt = t - SOUT - .2, resp = .6 + .4 * Math.sin(tt * 3.4), e = ENE({ face: 'k_contento', look: [-14, 2], breath: .5 + .5 * Math.sin(tt * 3.4) });
-        const r = 1700 * sm(tt / .35);
+        const r = 120 + 1580 * sm(tt / .35);
         return { chars: () => [JSON.parse(JSON.stringify(e))], fx: [{ k: 'alientoG', id: 'e', a: resp }],
           over: t > ERR - 1.25 ? [{ k: 'sello', onId: 'e', dx: -700, dy: 1480, rr: 260, c: u(t, ERR - 1.2, ERR - .6), s: u(t, ERR - .12, ERR + .15), sxy: [560, 520] }] : [], top: r < 1690 ? [{ k: 'mira', r }] : [], word: word(t) }; }); }
 
@@ -344,8 +344,8 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       { p: [-52, 7.5, -15.5], l: [-59, 3.6, -18.4], f: 44 }, C(Dst)], T, x => .06 + 1.4 * sm(x / .2) * sm((1 - x) / .4));
     add('H_veras', T, t => { const c = pc(t); return { p: c.p, l: c.l, fov: c.fov, noFire: true }; },
       t => { const caz = t > 3.6 ? SRC.d.CLIP84.scene(0) : null, e = ENE({ face: 'k_contento' });
-        const chars = t < 1.6 ? [e] : [];
-        return { chars: () => [...chars.map(c => JSON.parse(JSON.stringify(c))), ...(caz ? caz.chars() : [])], fx: [...(t < 1.6 ? [{ k: 'alientoG', id: 'e', a: 1 }] : []), ...(caz ? caz.fx : [])], word: word(t) }; }); }
+        const chars = t < .45 ? [e] : [];
+        return { chars: () => [...chars.map(c => JSON.parse(JSON.stringify(c))), ...(caz ? caz.chars() : [])], fx: [...(t < .45 ? [{ k: 'alientoG', id: 'e', a: 1 }] : []), ...(caz ? caz.fx : [])], word: word(t) }; }); }
 
   // ===== I · EL CAZADOR (aprobado, clip84d) — «Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.»
   { const Tn = TT('I'), k = SRC.d.CLIP84.T / Tn; add('I_cazador', Tn, t => SRC.d.CLIP84.cam(t * k), t => SRC.d.CLIP84.scene(t * k)); }
