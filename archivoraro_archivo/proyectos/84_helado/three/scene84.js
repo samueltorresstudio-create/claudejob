@@ -238,17 +238,19 @@ const MONTON=new THREE.Group();MONTON.name='monton_enemigo';{const mM=new THREE.
  // [x, z, radio x, altura que asoma, radio z]
  const B=[[0,.32,.62,.30,.36],[-.48,.3,.48,.27,.34],[.5,.28,.5,.28,.34],[-.9,.12,.42,.22,.4],[.95,.08,.45,.24,.42],[0,.7,.85,.16,.4],[1.3,-.35,.55,.26,.55],[-1.2,-.3,.45,.2,.5],[.6,-.55,.5,.2,.4]];
  for(const [x,z,rx,h,rz] of B){const R=Math.max(rx,rz)*.9,m=new THREE.Mesh(new THREE.SphereGeometry(1,48,24),mM);m.scale.set(rx,R,rz);m.position.set(x,h-R,z);m.userData.h=h-R;m.castShadow=true;m.receiveShadow=true;MONTON.add(m);}}
-MONTON.position.set(6.6,0,-73.6);scene.add(MONTON);
+MONTON.position.set(6.6,0,-73.6);   // (v7) ya no se usa: se veía como una pieza aparte
 // cada montículo se apoya en el suelo REAL (rayo hacia abajo contra el terreno), que delante de él baja
 function fitMonton(){const P=[];const v=new THREE.Vector3();scene.traverse(o=>{if(o.isMesh&&/^(campo|nomansland|behind)/.test((o.name||'')+' '+((o.parent&&o.parent.name)||'').trim())){const g=o.geometry.attributes.position;for(let i=0;i<g.count;i++){v.fromBufferAttribute(g,i).applyMatrix4(o.matrixWorld);if(Math.abs(v.x-6.6)<4&&Math.abs(v.z+73.6)<4)P.push([v.x,v.y,v.z]);}}});
  // altura del suelo = media ponderada de los vértices del terreno más cercanos (el rayo no daba con el terreno)
  const gy=(x,z)=>{let sw=0,sy=0;for(const q of P){const d=Math.hypot(q[0]-x,q[2]-z),w=1/(d*d+.01);if(d<1.2){sw+=w;sy+=w*q[1];}}return sw?sy/sw:2.05;};window.__GY=gy;
  // UN SOLO ventisquero liso (malla de alturas que sale del suelo y se funde con él), en vez de bolas sueltas
  MONTON.clear();const G=(x,z,cx,cz,sx,sz)=>Math.exp(-(((x-cx)/sx)**2+((z-cz)/sz)**2));
- const bump=(x,z)=>.19*G(x,z,0,.38,1.0,.22)+.08*G(x,z,0,.75,1.2,.32)+.17*G(x,z,-.95,.05,.42,.38)+.17*G(x,z,1.0,0,.45,.4)+.17*G(x,z,1.25,-.5,.55,.45)+.13*G(x,z,-1.15,-.45,.45,.4);
+ const bump=(x,z)=>.15*G(x,z,0,.3,1.05,.32)+.06*G(x,z,0,.75,1.4,.45)+.12*G(x,z,-.9,0,.55,.5)+.12*G(x,z,.95,-.05,.55,.5)+.12*G(x,z,1.25,-.55,.6,.5)+.1*G(x,z,-1.15,-.5,.55,.5);
  const g=new THREE.PlaneGeometry(4.4,3.2,110,80);g.rotateX(-Math.PI/2);const ps=g.attributes.position;
  for(let i=0;i<ps.count;i++){const x=ps.getX(i),z=ps.getZ(i),b=bump(x,z);ps.setY(i,gy(6.6+x,-73.6+z)+b-.03-.15*(1-Math.min(1,b/.05)));}
- g.computeVertexNormals();const m=new THREE.Mesh(g,MONTON.userData.mat);m.castShadow=true;m.receiveShadow=true;MONTON.add(m);MONTON.position.set(6.6,0,-73.6);}
+ g.computeVertexNormals();MONTON.position.set(6.6,0,-73.6);const m=new THREE.Mesh(g);MONTON.add(m);MONTON.updateMatrixWorld(true);
+ // MISMO material y color que el suelo (11-12 v7, el usuario: «esa línea blanca de nieve»): textura, escala y colores por vértice del terreno
+ boxUV(g,.2);terrainColors(m);m.material=MONTON.userData.mat=new THREE.MeshStandardMaterial({map:terT,vertexColors:true,roughness:.96});m.castShadow=false;m.receiveShadow=true;}
 function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float32Array(p.count*3),v=new THREE.Vector3(),col=new THREE.Color();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);let d=.55*(v.z<-9?ss(.5,1.1,nz(v.x,v.z)):ss(.6,1.2,nz(v.x,v.z)));for(const [cx,cz,r] of CR){d=Math.max(d,.7*(1-ss(r*.45,r*.8,Math.hypot(v.x-cx,v.z-cz))));}
   if(v.y<1.95){col.copy(CW).lerp(CD,ss(.0,.15,-v.y+.15));}else col.copy(CG).lerp(CD,d);c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b;}
@@ -263,7 +265,7 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
   const nm=(o.parent&&o.parent.name&&o.parent.name!=='Scene'?o.parent.name:o.name);
   o.castShadow=!NOSHADOW.test(nm);o.receiveShadow=true;
   if(!REAL&&!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,inkM);h.castShadow=false;h.receiveShadow=false;o.add(h);}});
- scene.add(gl.scene);scene.updateMatrixWorld(true);fitMonton();window.DONE=true;});
+ scene.add(gl.scene);window.DONE=true;});
 // ---- bandera del canal (logo Archivo Raro) ----
 const FLAG_POS=window.FLAG_POS||[-16,1.1,1.25];
 function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#ece6d6';
@@ -315,6 +317,10 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
  candle.intensity=6*(window.__night||0)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  if(REAL&&s.dof!==0){const L=new THREE.Vector3(...s.l);bokeh.uniforms.focus.value=s.focus??cam.position.distanceTo(L);bokeh.uniforms.aperture.value=s.ap??.00035;bokeh.uniforms.maxblur.value=s.maxblur??.007;composer.render();}
  else r.render(scene,cam);HID.forEach(o=>o.visible=true);cam.updateMatrixWorld();const img=s.noimg?null:r.domElement.toDataURL('image/jpeg',.92);let fg=null;
- if(cam.position.z>-72.5&&!s.noimg){const vis=[];r.localClippingEnabled=true;MONTON.userData.mat.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,0,1),73.45)];MONTON.userData.mat.needsUpdate=true;scene.children.forEach(o=>{if(o!==MONTON&&!o.isLight&&o.visible){o.visible=false;vis.push(o);}});const bg=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();r.render(scene,cam);fg=r.domElement.toDataURL('image/png');MONTON.userData.mat.clippingPlanes=[];MONTON.userData.mat.needsUpdate=true;vis.forEach(o=>o.visible=true);scene.background=bg;}
+ // (v7) CAPA DELANTERA por PROFUNDIDAD: se vuelve a pintar la escena recortada por un plano a la distancia del enemigo; lo que esté MÁS CERCA
+ // que él (el suelo de delante, la roca…) queda en la capa y le tapa. El enemigo va un poco hundido (tumbado en un hoyo) → el suelo real le tapa el cuerpo.
+ {const EP=new THREE.Vector3(6.6,2.05,-73.6),pr=EP.clone().project(cam);if(!s.noimg&&Math.abs(pr.x)<1.4&&Math.abs(pr.y)<1.4&&pr.z<1){const n=EP.clone().sub(cam.position).normalize();
+  const pl=new THREE.Plane(n.clone().negate(),n.dot(EP)-.12),pf=new THREE.Plane(n.clone(),-(n.dot(EP)-3.5));sky.visible=false;const bg=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();r.clippingPlanes=[pl,pf];
+  r.render(scene,cam);fg=r.domElement.toDataURL('image/png');r.clippingPlanes=[];sky.visible=true;scene.background=bg;}}   // solo lo que está entre 3,5 m delante de él y él (nido, rocas, suelo cercano), con el mismo desenfoque
  return {img,fg,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
 window.PICK=(px,py)=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/1080*2-1,1-py/1920*2),cam);return r.intersectObjects(scene.children,true).filter(h=>h.object.isMesh).slice(0,3).map(h=>{let o=h.object,n=[];while(o){if(o.name)n.push(o.name);o=o.parent;}return n.join('<')+' @'+h.point.toArray().map(v=>v.toFixed(1));});};

@@ -362,3 +362,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Tono del dibujo ajustado a la luz de la escena (filtro `TONE(haze)`, `haze: .35` de lejos). Caras `k_picaro` y `k_sonrisa`, con los ojos abiertos.
   - **Nueva técnica:** un VENTISQUERO 3D (scene84 `MONTON`) se apoya en el suelo real (`fitMonton`, porque el rayo no da con el terreno). Cuando la cámara está delante (z > −72,5), se pinta otra vez solo la parte delantera en una capa PNG transparente (`fg`). comp84 la mete en el SVG justo encima del enemigo (`window.__FG`), y los personajes más cercanos siguen tapándola. Por eso se quitó la nieve dibujada de delante.
 - Siguiente paso: render completo → comprobador → entregar los 3 archivos.
+- **v7 (11-12, en curso):**
+  - Quejas: «la línea blanca de nieve está fatal» y «¿y si rehaces las piedras y haces algo más currado?».
+  - Se quita el ventisquero (MONTON, que ya no se añade a la escena).
+  - En Blender: rocas nuevas (`boulder`: icosfera con bultos y nieve que cae por encima con borde ondulado suave) y un **NIDO de sacos nevados** (`nido_sacos`/`nido_nieve`, una fila en media luna delante de él).
+  - Capa delantera POR PROFUNDIDAD en scene84: se repinta la escena recortada entre 3,5 m delante del enemigo y él, y va encima del enemigo. Sin desenfoque, porque el composer pierde la transparencia.
+  - Enemigo con los pies en YS − .05.
