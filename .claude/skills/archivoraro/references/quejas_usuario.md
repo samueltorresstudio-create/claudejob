@@ -74,3 +74,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - **CARAS PROHIBIDAS: `k_decidido` y `k_abiertos` — no usarlas NUNCA** (el usuario: «estas caras no las uses nunca»).
 - El francotirador tumbado «sigue pareciendo una pegatina» aun con tono/niebla/nieve dibujada: el personaje 2D va ENCIMA del fondo y nada lo tapa.
   Solución: objeto 3D de verdad (montón de nieve) que se pinta otra vez en una capa transparente justo encima de ese personaje (scene84 MONTON + `__FG` en comp84).
+- **⛔ NUNCA cambiar el estilo de dibujo de los personajes** (11-12, v8: convertí al francotirador en un muñeco 3D con la cara del reparto → «¿por qué cojones has cambiado el estilo de dibujo? No, no y no»). Los personajes son SIEMPRE los dibujos 2D del reparto; solo el escenario es 3D. Si algo no encaja, se arregla sin tocar el estilo del personaje, y antes se pregunta.
