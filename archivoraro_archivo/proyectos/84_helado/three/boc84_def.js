@@ -33,6 +33,13 @@ const BOC = {
  b3: { cam: { p: [3.55, GY + 1.75, -21.8], l: [3.5, GY + 1.7, -16.0], fov: 40 }, word: 'HELADO', fx: ['aliento:c3'],
    chars: () => [{ who: 'hel', id: 'h3', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', look: [0, 4], pose: { L: { d: [-140, 60] }, R: { d: [140, 60] } } },
      { who: 'com', id: 'c3', foot: [4.0, KN, -16.65], wall: WT, face: 'k_contento', talk: .9, lean: -8, look: [-18, 0], pose: { L: { d: [-460, -260], front: 1 }, R: { d: [140, 120] } } }] },
+ // ---- (11-12) ESCENA SIGUIENTE a la del cazador: «Con la boca llena de nieve, el aliento del helado sale frío… y no echa humo.»
+ s1: { cam: { p: [3.55, GY + 1.85, -21.2], l: [3.55, GY + 1.85, -16.7], fov: 40 }, word: 'NO ECHA HUMO', fx: ['alientoG:c11', 'bocaNieve:h11'],
+   chars: () => [{ who: 'hel', id: 'h11', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', look: [4, 2], pose: { L: { d: [-140, 60] }, R: { d: [140, 60] } } },
+     { who: 'com', id: 'c11', foot: [4.05, KN, -16.7], wall: WT, face: 'k_sorpresa', look: [-16, 0], pose: { L: { d: [-120, 120] }, R: { d: [-240, -330], front: 1 } } }] },
+ s2: { cam: { p: [3.0, GY + 1.75, -21.4], l: [3.35, GY + 1.6, -16.7], fov: 40 }, word: 'ESPERA', fx: ['bocaNieve:h12'],
+   chars: () => [{ who: 'hel', id: 'h12', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', look: [0, 4], head: [4, 0, -4], pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' }, flip: true },
+     { who: 'com', id: 'c12', foot: [4.05, KN, -16.7], wall: WT, face: 'k_ahogo', look: [-16, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }] },
  b4: { cam: { p: [9.6, 3.15, -41.6], l: [5.8, 2.75, -46.1], fov: 40 }, word: 'BLANCO', fx: ['aliento:e4', 'enterrado:e4'],
    chars: () => [{ who: 'ene', id: 'e4', foot: [6.6, 'SUELO-', -45.6], face: 'k_chulo', look: [-18, 4], head: [-6, 0, -6], legIK: CROUCH, pose: { L: { d: [400, 60] }, R: { d: [-10, 470] } }, gun: { ang: 172, ps: 1.3, hand: 'L' } }] },
  b5: { cam: { p: [3.0, GY + 1.25, -18.0], l: [7.9, 4.5, -46], fov: 23 }, word: 'NUBECITA', fx: ['alientoG:e5', 'enterrado:e5'], scene: { arrow: { drop: 1, burst: 0 } },
