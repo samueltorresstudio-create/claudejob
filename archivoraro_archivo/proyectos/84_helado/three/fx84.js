@@ -47,7 +47,7 @@ window.FX84 = (() => {
       const ar = a * Math.PI / 180, L = window.__RIF[0] * k; c.handXY = [h.x, h.y]; c.muzzle = [h.x + Math.cos(ar) * L, h.y + Math.sin(ar) * L];
       const m = h.e.parentNode.getCTM(), handSvg = `<g transform="matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})">${h.html}</g>`;
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
-    for (const f of B.fx || []) { const [kind, id, amt] = typeof f === 'string' ? [...f.split(':'), 1] : [f.k, f.id, f.a ?? 1], c = by(id); if (!c || amt <= 0) continue;
+    for (const f of B.fx || []) { const [kind, id, amt] = typeof f === 'string' ? [...f.split(':'), 1] : [f.k, f.id, f.a ?? 1], c = by(id); if (!c || amt <= 0) continue; if (window.__ENE3D && id === 'e' && kind === 'nieveCabeza') continue;   // (v8) va en 3D sobre la capucha
       if (window.FXX && FXX[kind]) { ex += FXX[kind](cam, c, f, amt, pt); continue; }   // efectos nuevos del 84 v2 (chars84.js)
       if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }
       if (kind === 'manoNieve') { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }).sort((p, q) => p[0] - q[0]);

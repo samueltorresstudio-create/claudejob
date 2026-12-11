@@ -233,7 +233,7 @@ def dead_tree(name, base, h, br, seed, big=False):
 def _rn(d, sd): return (math.sin(3.1 * d.x + sd) * math.sin(2.7 * d.z - sd * .7) + .6 * math.sin(5.3 * d.y + 1.7 * d.x + sd * 1.3) + .35 * math.sin(7.9 * d.z - 4.1 * d.y + sd))
 def boulder(o, oc, c, R, sc, sd, ry=0):
     M_ = Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((sc[0] * R, sc[1] * R, sc[2] * R, 1))
-    res = bmesh.ops.create_icosphere(o.bm, subdivisions=3, radius=1)
+    res = bmesh.ops.create_icosphere(o.bm, subdivisions=4, radius=1)
     for v in [g for g in res['verts'] if isinstance(g, bmesh.types.BMVert)]:
         d = v.co.normalized(); r = 1 + .14 * _rn(d, sd); v.co = d * r
         if d.y < -.35: v.co.y = -.35 * r                                   # base plana (asienta en el suelo)
@@ -241,7 +241,7 @@ def boulder(o, oc, c, R, sc, sd, ry=0):
     res = bmesh.ops.create_icosphere(oc.bm, subdivisions=4, radius=1)
     for v in [g for g in res['verts'] if isinstance(g, bmesh.types.BMVert)]:
         d = v.co.normalized(); r = 1 + .14 * _rn(d, sd); edge = .22 + .1 * math.sin(6 * math.atan2(d.z, d.x) + sd) + .05 * math.sin(13 * math.atan2(d.z, d.x))
-        k = min(1, max(0, (d.y - edge + .06) / .12)); k = k * k * (3 - 2 * k); v.co = d * r * (.9 + .15 * k)   # capa de nieve: borde ondulado SUAVE (sin dientes)
+        k = min(1, max(0, (d.y - edge + .06) / .12)); k = k * k * (3 - 2 * k); v.co = d * r * (.93 + .1 * k)   # capa de nieve: borde ondulado SUAVE (sin dientes)
         if d.y > .55: v.co.y *= 1.04
     oc._fin(res['verts'], M['snowcap'], M_)
 rk = OB('roca', .0, smooth=True); rc = OB('roca_nieve', 0, smooth=True); y0 = hgt(5, -74)
@@ -250,15 +250,7 @@ boulder(rk, rc, (3.75, y0 + .22, -73.55), 1, (.82, .62, .72), 4.1, -.5)
 boulder(rk, rc, (5.9, y0 + .12, -75.25), 1, (.62, .42, .55), 2.2, .9)
 boulder(rk, rc, (3.2, y0 + .05, -72.8), 1, (.32, .22, .28), 5.5, .2)
 rk.finish(); rc.finish()
-# NIDO DEL FRANCOTIRADOR: media luna de sacos terreros nevados delante de él (pies en 6.6, -73.6; mira hacia +z) y a los lados; tapa su cuerpo
-# tumbado (ya no se dibuja nieve 2D delante) y el fusil apoya encima. Los objetos 'nido*' se pintan también en la capa delantera de scene84.
-_rs = random.getstate(); random.seed(847)
-ns = OB('nido_sacos', 0, smooth=True); nn = OB('nido_nieve', 0, smooth=True); EX, EZ0 = 6.6, -73.6
-for ang in [8, 30, 52, 74, 96, 118, 140, 162, 184]:                 # UNA fila de sacos redondos (no tapa la cara)
-    th = math.radians(ang); x, z = EX + 1.0 * math.cos(th), EZ0 + .62 * math.sin(th) + .05; g = hgt(x, z); ry = -th + math.pi / 2 + random.uniform(-.08, .08)
-    ell(ns, (x, g + .07, z), (.27, .15, .19), ry, M['sandbag' if random.random() < .7 else 'sandbag2'], seg=16, rings=10)
-    ell(nn, (x + random.uniform(-.02, .02), g + .17, z), (.22, .055, .15), ry + random.uniform(-.15, .15), M['snowcap'], seg=14, rings=8)
-ns.finish(); nn.finish(); random.setstate(_rs)   # no cambia lo aleatorio de lo que viene después
+# (11-12 v8) sin nido de sacos (al usuario le pareció feo): el francotirador enemigo es ahora un MODELO 3D en scene84 (SNIPER)
 for i, (x, z, h) in enumerate([(-14, -30, 3.5), (22, -38, 4), (-30, -55, 5), (32, -60, 5.5), (-36, -20, 3), (18, 14, 3.2)]):
     dead_tree(f'arbol{i}', (x, z), h, [(h * .6, random.uniform(0, 6), 1.2), (h * .75, random.uniform(0, 6), .9)], 20 + i)
 # ---------------- fondo de cuento: colinas, árboles de copa redonda, pueblo con campanario ----------------

@@ -368,3 +368,12 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - En Blender: rocas nuevas (`boulder`: icosfera con bultos y nieve que cae por encima con borde ondulado suave) y un **NIDO de sacos nevados** (`nido_sacos`/`nido_nieve`, una fila en media luna delante de él).
   - Capa delantera POR PROFUNDIDAD en scene84: se repinta la escena recortada entre 3,5 m delante del enemigo y él, y va encima del enemigo. Sin desenfoque, porque el composer pierde la transparencia.
   - Enemigo con los pies en YS − .05.
+- **v8 (11-12, en render):**
+  - Queja: «súper feo, se traspasa, superpuesto… piensa bien cómo hacerlo» → **el francotirador enemigo ahora es un MUÑECO 3D** en scene84 (`SN`/`window.SNIPER`):
+    - capucha blanca redonda con contorno negro de grosor fijo en pantalla (`sInk`);
+    - CARA del reparto como textura: comp84 `FACE84(ch)` rasteriza el óvalo de PJ82 en cada fotograma (parpadeo, miradas y gestos del guion);
+    - chaqueta con correaje, brazos finos oscuros con manos redondas, botas del tanque y fusil con mira y bípode;
+    - nieve 3D en la capucha (sustituye a la fx `nieveCabeza` del enemigo);
+    - cabeza girada hacia la cámara (±0,85 rad).
+  - clip84.js saca el personaje `ene` de `CLIP84.scene(t)` y lo manda a SHOT (`ene`); el enemigo 2D ya no se dibuja (`__ENE3D`).
+  - Quitados: el nido de sacos y la capa delantera. Se quedan las rocas nuevas.
