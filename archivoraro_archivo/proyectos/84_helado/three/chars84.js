@@ -107,11 +107,5 @@ const casco1 = (id, c) => { const O = `M90,560 C120,530 230,522 252,520 C262,372
 CAST82.com.hat = id => `<g transform="translate(0,-30)">${ushanka1(id)}</g>`;
 for (const k of ['hel', 'hel3', 'sar4', 'sol1', 'sol2', 'baj4']) if (CAST82[k]) { const f = CAST82[k].hat.toString(); const m = f.match(/translate\(0,(-?\d+)\)(?: rotate\((-?[\d.]+),590,600\))?/); const ty = m ? m[1] : -70, rt = m && m[2] ? m[2] : 0, pal = /KAKI2/.test(f) ? 'KAKI2' : 'KAKI';
   CAST82[k].hat = id => `<g transform="translate(0,${ty}) rotate(${rt},590,600)">${casco1(id, PAL82[pal])}</g>`; }
-// ojos de SORPRESA más pequeños y separados (11-12, el usuario veía «gafas»: los dos aros grandes casi se tocaban)
-(function () { if (typeof CARAS_CALCO === 'undefined' || !CARAS_CALCO.k_sorpresa) return; CARAS_CALCO.k_sorpresa0 = CARAS_CALCO.k_sorpresa;
-  const S = CARAS_CALCO.k_sorpresa.split(/(?=M)/), info = S.map(q => { const n = q.match(/-?[\d.]+/g).map(Number), xs = n.filter((_, i) => i % 2 == 0), ys = n.filter((_, i) => i % 2);
-    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; });
-  const cy = info.map(o => (o.y0 + o.y1) / 2), up = info.map((o, i) => i).filter(i => info[i].y0 < 880).sort((a, b) => cy[a] - cy[b]).slice(0, 2);
-  const map = (q, fn) => q.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => { const r = fn(+x, +y); return r[0].toFixed(1) + ',' + r[1].toFixed(1); });
-  CARAS_CALCO.k_sorpresa = S.map((q, i) => { const b = info[i]; if (b.y0 > 880 || up.includes(i)) return q; const cx = (b.x0 + b.x1) / 2, c2 = (b.y0 + b.y1) / 2, k = .66, dx = cx < 640 ? -12 : 12;
-    return map(q, (x, y) => [cx + dx + (x - cx) * k, c2 + 6 + (y - c2) * k]); }).join(''); })();
+// (11-12) los ojos de sorpresa de aro con puntito NO gustan («parecen gafas, es horrible, no la uses»): k_sorpresa = k_sorpresa2 (sin aros)
+(function () { if (typeof CARAS_CALCO === 'undefined' || !CARAS_CALCO.k_sorpresa2) return; CARAS_CALCO.k_sorpresa0 = CARAS_CALCO.k_sorpresa; CARAS_CALCO.k_sorpresa = CARAS_CALCO.k_sorpresa2; })();

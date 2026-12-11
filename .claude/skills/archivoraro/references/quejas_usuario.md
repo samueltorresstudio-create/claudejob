@@ -31,7 +31,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Objetos al tamaño real y siempre con una mano que los sujete; brazos que se vean (`front:1`, el que gesticula delante).
 - [ ] Pies en el suelo o en la cara de arriba de la caja EN PANTALLA; agachados con hip +60–80, nunca colgando de patas largas.
 
-- [ ] **NUNCA un brazo-línea cruzando la cara** (84, 11-12: «esa extensión es horrible, no la uses»: el brazo del helado iba de la boca hacia el lado por encima de la cara). Mano a la boca = solo la mano, subiendo desde abajo, con el brazo escondido (detrás del muro o del cuerpo).
+- [ ] **NUNCA los ojos de SORPRESA de aro con puntito (k_sorpresa: dos círculos con pupila, parecen gafas)** (84, 11-12: «esa extensión es horrible, no la uses… digo los ojos»). Para sorpresa usar otra cara aprobada sin esos aros.
 
 ## C · ANIMACIÓN (se revisa EN MOVIMIENTO: clip de 2–3 s de cada tipo de acción, no fotogramas sueltos)
 - [ ] **Andar natural**: pie de apoyo clavado, bote, peso, brazos al contrario; de frente pasos en el sitio, nunca piernas en X, nunca patinar ni flotar. Tira de 8–16 fotogramas seguidos.
