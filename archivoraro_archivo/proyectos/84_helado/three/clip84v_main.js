@@ -45,7 +45,7 @@
   const C = o => ({ p: o.p, l: o.l, f: o.fov ?? o.f });
   const TH = { pos: [4.85, GY + 1.85, -17.32], v: -20, frost: 1 };                                    // el termómetro sigue colgado en la granja
   const hel0 = (o = {}) => Object.assign({ who: 'hel', id: 'h', foot: [3.05, KN, -16.75], wall: WT, face: 'k_chulo', look: [0, 4], pose: { L: { d: [-140, 60] }, R: { d: [140, 60] } } }, o);
-  const com0 = (o = {}) => Object.assign({ who: 'com', id: 'c', foot: [4.05, KN, -16.7], wall: WT, face: 'k_chulo', look: [-12, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }, o);
+  const com0 = (o = {}) => Object.assign({ breathDir: -1, who: 'com', id: 'c', foot: [4.05, KN, -16.7], wall: WT, face: 'k_chulo', look: [-12, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }, o);
   // enemigo TUMBADO con cuerpo (PRONE en chars84.js; el usuario: «parece que solo tiene cabeza»). Boca del dibujo en y 1850.
   // (11-12 v7) tumbado DENTRO de un nido de sacos nevados 3D (Blender 'nido_*'): lo que está delante de él se pinta encima (capa delantera de scene84)
   const ENE = (o = {}) => { const c = Object.assign({ who: 'ene', id: 'e', foot: [6.6, YS - .05, -73.6], face: 'k_picaro', look: [-18, 4], mouthY: 1850, breathDir: -1 }, o); delete c.gun; delete c.legIK; delete c.pose; c._lazy = 1; return c; };   // (v13) el dibujo se hace en scene(t), sabiendo la cara de antes (transición)
@@ -231,7 +231,7 @@
       t => {
         if (t > M0) return { chars: () => [], fx: [], top: [{ k: 'mira', r: 470 }], word: word(t) };   // (v12) la mira entra directa (sin el círculo que se cerraba en negro)
         const pr = t > PR0 && t < PR1, despierto = t > POP, sobresalto = t > POP && t < POP + .5, mira = t > POP + .5 && t < TUM - .1, sacude = t > TUM - .1 && t < CO0;
-        const enNariz = t > CO1 && t < AT1 + .1, aguanta = t > AT0 && t < AT1, alivio = t > AT1 && t < PR0, guino = t > EL - .02 && t < EL + .35;
+        const enNariz = t > CO1 && t < AT1 + .1, aguanta = t > AT0 && t < AT1, alivio = t > AT1 && t < PR0, guino = t > EL - .02 && t < EL + .55;
         const face = !despierto ? 'k_chulo' : sobresalto ? 'k_sorpresa' : mira ? 'k_picaro' : sacude ? 'k_contento' : t < CO1 ? 'k_picaro' : t < AT0 ? 'k_sorpresa' : aguanta ? 'k_esfuerzo' : alivio ? 'k_contento' : guino ? 'k_guino' : 'k_picaro';
         const look = mira ? [18 * Math.sin((t - POP - .5) * 8), 3] : enNariz ? [0, 14] : guino || t > PR1 ? [6, 0] : [-8, 3];
         const head = sobresalto ? [0, 0, -40 * Math.exp(-(t - POP) * 7)] : sacude ? [9 * Math.sin((t - TUM) * 26), 0, 0] : aguanta ? [-6 + 3 * Math.sin(t * 40), 0, -14 * u(t, AT0, AT0 + .2)] : [N(t, 2) * 2, 0, 0];
@@ -294,7 +294,7 @@
         const handR = K(t, [[0, [140, 60]], [.3, [140, 60]], [.55, [-200, -200]], [BITE - .05, [-250, -270]], [BITE + .05, MOUTH_R], [1.25, MOUTH_R], [1.55, [140, 60]]]);
         const hel = hel0({ face: sopla ? 'k_esfuerzo' : t > BITE && t < 1.3 ? 'k_contento' : 'k_chulo', look: [4, 2], lean: sopla ? 6 : 0, head: [N(t, 1) * 2 + (t > BITE && t < 1.4 ? 3 * Math.abs(Math.sin(t * 16)) : 0), 0, sopla ? 5 : 0],
           pose: { L: { d: [-140, 60] }, R: t > .25 && t < 1.5 ? { d: handR, prop: t < BITE ? 'nieve' : undefined, ps: .9, front: 1 } : { d: [140, 60] } } });
-        const com = com0({ breathDir: -1, mouthY: 500, face: aguanta > .1 ? 'k_ahogo' : explota ? 'k_sorpresa' : t > ALI ? 'k_contento' : 'k_chulo', look: t > SAL ? [-16, 0] : [-6, 2], skin: mixC(PIEL, ROJA, aguanta * .9), lean: explota ? -8 : 0,
+        const com = com0({ breathDir: -1, face: aguanta > .1 ? 'k_ahogo' : explota ? 'k_sorpresa' : t > ALI ? 'k_contento' : 'k_chulo', look: t > SAL ? [-16, 0] : [-6, 2], skin: mixC(PIEL, ROJA, aguanta * .9), lean: explota ? -8 : 0,
           head: [N(t, 3) * 2 + aguanta * 3 * Math.sin(t * 40), 0, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } });   // (v13) sin la mano a la boca (parecía un palo cruzando la cara)
         const fx = [{ k: t > ALI - .1 && t < SAL + .4 ? 'alientoG' : 'aliento', id: 'c', a: aguanta > .3 || t < ALI - .1 ? 0 : 1 },   // (v13) sin vaho al principio (tapaba la cara del heladero como niebla) { k: 'migas', id: 'h', a: t > BITE ? cl((t - BITE) / .6) : 0 }, { k: 'bocaNieve', id: 'h', a: t > BITE ? .45 : 0, s: 1.6 },
           { k: 'copos', id: 'h', a: sopla ? 1 : 0, t }];
@@ -315,7 +315,7 @@
       t => { const E2 = wl('K', 'espera', 1), duerme = u(t, .5, .9);
         // v2: espera… le crece un carámbano en la nariz y le cae nieve en el casco; reloj a toda velocidad; el compañero se duerme (zetas y pompa)
         const hel = hel0({ face: 'k_chulo', look: [0, 4], head: [4, 0, -4], flip: true, blink: 0, pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' } });
-        const com = com0({ breathDir: -1, mouthY: 500, face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = EB({ front: true, look: [0, 4], face: t > DROP - .1 ? 'k_contento' : 'k_sonrisa', blink: t > DROP - .1 ? 1 : 0, talk: t > DROP - .1 ? .5 : 0, breath: .5 + .5 * Math.sin(t * 3) });
+        const com = com0({ breathDir: -1, face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = EB({ front: true, look: [0, 4], face: t > DROP - .1 ? 'k_contento' : 'k_sonrisa', blink: t > DROP - .1 ? 1 : 0, talk: t > DROP - .1 ? .5 : 0, breath: .5 + .5 * Math.sin(t * 3) });
         const enGranja = t < 2.8, rel = u(t, .6, .85) * (1 - u(t, E2 + .5, E2 + .7));
         return { chars: () => (enGranja ? [hel, com] : [e]).map(c => JSON.parse(JSON.stringify(c))),
           fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 - duerme }, { k: 'carambano', id: 'h', a: u(t, .2, E2 + .4) }, { k: 'nieveCabeza', id: 'h', a: .25 + .6 * u(t, .3, E2 + .4) }] : [{ k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }],
@@ -370,10 +370,20 @@
       if (!nx || nx[3] !== w[3] || /[.:…?!»]$/.test(w[2]) || (/,$/.test(w[2]) && !/^«/.test(txt)) || (!corta && (cur.length >= 2 || nrm(w[2]).length >= 9)) || (nx && nrm(nx[2]).length >= 9 && !corta) || cur.length >= 3) flush(); }); }
   const sub = t => { let r = ''; for (let i = 0; i < CH.length; i++) { const c = CH[i], nx = CH[i + 1]; if (t >= c[0] - .04 && (!nx || t < nx[0] - .04)) r = (nx && nx[0] - c[1] > .7 && t > c[1] + .35) || (!nx && t > c[1] + .5) ? '' : c[2]; } return r; };
   // (v13) caras del enemigo con transición: se busca hacia atrás (hasta .3 s) la cara que tenía y se funde con la nueva (PRONE: faceFrom/faceU)
-  const MORPH_D = .45, eneOf = (s, tt) => { try { return s.scene(tt).chars().find(c => c && c._lazy); } catch (e) { return null; } };
+  // (v13d, el usuario: «el francotirador cambia de cara demasiado rápido») cada cara se mantiene al menos .5 s (las más cortas se quitan) y
+  // el cambio dura .6 s (parpadeo + fundido + gesto suave en PRONE)
+  const MORPH_D = .55, HOLD = 12, eneOf = (s, tt) => { try { return s.scene(tt).chars().find(c => c && c._lazy); } catch (e) { return null; } }, ETL = {};
+  function eneTL(s) { if (ETL[s.name]) return ETL[s.name]; const n = Math.round(s.T * 30), raw = [];
+    for (let f = 0; f <= n; f++) { const e = eneOf(s, Math.min(s.T, f / 30)); raw.push(e ? e.face : null); }
+    let R = []; raw.forEach((fc, i) => { if (!R.length || R[R.length - 1].f !== fc) R.push({ s: i, f: fc }); });
+    const len = i => (i + 1 < R.length ? R[i + 1].s : raw.length) - R[i].s, merge = () => { R = R.filter((r, i) => i === 0 || r.f !== R[i - 1].f || (R[i - 1].s = R[i - 1].s, false)); };
+    for (let it = 0; it < 50; it++) { let k = -1; for (let i = 0; i < R.length; i++) if (R[i].f && len(i) < HOLD && R.length > 1) { k = i; break; } if (k < 0) break;
+      if (k > 0 && R[k - 1].f) R.splice(k, 1); else if (k + 1 < R.length) { R[k + 1].s = R[k].s; R.splice(k, 1); } else R.splice(k, 1); merge(); }
+    return ETL[s.name] = R; }
   function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; r.word = sub(t); const C0 = r.chars;
     if (C0) r.chars = () => C0().map(c => { if (!c || !c._lazy) return c;
-      for (let k = 1; k / 30 < MORPH_D + 1e-6; k++) { const tt = lt - k / 30; if (tt < 0) break; const e = eneOf(s, tt); if (!e) break; if (e.face !== c.face) { c.faceFrom = e.face; c.faceU = k / 30 / MORPH_D; break; } }
+      const R = eneTL(s), f = Math.round(lt * 30); let k = 0; R.forEach((q, i) => { if (f >= q.s) k = i; });
+      if (R[k] && R[k].f) { c.face = R[k].f; const du = (f - R[k].s) / 30; if (k > 0 && R[k - 1].f && du < MORPH_D) { c.faceFrom = R[k - 1].f; c.faceU = du / MORPH_D; } }
       c._t = t; c.svg = PRONE(c); return c; });
     return r; }
   G.CLIP84 = { T, FPS: 30, cam, scene, SEG: SEG.map(s => [s.name, +s.t0.toFixed(2), s.T]), CH };
