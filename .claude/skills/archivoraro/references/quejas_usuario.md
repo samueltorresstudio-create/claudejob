@@ -96,3 +96,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - **«Has hecho mucho rebote al cambiar de expresión»**: el gesto al cambiar de cara debe ser SUAVE (inclinación ~5°, respingo pequeño). Y **ningún personaje puede pasar varios segundos con la misma cara** (aunque el chiste sea que «no se mueve»: que cambie el gesto).
 - **Vaho saliendo del pecho / prismáticos** en casi todos los planos: la boca de los personajes de pie está a y≈305 (no 690). Comprobar SIEMPRE con puntos de prueba dónde sale el vaho.
 - **«El francotirador cambia de cara demasiado rápido»**: cada cara debe durar ≥0,4 s y el cambio ≈0,55 s. Las caras que duran menos se quitan.
+- **Cuadrado negro parpadeando arriba a la izquierda**: lo provocaba el vaho (humo con filtro) cuando la boca quedaba fuera de pantalla. Ahora no se dibuja el vaho si la boca está fuera. Comprobar SIEMPRE las esquinas de todos los fotogramas antes de entregar.
