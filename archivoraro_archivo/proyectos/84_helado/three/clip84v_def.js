@@ -489,7 +489,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       t => { const E2 = wl('K', 'espera', 1), duerme = u(t, .5, .9);
         // v2: espera… le crece un carámbano en la nariz y le cae nieve en el casco; reloj a toda velocidad; el compañero se duerme (zetas y pompa)
         const hel = hel0({ face: 'k_chulo', look: [0, 4], head: [4, 0, -4], flip: true, blink: 0, pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' } });
-        const com = com0({ face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = EB({ front: true, look: [0, 4], face: t > DROP - .1 ? 'k_contento' : 'k_sonrisa', blink: t > DROP - .1 ? 1 : 0, talk: t > DROP - .1 ? .5 : 0, breath: .5 + .5 * Math.sin(t * 3) });
+        const com = com0({ breathDir: -1, mouthY: 500, face: 'k_ahogo', look: [-10, 6], head: [N(t, 3) * 3 + duerme * 10 * Math.sin(t * 2.4), duerme * 6, -8 * duerme], lean: -4 * duerme }), e = EB({ front: true, look: [0, 4], face: t > DROP - .1 ? 'k_contento' : 'k_sonrisa', blink: t > DROP - .1 ? 1 : 0, talk: t > DROP - .1 ? .5 : 0, breath: .5 + .5 * Math.sin(t * 3) });
         const enGranja = t < 2.8, rel = u(t, .6, .85) * (1 - u(t, E2 + .5, E2 + .7));
         return { chars: () => (enGranja ? [hel, com] : [e]).map(c => JSON.parse(JSON.stringify(c))),
           fx: enGranja ? [{ k: 'bocaNieve', id: 'h', a: .4, s: 1.6 }, { k: 'aliento', id: 'c', a: 1 - duerme }, { k: 'carambano', id: 'h', a: u(t, .2, E2 + .4) }, { k: 'nieveCabeza', id: 'h', a: .25 + .6 * u(t, .3, E2 + .4) }] : [{ k: 'alientoG', id: 'e', a: u(t, 3.5, 3.9) }],
