@@ -171,11 +171,11 @@ window.PRONE = function (ch) {
   const gu = ch.faceFrom && ch.faceFrom !== ch.face && ch.faceU < 1 ? Math.max(0, ch.faceU) : 1, fu = Math.min(1, gu * 1.5);
   const mk = (f, bl) => PJ82(Object.assign({}, ch, { face: f, faceFrom: undefined, faceU: undefined, blink: bl, pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
   let head; if (fu < 1) { const v = Math.min(1, Math.max(0, (fu - .22) / .36)), sm = v * v * (3 - 2 * v), bl = fu > .1 && fu < .72 ? 1 : ch.blink; /* la cara cambia con los ojos cerrados (sin caras dobles) */ head = sm >= 1 ? mk(ch.face, bl) : sm <= 0 ? mk(ch.faceFrom, bl) : mk(ch.faceFrom, bl) + `<g opacity="${sm.toFixed(3)}">${mk(ch.face, bl)}</g>`; } else head = mk(ch.face, ch.blink);
-  const T_ = ch._t || 0, dirG = ((ch.face.length + (ch.faceFrom || '').length) % 2) ? 1 : -1, sp = gu < 1 ? Math.exp(-3.2 * gu) * Math.sin(Math.PI * 2.2 * gu) : 0;
-  const ri = /contento|sonrisa|risa|chulo/.test(ch.face) && !ch.noIdle ? 1 : 0, bote = ri ? 14 * Math.abs(Math.sin(T_ * 9)) * (/contento|risa/.test(ch.face) ? 1 : .35) : 0;
-  const tl = (ch.noIdle ? 0 : 2.2 * Math.sin(T_ * 1.6) + 1.2 * Math.sin(T_ * 2.9 + 1)) + 13 * dirG * sp, up = -38 * (gu < 1 ? Math.sin(Math.PI * Math.min(1, gu * 2.2)) * (1 - gu) : 0) - bote;
+  const T_ = ch._t || 0, dirG = ((ch.face.length + (ch.faceFrom || '').length) % 2) ? 1 : -1, sp = gu < 1 ? Math.exp(-4.5 * gu) * Math.sin(Math.PI * 1.6 * gu) : 0;
+  const ri = /contento|sonrisa|risa|chulo/.test(ch.face) && !ch.noIdle ? 1 : 0, bote = ri ? 6 * Math.abs(Math.sin(T_ * 9)) * (/contento|risa/.test(ch.face) ? 1 : .35) : 0;
+  const tl = (ch.noIdle ? 0 : 1.5 * Math.sin(T_ * 1.6) + .8 * Math.sin(T_ * 2.9 + 1)) + 5 * dirG * sp, up = -12 * (gu < 1 ? Math.sin(Math.PI * Math.min(1, gu * 2.2)) * (1 - gu) : 0) - bote;
   const sq = gu < 1 ? Math.sin(2 * Math.PI * Math.min(1, gu * 1.6)) * (1 - gu) : 0;
-  const gest = `translate(0,${up.toFixed(1)}) translate(595,1500) rotate(${tl.toFixed(2)}) scale(${(1 + .06 * sq).toFixed(3)},${(1 - .08 * sq).toFixed(3)}) translate(-595,-1500)`;
+  const gest = `translate(0,${up.toFixed(1)}) translate(595,1500) rotate(${tl.toFixed(2)}) scale(${(1 + .025 * sq).toFixed(3)},${(1 - .035 * sq).toFixed(3)}) translate(-595,-1500)`;
   const ink = '#1a1210', W1 = '#f4f6f8', W2 = '#dde4ea', W3 = '#b9c4ce';
   // (v3) VISTO DE FRENTE (planos desde la granja): mira y apunta HACIA la cámara. Detrás asoma la espalda y las suelas de las botas;
   // brazos finos con los codos en la nieve; fusil de frente (boca del cañón y lente de la mira); metido en la nieve, con sombra.

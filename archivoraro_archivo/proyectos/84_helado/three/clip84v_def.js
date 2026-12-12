@@ -338,7 +338,11 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     add('D_roca', T, t => { const c = pc(t), j = hand(t, .012), q = tl(t), noche = q < .3 ? 0 : q < .55 ? (q - .3) / .25 : q < .78 ? 1 : 1 - (q - .78) / .22;
       return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: Object.assign({}, TH, { v: -20 - 12 * noche }), mood: moodD(q), t: t + 60 * q }; },
       t => { const wave = t < 1.5, duerme = 0, TH0 = .55, HIT = 1.0, q = tl(t), ff = q > 0 && q < 1, fi = Math.floor(t * 9);   // «más raro»: le tira una bola de nieve al casco y ni se inmuta
-        const hel = hel0({ face: 'k_chulo', look: [0, 6], blink: 0, head: [0, 0, 0] });
+        // (v13c, el usuario: «del 15 al 19 no cambia de cara») reacciona: aprieta los ojos con la bola, aguanta serio, se aburre, de noche se le cierran
+        // los ojos y al amanecer vuelve a su cara de chulo; cada cambio con parpadeo y una inclinación pequeña de cabeza
+        const HF = [[0, 'k_chulo'], [HIT, 'k_esfuerzo'], [HIT + .4, 'k_deadpan'], [TL0 + .3 * (TL1 - TL0), 'k_dudoso'], [TL0 + .55 * (TL1 - TL0), 'k_paz'], [TL0 + .8 * (TL1 - TL0), 'k_chulo']];
+        let hk = 0; HF.forEach((h, i) => { if (t >= h[0]) hk = i; }); const hs = t - HF[hk][0], hcam = hk > 0 && hs < .4;
+        const hel = hel0({ face: HF[hk][1], look: [0, 6], blink: hk > 0 && hs < .16 ? 1 : 0, head: [hcam ? 4 * Math.sin(Math.PI * hs / .4) * (hk % 2 ? 1 : -1) : 0, 0, 0] });
         // (v3) «horas sin moverse» = CÁMARA RÁPIDA: el cielo pasa de día a noche y amanece, las nubes vuelan, el compañero hace mil cosas a toda velocidad
         // (come, habla, se estira, duerme…) y él NI SE MUEVE mientras la nieve le cubre el casco y le crece el carámbano
         const FF = [['k_contento', [-16, 0], [[-120, 120], [-300, -420]]], ['k_risa', [-8, -6], [[-380, -260], [300, -300]]], ['k_ahogo', [-10, 6], [[-120, 120], [120, 150]]], ['k_sorpresa', [-18, 2], [[-200, -500], [200, -500]]], ['k_chulo', [-14, 4], [[-120, 120], [-260, -300]]], ['k_satisfecho', [-12, -4], [[-420, 60], [120, 150]]]];
