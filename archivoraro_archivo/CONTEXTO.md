@@ -415,3 +415,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - v13c entregada (12-12): menos rebote; heladero en D cambia de cara (esfuerzo con la bola → serio → aburrido → medio dormido → chulo). Comprobador 0 errores.
 - v13d entregada (12-12): vaho desde la boca (mouthY por defecto 305) y hacia fuera (com breathDir -1); caras del enemigo con mínimo 0,4 s y cambio de 0,55 s; sin parpadeo en caras de más piezas (guiño). Render completo, comprobador 0 errores.
 - v13e entregada (12-12): quitado el cuadrado negro de la esquina (vaho con la boca fuera de pantalla). Render completo, comprobador 0 errores.
+- Títulos y descripciones del 84: textos/descripciones_84_heladero.txt; portadas en proyectos/84_helado/portada/ (elegida 61.6). Vídeo 84 TERMINADO, listo para subir.
