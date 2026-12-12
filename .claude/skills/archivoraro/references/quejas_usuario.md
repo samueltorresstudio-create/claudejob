@@ -100,3 +100,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 
 ## 12-12-2026 (ideas del 85)
 - Tanda 12 (fuelle de pimienta, trompeta que tapa un túnel, bufanda-cuerda del preso): «Son muy malas y aburridas». → Una idea sin PELIGRO DE MUERTE no vale. Siempre un DUELO contra un enemigo que mata (francotirador, ametrallador), un objeto absurdo GRANDE y físico que ES la solución, y un golpe final visible contra el enemigo. Nada de trucos tranquilos de ruido, olor o paciencia.
+- Tanda 13 (bañera de hierro, campanario, veinte pipas, paisaje pintado, muñecos de nieve): «Son muy malas». → Nada de gags de dibujos animados. Lo que gustó (80, 82, 84) son TRUCOS DE GUERRA con base real y una explicación física que se entiende de casa (tubo = manguera, bala = hilo tenso, vaho = aliento): lo absurdo parece una locura o un sabotaje, hay una frase misteriosa del protagonista y el «Verás:» da un «¡ahhh!» de verdad.
