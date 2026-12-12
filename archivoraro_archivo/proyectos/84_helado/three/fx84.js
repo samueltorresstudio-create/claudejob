@@ -49,7 +49,8 @@ window.FX84 = (() => {
       ex += `<g transform="translate(${h.x},${h.y}) rotate(${fl ? a - 180 : a}) scale(${(fl ? -1 : 1) * k},${k}) translate(-150,0)">${ACT.PROP.rifle(1)}</g>` + handSvg; });
     for (const f of B.fx || []) { const [kind, id, amt] = typeof f === 'string' ? [...f.split(':'), 1] : [f.k, f.id, f.a ?? 1], c = by(id); if (!c || amt <= 0) continue;
       if (window.FXX && FXX[kind]) { ex += FXX[kind](cam, c, f, amt, pt); continue; }   // efectos nuevos del 84 v2 (chars84.js)
-      if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }
+      if (kind === 'bocaNieve' && amt < .6) { }   // (v12) el usuario: «se queda una marca de nieve en la boca, quítalas» → solo el instante del mordisco
+      else if (kind === 'bocaNieve') { const [x, y, S] = pt(cam, c, f.x ?? 600, f.y ?? 680); ex += `<g transform="translate(${x},${y}) scale(${S * .8 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }
       if (kind === 'manoNieve') { DRAW(cam, [c], ''); const H = [...document.querySelectorAll('#L [data-hand]')].map(e => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }).sort((p, q) => p[0] - q[0]);
         const [x, y] = H[c.flip ? 0 : H.length - 1], [, , S] = pt(cam, c, 595, 1000); ex += `<g transform="translate(${x},${y - 10 * S}) scale(${S * .75 * amt * (f.s || 1)})">${ACT.PROP.nieve(1)}</g>`; }   // puñado de nieve en la mano derecha
       // ---- comer nieve v2 (11-12, el usuario: «mejora muchísimo la animación de comer nieve») ----
