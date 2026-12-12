@@ -312,8 +312,10 @@ window.FXX = (() => {
     const [nx, ny] = pt(cam, c, 640, 520), br = (22 + 30 * (.5 + .5 * Math.sin(t * 3))) * S * 2 * a;
     return s + `<circle cx="${n(nx + br * .6 * (c.flip ? -1 : 1))}" cy="${n(ny + br * .5)}" r="${n(br)}" fill="#cfeaff" fill-opacity=".55" stroke="#6aa0c8" stroke-width="${n(4 * S * 2)}"/><circle cx="${n(nx + br * .3 * (c.flip ? -1 : 1))}" cy="${n(ny + br * .1)}" r="${n(br * .2)}" fill="#fff" opacity=".8"/>`; };
   // carámbano que crece colgando de la nariz
-  F.carambano = (cam, c, f, a, pt) => { const [x, y, S] = pt(cam, c, f.x ?? 612, f.y ?? 520), w = 26 * S * 2, l = a * 160 * S * 2;
-    return `<path d="M${n(x - w)},${n(y)} L${n(x + w)},${n(y)} L${n(x + w * .1)},${n(y + l)} Z" fill="#d8f0ff" stroke="#5a8ab0" stroke-width="${n(4 * S * 2)}" stroke-linejoin="round"/><path d="M${n(x - w * .4)},${n(y + 4)} L${n(x - w * .1)},${n(y + l * .7)}" stroke="#ffffff" stroke-width="${n(5 * S * 2)}" stroke-linecap="round"/>`; };
+  F.carambano = (cam, c, f, a, pt) => { if (a <= 0) return ''; let o = '';   // (v12) el usuario: «el pico de hielo de la cara está mal puesto» → carámbanos colgando del ALA DEL CASCO, a los lados (nunca sobre la cara)
+    for (const [dx, k] of [[-480, .8], [-430, 1], [-380, .55], [370, .6], [415, 1], [460, .75]]) { const [x, y, S] = pt(cam, c, 595 + dx, f.y ?? 195), w = 13 * S * 2, l = a * k * 95 * S * 2;
+      o += `<path d="M${n(x - w)},${n(y)} L${n(x + w)},${n(y)} L${n(x)},${n(y + l)} Z" fill="#d8f0ff" stroke="#5a8ab0" stroke-width="${n(3 * S * 2)}" stroke-linejoin="round"/><path d="M${n(x - w * .3)},${n(y + 3)} L${n(x - w * .1)},${n(y + l * .6)}" stroke="#ffffff" stroke-width="${n(3 * S * 2)}" stroke-linecap="round"/>`; }
+    return o; };
   // conejo blanco en el mundo: f.p, f.dir (1/-1), f.hop (0-1 fase de salto), f.sniff
   F.conejo = (cam, c, f, a, pt) => { let [x, y, m] = f.p ? pxm(cam, f.p) : [0, 0, 0]; if (f.on) { const ch = f.on; const q = pt(cam, ch, f.dx, f.dy); x = q[0]; y = q[1]; m = q[2] * 1700 / 1.6; } const s = m * .0021 * (f.s || 1), hp = Math.sin((f.hop || 0) * Math.PI), sn = f.sniff ? Math.sin(f.sniff * 40) * 4 : 0;
     return `<g transform="translate(${n(x)},${n(y - hp * 90 * s)}) scale(${n((f.dir || 1) * s)},${n(s)})"><ellipse cx="0" cy="30" rx="70" ry="16" fill="#5a6878" opacity="${(.25 * (1 - hp)).toFixed(2)}" transform="translate(0,${n(hp * 90)})"/>
