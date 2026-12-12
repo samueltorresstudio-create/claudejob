@@ -401,3 +401,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - B (final) y C rehechos en `clip84v_main.js`. C ya NO usa el clip84b: el compañero bota de rabia y le zarandea en «cazándonos»; él se come una bola en «nieve?»; en «ni contesta» mastica girando la cara; en «traga» se pone azul y tiembla; en «otro puñado» coge uno gigante y el compañero levanta los brazos; al final niega con la cabeza. La cámara se mueve con cada palabra y acaba en `Cend`, donde arranca D.
   - Quitados: el círculo rojo y el sello ERROR (G), los iconos ✓/✗ (J), los relojes (D y K) y las «zzz» (K).
   - Copia de la v10b en scratchpad/clip84v_main_v10b.js.
+- **v12 (12-12):** el usuario: «el disparo es horrible, mira el del titiritero; poca retención; muchos errores».
+  - L rehecho como el disparo del 82: bala seguida por la cámara, impacto sin letras, el enemigo se hunde en la nieve (fx `recorte`), el fusil vuela (`FXX.fusilVuela`, `FXX.balazo`, `FXX.bala`) y fundido. Fuera la flecha ¡AQUÍ ESTÁ!, el ¡PLAF! y las estrellitas.
+  - K: la nubecita es de dibujo y sube de la boca, con más zoom. F: sin prismáticos (en «nadie le ve» se pone blanco y cierra los ojos); la mira entra directa. G: nubes pegadas a la boca, hacia los lados. D: giro más corto a la roca. E: más cerca y la pintada en otro sitio. El compañero lleva el fusil bajo el brazo mientras come.
+  - Copia de la v11 en scratchpad/clip84v_main_v11.js.

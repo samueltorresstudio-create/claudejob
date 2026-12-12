@@ -185,7 +185,7 @@ window.PRONE = function (ch) {
       <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
     if (0) o += hd(HL) + hd(HR_);
     // (v10) fusil APUNTANDO A CÁMARA pero a un lado de la cara, pegado a la mejilla derecha: boca del cañón + mira pequeña oscura (sin lente brillante) + manos
-    { const fx = cx + 335, fy = by - 235, H1 = [fx - 95, fy + 70], H2 = [fx + 90, fy + 62];
+    if (!ch.noGun) { const fx = cx + 335, fy = by - 235, H1 = [fx - 95, fy + 70], H2 = [fx + 90, fy + 62];
       o += arm([cx + 180, by - 30], [cx + 200, by - 60], H1) + arm([cx + 470, by - 40], [cx + 470, by - 90], H2)
         + `<rect x="${fx - 62}" y="${fy - 58}" width="124" height="96" rx="20" fill="#9a6030" stroke="${ink}" stroke-width="12"/>
         <circle cx="${fx}" cy="${fy - 118}" r="40" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${fx}" cy="${fy - 118}" r="20" fill="#34465a"/>
@@ -393,5 +393,25 @@ window.FXX = (() => {
     return `<defs><mask id="prM"><rect x="-10" y="-10" width="1100" height="1940" fill="#fff"/><circle cx="${n(540 - d)}" cy="${cy}" r="${n(r)}" fill="#000"/><circle cx="${n(540 + d)}" cy="${cy}" r="${n(r)}" fill="#000"/></mask>
       <radialGradient id="prV"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs>
       <circle cx="${n(540 - d)}" cy="${cy}" r="${n(r)}" fill="url(#prV)"/><circle cx="${n(540 + d)}" cy="${cy}" r="${n(r)}" fill="url(#prV)"/><rect x="-10" y="-10" width="1100" height="1940" fill="#08080a" mask="url(#prM)"/>`; };
+  // ===== (v12) DISPARO FINAL como el del 82 «el titiritero» (el usuario: «¿qué es esa animación de cuando le disparan? horrible, mira la del titiritero») =====
+  // BALAZO: estrella amarilla de impacto con tinta (SIN letras), crece de golpe y se apaga. f.on personaje, f.x/f.y punto del dibujo, f.p 0→1
+  F.balazo = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = f.p ?? a; if (p <= 0 || p >= 1) return ''; const [x, y, S] = pt(cam, f.on, f.x ?? 595, f.y ?? 1500);
+    const k = p < .2 ? p / .2 : 1 - .5 * (p - .2) / .8, R = 430 * S * k * (f.s || 1), op = p < .7 ? 1 : 1 - (p - .7) / .3; let a1 = '', a2 = '';
+    for (let i = 0; i < 20; i++) { const an = i / 20 * 2 * Math.PI + .3, r = i % 2 ? R * .45 : R * (1 + .15 * Math.sin(i * 1.9)); a1 += `${n(x + r * Math.cos(an))},${n(y + r * Math.sin(an))} `;
+      const r2 = i % 2 ? R * .2 : R * .5; a2 += `${n(x + r2 * Math.cos(an))},${n(y + r2 * Math.sin(an))} `; }
+    let rays = ''; for (let i = 0; i < 8; i++) { const an = i / 8 * 2 * Math.PI + .1, r0 = R * 1.15, r1 = R * (1.5 + .3 * p); rays += `M${n(x + r0 * Math.cos(an))},${n(y + r0 * Math.sin(an))} L${n(x + r1 * Math.cos(an))},${n(y + r1 * Math.sin(an))} `; }
+    return `<g opacity="${n(op)}"><path d="${rays}" stroke="#ffffff" stroke-width="${n(12 * S)}" stroke-linecap="round"/><polygon points="${a1}" fill="#ffe680" stroke="#1a1210" stroke-width="${n(10 * S)}" stroke-linejoin="round"/><polygon points="${a2}" fill="#ffffff"/></g>`; };
+  // FUSIL QUE SALE VOLANDO: dibujo del fusil (madera + cañón, contorno de tinta) que sube girando y cae clavado en la nieve.
+  // f.on personaje; sale de (f.x0,f.y0) y cae en (f.x1,f.y1) (coordenadas del dibujo); f.h altura del vuelo; f.p 0→1 (>1: se queda clavado)
+  F.fusilVuela = (cam, c, f, a, pt) => { if (!f.on) return ''; const p = f.p ?? a; if (p <= 0) return ''; const q = Math.min(1, p);
+    const xd = f.x0 + (f.x1 - f.x0) * q, yd = f.y0 + (f.y1 - f.y0) * q - (f.h ?? 1400) * 4 * q * (1 - q), [X, Y, S] = pt(cam, f.on, xd, yd), rot = (f.r0 ?? -10) + ((f.r1 ?? 610) - (f.r0 ?? -10)) * q, L = 560 * S;
+    const w = Math.max(3, 9 * S);
+    return `<g transform="translate(${n(X)},${n(Y)}) rotate(${n(rot)})"><rect x="${n(-L * .05)}" y="${n(-L * .028)}" width="${n(L * .62)}" height="${n(L * .056)}" rx="${n(L * .01)}" fill="#3a3c44" stroke="#1a1210" stroke-width="${n(w)}"/>
+      <path d="M${n(-L * .55)},${n(-L * .03)} L${n(L * .05)},${n(-L * .05)} L${n(L * .05)},${n(L * .04)} L${n(-L * .3)},${n(L * .05)} L${n(-L * .55)},${n(L * .13)} Z" fill="#9a6232" stroke="#1a1210" stroke-width="${n(w)}" stroke-linejoin="round"/>
+      <rect x="${n(L * .02)}" y="${n(-L * .085)}" width="${n(L * .14)}" height="${n(L * .05)}" rx="${n(L * .015)}" fill="#22242a" stroke="#1a1210" stroke-width="${n(w * .7)}"/></g>`; };
+  // LA BALA que se ve delante de la cámara mientras la sigue (como en el 82): bala dorada en el centro + rayas de velocidad. f.a fuerza
+  F.bala = (cam, c, f, a) => { if (a <= 0) return ''; const x = f.x ?? 540, y = f.y ?? 980, t = f.t || 0; let l = '';
+    for (let i = 0; i < 12; i++) { const an = i / 12 * 2 * Math.PI + t * 2, r0 = 160 + 40 * Math.sin(i * 3.1 + t * 20), r1 = r0 + 260 + 120 * Math.sin(i * 1.7); l += `M${n(x + r0 * Math.cos(an))},${n(y + r0 * Math.sin(an))} L${n(x + r1 * Math.cos(an))},${n(y + r1 * Math.sin(an))} `; }
+    return `<g opacity="${n(Math.min(1, a))}"><path d="${l}" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/><ellipse cx="${x}" cy="${y}" rx="30" ry="22" fill="#d8b050" stroke="#1a1210" stroke-width="7"/><ellipse cx="${x - 8}" cy="${y - 6}" rx="9" ry="6" fill="#fff3c0"/></g>`; };
   return F;
 })();
