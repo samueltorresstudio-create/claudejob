@@ -360,19 +360,25 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
   { const T = TT('E'), OYE = wl('E', 'oye'), HEL = wl('E', 'heladero'), SAB = wl('E', 'sabor'), word = () => '';
     const WIDE = { p: [4.1, GY + 2.0, -23.4], l: [4.1, GY + 1.85, -16.7], f: 46 }, E1 = { p: [3.6, GY + 1.95, -22.3], l: [3.6, GY + 1.85, -16.7], f: 38 };   // (v12) más cerca: se veían diminutos
     const pc = chain([[path([ROCA, { p: [4.4, GY + 2.2, -21.6], l: [12.0, GY + 2.2, -20.0], f: 30 }, E1], .4, easeIO(.3, .5, .3)), .4], [path([E1, Object.assign({}, E1, { f: 36 })], wl('E', 'todos') - .5), wl('E', 'todos') - .5], [path([Object.assign({}, E1, { f: 36 }), WIDE], .35, easeIO(.2, .3, .3)), .35],   // (v10) giro rápido, sin pasar por planos vacíos
-      [path([WIDE, { p: [4.4, GY + 1.98, -22.6], l: [4.5, GY + 1.85, -16.7], f: 40 }], T - .75 - (wl('E', 'todos') - .5), easeIO(.1, .3, .3)), T - .75 - (wl('E', 'todos') - .5)]]);
+      [path([WIDE, { p: [3.75, GY + 1.95, -22.3], l: [3.7, GY + 1.82, -16.7], f: 36 }], T - .75 - (wl('E', 'todos') - .5), easeIO(.1, .3, .3)), T - .75 - (wl('E', 'todos') - .5)]]);
     add('E_apodo', T, t => { const c = pc(t), j = hand(t); return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH }; },
       t => { const up = k => u(t, .9 + k * .25, 1.3 + k * .25), rie = t > 1.6 ? Math.abs(Math.sin(t * 10)) : 0;
         const otro = (who, id, x, k, face) => ({ who, id, foot: [x, KN - 1.1 * (1 - up(k)), -16.65], wall: WT, face, talk: rie * .6, head: [N(t, k) * 3 + rie * 4, -rie * 6, 0], look: [x < 3.05 ? 14 : -14, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } });
-        const ofrece = u(t, OYE - .1, OYE + .35);
-        const gor = otro('gor4', 'g', 5.25, 0, 'k_contento'); if (t > OYE) { gor.talk = .9; gor.face = 'k_chulo'; gor.lean = -6 * ofrece; gor.pose = { L: { d: [-120, 120] }, R: { d: [120 + 260 * ofrece, 150 - 590 * ofrece], front: 1 } }; }
-        const blanco = t > SAB - .1;
-        const chars = [hel0({ face: blanco ? 'k_chulo' : 'k_chulo', look: blanco ? [0, -14] : [0, 6], blink: 0 }), com0({ face: 'k_contento', talk: t < OYE ? rie * .5 : 0, look: [-16, 0] }), otro('baj4', 'b', 1.85, 1, 'k_contento'), gor, otro('sar4', 's', 6.4, 2, 'k_contento')];
-        const fx = [{ k: 'aliento', id: 'c', a: 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: t > OYE + .05 ? 'alientoG' : 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) },
-          { k: 'nieveCabeza', id: 'h', a: 1 }, { k: 'carambano', id: 'h', a: .8 }];
-        if (t > OYE - .1) fx.push({ k: 'conoMano', id: 'g', r: -12, s: 1.5 });   // (v12) en su mano, con bola de nieve (antes flotaba solo y vacío)
+        // (v12) el usuario: «el helado sigue mal». Ahora el COMPAÑERO (a su lado) le acerca un cucurucho con una bola de NIEVE a la cara («¿hoy de qué sabor?»)
+        // y en «sabor» él le pega un mordisco a la bola (¡ñam!, migas) tan feliz; el compañero se queda con el cucurucho vacío y cara de pasmo.
+        const ofrece = u(t, OYE - .15, OYE + .3), MOR = SAB + .05, mordido = t > MOR, abre = t > MOR - .25 && t < MOR + .02, chew = mordido ? Math.abs(Math.sin((t - MOR) * 11)) : 0;
+        const gor = otro('gor4', 'g', 5.25, 0, 'k_contento'); if (t > OYE) { gor.talk = .9 * rie; gor.face = 'k_risa'; }
+        const comR = t < OYE - .15 ? { d: [120, 150] } : t < OYE + .1 ? { d: K(t, [[OYE - .15, [120, 150]], [OYE + .1, [-200, -120]]]), front: 1 } : { to: ['h', 470 + (mordido ? -60 : 0), 1470], front: 1 };   // la mano llega a la cara del heladero
+        const chars = [hel0({ face: abre ? 'k_sorpresa' : mordido ? 'k_contento' : t > OYE ? 'k_chulo' : 'k_chulo', look: t > OYE && !mordido ? [10, 6] : [0, 6], blink: 0, lean: abre ? 8 : 0,
+            head: [N(t, 1) * 2 + 4 * chew, abre ? -8 : -5 * chew, abre ? -6 : 0], talk: abre ? .95 : chew * .25, squash: t > MOR && t < MOR + .15 ? .06 : 0 }),
+          com0({ face: mordido ? 'k_sorpresa' : t > OYE ? 'k_chulo' : 'k_contento', talk: t > OYE && t < SAB + .3 && !mordido ? .8 * Math.abs(Math.sin(t * 9)) : t < OYE ? rie * .5 : 0, look: [-16, 0], lean: -6 * ofrece, pose: { L: { d: [-120, 120] }, R: comR } }),
+          otro('baj4', 'b', 1.85, 1, 'k_contento'), gor, otro('sar4', 's', 6.4, 2, 'k_contento')];
+        const fx = [{ k: 'aliento', id: 'c', a: t > OYE ? 0 : 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) },
+          { k: 'nieveCabeza', id: 'h', a: 1 }, { k: 'carambano', id: 'h', a: .8 },
+          { k: 'bocaNieve', id: 'h', a: t > MOR && t < MOR + .14 ? 1 - (t - MOR) / .2 : mordido ? .35 + .1 * chew : 0, s: 1.6 }, { k: 'migas', id: 'h', a: t > MOR && t < MOR + .8 ? (t - MOR) / .8 : 0 }];
+        if (t > OYE - .05) fx.push({ k: 'conoMano', id: 'c', r: 10, s: 1.2, vacio: mordido });
         if (t < 1.2) chars.push(ENE({ front: true, haze: .35, look: [0, 4], face: 'k_picaro' }));
-        return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, over: [{ k: 'cartel', pintada: 1, q: [3.0, GY + .12, 5.35, GY + .55, -17.8], a: u(t, HEL - .25, HEL + .7) }], word: word(t) }; }); }
+        return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, over: [{ k: 'cartel', pintada: 1, q: [2.75, GY + .25, 4.65, GY + .62, -17.8], a: u(t, HEL - .25, HEL + .7) }], word: word(t) }; }); }
 
   // ===== CORTE 1 → F · EL ENEMIGO — «Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.»
   // (v10b, el usuario: «del 28 al 44 está fatal, acciones quietas, no pasa nada, el vaho no se aprecia y sale por el pecho, el guion lo tapa») REHECHO:
