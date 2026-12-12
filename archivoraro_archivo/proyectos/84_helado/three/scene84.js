@@ -309,6 +309,19 @@ waveFlag(0);
 // SHOT: {p, l, fov, mood, t}
 const composer=new EffectComposer(r);composer.setPixelRatio(1);composer.setSize(W,H);composer.addPass(new RenderPass(scene,cam));
 const bokeh=new BokehPass(scene,cam,{focus:6,aperture:.0004,maxblur:.008});composer.addPass(bokeh);composer.addPass(new OutputPass());
+
+// (v12) CUCURUCHO 3D (el usuario: «el helado sigue fatal, hazlo como 3D»): barquillo con relieve + bola de NIEVE. Va en la CAPA 2 y se pinta
+// en una capa aparte ENCIMA de los personajes (está delante de la cara del heladero). s.cono = {tip:[x,y,z], top:[x,y,z], bola:0..1}
+const CONO=new THREE.Group();{const cv=document.createElement('canvas');cv.width=256;cv.height=256;const g=cv.getContext('2d');g.fillStyle='#d9a456';g.fillRect(0,0,256,256);g.strokeStyle='#a8702a';g.lineWidth=10;
+ for(let i=-256;i<512;i+=42){g.beginPath();g.moveTo(i,0);g.lineTo(i+256,256);g.stroke();g.beginPath();g.moveTo(i+256,0);g.lineTo(i,256);g.stroke();}const wt=new THREE.CanvasTexture(cv);wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(3,2);wt.colorSpace=THREE.SRGBColorSpace;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(.07,.3,32,1,true),new THREE.MeshStandardMaterial({map:wt,roughness:.85,side:THREE.DoubleSide,emissive:0x8a5420,emissiveIntensity:.55}));cone.rotation.x=Math.PI;cone.position.y=.15;CONO.add(cone);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.068,.012,12,32),new THREE.MeshStandardMaterial({color:0xc89040,roughness:.8,emissive:0x8a5420,emissiveIntensity:.55}));rim.rotation.x=Math.PI/2;rim.position.y=.3;CONO.add(rim);
+ const snowM=new THREE.MeshStandardMaterial({color:0xf6faff,roughness:.55,emissive:0xd8e6f6,emissiveIntensity:.6});
+ const ball=new THREE.Mesh(new THREE.IcosahedronGeometry(.088,4),snowM);{const p=ball.geometry.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i),k=1+.06*Math.sin(v.x*90)*Math.sin(v.y*70)*Math.sin(v.z*80);p.setXYZ(i,v.x*k,v.y*k,v.z*k);}ball.geometry.computeVertexNormals();}
+ ball.position.y=.36;ball.name='bola';CONO.add(ball);const drip=new THREE.Mesh(new THREE.TorusGeometry(.07,.022,12,32),snowM);drip.rotation.x=Math.PI/2;drip.position.y=.305;drip.name='goteo';CONO.add(drip);}
+CONO.traverse(o=>o.layers.set(2));CONO.visible=false;scene.add(CONO);hemi.layers.enable(2);sun.layers.enable(2);
+function cono(o){CONO.visible=false;if(!o)return;const a=new THREE.Vector3(...o.tip),b=new THREE.Vector3(...o.top),d=b.clone().sub(a);CONO.position.copy(a);CONO.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());
+ const sc=d.length()/.36;CONO.scale.setScalar(sc);const bo=o.bola??1;CONO.getObjectByName('bola').visible=bo>0;CONO.getObjectByName('goteo').visible=bo>0;CONO.getObjectByName('bola').scale.set(1,Math.max(.01,bo),1);}
 window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov<16?1:.05;cam.updateProjectionMatrix();const t=s.t||0;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
@@ -324,5 +337,6 @@ window.SHOT=s=>{mood(s.mood||'invierno');inkM.uniforms.k.value=s.ink??.0024;cons
   // y no deja el escalón de color donde empezaba la capa (se notaba una raya en la nieve a 3,5 m delante de él)
   const TR=window.__TERR||[],ac=r.autoClear;TR.forEach(m=>m.material.colorWrite=false);cam.layers.set(1);r.render(scene,cam);cam.layers.set(0);r.autoClear=false;r.clippingPlanes=[pl,pf];
   r.render(scene,cam);r.autoClear=ac;TR.forEach(m=>m.material.colorWrite=true);fg=r.domElement.toDataURL('image/png');r.clippingPlanes=[];sky.visible=true;scene.background=bg;}}   // solo lo que está entre 3,5 m delante de él y él (nido, rocas, suelo cercano), con el mismo desenfoque
- return {img,fg,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
+ let top=null;if(s.cono&&!s.noimg){cono(s.cono);CONO.visible=true;sky.visible=false;const bg2=scene.background;scene.background=null;r.setClearColor(0x000000,0);r.clear();cam.layers.set(2);r.render(scene,cam);cam.layers.set(0);top=r.domElement.toDataURL('image/png');CONO.visible=false;sky.visible=true;scene.background=bg2;}
+ return {img,fg,top,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
 window.PICK=(px,py)=>{const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(px/1080*2-1,1-py/1920*2),cam);return r.intersectObjects(scene.children,true).filter(h=>h.object.isMesh).slice(0,3).map(h=>{let o=h.object,n=[];while(o){if(o.name)n.push(o.name);o=o.parent;}return n.join('<')+' @'+h.point.toArray().map(v=>v.toFixed(1));});};
