@@ -405,3 +405,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - L rehecho como el disparo del 82: bala seguida por la cámara, impacto sin letras, el enemigo se hunde en la nieve (fx `recorte`), el fusil vuela (`FXX.fusilVuela`, `FXX.balazo`, `FXX.bala`) y fundido. Fuera la flecha ¡AQUÍ ESTÁ!, el ¡PLAF! y las estrellitas.
   - K: la nubecita es de dibujo y sube de la boca, con más zoom. F: sin prismáticos (en «nadie le ve» se pone blanco y cierra los ojos); la mira entra directa. G: nubes pegadas a la boca, hacia los lados. D: giro más corto a la roca. E: más cerca y la pintada en otro sitio. El compañero lleva el fusil bajo el brazo mientras come.
   - Copia de la v11 en scratchpad/clip84v_main_v11.js.
+
+### 84 v13 (12-12)
+- Enemigo: caras con transición (parpadeo + fundido + gesto de cabeza) — ENE perezoso (`_lazy`), el `scene(t)` del montaje pone faceFrom/faceU y llama a PRONE.
+- Fusil del enemigo de frente rehecho de perfil bajo la barbilla (chars84.js PRONE).
+- J: sin vaho del compañero al principio, vaho hacia la izquierda (breathDir -1, mouthY 500), sin la mano a la boca.
+- Vuelve la MEGA FLECHA en K (cae en «sube») y L; final de K abre a f7.5 para verla entera.

@@ -226,7 +226,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
   const com0 = (o = {}) => Object.assign({ who: 'com', id: 'c', foot: [4.05, KN, -16.7], wall: WT, face: 'k_chulo', look: [-12, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } }, o);
   // enemigo TUMBADO con cuerpo (PRONE en chars84.js; el usuario: «parece que solo tiene cabeza»). Boca del dibujo en y 1850.
   // (11-12 v7) tumbado DENTRO de un nido de sacos nevados 3D (Blender 'nido_*'): lo que está delante de él se pinta encima (capa delantera de scene84)
-  const ENE = (o = {}) => { const c = Object.assign({ who: 'ene', id: 'e', foot: [6.6, YS - .05, -73.6], face: 'k_picaro', look: [-18, 4], mouthY: 1850, breathDir: -1 }, o); delete c.gun; delete c.legIK; delete c.pose; c.svg = PRONE(c); return c; };
+  const ENE = (o = {}) => { const c = Object.assign({ who: 'ene', id: 'e', foot: [6.6, YS - .05, -73.6], face: 'k_picaro', look: [-18, 4], mouthY: 1850, breathDir: -1 }, o); delete c.gun; delete c.legIK; delete c.pose; c._lazy = 1; return c; };   // (v13) el dibujo se hace en scene(t), sabiendo la cara de antes (transición)
   // (11-12 v3) el usuario: «el francotirador enemigo está muy cerca» → roca y tirador 28 m más atrás (z −74; muro de la granja en −16,7)
   const EZ = -73.6, YS = 2.052;
   // ---------- VOZ: cada tramo dura lo que su frase (cortes en mitad de la pausa); acciones en su palabra ----------
@@ -468,9 +468,9 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const handR = K(t, [[0, [140, 60]], [.3, [140, 60]], [.55, [-200, -200]], [BITE - .05, [-250, -270]], [BITE + .05, MOUTH_R], [1.25, MOUTH_R], [1.55, [140, 60]]]);
         const hel = hel0({ face: sopla ? 'k_esfuerzo' : t > BITE && t < 1.3 ? 'k_contento' : 'k_chulo', look: [4, 2], lean: sopla ? 6 : 0, head: [N(t, 1) * 2 + (t > BITE && t < 1.4 ? 3 * Math.abs(Math.sin(t * 16)) : 0), 0, sopla ? 5 : 0],
           pose: { L: { d: [-140, 60] }, R: t > .25 && t < 1.5 ? { d: handR, prop: t < BITE ? 'nieve' : undefined, ps: .9, front: 1 } : { d: [140, 60] } } });
-        const com = com0({ face: aguanta > .1 ? 'k_ahogo' : explota ? 'k_sorpresa' : t > ALI ? 'k_contento' : 'k_chulo', look: t > SAL ? [-16, 0] : [-6, 2], skin: mixC(PIEL, ROJA, aguanta * .9), lean: explota ? -8 : 0,
-          head: [N(t, 3) * 2 + aguanta * 3 * Math.sin(t * 40), 0, 0], pose: { L: { d: [-120, 120] }, R: { d: t > ALI && t < SAL ? [-200, -300] : [120, 150], front: 1 } } });
-        const fx = [{ k: t > ALI - .1 && t < SAL + .4 ? 'alientoG' : 'aliento', id: 'c', a: aguanta > .3 ? 0 : 1 }, { k: 'migas', id: 'h', a: t > BITE ? cl((t - BITE) / .6) : 0 }, { k: 'bocaNieve', id: 'h', a: t > BITE ? .45 : 0, s: 1.6 },
+        const com = com0({ breathDir: -1, mouthY: 500, face: aguanta > .1 ? 'k_ahogo' : explota ? 'k_sorpresa' : t > ALI ? 'k_contento' : 'k_chulo', look: t > SAL ? [-16, 0] : [-6, 2], skin: mixC(PIEL, ROJA, aguanta * .9), lean: explota ? -8 : 0,
+          head: [N(t, 3) * 2 + aguanta * 3 * Math.sin(t * 40), 0, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } });   // (v13) sin la mano a la boca (parecía un palo cruzando la cara)
+        const fx = [{ k: t > ALI - .1 && t < SAL + .4 ? 'alientoG' : 'aliento', id: 'c', a: aguanta > .3 || t < ALI - .1 ? 0 : 1 },   // (v13) sin vaho al principio (tapaba la cara del heladero como niebla) { k: 'migas', id: 'h', a: t > BITE ? cl((t - BITE) / .6) : 0 }, { k: 'bocaNieve', id: 'h', a: t > BITE ? .45 : 0, s: 1.6 },
           { k: 'copos', id: 'h', a: sopla ? 1 : 0, t }];
         if (explota) fx.push({ k: 'alientoG', id: 'c', a: 1 }, { k: 'migas', id: 'c', a: cl((t - NO - .8) / .5) });
         return { chars: () => [hel, com].map(c => JSON.parse(JSON.stringify(c))), fx, word: word(t), fade: 1 - u(t, 0, .7) }; }); }
@@ -482,10 +482,10 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
     // (v10) sin vuelo lento por la nieve vacía: giro RÁPIDO (0,4 s) desde la granja y ZOOM a la roca, donde cae la flecha
     const K3 = { p: [2.9, GY + 1.7, -21.0], l: [3.25, GY + 1.6, -16.7], f: 36 }, ZK = { p: [3.4, GY + 2.3, -21.5], l: [6.65, 2.85, -73.6], f: 5 }, WK = 2.6;
     const pc = chain([[path([S1, S2, K3], WK, easeIO(.2, .3, .3)), WK], [path([K3, { p: [3.2, GY + 2.0, -21.3], l: [11.5, GY + 2.2, -22.5], f: 24 }, ZK], .4, easeIO(.15, .5, .3)), .4],
-      [path([ZK, { p: [3.4, GY + 2.3, -21.5], l: [6.65, 3.0, -73.6], f: 4.6 }], T - WK - .4, easeIO(.1, .3, .4)), T - WK - .4]]);
+      [path([ZK, { p: [3.4, GY + 2.3, -21.5], l: [6.65, 3.0, -73.6], f: 4.6 }, { p: [3.4, GY + 2.3, -21.5], l: [6.7, 3.6, -73.6], f: 7.5 }], T - WK - .4, easeIO(.1, .3, .4)), T - WK - .4]]);   // (v13) al final se abre un poco para ver la flecha entera
     const DROP = wl('K', 'sube');
-    add('K_nubecita', T, t => { const c = pc(t), j = hand(t, .015), sh = 0;
-      return { p: c.p.map((v, i) => v + j[i] + (i === 1 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH }; },
+    add('K_nubecita', T, t => { const c = pc(t), j = hand(t, .015), sh = 0, d = cl((t - DROP) / .55);   // (v13) vuelve la MEGA FLECHA (el usuario la quiere)
+      return { p: c.p.map((v, i) => v + j[i] + (i === 1 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: t > DROP - .05 ? { drop: d, burst: cl((t - DROP - .45) / .8), wob: 1, wobT: Math.max(0, t - DROP - .5) } : undefined }; },
       t => { const E2 = wl('K', 'espera', 1), duerme = u(t, .5, .9);
         // v2: espera… le crece un carámbano en la nariz y le cae nieve en el casco; reloj a toda velocidad; el compañero se duerme (zetas y pompa)
         const hel = hel0({ face: 'k_chulo', look: [0, 4], head: [4, 0, -4], flip: true, blink: 0, pose: { L: { d: [-420, -230] }, R: { d: [120, -180] } }, gun: { ang: 186, ps: 1.25, hand: 'R' } });
@@ -508,7 +508,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       [path([L3, S1], SPIN - FIRE, easeIO(.1, .2, .5)), SPIN - FIRE], [path([S1, VUELO, LLEGA], HIT - SPIN, easeIO(.05, .35, .5)), HIT - SPIN],
       [path([LLEGA, { p: [6.75, 2.86, -69.3], l: [6.6, 2.4, -73.6], f: 31 }], T - HIT, easeIO(.1, .3, .3)), T - HIT]]);
     add('L_final', T, t => { const c = pc(t), j = t > FIRE && t < HIT ? [0, 0, 0] : hand(t, .012), sh = t > FIRE && t < FIRE + .2 ? .04 * Math.exp(-(t - FIRE) * 9) * Math.sin(t * 95) : t > HIT && t < HIT + .3 ? .02 * Math.exp(-(t - HIT) * 9) * Math.sin(t * 90) : 0;
-      return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH }; },
+      return { p: c.p.map((v, i) => v + j[i] + (i === 0 ? sh : 0)), l: c.l, fov: c.fov, thermo: TH, arrow: { drop: 1, burst: 0, wob: 0 } }; },
       t => { const quita = u(t, QU - .1, QU + .25), frio = u(t, NI + .15, NI + .35) * (1 - u(t, BO + .3, BO + .6)), come = t > NI + .1 && t < FIRE + .3;
         const handR = K(t, [[0, [60, -120]], [FUS + .2, [60, -120]], [ME + .1, [40, 230]], [ME + .2, [40, 230]], [PU + .15, [-120, -90]], [NI - .05, [-230, -290]], [NI + .08, MOUTH_R], [BO - .1, MOUTH_R], [BO + .25, [120, -180]]]);
         const aim = t > BO + .1;
@@ -543,6 +543,12 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       const txt = cur.map(x => x[2]).join(' '), corta = nrm(w[2]).length <= 3 && !/[,.:…?!»]$/.test(w[2]);
       if (!nx || nx[3] !== w[3] || /[.:…?!»]$/.test(w[2]) || (/,$/.test(w[2]) && !/^«/.test(txt)) || (!corta && (cur.length >= 2 || nrm(w[2]).length >= 9)) || (nx && nrm(nx[2]).length >= 9 && !corta) || cur.length >= 3) flush(); }); }
   const sub = t => { let r = ''; for (let i = 0; i < CH.length; i++) { const c = CH[i], nx = CH[i + 1]; if (t >= c[0] - .04 && (!nx || t < nx[0] - .04)) r = (nx && nx[0] - c[1] > .7 && t > c[1] + .35) || (!nx && t > c[1] + .5) ? '' : c[2]; } return r; };
-  function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; r.word = sub(t); return r; }
+  // (v13) caras del enemigo con transición: se busca hacia atrás (hasta .3 s) la cara que tenía y se funde con la nueva (PRONE: faceFrom/faceU)
+  const MORPH_D = .3, eneOf = (s, tt) => { try { return s.scene(tt).chars().find(c => c && c._lazy); } catch (e) { return null; } };
+  function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; r.word = sub(t); const C0 = r.chars;
+    if (C0) r.chars = () => C0().map(c => { if (!c || !c._lazy) return c;
+      for (let k = 1; k / 30 < MORPH_D + 1e-6; k++) { const tt = lt - k / 30; if (tt < 0) break; const e = eneOf(s, tt); if (!e) break; if (e.face !== c.face) { c.faceFrom = e.face; c.faceU = k / 30 / MORPH_D; break; } }
+      c.svg = PRONE(c); return c; });
+    return r; }
   G.CLIP84 = { T, FPS: 30, cam, scene, SEG: SEG.map(s => [s.name, +s.t0.toFixed(2), s.T]), CH };
 })(window);

@@ -164,7 +164,13 @@ CAST82.ene.hat = id => capucha3(id);
 const TONE = h => { const k = (1 - h), f = [.91, .894, .878]; return [0, 1, 2].map(i => [0, 1, 2].map(j => i === j ? (.86 * k).toFixed(3) : 0).join(' ') + ' 0 ' + (.02 * k + h * f[i]).toFixed(3)).join('  ') + '  0 0 0 1 0'; };
 window.PRONE = function (ch) {
   const id = ch.id, L = ch.len || 620, by = 2060, k = ch.breath || 0, kick = ch.kick || 0;
-  const head = PJ82(Object.assign({}, ch, { pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
+  // (v13, el usuario: «cambia de cara de golpe, parece robótico») al cambiar de cara: fundido de la cara vieja a la nueva (.3 s) con un
+  // parpadeo en medio y un gesto de cabeza (se encoge y se estira), en vez de un salto seco
+  const fu = ch.faceFrom && ch.faceFrom !== ch.face && ch.faceU < 1 ? Math.max(0, ch.faceU) : 1;
+  const mk = (f, bl) => PJ82(Object.assign({}, ch, { face: f, faceFrom: undefined, faceU: undefined, blink: bl, pose: { L: { d: [-60, 300] }, R: { d: [60, 300] } }, legIK: undefined }));
+  let head; if (fu < 1) { const v = Math.min(1, Math.max(0, (fu - .22) / .36)), sm = v * v * (3 - 2 * v), bl = fu > .1 && fu < .72 ? 1 : ch.blink; /* la cara cambia con los ojos cerrados (sin caras dobles) */ head = sm >= 1 ? mk(ch.face, bl) : sm <= 0 ? mk(ch.faceFrom, bl) : mk(ch.faceFrom, bl) + `<g opacity="${sm.toFixed(3)}">${mk(ch.face, bl)}</g>`; } else head = mk(ch.face, ch.blink);
+  const sq = fu < 1 ? Math.sin(2 * Math.PI * fu) * (1 - fu) : 0, tl = fu < 1 ? 4 * Math.sin(Math.PI * fu) : 0;
+  const gest = `translate(595,1500) rotate(${tl.toFixed(2)}) scale(${(1 + .05 * sq).toFixed(3)},${(1 - .07 * sq).toFixed(3)}) translate(-595,-1500)`;
   const ink = '#1a1210', W1 = '#f4f6f8', W2 = '#dde4ea', W3 = '#b9c4ce';
   // (v3) VISTO DE FRENTE (planos desde la granja): mira y apunta HACIA la cámara. Detrás asoma la espalda y las suelas de las botas;
   // brazos finos con los codos en la nieve; fusil de frente (boca del cañón y lente de la mira); metido en la nieve, con sombra.
@@ -174,7 +180,7 @@ window.PRONE = function (ch) {
     o += `<path d="M${cx - 470},${by - 40} C${cx - 470},${by - 250} ${cx - 360},${by - 330} ${cx - 200},${by - 340} L${cx + 200},${by - 340} C${cx + 360},${by - 330} ${cx + 470},${by - 250} ${cx + 470},${by - 40} Z" fill="${W2}" stroke="${ink}" stroke-width="16" stroke-linejoin="round"/>
       <path d="M${cx - 400},${by - 230} C${cx - 340},${by - 300} ${cx - 260},${by - 315} ${cx - 190},${by - 318}" stroke="#fff" stroke-width="30" fill="none" stroke-linecap="round"/>`;
     if (0) for (const sx of [-1, 1]) o += `<g transform="translate(${cx + sx * 500},${by - 400 - 8 * (ch.kick || 0) * (sx > 0 ? 1 : 0)}) rotate(${sx * 10})"><rect x="-58" y="-40" width="116" height="100" rx="22" fill="#2a2a24" stroke="#261717" stroke-width="10"/><rect x="-50" y="-110" width="100" height="84" rx="14" fill="#e6d9ac" stroke="#261717" stroke-width="10"/><path d="M-36,-68 h72" stroke="#b9a877" stroke-width="6"/><path d="M0,-110 L0,-170" stroke="#261717" stroke-width="26" stroke-linecap="round"/></g>`;
-    o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})">${head}</g></g>`;
+    o += `<g transform="translate(0,${by - 860 - 40 + 10 * k})"><g clip-path="url(#pc${id})"><g transform="${gest}">${head}</g></g></g>`;
     const arm = (a, e, h) => `<path d="M${a[0]},${a[1]} Q${e[0]},${e[1]} ${h[0]},${h[1]}" stroke="${TK}" stroke-width="26" fill="none" stroke-linecap="round"/>`, hd = ([x, y]) => `<circle cx="${x}" cy="${y}" r="44" fill="${TK}"/><circle cx="${x - 14}" cy="${y - 16}" r="12" fill="#5a4440" opacity=".8"/>`;
     // (v10) el fusil va a SU DERECHA, bajo la mejilla (antes la lente de la mira le tapaba la boca: parecía un chupete)
     const RX = 300, RY = 90, HL = [cx - 110 + RX, by - 175 + RY], HR_ = [cx + 120 + RX, by - 200 + RY];
@@ -185,11 +191,21 @@ window.PRONE = function (ch) {
       <circle cx="${cx - 30}" cy="${by - 320}" r="62" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${cx - 30}" cy="${by - 320}" r="40" fill="#6c8aa8"/><path d="M${cx - 52},${by - 338} a26,26 0 0 1 30,-14" stroke="#e8f4ff" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
     if (0) o += hd(HL) + hd(HR_);
     // (v10) fusil APUNTANDO A CÁMARA pero a un lado de la cara, pegado a la mejilla derecha: boca del cañón + mira pequeña oscura (sin lente brillante) + manos
-    if (!ch.noGun) { const fx = cx + 335, fy = by - 235, H1 = [fx - 95, fy + 70], H2 = [fx + 90, fy + 62];
-      o += arm([cx + 180, by - 30], [cx + 200, by - 60], H1) + arm([cx + 470, by - 40], [cx + 470, by - 90], H2)
-        + `<rect x="${fx - 62}" y="${fy - 58}" width="124" height="96" rx="20" fill="#9a6030" stroke="${ink}" stroke-width="12"/>
-        <circle cx="${fx}" cy="${fy - 118}" r="40" fill="#2a2e34" stroke="${ink}" stroke-width="12"/><circle cx="${fx}" cy="${fy - 118}" r="20" fill="#34465a"/>
-        <circle cx="${fx}" cy="${fy - 6}" r="30" fill="#4a5058" stroke="${ink}" stroke-width="11"/><circle cx="${fx}" cy="${fy - 6}" r="13" fill="#111"/>` + hd(H1) + hd(H2); }
+    // (v13, el usuario: «el fusil parece un solo cuadradito») FUSIL DE PERFIL apoyado en el montón de nieve, bajo la barbilla:
+    // culata de madera a su derecha, cuerpo oscuro, mira telescópica encima, guardamanos de madera y cañón largo con la boca a su izquierda; las dos manos encima
+    if (!ch.noGun) { const gy = by - 135, H1 = [cx - 120, gy - 6], H2 = [cx + 250, gy + 4];
+      o += arm([cx - 300, by + 20], [cx - 260, by - 10], H1) + arm([cx + 330, by + 20], [cx + 320, by - 10], H2)
+        + `<g stroke="${ink}" stroke-linejoin="round">
+        <rect x="${cx - 500}" y="${gy - 16}" width="360" height="28" rx="8" fill="#3a3c44" stroke-width="11"/>
+        <rect x="${cx - 540}" y="${gy - 26}" width="56" height="48" rx="10" fill="#2a2c32" stroke-width="11"/>
+        <path d="M${cx - 170},${gy - 30} L${cx + 70},${gy - 34} L${cx + 70},${gy + 30} L${cx - 150},${gy + 26} Z" fill="#9a6232" stroke-width="12"/>
+        <rect x="${cx + 50}" y="${gy - 40}" width="190" height="70" rx="12" fill="#3a3c44" stroke-width="12"/>
+        <path d="M${cx + 225},${gy - 36} L${cx + 480},${gy - 54} C${cx + 500},${gy - 30} ${cx + 500},${gy + 50} ${cx + 480},${gy + 72} L${cx + 330},${gy + 52} L${cx + 270},${gy + 80} L${cx + 225},${gy + 32} Z" fill="#9a6232" stroke-width="12"/>
+        <path d="M${cx + 300},${gy - 30} L${cx + 450},${gy - 40}" stroke="#c48a52" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M${cx + 160},${gy - 40} L${cx + 160},${gy - 60} M${cx + 290},${gy - 40} L${cx + 290},${gy - 60}" stroke-width="16" stroke-linecap="round"/>
+        <rect x="${cx + 110}" y="${gy - 100}" width="230" height="44" rx="18" fill="#22242a" stroke-width="12"/>
+        <rect x="${cx + 85}" y="${gy - 108}" width="48" height="60" rx="14" fill="#2a2e34" stroke-width="11"/>
+        <path d="M${cx + 150},${gy - 88} L${cx + 300},${gy - 88}" stroke="#6a7280" stroke-width="8" fill="none" stroke-linecap="round"/></g>` + hd(H1) + hd(H2); }
     // (v6) la nieve de delante ya NO es dibujo: la pone el montón 3D de scene84 (capa delantera)
 
     return `<defs><clipPath id="pc${id}"><rect x="-500" y="-500" width="3000" height="${500 + 860}"/></clipPath><linearGradient id="bm${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceae4"/><stop offset=".35" stop-color="#e2dfd8"/><stop offset=".8" stop-color="#dedbd4"/><stop offset="1" stop-color="#dedbd4" stop-opacity="0"/></linearGradient><filter id="tn${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${TONE(ch.haze || 0)}"/></filter><radialGradient id="sh${id}"><stop offset="0" stop-color="#6a6660" stop-opacity=".55"/><stop offset="1" stop-color="#6a6660" stop-opacity="0"/></radialGradient></defs><ellipse cx="595" cy="${by - 20}" rx="720" ry="95" fill="url(#sh${id})"/><g filter="url(#tn${id})">` + o + `</g>`; }

@@ -85,3 +85,10 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - (12-12, 84 v11) «¿Qué es esa animación de cuando le disparan? Horrible, mira la del vídeo del titiritero». → EL DISPARO SE HACE COMO EN EL 82: fogonazo → la cámara gira y SIGUE A LA BALA por encima del campo (bala dorada con rayas de velocidad) → cara de pasmo del enemigo → estrella de impacto SIN LETRAS → cae y desaparece (de espaldas, tras sacos/nieve) → el fusil y el casco salen volando girando y caen → plano quieto y fundido a negro. NUNCA ¡PLAF!, estrellitas de mareo, flechas gigantes con bombillas ni carteles.
 - (12-12, 84 v11) «Sigue teniendo poca retención, hay muchos errores». Errores que había y que hay que buscar SIEMPRE en las hojas: giros que pasan por planos vacíos o blancos, planos generales con los personajes diminutos, texto de la escena (pintadas) debajo del subtítulo o cortado, nubes de vaho separadas de la boca (parecen de pensamiento), máscaras de prismáticos o mira que se cierran en un punto negro, un fusil de pie cruzando la cara.
 - (12-12, 84 v12) «Cuando come la nieve se queda una marca de nieve en la boca, quítalas». → La nieve en la boca (bocaNieve) solo en el instante del mordisco; nunca una marca que se queda.
+
+## 84 v13 (12-12)
+- **Caras que cambian de golpe = robótico.** Al cambiar de cara: transición (~0,3 s) con parpadeo en medio y gesto de cabeza (se encoge/estira). En el enemigo de frente lo hace PRONE con faceFrom/faceU; el montaje busca hacia atrás la cara anterior.
+- **Fusil de frente = «un cuadradito».** Un fusil se dibuja SIEMPRE de perfil (culata de madera, cuerpo, mira, cañón largo), bien visible por encima de la nieve.
+- **Vaho que tapa la cara de otro personaje** (niebla encima de la cara) o que sale del pecho: el vaho sale de la boca y hacia el lado libre.
+- **No quitar elementos que le gustan (la MEGA FLECHA ¡AQUÍ ESTÁ!)** al aplicar «nada de círculos/X/ticks»: esa prohibición es de iconos pequeños, no de la flecha 3D.
+- Mano tapando la boca = «palo cruzando la cara»: no usarla.
