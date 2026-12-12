@@ -366,11 +366,11 @@
       if (!nx || nx[3] !== w[3] || /[.:…?!»]$/.test(w[2]) || (/,$/.test(w[2]) && !/^«/.test(txt)) || (!corta && (cur.length >= 2 || nrm(w[2]).length >= 9)) || (nx && nrm(nx[2]).length >= 9 && !corta) || cur.length >= 3) flush(); }); }
   const sub = t => { let r = ''; for (let i = 0; i < CH.length; i++) { const c = CH[i], nx = CH[i + 1]; if (t >= c[0] - .04 && (!nx || t < nx[0] - .04)) r = (nx && nx[0] - c[1] > .7 && t > c[1] + .35) || (!nx && t > c[1] + .5) ? '' : c[2]; } return r; };
   // (v13) caras del enemigo con transición: se busca hacia atrás (hasta .3 s) la cara que tenía y se funde con la nueva (PRONE: faceFrom/faceU)
-  const MORPH_D = .3, eneOf = (s, tt) => { try { return s.scene(tt).chars().find(c => c && c._lazy); } catch (e) { return null; } };
+  const MORPH_D = .45, eneOf = (s, tt) => { try { return s.scene(tt).chars().find(c => c && c._lazy); } catch (e) { return null; } };
   function scene(t) { const [s, lt] = at(t); const r = s.scene(lt); r.k = (t * .45) % 1; r.word = sub(t); const C0 = r.chars;
     if (C0) r.chars = () => C0().map(c => { if (!c || !c._lazy) return c;
       for (let k = 1; k / 30 < MORPH_D + 1e-6; k++) { const tt = lt - k / 30; if (tt < 0) break; const e = eneOf(s, tt); if (!e) break; if (e.face !== c.face) { c.faceFrom = e.face; c.faceU = k / 30 / MORPH_D; break; } }
-      c.svg = PRONE(c); return c; });
+      c._t = t; c.svg = PRONE(c); return c; });
     return r; }
   G.CLIP84 = { T, FPS: 30, cam, scene, SEG: SEG.map(s => [s.name, +s.t0.toFixed(2), s.T]), CH };
 })(window);

@@ -92,3 +92,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - **Vaho que tapa la cara de otro personaje** (niebla encima de la cara) o que sale del pecho: el vaho sale de la boca y hacia el lado libre.
 - **No quitar elementos que le gustan (la MEGA FLECHA ¡AQUÍ ESTÁ!)** al aplicar «nada de círculos/X/ticks»: esa prohibición es de iconos pequeños, no de la flecha 3D.
 - Mano tapando la boca = «palo cruzando la cara»: no usarla.
+- **Referencia de expresiones = el vídeo del ERIZO CHECO que pasó el usuario** (uploads, VIDEO-2026-12-10; NO el ref_tanque ni el 80/83). Ahí la cara nunca cambia sola: va con un gesto de cabeza grande (inclina 10–15°, respingo arriba, rebote y se asienta), pasa por ojos cerrados/entornados, y entre cambios la cabeza sigue viva (balanceo; bota al reírse).
