@@ -363,7 +363,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
       [path([WIDE, { p: [3.75, GY + 1.95, -22.3], l: [3.7, GY + 1.82, -16.7], f: 36 }], T - .75 - (wl('E', 'todos') - .5), easeIO(.1, .3, .3)), T - .75 - (wl('E', 'todos') - .5)]]);
     const OYE_ = wl('E', 'oye'), SAB_ = wl('E', 'sabor');
     add('E_apodo', T, t => { const c = pc(t), j = hand(t), q = u(t, OYE_ - .1, OYE_ + .25), mo = t > SAB_ + .05, dx = 1.1 * (1 - q) + (mo ? .13 : 0), dy = -.5 * (1 - q);
-      return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH, cono: t > OYE_ - .1 ? { tip: [3.22 + dx, KN + .97 + dy, -16.85], top: [3.17 + dx, KN + 1.37 + dy, -16.9], bola: mo ? 0 : 1 } : undefined }; },   // (v12) cucurucho 3D
+      return { p: c.p.map((v, i) => v + j[i]), l: c.l, fov: c.fov, thermo: TH }; },   // (v12) el usuario: «deja el helado en 2D» (sin cucurucho 3D)
       t => { const up = k => u(t, .9 + k * .25, 1.3 + k * .25), rie = t > 1.6 ? Math.abs(Math.sin(t * 10)) : 0;
         const otro = (who, id, x, k, face) => ({ who, id, foot: [x, KN - 1.1 * (1 - up(k)), -16.65], wall: WT, face, talk: rie * .6, head: [N(t, k) * 3 + rie * 4, -rie * 6, 0], look: [x < 3.05 ? 14 : -14, 0], pose: { L: { d: [-120, 120] }, R: { d: [120, 150] } } });
         // (v12) el usuario: «el helado sigue mal». Ahora el COMPAÑERO (a su lado) le acerca un cucurucho con una bola de NIEVE a la cara («¿hoy de qué sabor?»)
@@ -378,6 +378,7 @@ const VOZ = [[0, 0.281, "Este", 0], [0.281, 0.999, "francotirador", 0], [0.999, 
         const fx = [{ k: 'aliento', id: 'c', a: t > OYE ? 0 : 1 }, { k: 'aliento', id: 'b', a: up(1) }, { k: 'aliento', id: 'g', a: up(0) }, { k: 'aliento', id: 's', a: up(2) },
           { k: 'nieveCabeza', id: 'h', a: 1 }, { k: 'carambano', id: 'h', a: .8 },
           { k: 'bocaNieve', id: 'h', a: t > MOR && t < MOR + .14 ? 1 - (t - MOR) / .2 : mordido ? .35 + .1 * chew : 0, s: 1.6 }, { k: 'migas', id: 'h', a: t > MOR && t < MOR + .8 ? (t - MOR) / .8 : 0 }];
+        if (t > OYE - .1) fx.push({ k: 'conoMano', id: 'c', r: 0, s: 1.15, vacio: mordido });   // cucurucho 2D de pie en su mano, bola bajo la boca
         if (t < 1.2) chars.push(ENE({ front: true, haze: .35, look: [0, 4], face: 'k_picaro' }));
         return { chars: () => chars.map(c => JSON.parse(JSON.stringify(c))), fx, over: [{ k: 'cartel', pintada: 1, q: [2.75, GY + .25, 4.65, GY + .62, -17.8], a: u(t, HEL - .25, HEL + .7) }], word: word(t) }; }); }
 
