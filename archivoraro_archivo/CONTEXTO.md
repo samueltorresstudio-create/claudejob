@@ -421,3 +421,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 ## Sesión nueva (12-12-2026) · VÍDEO 85
 - 84 «El heladero» terminado. Empieza el 85.
 - Propuestas 3 ideas (tanda 12, `textos/ideas_2026-12-12_guerras_tanda12_video85.txt`): fuelle de pimienta al trigal («el cocinillas»), trompeta desafinada que tapa un túnel («Beethoven») y bufanda-cuerda del prisionero («la abuela»). Esperando elección.
+- El usuario: «son muy malas y aburridas, piensa 5 buenas» (queja apuntada). Tanda 13 (`textos/ideas_2026-12-12_guerras_tanda13_video85.txt`): bañera de hierro («la princesa»), campanario («el monaguillo»), veinte pipas («la locomotora»), paisaje pintado («Picasso»), muñecos de nieve («el niño»). Esperando elección.

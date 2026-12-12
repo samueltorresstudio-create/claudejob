@@ -97,3 +97,6 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - **Vaho saliendo del pecho / prismáticos** en casi todos los planos: la boca de los personajes de pie está a y≈305 (no 690). Comprobar SIEMPRE con puntos de prueba dónde sale el vaho.
 - **«El francotirador cambia de cara demasiado rápido»**: cada cara debe durar ≥0,4 s y el cambio ≈0,55 s. Las caras que duran menos se quitan.
 - **Cuadrado negro parpadeando arriba a la izquierda**: lo provocaba el vaho (humo con filtro) cuando la boca quedaba fuera de pantalla. Ahora no se dibuja el vaho si la boca está fuera. Comprobar SIEMPRE las esquinas de todos los fotogramas antes de entregar.
+
+## 12-12-2026 (ideas del 85)
+- Tanda 12 (fuelle de pimienta, trompeta que tapa un túnel, bufanda-cuerda del preso): «Son muy malas y aburridas». → Una idea sin PELIGRO DE MUERTE no vale. Siempre un DUELO contra un enemigo que mata (francotirador, ametrallador), un objeto absurdo GRANDE y físico que ES la solución, y un golpe final visible contra el enemigo. Nada de trucos tranquilos de ruido, olor o paciencia.
