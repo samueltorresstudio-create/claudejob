@@ -412,3 +412,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - J: sin vaho del compañero al principio, vaho hacia la izquierda (breathDir -1, mouthY 500), sin la mano a la boca.
 - Vuelve la MEGA FLECHA en K (cae en «sube») y L; final de K abre a f7.5 para verla entera.
 - v13 entregada (12-12): comprobador 0 errores, 6 avisos de siempre. Vaho del compañero en K también corregido (breathDir -1, mouthY 500).
+- v13c entregada (12-12): menos rebote; heladero en D cambia de cara (esfuerzo con la bola → serio → aburrido → medio dormido → chulo). Comprobador 0 errores.
