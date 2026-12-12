@@ -417,6 +417,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - v13e entregada (12-12): quitado el cuadrado negro de la esquina (vaho con la boca fuera de pantalla). Render completo, comprobador 0 errores.
 - Títulos y descripciones del 84: textos/descripciones_84_heladero.txt; portadas en proyectos/84_helado/portada/ (elegida 61.6). Vídeo 84 TERMINADO, listo para subir.
 - Preferencia (12-12): textos para publicar SIN emojis y en bloques fáciles de copiar.
+- Portada elegida del 84: portada84_9.0.jpg (heladero comiendo nieve + compañero rojo).
 
 ## Sesión nueva (12-12-2026) · VÍDEO 85
 - 84 «El heladero» terminado. Empieza el 85.
