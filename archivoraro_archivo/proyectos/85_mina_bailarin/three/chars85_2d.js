@@ -137,22 +137,22 @@ Object.assign(CAST82, {
   bl: { tipo: 'flaco', ropa: 'drillPan', pal: 'DRILL', H: 1.94, medidas: { wt: 150, wm: 150, wb: 138, h: 860, pierna: 920, lx: 44 }, sleeve: '#d6bc8c',
     hat: id => `<g transform="translate(0,-40) rotate(-7,590,600) scale(1.08) translate(-45,-20)">${salacot(id, PAL82.DRILL)}</g>` },
   // SARGENTO: bajito y ancho como un armario, quepis con cogotera, bigote de manillar pelirrojo
-  sx: { tipo: 'fuerte', ropa: 'drillSarg', pal: 'DRILL2', H: 1.6, medidas: { wt: 380, wm: 340, wb: 270, h: 720, pierna: 380, lx: 100 }, sleeve: '#bc9c6a',
+  sx: { tipo: 'fuerte', ropa: 'drillSarg', pal: 'DRILL2', H: 1.84, medidas: { wt: 380, wm: 340, wb: 270, h: 800, pierna: 620, lx: 100 }, sleeve: '#bc9c6a',
     hat: id => `<g transform="translate(0,-60)">${quepis(id)}</g>`, faceTop: (id, f) => bigoteManillar(f) },
   // EL SIJ: alto y sereno, turbante, barba negra poblada
   sk: { tipo: 'normal', ropa: 'drill', pal: 'DRILL', H: 1.82, medidas: { wt: 240, wm: 240, wb: 220, h: 800, pierna: 640 }, sleeve: '#d6bc8c',
     hat: id => `<g transform="translate(0,-50)">${turbante(id)}</g>`, faceTop: (id, f) => barbaPoblada(f) },
   // EL GORDITO: bajo y redondo, pañuelo en la cabeza y gafas de motorista en la frente
-  gd: { tipo: 'gordo', ropa: 'drill', pal: 'DRILL', H: 1.52, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-55)">${panueloGafas(id)}</g>` },
+  gd: { tipo: 'gordo', ropa: 'drill', pal: 'DRILL', H: 1.74, medidas: { pierna: 500 }, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-55)">${panueloGafas(id)}</g>` },
   // FONDO: cocinero, radiotelegrafista, dos cavando, centinela
-  co: { tipo: 'pera', ropa: 'cocina', pal: 'DRILL', H: 1.62, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${gorroCocina(id)}</g>` },
-  rd: { tipo: 'flaco', ropa: 'drill', pal: 'DRILL', H: 1.74, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${cuartelero(id, PAL82.DRILL2)}</g>${auriculares(id)}`, faceTop: (id, f) => gafasRedondas(f) },
+  co: { tipo: 'pera', ropa: 'cocina', pal: 'DRILL', H: 1.76, medidas: { pierna: 600 }, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${gorroCocina(id)}</g>` },
+  rd: { tipo: 'flaco', ropa: 'drill', pal: 'DRILL', H: 1.82, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${cuartelero(id, PAL82.DRILL2)}</g>${auriculares(id)}`, faceTop: (id, f) => gafasRedondas(f) },
   ca: { tipo: 'fuerte', ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, medidas: { wt: 330, wm: 290, wb: 220, h: 780, pierna: 600 }, hat: id => `<g transform="translate(0,-40)">${slouch(id)}</g>` },
-  cb: { tipo: 'normal', ropa: 'tirantes2', pal: 'TIRAS', H: 1.68, hat: id => `<g transform="translate(0,-40)">${cuatroNudos(id)}</g>` },
-  cn: { tipo: 'pera', ropa: 'drill', pal: 'DRILL2', H: 1.7, sleeve: '#bc9c6a', hat: id => `<g transform="translate(0,-70)">${brodieArena(id)}</g>` },
+  cb: { tipo: 'normal', ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, hat: id => `<g transform="translate(0,-40)">${cuatroNudos(id)}</g>` },
+  cn: { tipo: 'pera', ropa: 'drill', pal: 'DRILL2', H: 1.8, medidas: { pierna: 600 }, sleeve: '#bc9c6a', hat: id => `<g transform="translate(0,-70)">${brodieArena(id)}</g>` },
   // ENEMIGOS: el comandante (barrigón, gorra tropical con gafas, bufanda, puro) y dos soldados (salacot / gorra)
-  ce: { tipo: 'pera', ropa: 'tropJefe', pal: 'TROP', H: 1.72, medidas: { wt: 210, wm: 360, wb: 330, h: 820, pierna: 460 }, sleeve: '#a49a66',
+  ce: { tipo: 'pera', ropa: 'tropJefe', pal: 'TROP', H: 1.82, medidas: { wt: 210, wm: 360, wb: 330, h: 820, pierna: 620 }, sleeve: '#a49a66',
     hat: id => `<g transform="translate(0,-40)">${gorraTrop(id, true)}</g>`, faceTop: (id, f) => puro(f) + cicatriz(f) },
   ea: { tipo: 'flaco', ropa: 'trop', pal: 'TROP2', H: 1.86, sleeve: '#b8a878', hat: id => `<g transform="translate(0,-60)">${salacotE(id)}</g>` },
-  eb: { tipo: 'bajito', ropa: 'trop', pal: 'TROP', H: 1.5, sleeve: '#a49a66', hat: id => `<g transform="translate(0,-40)">${gorraTrop(id, false)}</g>` },
+  eb: { tipo: 'normal', ropa: 'trop', pal: 'TROP', H: 1.78, medidas: { wm: 300, wb: 260, pierna: 600 }, sleeve: '#a49a66', hat: id => `<g transform="translate(0,-40)">${gorraTrop(id, false)}</g>` },
 });

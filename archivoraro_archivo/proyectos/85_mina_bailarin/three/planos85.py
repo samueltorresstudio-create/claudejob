@@ -6,7 +6,7 @@
 import json
 from encuadre85 import encuadre_pies as EP
 SUN=[0.35,0.45,0.82]
-H={'bl':1.94,'sx':1.6,'sk':1.82,'gd':1.52,'ce':1.72,'ea':1.86,'eb':1.5,'cn':1.7,'ca':1.78,'cb':1.68,'co':1.62,'rd':1.74}
+H={'bl':1.94,'sx':1.84,'sk':1.82,'gd':1.74,'ce':1.82,'ea':1.86,'eb':1.78,'cn':1.8,'ca':1.78,'cb':1.78,'co':1.76,'rd':1.82}   # 13-12: nadie bajito (el usuario)
 UP={"L":{"d":[300,-470],"hand":"fist"},"R":{"d":[300,-470],"hand":"fist"}}   # brazos arriba y ABIERTOS (dx>0 = hacia FUERA en los dos brazos)
 JUMP={"hip":[0,60],"L":[-22,0],"R":[22,0],"kneeOut":.5}                      # cae con los dos pies en la mina
 PRISB={"L":{"d":[-10,470]},"R":{"d":[260,-120],"hand":"fist","prop":"prismaticos","ps":.9}}   # prismáticos BAJADOS (nada delante de la cara)
@@ -18,6 +18,10 @@ SACO={"L":{"d":[-10,470]},"R":{"d":[60,-200],"out":"down","prop":"saco","ps":1.0
 REMUEVE={"L":{"d":[-10,470]},"R":{"d":[380,80],"hand":"fist","prop":"cucharon","ps":.8,"front":1}}
 OREJA={"L":{"d":[-10,470]},"R":{"d":[40,-440],"hand":"fist","out":"out"}}
 MINA=.12
+# --- MOVIMIENTO copiado de la referencia del pincho (13-12): el cuerpo se inclina, la cabeza se ladea, todos MIRAN a lo que pasa ---
+RISAESC={"L":{"d":[120,430],"hand":"fist"},"R":{"d":[330,-430],"hand":"fist"}}    # oficial en la escotilla: se agarra al borde con una mano y agita la otra
+EQUILIBRIO={"L":{"d":[380,-60],"hand":"fist"},"R":{"d":[380,-60],"hand":"fist"}} # pisa con miedo: brazos abiertos para no caerse
+VOLANDO={"L":{"d":[330,-420],"hand":"fist"},"R":{"d":[330,-420],"hand":"fist"}}
 HATCH=lambda x0:(x0+0.55,1.47,-0.36)
 P=[]
 def shot(name,c,chars=(),t=2,sc=None,**k):
@@ -37,28 +41,28 @@ shot("e4_fondo",EP([(x,0,1.6,H[w]) for w,x in [("co",-24.6),("rd",-23.7),("ca",-
 # b1 GANCHO: el bailarín cae con los dos pies en la mina; el sargento le grita desde detrás del alambre; al fondo el campamento trabajando
 shot("b1_gancho",EP([(-7.4,MINA,3.4,H['bl'],True),(-10.8,0,4.8,H['sx'])],yaw=45,elev=6),[
   dict(who="bl",foot=[-7.4,3.4],dy=MINA,face="k_contento",pose=UP,legIK=JUMP),
-  dict(who="sx",foot=[-10.8,4.8],face="k_rabia",pose=SENALA)]+FONDO)
+  dict(who="sx",foot=[-10.8,4.8],face="k_rabia",pose=SENALA,lean=7,head=[0,10,6],look=[14,0])]+FONDO)
 # b2 MOTE: baila en otra mina; el sij y el gordito se ríen detrás del alambre; al fondo el cocinero y el de la radio
 shot("b2_mote",EP([(-5.9,MINA,2.7,H['bl'],True),(-10.6,0,3.9,H['sk']),(-11.0,0,2.7,H['gd'])],yaw=40,elev=6),[
   dict(who="bl",foot=[-5.9,2.7],dy=MINA,face="k_chulo",pose=UP,legIK={"hip":[0,35],"L":[-28,0],"R":[28,0],"kneeOut":.3}),
-  dict(who="sk",foot=[-10.6,3.9],face="k_contento",pose=SENALA),dict(who="gd",foot=[-11.0,2.7],face="k_contento",pose=RISA)]+FONDO)
+  dict(who="sk",foot=[-10.6,3.9],face="k_contento",pose=SENALA,lean=-5,head=[0,-10,-8],look=[14,0]),dict(who="gd",foot=[-11.0,2.7],face="k_contento",pose=RISA,lean=10,head=[0,24,8],look=[-12,0])]+FONDO)
 # b4 COMANDANTE: en la escotilla, tras su duna, mirando con prismáticos (y el puro); dos de sus soldados al lado
 hx,hy,hz=HATCH(56)
-shot("b4_comandante",dict(p=[48.6,3.9,9.0],l=[56.0,3.7,0.0],fov=40,hand=0),[
-  dict(who="ce",foot="hatch",up=1.25,face="k_contento",pose=PRISB),dict(who="ea",foot=[53.4,1.9],face="k_chulo"),dict(who="eb",foot=[54.4,3.4],face="k_contento")],sc={"x0":56,"v":0,"dir":-1})
+shot("b4_comandante",dict(p=[48.6,3.9,9.0],l=[56.0,4.1,0.0],fov=33,hand=0),[
+  dict(who="ce",foot="hatch",up=1.0,face="k_contento",pose=RISAESC,lean=-10,head=[0,-20,-12]),dict(who="ea",foot=[58.0,0.9],dy=1.42,face="k_contento",pose=RISA,lean=8,head=[0,16,8],look=[-16,-6],flip=True),dict(who="eb",foot=[53.6,3.5],face="k_contento",pose=RISA,lean=-7,head=[0,-14,-10],look=[-16,-10],flip=True)],sc={"x0":56,"v":0,"dir":-1})
 # b5 PISAN: el soldado enemigo pisa una mina… y nada; el otro detrás; el tanque esperando
 shot("b5_pisan",EP([(6.5,MINA,1.25,H['ea']),(8.0,0,0.2,H['eb'])],yaw=18,elev=7),[
-  dict(who="ea",foot=[6.5,1.25],dy=MINA,face="k_sorpresa"),dict(who="eb",foot=[8.0,0.2],face="k_chulo")],sc={"x0":17,"v":0,"dir":-1})
+  dict(who="ea",foot=[6.5,1.25],dy=MINA,face="k_sorpresa",pose=EQUILIBRIO,legIK={"hip":[0,70],"L":[-40,0],"R":[40,0],"kneeOut":.6},look=[0,14],head=[0,14,4]),dict(who="eb",foot=[8.0,0.2],face="k_chulo",walk={"ph":.25},look=[-14,6])],sc={"x0":17,"v":0,"dir":-1})
 # b6 AVANZA: el tanque por el mismo camino; el comandante chulo con su puro; sus soldados detrás
 hx,hy,hz=HATCH(6.2)
-shot("b6_avanza",EP([(hx,hy,hz,H['ce'])],yaw=-62,elev=4,pies=1100,extra=[(1.5,0,1.25)]),[dict(who="ce",foot="hatch",up=1.25,face="k_chulo"),
+shot("b6_avanza",EP([(hx,hy,hz,H['ce'])],yaw=-62,elev=4,pies=1100,extra=[(1.5,0,1.25)]),[dict(who="ce",foot="hatch",up=1.25,face="k_chulo",pose=SENALA,lean=6,head=[0,0,5]),
   dict(who="ea",foot=[12.6,1.6],face="k_chulo"),dict(who="eb",foot=[13.4,-.6],face="k_contento")],sc={"x0":6.2,"v":0,"dir":-1})
 # b7 BUM
-shot("b7_bum",dict(p=[-10,4.2,12],l=[5.0,3.0,0.0],fov=40,hand=0),[dict(who="ce",foot="hatch",up=1.25,face="k_sorpresa")],t=2,sc={"x0":5.6,"v":0,"dir":-1,"tilt":-.05},mb=[[4,1.75]])
+shot("b7_bum",dict(p=[-10,4.2,12],l=[5.0,3.0,0.0],fov=40,hand=0),[dict(who="ce",foot="hatch",up=1.25,face="k_sorpresa",pose=VOLANDO,lean=-12,head=[0,-20,-10])],t=2,sc={"x0":5.6,"v":0,"dir":-1,"tilt":-.05},mb=[[4,1.75]])
 # b8 FINAL: el sargento baila en la mina de al lado; el bailarín sonríe en la suya; el sij y el gordito detrás del alambre; el comandante al fondo
 hx,hy,hz=HATCH(5.6)
 shot("b8_final",EP([(-7.4,MINA,3.4,H['sx'],True),(-5.9,MINA,2.7,H['bl'])],yaw=40,elev=6,pies=1720),[
   dict(who="sx",foot=[-7.4,3.4],dy=MINA,face="k_chulo",pose=UP,legIK=JUMP),dict(who="bl",foot=[-5.9,2.7],dy=MINA,face="k_contento"),
-  dict(who="sk",foot=[-11.5,-2.0],face="k_contento",pose=RISA),
+  dict(who="sk",foot=[-11.5,-2.0],face="k_contento",pose=RISA,lean=-8,head=[0,-16,-10],look=[14,0]),
   dict(who="ce",foot="hatch",up=1.25,face="k_sorpresa")],t=5,sc={"x0":5.6,"v":0,"dir":-1,"tilt":-.05},mb=[[4,1.75]])
 json.dump(P,open('planos85.json','w'),indent=0);print(len(P),'planos')

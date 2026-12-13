@@ -119,3 +119,15 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - «Aparte de los personajes que ya hay, mete alguno de FONDO para que todo sea más realista» → extras haciendo cosas (cargar sacos, cocinar, vigilar, reparar…).
 - (13-12) «No les pongas COLORETES nunca» → nada de mejillas/nariz rosas en ninguna cara.
 - (13-12) «Mira el vídeo del pincho y el tanque (erizo checo, @segmentzero), mírales los pies y cópiales las BOTAS; pónselas a TODOS los personajes» → botas altas negras de caña (≈2,5× el ancho de la pierna, punta pequeña). En pjT: opción `boots:true` (pjt.js del 80); comp85 la pone por defecto a todos.
+
+## 13-12-2026 (bocetos v8 del 85): altura, movimiento y ROPA
+- «Hay personajes que los hiciste demasiado bajitos»: nadie bajito salvo que la historia lo pida. En el 85: sx 1,84, gd 1,74, co 1,76, cb 1,78, cn 1,80, ce 1,82, eb 1,78 (eb deja de ser tipo `bajito`); piernas largas (pierna ≥ 500–620). En la referencia del pincho todos miden parecido y las piernas se ven bien.
+- **Moverse como en el vídeo del pincho** (analizado fotograma a fotograma, `referencias/ref_guerra_x2/mov.jpg`, hojas 02 y 05):
+  - El cuerpo entero se inclina (lean ±6–12) y la cabeza se ladea (head [0,±20,±12]) al reír, gritar o asustarse; nunca rígidos.
+  - El oficial en la escotilla asoma hasta la cintura, se agarra al borde con una mano y agita la otra; se ríe echando la cabeza atrás; casi se cae (se inclina fuera).
+  - Los de alrededor MIRAN a quien habla o a lo que pasa (look hacia él), se ríen mirándose; uno señala y los demás miran; el grupo reacciona a la vez.
+  - Se suben a los vehículos (un soldado de pie en la cubierta del tanque junto al oficial).
+  - Andares con bote y piernas alternas; el protagonista pasa andando por delante de la cámara.
+  - Cámara: acercamientos lentos, cámara baja, giro alrededor del tanque, temblor en impactos (dentro de los 2 cortes).
+  - ⚠️ Fallo arreglado: en comp85 la pose pisaba `lean`/`head`; ahora se aplican después.
+- **«En ese vídeo la ropa tiene mucho estilo: no es solo el cuerpo, se nota que tiene realismo dentro del mundo.»** La ropa tiene que parecer de verdad: gorra de plato con visera y chapa, cuello con solapas y distintivos, hombreras, bolsillos con tapa y botón, cinturón con hebilla y correaje cruzado, brazalete o parche, pliegues y sombreado (lado de sombra más oscuro), costuras, cantimplora/cartuchera colgando, botas con caña. Nada de ropa plana de un color.
