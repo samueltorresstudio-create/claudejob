@@ -1,0 +1,113 @@
+# audio85.py — sonido del 85 «el bailarín»: música A del 82 (la de travesura), viento del desierto, un efecto por acción y la voz.
+# Uso (desde three/, con las mismas DURS/BOOM1/BOOM2 que el render): python3 audio85.py voz85.wav words85.json frames85.json audio85.wav
+import os, sys, json, re, unicodedata, wave
+import numpy as np, soundfile as sf
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, '/home/user/claudejob/.claude/skills/archivoraro/scripts')
+sys.path.insert(0, '/home/user/claudejob/archivoraro_archivo/proyectos/82_cabezas_carton/video')
+sys.argv_ = sys.argv; VOZF, WF, FRF, OUTF = sys.argv[1:5]; sys.argv = [sys.argv[0], 'plan']
+import importlib.util
+spec = importlib.util.spec_from_file_location('v85', os.path.join(HERE, 'video85.py')); V = importlib.util.module_from_spec(spec)
+import io, contextlib
+with contextlib.redirect_stdout(io.StringIO()): spec.loader.exec_module(V)
+from audio_core import Mix, SR
+import musopts as MO
+TOTAL = V.TOT; CUT = TOTAL - .05
+WK = os.path.join(os.path.dirname(os.path.abspath(OUTF)), 'aud85'); os.makedirs(WK, exist_ok=True)
+json.dump({'total': TOTAL, 'cut': CUT, 'ev': [], 'beats': []}, open(WK + '/events.json', 'w'))
+m = Mix(WK, seed=85); rng = np.random.default_rng(85); t = lambda n: np.arange(int(n * SR)) / SR
+VOZ = json.load(open(WF)); FR = json.load(open(FRF)); FR = FR if isinstance(FR, list) else FR['frames']
+norm = lambda w: re.sub(r'[^a-zñ]', '', unicodedata.normalize('NFD', w.lower()).encode('ascii', 'ignore').decode())
+def tw(line, s, n=0, d=None):
+    c = 0
+    for w in VOZ:
+        if w[3] == line and norm(w[2]) == norm(s):
+            if c == n: return w[0]
+            c += 1
+    if d is not None: return d
+    raise ValueError(f'{line} {s}')
+T0 = V.T0; D = V.D
+# ---------- efectos ----------
+def boom(w, g=.5): m.add(m.layer(m.hit(65, 28, 1.6, 1.1), m.noise(1.4, 30, 500, .004, 1.1) * .7, m.noise(.25, 800, 6000, .001, .2) * .3), w, g)
+def debris(w, g=.06):
+    for k in range(9): m.add(m.noise(.05, 1500, 7000, .001, .04), w + .25 + k * .09 + rng.uniform(0, .05), g * rng.uniform(.4, 1), rng.uniform(-.4, .4))
+def thud(w, g=.2): m.add(m.layer(m.hit(110, 40, .35, .14), m.noise(.1, 150, 1500, .001, .06) * .6), w, g)
+def hop(w, g=.07): m.add(m.layer(m.hit(150, 60, .12, .08), m.noise(.07, 300, 2500, .002, .05) * .7), w, g, rng.uniform(-.2, .2))
+def clank(w, g=.12): m.add(m.layer(m.hit(700, 300, .1, .06), m.noise(.05, 1500, 6000, .001, .04)), w, g)
+def click(w, g=.1): m.add(m.layer(m.tone(3200, .03, .0005, .02), m.noise(.02, 3000, 9000, .0005, .015)), w, g)
+def slap(w, g=.35): m.add(m.layer(m.noise(.04, 900, 9000, .0005, .03), m.hit(380, 160, .08, .05) * .8), w, g, .1)
+def laugh(w, g=.045, f=392):
+    for k in range(5): m.add(MO.pluck(MO.NT(7 + 2 * k, f)), w + k * .11, g)
+def cough(w, g=.08):
+    for k in range(3): m.add(m.layer(m.noise(.16, 200, 2500, .005, .12), m.hit(180, 90, .1, .08) * .4), w + k * .3, g * (1 - k * .2))
+def boing(w, g=.1):
+    x = t(.7); s = np.sin(2 * np.pi * (150 + 90 * np.sin(x * 38) * np.exp(-x * 5)) * x) * np.exp(-x * 4.5); m.add(s, w, g)
+def ratchet(w, n=8, g=.04):
+    for k in range(n): m.add(m.noise(.02, 2500, 8000, .0005, .015), w + k * .07, g)
+def glass(w, g=.08):
+    for k, f in enumerate((3100, 4200, 5300, 2700)): m.add(m.tone(f, .5, .0005, .4), w + k * .02, g * .5)
+    m.add(m.noise(.3, 3000, 10000, .001, .25), w, g)
+def engine(a, b, g=.05, f=38):
+    n = int((b - a) * SR); x = np.arange(n) / SR
+    s = (np.sin(2 * np.pi * f * x) + .5 * np.sin(2 * np.pi * f * 2.02 * x) + .3 * np.sign(np.sin(2 * np.pi * f * .5 * x))) * (1 + .3 * np.sin(2 * np.pi * 7 * x))
+    s = s * np.clip(x / .4, 0, 1) * np.clip((b - a - x) / .3, 0, 1); m.add(s, a, g)
+def tracks(a, b, every=.18, g=.03):
+    k = a
+    while k < b: clank(k, g); k += every
+# ---------- música y ambiente ----------
+E0, E1 = T0[6], T0[10]                                  # el enemigo: música sin melodía, más tensa
+B0, B1 = T0[11], T0[13]                                 # baño
+MO.optA(m, 0, E0, .9); MO.optA(m, E0, E1, .65, mel=False); MO.optA(m, E1, V.T_BOOM - .25, .8, mel=False)
+MO.optA(m, V.T_BOOM + 1.6, CUT, .9)
+m.amb(m.bed_noise(120, 1300, .5, .2), 0, B0, .014); m.amb(m.bed_noise(120, 1300, .5, .2), B1, CUT, .014)   # viento del desierto
+m.amb(m.bed_noise(200, 900, .2, .1), B0, B1, .006)                                                            # el baño (silencio de casa)
+# saltos: cada vez que alguien aterriza (air > .05 → 0) en los fotogramas del render
+prev = {}
+for f in FR:
+    tt = int(f['name'][2:]) / 30
+    for c in f.get('chars', []):
+        k = c.get('id', c.get('who')); a = c.get('air', 0) or 0
+        if prev.get(k, 0) > .05 and a <= .02 and not (B0 <= tt < B1): hop(tt, .07 if k in ('bl', 'sx') else .04)
+        prev[k] = a
+# frase 2: el sargento le agarra del cuello (y la gorra sale volando)
+slap(tw(1, 'agarra', d=T0[1] + .6), .3); m.whoosh(tw(1, 'agarra', d=T0[1] + .6) + .2, .05, .35)
+# frase 5: «¡Eh, bailarín!» — vítores y risas del campamento
+laugh(T0[4] + .2); laugh(T0[4] + .9, .04, 440)
+# frase 7: prismáticos y carcajada del comandante
+click(T0[6] + .3, .08); laugh(tw(6, 'risa', d=T0[6] + 4.5), .05, 330); laugh(tw(6, 'risa', d=T0[6] + 4.5) + .7, .04, 294)
+# frase 9: pisan una… nada; pisan otra… nada
+for w_ in ('una', 'otra'):
+    x = tw(8, w_, d=None if False else T0[8] + 1.5); click(x, .1); thud(x + .03, .08)
+for n_ in (0, 1):
+    x = tw(8, 'nada', n_, d=T0[8] + 2.2 + n_); m.ding(x + .05, .025, 1568 if n_ == 0 else 1760)
+# frase 10: el tanque arranca y avanza
+engine(T0[9] - .3, V.T_BOOM, .05); m.add(m.noise(.6, 60, 900, .05, .4), V.T_GO - .7, .08); tracks(V.T_GO, V.T_BOOM - .05)
+# frase 11: «Verás:»
+m.sting(T0[10] + .05, .05)
+# frases 12–13: el baño — la pluma cae, el mini tanque de cuerda, la aguja y el cristal
+m.whoosh(B0 + .02, .05, .5); m.add(m.noise(1.2, 2000, 7000, .3, .8), B0 + .5, .012)
+ratchet(T0[12] - .3, 10, .035)
+TQ = tw(12, 'tanque', d=T0[12] + 2.2); thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
+# frase 14: ¡BUM!
+boom(V.T_BOOM, .55); debris(V.T_BOOM, .06); m.add(m.echo(m.noise(.6, 150, 1500, .002, .5)), V.T_BOOM + .05, .1)
+# frase 15: tose
+cough(tw(14, 'tosiendo', d=T0[14] + 1.2), .07)
+# frase 17: los tanques revientan uno a uno; los nuestros se ríen
+engine(T0[16], T0[16] + 4.0, .02, 34)
+for z, x0, tb, v in V.XT:
+    w_ = V.R16 + tb
+    if w_ < CUT - .3: boom(w_, .32); debris(w_, .04); laugh(w_ + .35, .035, 392 + 30 * rng.random())
+# ---------- mezcla con la voz ----------
+a, sr = sf.read(VOZF); a = a if a.ndim == 1 else a.mean(1)
+if sr != SR: a = np.interp(np.arange(int(len(a) * SR / sr)) / SR, np.arange(len(a)) / sr, a)
+nar = np.zeros(m.N); nar[:min(m.N, len(a))] = a[:m.N]
+kk = int(.2 * SR); env = np.convolve(np.abs(nar), np.ones(kk) / kk, 'same'); env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1)
+vr = np.sqrt(np.mean(nar[env > .3] ** 2))
+rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
+bed = m.bed / rms(m.bed) * vr * .25; bed *= (1 - .3 * env)[:, None]
+fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6
+mix = bed + fx; mix[:, 0] += nar * .95; mix[:, 1] += nar * .95
+fo = int(.25 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0; mix = mix[:int(TOTAL * SR)]; mix /= np.abs(mix).max() / .92
+with wave.open(OUTF, 'wb') as w:
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+print('audio', round(TOTAL, 2), 's')

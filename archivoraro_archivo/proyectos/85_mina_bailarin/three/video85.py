@@ -164,6 +164,7 @@ CUTS = {11, 13}                              # empieza con corte: la báscula (1
 X_MINE = MINES[8][0]                         # la mina que revienta (11,5 ; 1,25): la primera que pisa la oruga
 CONTACT = 1.75                               # de la torreta a la parte delantera de la oruga que apoya
 T_BOOM = T0[13] + 1.75                       # «…y ¡BUM!»
+if os.environ.get("BOOM1"): T_BOOM = float(os.environ["BOOM1"])   # con voz: el instante real de «¡BUM!» (frase 14)
 V, ACC = 1.25, 1.5
 def dist_at(u): return 0 if u <= 0 else V * (u * u / (2 * ACC) if u < ACC else u - ACC / 2)
 T_GO = T0[9] + .4                            # «Y el comandante avanza…»
@@ -539,6 +540,8 @@ def final(T):
 # en cajas de munición bajo una sombrilla, DE ESPALDAS a los tanques (de cara a cámara), se ríen; el sargento y el bailarín bailan al fondo.
 R16 = T0[16]
 XT = [(-3.2, 19.5, .9, 2.6), (2.9, 22.5, 2.1, 2.4), (-.3, 27.0, 3.2, 2.7), (1.6, 32.5, 4.4, 2.5)]   # v7: más cerca (revientan a ~14 m de los sentados) y dentro del encuadre   # (z, x al empezar, BUM relativo, velocidad)
+if os.environ.get("BOOM2"):   # con voz: el primer tanque revienta en el «¡BUM!» de la frase 17 (los demás se corren igual)
+    _d = float(os.environ["BOOM2"]) - R16 - XT[0][2]; XT = [(z, x0, tb + _d, v) for (z, x0, tb, v) in XT]
 def xt16(T):
     tau = T - R16; xt = []; booms = []
     for j, (z, x0, tb, v) in enumerate(XT):
