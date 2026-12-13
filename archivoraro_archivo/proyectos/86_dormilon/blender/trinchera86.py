@@ -19,7 +19,7 @@ def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
                          'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
                          'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
-                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar']}
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -37,6 +37,8 @@ PX, PZ = 3.0, -62.0       # plancha del francotirador enemigo
 def ridge(x, z):          # la colina enemiga: loma alargada con la cresta en z≈-62 (más alta en el centro)
     return 7.6 * math.exp(-((z - PZ) / 13.0) ** 2) * (0.75 + 0.25 * math.cos((x - PX) / 38.0)) + .5 * math.sin(x * .13) * math.exp(-((z - PZ) / 10.0) ** 2)
 def noise(x, z): return math.sin(x * .41 + 1.3) * math.sin(z * .53 - .7) + .6 * math.sin(x * .97 + z * .61) + .4 * math.sin(x * 1.9 - z * 1.3)
+BX0, BX1, BZ = -3.4, 5.4, 2.4   # v2: BAHÍA ancha detrás del poste (como las trincheras de verdad): caben lado a lado
+def inbay(x, z, m=0): return BX0 - m < x < BX1 + m and 0 < z < BZ + m
 def hgt(x, z, carve=True):
     y = G + .14 * math.sin(x * .35 + z * .21) * math.sin(z * .4) + .05 * math.sin(x * 1.3 + z * .9) + ridge(x, z)
     for (cx, cz, r, d) in CR:
@@ -45,6 +47,8 @@ def hgt(x, z, carve=True):
     d = dseg(x, z)
     if d < 2.6: y = G + (y - G) * max(0, (d - 1.25) / 1.35)
     if carve and d < HW + .12: y = 0 if d < HW else G * (d - HW) / .12
+    if carve and inbay(x, z, .12):
+        o = max(BX0 - x, x - BX1, z - BZ, 0); y = min(y, 0 if o == 0 else G * o / .12)
     return y
 def grid(name, x0, x1, z0, z1, n, m, carve):
     bm = bmesh.new(); vs = []
@@ -56,7 +60,7 @@ def grid(name, x0, x1, z0, z1, n, m, carve):
     for j in range(m):
         for i in range(n):
             f = bm.faces.new((vs[j + 1][i], vs[j + 1][i + 1], vs[j][i + 1], vs[j][i])); c = f.calc_center_median()   # normal hacia arriba (sin recalc)
-            wall = c.y < G - .2 and dseg(c.x, c.z) < HW + .3
+            wall = c.y < G - .2 and (dseg(c.x, c.z) < HW + .3 or inbay(c.x, c.z, .3))
             dirt = noise(c.x, c.z) > .5 or any(math.hypot(c.x - a, c.z - b) < r for (a, b, r, _) in CR)
             f.material_index = 2 if wall else (1 if dirt else 0)
     bmesh.ops.transform(bm, matrix=Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))), verts=bm.verts)
@@ -80,9 +84,13 @@ for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
     P = lambda t, off: (ax + ux * t + nx * off, az + uz * t + nz * off)
     for side in (1, -1):
         off = side * HW
+        cut = main and side == -1          # la pared de atrás se abre en la bahía
+        inb = lambda x: cut and BX0 - .05 < x < BX1 + .05
         t = .5
         while t < L - .2:               # estacas finas y torcidas
-            x, z = P(t, off - side * .07); stk.cyl((x, -.05, z), (x + random.uniform(-.04, .04), G + .22 + random.uniform(-.05, .08), z), .045, M['stake'], seg=7, r1=.035); t += .75
+            x, z = P(t, off - side * .07)
+            if not inb(x): stk.cyl((x, -.05, z), (x + random.uniform(-.04, .04), G + .22 + random.uniform(-.05, .08), z), .045, M['stake'], seg=7, r1=.035)
+            t += .75
         # tramos de chapa ondulada (unos sí, otros no: así la pared no es igual en todas partes)
         t = 0
         while t < L - .4:
@@ -90,19 +98,23 @@ for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
             if random.random() < .38 and t + l < L:
                 for k in range(int(l / .14)):
                     x, z = P(t + .07 + k * .14, off - side * (.05 + .02 * (k % 2)))
-                    ch.box((x, .95, z), (.08, 1.7, .02), M['tin' if (k // 9) % 3 else 'rust'], ry=ry)
+                    if not inb(x): ch.box((x, .95, z), (.08, 1.7, .02), M['tin' if (k // 9) % 3 else 'rust'], ry=ry)
             else:
                 for row in range(19):       # mimbre: varas horizontales que entran y salen entre las estacas
                     y = .08 + row * .113; s = 0
                     while s < l - .05:
                         e = min(.75, l - s); x0, z0 = P(t + s, off - side * (.02 + .03 * ((row + int(s / .75)) % 2))); x1, z1 = P(t + s + e, off - side * (.02 + .03 * ((row + int(s / .75) + 1) % 2)))
+                        if inb(x0) and inb(x1): s += e; continue
+                        if cut and x0 < BX0 < x1: x1 = BX0
+                        if cut and x0 < BX1 < x1: x0 = BX1
                         wk.cyl((x0, y + random.uniform(-.01, .01), z0), (x1, y + random.uniform(-.01, .01), z1), .052, M['wicker'], seg=6); s += e
             t += l
         rows = 2 if side == 1 else 1
         for row in range(rows):
             t = (.3 if row % 2 else 0)
             while t < L:
-                x, z = P(t, off + side * .3); ell(sb, (x, G + .1 + row * .19, z), (.31, .12, .2), ry + random.uniform(-.08, .08), M['sandbag' if random.random() < .7 else 'sandbag2'])
+                x, z = P(t, off + side * .3)
+                if not inb(x): ell(sb, (x, G + .1 + row * .19, z), (.31, .12, .2), ry + random.uniform(-.08, .08), M['sandbag' if random.random() < .7 else 'sandbag2'])
                 t += .6
     t = .1
     while t < L - .1:                    # tarimas en A (rejilla de listones)
@@ -114,6 +126,28 @@ for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
         t = 0
         while t < L - .1:
             x, z = P(t + .9, .74); fs.box((x, .52, z), (1.76, .06, .5), M['plank'], ry=ry); t += 1.8
+# la bahía: pared de atrás y paredes de los lados de mimbre, estacas, sacos arriba y tarima
+def wall_wk(a, b):
+    (ax, az), (bx, bz) = a, b; L = math.hypot(bx - ax, bz - az); n = max(1, int(L / .75 + .5))
+    for row in range(19):
+        y = .08 + row * .113
+        for k in range(n):
+            t0, t1 = k / n, (k + 1) / n; w0 = .03 * ((row + k) % 2); w1 = .03 * ((row + k + 1) % 2)
+            nxx, nzz = (bz - az) / L, -(bx - ax) / L
+            wk.cyl((ax + (bx - ax) * t0 + nxx * w0, y + random.uniform(-.01, .01), az + (bz - az) * t0 + nzz * w0), (ax + (bx - ax) * t1 + nxx * w1, y + random.uniform(-.01, .01), az + (bz - az) * t1 + nzz * w1), .052, M['wicker'], seg=6)
+    for k in range(n + 1):
+        x = ax + (bx - ax) * k / n; z = az + (bz - az) * k / n; stk.cyl((x, -.05, z), (x + random.uniform(-.04, .04), G + .22 + random.uniform(-.05, .08), z), .045, M['stake'], seg=7, r1=.035)
+wall_wk((BX0, BZ - .03), (BX1, BZ - .03)); wall_wk((BX0 + .03, HW), (BX0 + .03, BZ)); wall_wk((BX1 - .03, BZ), (BX1 - .03, HW))
+x = BX0 - .3
+while x < BX1 + .4:
+    ell(sb, (x, G + .1, BZ + .3), (.31, .12, .2), random.uniform(-.08, .08), M['sandbag' if random.random() < .7 else 'sandbag2']); x += .6
+for bx_ in (BX0 - .3, BX1 + .3):
+    z = HW + .3
+    while z < BZ + .2: ell(sb, (bx_, G + .1, z), (.31, .12, .2), math.pi / 2, M['sandbag2']); z += .6
+x = BX0 + .2
+while x < BX1 - .2:
+    db.box((x, .12, 1.75), (.11, .04, .74), M['duck'], ry=math.pi / 2 + random.uniform(-.03, .03)); x += .2
+for o2 in (1.45, 2.05): db.box(((BX0 + BX1) / 2, .07, o2), (BX1 - BX0 - .4, .07, .07), M['post'])
 for o in (wk, stk, sb, db, fs, ch): o.finish()
 # ---------------- EL POSTE con el fusil atado (lo importante del vídeo) ----------------
 POSTE_X, POSTE_Z = 2.0, -.78
@@ -145,17 +179,17 @@ for a in (-.1, .12):
     c = along(a); ro.cyl(tuple(c + upv * .07), (POSTE_X + a * .3, G + .25, POSTE_Z), .01, M['rope'], seg=5)
 ro.finish()
 # cuerda del gatillo: baja por la pared y cruza la trinchera hasta la mano del dormilón (en el escalón de tiro, a la izquierda del poste)
-HAND = (POSTE_X - 1.2, .72, .3)   # duerme SENTADO en una caja contra la pared de atrás (en 2D se lee mejor que tumbado)
+HAND = (POSTE_X - 1.2, .72, 1.75)   # duerme SENTADO en una caja contra la pared de atrás (en 2D se lee mejor que tumbado)
 cd = OB('cuerda', 0)
-pts = [tuple(TRIG), (POSTE_X - .12, 1.6, -.5), (POSTE_X - .3, .62, -.5), (POSTE_X - .6, .36, -.2), (POSTE_X - 1.05, .36, .15), HAND]   # cruza la trinchera a la altura del tobillo
+pts = [tuple(TRIG), (POSTE_X - .12, 1.6, -.5), (POSTE_X - .3, .62, -.5), (POSTE_X - .5, .36, -.2), (POSTE_X - .9, .36, .9), (POSTE_X - 1.1, .4, 1.55), HAND]   # cruza la trinchera a la altura del tobillo
 for a, b in zip(pts[:-1], pts[1:]): cd.cyl(a, b, .008, M['cord'], seg=5)
 cd.finish()
 # el sitio del dormilón: manta en el suelo junto a la pared de atrás, mochila de almohada, termo y la lata con la vela
 dm = OB('sitio_dormilon', .02)
-dm.box((POSTE_X - 1.3, .17, .5), (2.0, .04, .62), M['blanket'], ry=.02)
-ell(dm, (POSTE_X - 2.2, .28, .55), (.26, .13, .2), .1, M['canvas'])
-dm.box((POSTE_X - 1.2, .3, .7), (.62, .4, .38), M['crate'], ry=.05); dm.box((POSTE_X - 1.2, .51, .7), (.64, .04, .4), M['post'], ry=.05)
-dm.cyl((POSTE_X - .2, .15, .78), (POSTE_X - .2, .38, .78), .05, M['metal'], seg=10)
+dm.box((POSTE_X - 1.3, .17, 1.75), (2.0, .04, .62), M['blanket'], ry=.02)
+ell(dm, (POSTE_X - 2.2, .28, 1.95), (.26, .13, .2), .1, M['canvas'])
+dm.box((POSTE_X - 1.2, .3, 2.12), (.62, .4, .38), M['crate'], ry=.05); dm.box((POSTE_X - 1.2, .51, 2.12), (.64, .04, .4), M['post'], ry=.05)
+dm.cyl((POSTE_X - .2, .15, 2.15), (POSTE_X - .2, .38, 2.15), .05, M['metal'], seg=10)
 dm.finish()
 # ---------------- atrezo de la trinchera: refugio con estufa, teléfono, letrero, farolillos, abrigos, ollas ----------------
 rf = OB('refugio', .03)
@@ -167,29 +201,29 @@ rf.cyl((-5.5, G + 1.3, 1.8), (-5.5, G + 1.42, 1.8), .11, M['iron'], seg=10)
 rf.finish()
 cv = OB('cortina', .01); cv.box((-6.2, 1.0, .92), (.6, 1.8, .03), M['blanket'], rz=.03); cv.finish()
 pr = OB('props', .03)
-pr.cyl((-3.4, 0, .66), (-3.4, .55, .66), .2, M['stove'], seg=14)                # estufa de hierro con cafetera
-pr.cyl((-3.4, .55, .66), (-3.4, .6, .66), .23, M['iron'], seg=14)
-pr.cyl((-3.4, .6, .66), (-3.4, .82, .66), .09, M['tin'], seg=12, r1=.07); pr.cyl((-3.32, .74, .66), (-3.2, .8, .66), .015, M['tin'], seg=5)
-pr.cyl((-3.4, .55, .66), (-3.4, 1.9, .9), .035, M['iron'], seg=8)
+pr.cyl((7.0, 0, .66), (7.0, .55, .66), .2, M['stove'], seg=14)                # estufa de hierro con cafetera
+pr.cyl((7.0, .55, .66), (7.0, .6, .66), .23, M['iron'], seg=14)
+pr.cyl((7.0, .6, .66), (7.0, .82, .66), .09, M["tin"], seg=12, r1=.07); pr.cyl((7.08, .74, .66), (7.2, .8, .66), .015, M['tin'], seg=5)
+pr.cyl((7.0, .55, .66), (7.0, 1.9, .9), .035, M['iron'], seg=8)
 pr.box((-8.2, 1.35, .92), (.32, .4, .2), M['phone']); pr.box((-8.2, 1.42, .82), (.12, .06, .06), M['dark'])   # teléfono de campaña
 pr.cyl((-8.2, 1.35, .82), (-8.6, 1.9, .92), .008, M['wire'], seg=4)
-for (x, z, r) in [(-1.0, .62, .2), (6.5, .6, -.2), (-11, .62, .3), (-12.6, .6, .5)]:
+for (x, z, r) in [(-1.0, BZ - .3, .2), (6.5, .6, -.2), (-11, .62, .3), (-12.6, .6, .5)]:
     pr.box((x, .32, z), (.6, .34, .34), M['crate'], ry=r)
 pr.cyl((5.2, 0, .7), (5.2, .4, .7), .17, M['jar'], seg=14, r1=.12)        # tinaja del ron
 pr.cyl((5.2, .4, .7), (5.2, .48, .7), .06, M['dark'], seg=8)
 for x in [8.0, 8.3, 8.6]:                                                   # fusiles apoyados en la pared de atrás
     pr.cyl((x, .1, .85), (x + .08, 1.35, .93), .03, M['riflew'], seg=8); pr.cyl((x + .08, 1.35, .93), (x + .1, 1.6, .94), .013, M['rifle'], seg=6)
-pr.box((-1.6, 1.8, .94), (1.0, .34, .04), M['plank']); pr.box((-1.6, 1.8, .91), (.82, .05, .02), M['dark'])   # letrero
+pr.box((-1.6, 1.8, BZ - .02), (1.0, .34, .04), M['plank']); pr.box((-1.6, 1.8, BZ - .05), (.82, .05, .02), M['dark'])   # letrero
 for (x, z) in [(-9.0, .86), (-9.4, .86), (10.0, .86)]:                     # abrigos colgados
     pr.box((x, 1.45, z), (.34, .74, .08), M['coat']); pr.cyl((x, 1.84, z + .02), (x, 1.88, z + .1), .02, M['metal'], seg=5)
 for (x, z) in [(-4.4, .62), (9.2, .6), (-14, .6)]:
     pr.cyl((x, 0, z), (x, .3, z), .14, M['metal'], seg=14, r1=.17)
-for (x, z) in [(3.6, .72), (-10.2, .7)]:
+for (x, z) in [(3.9, BZ - .3), (-10.2, .7)]:
     ell(pr, (x, .3, z), (.26, .2, .17), .3, M['canvas'])
 pr.cyl((-15.5, 1.4, -1.0), (-15.5, 3.0, -1.0), .05, M['metal'], seg=10); pr.box((-15.5, 3.05, -1.0), (.12, .16, .14), M['metal'])   # periscopio
 for k in range(10): x = random.uniform(-16, 10); pr.cyl((x, .12, random.uniform(-.3, .3)), (x, .2, random.uniform(-.3, .3)), .05, M['tin'], seg=8)
 pr.finish()
-LANT = [(-2.4, .86), (4.4, .86), (-10.4, .86), (-16, -.86)]
+LANT = [(-2.4, BZ - .14), (4.4, BZ - .14), (-10.4, .86), (-16, -.86)]
 fa = OB('farol', .01); fg = OB('farol_luz', .01)
 for (x, z) in LANT:
     fa.box((x, 1.86, z), (.18, .04, .18), M['metal']); fa.box((x, 1.6, z), (.18, .04, .18), M['metal'])
@@ -314,6 +348,39 @@ fu2.cyl((HX + 1.4, 0, HZ - 1.9), (HX + 1.4, .55, HZ - 1.9), .12, M['jar'], seg=1
 fu2.box((HX, .01, HZ - 1.2), (1.8, .02, 1.2), M['rug'])
 fu2.box((HX + 2.94, 1.6, HZ - .6), (.05, 1.0, .8), M['glass']); fu2.box((HX + 2.9, 1.6, HZ - .9), (.04, 1.1, .3), M['curtain']); fu2.box((HX + 2.9, 1.6, HZ - .3), (.04, 1.1, .3), M['curtain'])
 fu2.finish()
+
+# ---------------- v2 · MÁS DETALLE (el usuario: «más detalles, todo mejor») ----------------
+# CARTELES con texto en español (la textura con el texto se pinta en scene86.js por el nombre del material)
+cs = OB('carteles', .01)
+for (x, z, w, h, m, ry, y) in [(-1.6, BZ - .065, 1.0, .34, 'sign1', 0, 1.8), (4.0, -.93, .9, .42, 'sign2', math.pi, 1.75), (-7.4, .935, .8, .3, 'sign3', 0, 1.95), (0.15, BZ - .065, .62, .3, 'sign4', 0, 1.25)]:
+    cs.box((x, y, z), (w, h, .03), M[m], ry=ry)
+    for sx in (-1, 1): cs.cyl((x + sx * w * .4, y + h / 2 - .02, z), (x + sx * w * .4, y + h / 2 + .03, z), .012, M['metal'], seg=5)
+cs.finish()
+# cuerda de tender con calcetines y una camiseta cruzando la trinchera (detalle de vida)
+cl = OB('tendedero', 0)
+cl.cyl((5.0, 2.15, -.95), (6.4, 2.05, .95), .006, M['cord'], seg=4)   # al fondo, detrás de la acción (antes tapaba la cámara)
+for k, (t, m) in enumerate([(.15, 'sock'), (.3, 'sock2'), (.45, 'sock'), (.65, 'canvas'), (.82, 'sock2')]):
+    x = 5.0 + 1.4 * t; z = -.95 + 1.9 * t; y = 2.15 - .1 * t - .03
+    if m == 'canvas': cl.box((x, y - .2, z), (.3, .36, .02), M['blanket'], ry=-.93)
+    else: cl.box((x, y - .13, z), (.07, .24, .02), M[m], ry=-.93); cl.box((x + .03, y - .26, z + .03), (.12, .06, .02), M[m], ry=-.93)
+cl.finish()
+# sacos de correo, cajas de munición abiertas, casco en una estaca, cantimploras colgadas, una rata no (el usuario no quiere animales raros)
+dz = OB('detalles2', .02)
+for (x, z) in [(-12.0, .66), (-12.5, .7)]: ell(dz, (x, .3, z), (.28, .25, .2), .4, M['sackm'])
+dz.box((7.2, .3, -.62), (.5, .3, .3), M['crate'], ry=.2); dz.box((7.2, .47, -.62), (.52, .03, .32), M['post'], ry=.6)
+for k in range(5): dz.cyl((7.05 + k * .07, .45, -.62), (7.05 + k * .07, .52, -.62), .012, M['brass'], seg=6)
+dz.cyl((-2.6, G - .1, BZ + .45), (-2.6, G + .7, BZ + .45), .03, M['stake'], seg=6); dz.sph((-2.6, G + .76, BZ + .45), .2, M['steel'], sc=(1.4, .5, 1.4), seg=12, rings=6)
+for x in (-0.6, -0.3): dz.cyl((x, 1.5, BZ - .07), (x, 1.53, BZ - .07), .02, M['metal'], seg=5); ell(dz, (x, 1.36, BZ - .1), (.09, .12, .05), 0, M['iron'])
+for (x, z) in [(3.0, BZ - .35), (3.3, BZ - .33)]: dz.cyl((x, .15, z), (x, .3, z), .05, M['mug'], seg=10)
+dz.box((-9.4, .45, .74), (.5, .6, .3), M['crate'], ry=-.1)   # caja con el teléfono de reserva
+dz.finish()
+# banderín enemigo y estacas en la cresta, junto a la plancha (para que la colina se lea desde lejos)
+ef = OB('cresta_detalle', .01)
+fx_, fz_ = PX + 3.2, PZ + 1.0; fy_ = hgt(fx_, fz_, False)
+ef.cyl((fx_, fy_ - .1, fz_), (fx_, fy_ + 2.4, fz_), .03, M['post'], seg=6); ef.box((fx_ + .3, fy_ + 2.15, fz_), (.6, .38, .02), M['flagE'])
+for k in range(6):
+    x = PX - 6 + k * 2.4; z = PZ + 2.2; y = hgt(x, z, False); ef.cyl((x, y - .2, z), (x + .05, y + .8, z), .04, M['iron'], seg=6)
+ef.finish()
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera86.glb'), export_format='GLB', export_apply=True)
 INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZ + .6], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, 1.6, DZ + .07])
 json.dump(INFO, open(os.path.join(OUT, 'trinchera86_info.json'), 'w'))

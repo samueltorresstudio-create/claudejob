@@ -73,7 +73,7 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
    X.strokeStyle='#0a0a0a';X.lineWidth=5;X.beginPath();X.moveTo(cx-r,cy);X.lineTo(cx-28,cy);X.moveTo(cx+28,cy);X.lineTo(cx+r,cy);X.moveTo(cx,cy-r);X.lineTo(cx,cy-28);X.moveTo(cx,cy+28);X.lineTo(cx,cy+r);X.stroke();
    X.lineWidth=14;X.beginPath();X.moveTo(cx-r,cy);X.lineTo(cx-r*.55,cy);X.moveTo(cx+r*.55,cy);X.lineTo(cx+r,cy);X.moveTo(cx,cy+r*.55);X.lineTo(cx,cy+r);X.stroke();
    X.strokeStyle='#2a2a2a';X.lineWidth=18;X.beginPath();X.arc(cx,cy,r+6,0,7);X.stroke();}
-  else if(f.t==='prism'){const cy=f.cy||880,r=f.r||330,d=r*.82;X.fillStyle='#050505';X.beginPath();X.rect(0,0,1080,1920);X.moveTo(540-d+r,cy);X.arc(540-d,cy,r,0,Math.PI*2);X.moveTo(540+d+r,cy);X.arc(540+d,cy,r,0,Math.PI*2);X.fill('nonzero');
+  else if(f.t==='prism'){const cy=f.cy||880,r=f.r||330,d=r*.82;X.fillStyle='#050505';X.beginPath();X.rect(0,0,1080,1920);X.moveTo(540-d+r,cy);X.arc(540-d,cy,r,0,Math.PI*2,true);X.moveTo(540+d+r,cy);X.arc(540+d,cy,r,0,Math.PI*2,true);X.fill('nonzero');
    X.save();X.beginPath();X.arc(540-d,cy,r,0,7);X.arc(540+d,cy,r,0,7);X.clip();
    const g=X.createRadialGradient(540,cy,r*.9,540,cy,r*2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');X.fillStyle=g;X.fillRect(0,0,1080,1920);X.restore();
    X.strokeStyle='#1a1a1a';X.lineWidth=16;X.beginPath();X.arc(540-d,cy,r,0,7);X.stroke();X.beginPath();X.arc(540+d,cy,r,0,7);X.stroke();}
@@ -91,6 +91,11 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
   else if(f.t==='velocidad'){const n=f.n||14;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,R0=f.r0||560,R1=1300;X.strokeStyle='rgba(255,255,255,.55)';X.lineWidth=6+i%3*4;X.beginPath();X.moveTo(540+Math.cos(a)*R0,960+Math.sin(a)*R0*1.4);X.lineTo(540+Math.cos(a)*R1,960+Math.sin(a)*R1*1.4);X.stroke();}}
   else if(f.t==='latido'){const g=X.createRadialGradient(540,960,500,540,960,1150);g.addColorStop(0,'rgba(120,0,0,0)');g.addColorStop(1,`rgba(120,0,0,${f.a||.45})`);X.fillStyle=g;X.fillRect(0,0,1080,1920);}
   else if(f.t==='cuerda'){const q=f.pts.map(p=>proj(cam,p));for(const [w,col] of [[f.w?f.w+6:11,'#2a1a14'],[f.w||6,'#fbf3da']]){X.strokeStyle=col;X.lineWidth=w;X.lineCap='round';X.lineJoin='round';X.beginPath();q.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.stroke();}}
+  else if(f.t==='fusil'){const [x,y]=P(f);const s=f.s||1;X.translate(x,y);X.rotate(f.ang||0);X.scale(s,s);X.lineJoin='round';X.strokeStyle='#2a1a14';X.lineWidth=7;
+   X.fillStyle='#8a4e26';X.beginPath();X.moveTo(-190,-6);X.lineTo(40,-14);X.lineTo(40,10);X.lineTo(-120,14);X.lineTo(-200,40);X.lineTo(-215,10);X.closePath();X.fill();X.stroke();
+   X.fillStyle='#2e2c2c';X.fillRect(40,-10,190,12);X.strokeRect(40,-10,190,12);X.fillRect(-60,-36,110,18);X.strokeRect(-60,-36,110,18);}
+  else if(f.t==='arco'){const [x,y]=P(f);const r=f.r||120;for(let i=0;i<3;i++){X.strokeStyle=`rgba(255,255,255,${.9-i*.25})`;X.lineWidth=10-i*2.5;X.lineCap='round';X.beginPath();X.arc(x,y,r+i*22,f.a0??-2.4,f.a1??-1.2,!!f.ccw);X.stroke();}}
+  else if(f.t==='temblor'){const [x,y]=P(f);const r=f.r||60;X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=7;X.lineCap='round';for(const sd of [-1,1])for(let i=0;i<3;i++){X.beginPath();X.moveTo(x+sd*(r+i*16),y-20+i*6);X.lineTo(x+sd*(r+18+i*16),y-34+i*6);X.stroke();}}
   else if(f.t==='gota'){const [x,y]=P(f);const r=f.r||22;X.fillStyle='#a8dcf4';X.strokeStyle='#2a1a14';X.lineWidth=5;X.beginPath();X.moveTo(x,y-r*1.6);X.quadraticCurveTo(x+r,y-r*.2,x+r*.9,y+r*.3);X.arc(x,y+r*.3,r*.9,0,Math.PI);X.quadraticCurveTo(x-r,y-r*.2,x,y-r*1.6);X.fill();X.stroke();X.fillStyle='#fff';X.beginPath();X.arc(x-r*.3,y+r*.1,r*.22,0,7);X.fill();}
   X.restore();}};
 </script></body></html>

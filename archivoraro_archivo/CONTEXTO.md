@@ -553,3 +553,10 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - [angry] en el sargento y [deadpan] en el remate.
   - TXT de video85.py actualizado; los tiempos definitivos saldrán del MP3 (DURS).
 - Siguiente: el MP3 del usuario → DURS + subtítulos blancos + sonido → render final.
+
+### Vídeo 86 · el dormilón — bocetos v2 (13-12-2026, noche)
+- Pedido: «Revisa todo y mejora todo: más fluido, más detalles, mejores animaciones y movimientos». Entregada `86_dormilon/boc/hoja86_v2.jpg` (36 planos en `boc/bocetos86_v2/`).
+- Cambio de fondo: la trinchera de 2 m solo dejaba cámaras a lo largo y la gente se tapaba. Ahora hay una **BAHÍA ancha** detrás del poste (x -3.4..5.4, pared de atrás z 2.4) con la caja del dormilón en (0.8, 2.12). Los personajes se reparten en profundidad z y la cámara (yaw -100, elev 14, `m=2.1`) los ve lado a lado.
+- Nuevo `three/chk86.py`: avisa antes del render si las cabezas se tapan, si alguien queda cortado o sale demasiado cerca. La estufa se movió a x 7 (tapaba la vista). Los momentos clave van en tiras de 2–3 fotos (anticipación → acción → reacción). El 06 se partió en 06a (almohada y manta) y 06b (risa de pie).
+- Pendiente o mejorable: 16b y 02c quedan algo lejos; en 03 casi no se ve el dedo levantado; 01c tiene una estaca en primer plano a la derecha; 09 (agujero de cerca) se lee raro. El guion v1c sigue sin aprobar. Siguiente paso: clip de prueba.
+- Rehacer: `bash preparar_86.sh <carpeta>` y después `WS=<carpeta> node boc86.js planos86.json bocN`.
