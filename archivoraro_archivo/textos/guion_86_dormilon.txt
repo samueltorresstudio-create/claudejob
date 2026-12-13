@@ -44,3 +44,22 @@ SIEMPRE por la mira del fusil o los prismáticos (sin corte).
     El dormilón se da la vuelta sin despertarse; el sargento le coloca la almohada. Fundido a negro.
 quejas_usuario.md (A): 199 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país, «Verás:» al 66 %,
 cada frase con imagen que se puede dibujar con personajes, remata el que se burlaba. Pendiente: «sí» del usuario.
+
+PROPUESTA v1d (13-12-2026, sin aprobar). El usuario: «¿habría que presentar antes al francotirador?», «¿se ve en pantalla al principio?», «¿no habría que explicar que vigila desde un agujerito?».
+Cambios: un solo francotirador (el nuestro pasa a «soldado»); se dice que el enemigo MIRA Y DISPARA por el agujerito; la lucecita se ve «si no está»; «Los demás ya le llaman» en vez de «Desde ese día». 199 palabras ≈ 67 s, «Verás:» al 66 %.
+Imagen: en la frase 1, sin corte, la cámara se acerca siguiendo la línea del fusil hasta la colina: la plancha con un brillo de mira y ¡ping!, una bala en el saco de al lado.
+
+Este soldado ata su fusil a un poste… y se echa a dormir, con un francotirador enemigo cazándolos.
+[angry] Su sargento le da una patada en la bota: «¡Nos están cazando… y tú echándote la siesta!»
+Pero él ni abre los ojos. Solo dice: «Cuando se apague la lucecita, despiértame.»
+Y se pone más raro. Pasa la tarde moviendo el fusil milímetro a milímetro, mirando un solo punto de la colina.
+Luego ata una cuerda al gatillo… y se la enrolla en el dedo.
+Los demás ya le llaman «el dormilón». «Dormilón, ¿te traemos la almohada?»
+Mientras, en la colina, ese francotirador está tranquilo detrás de una plancha de acero.
+Mira y dispara por un agujerito del tamaño de una moneda, y nuestras balas le rebotan.
+Y ese agujerito es justo su error.
+Verás: es como la mirilla de la puerta de casa.
+Si ves luz, no hay nadie al otro lado. Si se pone negra… alguien está mirando.
+Y el agujerito tiene el cielo detrás: si no está, se ve una lucecita.
+Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.
+[deadpan] No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.
