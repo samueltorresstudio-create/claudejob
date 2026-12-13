@@ -679,3 +679,23 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 ### Vídeo 86 · guion v1e APROBADO (13-12-2026, noche)
 - El usuario mantiene «cazándolos» y «Nos están cazando», aunque se repite (le propuse «matando» y dijo «da igual»), y acepta cambiar «si no está» por «si el enemigo no mira». Son 198 palabras. Está en `textos/guion_86_dormilon.txt`, en el bloque v1d con el cambio ya hecho.
 - Siguiente: clip de prueba del gancho (frases 1-2, ≈9 s, sin cortes, sin voz, con subtítulos provisionales, render en la nube).
+
+### Vídeo 86 · CLIP DE PRUEBA del gancho ENTREGADO (13-12-2026, noche)
+- `86_dormilon/clip/86_clip_gancho_{VER,SUBIR}.mp4`: 11,9 s, frases 1-2 del guion v1e, SIN cortes, sin voz, con subtítulos y tiempos provisionales, música y efectos. El completo (20 MB) se queda en local, no se sube.
+- Scripts en `86_dormilon/three/`:
+  - `clip86.py`: la cámara viaja y la mirada se interpola como DIRECCIÓN, porque con la colina a 60 m el spline se desbocaba; los tramos marcados 'fijo' van sin tirones;
+  - `render86.js`: render85 con scene86/comp86 y los FX;
+  - `audio86c.py`.
+  - Para montarlo: `preparar_86.sh` → `python3 clip86.py frames 30 > WS/frames86c.json` → `WS=... node render86.js full 4` → `subs85.py words86c.json frames frames_s` → ffmpeg con `audio86c.py`.
+- Lo que pasa en el clip:
+  - aprieta el nudo a tirones, con polvo y el fusil que tiembla;
+  - bosteza, va a su caja y se baja el gorro;
+  - la cámara se pone detrás del fusil atado al poste y, con un golpe de zoom, sigue su línea hasta la plancha, donde el cañón asoma y dispara;
+  - barrido de vuelta: ¡ping! en el saco junto a su cabeza y el telefonista se agacha;
+  - el sargento llega echando vapor, le da la patada y le grita.
+- Comprobador: 0 errores (solo el aviso de «dura 12 s», normal en un clip). En la revisión arreglé que el disparo quedaba fuera de cuadro y que el sargento tapaba la cabeza del dormilón.
+- Puntos flojos que le dije al usuario:
+  - sentado no se lee bien, parece de pie;
+  - el cañón enemigo apenas se distingue en el agujerito;
+  - mientras grita, la gorra del sargento todavía roza el gorro del dormilón.
+- Siguiente: lo que diga el usuario del clip → vídeo entero sin voz.

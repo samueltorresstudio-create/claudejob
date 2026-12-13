@@ -32,6 +32,7 @@ def path(keys, T):
     # la mirada se interpola como DIRECCIÓN (10 m delante de la cámara): con puntos lejanos (la colina, a 60 m) el spline se desbocaba
     def dl(k):
         d = [k[2][j] - k[1][j] for j in range(3)]; n = math.sqrt(sum(v * v for v in d)); return [k[1][j] + d[j] / n * 10 for j in range(3)]
+    if len(k0) > 5 and k0[5] == 'fijo': km, k2 = k0, k1   # tramo quieto (el disparo): sin tirones del spline hacia la cámara siguiente
     P = cr(km[1], k0[1], k1[1], k2[1], u); Lp = cr(dl(km), dl(k0), dl(k1), dl(k2), u)
     Pl = [Lp[j] - cr(km[1], k0[1], k1[1], k2[1], u)[j] for j in range(3)]
     # fov en escala logarítmica (golpe de zoom uniforme)
@@ -124,7 +125,7 @@ CAM = [
     (2.2, [-6.6, 3.25, -0.50], [1.45, 2.25, -0.40], 32, .6),    # acercamiento lento
     (3.4, [-7.4, 3.85, -0.30], [1.00, 1.75, 1.40], 32, .6),     # le sigue hasta la caja (bahía)
     (4.15, BEHIND, [AG[0], AG[1] - 14.0, AG[2]], 36, .5),        # detrás del fusil: se ve la línea hasta la colina
-    (4.75, SCOPE, AGL, 4.6, .3),                                 # golpe de zoom siguiendo la línea
+    (4.75, SCOPE, AGL, 4.6, 1, 'fijo'),                                 # golpe de zoom siguiendo la línea
     (5.75, [SCOPE[0] + .03, SCOPE[1] + .01, SCOPE[2]], AGL, 4.0, 1),   # el cañón asoma y dispara
     (6.05, [-5.0, 5.6, -1.2], [1.0, 2.2, 1.2], 28, .2),         # barrido de vuelta por encima del parapeto
     (6.55, [-8.6, 4.75, -0.70], [1.05, 2.30, 1.15], 32, 1),     # bahía: ¡ping!
@@ -181,7 +182,8 @@ def sargento(T):
     if T < T_GOLPE: c["legIK"] = mix_leg(DE_PIE, PATADA_PREP, ss(T_PREP, T_GOLPE - .05, T)); return c
     if T < T_GOLPE + .35:
         c.update(legIK=PATADA, pose=SENALA_ABAJO, lean=10, head=[0, 16, 8], look=[12, 12]); c["foot"] = [1.2, 0.5]; return c
-    c["foot"] = [1.2, 0.5]; c["legIK"] = mix_leg(PATADA, DE_PIE, ss(T_GOLPE + .35, T_GOLPE + .6, T))
+    c["legIK"] = mix_leg(PATADA, DE_PIE, ss(T_GOLPE + .35, T_GOLPE + .6, T))
+    k = ss(T_GOLPE + .4, T_GOLPE + .75, T); c["foot"] = [1.2 + .1 * k, 0.5 - .4 * k]   # da un paso atrás: las cabezas no se tapan
     if T > 8.5:   # grita
         c.update(habla=1 if T < 11.3 else 0, lean=12 + 3 * math.sin(T * 6), head=[0, 18, 8], look=[14, 12],
                  pose=GRITA if (T < 9.7 or T > 10.6) else SENALA_ABAJO)
