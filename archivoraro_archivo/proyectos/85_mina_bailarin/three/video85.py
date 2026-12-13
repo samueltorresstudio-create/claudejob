@@ -134,17 +134,17 @@ def fondo(T):
 
 # ---------------- GUION v5 (17 frases; 14-12: más corto al principio, frase 16 nueva con varios tanques) ----------------
 TXT = [
- "Este soldado se pone a saltar encima de una mina… con los dos pies.",
+ "Este soldado baila encima de una mina antitanque… y no explota.",
  "Su sargento le grita: «¡Bájate de ahí, que nos vas a volar a todos!»",
  "Pero él ni le mira. Salta en otra. Y en otra.",
  "Desde ese día, la compañía le llama «el bailarín».",
  "«¡Bailarín, sácame a bailar!»",
  "Y cada mañana baila sobre las minas… delante del enemigo.",
- "Al otro lado, el comandante de los tanques le ve por los prismáticos… y casi se cae de la risa.",
+ "Al otro lado, el comandante de los tanques le ve con los prismáticos… y se parte de risa.",
  "«¿Esas son sus minas? ¡Si salta encima y no le pasa nada!»",
  "Manda a sus soldados por delante. Pisan una. Nada. Pisan otra. Nada.",
- "Y el comandante avanza con su tanque por el mismo camino.",
- "Verás: esa mina no está rota.",
+ "Así que sube a su tanque y avanza por el mismo camino.",
+ "Pero esa mina no está rota.",
  "Es como la báscula del baño: con una pluma, ni se mueve.",
  "Necesita algo que pese de verdad… como un tanque.",
  "La cadena pisa la primera mina… y ¡BUM!",
