@@ -18,5 +18,10 @@ Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y Yo
 - La sesión nueva NO recuerda la conversación: solo sabe lo que está escrito en GitHub. Por eso **todo lo que se hable (reglas, quejas, gustos, decisiones, detalles pequeños, estado del vídeo) se apunta en el momento** en `CONTEXTO.md` o en la skill, y commit + push.
 - **Una sesión por vídeo** (de la idea a la entrega). Antes de cerrar o si el usuario dice «guarda todo en GitHub»: apuntar en `CONTEXTO.md` en qué paso va el vídeo, qué le gustó y qué no, qué falta y dónde están los archivos, y subirlo.
 - **Sesión larga (≈400.000 tokens o muchas vueltas de cambios):** guardar el estado completo en `CONTEXTO.md`, subirlo y avisar al usuario de que conviene abrir una sesión nueva (cada mensaje de una sesión larga gasta mucho más uso).
+- **⛔ AVISO DE SESIÓN LARGA, EN CUALQUIER TIPO DE CHAT (el usuario, 13-12-2026: «que me avise cada vez que la sesión se alargue mucho, en cualquier tipo de chat»):** vale para vídeos, ideas, guiones, preguntas sueltas, todo.
+  - Avisar CADA VEZ que la sesión ya sea larga, no solo una vez.
+  - Es larga si pasa una de estas tres cosas: ≈400.000 tokens, la conversación ya se ha resumido (autocompact) alguna vez, o van más de 10–15 vueltas de cambios.
+  - El aviso va al final de la respuesta, en una línea clara: «Esta sesión ya es muy larga y cada mensaje gasta mucho uso: conviene abrir una nueva».
+  - Antes de avisar, dejar el estado guardado en `CONTEXTO.md` y subido, y ofrecer el mensaje para pegar en la sesión nueva.
 - Los fotogramas renderizados en la nube se pierden al cerrar la sesión: avisar antes de cerrar a mitad de un render. Lo del PC se conserva.
 - Al empezar una sesión nueva: leer `CONTEXTO.md`, la skill y `references/quejas_usuario.md`; si el usuario lo pide, resumirle sus reglas para que compruebe que no falta nada.

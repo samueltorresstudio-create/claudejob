@@ -674,3 +674,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Se probó un 08d con el enemigo apuntando, pero con los personajes 2D de frente no se entendía y se quitó. Lección en las quejas.
 - Comprobador: solo lo esperable en bocetos.
 - Siguiente paso: que el usuario vea la v7 y apruebe el guion; luego el clip de prueba.
+- (13-12-2026, el usuario, REGLA PARA TODOS LOS CHATS) «Apunta que me avise cada vez que la sesión se alargue mucho, en cualquier tipo de chat». Está en CLAUDE.md: aviso al final de la respuesta cada vez que la sesión sea larga (≈400k tokens, tras un autocompact o más de 10–15 vueltas de cambios), con el estado guardado y el mensaje para la sesión nueva.
