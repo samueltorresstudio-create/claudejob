@@ -60,6 +60,10 @@ Mira y dispara por un agujerito del tamaño de una moneda, y nuestras balas le r
 Y ese agujerito es justo su error.
 Verás: es como la mirilla de la puerta de casa.
 Si ves luz, no hay nadie al otro lado. Si se pone negra… alguien está mirando.
-Y el agujerito tiene el cielo detrás: si no está, se ve una lucecita.
+Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.
 Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.
 [deadpan] No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.
+
+GUION v1e — APROBADO (13-12-2026). El usuario: «que se quede como estaba lo de cazar; lo otro sí arréglalo».
+Único cambio sobre la v1d: «si no está» → «si el enemigo no mira» (no quedaba claro quién no estaba). 198 palabras ≈ 67 s, «Verás:» ≈ 66 %.
+El texto de arriba (bloque v1d) ya lleva el cambio aplicado: es el guion definitivo para ElevenLabs.

@@ -675,3 +675,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Comprobador: solo lo esperable en bocetos.
 - Siguiente paso: que el usuario vea la v7 y apruebe el guion; luego el clip de prueba.
 - (13-12-2026, el usuario, REGLA PARA TODOS LOS CHATS) «Apunta que me avise cada vez que la sesión se alargue mucho, en cualquier tipo de chat». Está en CLAUDE.md: aviso al final de la respuesta cada vez que la sesión sea larga (≈400k tokens, tras un autocompact o más de 10–15 vueltas de cambios), con el estado guardado y el mensaje para la sesión nueva.
+
+### Vídeo 86 · guion v1e APROBADO (13-12-2026, noche)
+- El usuario mantiene «cazándolos» y «Nos están cazando», aunque se repite (le propuse «matando» y dijo «da igual»), y acepta cambiar «si no está» por «si el enemigo no mira». Son 198 palabras. Está en `textos/guion_86_dormilon.txt`, en el bloque v1d con el cambio ya hecho.
+- Siguiente: clip de prueba del gancho (frases 1-2, ≈9 s, sin cortes, sin voz, con subtítulos provisionales, render en la nube).
