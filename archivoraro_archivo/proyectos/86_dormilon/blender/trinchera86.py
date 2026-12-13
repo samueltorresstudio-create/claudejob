@@ -623,10 +623,11 @@ for j in range(NJ + 1):
         row.append(nn.bm.verts.new((x, y, z)))
     V.append(row)
 kn = nn.mi(M['net'])
+VB = [[nn.bm.verts.new((v.co.x, v.co.y - .012, v.co.z)) for v in row] for row in V]   # cara de abajo (vértices propios)
 for j in range(NJ):
     for i in range(NI):
         f = nn.bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])); f.material_index = kn
-        f2 = nn.bm.faces.new((V[j + 1][i], V[j + 1][i + 1], V[j][i + 1], V[j][i])); f2.material_index = kn   # doble cara
+        f2 = nn.bm.faces.new((VB[j + 1][i], VB[j + 1][i + 1], VB[j][i + 1], VB[j][i])); f2.material_index = kn
 def net_y(x, z):
     u = (x - nx0) / (nx1 - nx0); v = (z - nz0) / (nz1 - nz0)
     return yF + (yB - yF) * v - .28 * math.sin(math.pi * u) * math.sin(math.pi * v)
