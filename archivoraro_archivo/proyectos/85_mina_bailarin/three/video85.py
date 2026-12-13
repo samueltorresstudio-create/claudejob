@@ -173,6 +173,42 @@ def tank_sc(T):
     if T < T_BOOM: return {"x0": X0_GO, "v": V, "t0": T_GO, "acc": ACC, "dir": -1}
     a = T - T_BOOM; xb = X_MINE + CONTACT
     return {"x0": xb, "v": 0, "dir": -1, "dy": .45 * math.exp(-3.5 * a) * abs(math.sin(min(a, .9) * 3.5)), "tilt": -.09 * math.exp(-2 * a) * math.sin(min(a, 1.2) * 4) - .03}
+# --- v4 (13-12-2026, el usuario: «el tanque grande hazlo mejor, más animado, mira los vídeos»): como en la referencia @segmentzero,
+# la torreta vigila y luego apunta al bailarín, el cañón cabecea con inercia, faros encendidos, el tanque se mece con la risa y los
+# golpes del comandante, acelerón con humo negro y morro levantado, arena de las cadenas, y en el BUM la torreta salta y el cañón cae.
+def tank_anim(T, s):
+    s = dict(s); tau = T - T0[6]; tur = 0.0; gun = 0.0; dy = s.get("dy", 0); tilt = s.get("tilt", 0); rec = 0.0
+    s["faro"] = 1.0
+    if T < T0[8]:
+        tur = .22 * math.sin(tau * .55) - .1                       # la torreta vigila despacio de un lado a otro
+        gun = .035 * math.sin(tau * .8 + 1)
+        if 2.3 < tau < 4.2: x = tau - 2.3; sw = math.sin(x * 9); dy += .006 * abs(sw); tilt += .004 * sw      # se mece con la risa
+        if 4.2 < tau < 4.9: x = (tau - 4.2) / .7; dy -= .02 * math.sin(math.pi * x)                       # se escurre dentro: el tanque se hunde
+        if 4.9 < tau and T < T0[7]: x = tau - 4.9; h = abs(math.sin(x * 7)) ** 8; dy += .012 * h; tilt -= .008 * h; gun += .03 * h   # golpes en la torreta
+        if T >= T0[7]:
+            x = T - T0[7]
+            if 1.7 < x < 3.3: b = abs(math.sin((x - 1.7) * 6)) ** 3; dy -= .018 * b; tilt += .005 * b                       # sus botes hunden la suspensión
+        s["exk"] = .35
+    elif T < T_GO:
+        tur = -.1 + .1 * ss(T0[8], T0[8] + 1.5, T); gun = .02 * math.sin(T * 1.3)
+        s["exk"] = .35 + 2.6 * ss(T_GO - .8, T_GO - .3, T)                                       # acelera en parado: humo negro
+        k = ss(T_GO - .8, T_GO - .3, T); tilt += .012 * k; gun += .05 * k
+    elif T < T_BOOM:
+        u = T - T_GO; d = dist_at(u)
+        tur = .0 + .12 * ss(.5, 2.5, u) * math.sin(u * .4)                                         # la torreta apunta al frente con calma
+        gun = .03 * math.sin(d * 2.3 - .8) + .02 * math.sin(d * 4.7) - .04 * math.exp(-u * 2) * math.sin(u * 9)   # cabecea con los baches
+        tilt += .045 * math.sin(math.pi * min(1, u / 1.1)) * (1 if u < 1.1 else 0) + .012 * math.sin(d * 2.3) + .006 * math.sin(d * 5.1 + 1)
+        dy += .02 * abs(math.sin(d * 2.3))
+        s["exk"] = 2.2 * math.exp(-u * .8) + .8
+        s["sand"] = min(1, u / 1.0)
+    else:
+        a = T - T_BOOM
+        j = max(0, 1.4 * a - 2.2 * a * a) if a < .64 else 0                                   # la torreta salta y cae torcida
+        s["turY"] = j * .9; tur = .35 * ss(0, .5, a); gun = -.16 * ss(.1, .6, a) + .05 * math.exp(-2.5 * a) * math.sin(a * 18)
+        s["faro"] = max(0, 1 - a * 3) + (.6 if 1.2 < a < 1.3 or 1.5 < a < 1.55 else 0)          # los faros se apagan… y parpadean
+        s["exk"] = .0
+    s["tur"] = round(tur, 4); s["gun"] = round(gun, 4); s["dy"] = round(dy, 4); s["tilt"] = round(tilt, 4)
+    return s
 def tank_x(T):
     s = tank_sc(T)
     return s["x0"] - (dist_at(T - s.get("t0", 0)) if s["v"] else 0)
@@ -413,7 +449,7 @@ def bum(T):
     ce = dict(who="ce", id="ce", foot="hatch")
     if a < 0: ce.update(up=1.0, face=faces(a, [(-9, "k_chulo"), (-1.4, "k_contento")]), pose=SENALA, lean=6, look=[-14, 0], habla=1)
     elif a < 1.25:   # sale disparado dando una vuelta y vuelve a caer dentro
-        u = a / 1.25; ce.update(up=1.0, pivot=[595, 1250], air=.91 + 1.7 * math.sin(math.pi * u) ** .8, rot=-360 * ease(u), face="k_sorpresa", pose=P2([330 + 80 * math.sin(a * 20), -420], [330 - 80 * math.sin(a * 20), -420]), noHat=True, fija=1, zBias=2.0, noCast=True)
+        u = a / 1.25; ce.update(up=1.0, pivot=[595, 1250], air=.91 * (1 - ss(.8, 1.0, u)) + 1.7 * math.sin(math.pi * u) ** .8, rot=-360 * ease(u), face="k_sorpresa", pose=P2([330 + 80 * math.sin(a * 20), -420], [330 - 80 * math.sin(a * 20), -420]), noHat=True, fija=1, zBias=2.0, noCast=True)
         if u > .85: ce["up"] = 1.0 + 1.2 * (u - .85) / .15
     else:   # dentro; asoma poco a poco, tiznado, con la gorra humeando
         x = a - 1.25; ce.update(up=2.2 - 1.45 * ss(.2, 1.6, x), face=faces(x, [(0, "k_sorpresa"), (2.6, "k_rabia")]), pose=P2([200, 120], [200, 120]) if x < 2.4 else P2([120, 430], [470 + 60 * max(0, math.sin(x * 9)), -260]),
@@ -448,8 +484,8 @@ def final(T):
     if 2.2 <= tau < 2.9:   # mira a un lado y a otro (que nadie le vea)
         lk = -16 if tau < 2.55 else 16; sx.update(face="k_chulo", look=[lk, 0], head=[0, 0, lk * .6], lean=lk * .2, pose=P2([-10, 470], [-10, 470]))
     elif 2.9 <= tau < 3.55:   # tantea la mina con la punta del pie
-        tap = abs(math.sin((tau - 2.9) * 9.7)); sx.update(face="k_sorpresa", foot=[BL0[0] - .35, BL0[1]], legIK={"hip": [0, 30], "L": [-20, 0], "R": [160, -90 * tap], "kneeOut": .3}, pose=P2([300, -60], [300, -60]), lean=-8, look=[10, 14])
-    elif 3.55 <= tau < 4.85: sx = salto_seq(dict(sx, foot=list(BL0), dy=MINA), T, SEQ15); sx["face"] = "k_sorpresa" if tau < 4.2 else "k_contento"
+        tap = abs(math.sin((tau - 2.9) * 9.7)); sx.update(face="k_sorpresa", foot=[BL0[0] - .35 * ss(2.9, 3.08, tau), BL0[1]], legIK={"hip": [0, 30], "L": [-20, 0], "R": [160, -90 * tap], "kneeOut": .3}, pose=P2([300, -60], [300, -60]), lean=-8, look=[10, 14])
+    elif 3.55 <= tau < 4.85: sx = salto_seq(dict(sx, foot=[BL0[0] - .35 * (1 - ss(3.6, 4.0, tau)), BL0[1]], dy=MINA * ss(3.6, 4.0, tau)), T, SEQ15); sx["face"] = "k_sorpresa" if tau < 4.2 else "k_contento"
     elif tau >= 4.85: sx = baile(dict(sx, foot=list(BL0), dy=MINA, face="k_contento"), T)
     if tau > 6.4: sx["noHat"] = True
     out.append(sx)
@@ -587,7 +623,9 @@ def suave(T, i, cs):
             vs = [c.get(key, default)] ; ws = [1.0]
             for k, h in hist:
                 if k > kmax: break
-                vs.append(h.get(key, default)); ws.append(math.exp(-k / tau))
+                v = h.get(key, default)
+                if key == "rot": v = v + 360 * round((vs[0] - v) / 360)   # sin vueltas fantasma al pasar de -360 a 0
+                vs.append(v); ws.append(math.exp(-k / tau))
             return _avg(vs, ws)
         for key, dfl in (("lean", 0), ("head", [0, 0, 0]), ("look", [0, 0]), ("rot", 0)):
             if key in c or any(key in h for _, h in hist): c[key] = mixf(key, dfl, 8, 3.0)
@@ -644,7 +682,7 @@ def frame(T, fps):
     cosang = sum(a * b for a, b in zip(f1, f2)) / (math.hypot(*f1) * math.hypot(*f2) + 1e-9)
     angv = math.degrees(math.acos(max(-1, min(1, cosang)))) * fps; mv = math.dist(p, p2) * fps
     j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(1, max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60))
-    sc = tank_sc(T) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
+    sc = tank_anim(T, tank_sc(T)) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
     if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM]]
     if i in (13, 14): fr["rueda"] = [T_BOOM + .05]

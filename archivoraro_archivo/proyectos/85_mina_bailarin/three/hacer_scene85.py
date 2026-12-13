@@ -93,4 +93,20 @@ R("flailSpray(t,tx,spin);trackDust(t,SC.v);","flailSpray(t,tx,spin);trackDust(t,
   "if(src){TANK.updateMatrixWorld(true);const W=src.clone(true);const pw=new THREE.Vector3(),qw=new THREE.Quaternion(),sw=new THREE.Vector3();src.matrixWorld.decompose(pw,qw,sw);W.position.copy(pw);W.quaternion.copy(qw);W.scale.copy(sw);scene.add(W);window.__RW={W,src,p0:pw.clone(),q0:qw.clone()};}}"
   "const RW=window.__RW;if(RW){RW.src.visible=a<0;RW.W.visible=a>=0;if(a>=0){const g=hgt(RW.p0.x,RW.p0.z);const air=a<.95?Math.max(0,4.6*a-4.9*a*a):Math.abs(Math.sin((a-.95)*5))*.25*Math.exp(-(a-.95)*2.2);"
   "const d=3.2*(1-Math.exp(-a*.55))/.55;const fall=Math.min(1,Math.max(0,(a-3.2)/.5));RW.W.position.set(RW.p0.x-d*.75,g+.31*(1-fall*.75)+air,RW.p0.z+.4+d*.65);RW.W.quaternion.copy(RW.q0);RW.W.rotateY(-.7);RW.W.rotateZ(d/.31*(1-fall*.2));RW.W.rotateX(fall*1.45+Math.sin(a*7)*.15*(1-fall)*Math.min(1,a));}}}")
+# K · TANQUE ANIMADO (85 v4, el usuario: «el tanque grande hazlo mejor, más animado, mira los vídeos»): torreta que gira (grupo
+# turpivot con la torreta, el cañón y la tapa de la cúpula), cañón que cabecea (pieza 'canon'), faros encendidos, humo negro al acelerar,
+# arena que lanzan las cadenas (SC.sand) y salto de la torreta en el BUM (SC.turY). Campos: SC.tur, SC.gun, SC.rec, SC.faro, SC.exk.
+R("function addHatch(root){","let TUR=null,GUN=null,GUN0=null;\nfunction setupTur(root){const T0=INFO.turret||[.1,0,0];TUR=new THREE.Group();TUR.name='turpivot';TUR.position.set(T0[0],0,0);root.add(TUR);const mv=[];root.children.forEach(o=>{if(/^(torreta|torreta_det|canon)$/.test(o.name))mv.push(o);});if(HATCH)mv.push(HATCH);for(const o of mv){o.position.x-=T0[0];TUR.add(o);if(o.name==='canon'){GUN=o;GUN0=o.position.clone();}}}\n"
+  "function sandSpray(t,k){const r2=30,l2=.75,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;if(a<0)continue;const h=hash(id*2.3),h2=hash(id*5.9),s=id%2?1:-1;const x0=xAt(ts)-2.55*(SC.dir||1),z0=s*(1.18+(h-.5)*.3);const vy=1.4+h2*1.5,vx=.7+h*1.3;const g0=hgt(x0,z0),y=g0+.25+vy*a-4.9*a*a;if(y<g0)continue;"
+  "P(TX.puff,x0-vx*a*(SC.dir||1),y,z0+s*a*.45,.06+h*.07+a*.16,h2<.5?'#b8925e':'#dcc092',.95*k*(1-a/l2),false,h*6);}}\n"
+  "function addHatch(root){")
+R("addHatch(g.scene);","addHatch(g.scene);setupTur(g.scene);")
+R("wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});","wr.traverse(o=>{if(o.name==='turpivot'){o.rotation.y=.9;o.position.y+=.15;}});")
+R(" updTracks(dist);\n"," updTracks(dist);\n if(TUR){TUR.rotation.y=SC.tur||0;TUR.position.y=SC.turY||0;TUR.rotation.x=(SC.turY||0)*.3;TUR.rotation.z=-(SC.turY||0)*.15;}if(GUN){GUN.rotation.z=SC.gun||0;GUN.position.x=GUN0.x-(SC.rec||0);}\n"
+  " {const fk=SC.faro??1;if(fk>0){TANK.updateMatrixWorld(true);for(const z of[-1.08,1.08]){const p=new THREE.Vector3(2.53,1.38,z);TANK.localToWorld(p);P(TX.flash,p.x,p.y,p.z,.34*fk,'#ffe9a8',.8*fk,true,z);P(TX.flash,p.x,p.y,p.z,.15*fk,'#ffffff',fk,true,-z);}}}\n"
+  " if(SC.sand>0)sandSpray(t,SC.sand);\n")
+R("exhaust(t,tx,moving?Math.min(1,u0/a0+.3):.25);","exhaust(t,tx,SC.exk!=null?SC.exk:(moving?Math.min(1,u0/a0+.3):.25));")
+R("hgt(x0,z0)+.75+a*.7+a*a*.1,z0+a*.35,.35+a*.9,'#8a8a90',","hgt(x0,z0)+.75+a*.7+a*a*.1,z0+a*.35,.35+a*.9*(k>1?1.5:1),k>1?'#3a3430':'#8a8a90',")
+R("hp.applyMatrix4(TANK.children[0]?TANK.matrixWorld:TANK.matrixWorld);","if(TUR){hp.x-=(INFO.turret||[.1])[0];TUR.updateMatrixWorld(true);TUR.localToWorld(hp);}else hp.applyMatrix4(TANK.matrixWorld);")
+R("hp.applyMatrix4(TANK.matrixWorld);const a0=t-s.humo[0];","if(TUR){hp.x-=(INFO.turret||[.1])[0];TUR.updateMatrixWorld(true);TUR.localToWorld(hp);}else hp.applyMatrix4(TANK.matrixWorld);const a0=t-s.humo[0];")
 open(sys.argv[2],'w').write(src);print('ok',n,'cambios')

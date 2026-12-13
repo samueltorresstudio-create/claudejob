@@ -37,7 +37,7 @@ def bolts(o, p0, p1, n, r=.018, axis='z', m=None):   # fila de tornillos/remache
         u = i / max(1, n - 1); c = [a + (b - a) * u for a, b in zip(p0, p1)]
         d = {'x': (.012, 0, 0), 'y': (0, .012, 0), 'z': (0, 0, .012), '-z': (0, 0, -.012), '-x': (-.012, 0, 0)}[axis]
         o.cyl(tuple(c), tuple(a + b for a, b in zip(c, d)), r, m, seg=6)
-INFO = {}
+INFO = {'gun': [.1 + 1.2, 1.98, -.02], 'turret': [.1, 0, 0]}
 TZ, TW = 1.18, .40          # centro de cada oruga y ancho
 HW = .92                    # mitad del ancho del casco entre orugas
 SW = 1.44                   # mitad del ancho de la superestructura (sobre las orugas)
@@ -153,11 +153,6 @@ td = OB('torreta_det', .01)
 # mantelete con el cañón largo (50 mm) y la coaxial, protector del mantelete
 td.box((TX + 1.08, 1.98, 0), (.18, .44, 1.0), M['oliva2'])
 td.box((TX + 1.2, 1.98, -.02), (.14, .3, .38), M['oliva'])
-td.cyl((TX + 1.27, 1.98, -.02), (TX + 1.55, 1.98, -.02), .1, M['oliva'], seg=20)                      # manguito
-td.cyl((TX + 1.55, 1.98, -.02), (TX + 3.6, 1.98, -.02), .052, M['oliva'], seg=18)                   # tubo
-td.cyl((TX + 3.4, 1.98, -.02), (TX + 3.62, 1.98, -.02), .062, M['oliva2'], seg=18)
-td.cyl((TX + 3.62, 1.98, -.02), (TX + 3.63, 1.98, -.02), .035, M['negro'], seg=16)
-td.cyl((TX + 1.27, 2.0, .28), (TX + 1.6, 2.0, .28), .02, M['negro'], seg=8)                          # coaxial
 td.cyl((TX + 1.27, 2.1, -.3), (TX + 1.32, 2.1, -.3), .04, M['negro'], seg=10)                         # mira
 bolts(td, (TX + 1.17, 2.17, -.45), (TX + 1.17, 2.17, .45), 8, axis='x')
 # visores del frontal de la torreta
@@ -198,6 +193,14 @@ ell(td, (TX - 1.66, 2.05, -.52), (.13, .09, .13), M['oliva2'], seg=12, rings=8) 
 # antena: base en el casco (atrás a la derecha); la varilla es pieza aparte que cimbrea
 td.cyl((-1.75, 1.7, 1.18), (-1.75, 1.82, 1.18), .05, M['negro'], seg=10)
 td.finish()
+# 85 v4: el cañón es pieza aparte ('canon', origen en el mantelete) para que suba, baje y retroceda
+cn = OB('canon', .008)
+cn.cyl((TX + 1.27, 1.98, -.02), (TX + 1.55, 1.98, -.02), .1, M['oliva'], seg=20)                      # manguito
+cn.cyl((TX + 1.55, 1.98, -.02), (TX + 3.6, 1.98, -.02), .052, M['oliva'], seg=18)                   # tubo
+cn.cyl((TX + 3.4, 1.98, -.02), (TX + 3.62, 1.98, -.02), .062, M['oliva2'], seg=18)
+cn.cyl((TX + 3.62, 1.98, -.02), (TX + 3.63, 1.98, -.02), .035, M['negro'], seg=16)
+cn.cyl((TX + 1.27, 2.0, .28), (TX + 1.6, 2.0, .28), .02, M['negro'], seg=8)                          # coaxial
+cn.finish(origin=(TX + 1.2, 1.98, -.02))
 an = OB('antena', .0)
 an.cyl((-1.75, 1.82, 1.18), (-1.75, 3.85, 1.18), .009, M['negro'], seg=6)
 an.finish(origin=(-1.75, 1.82, 1.18))

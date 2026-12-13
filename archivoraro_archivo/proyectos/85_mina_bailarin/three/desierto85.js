@@ -344,71 +344,102 @@ export function buildDesert(C){
    rod([W/2-.03,1.1,.1],[W/2-.03,1.1,.9],.015,cro,R);{const tw=new THREE.PlaneGeometry(.6,.7,4,6);const p=tw.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.03*Math.sin(p.getY(i)*8));add(tw,STD({color:0xe86a5a,side:THREE.DoubleSide,roughness:1}),W/2-.06,.78,.5,-Math.PI/2,true,R);}
    add(new THREE.BoxGeometry(.9,.015,.6),STD({color:0x7ab0a0,roughness:1}),-.3,.008,.75,0,false,R);
    for(const s of[-1,1]){const zp=new THREE.Group();zp.position.set(-.95+s*.13,0,1.0);zp.rotation.y=.3+s*.1;R.add(zp);add(ell(.07,1.9,.5,1),STD({color:0xc85a8a,roughness:1}),0,.035,0,0,true,zp);add(ell(.05,1.2,.9,1.1),STD({color:0xfff0f6,roughness:1}),.06,.07,0,0,true,zp);}
-   // LA BÁSCULA: plataforma esmaltada, esfera con números, aguja que gira, cristal
-   const dialT=tex(512,512,(g,w,h)=>{g.fillStyle='#f6f2e6';g.beginPath();g.arc(256,256,250,0,7);g.fill();g.strokeStyle='#1a1a1a';g.fillStyle='#1a1a1a';g.textAlign='center';g.textBaseline='middle';
-     for(let i=0;i<=60;i++){const a=-Math.PI*.75+i/60*Math.PI*1.5;const r1=230,r2=i%5?212:196;g.lineWidth=i%5?3:6;g.beginPath();g.moveTo(256+Math.cos(a)*r1,256+Math.sin(a)*r1);g.lineTo(256+Math.cos(a)*r2,256+Math.sin(a)*r2);g.stroke();
-       if(i%10==0){g.font='bold 40px "DejaVu Sans", sans-serif';g.fillText(String(i*2),256+Math.cos(a)*160,256+Math.sin(a)*160);}}
-     g.fillStyle='#b82820';g.font='bold 34px "DejaVu Sans", sans-serif';g.fillText('kg',256,330);g.fillStyle='#1a1a1a';g.font='bold 26px "DejaVu Sans", sans-serif';g.fillText('BÁSCULA',256,370);},[1,1]);
-   const SC=new THREE.Group();SC.position.set(0,0,0);R.add(SC);
-   add(new THREE.BoxGeometry(.42,.07,.5),STD({color:0xf2f0ea,roughness:.25}),0,.035,0,0,true,SC);add(new THREE.BoxGeometry(.38,.008,.3),STD({color:0x4a4a4a,roughness:.9}),0,.072,.06,0,false,SC);
-   for(let i=0;i<8;i++)add(new THREE.BoxGeometry(.36,.004,.012),STD({color:0x2a2a2a,roughness:1}),0,.077,-.06+i*.032,0,false,SC);
-   const dg=new THREE.CircleGeometry(.1,40);dg.rotateX(-Math.PI/2);add(dg,STD({map:dialT,roughness:.6}),0,.0725,-.16,0,false,SC);add(new THREE.TorusGeometry(.1,.008,8,40).rotateX(Math.PI/2),cro,0,.073,-.16,0,false,SC);
-   const nd=new THREE.Group();nd.position.set(0,.076,-.16);SC.add(nd);add(new THREE.BoxGeometry(.004,.002,.085).translate(0,0,-.035),STD({color:0xc82020}),0,0,0,0,false,nd);add(new THREE.CylinderGeometry(.008,.008,.004,10),STD({color:0x1a1a1a}),0,0,0,0,false,nd);
-   const crack=tex(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;for(let i=0;i<9;i++){g.beginPath();g.moveTo(128,128);let x=128,y=128;const a=i/9*6.28;for(let k=0;k<5;k++){x+=Math.cos(a+(rnd()-.5))*26;y+=Math.sin(a+(rnd()-.5))*26;g.lineTo(x,y);}g.stroke();}},[1,1]);
-   const gl=new THREE.CircleGeometry(.1,40);gl.rotateX(-Math.PI/2);const glM=STD({color:0xffffff,map:crack,transparent:true,opacity:0,roughness:.05,depthWrite:false});add(gl,glM,0,.08,-.16,0,false,SC);
-   // la pluma (curva, con barbas) y el coche de hierro de juguete
+   // LA BÁSCULA v4 (el usuario: «arregla la báscula que está bugueada»): base gris + tapa esmaltada redondeada que SE HUNDE con el peso,
+   // alfombrilla de goma con estrías, esfera hundida con aro cromado y cristal abombado; la aguja parte del 0 y los números no se pisan.
+   // Nada la atraviesa: todo se apoya en la alfombrilla (y = TOPY).
+   const rrect=(w,d,r)=>{const s=new THREE.Shape(),x=w/2,z=d/2;s.moveTo(-x+r,-z);s.lineTo(x-r,-z);s.quadraticCurveTo(x,-z,x,-z+r);s.lineTo(x,z-r);s.quadraticCurveTo(x,z,x-r,z);s.lineTo(-x+r,z);s.quadraticCurveTo(-x,z,-x,z-r);s.lineTo(-x,-z+r);s.quadraticCurveTo(-x,-z,-x+r,-z);return s;};
+   const slab=(w,d,r,h,bev,mat,y0,par,holes)=>{const sh=rrect(w,d,r);if(holes)sh.holes.push(...holes);const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:4,curveSegments:10});g.rotateX(Math.PI/2);g.translate(0,y0+h+bev,0);return add(g,mat,0,0,0,0,true,par);};
+   const DZ=-.125,DR=.068;   // centro y radio de la esfera
+   const dialT=tex(512,512,(g,w,h)=>{g.fillStyle='#fbf7ec';g.beginPath();g.arc(256,256,252,0,7);g.fill();
+     const A=v=>Math.PI*.75+v/120*Math.PI*1.5;g.strokeStyle='#1a1a1a';g.fillStyle='#1a1a1a';g.textAlign='center';g.textBaseline='middle';
+     g.strokeStyle='rgba(200,40,30,.9)';g.lineWidth=26;g.beginPath();g.arc(256,256,226,A(100),A(120));g.stroke();
+     for(let v=0;v<=120;v+=2){const a=A(v),r1=238,r2=v%10?222:206;g.strokeStyle='#1a1a1a';g.lineWidth=v%10?3:7;g.beginPath();g.moveTo(256+Math.cos(a)*r1,256+Math.sin(a)*r1);g.lineTo(256+Math.cos(a)*r2,256+Math.sin(a)*r2);g.stroke();}
+     g.font='bold 44px "DejaVu Sans", sans-serif';for(let v=0;v<=120;v+=20){const a=A(v);g.fillText(String(v),256+Math.cos(a)*162,256+Math.sin(a)*162);}
+     g.fillStyle='#b82820';g.font='bold 40px "DejaVu Sans", sans-serif';g.fillText('kg',256,348);g.fillStyle='#555';g.font='bold 22px "DejaVu Sans", sans-serif';g.fillText('ARCHI-PESO',256,394);},[1,1]);
+   const SC=new THREE.Group();R.add(SC);
+   const enam=STD({color:0xf1ebde,roughness:.22,metalness:.05}),rub=STD({color:0x3a3836,roughness:.95}),dark=STD({color:0x2a2a2c,roughness:.6});
+   slab(.335,.395,.05,.006,.004,dark,0,SC);                                                     // base (queda a la vista cuando la tapa se hunde)
+   const LID=new THREE.Group();SC.add(LID);
+   const hole=new THREE.Path();hole.absarc(0,DZ,DR+.004,0,Math.PI*2,true);
+   slab(.34,.40,.06,.026,.01,enam,.012,LID,[hole]);                                           // tapa esmaltada con el hueco de la esfera
+   const TOPY=.058;window.__TOPY=TOPY;
+   slab(.29,.2,.035,.004,.002,rub,TOPY-.006,LID).position.z=.065;                                            // alfombrilla (encima: y = TOPY + .002)
+   for(let i=0;i<8;i++)add(new THREE.BoxGeometry(.255,.004,.009),rub,0,TOPY+.002,-.02+i*.024,0,false,LID);
+   const dg=new THREE.CircleGeometry(DR,48);dg.rotateX(-Math.PI/2);add(dg,STD({map:dialT,roughness:.55}),0,TOPY-.022,DZ,0,false,LID);   // esfera hundida
+   add(new THREE.CylinderGeometry(DR+.004,DR+.004,.024,48,1,true),STD({color:0x9a9a9a,roughness:.4,metalness:.6,side:THREE.DoubleSide}),0,TOPY-.01,DZ,0,false,LID);
+   add(new THREE.TorusGeometry(DR+.006,.006,10,48).rotateX(Math.PI/2),cro,0,TOPY+.001,DZ,0,true,LID);                              // aro cromado
+   const nd=new THREE.Group();nd.position.set(0,TOPY-.019,DZ);LID.add(nd);
+   {const ns=new THREE.Shape();ns.moveTo(-.0025,.012);ns.lineTo(.0025,.012);ns.lineTo(.0006,-.056);ns.lineTo(-.0006,-.056);ns.closePath();const ng=new THREE.ExtrudeGeometry(ns,{depth:.0015,bevelEnabled:false});ng.rotateX(Math.PI/2);
+    add(ng,STD({color:0xd01c14,roughness:.4}),0,.002,0,0,false,nd);add(new THREE.CylinderGeometry(.006,.006,.004,14),STD({color:0x222222,metalness:.6,roughness:.3}),0,.002,0,0,false,nd);}
+   const NEEDLE=v=>-Math.PI*1.25-v/120*Math.PI*1.5;   // ángulo de la aguja para v kg (0 = el 0 de la esfera)
+   const crack=tex(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2.5;for(let i=0;i<11;i++){g.beginPath();g.moveTo(150,96);let x=150,y=96;const a=i/11*6.28;for(let k=0;k<6;k++){x+=Math.cos(a+(rnd()-.5)*.8)*24;y+=Math.sin(a+(rnd()-.5)*.8)*24;g.lineTo(x,y);}g.stroke();}
+     g.lineWidth=1.5;for(let r=20;r<70;r+=22){g.beginPath();g.arc(150,96,r,0,6.28);g.stroke();}},[1,1]);
+   const glM=STD({color:0xffffff,transparent:true,opacity:.12,roughness:.02,metalness:.1,depthWrite:false});
+   const dome=new THREE.SphereGeometry(DR+.003,40,10,0,Math.PI*2,0,Math.PI*.5);dome.scale(1,.22,1);add(dome,glM,0,TOPY-.002,DZ,0,false,LID);
+   const crM=STD({color:0xffffff,map:crack,transparent:true,opacity:0,roughness:.05,depthWrite:false});const cg=new THREE.CircleGeometry(DR,40);cg.rotateX(-Math.PI/2);add(cg,crM,0,TOPY+.013,DZ,0,false,LID);
+   // la pluma (curva, con barbas)
    const featT=tex(128,512,(g,w,h)=>{g.clearRect(0,0,w,h);const sh=(y)=>(w/2-8)*Math.pow(Math.sin(Math.PI*Math.min(1,(y-24)/(h-70))),.7);
      g.beginPath();g.moveTo(w/2,24);for(let y=24;y<h-46;y+=4)g.lineTo(w/2-sh(y)*1.0,y+8);for(let y=h-46;y>=24;y-=4)g.lineTo(w/2+sh(y)*.8,y+8);g.closePath();
      const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5d544d');gr.addColorStop(.35,'#8f857c');gr.addColorStop(1,'#d9d2c8');g.fillStyle=gr;g.fill();
      g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.2;for(let y=34;y<h-50;y+=5){const L=sh(y);g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2-L*.6,y+2,w/2-L,y+9);g.moveTo(w/2,y);g.quadraticCurveTo(w/2+L*.5,y+2,w/2+L*.8,y+9);g.stroke();}
      g.strokeStyle='rgba(40,30,25,.5)';g.lineWidth=1;for(let y=60;y<h-60;y+=37){g.beginPath();g.moveTo(w/2,y);g.lineTo(w/2-sh(y)*.9,y+12);g.stroke();}
-     g.fillStyle='rgba(240,236,228,.9)';for(let k=0;k<26;k++){const y=h-60+k*1.6,L=10+k*.6;g.fillRect(w/2-L,y,2*L*Math.random()*.4+L*.6,1);}
      g.strokeStyle='#f2ece2';g.lineWidth=5;g.beginPath();g.moveTo(w/2,h-4);g.lineTo(w/2,26);g.stroke();},[1,1]);
-   const fg=new THREE.PlaneGeometry(.075,.25,1,8);const fp=fg.attributes.position;for(let i=0;i<fp.count;i++)fp.setZ(i,.015*Math.sin(fp.getY(i)*12)+.01*Math.abs(fp.getX(i))*20);const FE=add(fg,STD({map:featT,transparent:true,alphaTest:.35,side:THREE.DoubleSide,roughness:1}),0,1,0,0,true,R);
-   // COCHE DE HOJALATA DE JUGUETE (v3, el usuario: «el coche de la báscula mejor»): carrocería redondeada de dos colores con aletas,
-   // estribos, parrilla cromada de barras, faros con aro, parachoques, ruedas de banda blanca con tapacubos, parabrisas con marco,
-   // matrícula, llave de cuerda en el costado, costuras de chapa y remaches. Escala de juguete (~0,3 m).
-   const car=new THREE.Group();R.add(car);
-   const red=STD({color:0xc4241c,roughness:.28,metalness:.55}),cream=STD({color:0xf2e8cc,roughness:.35,metalness:.35}),glC=STD({color:0xa8d8ec,roughness:.03,metalness:.4,transparent:true,opacity:.75,side:THREE.DoubleSide}),blk=STD({color:0x141414,roughness:.6});
-   const cr2=STD({color:0xe8ecf0,roughness:.12,metalness:1.0});
-   const prof=(pts,depth,bev,mat,z0)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++){const p=pts[k];if(p.length===4)sh.quadraticCurveTo(p[0],p[1],p[2],p[3]);else sh.lineTo(p[0],p[1]);}
-     const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:5,curveSegments:16});g.translate(0,0,z0-depth/2);return add(g,mat,0,0,0,0,true,car);};
-   // cuerpo bajo (rojo): morro largo redondeado, maletero en cola de pato
-   prof([[-.13,.035],[.12,.035],[.15,.04,.152,.06],[.15,.075],[.14,.088,.11,.09],[.04,.092],[-.06,.092],[-.12,.09],[-.15,.085,-.152,.065],[-.15,.045],[-.148,.035,-.13,.035]],.1,.012,red,0);
-   // cabina (crema) con techo curvo
-   prof([[-.085,.09],[.045,.09],[.03,.135,-.005,.142],[-.05,.142],[-.09,.138,-.1,.09]],.088,.01,cream,0);
-   // ventanillas (cristal) a los dos lados y lunas
-   for(const z of[-.0545,.0545]){prof([[.035,.096],[.024,.128,-.002,.133],[-.018,.133],[-.018,.096]],.002,.0,glC,z);prof([[-.026,.096],[-.026,.133],[-.05,.133],[-.078,.13,-.088,.096]],.002,0,glC,z);}
-   add(new THREE.PlaneGeometry(.08,.044).rotateY(Math.PI/2).rotateZ(-.62),glC,.03,.116,0,0,false,car);add(new THREE.PlaneGeometry(.075,.04).rotateY(Math.PI/2).rotateZ(.75),glC,-.088,.115,0,0,false,car);
-   // aletas sobre las ruedas (medio toro) y estribos
-   for(const [x,z] of[[-.088,-.062],[.088,-.062],[-.088,.062],[.088,.062]]){const fe=new THREE.TorusGeometry(.04,.011,8,20,Math.PI);add(fe,red,x,.045,z+(z>0?.006:-.006),0,true,car);}
-   for(const z of[-.068,.068])add(new THREE.BoxGeometry(.11,.006,.016),cr2,0,.038,z,0,false,car);
-   // parrilla cromada de barras, faros con aro, parachoques, matrícula, intermitentes
-   for(let k=0;k<7;k++)add(new THREE.BoxGeometry(.004,.03,.004),cr2,.157,.062,-.03+k*.01,0,false,car);add(new THREE.BoxGeometry(.006,.034,.07),blk,.153,.062,0,0,false,car);
-   for(const z of[-.045,.045]){add(new THREE.SphereGeometry(.013,14,10,0,Math.PI*2,0,Math.PI/2).rotateZ(-Math.PI/2),STD({color:0xfffbe0,emissive:0x8a7a30,emissiveIntensity:.6,roughness:.05}),.15,.075,z,0,false,car);
-     add(new THREE.TorusGeometry(.013,.003,6,16).rotateY(Math.PI/2),cr2,.151,.075,z,0,false,car);add(new THREE.SphereGeometry(.006,8,6),STD({color:0xd02010,emissive:0x500000}),-.153,.07,z*.9,0,false,car);}
-   for(const x of[-.163,.163]){add(new THREE.CylinderGeometry(.006,.006,.12,10).rotateX(Math.PI/2),cr2,x,.045,0,0,false,car);for(const z of[-.06,.06])add(new THREE.SphereGeometry(.007,8,6),cr2,x,.045,z,0,false,car);}
-   const plT=tex(128,48,(g,w,h)=>{g.fillStyle='#f4f0e0';g.fillRect(0,0,w,h);g.strokeStyle='#222';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#222';g.font='bold 30px "DejaVu Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('B-85',w/2,h/2+1);},[1,1]);
-   add(new THREE.PlaneGeometry(.04,.015).rotateY(-Math.PI/2),STD({map:plT,roughness:.5}),-.158,.058,0,0,false,car);
-   // ruedas: neumático negro, banda blanca, tapacubos cromado
-   for(const [x,z] of[[-.088,-.06],[.088,-.06],[-.088,.06],[.088,.06]]){add(new THREE.TorusGeometry(.024,.011,10,22),blk,x,.035,z,0,true,car);add(new THREE.CylinderGeometry(.022,.022,.016,20).rotateX(Math.PI/2),STD({color:0xf4f2ea,roughness:.5}),x,.035,z,0,false,car);
-     add(new THREE.SphereGeometry(.013,12,8).scale(1,1,.5),cr2,x,.035,z+(z>0?.008:-.008),0,false,car);}
-   // llave de cuerda, costuras de chapa y remaches
-   rod([-.04,.07,-.06],[-.04,.07,-.085],.004,cr2,car);add(new THREE.TorusGeometry(.012,.003,6,14,Math.PI*1.6).rotateY(Math.PI/2),cr2,-.04,.07,-.088,0,false,car);
-   for(let k=0;k<6;k++)for(const z of[-.0615,.0615])add(new THREE.SphereGeometry(.0025,6,4),cr2,-.12+k*.048,.084,z,0,false,car);
-   car.scale.setScalar(1.08);
-   const CARH=[.22,.92,-.5];window.__CARH=CARH;   // dónde lo sujeta el sargento antes de soltarlo
-   const cro2=cro;
+   const fg=new THREE.PlaneGeometry(.075,.25,1,8);const fp=fg.attributes.position;for(let i=0;i<fp.count;i++)fp.setZ(i,.012*Math.sin(fp.getY(i)*12));const FE=add(fg,STD({map:featT,transparent:true,alphaTest:.35,side:THREE.DoubleSide,roughness:1}),0,1,0,0,true,R);
+   // MINI TANQUE DE HOJALATA DE CUERDA (v4, el usuario: «cambia el coche de la báscula por un mini tanque»): casco con franja de chapa
+   // pintada, cadenas de eslabones que GIRAN (va dando cuerda en la mano y sigue andando en la báscula), ruedas, torreta con «85»,
+   // cañón que cabecea, llave de cuerda que gira, remaches. Mide ~0,25 m: cabe entero en la alfombrilla.
+   const MT=new THREE.Group();R.add(MT);const MB=new THREE.Group();MT.add(MB);
+   const ol=STD({color:0x434d28,roughness:.42,metalness:.45}),ol2=STD({color:0x353d20,roughness:.5,metalness:.4}),cr3=STD({color:0xe0dcc8,roughness:.35,metalness:.4}),stl=STD({color:0x6a6a66,roughness:.45,metalness:.8}),blk2=STD({color:0x1c1c1a,roughness:.7});
+   const ext=(pts,depth,bev,mat,par)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++)sh.lineTo(pts[k][0],pts[k][1]);const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3});g.translate(0,0,-depth/2);return add(g,mat,0,0,0,0,true,par);};
+   ext([[-.112,.034],[.098,.034],[.124,.054],[.112,.074],[-.098,.074],[-.118,.062]],.092,.005,ol,MB);                               // casco
+   for(const z of[-.0515,.0515])add(new THREE.BoxGeometry(.2,.01,.002),cr3,-.005,.058,z,0,false,MB);                                  // franja crema de chapa
+   for(const s of[-1,1])add(new THREE.BoxGeometry(.252,.004,.04),ol2,0,.072,s*.066,0,true,MB);                                       // guardabarros
+   for(let k=0;k<4;k++)add(new THREE.BoxGeometry(.008,.003,.06),blk2,-.09+k*.014,.0765,0,0,false,MB);                               // rejilla del motor
+   for(let k=0;k<7;k++)for(const z of[-.047,.047])add(new THREE.SphereGeometry(.0022,6,4),stl,-.09+k*.03,.07,z,0,false,MB);           // remaches
+   // cadenas: eslabones en un óvalo; MT.userData.trk mueve los eslabones
+   const TRK=[];{const L=.2,r=.031,yc=.031,per=2*L+2*Math.PI*r,N=40,lk=new THREE.BoxGeometry(per/N*.82,.006,.03);
+    for(const z of[-.066,.066]){const im=new THREE.InstancedMesh(lk,blk2,N);im.castShadow=true;MB.add(im);TRK.push({im,z});}
+    const at=s=>{s=((s%per)+per)%per;if(s<L)return[-L/2+s,yc-r,0];s-=L;if(s<Math.PI*r){const a=-Math.PI/2+s/r;return[L/2+Math.cos(a)*r,yc+Math.sin(a)*r,a+Math.PI/2];}s-=Math.PI*r;if(s<L)return[L/2-s,yc+r,Math.PI];s-=L;const a=Math.PI/2+s/r;return[-L/2+Math.cos(a)*r,yc+Math.sin(a)*r,a+Math.PI/2];};
+    const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),one=new THREE.Vector3(1,1,1);
+    MT.userData.trk=d=>{for(const T of TRK){for(let i=0;i<N;i++){const p=at(i*per/N+d);e.set(0,0,p[2]);q.setFromEuler(e);v.set(p[0],p[1],T.z);m4.compose(v,q,one);T.im.setMatrixAt(i,m4);}T.im.instanceMatrix.needsUpdate=true;}};MT.userData.trk(0);
+    const WH=[];for(const z of[-.066,.066]){for(const x of[-.075,-.025,.025,.075]){const w=add(new THREE.CylinderGeometry(.021,.021,.026,18).rotateX(Math.PI/2),stl,x,yc-.004,z,0,true,MB);WH.push([w,.021]);add(new THREE.CylinderGeometry(.008,.008,.028,10).rotateX(Math.PI/2),cr3,x,yc-.004,z,0,false,MB);}
+     for(const x of[-L/2,L/2]){const w=add(new THREE.CylinderGeometry(.026,.026,.024,12).rotateX(Math.PI/2),ol2,x,yc,z,0,true,MB);WH.push([w,.026]);}}
+    MT.userData.wh=d=>WH.forEach(([w,r])=>w.rotation.z=-d/r);}
+   // torreta (gira un poco), con escotilla, «85» y cañón que cabecea
+   const TU=new THREE.Group();TU.position.set(-.008,.076,0);MB.add(TU);
+   add(new THREE.CylinderGeometry(.047,.055,.038,28),ol,0,.019,0,0,true,TU);add(new THREE.CylinderGeometry(.056,.056,.005,28),ol2,0,.002,0,0,false,TU);
+   add(new THREE.CylinderGeometry(.019,.019,.007,16),ol2,-.012,.041,0,0,true,TU);add(new THREE.SphereGeometry(.005,8,6),stl,-.012,.046,0,0,false,TU);
+   const n85=tex(128,64,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#f4ecd4';g.font='bold 50px "DejaVu Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('85',w/2,h/2+2);},[1,1]);
+   for(const s of[-1,1]){const pl=add(new THREE.PlaneGeometry(.036,.018),STD({map:n85,transparent:true,roughness:.4}),-.005,.02,s*.0515,0,false,TU);pl.rotation.y=s>0?0:Math.PI;}
+   const GN=new THREE.Group();GN.position.set(.045,.022,0);TU.add(GN);add(new THREE.BoxGeometry(.016,.022,.034),ol2,.002,0,0,0,true,GN);
+   add(new THREE.CylinderGeometry(.0075,.0075,.12,14).rotateZ(-Math.PI/2),ol,.07,0,0,0,true,GN);add(new THREE.CylinderGeometry(.011,.011,.016,14).rotateZ(-Math.PI/2),ol2,.132,0,0,0,true,GN);add(new THREE.CircleGeometry(.005,10).rotateY(Math.PI/2),blk2,.1405,0,0,0,false,GN);
+   // llave de cuerda (detrás) que gira
+   const KEY=new THREE.Group();KEY.position.set(-.122,.054,0);MB.add(KEY);add(new THREE.CylinderGeometry(.003,.003,.02,8).rotateZ(Math.PI/2),stl,-.01,0,0,0,false,KEY);
+   for(const s of[-1,1])add(new THREE.SphereGeometry(.013,14,10).scale(.25,1,.75),cr3,-.022,s*.011,0,0,true,KEY);
+   const MTH=[.22,.92,-.5];window.__CARH=MTH;   // dónde lo sujeta el sargento antes de soltarlo
    const FX0=[.1,1.08,-.88];window.__FX0=FX0;
-   // muelle que salta de la báscula al caer el coche
-   const spC=new THREE.CatmullRomCurve3([...Array(60).keys()].map(i=>new THREE.Vector3(Math.cos(i*.7)*.03,i*.0035,Math.sin(i*.7)*.03)));const SPR=add(new THREE.TubeGeometry(spC,200,.004,6),cro,0,0,0,0,true,R);SPR.visible=false;
-   UPD.push(t=>{const u=t-BT0;{const cu=u-3.6;SPR.visible=cu>0&&u<20;if(cu>0){const b=Math.max(0,1.2*cu-2.6*cu*cu)*0+ (cu<.5?Math.sin(cu/.5*Math.PI)*.35:0);SPR.position.set(.17+cu*.25,.04+b,-.2+cu*.1);SPR.rotation.set(cu*6,0,.5+cu*9*Math.exp(-cu));SPR.scale.y=1+.4*Math.sin(cu*30)*Math.exp(-cu*3);}
-     const dk=window.__DUCK;if(dk){const a=cu;dk.position.y=.6+(a>0&&a<.6?Math.sin(a/.6*Math.PI)*.35:0);dk.rotation.z=a>0&&a<.6?a*10:0;}}
-     // pluma: baja balanceándose y se posa en la báscula (la aguja ni se mueve)
-     const fu=Math.min(1,Math.max(0,(u-.3)/2.3));FE.position.set(FX0[0]*(1-fu)+.1*Math.sin(fu*9)*(1-fu),.12+(FX0[1]-.12)*(1-fu),FX0[2]*(1-fu)+.02*fu+.04*Math.cos(fu*7)*(1-fu));FE.rotation.set(-Math.PI/2*fu*.9,.4+fu*2,(1-fu)*.6*Math.sin(fu*9));
+   const MTP=[-.01,TOPY+.006,.06];   // dónde se posa en la alfombrilla (el ancho de las cadenas cabe entero)
+   const lerp=(a,b,u)=>a+(b-a)*u,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+   UPD.push(t=>{const u=t-BT0,cu=u-3.6,hit=cu>0;
+     // impacto: la tapa se hunde y rebota, la aguja salta al tope y vibra, el cristal se raja, el patito salta
+     const sink=hit?.009*(1-Math.exp(-cu*30))*(1+.35*Math.exp(-cu*5)*Math.sin(cu*38))+.000:0;LID.position.y=-Math.min(.0115,sink);
+     const fe=!hit&&u>2.55?.35*Math.sin((u-2.55)*14)*Math.exp(-(u-2.55)*4):0;   // con la pluma: un temblor de nada (ni se mueve)
+     const kg=hit?Math.min(118,140*(1-Math.exp(-cu*9)))+2.5*Math.sin(cu*42)*Math.exp(-cu*2.5):Math.max(0,fe);nd.rotation.y=NEEDLE(kg);
+     crM.opacity=hit?clamp((cu-.05)*10,0,1):0;
+     const dk=window.__DUCK;if(dk){dk.position.y=.6+(cu>0&&cu<.6?Math.sin(cu/.6*Math.PI)*.35:0);dk.rotation.z=cu>0&&cu<.6?cu*10:0;}
+     // pluma: baja balanceándose y se posa en la alfombrilla; con el golpe del tanque sale volando y vuelve a caer al suelo
+     const P1=[.03,TOPY+.012,.135],R1=[-Math.PI/2,0,1.2];
+     if(!hit){const fu=clamp((u-.3)/2.3,0,1),e=1-Math.pow(1-fu,1.6);FE.position.set(lerp(FX0[0],P1[0],e)+.09*Math.sin(fu*9)*(1-fu),lerp(FX0[1],P1[1],e),lerp(FX0[2],P1[2],e)+.04*Math.cos(fu*7)*(1-fu));
+       FE.rotation.set(lerp(0,R1[0],e),lerp(.4,R1[1],e)+(1-fu)*.6*Math.sin(fu*8),lerp(.5,R1[2],e)+(1-fu)*.5*Math.sin(fu*9));}
+     else{const a=cu,up=Math.max(0,1.6*a-1.1*a*a),dr=1-Math.exp(-a*1.2);FE.position.set(P1[0]+.45*dr+.05*Math.sin(a*6),P1[1]+up,P1[2]+.25*dr);
+       const flo=up<=0&&a>1?1:0;FE.position.y=Math.max(.004,FE.position.y);FE.rotation.set(R1[0]+(1-flo)*.8*Math.sin(a*5),a*2.5*(1-flo),R1[2]+(1-flo)*.6*Math.sin(a*7));}
      FE.visible=u>-50&&u<20;
-     // coche: cae en u=3.6 → bota; la aguja salta al tope y vibra, el cristal se raja
-     const cu=u-3.6;car.visible=u>2.0&&u<20;if(cu<-.6){car.position.set(CARH[0],CARH[1]+.006*Math.sin(u*9),CARH[2]);}else if(cu<0){const q=(cu+.6)/.6;car.position.set(CARH[0]+(.02-CARH[0])*q,CARH[1]+(.065-CARH[1])*q*q,CARH[2]+(.07-CARH[2])*q);}else car.position.set(.02,.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(cu<0&&cu>-.6?(cu+.6)*1.2:0,.5,cu<-.6?.15:(cu<0?-.5*(cu+.6)+.15*(1+cu/.6):0));
-     const hit=cu>0?1:0;nd.rotation.y=Math.PI/4-(hit?Math.PI*1.45*Math.min(1,cu*6)+.06*Math.sin(cu*40)*Math.exp(-cu*3):0);
-     glM.opacity=hit?Math.min(1,cu*8):0;SC.position.y=hit?-.01*Math.exp(-cu*6)*Math.abs(Math.sin(cu*30)):0;});}
+     // mini tanque: en la mano con las cadenas girando (le han dado cuerda) → cae dando media vuelta → bota y sigue andando un poco
+     MT.visible=u>2.0&&u<20;const run=u-2.0,d=run*.09;MT.userData.trk(d);MT.userData.wh(d);KEY.rotation.x=-run*7;
+     GN.rotation.z=.04*Math.sin(run*11)+(hit?.12*Math.exp(-cu*5)*Math.sin(cu*22):0);TU.rotation.y=.15*Math.sin(run*1.3);
+     MB.position.y=.0012*Math.abs(Math.sin(run*31));MB.rotation.z=.01*Math.sin(run*23);
+     if(cu<-.6){MT.position.set(MTH[0],MTH[1]+.004*Math.sin(u*9),MTH[2]);MT.rotation.set(.12,.5,.1);}
+     else if(cu<0){const q=(cu+.6)/.6;MT.position.set(lerp(MTH[0],MTP[0],q),lerp(MTH[1],MTP[1],q*q),lerp(MTH[2],MTP[2],q));MT.rotation.set(.12*(1-q)+.5*Math.sin(q*Math.PI),.5-.15*q,.1*(1-q)-.35*Math.sin(q*Math.PI));}
+     else{const b=.022*Math.abs(Math.sin(cu*16))*Math.exp(-cu*6),cr=Math.min(.035,cu*.012);MT.position.set(MTP[0]+cr,MTP[1]+b-Math.min(.0115,sink),MTP[2]+cr*.3);MT.rotation.set(.06*Math.exp(-cu*5)*Math.sin(cu*20),.35,.04*Math.exp(-cu*4)*Math.sin(cu*17));}
+     });}
   return {update:t=>UPD.forEach(f=>f(t)),G};}

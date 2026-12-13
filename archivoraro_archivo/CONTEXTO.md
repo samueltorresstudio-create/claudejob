@@ -464,3 +464,18 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - COMPROBADOR: único ERROR «sin sonido» (es la versión sin voz que pidió); los avisos de subtítulos son porque pidió SIN subtítulos.
 - Puntos flojos que he visto (para preguntar): 7 s del baño sin personajes, 1–2 s vacíos a los 39–40 s, vuelos largos campamento → línea enemiga (en el 83 se quejó de los vuelos largos).
 - Falta: que el usuario lo vea; luego voz (MP3 → DURS) y subtítulos blancos.
+
+### 85 · v3 y v4 (13-12-2026)
+- v3 (fluidez): suavizado de poses (media de 8 muestras), anticipación antes de cada salto, arena en los pasos, pala, tapa que rebota, coche de hojalata. Previa a 15 fps enviada (`video/85_bailarin_v3_PREVIA_15fps.mp4`).
+- El usuario tras la v3: «cambia el coche de la báscula por un mini tanque; arregla la báscula que está bugueada; el tanque grande hazlo mejor, más animado, mira los vídeos; animaciones fluidas y ultrarrealistas».
+- v4 hecho:
+  - Báscula nueva en `desierto85.js`: base y tapa que se hunde, alfombrilla, esfera hundida con cristal abombado, la aguja parte del 0 y los números no se pisan. Nada la atraviesa.
+  - La pluma se posa en la alfombrilla y sale volando con el golpe.
+  - Mini tanque de hojalata de cuerda (cadenas que giran, llave que gira, «85» en la torreta) en lugar del coche.
+  - Tanque grande animado (como la ref. @segmentzero):
+    - el cañón es pieza aparte (`canon` en `blender/tanque85.py`) y la torreta gira (grupo `turpivot`, sección K de `hacer_scene85.py`);
+    - faros encendidos; el tanque se mece con la risa, los golpes y los botes del comandante;
+    - humo negro al acelerar, morro que se levanta, baches, arena de las cadenas;
+    - en el BUM la torreta salta y el cañón cae (`tank_anim` en `video85.py`).
+  - Revisión automática de tirones (segundas diferencias de air/lean/rot/up/foot): arreglados el giro fantasma -360→0 del comandante, su caída de 0,9 m y el paso teletransportado del sargento.
+- Pendiente: render 30 fps de la v4, comprobador, entrega de los 3 archivos y esperar la opinión del usuario. Después: voz MP3 y subtítulos blancos.
