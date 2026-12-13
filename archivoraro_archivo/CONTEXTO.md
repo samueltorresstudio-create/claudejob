@@ -455,3 +455,12 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - «La ropa tiene mucho estilo en ese vídeo, se nota que tiene realismo dentro del mundo» → `chars85_2d.js`: `_vol` (volumen con luz arriba-izquierda, borde y bajo oscuros, trama de tela, sombra bajo el cuello), `_pliegues`, costuras punteadas, `_equipo` (CAST.equip: hombreras, parche de unidad, correaje cruzado, tirantes de lona, cartucheras, cantimplora, funda de pistola, medalla); gorros con degradado y brillo (`_hg`); quitado el logotipo del 82 del casco del centinela. `comp85.html` pasa `window.__EQUIP`.
 - Guion v2 con los nombres del reparto nuevo (`textos/guion_85_mina_bailarin.txt`).
 - Entregado: `boc/hoja_bocetos_v9_ropa_mov.jpg` (+ `boc/v9/*.jpg`, `boc/reparto_ropa_v9.png`). **Esperando OK del usuario** → luego escena de la báscula (corte 1) y clip de prueba 8–10 s con subtítulos (preguntar PC o nube).
+
+### 13-12-2026 (madrugada) · 85 VÍDEO MONTADO SIN VOZ NI SUBTÍTULOS (v1)
+- Petición: «Más detalles en los escenarios, y tanques mucho mejor. Monta el vídeo sin subtítulos por ahora».
+- Tanque nuevo en Blender (`blender/tanque85.py` → `tanque85.glb`; `preparar_85.sh` instala bpy si falta). Más detalle en `desierto85.js` (motos, banderines, manga de viento, piedras pintadas, letrina, cañón con red, camellos, blindado quemado, antiaéreo enemigo, mojones en el campo de minas…). Decorado aparte del BAÑO (corte 1) con báscula, pluma y coche de juguete rojo.
+- Línea de tiempo: `three/video85.py` (16 frases, 69,1 s, BUM en 56,6 s, cortes = entrar y salir del baño). `fit()` encuadra solo a los personajes indicados para que nadie quede cortado. Render: `three/render85.js` (como render83, 30 fps, 4 navegadores; algún navegador se queda sin memoria y se relanza solo). Revisión rápida de bordes: `three/encuadre_v85.py`.
+- Entregado: `video/85_bailarin_SIN_VOZ_VER.mp4` y `_SUBIR.mp4` (en GitHub); el completo (114 MB) no cabe en GitHub: se rehace con `node render85.js full 4` + `montar`.
+- COMPROBADOR: único ERROR «sin sonido» (es la versión sin voz que pidió); los avisos de subtítulos son porque pidió SIN subtítulos.
+- Puntos flojos que he visto (para preguntar): 7 s del baño sin personajes, 1–2 s vacíos a los 39–40 s, vuelos largos campamento → línea enemiga (en el 83 se quejó de los vuelos largos).
+- Falta: que el usuario lo vea; luego voz (MP3 → DURS) y subtítulos blancos.
