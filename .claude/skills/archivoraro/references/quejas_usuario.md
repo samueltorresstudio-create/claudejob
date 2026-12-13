@@ -205,3 +205,4 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
 - [ ] **COMPROBADOR TAMBIÉN EN BOCETOS** («usa el comprobador»).
   - Montar los bocetos en un mp4 (1,5 s por plano) y pasar `comprobador.py`. En bocetos solo se aceptan los avisos de sonido, imagen quieta, cortes y subtítulos.
   - Después mirar a mano el suelo y el cielo de cada plano.
+- (13-12-2026, vídeo 85) «La barba arréglala y hazla una sola pieza con la cabeza, está mal puesta»: una barba debe ser UNA forma cuyo borde exterior sea el propio contorno de la cabeza (mismo círculo, tapando su trazo) + barbilla; nunca una pieza recortada dentro de la cabeza con su propio borde aparte.
