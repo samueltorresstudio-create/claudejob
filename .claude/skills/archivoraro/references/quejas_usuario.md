@@ -137,3 +137,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - En la referencia (ref_guerra_x2, hojas 03–04) CADA 0,5–1 s pasa algo nuevo: chispas de la radial, ráfaga con chispas, el tanque acelera y da un tirón, sube encima del obstáculo y se inclina, cara roja de rabia, el grupo vitorea con los brazos arriba, alguien cruza delante de la cámara, humo, polvo.
 - Regla: antes de animar, hacer una LISTA DE MOMENTOS por frase (2–4 sucesos distintos por frase: efecto + gesto + reacción del grupo + algo del decorado). Nada se repite igual dos veces (ni el mismo salto, ni el mismo gesto de risa).
 - Efectos que hay que tener a mano: polvo al caer, vapor de rabia, gorras que salen volando, gente que se cae de la risa, hollín tras una explosión, piezas que salen rodando, humo de motor, destellos.
+
+## 13-12-2026 · 85 v2 escenas: «Movimientos muchísimo más fluidos, más realistas, el coche de la báscula mejor, que los personajes estén realmente dentro del mundo e interactúen con todo, constantemente una acción o movimiento nuevo. Nada aburrido.»
+- FLUIDEZ: nunca cambiar de pose de golpe. Toda la animación pasa por un suavizado temporal (media ponderada de los últimos ~0,25 s; piernas y saltos ~0,1 s) y las caras cambian con transición (faceFrom/faceU). Anticipación antes de cada salto/gesto y asentamiento después.
+- DENTRO DEL MUNDO: los personajes tocan cosas (escotilla, alambre, objetos que sujetan y sueltan), levantan arena al andar, sus golpes mueven el decorado (tapa de la escotilla, tanque que se mece), los extras trabajan con efectos (paladas de arena).
+- Objetos de primer plano (el coche de juguete) con detalle de juguete real, no cajas.
