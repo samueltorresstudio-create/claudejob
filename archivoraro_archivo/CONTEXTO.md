@@ -515,3 +515,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - la frase 15 tiene la cámara más cerca del sargento.
 - Archivos: video/85_bailarin_v6_SIN_VOZ{_VER,_SUBIR}.mp4 cuando termine el render.
 - (86) El usuario pasó una lista de 30 inventos bélicos reales contraintuitivos para elegir. Valoración en `textos/ideas_2026-12-13_guerras_lista30_video86.txt`: valen blindaje reactivo (el mejor), cañón sin retroceso, buceo sin burbujas, señuelo de tuberías contra torpedo acústico y tanque con falda de lona; el resto, modernos/invisibles, ya hechos u obvios. Esperando elección.
+- (86) Corrección: el blindaje reactivo y el pastelero NO se entienden (el usuario: «no entiendo la del blindaje», «¿qué chorro?»). Regla nueva: una idea que necesita explicar cómo funciona un arma por dentro no vale. De la lista de 30 la mejor es el buceo sin burbujas. Sigue recomendado el dormilón (tanda 24).

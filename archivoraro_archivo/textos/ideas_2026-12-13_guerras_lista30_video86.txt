@@ -33,3 +33,8 @@ SÍ VALEN (orden):
    Verás: un táper de cristal pesado flota si está vacío: lo que flota no es el peso, es el aire que mete dentro.
    Remate: el enemigo de la playa no ve tanques en los barcos… y de las olas salen tanques. Riesgo: el Día D es conocido.
 Elegida por Claude: 1 (blindaje reactivo). Esperando al usuario.
+
+CORRECCIÓN (13-12, tras «no entiendo la del blindaje» y «¿qué chorro?»): el blindaje reactivo y la carga hueca (pastelero, tanda 24)
+NO valen: hay que explicar el chorro de la carga hueca y no se ve. Lección: ordenar primero por «se entiende en una línea sin saber
+nada de armas», y después por lo loco del gancho. Nuevo orden de la lista: 1 buceo sin burbujas, 2 cañón sin retroceso,
+3 señuelo de tuberías, 4 tanque con falda de lona. La lista en general vale poco: casi todo es tecnología moderna sin objeto en la mano.
