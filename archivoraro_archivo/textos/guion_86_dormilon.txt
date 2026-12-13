@@ -1,9 +1,9 @@
-86 · EL DORMILÓN — guion v1 (13-12-2026). Idea: tanda 24, nº 1 (fusiles fijos de la 1.ª GM + mirilla). Plantilla: 82.
+86 · EL DORMILÓN — guion v1b («caballete» → «poste», el usuario: no se entiende) (13-12-2026). Idea: tanda 24, nº 1 (fusiles fijos de la 1.ª GM + mirilla). Plantilla: 82.
 Voz: ElevenLabs «Stickmans», estabilidad «Natural». ≈199 palabras ≈ 67 s a 2,97 palabras/s. «Verás:» al 66 %.
 Pedido del usuario: «muy interactiva y fluida, con muchas animaciones y efectos especiales, que no sea aburrida».
 
 PARA ELEVENLABS:
-Este francotirador ata su fusil a un caballete… y se echa a dormir, con un enemigo cazándolos.
+Este francotirador ata su fusil a un poste… y se echa a dormir, con un enemigo cazándolos.
 [angry] Su sargento le da una patada en la bota: «¡Nos están matando uno a uno… y tú echándote la siesta!»
 Pero él ni abre los ojos. Solo dice: «Cuando se apague la estrella, despiértame.»
 Y se pone más raro. Pasa la tarde moviendo el fusil un milímetro, y otro, mirando un solo punto de la colina.
