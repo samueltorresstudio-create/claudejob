@@ -324,6 +324,13 @@ const CHARS={};window.CHARS=CHARS;let MB=null,HATCH=null;window.MINES85=MINES;
 let TUR=null,GUN=null,GUN0=null;
 function setupTur(root){const T0=INFO.turret||[.1,0,0];TUR=new THREE.Group();TUR.name='turpivot';TUR.position.set(T0[0],0,0);root.add(TUR);const mv=[];root.children.forEach(o=>{if(/^(torreta|torreta_det|canon)$/.test(o.name))mv.push(o);});if(HATCH)mv.push(HATCH);for(const o of mv){o.position.x-=T0[0];TUR.add(o);if(o.name==='canon'){GUN=o;GUN0=o.position.clone();}}}
 function sandSpray(t,k){const r2=30,l2=.75,m0=Math.floor(t*r2);for(let j=0;j<r2*l2;j++){const id=m0-j,ts=id/r2,a=t-ts;if(a<0)continue;const h=hash(id*2.3),h2=hash(id*5.9),s=id%2?1:-1;const x0=xAt(ts)-2.55*(SC.dir||1),z0=s*(1.18+(h-.5)*.3);const vy=1.4+h2*1.5,vx=.7+h*1.3;const g0=hgt(x0,z0),y=g0+.25+vy*a-4.9*a*a;if(y<g0)continue;P(TX.puff,x0-vx*a*(SC.dir||1),y,z0+s*a*.45,.06+h*.07+a*.16,h2<.5?'#b8925e':'#dcc092',.95*k*(1-a/l2),false,h*6);}}
+function xTanks(t,s){const L=window.__XT;if(!s.xt){if(L)L.forEach(o=>{o.n.visible=o.b.visible=false;});return;}
+ if(!L){window.__XT=[];for(let j=0;j<4;j++){const n=TANK.clone(true);const b=TANK.clone(true);b.traverse(o=>{if(o.isMesh&&o.material!==MAT.goma)o.material=MAT.quemado;});scene.add(n);scene.add(b);window.__XT.push({n,b});}}
+ window.__XT.forEach((o,j)=>{const q=s.xt[j];if(!q){o.n.visible=o.b.visible=false;return;}const [x,z,ry,dy,tilt,burn,turY,roll,wd]=q;const g=burn?o.b:o.n;o.n.visible=!burn;o.b.visible=!!burn;
+  const sl=Math.atan2(hgt(x+2.2,z)-hgt(x-2.2,z),4.4);g.position.set(x,hgt(x,z)-.005+dy,z);g.rotation.set(roll,ry,tilt-sl);
+  g.traverse(c=>{if(c.name==='turpivot'){c.position.y=turY;c.rotation.x=turY*.5;c.rotation.y=.2*j-.3+turY*.9;}else if(/^(rueda|rodillo|motriz|tensora)/.test(c.name))c.rotation.z=-wd/.3;else if(c.name==='canon')c.rotation.z=burn?-.14:.03*Math.sin(t*3+j);});
+  if(burn){const top=new THREE.Vector3(-.4,2.6,0);g.updateMatrixWorld(true);g.localToWorld(top);for(let k=0;k<18;k++){const a=((t*.45+k/18+j*.37)%1);P(TX.puff,top.x+a*1.6+Math.sin(k*3+a*5)*.3,top.y+a*5.5,top.z+a*.8,.5+a*2.4,k%3?'#2a2622':'#45403a',(1-a)*.7,false,k+j);}
+   for(let k=0;k<4;k++){const f=hash(k*7+j+Math.floor(t*12));P(TX.fire,top.x+(f-.5)*.6,top.y-.3+f*.4,top.z+(hash(k+j*3)-.5)*.6,.5+f*.5,'#ffffff',.7,true,f*6);}}});}
 function addHatch(root){const g=new THREE.Group();const CU=INFO.cupola;g.position.set(CU[0]+.3,CU[1]+.01,CU[2]);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.04,24),MAT.oliva2);lid.position.set(-.3,0,0);lid.castShadow=true;g.add(lid);
  const hd=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.18),MAT.negro);hd.position.set(-.3,.04,0);g.add(hd);root.add(g);HATCH=g;
  const hole=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,24),MAT.negro);hole.visible=false;
@@ -352,6 +359,7 @@ window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(H
  if(TUR){TUR.rotation.y=SC.tur||0;TUR.position.y=SC.turY||0;TUR.rotation.x=(SC.turY||0)*.3;TUR.rotation.z=-(SC.turY||0)*.15;}if(GUN){GUN.rotation.z=SC.gun||0;GUN.position.x=GUN0.x-(SC.rec||0);}
  {const fk=SC.faro??1;if(fk>0){TANK.updateMatrixWorld(true);for(const z of[-1.08,1.08]){const p=new THREE.Vector3(2.53,1.38,z);TANK.localToWorld(p);P(TX.flash,p.x,p.y,p.z,.34*fk,'#ffe9a8',.8*fk,true,z);P(TX.flash,p.x,p.y,p.z,.15*fk,'#ffffff',fk,true,-z);}}}
  if(SC.sand>0)sandSpray(t,SC.sand);
+ xTanks(t,s);if(window.__SILLAS)window.__SILLAS.visible=!!s.sillas;if(window.__LET)window.__LET(s.letrero||0);
 
  setLane(spin>.3?rx+.3:LANE0);
  // hierba aplastada en el pasillo

@@ -318,6 +318,37 @@ export function buildDesert(C){
    [[0,-6],[7,-7],[11,-15],[18,-6.5],[-4,-8]].forEach(([x,z],k)=>{const y=hgt(x,z);rod([x,y,z],[x+.05,y+1.1,z],.025,M.madera);flag(G,x+.05,y+1.0,z,.35,.22,STD({color:k%2?0xe8e0cc:0xc84a3a,roughness:1}),k,.06);});
    add(new THREE.TorusGeometry(.4,.14,8,16),M.goma,6.2,hgt(6.2,-14)+.12,-14,0,true).rotation.x=1.35;add(new THREE.CylinderGeometry(.2,.2,.6,12),M.oxido,14.5,hgt(14.5,-7.5)+.12,-7.5,0,true).rotation.z=1.4;
    for(let i=0;i<5;i++){const x=1+i*3.6,z=-19.5-hash(i)*2;add(new THREE.BoxGeometry(.5,.08,.12),M.madera,x,hgt(x,z)+.04,z,hash(i+3)*3,true);}}
+  // =================== LETRERO «EL BAILARÍN» (v5): el gordito lo pinta con brocha en la frase 4 (s.letrero de 0 a 1 descubre las letras) ===================
+  {const x=-11.9,z=3.0,y=hgt(x,z);const LG=new THREE.Group();LG.position.set(x,y,z);LG.rotation.y=Math.PI/2-.3;G.add(LG);const W=1.3,H=.48,YB=2.6;
+   for(const px of[-.62,.62])add(new THREE.BoxGeometry(.07,2.9,.07),M.madera,px,1.45,-.03,0,true,LG);
+   add(new THREE.BoxGeometry(W+.08,H+.08,.04),M.oscuro,0,YB,-.01,0,true,LG);add(new THREE.BoxGeometry(W,H,.03),M.madera,0,YB,.005,0,true,LG);
+   const lt=tex(1024,384,(g,w,h)=>{g.clearRect(0,0,w,h);g.font='bold 150px "DejaVu Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+     g.strokeStyle='rgba(40,20,10,.55)';g.lineWidth=14;g.strokeText('EL BAILARÍN',w/2,h/2+6);g.fillStyle='#f4ead0';g.fillText('EL BAILARÍN',w/2,h/2);
+     g.fillStyle='#f4ead0';for(const dx of[-330,-120,60,260,380]){g.fillRect(w/2+dx,h/2+60,9,30+Math.abs(dx)%40);}
+     g.strokeStyle='#c8302a';g.lineWidth=12;g.beginPath();g.moveTo(90,h-60);g.quadraticCurveTo(w/2,h-20,w-90,h-60);g.stroke();},[1,1]);
+   add(new THREE.PlaneGeometry(W*.96,H*.9),STD({map:lt,transparent:true,roughness:.8}),0,YB,.022,0,false,LG);
+   const cv=add(new THREE.PlaneGeometry(W*.98,H*.94),M.madera,0,YB,.024,0,false,LG);
+   window.__LET=u=>{u=Math.max(0,Math.min(1,u));cv.visible=u<.999;cv.scale.x=Math.max(.001,1-u);cv.position.x=W*.98*u/2;};window.__LET(0);}
+  // =================== SILLAS DE LOS TRANQUILOS (v5, frase 17): cajas de munición con letras, mesita con tetera y tazas, sombrilla a rayas ===================
+  {const SI=new THREE.Group();SI.visible=false;G.add(SI);window.__SILLAS=SI;
+   const stT=tex(256,128,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(30,26,20,.85)';g.font='bold 40px "DejaVu Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('MUNICIÓN',w/2,h/2-14);g.font='bold 26px "DejaVu Sans", sans-serif';g.fillText('7,5 cm',w/2,h/2+26);},[1,1]);
+   const stM=STD({map:stT,transparent:true,roughness:.9});
+   const crate=(x,z,ry,h=.32)=>{const y=hgt(x,z);const c=new THREE.Group();c.position.set(x,y,z);c.rotation.y=ry;SI.add(c);
+     add(new THREE.BoxGeometry(.46,h,.66),M.madera,0,h/2,0,0,true,c);for(const yy of[.04,h-.04])add(new THREE.BoxGeometry(.48,.04,.68),M.oscuro,0,yy,0,0,false,c);
+     for(const zz of[-.3,.3])add(new THREE.BoxGeometry(.48,h,.04),M.oscuro,0,h/2,zz,0,false,c);
+     add(new THREE.PlaneGeometry(.5,.25).rotateY(-Math.PI/2),stM,-.235,h/2,0,0,false,c);
+     for(const zz of[-.2,.2])add(new THREE.TorusGeometry(.04,.008,6,12,Math.PI).rotateY(Math.PI/2),M.hierro,0,h-.06,zz*1.62,0,false,c);return c;};
+   crate(-1.3,-.68,.06);crate(-1.25,.72,-.05);crate(.1,.05,.08);
+   // mesita (caja de pie) con tetera y dos tazas, entre el de los prismáticos y el gordito
+   {const x=-.6,z=-1.0,y=hgt(x,z);crate(x,z,.3,.55);const tp=new THREE.Group();tp.position.set(x,y+.55,z);SI.add(tp);const en=STD({color:0xd8d2c4,roughness:.35,metalness:.2});
+    add(new THREE.SphereGeometry(.09,16,12).scale(1,.85,1),en,0,.08,0,0,true,tp);add(new THREE.CylinderGeometry(.03,.05,.03,12),en,0,.16,0,0,false,tp);add(new THREE.SphereGeometry(.015,8,6),M.oscuro,0,.18,0,0,false,tp);
+    add(new THREE.CylinderGeometry(.012,.02,.12,8).rotateZ(-.9),en,-.11,.1,0,0,false,tp);add(new THREE.TorusGeometry(.05,.012,6,12,Math.PI).rotateZ(-Math.PI/2),en,.09,.09,0,0,false,tp);
+    for(const [cx,cz] of[[.1,.15],[-.06,-.17]]){add(new THREE.CylinderGeometry(.035,.028,.06,12),STD({color:0xf2efe6,roughness:.3}),cx,.03,cz,0,true,tp);add(new THREE.CircleGeometry(.03,12).rotateX(-Math.PI/2),STD({color:0x6a3a18,roughness:.2}),cx,.058,cz,0,false,tp);}}
+   // sombrilla de rayas clavada en la arena, inclinada sobre ellos
+   {const x=-.5,z=1.45,y=hgt(x,z);const sm=new THREE.Group();sm.position.set(x,y,z);sm.rotation.set(-.18,0,.12);SI.add(sm);
+    add(new THREE.CylinderGeometry(.025,.025,2.3,8),STD({color:0xe8e0d0,roughness:.6}),0,1.15,0,0,true,sm);
+    const stp=tex(512,64,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f4eee0':'#c8302a';g.fillRect(i*w/8,0,w/8,h);}},[1,1]);
+    const can=new THREE.ConeGeometry(.95,.38,16,1,true);add(can,STD({map:stp,side:THREE.DoubleSide,roughness:.8}),0,2.35,0,0,true,sm);add(new THREE.SphereGeometry(.04,8,6),STD({color:0xc8302a}),0,2.56,0,0,false,sm);}}
   // =================== BAÑO (comparación del corte 1): «es como la báscula del baño: con una pluma ni se mueve; necesita el peso de un coche» ===================
   // Decorado aparte, lejos del desierto (window.BANO = origen). Animado con t: la pluma cae de BT0+.3 a BT0+2.6 (la aguja NO se mueve);
   // en BT0+3.6 cae un coche de hierro de juguete: la aguja salta hasta el tope y el cristal se raja.
