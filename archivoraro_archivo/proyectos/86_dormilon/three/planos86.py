@@ -147,13 +147,11 @@ EN = [PL[0] + .8, PL[2] - .6]   # sentado de lado junto a la plancha, el hombro 
 cam_en = dict(p=[PL[0] + 4.9, PL[1] + 2.0, PL[2] - 5.8], l=[PL[0] - .05, PL[1] + 1.25, PL[2] - .3], fov=34)   # más lejos: se ve él entero, la plancha y el agujero
 shot("08a_enemigo_cafe", cam_en, [dict(who="en", foot=EN, face="k_chulo", pose=RETUERCE, legIK=SENTADO, lean=-8, head=[0, -10, -6], look=[-14, 0], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] - .5, PL[1] + .55, PL[2] + .05], r=26)])
-shot("08b_balas_plancha", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0], PL[1] + .5, PL[2]], fov=40),
-     fx=[dict(t="chispa", p=[PL[0] - .3, PL[1] + .35, PL[2] + .06], r=60), dict(t="chispa", p=[PL[0] + .35, PL[1] + .62, PL[2] + .06], r=44), dict(t="polvo", p=[PL[0] - .3, PL[1] + .35, PL[2] + .1], r=40, col="200,200,196")])
+# v1d «Mira y dispara por un agujerito, y nuestras balas le rebotan»: el cañón asoma por el agujero mientras rebotan las nuestras
+shot("08b_balas_plancha", dict(p=[PL[0] - 2.6, PL[1] + .95, PL[2] + 3.1], l=[PL[0] - .05, PL[1] + .6, PL[2] + .1], fov=38, show=["ojo_canon"]),
+     fx=[dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.6, r=34, n=5, sp=.5, rise=.5), dict(t="chispa", p=[PL[0] - .3, PL[1] + .35, PL[2] + .06], r=60), dict(t="chispa", p=[PL[0] + .35, PL[1] + .62, PL[2] + .06], r=44), dict(t="polvo", p=[PL[0] - .3, PL[1] + .35, PL[2] + .1], r=40, col="200,200,196")])
 shot("08c_enemigo_saluda", cam_en, [dict(who="en", foot=EN, face="k_contento", pose=SALUDA, legIK=SENTADO, lean=6, head=[0, 14, 8], look=[-14, -4], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=24)])
-# 08d (v1d: «Mira y dispara por un agujerito» → SE VE): pegado a la chapa, apunta con el fusil metido en el agujero
-shot("08d_apunta_agujero", dict(p=[PL[0] + 3.4, PL[1] + 1.55, PL[2] - 3.6], l=[PL[0] + .15, PL[1] + .85, PL[2] - .25], fov=30, show=["ojo_canon"]),
-     [dict(who="en", foot=[PL[0] + .7, PL[2] - .75], face="k_chulo", pose=APUNTA, legIK=SENTADO, lean=-14, head=[0, -16, -10], look=[-18, 0], zBias=.2)])
 # 09 AGUJERITO: la cámara se acerca al agujero del tamaño de una moneda (se para la música)
 shot("09_agujero", dict(p=[AG[0] - dv[0] * 3.2 + .4, AG[1] - dv[1] * 3.2 - .05, AG[2] - dv[2] * 3.2], l=[AG[0], AG[1] - .14, AG[2]], fov=31))   # 3/4: se ve el canto grueso del agujero y los sacos
 # 10–11 CORTE 1 · CASA: en pijama mira por la mirilla: luz… alguien pone el ojo fuera: negro, se lleva un susto

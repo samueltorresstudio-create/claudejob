@@ -218,3 +218,8 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
 - [ ] **(86 v6) LOGO DEL CANAL SIEMPRE** («que no se te olvide poner la bandera o algo que esté el logo del canal»).
   - Bandera negra con la carpeta y el ojo, «ARCHIVO RARO» (`logoCanvas` en scene82/85/86), colocada donde se vea en los planos principales: se calcula con la dirección de las cámaras, no se deja en un rincón.
   - Logo en los cascos de los nuestros (`helmetLogo`). No quitarlo salvo en cascos con funda de tela.
+- [ ] **(86 v7) QUIEN SE NOMBRA EN EL GUION SE VE EN ESE MOMENTO** (el usuario: «¿se ve en pantalla al principio?», «¿no habría que explicar que vigila desde un agujerito?»).
+  - Si el gancho nombra al enemigo, se le ve ya en la frase 1, sin gastar corte: la cámara sigue la línea del arma hasta él (01a2 del 86: el cañón asoma por el agujerito y dispara).
+  - Si el truco depende de CÓMO hace algo el enemigo (mira y dispara por un agujero), el guion lo dice con palabras y la imagen lo enseña (cañón saliendo por el agujero).
+  - Con los personajes 2D (siempre de frente) una pose de apuntar vista de espaldas no se entiende: se enseña con el objeto en 3D, no con la pose.
+  - Un solo personaje por nombre: no llamar «francotirador» a dos personajes distintos.
