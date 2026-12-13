@@ -357,18 +357,32 @@ export function buildDesert(C){
    const crack=tex(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;for(let i=0;i<9;i++){g.beginPath();g.moveTo(128,128);let x=128,y=128;const a=i/9*6.28;for(let k=0;k<5;k++){x+=Math.cos(a+(rnd()-.5))*26;y+=Math.sin(a+(rnd()-.5))*26;g.lineTo(x,y);}g.stroke();}},[1,1]);
    const gl=new THREE.CircleGeometry(.1,40);gl.rotateX(-Math.PI/2);const glM=STD({color:0xffffff,map:crack,transparent:true,opacity:0,roughness:.05,depthWrite:false});add(gl,glM,0,.08,-.16,0,false,SC);
    // la pluma (curva, con barbas) y el coche de hierro de juguete
-   const featT=tex(128,512,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#f8f6f0';for(let y=40;y<h-20;y+=3){const L=(w/2-6)*Math.sin(Math.PI*(y-30)/(h-40));g.lineWidth=2;g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2-L*.6,y-6,w/2-L,y-14);g.moveTo(w/2,y);g.quadraticCurveTo(w/2+L*.6,y-6,w/2+L,y-14);g.stroke();}
-     g.strokeStyle='#d8cfc0';g.lineWidth=4;g.beginPath();g.moveTo(w/2,h);g.lineTo(w/2,30);g.stroke();},[1,1]);
-   const fg=new THREE.PlaneGeometry(.1,.34,1,6);const fp=fg.attributes.position;for(let i=0;i<fp.count;i++)fp.setZ(i,.02*Math.sin(fp.getY(i)*10));const FE=add(fg,STD({map:featT,transparent:true,alphaTest:.1,side:THREE.DoubleSide,roughness:1}),0,1,0,0,true,R);
-   const car=new THREE.Group();R.add(car);const cM=STD({color:0xb8302a,roughness:.35,metalness:.6});add(new THREE.BoxGeometry(.3,.07,.14),cM,0,.06,0,0,true,car);add(new THREE.BoxGeometry(.15,.06,.12),cM,-.02,.12,0,0,true,car);
-   add(new THREE.BoxGeometry(.14,.045,.125),STD({color:0x9ad0e8,roughness:.05,metalness:.3}),-.02,.12,0,0,false,car);for(const [x,z] of[[-.1,-.07],[.1,-.07],[-.1,.07],[.1,.07]])add(new THREE.CylinderGeometry(.035,.035,.03,14).rotateX(Math.PI/2),M.goma,x,.035,z,0,true,car);
-   add(new THREE.BoxGeometry(.02,.02,.1),cro,.16,.05,0,0,false,car);
+   const featT=tex(128,512,(g,w,h)=>{g.clearRect(0,0,w,h);const sh=(y)=>(w/2-8)*Math.pow(Math.sin(Math.PI*Math.min(1,(y-24)/(h-70))),.7);
+     g.beginPath();g.moveTo(w/2,24);for(let y=24;y<h-46;y+=4)g.lineTo(w/2-sh(y)*1.0,y+8);for(let y=h-46;y>=24;y-=4)g.lineTo(w/2+sh(y)*.8,y+8);g.closePath();
+     const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#5d544d');gr.addColorStop(.35,'#8f857c');gr.addColorStop(1,'#d9d2c8');g.fillStyle=gr;g.fill();
+     g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.2;for(let y=34;y<h-50;y+=5){const L=sh(y);g.beginPath();g.moveTo(w/2,y);g.quadraticCurveTo(w/2-L*.6,y+2,w/2-L,y+9);g.moveTo(w/2,y);g.quadraticCurveTo(w/2+L*.5,y+2,w/2+L*.8,y+9);g.stroke();}
+     g.strokeStyle='rgba(40,30,25,.5)';g.lineWidth=1;for(let y=60;y<h-60;y+=37){g.beginPath();g.moveTo(w/2,y);g.lineTo(w/2-sh(y)*.9,y+12);g.stroke();}
+     g.fillStyle='rgba(240,236,228,.9)';for(let k=0;k<26;k++){const y=h-60+k*1.6,L=10+k*.6;g.fillRect(w/2-L,y,2*L*Math.random()*.4+L*.6,1);}
+     g.strokeStyle='#f2ece2';g.lineWidth=5;g.beginPath();g.moveTo(w/2,h-4);g.lineTo(w/2,26);g.stroke();},[1,1]);
+   const fg=new THREE.PlaneGeometry(.075,.25,1,8);const fp=fg.attributes.position;for(let i=0;i<fp.count;i++)fp.setZ(i,.015*Math.sin(fp.getY(i)*12)+.01*Math.abs(fp.getX(i))*20);const FE=add(fg,STD({map:featT,transparent:true,alphaTest:.35,side:THREE.DoubleSide,roughness:1}),0,1,0,0,true,R);
+   // coche de hierro de juguete: carrocería con morro y maletero, cabina redondeada, ventanillas, paragolpes cromados, faros y ruedas con tapacubos
+   const car=new THREE.Group();R.add(car);const cM=STD({color:0xc0302a,roughness:.3,metalness:.55});const glC=STD({color:0x9ad0e8,roughness:.05,metalness:.3,side:THREE.DoubleSide});
+   const bodyS=new THREE.Shape();bodyS.moveTo(-.13,.02);bodyS.lineTo(.13,.02);bodyS.quadraticCurveTo(.145,.02,.145,.04);bodyS.lineTo(.14,.07);bodyS.quadraticCurveTo(.13,.08,.1,.082);bodyS.lineTo(.045,.085);
+   bodyS.quadraticCurveTo(.03,.14,-.005,.142);bodyS.lineTo(-.06,.142);bodyS.quadraticCurveTo(-.09,.14,-.1,.09);bodyS.lineTo(-.125,.085);bodyS.quadraticCurveTo(-.145,.08,-.145,.05);bodyS.lineTo(-.145,.035);bodyS.quadraticCurveTo(-.145,.02,-.13,.02);
+   const bg=new THREE.ExtrudeGeometry(bodyS,{depth:.12,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:3,curveSegments:10});bg.translate(0,0,-.06);add(bg,cM,0,0,0,0,true,car);
+   for(const z of[-.0665,.0665]){const w=new THREE.Shape();w.moveTo(.036,.088);w.quadraticCurveTo(.024,.132,-.004,.134);w.lineTo(-.024,.134);w.lineTo(-.024,.088);w.closePath();const w2=new THREE.Shape();w2.moveTo(-.032,.088);w2.lineTo(-.032,.134);w2.lineTo(-.058,.134);w2.quadraticCurveTo(-.082,.13,-.09,.088);w2.closePath();
+     for(const sh of[w,w2])add(new THREE.ShapeGeometry(sh),glC,0,0,z,0,false,car);}
+   add(new THREE.BoxGeometry(.075,.04,.11).rotateZ(-.9),glC,.035,.112,0,0,false,car);add(new THREE.BoxGeometry(.05,.035,.11).rotateZ(.9),glC,-.088,.112,0,0,false,car);
+   for(const x of[-.152,.152])add(new THREE.BoxGeometry(.012,.018,.14),cro,x,.038,0,0,false,car);
+   for(const z of[-.042,.042]){add(new THREE.CylinderGeometry(.011,.011,.006,12).rotateZ(Math.PI/2),STD({color:0xfff6c8,emissive:0x665a20,roughness:.1}),.149,.06,z,0,false,car);add(new THREE.BoxGeometry(.004,.01,.016),STD({color:0xd02010,emissive:0x400000}),-.152,.06,z,0,false,car);}
+   for(const [x,z] of[[-.088,-.068],[.088,-.068],[-.088,.068],[.088,.068]]){add(new THREE.CylinderGeometry(.031,.031,.026,18).rotateX(Math.PI/2),M.goma,x,.031,z,0,true,car);add(new THREE.CylinderGeometry(.016,.016,.028,12).rotateX(Math.PI/2),cro,x,.031,z,0,false,car);}
+   const cro2=cro;
    UPD.push(t=>{const u=t-BT0;
      // pluma: baja balanceándose y se posa en la báscula (la aguja ni se mueve)
      const fu=Math.min(1,Math.max(0,(u-.3)/2.3));FE.position.set(.0+.1*Math.sin(fu*9)*(1-fu),.12+1.3*(1-fu),.02+.04*Math.cos(fu*7));FE.rotation.set(-Math.PI/2*fu*.9,.4+fu*2,(1-fu)*.6*Math.sin(fu*9));
      FE.visible=u>-50&&u<20;
      // coche: cae en u=3.6 → bota; la aguja salta al tope y vibra, el cristal se raja
-     const cu=u-3.6;car.visible=u>2.6&&u<20;car.position.set(-.02,cu<0?.08+Math.max(0,-cu)*2.2:.08+Math.max(0,.05*Math.sin(cu*18)*Math.exp(-cu*5)),.05);car.rotation.set(0,.5,cu<0?-.3*Math.max(0,-cu):0);
+     const cu=u-3.6;car.visible=u>2.6&&u<20;car.position.set(.02,cu<0?.065+Math.max(0,-cu)*2.2:.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(0,.5,cu<0?-.3*Math.max(0,-cu):0);
      const hit=cu>0?1:0;nd.rotation.y=Math.PI/4-(hit?Math.PI*1.45*Math.min(1,cu*6)+.06*Math.sin(cu*40)*Math.exp(-cu*3):0);
      glM.opacity=hit?Math.min(1,cu*8):0;SC.position.y=hit?-.01*Math.exp(-cu*6)*Math.abs(Math.sin(cu*30)):0;});}
   return {update:t=>UPD.forEach(f=>f(t)),G};}

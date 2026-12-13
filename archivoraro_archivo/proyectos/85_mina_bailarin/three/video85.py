@@ -233,7 +233,7 @@ def enemigos_b4(T):   # frases 7–8: el comandante en la escotilla, uno subido 
         ce.update(face=faces(x, [(0, "k_chulo"), (2.2, "k_contento")]), habla=1, pose=P2([120, 430], [470 + 60 * jab, -180 - 60 * jab]), lean=4, look=[-14, 0], risa=x > 2.2)
     out.append(ce)
     ea = dict(who="ea", id="ea", foot=[58.0, .9], dy=1.42, flip=True, face="k_contento", look=[-16, -6])
-    eb = dict(who="eb", id="eb", foot=[53.6, 3.5], flip=True, face="k_chulo", look=[-16, -10])
+    eb = dict(who="eb", id="eb", foot=[54.6, 1.65], flip=True, face="k_chulo", look=[-16, -10])
     if tau > t_risa + .3: ea.update(pose=RISA, risa=1, lean=8 + 6 * abs(math.sin(T * 8)), head=[0, 16, 8]); eb.update(face="k_contento", pose=RISA, risa=1, lean=-7, head=[0, -14, -10])
     else: ea.update(pose=REPOSO, face="k_chulo"); eb.update(pose=JARRAS)
     out += [ea, eb]
@@ -297,26 +297,43 @@ def final(T):   # frase 16: el sargento va a la mina de al lado y baila; el bail
 
 # ---------------- cámara por frase (coordenadas del mundo) ----------------
 def C(t, p, l, f=42): return (t, p, l, f)
+def fit(pts, az, ch=1.9, fov=42, k=.78, top=2.3, look_h=1.15, extra=0):
+    """Cámara que encuadra a todos los pts [(x,z) o (x,z,alto)] mirando en la dirección az (grados, en el plano x-z):
+    nadie cortado por los bordes (k = fracción del ancho útil), y la cabeza (top m) dentro por arriba."""
+    a = math.radians(az); v = [math.cos(a), math.sin(a)]; r = [-v[1], v[0]]
+    tH = math.tan(math.radians(fov) / 2) * 1080 / 1920; tV = math.tan(math.radians(fov) / 2)
+    P = [(q[0], q[1], q[2] if len(q) > 2 else top) for q in pts]
+    c = [sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P)]
+    for _ in range(4):
+        lat = [(q[0] - c[0]) * r[0] + (q[1] - c[1]) * r[1] for q in P]; dep = [(q[0] - c[0]) * v[0] + (q[1] - c[1]) * v[1] for q in P]
+        dist = max(max((abs(la) + .55) / (tH * k) - de for la, de in zip(lat, dep)), max(q[2] / (tV * 1.25) - de for q, de in zip(P, dep))) + extra
+        mid = (max(la / (dist + de) for la, de in zip(lat, dep)) + min(la / (dist + de) for la, de in zip(lat, dep))) / 2 * dist
+        c = [c[0] + r[0] * mid * .8, c[1] + r[1] * mid * .8]
+    lat = [(q[0] - c[0]) * r[0] + (q[1] - c[1]) * r[1] for q in P]; dep = [(q[0] - c[0]) * v[0] + (q[1] - c[1]) * v[1] for q in P]
+    dist = max(max((abs(la) + .55) / (tH * k) - de for la, de in zip(lat, dep)), max(q[2] / (tV * 1.25) - de for q, de in zip(P, dep)), 2.5 - min(dep)) + extra
+    g = HG(*c)
+    return [c[0] - v[0] * dist, g + ch, c[1] - v[1] * dist], [c[0], g + look_h, c[1]], fov
+def F(t, pts, az, **kw): p, l, f = fit(pts, az, **kw); return (t, p, l, f)
 def cam_seg(i, tau):
     d = D[i]
-    if i == 0: return path([C(0, [-3.4, 1.35, 8.6], [-7.6, 1.45, 3.4], 40), C(d, [-4.6, 1.5, 7.3], [-7.8, 1.5, 3.5], 38)], tau)
-    if i == 1: return path([C(0, [-3.6, 2.0, 9.6], [-8.6, 1.55, 3.9], 42), C(d * .5, [-4.4, 2.1, 9.9], [-9.0, 1.6, 4.0], 42), C(d, [-5.0, 2.2, 10.0], [-9.2, 1.65, 4.1], 41)], tau)
-    if i == 2: return path([C(0, [-2.6, 2.1, 9.8], [-7.2, 1.5, 3.6], 44), C(d, [-1.2, 2.2, 9.4], [-5.8, 1.4, 3.4], 44)], tau)
-    if i == 3: return path([C(0, [-.6, 3.0, 11.6], [-7.6, 1.6, 3.2], 42), C(d, [-1.6, 2.8, 11.2], [-8.4, 1.6, 3.0], 42)], tau)
-    if i == 4: return path([C(0, [-5.2, 2.2, 9.0], [-10.2, 1.6, 3.2], 40), C(d, [-5.8, 1.9, 8.2], [-10.5, 1.6, 3.0], 38)], tau)
-    if i == 5: return path([C(0, [-12.6, 2.3, 7.2], [-3.0, 1.3, 2.8], 44), C(d * .55, [-11.0, 3.2, 7.6], [4, 1.2, 1.5], 46), C(d, [-7.0, 7.0, 7.0], [30, 1.5, 0], 48)], tau)
+    if i == 0: return path([F(0, [(-7.4, 3.4, 2.9)], -128, ch=1.3, fov=40, extra=2.2), F(d, [(-7.4, 3.4, 2.9)], -122, ch=1.45, fov=38, extra=.4)], tau)
+    if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), (-10.8, 4.8)], -150, ch=1.8), F(d, [(-7.4, 3.4, 2.8), (-10.8, 4.8)], -140, ch=1.9, fov=40)], tau)
+    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), (-10.8, 4.8), (-5.9, 2.7)], -150, ch=1.8, fov=42, k=.82), F(d, [(-4.6, 3.8, 2.8), (-10.8, 4.8), (-5.9, 2.7)], -158, ch=1.8, fov=42, k=.82)], tau)
+    if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-10.8, 4.8), (-12.4, 1.6)], -163, ch=2.0, fov=42, k=.85), F(d, [(-4.6, 3.8, 2.6), (-10.8, 4.8), (-10.6, 3.6), (-11.1, 2.4)], -168, ch=1.9, fov=42, k=.85)], tau)
+    if i == 4: return path([F(0, [(-4.6, 3.8, 2.6), (-10.6, 3.6), (-11.1, 2.4)], -172, ch=1.7, fov=40, k=.85), F(d, [(-4.6, 3.8, 2.6), (-10.6, 3.6), (-11.1, 2.4)], -176, ch=1.6, fov=38, k=.85)], tau)
+    if i == 5: return path([C(0, [-12.6, 2.3, 7.2], [-3.0, 1.3, 2.8], 44), C(d * .7, [-11.0, 3.0, 7.6], [-1, 1.2, 2.5], 44), C(d, [-9.0, 5.0, 7.0], [20, 1.5, 0], 46)], tau)
     if i == 6: return path([C(0, [47.6, 4.0, 9.6], [56.2, 4.3, .8], 38), C(d, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37)], tau)
     if i == 7: return path([C(0, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37), C(d, [50.6, 3.7, 9.6], [57.0, 4.3, .4], 36)], tau)
     if i == 8: return path([C(0, [6.0, 1.35, 5.6], [12.6, 1.25, 1.2], 42), C(d, [5.0, 1.25, 4.8], [10.4, 1.2, .2], 42)], tau)
-    if i == 9: return path([C(0, [9.0, .55, 4.2], [14.5, 1.3, .6], 46), C(d, [9.4, .5, 3.8], [14.0, 1.2, .8], 44)], tau)
-    if i == 10: return path([C(0, [9.6, .45, 3.4], [12.6, .6, 1.1], 40), C(d, [10.4, .32, 2.5], [11.6, .1, 1.2], 34)], tau)
+    if i == 9: return path([C(0, [10.5, 1.1, 3.6], [30, 1.6, .9], 30), C(d, [11.0, .9, 3.0], [27, 1.5, 1.0], 28)], tau)
+    if i == 10: return path([C(0, [9.0, .45, 1.9], [13, .5, 1.25], 34), C(d, [9.8, .32, 1.6], [12.6, .25, 1.25], 32)], tau)
     if i in (11, 12):   # báscula del baño (decorado aparte, corte 1)
         O = [-300, BANO_Y, 300]; tt = tau + (D[11] if i == 12 else 0); dd = D[11] + D[12]
-        ks = [C(0, [-.9, .85, 1.25], [0, .22, 0], 44), C(2.4, [-.48, .4, .62], [0, .08, -.05], 42), C(D[11] + .6, [-.36, .27, .46], [0, .07, -.1], 40), C(dd, [-.42, .3, .5], [0, .08, -.1], 42)]
+        ks = [C(0, [-.9, .85, 1.25], [0, .22, 0], 44), C(2.4, [-.48, .4, .62], [0, .08, -.05], 42), C(D[11] + .4, [-.4, .62, .5], [0, .05, -.08], 42), C(dd, [-.46, .68, .56], [0, .05, -.08], 42)]
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
     if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
     if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
-    if i == 15: return path([C(0, [-1.6, 2.6, 9.6], [-7.6, 1.8, 3.4], 42), C(d * .5, [-2.2, 2.4, 9.0], [-7.4, 1.7, 3.2], 41), C(d, [-2.6, 2.2, 8.4], [-7.0, 1.7, 3.0], 40)], tau)
+    if i == 15: return path([F(0, [(-10.6, 4.2), (-5.9, 2.7, 2.6), (-11.4, 1.0), (-11.9, -.4)], -112, ch=2.3, fov=42), F(d * .5, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.9), (-11.4, 1.0), (-11.9, -.4)], -118, ch=2.0, fov=41, k=.7), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.66)], tau)
 BANO_Y = 23.04688
 FL = 1.25                     # vuelo de cámara entre frases (sin corte)
 def seg_chars(i, T):
