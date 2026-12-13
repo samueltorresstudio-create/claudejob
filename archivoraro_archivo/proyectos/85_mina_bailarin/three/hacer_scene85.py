@@ -79,4 +79,6 @@ R("const hp=new THREE.Vector3(-.55,2.76,.38);","const hp=new THREE.Vector3(...IN
 R("P(sq('7',false),.34,.34,1.55,1.48,s*1.318,ry);","{const o=P(sq('7',false),.36,.36,-.62,2.02,s*.905,ry);o.rotation.x=-s*.25;}")
 # los dos tanques del fondo enemigo: copias del modelo nuevo (antes, cajas extruidas)
 R(" const WRK=new THREE.Group();"," for(const [x,z,ry] of [[57,-9,Math.PI+.15],[60,11,Math.PI-.2]]){const c=g.scene.clone(true);c.traverse(o=>{if(o.name==='antena')o.rotation.z=.05;});const G2=new THREE.Group();G2.add(c);G2.position.set(x,hgt(x,z)-.05,z);G2.rotation.y=ry;scene.add(G2);}\n const WRK=new THREE.Group();")
+# I · humo de la gorra del comandante tras el BUM (s.humo=[t0, altura sobre la cúpula])
+R("flailSpray(t,tx,spin);trackDust(t,SC.v);","flailSpray(t,tx,spin);trackDust(t,SC.v);if(s.humo&&INFO){const hp=new THREE.Vector3(...INFO.cupola);TANK.updateMatrixWorld(true);hp.applyMatrix4(TANK.matrixWorld);const a0=t-s.humo[0];if(a0>0)for(let j=0;j<16;j++){const a=((a0*.9+j/16)%1);P(TX.puff,hp.x+a*.5+Math.sin(j*3+a*4)*.12,hp.y+s.humo[1]+a*1.7,hp.z+a*.3,.18+a*.8,'#4a4642',(1-a)*.55*Math.min(1,a0*2),false,j);}}")
 open(sys.argv[2],'w').write(src);print('ok',n,'cambios')

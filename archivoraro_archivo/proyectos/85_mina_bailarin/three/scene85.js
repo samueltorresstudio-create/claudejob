@@ -365,7 +365,7 @@ window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(H
  scorchMesh.instanceMatrix.needsUpdate=true;
  xlight.intensity=LI*120;xlight.position.set(lx,hgt(lx,lz)+1.5,lz);
  (s.boom||[]).forEach((b,i)=>{XS=b[3]||1;XO=[b[0],hgt(b[0],b[1]),b[1]];const li=explosion(b[0],b[1],t-b[2],100+i);XS=1;if(li>LI){LI=li;xlight.intensity=li*70;xlight.position.set(b[0],hgt(b[0],b[1])+1.5,b[1]);}});
- flailSpray(t,tx,spin);trackDust(t,SC.v);
+ flailSpray(t,tx,spin);trackDust(t,SC.v);if(s.humo&&INFO){const hp=new THREE.Vector3(...INFO.cupola);TANK.updateMatrixWorld(true);hp.applyMatrix4(TANK.matrixWorld);const a0=t-s.humo[0];if(a0>0)for(let j=0;j<16;j++){const a=((a0*.9+j/16)%1);P(TX.puff,hp.x+a*.5+Math.sin(j*3+a*4)*.12,hp.y+s.humo[1]+a*1.7,hp.z+a*.3,.18+a*.8,'#4a4642',(1-a)*.55*Math.min(1,a0*2),false,j);}}
  // personajes
  Object.values(CHARS).forEach(c=>c.root.visible=false);
  (s.chars||[]).forEach(d=>{const key=d.id||d.who;let c=CHARS[key];if(!c){c=CHARS[key]=makeChar(CAST83[d.who]);c.root.traverse(o=>{if(o.isMesh&&!o.userData.ink){o.castShadow=true;o.receiveShadow=true;}});scene.add(c.root);}
