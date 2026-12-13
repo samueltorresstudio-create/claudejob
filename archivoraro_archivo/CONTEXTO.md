@@ -478,7 +478,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - humo negro al acelerar, morro que se levanta, baches, arena de las cadenas;
     - en el BUM la torreta salta y el cañón cae (`tank_anim` en `video85.py`).
   - Revisión automática de tirones (segundas diferencias de air/lean/rot/up/foot): arreglados el giro fantasma -360→0 del comandante, su caída de 0,9 m y el paso teletransportado del sargento.
-- Pendiente: render 30 fps de la v4, comprobador, entrega de los 3 archivos y esperar la opinión del usuario. Después: voz MP3 y subtítulos blancos.
+- v4 renderizada y entregada (13-12): `video/85_bailarin_v4_SIN_VOZ{,_VER,_SUBIR}.mp4` (el completo no está en git, 118 MB). Comprobador: solo el ERROR esperado «sin sonido» (versión sin voz). Pendiente: opinión del usuario; luego voz MP3 y subtítulos blancos. Ojo: a los 47 s el salacot del soldado del baño roza el borde de arriba (avisado).
 
 ## Sesión nueva (13-12-2026) · VÍDEO 86 (chat aparte; el 85 sigue en su propio chat)
 - Reglas de este chat (el usuario): no tocar la carpeta del 85 ni los archivos compartidos (skill, engine_3d, quejas, CONTEXTO) sin avisar; antes de cada push `git pull --rebase origin claude/archivoraro-skill`; si hay conflicto en CONTEXTO.md o en las quejas, quedarse con las DOS versiones.
