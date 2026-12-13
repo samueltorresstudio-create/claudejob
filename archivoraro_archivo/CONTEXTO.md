@@ -620,3 +620,20 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - que el usuario vea la v4;
   - aprobar el guion v1c;
   - clip de prueba.
+
+### Vídeo 86 · bocetos v5 (13-12-2026, noche): alambrada realista
+- El usuario pidió: «la alambrada mejórala, y mejora lo que puedas; todo lo que digo que corrijas añádelo a GitHub para no cometer los mismos errores en los siguientes vídeos».
+- Entregada `86_dormilon/boc/hoja86_v5.jpg`, con los 38 planos en `boc/bocetos86_v5/`.
+- La alambrada ya no son aros negros:
+  - concertina en espiral continua con púas;
+  - piquetes de hierro con rabo en espiral;
+  - 3 hilos de espino con comba y púas, más una diagonal y los vientos;
+  - caballos de frisa con espiral;
+  - color gris acero (material `barb`).
+  - Funciones `pua`, `espino`, `concertina` y `piquete` en `trinchera86.py`.
+- Todas las correcciones del 86 están apuntadas como reglas generales en la skill: `references/quejas_usuario.md`, sección «vídeo 86».
+- Comprobador sobre los bocetos: solo lo esperable (no hay sonido, imagen quieta).
+- Pendiente:
+  - que el usuario vea la v5;
+  - aprobar el guion v1c;
+  - clip de prueba.
