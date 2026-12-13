@@ -168,7 +168,7 @@ def build_words():
         t += .25
     return W, T0
 WORDS, T0 = build_words()
-END = WORDS[-1][1]; TOT = round(END + 2.2, 2)
+END = WORDS[-1][1]; TOT = round(END + 6.9, 2)
 def tw(li, w, n=0, fin=False):
     c = 0; key = re.sub(r'[^a-zñáéíóú]', '', w.lower())
     for x in WORDS:
@@ -187,7 +187,7 @@ BEHIND = [POSTE[0] - dv[0] * 2.5 - .12, POSTE[1] + .9, POSTE[2] - dv[2] * 2.5]
 BEH_L = [AG[0], AG[1] - 14.0, AG[2]]
 EN = [PL[0] + .8, PL[2] - .6]
 SG_RIFLE = [0.95, -0.5]
-CAM_BEH = ([-0.25, 3.25, 2.25], [1.2, 2.15, -0.6], 40)   # detrás, mirando a la colina: poste, fusil y quien está al lado
+CAM_BEH = ([0.3, 3.2, 2.2], [1.45, 2.33, -0.6], 47)   # detrás, mirando a la colina: poste, fusil y quien está al lado
 CAM_BAY = ([-8.6, 4.75, -0.70], [1.05, 2.30, 1.15], 32)  # la bahía con la caja del dormilón
 def P_(name, **ov):
     s = PLAN[name]; return (ov.get('p', s['p']), ov.get('l', s['l']), ov.get('fov', s['fov']))
@@ -196,93 +196,111 @@ def P_(name, **ov):
 T_ATA0, VUELTA, NV = .05, .22, 5
 T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
-T_ASOMA, T_DISP1, T_PING = 5.0, 5.45, 6.45
+T_ASOMA, T_DISP1, T_PING = 5.0, 5.35, 5.5          # la bala enemiga pega en los sacos junto a la caja (se ve desde la bahía)
 T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75, 7.75, 7.75, 8.08
 # frase 3: el dedo
 T_DEDO = tw(2, "Solo") - .15
-# frase 4: se levanta, va al fusil, lo ajusta; la mira salta milímetro a milímetro
-T_LEV = T0[3] + .05; T_FUSIL = T0[3] + 1.25; T_SCOPE_IN = tw(3, "moviendo") - .3; T_SCOPE_OUT = fin(3) + .05
+# frase 4: se levanta, va al fusil (andando, sin prisa), lo ajusta; la mira salta milímetro a milímetro
+T_LEV = T0[3] + .05; T_FUSIL = T_LEV + 1.75
+T_SCOPE_IN = T_FUSIL + .6; T_ZIN = T_SCOPE_IN + .7; T_ZIN1 = T_ZIN + 1.8; T_SCOPE_OUT = fin(3) + .05
 SALTOS = [tw(3, "milímetro") + .1, tw(3, "milímetro", 1) + .05, tw(3, "mirando") + .1, tw(3, "solo") + .05, tw(3, "punto") + .05, tw(3, "colina") - .05]
-# frase 5: ata la cuerda al gatillo, vuelve a la caja desenrollándola, se sienta y se la enrolla en el dedo
-T_GAT = T0[4] + .15; T_VUELVE = tw(4, "y") - .05; T_SIENTA2 = tw(4, "enrolla") + .1; T_CORD_ON = T_SIENTA2 + .35
-T_FG0, T_TROP = T_SIENTA2 + .45, fin(4) + .2
+# frase 5: ata la cuerda al gatillo, vuelve a la caja desenrollándola (andando), se sienta y se la enrolla en el dedo
+T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_VUELVE + 1.5; T_CORD_ON = T_SIENTA2 + .35
+T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 # frase 6: burla
-T_BURLA = T0[5] + .1
-# frase 7: prismáticos → viaje a la colina
-T_PRIS = T0[6] - .4; T_PRIS_IN = T0[6] + .35; T_VUELO0, T_VUELO1 = tw(6, "colina") - .1, tw(6, "tranquilo") + .2
+T_BURLA = T_TROP + .8
+T_SG_PRIS0 = T_BURLA + .6
+# frase 7: prismáticos → zoom → la cámara se acerca a la plancha (zoom inverso: el encuadre se mantiene)
+T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + 1.4
+T_VUELO1 = tw(6, "plancha") + .1
 T_SALUDA = tw(6, "acero") - .2
 # frase 8: el cañón asoma y dispara; nuestras balas rebotan
-T_ORB0, T_ORB1 = T0[7] - .1, tw(7, "agujerito") - .1
+T_ORB0, T_ORB1 = T_VUELO1 + .2, tw(7, "balas") - .2
 T_CANON, T_DISP8 = tw(7, "dispara") - .3, tw(7, "dispara") + .2
 CHISPAS = [tw(7, "balas"), tw(7, "le") + .05, tw(7, "rebotan") + .15]
 # frase 9: al agujerito
 T_PUSH9 = T0[8]
 # casa (frases 10-11)
 T_NEGRA = tw(10, "negra") - .1
-# frase 12-13: mira, la lucecita, el sargento vigila
-T_OUT12 = tw(11, "lucecita", fin=True) + .2; T_IN13 = tw(12, "brilla") - .45; T_APAGA = tw(12, "apaga")
+# frase 12-13: vuelve con el sargento al fusil, entra en la mira; la lucecita brilla… se apaga
+T_TURN12 = C2 + .5; T_IN12 = T_TURN12 + .75; T_IN12b = T_IN12 + 1.7
+T_OUT12 = T_IN12b; T_IN13 = tw(12, "brilla") - .45; T_APAGA = tw(12, "apaga")
 # frase 14
-T_MIRA_DM = T0[13]; T_SG_VA0, T_SG_VA1 = T0[13] + .25, tw(13, "Tira") - .1
-T_AGARRA = tw(13, "Tira") - .05; T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
-T_IN15 = T_DISP14 + .25; T_IMPACTO = tw(13, "lucecita") - .05; T_BRILLA = tw(13, "brillar") - .1; T_OUT16 = T_BRILLA + .55
-T_ALMOHADA = END + .3
+T_ZOUT14 = T_APAGA + .15; T_BEH14 = T_ZOUT14 + 1.3; T_CB14 = T_BEH14 + .6
+T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 = T_BEH14 - .1, T_AGARRA - .05
+T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
+T_IN15 = T_DISP14 + .15; T_ZIN15 = T_IN15 + .6; T_ZIN15b = T_ZIN15 + 1.3
+T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .9
+T_ZOUT16 = T_OUT16 + 1.5; T_ALMOHADA = TOT - 1.3
 
 # ================= cámara =================
+# Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
+AGd = norm([AG[k] - CAM_BEH[0][k] for k in range(3)])
+def lookAt(p, P): return P
+SC_W = (CAM_BEH[0], [CAM_BEH[0][k] + AGd[k] * 10 for k in range(3)], 34)    # mira hacia la colina, abierto
+SC_N = (CAM_BEH[0], AG, 2.4)                                                  # dentro de la mira
+PLd = norm([PL[k] - CAM_BEH[0][k] for k in range(3)])
+PR_W = ([0.15, 3.3, 2.1], [0.6, 2.35, -0.6], 38)                               # el sargento con los prismáticos, de espaldas
+PR_N = ([0.15, 3.3, 2.1], [PL[0], PL[1] + .35, PL[2]], 3.0)
+def dz(dist, f0=3.0, d0=None):   # zoom inverso hacia la plancha: misma escala del encuadre
+    P0 = PR_N[0]; d0 = math.dist(P0, PL); u = 1 - dist / d0
+    P = [P0[k] + (PL[k] - P0[k]) * u for k in range(3)]; P[1] += .9 * u
+    f = 2 * math.degrees(math.atan(math.tan(math.radians(f0 / 2)) * d0 / dist))
+    return (P, [PL[0], PL[1] + .35, PL[2]], f)
+C_PL = [PL[0], PL[1] + .45, PL[2]]
+def orb(ang, r=5.6, h=1.1, f=36):   # órbita alrededor de la plancha (ang 0 = de frente, desde nuestro lado)
+    a = math.radians(ang); return ([C_PL[0] + r * math.sin(a), C_PL[1] + h, C_PL[2] + r * math.cos(a)], C_PL, f)
+BAYM = ([-4.4, 4.05, -0.35], [1.0, 2.05, 1.2], 36)
+BAYW = ([-5.4, 4.3, -0.55], [1.15, 2.2, 0.75], 36)
+CLOSE = ([-3.1, 3.05, 0.45], [0.85, 2.05, 1.7], 30)
 SEG_A = [  # 0 → C1 (trinchera y colina)
-    (0.0, [-0.2, 3.25, 2.3], [1.3, 2.15, -0.6], 40),
-    (1.3, [-0.15, 3.2, 2.2], [1.22, 2.15, -0.6], 40),
-    (2.1, [-0.35, 3.3, 2.3], [1.05, 2.05, -0.5], 41),
-    (2.9, [-2.6, 4.7, 1.2], [0.9, 1.9, 0.9], 36),
-    (3.6, [-7.4, 3.85, -0.30], [1.00, 1.75, 1.40], 32),
-    (4.35, BEHIND, BEH_L, 36),
-    (5.1, SCOPE, [AG[0], AG[1] - .1, AG[2]], 4.6),
-    (5.75, SCOPE, [AG[0], AG[1] - .1, AG[2]], 4.1),
-    (6.35, [-2.0, 5.6, -1.0], [1.0, 2.2, 1.2], 26),
-    (7.0, CAM_BAY[0], CAM_BAY[1], 32),
-    (8.1, [-8.4, 4.60, -0.55], [1.05, 2.30, 1.15], 32),
-    (T0[2], [-7.6, 4.2, -0.35], [1.0, 2.1, 1.3], 30),
-    (fin(2) - .2, [-6.2, 3.6, 0.0], [0.9, 1.75, 1.5], 27),                          # acercamiento lento a su cara (el dedo)
-    (T_LEV + .5, [-6.6, 4.0, -0.2], [1.0, 1.9, 1.0], 30),
-    (T_FUSIL, CAM_BEH[0], CAM_BEH[1], 40),                                         # se va con él al fusil
-    (T_SCOPE_IN, [-0.15, 3.2, 2.1], [1.25, 2.3, -0.6], 38),
-    (T_SCOPE_IN + 1.0, SCOPE, [AG[0] + .9, AG[1] + .3, AG[2]], 2.8),              # dentro de la mira
-    (T_SCOPE_OUT - .3, SCOPE, [AG[0], AG[1], AG[2]], 2.6),
-    (T_SCOPE_OUT + .9, CAM_BEH[0], CAM_BEH[1], 40),                                # sale de la mira
-    (T_VUELVE, CAM_BEH[0], [1.15, 2.1, -0.5], 41),
-    (T_VUELVE + .8, [-2.6, 4.7, 1.2], [0.9, 1.9, 0.9], 36),
-    (T_SIENTA2, CAM_BAY[0], CAM_BAY[1], 32),
-    (T_TROP + .4, [-8.0, 4.5, -0.55], [1.0, 2.1, 1.1], 31),
-    (T_BURLA + .6, P_('06a_burla_almohada')[0], P_('06a_burla_almohada')[1], 32),
-    (fin(5) - .1, [-7.4, 4.0, -0.4], [1.2, 2.0, 0.9], 31),
-    (T_PRIS + .3, P_('07a_prismaticos')[0], P_('07a_prismaticos')[1], 32),
-    (T_PRIS_IN, [-3.5, 3.4, -0.6], [0.5, 2.7, -0.6], 30),
-    (T_VUELO0, P_('07b_vista_prismaticos')[0], P_('07b_vista_prismaticos')[1], 3.0),
-    (T_VUELO0 + .35, P_('07b_vista_prismaticos')[0], P_('07b_vista_prismaticos')[1], 3.0),
-    (T_VUELO0 + 1.5, [2.6, 7.5, -32], [PL[0], PL[1] + .5, PL[2]], 22),            # vuela sobre la tierra de nadie
-    (T_VUELO1 - .5, [PL[0] + 7.5, PL[1] + 3.2, PL[2] + 1.0], [PL[0] + .3, PL[1] + 1.0, PL[2] - .4], 32),
-    (T_VUELO1, P_('08a_enemigo_cafe')[0], P_('08a_enemigo_cafe')[1], 34),
-    (T_ORB0, [P_('08a_enemigo_cafe')[0][0] - .4, P_('08a_enemigo_cafe')[0][1] - .1, P_('08a_enemigo_cafe')[0][2] + .3], P_('08a_enemigo_cafe')[1], 34),
-    (T_ORB0 + .9, [PL[0] + 5.5, PL[1] + 1.6, PL[2] + 2.5], [PL[0], PL[1] + .7, PL[2]], 36),   # rodea la plancha
-    (T_ORB1, P_('08b_balas_plancha')[0], P_('08b_balas_plancha')[1], 38),
-    (T_PUSH9, P_('08b_balas_plancha')[0], P_('08b_balas_plancha')[1], 36),
+    (0.0, [0.32, 3.2, 2.25], [1.47, 2.35, -0.6], 48),                             # plano medio: él a la izquierda, poste y fusil enteros a la derecha
+    (1.4, [0.3, 3.18, 2.15], [1.45, 2.33, -0.6], 47),
+    (2.0, [0.15, 3.25, 2.25], [1.3, 2.2, -0.45], 46),
+    (4.4, BAYM[0], BAYM[1], BAYM[2]),                                              # se va con él a la caja: un solo movimiento largo
+    (T_SG0 + .4, [-4.6, 4.1, -0.4], [1.0, 2.05, 1.15], 36),
+    (T_GOLPE + .6, [-4.8, 4.15, -0.45], [1.0, 2.1, 1.1], 36),
+    (T0[2] + .2, [-4.6, 4.0, -0.3], [1.0, 2.05, 1.25], 35),
+    (fin(2) + .2, CLOSE[0], CLOSE[1], CLOSE[2]),                                   # acercamiento lento a su cara (el dedo)
+    (T_FUSIL + .15, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),                            # le acompaña al fusil
+    (T_SCOPE_IN, CAM_BEH[0], [1.43, 2.33, -0.62], 47),
+    (T_ZIN, SC_W[0], SC_W[1], SC_W[2]),                                            # gira hacia la colina
+    (T_ZIN1, SC_N[0], SC_N[1], SC_N[2]),                                           # y acerca: dentro de la mira
+    (T_SCOPE_OUT, SC_N[0], SC_N[1], 2.3),
+    (T_SCOPE_OUT + 1.5, SC_W[0], SC_W[1], SC_W[2]),                                # sale de la mira sin moverse
+    (T_SCOPE_OUT + 2.2, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
+    (T_VUELVE - .15, CAM_BEH[0], [1.4, 2.3, -0.45], 47),
+    (T_SIENTA2 + .6, BAYM[0], BAYM[1], BAYM[2]),                                   # le acompaña de vuelta a la caja
+    (T_BURLA + .6, BAYW[0], BAYW[1], BAYW[2]),
+    (T_PRIS - 1.15, [-5.5, 4.3, -0.6], [1.1, 2.2, 0.7], 36),
+    (T_PRIS + .9, PR_W[0], PR_W[1], PR_W[2]),                                      # el sargento con los prismáticos
+    (T_VUELO0 - .1, PR_W[0], [PLd[0] * 10 + PR_W[0][0], PLd[1] * 10 + PR_W[0][1], PLd[2] * 10 + PR_W[0][2]], 34),
+    (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos
+    (T_PZ1 + .3, PR_N[0], PR_N[1], PR_N[2]),
+    (T_PZ1 + 1.0, *dz(32)),                                                        # se acerca manteniendo el encuadre
+    (T_VUELO1, *dz(5.6)),
+    (T_ORB0 + 2.0, *orb(70)),                                                      # rodea la plancha: el francotirador detrás
+    (T_DISP8 + .3, *orb(78, 5.4)),
+    (T_ORB1, *orb(38, 5.6, .9)),                                                   # de frente-lado: las balas rebotan
+    (T_PUSH9, *orb(22, 5.0, .6, 34)),
     (C1, P_('09_agujero')[0], [AG[0], AG[1] - .1, AG[2]], 16),
 ]
-SEG_B = [(C1, [-218.4, 1.45, 3.0], [-219.9, 1.3, -2.3], 40), (C2, [-218.9, 1.5, 1.6], [-219.8, 1.5, -2.3], 36)]
+SEG_B = [(C1, [-218.4, 1.45, 3.0], [-219.9, 1.3, -2.3], 40), (C2, [-218.7, 1.47, 2.4], [-220.05, 1.35, -2.3], 38)]   # empuje suave: que no se salga del cuadro al saltar
 SEG_C = [  # C2 → final
-    (C2, SCOPE, AG, 2.6),
-    (T_OUT12 - .3, SCOPE, AG, 2.5),
-    (T_OUT12 + 1.0, CAM_BEH[0], CAM_BEH[1], 40),                                    # el sargento al fusil, vigilando
-    (T_IN13 - .2, [-0.1, 3.2, 2.1], [1.2, 2.3, -0.6], 38),
-    (T_IN13 + .5, SCOPE, AG, 2.6),
-    (T_APAGA + .45, SCOPE, AG, 2.5),
-    (T_MIRA_DM + .9, CAM_BEH[0], CAM_BEH[1], 40),
-    (T_SG_VA1 - .2, [-2.6, 4.7, 1.2], [0.9, 1.9, 0.9], 36),
-    (T_AGARRA + .2, CAM_BAY[0], CAM_BAY[1], 32),
-    (T_DISP14 + .02, CAM_BAY[0], CAM_BAY[1], 32),
-    (T_IN15 + .55, SCOPE, AG, 2.7),                                                # sigue la bala por la mira
-    (T_BRILLA + .3, SCOPE, AG, 2.5),
-    (T_OUT16 + 1.0, [-8.0, 4.5, -0.5], [0.9, 2.0, 1.4], 31),
-    (TOT, [-6.6, 3.9, -0.1], [0.9, 1.8, 1.6], 28),
+    (C2, [0.36, 3.22, 2.35], [1.47, 2.33, -0.6], 48),                               # el sargento junto al fusil
+    (T_TURN12, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
+    (T_IN12, SC_W[0], SC_W[1], SC_W[2]),
+    (T_IN12b, SC_N[0], SC_N[1], SC_N[2]),
+    (T_ZOUT14, SC_N[0], SC_N[1], 2.3),
+    (T_BEH14, SC_W[0], SC_W[1], SC_W[2]),
+    (T_CB14, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),                                  # mira al dormilón… y va él a la cuerda
+    (T_IN15, CAM_BEH[0], [1.43, 2.33, -0.62], 47),
+    (T_ZIN15, SC_W[0], SC_W[1], SC_W[2]),
+    (T_ZIN15b, SC_N[0], SC_N[1], SC_N[2]),                                         # la bala por la mira
+    (T_OUT16, SC_N[0], SC_N[1], 2.3),
+    (T_ZOUT16, SC_W[0], SC_W[1], SC_W[2]),
+    (T_ZOUT16 + 3.3, BAYM[0], BAYM[1], 34),                                             # vuelve con el dormilón: la almohada
+    (TOT, [-4.0, 3.9, -0.2], [0.95, 2.0, 1.3], 32),
 ]
 def raw_path(keys, T):
     if T <= keys[0][0]: k = keys[0]; return k[1], k[2], k[3]
@@ -300,7 +318,7 @@ def build_cam():
     for seg, a, b in ((SEG_A, 0, C1), (SEG_B, C1, C2), (SEG_C, C2, TOT)):
         n0, n1 = int(math.ceil(a * FPS)), int(math.ceil(b * FPS))
         raw = [raw_path(seg, i / FPS) for i in range(n0, n1)]
-        sig = .16 * FPS; R = int(sig * 3)
+        sig = .24 * FPS; R = int(sig * 3)
         for idx in range(len(raw)):   # filtro gaussiano: camino suave, sin tirones (no cruza los cortes)
             acc = [0] * 7; ws = 0
             for o in range(-R, R + 1):
@@ -391,7 +409,7 @@ def k_sg():
             (T_LEV + .3, dict(who="sg", face="k_rabia", lean=4, look=[-10, 4], sgn=-1, ruta=[[1.3, 0.15], [3.0, 1.2], [5.2, 1.6]], t1=T_LEV + 2.6)),
             (T_LEV + 2.6, dict(who="sg", foot=[5.2, 1.6], face="k_chulo", pose=QUIETO, lean=0, look=[-14, 4], bl=.3)),
             # frase 6-7: sube al escalón con los prismáticos
-            (fin(5) - .5, dict(who="sg", face="k_chulo", lean=2, look=[-8, -6], sgn=-1, ruta=[[5.2, 1.6], [2.6, 0.5], [0.3, -0.6]], t1=T_PRIS)),
+            (T_SG_PRIS0, dict(who="sg", face="k_chulo", lean=2, look=[-8, -6], sgn=-1, ruta=[[5.2, 1.6], [3.4, 1.1], [1.6, -0.1], [0.3, -0.6]], t1=T_PRIS)),
             (T_PRIS, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14], bl=.4)),
             (C1 - 1.5, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=QUIETO, lean=0, look=[0, -14], bl=.4)),
             # frase 12-13: vigila por la mira junto al fusil
@@ -432,10 +450,10 @@ def extras(T):
     if T_FG0 <= T < T0[6] - .3:
         fgk = [(T_FG0, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], ruta=[[-1.2, 0.5], [0.4, 0.5], [1.05, 0.5]], t1=T_TROP)),
                (T_TROP, dict(who="fg", foot=[1.1, 0.5], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-12, head=[0, -16, 4], look=[0, 14], bl=.12)),
-               (T_TROP + .9, dict(who="fg", foot=[1.1, 0.5], face="k_contento", pose=QUIETO, legIK=DE_PIE, lean=0, look=[12, 8], bl=.4)),
-               (T_BURLA, dict(who="fg", foot=[-0.3, 0.75], face="k_contento", pose=RODILLAS, legIK=RODILLA_L, lean=9, head=[0, 14, 8], look=[12, 10], risa=1, bl=.5))]
+               (T_TROP + .6, dict(who="fg", foot=[1.1, 0.5], face="k_contento", pose=QUIETO, legIK=DE_PIE, lean=0, look=[12, 8], bl=.4)),
+               (T_BURLA + .5, dict(who="fg", foot=[-0.3, 0.75], face="k_contento", pose=RODILLAS, legIK=RODILLA_L, lean=9, head=[0, 14, 8], look=[12, 10], risa=1, bl=.5))]
         c = act(fgk, T, H['fg']); c["risa"] = int(T >= T_BURLA)
-        if T_TROP <= T < T_TROP + .9: c["air"] = .0
+        if T_TROP <= T < T_TROP + .6: c["air"] = .0
         out.append(c)
     # frase 6: el pecoso con la almohada, el grandullón con la manta
     if T_BURLA - .6 <= T < T0[6] - .3:
@@ -472,15 +490,15 @@ def cuerda_poste(T, cam):
     if fov < 12 or not visible(cam, POSTE) or C1 <= T < C2: return []
     a0 = math.atan2(p[2] - POSTE[2], p[0] - POSTE[0]); out = []
     nv = NV if T >= T_ANT else (int((T - T_ATA0) / VUELTA) if T > T_ATA0 else 0)
-    sq = ss(T_NUDO, T_NUDO + .08, T); r = .14 * (1 - .1 * sq)
-    for k in range(nv):   # cada vuelta: media espiral por delante (sube un poco), más fina por los lados
-        y0 = 2.5 + k * .04 * (1 - .15 * sq)
-        out.append(dict(t="cuerda", w=5, col=ROPE, pts=[[POSTE[0] + math.cos(a) * r, y0 + .03 * (i / 12), POSTE[2] + math.sin(a) * r] for i, a in enumerate([a0 - math.pi / 2 + i * math.pi / 12 for i in range(13)])]))
-    front = [POSTE[0] + math.cos(a0) * r, 2.5 + max(0, nv - 1) * .04 + .03, POSTE[2] + math.sin(a0) * r]
+    sq = ss(T_NUDO, T_NUDO + .08, T); r = .17 * (1 - .12 * sq)
+    for k in range(nv):   # cada vuelta cruza en X por delante, abrazando fusil y poste (amarre), y se aprieta con el tirón
+        y0 = 2.56 + k * .035 * (1 - .2 * sq); tilt = (.07 if k % 2 == 0 else -.07) * (1 - .3 * sq)
+        out.append(dict(t="cuerda", w=6, col=ROPE, pts=[[POSTE[0] + math.cos(a) * r, y0 + tilt * math.sin(a - a0), POSTE[2] + math.sin(a) * r] for a in [a0 - math.pi / 2 + i * math.pi / 12 for i in range(13)]]))
+    front = [POSTE[0] + math.cos(a0) * r, 2.56 + max(0, nv - 1) * .035, POSTE[2] + math.sin(a0) * r]
     hand = {"hand": "dm", "near": POSTE}
     if T_ATA0 < T < T_ANT:   # el cabo da la vuelta al poste y va a su mano, flojo (con comba)
         u = (T - T_ATA0) / VUELTA; a = a0 + 2 * math.pi * (u - .12 * math.sin(2 * math.pi * u)); R = .3
-        q = [POSTE[0] + math.cos(a) * R, 2.5 + nv * .04 + .02, POSTE[2] + math.sin(a) * R]
+        q = [POSTE[0] + math.cos(a) * R, 2.58 + nv * .035, POSTE[2] + math.sin(a) * R]
         out.append(dict(t="cuerda", w=5, col=ROPE, sag=.06, pts=([front, q, hand] if math.cos(a - a0) > -.2 else [q, hand])))
     elif T_ANT <= T < 1.8:
         out.append(dict(t="cuerda", w=5, col=ROPE, sag=.12 * (1 - ss(T_NUDO - .1, T_NUDO, T)), pts=[front, hand]))   # floja → tensa con el tirón
@@ -503,8 +521,6 @@ def fx(T, cam):
     f = cuerda_poste(T, cam) + cuerda_gatillo(T, cam); p, l, fov = cam
     if 0 <= T - T_NUDO < .45: f.append(dict(t="polvo", p=[2.0, 2.62, -0.62], r=16 + 60 * (T - T_NUDO), col="230,215,180", a=1 - (T - T_NUDO) / .45))
     # frase 1: el cañón enemigo dispara
-    if 0 <= T - T_DISP1 < .14: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=70 + 260 * (T - T_DISP1)))
-    if T_DISP1 <= T < 6.0: u = T - T_DISP1; f.append(dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.9, r=22 + 30 * u, n=6, sp=.4 + u, rise=.4 + u, a=1 - u / .6))
     if 0 <= T - T_PING < .35: u = T - T_PING; f += [dict(t="chispa", p=[1.45, 2.05, 2.25], r=52 * (1 - u)), dict(t="polvo", p=[1.45, 2.05, 2.25], r=30 + 60 * u, a=1 - u / .35)]
     sg = sargento(T)
     if sg and T_SG0 <= T < tw(1, "siesta", fin=True) + .3:
@@ -512,15 +528,15 @@ def fx(T, cam):
     if 0 <= T - T_GOLPE < .3: u = T - T_GOLPE; f += [dict(t="polvo", p=[0.95, 0.3, 1.6], r=26 + 50 * u), dict(t="arco", p=[1.2, 0.9, 0.55], r=120, a0=-.6, a1=.9, a=1 - u / .3)]
     # frase 4: la mira (entra y sale fundida)
     m = ss(14, 6, fov)
-    if m > .02 and (T_SCOPE_IN < T < T_SCOPE_OUT + 1.2 or T >= C2): f.append(dict(t="mira", a=m))
+    if m > .02 and (T_SCOPE_IN < T < T_SCOPE_OUT + 1.7 or T >= C2): f.append(dict(t="mira", a=m))
     if T_SCOPE_IN < T < T_SCOPE_OUT + 1.2:
         for s_ in SALTOS:
             if 0 <= T - s_ < .15: f.append(dict(t="temblor", px=[540, 1400], r=60, a=1 - (T - s_) / .15))
     # frase 5: tropiezo
     if 0 <= T - T_TROP < .5: f.append(dict(t="temblor", p=[1.1, 1.4, 0.5], r=70, a=1 - (T - T_TROP) / .5))
     # frase 7: prismáticos (entra y sale fundido)
-    if T_PRIS_IN - .3 < T < T_VUELO0 + 1.0:
-        pa = ss(10, 4, fov) * (1 - ss(T_VUELO0 + .35, T_VUELO0 + .9, T))
+    if T_VUELO0 - .5 < T < T_ORB0:
+        pa = ss(12, 5, fov)
         if pa > .02: f.append(dict(t="prism", a=pa))
     # frase 8: el cañón dispara; nuestras balas rebotan
     if 0 <= T - T_DISP8 < .14: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=60 + 220 * (T - T_DISP8)))
