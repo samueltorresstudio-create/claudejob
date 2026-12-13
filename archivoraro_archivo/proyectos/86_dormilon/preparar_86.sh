@@ -11,5 +11,5 @@ f=$P/blender/trinchera86.glb; [ -f $f ] || { python3 -c "import bpy" 2>/dev/null
 printf 'export default "' > $W/glb86.js; base64 -w0 $f >> $W/glb86.js; printf '";\n' >> $W/glb86.js
 printf 'export default ' > $W/info86.js; cat $P/blender/trinchera86_info.json >> $W/info86.js; printf ';\n' >> $W/info86.js
 cd $P/three && python3 planos86.py
-cp scene86.js chars86_2d.js boc86.js comp86.html planos86.json hoja.py $W/
+cp scene86.js chars86_2d.js boc86.js comp86.html planos86.json hoja.py render86.js $W/
 echo "listo en $W"
