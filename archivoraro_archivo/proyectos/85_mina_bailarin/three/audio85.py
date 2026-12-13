@@ -107,7 +107,9 @@ rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
 bed = m.bed / rms(m.bed) * vr * .25; bed *= (1 - .3 * env)[:, None]
 fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6
 mix = bed + fx; mix[:, 0] += nar * .95; mix[:, 1] += nar * .95
-fo = int(.25 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0; mix = mix[:int(TOTAL * SR)]; mix /= np.abs(mix).max() / .92
+fo = int(.25 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0; mix = mix[:int(TOTAL * SR)]; g = .92 / np.abs(mix).max(); mix *= g
+if os.environ.get('SINVOZ'):  # mismo nivel de música y efectos, sin voz ni agachado (para poner luego la voz de ElevenLabs)
+    mix = (m.bed / rms(m.bed) * vr * .25 + fx)[:int(TOTAL * SR)] * g; mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0
 with wave.open(OUTF, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('audio', round(TOTAL, 2), 's')
