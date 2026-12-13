@@ -560,3 +560,10 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Nuevo `three/chk86.py`: avisa antes del render si las cabezas se tapan, si alguien queda cortado o sale demasiado cerca. La estufa se movió a x 7 (tapaba la vista). Los momentos clave van en tiras de 2–3 fotos (anticipación → acción → reacción). El 06 se partió en 06a (almohada y manta) y 06b (risa de pie).
 - Pendiente o mejorable: 16b y 02c quedan algo lejos; en 03 casi no se ve el dedo levantado; 01c tiene una estaca en primer plano a la derecha; 09 (agujero de cerca) se lee raro. El guion v1c sigue sin aprobar. Siguiente paso: clip de prueba.
 - Rehacer: `bash preparar_86.sh <carpeta>` y después `WS=<carpeta> node boc86.js planos86.json bocN`.
+
+### Vídeo 86 · bocetos v3: más detalle en el escenario (13-12-2026, noche)
+- Pedido: «Pon más detalles al escenario». Entregada `86_dormilon/boc/hoja86_v3.jpg` (36 planos en `boc/bocetos86_v3/`). Los planos y encuadres no cambian respecto a la v2.
+- Añadido en `trinchera86.py`:
+  - bloque `detalles3`: balda con latas, vela, botella y taza; fiambreras colgadas; espejito de afeitar; papeles clavados y una foto; bolsas de máscara de gas; mesa de caja con naipes y taburete; pico y pala; barril de agua; cajas de munición; cable del teléfono con comba; 2 escalas de asalto; casquillos junto al poste; camilla, brasero y sacos al este; bobina de alambre, piquetes y rueda de carro arriba;
+  - bloque `campo_detalle`: granero en ruinas, carro con sacos, postes del telégrafo, tiendas de campaña, cajas apiladas;
+  - 7 árboles de otoño más en el campo de detrás, que es lo que se ve en la mitad de arriba de los planos de la bahía.

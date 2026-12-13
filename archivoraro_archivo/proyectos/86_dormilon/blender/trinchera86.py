@@ -264,7 +264,7 @@ def autumn_tree(x, z, s, birch):
     for (dx, dy, dz, r) in [(0, 3.6, 0, 1.1), (-.8, 3.0, .2, .85), (.8, 3.1, -.2, .9), (.2, 4.3, .3, .8), (-.3, 2.8, .8, .7)]:
         lv.sph((x + dx * s, y + dy * s, z + dz * s), r * s, M[random.choice(['leafy', 'leafo', 'leafy'] if birch else ['leafo', 'leafr', 'leafg'])], seg=14, rings=9)
 for (x, z, s, b) in [(-30, 16, 1.3, 1), (-24, 19, 1.1, 1), (-34, 22, 1.5, 0), (16, 15, 1.2, 1), (22, 18, 1.4, 0), (30, 14, 1.0, 1), (-12, 24, 1.6, 0), (6, 26, 1.3, 1),
-                     (-42, -90, 2.2, 0), (-20, -98, 1.8, 1), (34, -95, 2.4, 0), (52, -88, 1.9, 1), (-60, -84, 2.0, 0), (70, -95, 2.2, 1)]:
+                     (20, 7.5, 1.3, 1), (28, 10, 1.5, 0), (37, 5.5, 1.2, 1), (45, 11, 1.6, 0), (24, 4, 1.0, 1), (54, 6, 1.4, 1), (60, 12, 1.8, 0), (-42, -90, 2.2, 0), (-20, -98, 1.8, 1), (34, -95, 2.4, 0), (52, -88, 1.9, 1), (-60, -84, 2.0, 0), (70, -95, 2.2, 1)]:
     autumn_tree(x, z, s, b)
 lv.finish(); tk.finish()
 dt = OB('tocones', .03)                     # árboles rotos en tierra de nadie (troncos pelados)
@@ -381,6 +381,99 @@ ef.cyl((fx_, fy_ - .1, fz_), (fx_, fy_ + 2.4, fz_), .03, M['post'], seg=6); ef.b
 for k in range(6):
     x = PX - 6 + k * 2.4; z = PZ + 2.2; y = hgt(x, z, False); ef.cyl((x, y - .2, z), (x + .05, y + .8, z), .04, M['iron'], seg=6)
 ef.finish()
+
+# ---------------- v3 · AÚN MÁS DETALLE (el usuario: «pon más detalles al escenario») ----------------
+d3 = OB('detalles3', .015)
+WB = BZ - .08                                   # cara de la pared de atrás de la bahía
+# balda en la pared de atrás con latas, vela, botella y taza
+d3.box((2.9, 1.35, WB - .06), (1.25, .04, .2), M['plank'])
+for x in (2.4, 3.4): d3.box((x, 1.27, WB - .03), (.04, .14, .1), M['post'])
+for k, x in enumerate([2.4, 2.55, 2.72]): d3.cyl((x, 1.37, WB - .07), (x, 1.37 + .1 + .03 * (k % 2), WB - .07), .04, M['tin' if k != 1 else 'rust'], seg=10)
+d3.cyl((2.95, 1.37, WB - .06), (2.95, 1.47, WB - .06), .025, M['pillow'], seg=8); d3.box((2.95, 1.5, WB - .06), (.02, .04, .02), M['flame'])
+d3.cyl((3.15, 1.37, WB - .07), (3.15, 1.6, WB - .07), .04, M['jar'], seg=10, r1=.02); d3.cyl((3.4, 1.37, WB - .07), (3.4, 1.46, WB - .07), .04, M['mug'], seg=10)
+# fiambreras y tazas colgadas de clavos
+for k, x in enumerate([-2.1, -1.85, -1.6]):
+    d3.cyl((x, 1.62, WB), (x, 1.62, WB - .05), .008, M['metal'], seg=4)
+    if k == 1: d3.cyl((x, 1.48, WB - .05), (x, 1.58, WB - .05), .05, M['mug'], seg=10)
+    else: d3.box((x, 1.48, WB - .03), (.18, .14, .05), M['metal'], rz=.1 * (k - 1))
+# espejito de afeitar y brocha
+d3.box((4.6, 1.55, WB - .02), (.22, .28, .03), M['frame']); d3.box((4.6, 1.55, WB - .04), (.17, .22, .02), M['glass'])
+d3.cyl((4.85, 1.3, WB - .05), (4.85, 1.42, WB - .05), .018, M['riflew'], seg=6); d3.sph((4.85, 1.45, WB - .05), .035, M['pillow'], seg=8, rings=5)
+# papeles clavados (órdenes, cartas, una foto)
+for (x, y, r) in [(-2.9, 1.42, .08), (-2.65, 1.5, -.12), (1.62, 1.72, .05), (3.9, 1.2, -.06)]: d3.box((x, y, WB - .02), (.2, .26, .01), M['pillow'], rz=r)
+d3.box((1.95, 1.7, WB - .02), (.16, .12, .01), M['paint'], rz=-.08)
+# bolsas de la máscara de gas colgadas
+for x in (1.3, 2.05): d3.cyl((x, 1.85, WB), (x, 1.85, WB - .06), .01, M['metal'], seg=4); ell(d3, (x, 1.6, WB - .09), (.13, .16, .07), 0, M['canvas'])
+# mesa de caja con naipes, taburete y tarro de tabaco (rincón de la izquierda de la bahía)
+d3.box((-2.1, .38, 1.75), (.6, .46, .45), M['crate'], ry=.15); d3.box((-2.1, .62, 1.75), (.66, .03, .5), M['plank'], ry=.15)
+for k in range(6): d3.box((-2.25 + k * .06, .64, 1.7 + .03 * math.sin(k * 2)), (.06, .005, .09), M['pillow'], ry=k * .5)
+d3.cyl((-1.9, .64, 1.85), (-1.9, .72, 1.85), .04, M['tin'], seg=10)
+for a in range(3): d3.cyl((-2.75 + .14 * math.cos(a * 2.1), .12, 1.55 + .14 * math.sin(a * 2.1)), (-2.75, .42, 1.55), .02, M['post'], seg=5)
+d3.cyl((-2.75, .42, 1.55), (-2.75, .46, 1.55), .17, M['plank'], seg=12)
+# pico y pala apoyados en la pared del fondo de la bahía
+d3.cyl((5.3, .15, 1.25), (5.25, 1.25, 1.35), .022, M['stake'], seg=6); d3.box((5.25, .26, 1.25), (.04, .3, .2), M['iron'])
+d3.cyl((5.3, .15, 1.6), (5.24, 1.15, 1.55), .022, M['stake'], seg=6); d3.box((5.24, 1.18, 1.55), (.05, .05, .5), M['iron'])
+# barril de agua con aros y cazo
+d3.cyl((4.95, .12, 2.05), (4.95, .82, 2.05), .26, M['post'], seg=14)
+for y in (.25, .7): d3.torus((4.95, y, 2.05), .265, .015, M['iron'], seg=16)
+d3.cyl((4.85, .82, 2.0), (4.7, .95, 1.9), .012, M['metal'], seg=5)
+# cajas de munición apiladas
+for k, (x, y, z, r) in enumerate([(4.15, .27, 2.15, .05), (4.15, .5, 2.15, -.08), (3.75, .27, 2.18, .1)]): d3.box((x, y, z), (.42, .23, .26), M['riflew' if k % 2 else 'crate'], ry=r)
+# cable del teléfono a lo largo de la pared de atrás (con comba)
+pw = [(-3.3, 1.95), (-1.2, 1.82), (0.9, 1.94), (3.0, 1.8), (5.3, 1.93)]
+for (x0, y0), (x1, y1) in zip(pw[:-1], pw[1:]): d3.cyl((x0, y0, WB - .02), (x1, y1, WB - .02), .007, M['wire'], seg=4)
+# escalas de asalto apoyadas en la pared del frente
+for lx in (-0.9, 4.7):
+    for dz_ in (-.2, .2): d3.cyl((lx + dz_, .55, -.55), (lx + dz_, 2.55, -1.08), .028, M['stake'], seg=6)
+    for k in range(6):
+        t = (k + .5) / 6; d3.cyl((lx - .2, .55 + 2.0 * t, -.55 - .53 * t), (lx + .2, .55 + 2.0 * t, -.55 - .53 * t), .018, M['stake'], seg=5)
+# casquillos de bala junto al poste
+for k in range(9): x = 1.5 + random.uniform(-.4, .4); z = -.25 + random.uniform(-.25, .3); d3.cyl((x, .16, z), (x + .04, .165, z + .02), .009, M['brass'], seg=6)
+# trinchera hacia el este (fondo de los planos): camilla apoyada, brasero, sacos de patatas y caja de granadas
+d3.cyl((9.4, .1, .82), (9.6, 2.0, .9), .025, M['stake'], seg=6); d3.cyl((9.9, .1, .82), (10.1, 2.0, .9), .025, M['stake'], seg=6)
+d3.box((9.75, 1.05, .86), (.5, 1.6, .02), M['canvas'], rx=-.05)
+d3.cyl((11.2, .12, .35), (11.2, .45, .35), .2, M['iron'], seg=12, r1=.15); d3.box((11.2, .5, .35), (.22, .08, .22), M['flame'])
+for (x, z) in [(12.0, .7), (12.35, .66), (12.15, .5)]: ell(d3, (x, .32, z), (.24, .22, .18), .3, M['sackm'])
+d3.box((7.9, .28, -.62), (.5, .26, .3), M['riflew'], ry=-.2)
+# arriba, detrás de la trinchera: bobina de alambre, piquetes, rueda de carro rota y cajas
+d3.torus((1.2, G + .2, BZ + 1.3), .32, .06, M['wire'], seg=14, axis='Z')
+for k in range(7): x = -3 + k * 1.4; d3.cyl((x, G - .2, BZ + 2.2), (x + .05, G + .9, BZ + 2.2), .03, M['iron'], seg=5)
+for k in range(6): x0 = -3 + k * 1.4; d3.cyl((x0, G + .7, BZ + 2.2), (x0 + 1.4, G + .65, BZ + 2.2), .006, M['wire'], seg=4)
+d3.torus((6.5, hgt(6.5, 5.5, False) + .45, 5.5), .55, .05, M['post'], seg=18, axis='Z')
+yw = hgt(6.5, 5.5, False) + .45
+for a in range(6): d3.cyl((6.5, yw, 5.5), (6.5 + .53 * math.cos(a * 1.05), yw + .53 * math.sin(a * 1.05), 5.5), .03, M['post'], seg=5)
+d3.box((7.4, hgt(7.4, 5.3, False) + .05, 5.3), (1.6, .08, .9), M['plank'], ry=.3)
+for (x, z) in [(-1.5, BZ + 1.6), (-1.0, BZ + 1.7)]: d3.box((x, G + .2, z), (.5, .35, .35), M['crate'], ry=random.uniform(-.4, .4))
+d3.finish()
+
+# el campo de detrás (se ve en la mitad de arriba de los planos de la bahía): granero en ruinas, carro, postes del telégrafo, tiendas, cajas
+d4 = OB('campo_detalle', .02)
+def gy(x, z): return hgt(x, z, False)
+bx_, bz_ = 32.0, 9.0; by_ = gy(bx_, bz_)                       # granero en ruinas (paredes rotas y vigas)
+d4.box((bx_, by_ + 1.4, bz_ - 2), (6, 2.8, .3), M['wall']); d4.box((bx_ - 3, by_ + 1.0, bz_), (.3, 2.0, 4), M['wall']); d4.box((bx_ + 3, by_ + .7, bz_ + .5), (.3, 1.4, 3), M['wall'])
+for k in range(4): d4.cyl((bx_ - 2.5 + k * 1.6, by_ + 2.8, bz_ - 2), (bx_ - 2.2 + k * 1.6, by_ + 1.2 + k * .3, bz_ + 1.5), .1, M['post'], seg=6)
+d4.box((bx_ - 1.5, by_ + 3.1, bz_ - 2), (2.5, .5, .3), M['wall'], rz=.2)
+wx, wz = 21.0, 5.5; wy = gy(wx, wz)                            # carro de suministros con sacos
+d4.box((wx, wy + .75, wz), (2.2, .12, 1.1), M['plank'], ry=.4)
+for (dx, dz) in [(-.75, -.6), (-.75, .6), (.75, -.6), (.75, .6)]:
+    c, sn = math.cos(.4), math.sin(.4); x = wx + dx * c + dz * sn; z = wz - dx * sn + dz * c
+    d4.torus((x, wy + .42, z), .4, .045, M['post'], seg=16, axis='Z')
+for k in range(3): ell(d4, (wx - .5 + k * .45, wy + 1.0, wz), (.28, .2, .22), .4, M['sackm'])
+d4.cyl((wx + 1.0, wy + .7, wz - .45), (wx + 2.4, wy + .3, wz - 1.1), .04, M['post'], seg=6)
+for k in range(9):                                             # postes del telégrafo con cables
+    x = 6 + k * 6.5; z = 7.0 + .5 * math.sin(k); y = gy(x, z)
+    d4.cyl((x, y - .3, z), (x, y + 4.2, z), .07, M['post'], seg=7); d4.box((x, y + 3.95, z), (.06, .06, .9), M['post'])
+    if k:
+        x0 = x - 6.5; z0 = 7.0 + .5 * math.sin(k - 1); y0 = gy(x0, z0)
+        for o in (-.35, .35): d4.cyl((x0, y0 + 4.0, z0 + o), (x, y + 4.0, z + o), .008, M['wire'], seg=4)
+for (tx, tz, r) in [(46, 8, .2), (49.5, 6.2, -.3), (52, 9.5, .1)]:   # tiendas de campaña
+    ty = gy(tx, tz)
+    for sd in (-1, 1): d4.box((tx, ty + .55, tz + sd * .45), (2.0, .08, 1.1), M['canvas'], ry=r, rx=sd * .9)
+for (x, z) in [(16, 4.6), (16.6, 4.4), (16.3, 4.5)]:              # cajas y sacos apilados
+    d4.box((x, gy(x, z) + .25, z), (.6, .45, .45), M['crate'], ry=random.uniform(-.3, .3))
+d4.box((16.3, gy(16.3, 4.5) + .7, 4.5), (.55, .4, .4), M['riflew'], ry=.2)
+for k in range(10): x = 13 + k * .65; ell(d4, (x, gy(x, 3.2) + .12 + .17 * (k % 2), 3.2), (.32, .13, .2), .1, M['sandbag2'])
+d4.finish()
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera86.glb'), export_format='GLB', export_apply=True)
 INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZ + .6], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, 1.6, DZ + .07])
 json.dump(INFO, open(os.path.join(OUT, 'trinchera86_info.json'), 'w'))
