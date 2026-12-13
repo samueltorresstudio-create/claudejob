@@ -29,8 +29,13 @@ def path(keys, T):
     i = max(j for j in range(len(keys) - 1) if keys[j][0] <= T)
     k0, k1 = keys[i], keys[i + 1]; r = (T - k0[0]) / (k1[0] - k0[0]); u = ease(r) * k0[4] + r * (1 - k0[4])
     km, k2 = keys[max(0, i - 1)], keys[min(len(keys) - 1, i + 2)]
+    # la mirada se interpola como DIRECCIÓN (10 m delante de la cámara): con puntos lejanos (la colina, a 60 m) el spline se desbocaba
+    def dl(k):
+        d = [k[2][j] - k[1][j] for j in range(3)]; n = math.sqrt(sum(v * v for v in d)); return [k[1][j] + d[j] / n * 10 for j in range(3)]
+    P = cr(km[1], k0[1], k1[1], k2[1], u); Lp = cr(dl(km), dl(k0), dl(k1), dl(k2), u)
+    Pl = [Lp[j] - cr(km[1], k0[1], k1[1], k2[1], u)[j] for j in range(3)]
     # fov en escala logarítmica (golpe de zoom uniforme)
-    return cr(km[1], k0[1], k1[1], k2[1], u), cr(km[2], k0[2], k1[2], k2[2], u), math.exp(math.log(k0[3]) + (math.log(k1[3]) - math.log(k0[3])) * u)
+    return P, [P[j] + Pl[j] for j in range(3)], math.exp(math.log(k0[3]) + (math.log(k1[3]) - math.log(k0[3])) * u)
 def mix_leg(a, b, k): return {kk: (mix(a[kk], b[kk], k) if isinstance(a[kk], list) else (a[kk] + (b[kk] - a[kk]) * k if isinstance(a[kk], (int, float)) else (b[kk] if k > .5 else a[kk]))) for kk in set(a) | set(b) if kk in a and kk in b}
 STEP = 200
 def walk2(dist, sgn=1, H=1.7, amp=1.0):
@@ -110,7 +115,7 @@ T_PREP, T_GOLPE = 7.75, 8.08   # patada
 # ---------------- cámara ----------------
 dv = [AG[k] - POSTE[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in dv)); dv = [v / L for v in dv]
 SCOPE = [0.45, 3.2, -2.6]                                  # cámara del plano 01ab (delante del parapeto)
-BEHIND = [POSTE[0] - dv[0] * 2.2, POSTE[1] + .75, POSTE[2] - dv[2] * 2.2]   # detrás del fusil, un poco por encima
+BEHIND = [POSTE[0] - dv[0] * 2.5 - .12, POSTE[1] + .9, POSTE[2] - dv[2] * 2.5]   # se ve el fusil atado al poste apuntando a la colina   # detrás del fusil, un poco por encima
 AGL = [AG[0], AG[1] - .1, AG[2]]
 DMBOX = [0.8, 1.84]
 # (t, p, l, fov, ease)  ease: 1 = suave, 0 = velocidad constante
@@ -118,10 +123,10 @@ CAM = [
     (0.0, [-7.9, 3.55, -0.62], [1.55, 2.40, -0.55], 32, 1),     # 01a un poco más abierto
     (2.2, [-6.6, 3.25, -0.50], [1.45, 2.25, -0.40], 32, .6),    # acercamiento lento
     (3.4, [-7.4, 3.85, -0.30], [1.00, 1.75, 1.40], 32, .6),     # le sigue hasta la caja (bahía)
-    (4.15, BEHIND, [AG[0], AG[1] - 1.2, AG[2]], 34, .5),        # detrás del fusil: se ve la línea hasta la colina
+    (4.15, BEHIND, [AG[0], AG[1] - 14.0, AG[2]], 36, .5),        # detrás del fusil: se ve la línea hasta la colina
     (4.75, SCOPE, AGL, 4.6, .3),                                 # golpe de zoom siguiendo la línea
     (5.75, [SCOPE[0] + .03, SCOPE[1] + .01, SCOPE[2]], AGL, 4.0, 1),   # el cañón asoma y dispara
-    (6.05, [-1.2, 4.3, -0.9], [1.0, 2.2, 1.3], 24, .2),         # barrido de vuelta por encima del parapeto
+    (6.05, [-5.0, 5.6, -1.2], [1.0, 2.2, 1.2], 28, .2),         # barrido de vuelta por encima del parapeto
     (6.55, [-8.6, 4.75, -0.70], [1.05, 2.30, 1.15], 32, 1),     # bahía: ¡ping!
     (8.1, [-8.4, 4.60, -0.55], [1.05, 2.30, 1.15], 32, 1),      # patada
     (TOT, [-7.3, 4.10, -0.35], [1.0, 2.10, 1.30], 30, 1)]       # acercamiento lento mientras grita
@@ -202,7 +207,7 @@ def fx(T):
         if T_DISP <= T: u = T - T_DISP; f.append(dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.9, r=22 + 30 * u, n=6, sp=.4 + u, rise=.4 + u))
     if 0 <= T - T_PING < .35: u = T - T_PING; f += [dict(t="chispa", p=[1.45, 2.05, 2.25], r=52 * (1 - u)), dict(t="polvo", p=[1.45, 2.05, 2.25], r=30 + 60 * u)]
     if T >= T_SG0 and T < 11.4:
-        sg = sargento(T); y = 2.65
+        sg = sargento(T); y = 2.3
         if sg and (int(T * 3) % 2 == 0 or T > 8.4): f.append(dict(t="vapor", p=[sg["foot"][0], y, sg["foot"][1]], r=30 + 8 * math.sin(T * 9)))
     if 0 <= T - T_GOLPE < .3:
         u = T - T_GOLPE; f += [dict(t="polvo", p=[0.95, 0.3, 1.6], r=26 + 50 * u), dict(t="arco", p=[1.2, 0.9, 0.55], r=120, a0=-.6, a1=.9)]
