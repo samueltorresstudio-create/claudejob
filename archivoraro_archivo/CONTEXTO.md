@@ -637,3 +637,23 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - que el usuario vea la v5;
   - aprobar el guion v1c;
   - clip de prueba.
+
+### Vídeo 86 · bocetos v6 (13-12-2026, noche): suelo, accesorios y logo del canal
+- El usuario: «esos detalles del fondo son feísimos; la barba está mal, el gorro y algunos accesorios están mal puestos; que no se te olvide poner la bandera o algo con el logo del canal».
+- Entregada `86_dormilon/boc/hoja86_v6.jpg`, con los 38 planos en `boc/bocetos86_v6/`.
+- Suelo:
+  - colores del terreno con ruido en varias escalas y bordes difuminados (`nz2` en `scene86.js`), hierba seca y barro seco de tonos parecidos, barro oscuro solo en los cráteres;
+  - hojas = hojitas planas con silueta de hoja (antes cajitas tipo Lego);
+  - cascos tirados con cúpula y ala (antes aros negros).
+- Accesorios:
+  - barba recortada también a la cabeza;
+  - el gorro de dmT estira la copa (ya no asoma la cabeza por encima);
+  - el pecoso lleva el barboquejo bajo la barbilla y el LOGO del canal en el casco;
+  - bigote káiser más bajo.
+- Bandera del canal: FLAG_POS = [9.5, 1.05, 1.75], al fondo de la trinchera; sale en casi todos los planos de la bahía.
+- Reglas nuevas en `quejas_usuario.md` (86 v6). En la fusión se conservó también lo que había añadido el chat del 85.
+- Comprobador: solo lo esperable en bocetos (sin sonido).
+- Pendiente:
+  - que el usuario vea la v6;
+  - aprobar el guion v1c;
+  - clip de prueba.
