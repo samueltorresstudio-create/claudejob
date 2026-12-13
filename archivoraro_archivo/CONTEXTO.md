@@ -538,3 +538,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Ritmo:
     - FL 1.25 → .9;
     - en los vuelos el arco tiene tope de 3 m y la mirada sube con la cámara.
+### Vídeo 86 · el dormilón — estado (13-12-2026, tarde)
+- Guion v1c (`textos/guion_86_dormilon.txt`): cambios pedidos por el usuario «caballete → poste», «estrella → lucecita», «cordel → cuerda». El usuario NO lo ha aprobado formalmente: dijo «Por ahora haz los bocetos».
+- BOCETOS v1 hechos (`proyectos/86_dormilon/boc/hoja86_v1.jpg` y `boc/bocetos86_v1/`). Sistema nuevo, todo dentro de `86_dormilon/` (no toca el 85):
+  - `blender/trinchera86.py` → trinchera de OTOÑO nueva (tiza blanca, mimbre trenzado entre estacas, chapas onduladas, hojas caídas, abedules amarillos, refugio con estufa, teléfono, tinaja de ron), POSTE con el fusil atado y la cuerda del gatillo cruzando la trinchera hasta la caja donde duerme; COLINA enemiga con la PLANCHA de acero y su agujerito contra el cielo (objeto `ojo_plancha` para apagarla); RECIBIDOR con puerta y MIRILLA en x=-220 (`ojo_mirilla` para ponerla negra). El .glb no se sube (se regenera, ~2 min).
+  - `three/scene86.js` (derivado de scene82: ambientes otono/mediodia, SHOT con profundidad y sol, `show`/`hide`, HGT por rayo), `chars86_2d.js` (reparto NUEVO: dm dormilón con gorro de lana y capote, dmT con el gorro tapándole los ojos, dmP en pijama; sg sargento gorra de plato y bigote de morsa; pc pecoso; fg flaco gafas; gr grandullón; fondo tl/vd/ps; en francotirador enemigo con bigote de puntas), `comp86.html` (DRAW2 del 85 + FX86: mira, prismáticos, chispa, brillo, estrella, fogonazo, bala dorada, vapor, gota, latido, cuerda), `boc86.js`, `planos86.py`, `encuadre86.py`, `hoja.py`. Montar: `bash proyectos/86_dormilon/preparar_86.sh /tmp/ws86`.
+  - Pendiente de mejorar: el dormilón «sentado» en la caja se lee regular; dentro de la trinchera estrecha los personajes salen muy grandes; el sargento tapa al dormilón en b16.

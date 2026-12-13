@@ -188,6 +188,6 @@ void main(){float z=texture2D(tD,vU).x;float d=z>=1.?400.:-perspectiveDepthToVie
  float R=floor(v/65536.),G=floor((v-R*65536.)/256.),B=v-R*65536.-G*256.;gl_FragColor=vec4(R/255.,G/255.,B/255.,1.);}`}));DS.add(DQ);
 // HGT(x,z): altura del suelo (rayo hacia abajo contra el escenario; ignora cuerdas, hojas y personajes)
 const _rc=new THREE.Raycaster();
-window.HGT=(x,z)=>{const L=[];scene.traverse(o=>{if(o.isMesh&&o.visible&&o.material.type!=='ShaderMaterial'&&!o.isSprite&&!/^(hojas|cuerda|matas|alambradas|ojo_|copas|cables|bandera)/.test(o.name)&&!/^(hojas|cuerda|matas|alambradas|copas|bandera)/.test(o.parent&&o.parent.name||''))L.push(o);});
+window.HGT=(x,z)=>{const L=[];scene.traverse(o=>{if(o.isMesh&&o.visible&&o.material.type!=='ShaderMaterial'&&!o.isSprite&&!/^(hojas|cuerda|matas|alambradas|ojo_|copas|cables|bandera|fusil|poste|farol)/.test(o.name)&&!/^(hojas|cuerda|matas|alambradas|copas|bandera|fusil|poste|farol)/.test(o.parent&&o.parent.name||''))L.push(o);});
  _rc.set(new THREE.Vector3(x,60,z),new THREE.Vector3(0,-1,0));const h=_rc.intersectObjects(L,false);return h.length?h[0].point.y:0;};
 window.INFO86=INFO86;

@@ -44,17 +44,19 @@ FONDO_E = [dict(who="tl", foot=[6.0, 0.45], face="k_contento", pose=TAZA, look=[
 FONDO_W = [dict(who="tl", foot=[-8.0, 0.45], face="k_chulo", pose=TELEF, look=[10, 0]), dict(who="vd", foot=[-3.0, 0.35], face="k_contento", pose=REMUEVE, look=[-10, 4]),
            dict(who="ps", foot=[-15.3, -0.35], face="k_chulo", pose=PERIS, look=[0, -10])]
 FONDO = FONDO_W
-SENTADO_CAJA = {"hip": [0, 360], "L": [-40, 0], "R": [40, 0], "kneeOut": .7}
+SENTADO_CAJA = {"hip": [0, 600], "L": [-110, 0], "R": [110, 0], "kneeOut": .9}
 # EL DORMILÓN dormido SENTADO en su caja contra la pared de atrás, el gorro tapándole los ojos; la cuerda llega a su mano
 def dormido(cara="k_contento", pose=DORMIDO, x=0.8, z=0.42, **k):
     d = dict(who="dmT", foot=[x, z], face=cara, pose=pose, legIK=SENTADO_CAJA, lean=-6, head=[0, -10, -6], zBias=.5); d.update(k); return d
 RIFLE = [(2.0, 2.75, -0.78), (2.2, 2.6, -1.5)]
-def ep(cs, yaw=-90, elev=5, fov=40, pies=1720, extra=(), **k):
+def ep(cs, yaw=-90, elev=5, fov=40, pies=1680, extra=(), **k):
     return EP([(c[0], c[1], c[2], c[3]) for c in cs], yaw=yaw, elev=elev, fov=fov, pies=pies, extra=extra, **k)
 cam_scope = [I['poste'][0] - .05, I['poste'][1] + .13, I['poste'][2] + .35]
 HIDE_RIFLE = ["fusil", "cuerdas_poste", "poste", "cuerda"]
 import math
 dv = [AG[k] - cam_scope[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in dv)); dv = [v / L for v in dv]
+cam_scope = [cam_scope[k] + dv[k] * 1.8 for k in range(3)]   # delante del parapeto: nada tapa la vista estrecha
+CUERDA = [I['trig'], [1.88, 1.6, -0.5], [1.7, 0.62, -0.5], [1.4, 0.36, -0.2], [0.95, 0.36, 0.15], I['hand']]
 # ---------- escenario y reparto ----------
 shot("e1_escenario", dict(p=[-9, 6.2, 8.5], l=[2, 0.6, -2.5], fov=46), FONDO_W)
 shot("e1b_colina", dict(p=[1.5, 3.4, 1.2], l=[3, 7.5, -62], fov=26))
@@ -69,29 +71,30 @@ shot("b1_gancho", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE),
      [dict(who="dm", foot=[1.55, -0.55], face="k_contento", pose=NUDO, lean=-4, head=[0, -8, 4], look=[8, -10])] + FONDO_E,
      fx=[dict(t="chispa", p=[2.9, 2.45, -1.25], r=46), dict(t="polvo", p=[2.9, 2.45, -1.25], r=40)])
 # b2 PATADA: dormido en su caja; el sargento le da una patada en la bota (rabia, vapor); al fondo uno asoma un casco en un palo: agujero
-shot("b2_patada", ep([(0.8, 0, 0.42, 1.3), (1.5, 0, -0.25, H['sg'])], extra=RIFLE),
-     [dormido(), dict(who="sg", foot=[1.5, -0.25], face="k_rabia", pose=SENALA_ABAJO, legIK=PATADA, lean=8, head=[0, 14, 8], look=[10, 10]),
+shot("b2_patada", ep([(0.8, 0, 0.42, 1.75), (2.2, 0, -0.3, H['sg'])], extra=RIFLE),
+     [dormido(), dict(who="sg", foot=[2.2, -0.3], face="k_rabia", pose=SENALA_ABAJO, legIK=PATADA, lean=8, head=[0, 14, 8], look=[10, 10]),
       dict(who="gr", foot=[4.6, -0.55], face="k_sorpresa", pose=CASCOPALO, look=[0, -12])] + FONDO_E[1:],
-     fx=[dict(t="vapor", p=[1.5, 2.6, -0.25], r=34), dict(t="chispa", p=[4.75, 3.35, -0.55], r=30)])
+     fx=[dict(t="vapor", p=[2.2, 2.6, -0.3], r=34), dict(t="chispa", p=[4.75, 3.35, -0.55], r=30)])
 # b3 DEDO: ni se levanta el gorro: solo levanta un dedo; el sargento se queda con la boca abierta
-shot("b3_dedo", ep([(0.8, 0, 0.42, 1.3), (1.5, 0, -0.3, H['sg'])], elev=3),
+shot("b3_dedo", dict(p=[-4.6, 2.0, 0.1], l=[1.2, 1.15, 0.0], fov=40),
      [dormido(pose=DEDO), dict(who="sg", foot=[1.5, -0.3], face="k_sorpresa", lean=-6, head=[0, -10, -6], look=[12, 12])] + FONDO_E[:1])
 # b4 MILÍMETRO: el sol baja; mueve el fusil un milímetro; vista por la mira saltando hacia la colina
 shot("b4_ajusta", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE) | dict(mood=["mediodia", "otono", .6]),
      [dict(who="dm", foot=[1.55, -0.55], face="k_chulo", pose=NUDO, lean=-3, look=[6, -12])] + FONDO_E[:2])
 shot("b4b_mira", dict(p=cam_scope, l=[AG[0] + .9, AG[1] + .3, AG[2]], fov=2.6, hide=HIDE_RIFLE), fx=[dict(t="mira")])
 # b5 CUERDA: la cuerda va del gatillo a su dedo cruzando la trinchera; el flaco casi tropieza y se queda a la pata coja
-shot("b5_cuerda", ep([(0.8, 0, 0.42, 1.3), (-0.4, 0, -0.1, H['fg'])], extra=RIFLE),
-     [dormido(), dict(who="fg", foot=[-0.4, -0.1], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-10, head=[0, -14, 4], look=[0, 14])] + FONDO_E)
+shot("b5_cuerda", ep([(0.8, 0, 0.42, 1.75), (-0.8, 0, -0.45, H['fg'])], extra=RIFLE),
+     [dormido(), dict(who="fg", foot=[-0.8, -0.45], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-10, head=[0, -14, 4], look=[0, 14])] + FONDO_E,
+     fx=[dict(t="cuerda", pts=CUERDA)])
 # b6 BURLA: «Dormilón, ¿te traemos la almohada?» — el pecoso con la almohada, el grandullón con la manta, el flaco se parte de risa
-shot("b6_burla", ep([(0.8, 0, 0.42, 1.3), (-0.3, 0, -0.35, H['pc']), (2.0, 0, -0.1, H['gr']), (-1.2, 0, 0.45, H['fg'])]),
+shot("b6_burla", ep([(0.8, 0, 0.42, 1.75), (-0.3, 0, -0.35, H['pc']), (2.0, 0, -0.1, H['gr']), (-1.2, 0, 0.45, H['fg'])]),
      [dormido(), dict(who="pc", foot=[-0.3, -0.35], face="k_contento", pose=ALMOHADA, lean=6, head=[0, 16, 8], look=[10, 12]),
       dict(who="gr", foot=[2.0, -0.1], face="k_contento", pose=MANTA, lean=-6, head=[0, -14, -8], look=[-10, 12]),
       dict(who="fg", foot=[-1.2, 0.45], face="k_contento", pose=RISA, lean=12, head=[0, 22, 8], look=[12, 8])] + FONDO_E[:1])
 # b7 PRISMÁTICOS: el sargento en el escalón mira la colina con los prismáticos
-shot("b7_prismaticos", ep([(0.4, .55, -0.6, H['sg'])], yaw=-70),
+shot("b7_prismaticos", ep([(0.4, .55, -0.6, H['sg'])]),
      [dict(who="sg", foot=[0.4, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14])] + FONDO_E[:2])
-shot("b7b_vista_prism", dict(p=[0.4, 3.15, -0.75], l=[PL[0], PL[1] + .55, PL[2]], fov=5.5, hide=HIDE_RIFLE), fx=[dict(t="prism")])
+shot("b7b_vista_prism", dict(p=[0.45, 3.2, -2.6], l=[PL[0], PL[1] + .55, PL[2]], fov=5.5, hide=HIDE_RIFLE), fx=[dict(t="prism")])
 # b8 ENEMIGO: detrás de su plancha, tan tranquilo: café en la mano, se retuerce el bigote; nuestras balas hacen chispas en la plancha
 shot("b8_enemigo", dict(p=[PL[0] + 2.6, PL[1] + 1.6, PL[2] - 3.4], l=[PL[0] - .1, PL[1] + .6, PL[2] - .2], fov=50),
      [dict(who="en", foot=[PL[0] + .25, PL[2] - .75], dy=-.05, face="k_chulo", pose=RETUERCE, legIK=SENTADO, lean=-6, look=[-12, 0], zBias=.2)],
@@ -101,20 +104,20 @@ shot("b8b_balas", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0], PL[1]
 # b9 AGUJERITO: la cámara se acerca al agujero (del tamaño de una moneda); se para la música
 shot("b9_agujero", dict(p=[AG[0] - dv[0] * 2.2, AG[1] - dv[1] * 2.2, AG[2] - dv[2] * 2.2], l=AG, fov=16))
 # b10 CORTE 1 · CASA: el dormilón en pijama mira por la mirilla: se ve luz
-shot("b10_mirilla_luz", dict(p=[-218.0, 1.5, 1.0], l=[-219.7, 1.3, -2.3], fov=46),
-     [dict(who="dmP", foot=[-219.25, -1.85], face="k_contento", lean=-10, head=[0, -12, -6], look=[-14, -6])], fx=[dict(t="brillo", p=MI, r=26)])
+shot("b10_mirilla_luz", dict(p=[-218.4, 1.45, 3.0], l=[-219.9, 1.25, -2.3], fov=40),
+     [dict(who="dmP", foot=[-220.35, -1.95], face="k_contento", lean=10, head=[0, 14, 6], look=[14, -4])], fx=[dict(t="brillo", p=MI, r=26)])
 # b11 alguien pone el ojo al otro lado: la mirilla se pone negra; se lleva un susto
-shot("b11_mirilla_oscura", dict(p=[-218.0, 1.5, 1.0], l=[-219.7, 1.3, -2.3], fov=46, show=["ojo_mirilla"]),
-     [dict(who="dmP", foot=[-219.0, -1.5], face="k_sorpresa", pose=UP, lean=8, head=[0, 12, 6], look=[-14, -6])])
+shot("b11_mirilla_oscura", dict(p=[-218.4, 1.45, 3.0], l=[-219.9, 1.25, -2.3], fov=40, show=["ojo_mirilla"]),
+     [dict(who="dmP", foot=[-220.35, -1.6], face="k_sorpresa", pose=UP, lean=-8, head=[0, 12, 6], look=[-14, -6])])
 # b12 CORTE 2 · vuelta a la trinchera: el agujero de la plancha brilla como una lucecita (por la mira)
 shot("b12_lucecita", dict(p=cam_scope, l=AG, fov=1.6, hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="brillo", px=[540, 900], r=22)])
 # b13 EL SARGENTO VIGILA: ojo en la mira, sudando, latido; el dormilón ronca en su caja
-shot("b13_vigila", ep([(0.8, 0, 0.42, 1.3), (1.5, .55, -0.55, H['sg'])], extra=RIFLE),
+shot("b13_vigila", ep([(0.8, 0, 0.42, 1.75), (1.5, .55, -0.55, H['sg'])], extra=RIFLE),
      [dormido(), dict(who="sg", foot=[1.5, -0.55], face="k_sorpresa", pose=MIRA, lean=-8, head=[0, -10, 4], look=[8, -8])] + FONDO_E[:1],
      fx=[dict(t="gota", p=[1.25, 2.95, -0.55], r=20), dict(t="latido", a=.4)])
 shot("b13b_se_apaga", dict(p=cam_scope, l=AG, fov=1.6, show=["ojo_plancha"], hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="latido", a=.5)])
 # b14 TIRA DE LA CUERDA: no despierta al dormilón; fogonazo; la cámara seguirá a la bala dorada
-shot("b14_disparo", ep([(0.8, 0, 0.42, 1.3), (0.0, 0, 0.0, H['sg'])], extra=RIFLE),
+shot("b14_disparo", ep([(0.8, 0, 0.42, 1.75), (0.0, 0, 0.0, H['sg'])], extra=RIFLE),
      [dormido(), dict(who="sg", foot=[0.0, 0.0], face="k_rabia", pose=TIRA, lean=-10, head=[0, -14, -6], look=[12, -8])] + FONDO_E[:1],
      fx=[dict(t="fogonazo", p=[2.6, 2.95, -1.75], r=150, ang=-.4)])
 shot("b14b_bala", dict(p=[AG[0] - dv[0] * 9 + .5, AG[1] - dv[1] * 9 + .3, AG[2] - dv[2] * 9], l=AG, fov=30),
@@ -123,7 +126,10 @@ shot("b15_impacto", dict(p=[PL[0] + 1.8, PL[1] + 1.5, PL[2] - 3.2], l=[PL[0], PL
      [dict(who="en", foot=[PL[0] + .25, PL[2] - .95], face="k_sorpresa", pose=UP, legIK=SENTADO, lean=-14, head=[0, -20, -10], zBias=.2)],
      fx=[dict(t="estrella", p=[PL[0] + .1, PL[1] + 1.25, PL[2] - .8], r=150)])
 # b16 FINAL: la lucecita vuelve a brillar; el dormilón ni se entera; el sargento le pone la almohada detrás de la cabeza
-shot("b16_final", ep([(0.8, 0, 0.42, 1.3), (0.1, 0, -0.1, H['sg']), (2.2, 0, -0.4, H['pc'])]),
+shot("b16_final", dict(p=[-5.0, 2.0, 0.1], l=[1.0, 1.15, 0.0], fov=40),
      [dormido(), dict(who="sg", foot=[0.1, -0.1], face="k_contento", pose=ALMOHADA, lean=10, head=[0, 18, 8], look=[10, 14]),
       dict(who="pc", foot=[2.2, -0.4], face="k_sorpresa", look=[-12, 8])] + FONDO_E[:2])
+# la cuerda del gatillo a la mano se dibuja también en 2D encima (en 3D es tan fina que no se lee)
+for s_ in P:
+    if any(c.get('who') == 'dmT' for c in s_['chars']) and not any(f.get('t') == 'cuerda' for f in s_.get('fx', [])): s_['fx'] = [dict(t='cuerda', pts=CUERDA)] + s_.get('fx', [])
 json.dump(P, open('planos86.json', 'w'), indent=0); print(len(P), 'planos')
