@@ -1,35 +1,42 @@
-TANDA 21 (13-12-2026) · VÍDEO 85 · pedida desde la sesión del 84 («dame 5 ideas»).
-Método: unas 25 en sucio, filtradas con las 6 piezas del 80/82 (gancho que parece locura, peligro de muerte, frase misteriosa,
-enemigo confiado al que pierde su propia ventaja, «Verás:» creíble con algo de casa, remate del que se burlaba). Inventadas pero creíbles.
+TANDA 21 (13-12-2026) · VÍDEO 85 · el usuario sobre la tanda 20 (el zombi, la mina devuelta, los cañones contra su trinchera):
+«Quiero que pienses ideas que sean REALES, como la del vídeo del obstáculo ese para tanques» (= la referencia del ERIZO CHECO,
+`referencias/ref_guerra_x2_analisis.md`).
+Fórmula del erizo: un OBJETO DE GUERRA REAL que parece una tontería → el enemigo se ríe → lo pone a prueba y falla → comparación
+de casa (la pieza de juguete a oscuras) → el enemigo queda humillado y remata el protagonista impasible.
 
-1. EL CRISTALERO · ciudad en ruinas, contra un francotirador
-Gancho: rompe a martillazos todas las ventanas de su propio edificio, en pleno invierno.
-Burla: «¿Quieres que nos congelemos?» Misteriosa: «Una ventana rota es una diana; cien son un escondite».
-Verás: si solo hay una ventana rota, todos saben dónde estás; si están todas rotas, nadie sabe detrás de cuál.
-Remate: el francotirador enemigo dispara a ventanas vacías; el que se burlaba le ve el fogonazo y dispara.
+1. LA MINA QUE NO EXPLOTA («el bailarín») · mina antitanque · REAL
+Gancho: «Este soldado se pone a saltar encima de una mina… con los dos pies.»
+Burla: el enemigo, desde su tanque, se parte de risa: «¿Esa es vuestra trampa? ¡Si no explota!»
+Verás: la mina no salta con una persona: necesita el peso de un coche, como la báscula del baño, que no se mueve si le pones una pluma.
+Prueba: el comandante manda a sus soldados a pisarlas: nada. Avanza con el tanque, riéndose… ¡BUM!
+Remate: el comandante, chamuscado, sale por la escotilla. El soldado le saluda desde encima de otra mina, saltando.
 
-2. EL PASTOR · tierra de nadie, contra un ametrallador
-Gancho: vacía las balas de sus cartuchos y cada noche, a las tres, se pone a disparar al cielo.
-Burla: «¿Fuegos artificiales?» Misteriosa: «Hoy se enfada. Dentro de una semana, ni se levanta».
-Verás: como el cuento del lobo: la primera noche la ametralladora barre todo; a la séptima, el ametrallador ya ni mira.
-Remate: la séptima noche cruzan todos mientras él dispara al cielo; el que se burlaba llega el primero al nido.
+2. LA BOLA CON CUERNOS («el ganadero») · mina naval con cuernos de Hertz · REAL
+Gancho: «Este marinero le pone cuernos a una bola de hierro… y la tira al mar.»
+Burla: el capitán enemigo, con los prismáticos: «¿Qué es eso, una vaca flotando?» y pasa al lado sin miedo.
+Verás: cada cuerno es de plomo blando con un tubito de cristal dentro; si un barco lo dobla, el cristal se rompe y el líquido enciende la mina, como la pulsera de luz de las fiestas, que se enciende al doblarla.
+Prueba: le disparan con el fusil y las balas rebotan; la empujan con un remo y no pasa nada; el barco la roza con el casco…
+Remate: ¡BUM! El capitán acaba flotando agarrado a un cuerno. El marinero: «Muuu».
 
-3. LA RADIO DE LAS VACAS · campo abierto, contra la artillería enemiga
-Gancho: se lleva la única radio del batallón a un campo vacío y la deja ahí, encendida, hablando sola.
-Burla: «¿Para que hable con las vacas?» Misteriosa: «Que la escuchen».
-Verás: como encontrar el móvil en casa por el sonido: el enemigo dispara a donde oye la radio.
-Remate: los cañones enemigos machacan el campo vacío, enseñan sus fogonazos y el que se burlaba manda la respuesta.
+3. EL AGUJERO DEL SUELO («el jardinero») · sumidero de granadas en la trinchera · REAL (1.ª GM)
+Gancho: «Este soldado se pasa la noche haciendo agujeros en el suelo de la trinchera… con la granada enemiga a punto de llegar.»
+Burla: «¿Vas a plantar patatas, jardinero?» Y al otro lado el lanzador enemigo se ríe: cada noche les cuela una granada.
+Verás: el agujero es estrecho y hondo, al lado de cada puesto; la granada que cae dentro explota hacia ARRIBA, como un petardo dentro de una botella, y la metralla se va al cielo.
+Prueba: cae una granada, la empuja con la bota al agujero, ¡pum!, solo sale una columna de tierra. Otra, y otra.
+Remate: el lanzador enemigo, rojo de rabia, tira la caja entera de granadas; el jardinero las va metiendo en los agujeros silbando.
 
-4. EL AGUA DE BEBER · colina helada, contra un asalto
-Gancho: tira por la ladera toda el agua de beber del batallón, a quince bajo cero.
-Burla: «¿Y mañana qué bebemos, nieve?» Misteriosa: «Mañana bebemos nosotros. Ellos no suben».
-Verás: es la cuesta de tu calle helada: por la mañana nadie la sube sin caerse.
-Remate: el asalto enemigo resbala ladera abajo uno tras otro; el que se burlaba los recibe abajo.
+4. LOS ESPÁRRAGOS («el agricultor») · Espárragos de Rommel · REAL (Normandía, 1944)
+Gancho: «Este soldado se pasa semanas plantando troncos en mitad de los campos… mientras se prepara una invasión.»
+Burla: el piloto enemigo, desde el aire: «¿Estáis plantando espárragos?»
+Verás: los planeadores no tienen motor y necesitan un campo despejado para aterrizar, como el avión de papel que se estrella si hay sillas en medio.
+Prueba: llegan los planeadores de noche, eligen el campo más llano, bajan…
+Remate: el planeador se queda ensartado en un tronco, con las alas para un lado y la cola para el otro. El soldado le cuelga un cartel: «Prohibido aparcar».
 
-5. EL JARDINERO · llanura, contra una columna de tanques
-Gancho: le quita las cadenas a su propio tanque y lo entierra hasta la torreta.
-Burla: «¿Vas a plantar tanques?» Misteriosa: «Un tanque que no se mueve no se ve».
-Verás: como el iceberg: casi todo está debajo y lo que asoma es tan pequeño que no hay quien le acierte.
-Remate: los tanques enemigos avanzan confiados buscando tanques; el que se burlaba dispara desde el agujero.
+5. LOS GLOBOS («el payaso») · globos de barrera · REAL (Londres)
+Gancho: «Este soldado ata globos gigantes por toda la ciudad… mientras vienen los bombarderos.»
+Burla: el piloto enemigo, en picado: «¿Vais a celebrar un cumpleaños?»
+Verás: cada globo cuelga de un cable de acero invisible; el avión no puede bajar a tirar las bombas, como el hilo que no ves y te corta el paso en un pasillo a oscuras.
+Prueba: esquiva el primer globo, se ríe, baja más…
+Remate: el ala toca un cable y se corta como mantequilla. El piloto cae en paracaídas… y se queda colgado de un globo. El soldado le saluda.
 
-Pasada por quejas_usuario.md (A). No repiten tandas 1-20. Esperando elección.
+Pasado por quejas_usuario.md (A). No repiten tandas 1-20. Esperando elección.
