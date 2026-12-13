@@ -135,10 +135,10 @@ shot("06b_burla_risa", ep([(-1.0, 0, -0.6, H['fg']), (-1.9, 0, 0.45, H['tl'])], 
 # 07 PRISMÁTICOS: el sargento sube al escalón y mira la colina; lo que ve: la plancha de acero en la cresta
 shot("07a_prismaticos", ep([(0.3, .55, -0.6, H['sg'])], extra=RIFLE, m=1.7),
      [dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14])] + FONDO_E[:1])
-shot("07b_vista_prismaticos", dict(p=[0.45, 3.2, -2.6], l=[PL[0], PL[1] + .55, PL[2]], fov=5.5, hide=HIDE_RIFLE), fx=[dict(t="prism")])
+shot("07b_vista_prismaticos", dict(p=[0.45, 3.2, -2.6], l=[AG[0] - .5, AG[1] - .1, AG[2]], fov=3.6, hide=HIDE_RIFLE), fx=[dict(t="prism")])
 # 08 ENEMIGO: detrás de su plancha, tan tranquilo, con su café, retorciéndose el bigote; nuestras balas solo hacen chispas
-EN = [PL[0] + .15, PL[2] - .8]
-cam_en = dict(p=[PL[0] + 3.6, PL[1] + 1.25, PL[2] - 2.6], l=[PL[0] + .1, PL[1] + .6, PL[2] - .4], fov=40)
+EN = [PL[0] + .8, PL[2] - .6]   # sentado de lado junto a la plancha, el hombro pegado al canto
+cam_en = dict(p=[PL[0] + 4.9, PL[1] + 2.0, PL[2] - 5.8], l=[PL[0] - .05, PL[1] + 1.25, PL[2] - .3], fov=34)   # más lejos: se ve él entero, la plancha y el agujero
 shot("08a_enemigo_cafe", cam_en, [dict(who="en", foot=EN, face="k_chulo", pose=RETUERCE, legIK=SENTADO, lean=-8, head=[0, -10, -6], look=[-14, 0], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] - .5, PL[1] + .55, PL[2] + .05], r=26)])
 shot("08b_balas_plancha", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0], PL[1] + .5, PL[2]], fov=40),
@@ -146,19 +146,19 @@ shot("08b_balas_plancha", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0
 shot("08c_enemigo_saluda", cam_en, [dict(who="en", foot=EN, face="k_contento", pose=SALUDA, legIK=SENTADO, lean=6, head=[0, 14, 8], look=[-14, -4], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=24)])
 # 09 AGUJERITO: la cámara se acerca al agujero del tamaño de una moneda (se para la música)
-shot("09_agujero", dict(p=[AG[0] - dv[0] * 2.2, AG[1] - dv[1] * 2.2, AG[2] - dv[2] * 2.2], l=AG, fov=16))
+shot("09_agujero", dict(p=[AG[0] - dv[0] * 2.4 + .55, AG[1] - dv[1] * 2.4 + .05, AG[2] - dv[2] * 2.4], l=AG, fov=24))   # 3/4: se ve el canto grueso del agujero y los sacos
 # 10–11 CORTE 1 · CASA: en pijama mira por la mirilla: luz… alguien pone el ojo fuera: negro, se lleva un susto
 cam_casa = dict(p=[-218.4, 1.45, 3.0], l=[-219.9, 1.25, -2.3], fov=40)
 shot("10_mirilla_luz", cam_casa, [dict(who="dmP", foot=[-220.35, -1.95], face="k_contento", lean=10, head=[0, 14, 6], look=[14, -4])], fx=[dict(t="brillo", p=MI, r=26)])
 shot("11_mirilla_oscura", cam_casa | dict(show=["ojo_mirilla"]), [dict(who="dmP", foot=[-220.35, -1.6], face="k_sorpresa", pose=UP, lean=-10, head=[0, -14, -8], look=[14, -4])],
      fx=[dict(t="temblor", p=[-220.35, 1.9, -1.6], r=90)])
 # 12 CORTE 2 · vuelta a la trinchera: por la mira, el agujero de la plancha brilla como una lucecita
-shot("12_lucecita", dict(p=cam_scope, l=AG, fov=1.6, hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="brillo", px=[540, 900], r=22)])
+shot("12_lucecita", dict(p=cam_scope, l=AG, fov=2.6, hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="brillo", px=[540, 900], r=22)])
 # 13 EL SARGENTO VIGILA la lucecita: ojo en la mira, una gota de sudor, latido; el dormilón ronca en su caja … y la lucecita SE APAGA
 shot("13a_vigila", ep([(1.5, .55, -0.55, H['sg'])], extra=RIFLE, m=1.7),
      [dict(who="sg", foot=[1.5, -0.55], face="k_sorpresa", pose=MIRA, lean=-8, head=[0, -10, 4], look=[8, -8])] + FONDO_E[:1],
      fx=[dict(t="cuerda", pts=CUERDA), dict(t="gota", p=[1.25, 2.95, -0.55], r=20), dict(t="latido", a=.35)])
-shot("13b_se_apaga", dict(p=cam_scope, l=AG, fov=1.6, show=["ojo_plancha"], hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="latido", a=.5)])
+shot("13b_se_apaga", dict(p=cam_scope, l=AG, fov=2.6, show=["ojo_plancha"], hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="latido", a=.5)])
 # 14 NO LE DESPIERTA: agarra él la cuerda… y tira: fogonazo
 shot("14a_agarra_cuerda", ep([DM, (1.0, 0, 0.25, H['sg'])], yaw=-100, m=2.1, elev=14),
      [dormido(), dict(who="sg", foot=[1.0, 0.25], face="k_rabia", pose=TIRA_PREP, legIK=AGACHA, lean=10, head=[0, 12, 6], look=[12, 10])], fx=[dict(t="cuerda", pts=CUERDA)])
@@ -170,13 +170,13 @@ shot("15a_bala_sigue", dict(p=[AG[0] - dv[0] * 9 + .5, AG[1] - dv[1] * 9 + .3, A
      fx=[dict(t="bala", px0=[700, 1400], px1=[555, 990], w=26, s=1.4), dict(t="velocidad", r0=420)])
 shot("15b_entra_agujero", dict(p=[AG[0] - dv[0] * 1.6, AG[1] - dv[1] * 1.6 + .02, AG[2] - dv[2] * 1.6], l=AG, fov=24),
      fx=[dict(t="bala", px0=[600, 1300], px1=[548, 1000], w=20, s=.9), dict(t="estrella", px=[540, 960], r=120)])
-HAT_FLY = [PL[0] + .55, PL[1] + 1.95, PL[2] - 1.0]
-shot("15c_impacto_vuela", cam_en,
+HAT_FLY = [EN[0] + .35, PL[1] + 2.15, EN[1] - .25]
+shot("15c_impacto_vuela", cam_en | dict(l=[PL[0] + .55, PL[1] + 1.25, PL[2] - .3]),
      [dict(who="en", foot=EN, face="k_sorpresa", pose=VUELA, legIK=SENTADO, lean=-22, head=[0, -24, -12], noHat=True, zBias=.2),
       dict(hatOf="en", foot=HAT_FLY, rot=38, noCast=True)],
-     fx=[dict(t="estrella", p=[PL[0] + .1, PL[1] + 1.15, PL[2] - .85], r=110), dict(t="fusil", px=[330, 560], ang=-.7, s=.9)])
+     fx=[dict(t="estrella", p=[AG[0], AG[1], AG[2] - .05], r=90), dict(t="fusil", px=[330, 560], ang=-.7, s=.9)])
 # 16 FINAL: la lucecita vuelve a brillar; el dormilón ni se entera; el sargento le pone la almohada detrás de la cabeza; los demás celebran en silencio
-shot("16a_lucecita_otra_vez", dict(p=cam_scope, l=AG, fov=1.6, hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="brillo", px=[540, 900], r=30)])
+shot("16a_lucecita_otra_vez", dict(p=cam_scope, l=AG, fov=2.6, hide=HIDE_RIFLE), fx=[dict(t="mira"), dict(t="brillo", px=[540, 900], r=30)])
 shot("16b_final", ep([DM, (0.25, 0, 0.3, H['sg']), (2.6, .55, -0.6, H['pc'])], yaw=-98, fov=34, m=1.7, elev=14),
      [dormido(), dict(who="sg", foot=[0.25, 0.3], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14]),
       dict(who="pc", foot=[2.6, -0.6], face="k_contento", pose=UP, lean=-6, head=[0, -12, -6], look=[-12, 8])], fx=[dict(t="cuerda", pts=CUERDA)])
