@@ -10,8 +10,8 @@ def R(a,b,cnt=1):
     src=src.replace(a,b);n+=1
 # A · pintura gris (Panzergrau envejecido)
 R("g.fillStyle='#55701f';g.fillRect(0,0,w,h);blot(g,w,h,90,['#4c641c','#62802a','#526c20','#6c8a30'],8,60,.3);",
-  "g.fillStyle='#8c918d';g.fillRect(0,0,w,h);blot(g,w,h,90,['#80857f','#979c97','#868b86','#a0a49e'],8,60,.3);")
-R("specks(g,w,h,300,['#6e7448','#333a1c','#7a7c50'],1,3,.35);}),","specks(g,w,h,300,['#6e706a','#34383a','#8a8a80'],1,3,.35);}),")
+  "g.fillStyle='#c4a46c';g.fillRect(0,0,w,h);blot(g,w,h,90,['#b8985e','#d0b27c','#ac8c58','#d8bc88'],8,60,.3);blot(g,w,h,14,['#8a7448','#7a6a44'],30,80,.22);")
+R("specks(g,w,h,300,['#6e7448','#333a1c','#7a7c50'],1,3,.35);}),","specks(g,w,h,300,['#8a7450','#4a3c28','#e0cca0'],1,3,.35);}),")
 R("estrella:STD({color:0xe4e0d0,roughness:.7})","estrella:null")
 R("bidon:STD({map:T.paint,color:0xb8c0a0,roughness:.7,metalness:.2})","bidon:STD({map:T.paint,color:0xb0b0a8,roughness:.7,metalness:.2})")
 # B · carteles en español
@@ -54,4 +54,21 @@ R("tmpP.set(m.x,g0,m.z);tmpM.compose(tmpP,tmpQ,isT?tmpS.set(sc,sc*(m.off?1.25:1)
 R("const soilM=STD({map:soilT,color:0xe0c8a8,roughness:1});","const soilM=STD({map:soilT,color:0xb8a488,roughness:1});")
 # F · posición de la cúpula en el mundo (para poner al comandante)
 R("return {img:r.domElement.toDataURL('image/jpeg',.92),depth,","const hp=new THREE.Vector3(-.55,2.76,.38);TANK.updateMatrixWorld(true);hp.applyMatrix4(TANK.children[0]?TANK.matrixWorld:TANK.matrixWorld);\n return {hatchW:hp.toArray(),img:r.domElement.toDataURL('image/jpeg',.92),depth,")
+
+# G · DESIERTO (13-12-2026, el usuario: «escenario nuevo, no reutilices»): el decorado sale de desierto85.js (sin el campo del 83)
+R("import GCAMPO from './glb83_campo.js';","import {hgt85,buildDesert,CAMP} from './desierto85.js';")
+R("function hgt(x,z){let y=2.6*ss(-14,-36,x)","function hgt(x,z){return hgt85(x,z);let y=2.6*ss(-14,-36,x)")
+R("const hemi=new THREE.HemisphereLight(0x9cc4f5,0x8a6a3a,.95);","const hemi=new THREE.HemisphereLight(0xb4d0f0,0xd8b888,.8);")
+R("r.toneMappingExposure=1.08;","r.toneMappingExposure=.98;")
+R("const sun=new THREE.DirectionalLight(0xffcf8a,5.2);","const sun=new THREE.DirectionalLight(0xffe4b8,5.0);")
+R("top:{value:new THREE.Color('#2a68d0')},mid:{value:new THREE.Color('#6fa8ea')},hor:{value:new THREE.Color('#dfe3e0')}","top:{value:new THREE.Color('#3a78d0')},mid:{value:new THREE.Color('#8ab8e4')},hor:{value:new THREE.Color('#f0e2c8')}")
+R("scene.fog=new THREE.Fog(0xcfd6d8,150,760);","scene.fog=new THREE.Fog(0xead8b8,90,620);")
+R("for(let i=0;i<22;i++){const m=new THREE.SpriteMaterial({map:CT[i%3],transparent:true,depthWrite:false,fog:false,opacity:.92});","for(let i=0;i<5;i++){const m=new THREE.SpriteMaterial({map:CT[i%3],transparent:true,depthWrite:false,fog:false,opacity:.45});")
+R("const NG=60000;","const NG=0;")
+R("const soilT=tex(128,128,(g,w,h)=>{g.fillStyle='#7a5e42';","const soilT=tex(128,128,(g,w,h)=>{g.fillStyle='#c09c70';")
+R("const soilM=STD({map:soilT,color:0xb8a488,roughness:1});","const soilM=STD({map:soilT,color:0xf0e0c8,roughness:1});")
+R("lane:tex(512,512,(g,w,h)=>{g.fillStyle='#6a4a30';","lane:tex(512,512,(g,w,h)=>{g.fillStyle='#a88660';")
+R("L.parse(B64(GCAMPO),'',g=>{prep(g.scene,false);g.scene.traverse(o=>{if(/^(arboles|setos|troncos|restos_tanque)/.test(o.name))o.visible=false;});buildVeg(scene,hgt,MAT);scene.add(g.scene);g.scene.traverse(o=>{if(o.name==='terreno')o.traverse(m=>{if(m.isMesh){m.castShadow=false;}});});if(++ready===2)window.DONE=true;});",
+  "window.DES=buildDesert({scene,tex,blot,specks,STD,MAT,rnd,hash});window.CAMP=CAMP;if(++ready===2)window.DONE=true;")
+R("window.SHOT=s=>{const t=s.t||0;","window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);")
 open(sys.argv[2],'w').write(src);print('ok',n,'cambios')

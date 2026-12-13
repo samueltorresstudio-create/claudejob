@@ -112,3 +112,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 ## 13-12-2026 (bocetos del 85)
 - Poses de brazos (pjT/acting.js): `d:[dx,dy]` relativo al hombro y **dx>0 = hacia FUERA en los dos brazos** (se espejan solos). Poner L con dx negativo y R con dx positivo NO abre los brazos: uno cruza el cuerpo y tapa la cara. Brazos arriba = L y R `[300,-470]` (preset brazosArribaGrito).
 - Revisar en la hoja de contacto, plano a plano: brazo por la cara, personajes solapados, cosas cortadas por el borde, media pantalla vacía, y que el tanque/objeto clave salga ENTERO.
+
+## 13-12-2026 (bocetos v7 del 85, el usuario)
+- «Quiero que hagas personajes NUEVOS. No reutilices lo de siempre, más variedad.» → cada vídeo, reparto nuevo (cuerpos, gorros, uniformes, detalles) dentro del mismo estilo de dibujo.
+- «Los escenarios mejores, lo has reutilizado.» → NO reciclar el decorado del vídeo anterior. Pensar en DÓNDE pasaría de verdad la historia y crear el escenario perfecto con todos los detalles.
+- «Aparte de los personajes que ya hay, mete alguno de FONDO para que todo sea más realista» → extras haciendo cosas (cargar sacos, cocinar, vigilar, reparar…).
