@@ -1,10 +1,9 @@
 COMPROBADOR · 85_bailarin_FINAL.mp4 · 63.67 s · 1080x1920 · 30 fps · 116 MB · ligera: 85_bailarin_FINAL_VER.mp4
-0 ERRORES · 2 AVISOS
+0 ERRORES · 1 AVISOS
 
 ERRORES (no se entrega así):
 
 AVISOS (míralos uno a uno):
-    0.00         s  [ENTREGA] falta el _SUBIR.mp4 (regla: entregar _VER, _SUBIR y el completo)
    62.80– 63.63 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
 
 A MANO (lo que el programa no puede saber):
