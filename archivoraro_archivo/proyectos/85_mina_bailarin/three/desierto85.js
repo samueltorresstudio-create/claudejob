@@ -339,14 +339,15 @@ export function buildDesert(C){
      for(const zz of[-.3,.3])add(new THREE.BoxGeometry(.48,h,.04),M.oscuro,0,h/2,zz,0,false,c);
      add(new THREE.PlaneGeometry(.5,.25).rotateY(-Math.PI/2),stM,-.235,h/2,0,0,false,c);
      for(const zz of[-.2,.2])add(new THREE.TorusGeometry(.04,.008,6,12,Math.PI).rotateY(Math.PI/2),M.hierro,0,h-.06,zz*1.62,0,false,c);return c;};
-   crate(-1.3,-.68,.06);crate(-1.25,.72,-.05);crate(.1,.05,.08);
+   crate(-1.3,-1.2,.06);crate(-1.3,1.25,-.05);crate(-.3,0,.08);   // v7: sitios nuevos (SEAT de video85)
    // mesita (caja de pie) con tetera y dos tazas, entre el de los prismáticos y el gordito
-   {const x=-.6,z=-1.0,y=hgt(x,z);crate(x,z,.3,.55);const tp=new THREE.Group();tp.position.set(x,y+.55,z);SI.add(tp);const en=STD({color:0xd8d2c4,roughness:.35,metalness:.2});
+   {const x=-1.0,z=-1.95,y=hgt(x,z);crate(x,z,.3,.55);const tp=new THREE.Group();tp.position.set(x,y+.55,z);SI.add(tp);const en=STD({color:0xd8d2c4,roughness:.35,metalness:.2});
     add(new THREE.SphereGeometry(.09,16,12).scale(1,.85,1),en,0,.08,0,0,true,tp);add(new THREE.CylinderGeometry(.03,.05,.03,12),en,0,.16,0,0,false,tp);add(new THREE.SphereGeometry(.015,8,6),M.oscuro,0,.18,0,0,false,tp);
     add(new THREE.CylinderGeometry(.012,.02,.12,8).rotateZ(-.9),en,-.11,.1,0,0,false,tp);add(new THREE.TorusGeometry(.05,.012,6,12,Math.PI).rotateZ(-Math.PI/2),en,.09,.09,0,0,false,tp);
     for(const [cx,cz] of[[.1,.15],[-.06,-.17]]){add(new THREE.CylinderGeometry(.035,.028,.06,12),STD({color:0xf2efe6,roughness:.3}),cx,.03,cz,0,true,tp);add(new THREE.CircleGeometry(.03,12).rotateX(-Math.PI/2),STD({color:0x6a3a18,roughness:.2}),cx,.058,cz,0,false,tp);}}
    // sombrilla de rayas clavada en la arena, inclinada sobre ellos
-   {const x=-.5,z=1.45,y=hgt(x,z);const sm=new THREE.Group();sm.position.set(x,y,z);sm.rotation.set(-.18,0,.12);SI.add(sm);
+   {const x=-1.1,z=2.35,y=hgt(x,z);const sm=new THREE.Group();sm.position.set(x,y,z);sm.rotation.set(.22,0,.1);   // v7: en el borde, no tapa los tanques
+   SI.add(sm);
     add(new THREE.CylinderGeometry(.025,.025,2.3,8),STD({color:0xe8e0d0,roughness:.6}),0,1.15,0,0,true,sm);
     const stp=tex(512,64,(g,w,h)=>{for(let i=0;i<8;i++){g.fillStyle=i%2?'#f4eee0':'#c8302a';g.fillRect(i*w/8,0,w/8,h);}},[1,1]);
     const can=new THREE.ConeGeometry(.95,.38,16,1,true);add(can,STD({map:stp,side:THREE.DoubleSide,roughness:.8}),0,2.35,0,0,true,sm);add(new THREE.SphereGeometry(.04,8,6),STD({color:0xc8302a}),0,2.56,0,0,false,sm);}}

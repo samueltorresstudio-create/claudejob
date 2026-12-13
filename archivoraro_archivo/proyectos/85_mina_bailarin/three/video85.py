@@ -265,6 +265,24 @@ def tumbado(c, t, t0, t1, lado=-1, sube=.4):   # v6 (el usuario: «se tira al su
     slap = max(0, math.sin(t * 9))
     c["pose"] = P2([170, 300], [170, 300]) if int(t * 1.6) % 2 == 0 else P2([330, 420 - 60 * slap], [330, 420 - 60 * slap])   # se agarra la barriga / palmadas en el suelo
     c["risa"] = 1; c.pop("rot", None); return c
+def carcajada(c, t, t0, t1, sd=0):   # v7 (el usuario: «q es ese movimiento de risa, no es nada realista»): carcajada DE PIE, como una persona real:
+    # arranque echando la cabeza atrás, luego se dobla con las manos en las rodillas y los hombros temblando (rápido y pequeño),
+    # cada ~1,3 s se endereza a medias y se da una palmada en el muslo; balanceo lento de lado a lado; termina recuperando el aire
+    k = ss(t0, t0 + .22, t) * (1 - ss(t1, t1 + .35, t)); c = dict(c)
+    if k <= 0: return c
+    a = t - t0; sh = math.sin(t * 17 + sd); sway = math.sin(t * 2.6 + sd)
+    burst = 1 - ss(.25, .6, a)                                   # primer golpe de risa: cabeza atrás
+    cyc = ((a - .6) % 1.3) / 1.3 if a > .6 else 0; slap = math.sin(math.pi * min(1, cyc / .28)) if cyc < .28 else 0
+    dob = (1 - burst) * (1 - .5 * slap)                          # cuánto se dobla
+    c["legIK"] = {"hip": [10 * sway * k, (40 + 95 * dob + 8 * abs(sh)) * k], "L": [-25 * k, 0], "R": [25 * k, 0], "kneeOut": .55, "rotL": -8 * k, "rotR": 8 * k, "fijo": 1}
+    c["squash"] = (.05 * dob + .025 * abs(sh)) * k
+    c["lean"] = c.get("lean", 0) * (1 - k) + (5 * sway + 2 * sh) * k
+    c["head"] = [6 * sway * k, ((-22 * burst) + 26 * dob + 6 * sh) * k, 5 * sway * k]
+    knees = [120, 300 + 14 * sh]; belly = [260, 140]
+    L = [knees[j] * dob + belly[j] * burst for j in (0, 1)] if dob + burst > 0 else belly
+    R = [L[0] + (330 - L[0]) * slap * .0 + 40 * slap, L[1] - 160 * slap]
+    c["pose"] = P2([round(L[0], 1), round(L[1], 1)], [round(R[0], 1), round(R[1], 1)])
+    c["risa"] = 1; c["face"] = "k_contento"; c.pop("rot", None); return c
 def gorra(who, base, T, t0, dur, dx=0, dz=0, up=1.0, spin=540, fin=None, hatch_up=None, did=None):
     """gorra/casco que sale volando: vuelve a la cabeza (fin=None) o cae al suelo (fin='suelo'). Devuelve el objeto o None."""
     u = (T - t0) / dur
@@ -358,7 +376,7 @@ def ours(T):
                                             pose=P2([380 + 50 * b, -430 + 50 * math.cos(T * 9)], [-10, 470], l={"prop": "pincel", "ps": .8}), fija=1)
         elif tau3 >= 2.1:
             gd.update(pose=RISA, risa=1, lean=10 + 6 * abs(math.sin(T * 8)), head=[0, 22, 8], look=[-12, 0] if T < T0[4] else [14, 0])
-            gd = tumbado(gd, T, T0[4] + .8, T0[5] + 1.6, lado=1)
+            gd = carcajada(gd, T, T0[4] + .8, T0[5] + 1.6)
         out += [sk, gd]
     return out
 
@@ -394,7 +412,7 @@ def enemigos_b4(T):
     else:
         x = T - T0[7]; ea = baile(dict(ea, face="k_contento", look=[-12, 0]), T, 3)   # imita el baile encima del tanque
         eb.update(face="k_contento", pose=P2([150, 160 + 70 * math.sin(T * 14)], [150, 160 - 70 * math.sin(T * 14)]), look=[-12, -6])   # aplaude
-    eb = tumbado(eb, T, T0[6] + 5.0, T0[7] + .4, lado=1)
+    eb = carcajada(eb, T, T0[6] + 5.0, T0[7] + .4, sd=1.3)
     out += [ea, eb]
     u = (T % 8) / 8
     out.append(walker(dict(who="eb", id="eb2", face="k_chulo", pose={"L": {"d": [-10, 470], "hand": "fist"}, "R": {"d": [120, 300], "hand": "fist", "prop": "bidonP", "ps": .5, "front": 1}}),
@@ -520,7 +538,7 @@ def final(T):
 # riéndose sentados tan tranquilos»): 4 tanques avanzan y revientan uno a uno al fondo; en primer plano tres de los nuestros sentados
 # en cajas de munición bajo una sombrilla, DE ESPALDAS a los tanques (de cara a cámara), se ríen; el sargento y el bailarín bailan al fondo.
 R16 = T0[16]
-XT = [(-5.0, 27.0, .9, 1.7), (4.2, 29.0, 2.1, 1.5), (-2.4, 33.0, 3.2, 1.8), (6.8, 33.0, 4.4, 1.6)]   # (z, x al empezar, BUM relativo, velocidad)
+XT = [(-3.2, 19.5, .9, 2.6), (2.9, 22.5, 2.1, 2.4), (-.3, 27.0, 3.2, 2.7), (1.6, 32.5, 4.4, 2.5)]   # v7: más cerca (revientan a ~14 m de los sentados) y dentro del encuadre   # (z, x al empezar, BUM relativo, velocidad)
 def xt16(T):
     tau = T - R16; xt = []; booms = []
     for j, (z, x0, tb, v) in enumerate(XT):
@@ -535,7 +553,7 @@ def xt16(T):
         xt.append([round(x, 3), z, math.pi + (.06 if j % 2 else -.05), round(dy, 4), round(tilt, 4), burn, round(turY, 4), round(roll, 4), round(v * u, 3)])
         if a >= -.05: booms.append([round(x0 - v * (tb + 1.5) - 2.4, 3), z + .9, round(R16 + tb, 3), 1.35])
     return xt, booms
-SEAT = {"cn": (-.2, .05), "gd": (-1.6, -.68), "sk": (-1.55, .72)}   # en el campo, delante de la alambrada; cn detrás, entre los dos
+SEAT = {"cn": (-.6, .0), "gd": (-1.6, -1.2), "sk": (-1.6, 1.25)}   # v7: abajo y abiertos a los lados, dejan ver los tanques   # en el campo, delante de la alambrada; cn detrás, entre los dos
 SIT = {"hip": [0, 255], "L": [-125, 0], "R": [125, 0], "kneeOut": 1.0}
 def sentados(T):
     tau = T - R16; out = []
@@ -559,8 +577,7 @@ def sentados(T):
         for c in (cn, sk, gd): c.update(face="k_contento", pose=P2([200 + 40 * w, -470], [200 - 40 * w, -470]), risa=1)
     out += [cn, gd, sk]
     # al fondo siguen bailando
-    out.append(baile(dict(who="sx", id="sx", foot=list(MINES[6]), dy=MINA, face="k_contento", noHat=True, look=[-8, 0]), T, 3))
-    out.append(baile(dict(who="bl", id="bl", foot=list(MINES[7]), dy=MINA, face="k_contento", look=[-8, 0]), T, 2))
+    # v7: el sargento y el bailarín ya no salen aquí (tapaban los tanques)
     return out
 # extras del campamento: cuando el bailarín empieza a ser famoso (frase 4 en adelante) dejan lo que hacen y le vitorean
 def fondo_v2(T):
@@ -619,9 +636,9 @@ def cam_seg(i, tau):
     if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
     if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
     if i == 15: return path([F(0, [(-10.6, 4.2), (-7.4, 3.4, 2.6)], -116, ch=1.8, fov=40, k=.82), F(2.4, [(-8.2, 3.6), (-7.4, 3.4, 2.6)], -118, ch=1.5, fov=38, k=.85), F(4.4, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.8)], -120, ch=1.6, fov=40, k=.82), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.72)], tau)   # v6: más cerca (antes plano general de 7 s)
-    if i == 16: return path([C(0, [-9.7, 3.25, .1], [14, -.15, .05], 34), C(d * .6, [-9.4, 3.2, .05], [14, -.1, .05], 33.5), C(d, [-9.2, 3.15, .05], [14, -.05, .05], 33)], tau)
+    if i == 16: return path([C(0, [-11.6, 4.7, .1], [14, -1.5, .1], 36), C(d * .6, [-11.2, 4.6, .1], [14, -1.4, .1], 35.5), C(d, [-10.9, 4.5, .1], [14, -1.3, .1], 35)], tau)   # v7: más alta: los sentados abajo, los tanques arriba
 BANO_Y = 23.04688
-FL = 1.25                     # vuelo de cámara entre frases (sin corte)
+FL = .9                       # vuelo de cámara entre frases (sin corte)
 def seg_chars(i, T):
     if i <= 5: return ours(T) + fondo_v2(T)
     if i <= 7: return enemigos_b4(T)
@@ -640,8 +657,8 @@ def raw(T):
         if abs(T - tb) >= FL / 2: continue
         ta = tb - FL / 2; a = cam_seg(j - 1, ta - T0[j - 1]); a2 = cam_seg(j - 1, ta - T0[j - 1] - .3)
         b = cam_seg(j, FL / 2); b2 = cam_seg(j, FL / 2 + .3); u = ease((T - ta) / FL)
-        far = math.dist(a[0], b[0]); arc = max(.0, min(7, .14 * far)) * math.sin(math.pi * u) if far > 4 else 0
-        p = cr(a2[0], a[0], b[0], b2[0], u); p[1] += arc; l = cr(a2[1], a[1], b[1], b2[1], u); f = a[2] + (b[2] - a[2]) * u
+        far = math.dist(a[0], b[0]); arc = max(.0, min(3, .08 * far)) * math.sin(math.pi * u) if far > 4 else 0
+        p = cr(a2[0], a[0], b[0], b2[0], u); p[1] += arc; l = cr(a2[1], a[1], b[1], b2[1], u); l[1] += arc * 1.1; f = a[2] + (b[2] - a[2]) * u   # v7: la mirada sube con la cámara (antes en mitad del vuelo solo se veía arena)
         break
     return i, tau, p, l, f, chars
 def world_t(i, tau, T):

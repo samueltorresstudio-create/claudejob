@@ -155,15 +155,15 @@ const bigoteManillar = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Mat
     <path d="M${x - 40},${y + 14} C${x - 100},${y} ${x - 160},${y + 6} ${x - 200},${y + 24}" stroke="#d07a44" stroke-width="9" fill="none" opacity=".7"/>`; };
 // barba poblada negra v6b (el usuario: «la barba está bug»): RECORTADA al círculo de la cabeza (590,775,r 366) más una barbilla que cuelga
 // poco por debajo, así nunca se sale ni se desplaza; no se mueve con la mirada (solo el hueco de la boca y el bigote siguen a la boca)
-const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), mx = m[0] + lookSh() * .5;
-  const sc = [[388, 1080], [420, 1132], [470, 1172], [530, 1200], [590, 1212], [650, 1200], [710, 1172], [760, 1132], [792, 1080]];
+const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), mx = m[0] + lookSh();
+  const sc = [[400, 1065], [425, 1125], [470, 1172], [530, 1200], [590, 1212], [650, 1200], [710, 1172], [755, 1125], [780, 1065]];
   let chin = `M${sc[0][0]},${sc[0][1]}`; for (let k = 1; k < sc.length; k++) { const [x0, y0] = sc[k - 1], [x1, y1] = sc[k]; const nx = (y1 - y0), ny = -(x1 - x0), L = Math.hypot(nx, ny) || 1; chin += ` Q${((x0 + x1) / 2 - nx / L * 16).toFixed(1)},${((y0 + y1) / 2 - ny / L * 16).toFixed(1)} ${x1},${y1}`; }
   const cid = 'bbC' + Math.round(mx * 10);
-  const P = `M120,1300 L120,790 L214,790 C238,900 ${mx - 230},${my - 30} ${mx - 150},${my - 36} C${mx - 80},${my - 50} ${mx + 80},${my - 50} ${mx + 150},${my - 36} C${mx + 230},${my - 30} 942,900 966,790 L1060,790 L1060,1300Z`
+  const P = `M120,1300 L120,770 L232,770 C240,850 280,910 340,945 C410,985 ${mx - 210},${my - 22} ${mx - 150},${my - 36} C${mx - 80},${my - 50} ${mx + 80},${my - 50} ${mx + 150},${my - 36} C${mx + 210},${my - 22} 770,985 840,945 C900,910 940,850 948,770 L1060,770 L1060,1300Z`
           + ` M${mx - 92},${my + 18} C${mx - 92},${my + 80} ${mx + 92},${my + 80} ${mx + 92},${my + 18} C${mx + 60},${my - 4} ${mx - 60},${my - 4} ${mx - 92},${my + 18}Z`;
   const pelo = [...Array(26)].map((_, i) => { const u = i / 25, x = 250 + u * 680, a = (u - .5) * 1.1, y0 = 900 + 260 * (1 - Math.cos(a * 2.2)) * .25 + (Math.abs(u - .5) < .18 ? 180 : 40), L = 70 + 40 * Math.abs(Math.sin(i * 2.3));
     return `<path d="M${x.toFixed(0)},${y0.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>`; }).join('');
-  return `<defs><clipPath id="${cid}"><circle cx="590" cy="775" r="366"/><path d="${chin} L792,900 L388,900Z"/></clipPath></defs>
+  return `<defs><clipPath id="${cid}"><circle cx="590" cy="775" r="350"/><path d="${chin} L780,900 L400,900Z"/></clipPath></defs>
    <g clip-path="url(#${cid})"><path d="${P}" fill="#1e1a18" fill-rule="evenodd" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>${pelo}
    <path d="M290,900 C320,1000 380,1070 450,1110" stroke="#6a605c" stroke-width="12" fill="none" opacity=".45" stroke-linecap="round"/></g>
    <path d="${chin}" fill="none" stroke="${TKc}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>

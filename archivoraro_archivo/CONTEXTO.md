@@ -518,3 +518,23 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - (86) Corrección: el blindaje reactivo y el pastelero NO se entienden (el usuario: «no entiendo la del blindaje», «¿qué chorro?»). Regla nueva: una idea que necesita explicar cómo funciona un arma por dentro no vale. De la lista de 30 la mejor es el buceo sin burbujas. Sigue recomendado el dormilón (tanda 24).
 - (86) Top 5 de todo lo propuesto en este chat (tandas 22-24 y lista de 30), mirando primero que se entienda: 1 dormilón, 2 farolero, 3 hortelano, 4 almirante, 5 lavacoches. Esperando elección.
 - (86) ELEGIDA: el dormilón. El usuario: «no está mal, pero hay que hacerla muy interactiva y fluida, con muchas animaciones y efectos especiales para que no sea aburrida». Esquema: `proyectos/86_dormilon/boc/esquema_dormilon.png`. Guion v1 con lista de momentos: `textos/guion_86_dormilon.txt` (≈199 palabras, 2 cortes: puerta con mirilla). Esperando su «sí» al guion.
+
+### Vídeo 85 · v7 (13-12-2026, en render)
+- Quejas del usuario sobre la v6 (muy enfadado): la barba con fallos, la risa del segundo 27 nada realista, los camiones de fondo parecen juguetes, la historia lenta visualmente, y en la última escena (la de la sombrilla) los de delante tapan los tanques.
+- Hecho:
+  - `barbaPoblada` v6b: recortada con clipPath al círculo de la cabeza (r 350) más una barbilla festoneada; patillas finas, hueco de la boca y bigote que siguen a la boca.
+  - `carcajada()`: risa de pie, que sustituye a la caída para eb (frase 6, segundo 27) y gd (frase 4). El sargento (frase 2, cae del susto) y los enemigos del BUM siguen con `tumbado()`.
+  - `blender/camion85.py` → `camion85.glb`, camión de 3 t detallado:
+    - desierto85 `truck()` solo apunta el sitio en `window.__TRUCKS`;
+    - scene85 (patch M de `hacer_scene85.py`) carga `glb85_camion.js` y lo coloca en ese sitio;
+    - los nuestros con pintura sucia, el quemado sin lona;
+    - `glb85_camion.js` se genera en el workspace con base64 desde el .glb.
+  - Frase 17:
+    - XT más cerca (revientan a x≈13–18) y dentro del encuadre;
+    - SEAT abajo y abiertos;
+    - cámara alta: (-11.6,4.7) mirando a (14,-1.5);
+    - sombrilla en el borde (-1.1,2.35); mesa en (-1.0,-1.95);
+    - el sargento y el bailarín ya no salen en esa toma.
+  - Ritmo:
+    - FL 1.25 → .9;
+    - en los vuelos el arco tiene tope de 3 m y la mirada sube con la cámara.

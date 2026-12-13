@@ -151,3 +151,10 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - (v5 del 85) Un personaje que «se tira al suelo» NO puede girar 80° como una tabla rígida: queda rarísimo. Debe caerse de culo con las piernas abiertas pataleando (pies fuera del cuerpo, ±430) y las manos en la barriga.
 - Las barbas deben ser una barba entera dentro de la cabeza, con mechones; nada de una banda negra alrededor de la mandíbula que se sale al mirar a un lado.
 - Los vuelos de cámara no pueden enseñar solo arena desenfocada: desenfoque con tope y algo reconocible siempre en el cuadro.
+- (v6 del 85, el usuario muy enfadado: «la barba está bug, no lo ves o q», «q es ese movimiento de risa, no es nada realista, hazlo bien joder», «los camiones de fondo parecen juguetes, lo haces sin esforzarte nada»):
+  - REVISAR SIEMPRE A RESOLUCIÓN COMPLETA (recortes de 1:1) las caras, barbas y accesorios antes de entregar; en miniatura no se ven los fallos.
+  - Accesorios de la cara (barbas…) RECORTADOS con clipPath al círculo de la cabeza (590,775,r≈350); nada que se mueva con la mirada salvo boca y bigote.
+  - Risa realista = de pie: se dobla con las manos en las rodillas, hombros que tiemblan rápido y poco, cabeza atrás al arrancar, palmada en el muslo, balanceo lento. NUNCA tirarse al suelo de culo ni girar como una tabla.
+  - Ningún vehículo de cajas: todo vehículo visible se modela en Blender con detalle (como tanque85/camion85).
+  - Plano final con muchas cosas: los personajes abajo y abiertos a los lados; lo importante (tanques) arriba sin nada delante. Nada de sombrillas/extras tapando.
+  - Vuelos de cámara: la mirada sube con la cámara (no mirar al suelo a mitad de vuelo).
