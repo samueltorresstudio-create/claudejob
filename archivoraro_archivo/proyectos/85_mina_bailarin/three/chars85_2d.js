@@ -153,24 +153,22 @@ const bigoteManillar = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Mat
   return `<path d="M${x},${y + 4} C${x - 70},${y - 40} ${x - 170},${y - 20} ${x - 220},${y + 10} C${x - 260},${y + 30} ${x - 290},${y - 10} ${x - 270},${y - 50} C${x - 300},${y - 10} ${x - 290},${y + 60} ${x - 220},${y + 52} C${x - 150},${y + 46} ${x - 70},${y + 40} ${x},${y + 30}
     C${x + 70},${y + 40} ${x + 150},${y + 46} ${x + 220},${y + 52} C${x + 290},${y + 60} ${x + 300},${y - 10} ${x + 270},${y - 50} C${x + 290},${y - 10} ${x + 260},${y + 30} ${x + 220},${y + 10} C${x + 170},${y - 20} ${x + 70},${y - 40} ${x},${y + 4}Z" fill="#a8582a" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${x - 40},${y + 14} C${x - 100},${y} ${x - 160},${y + 6} ${x - 200},${y + 24}" stroke="#d07a44" stroke-width="9" fill="none" opacity=".7"/>`; };
-// barba poblada negra v8 (el usuario: «hazla una sola pieza con la cabeza, está mal puesta»): UNA sola forma cuyo borde de fuera
-// ES el contorno de la cabeza (círculo 590,775 r 383 = borde exterior del trazo) + barbilla con mechones; tapa el contorno de la cabeza
-// por abajo, así cabeza y barba son la misma silueta. El borde de fuera no se mueve; solo el hueco de la boca y el bigote siguen a la boca.
+// barba poblada negra v9 (el usuario: «sigue mal, se sale del círculo de la cabeza por fuera»): TODO dentro del círculo de la cabeza
+// (590,775 r 375, el mismo que dibuja pjt). El borde de fuera de la barba ES el arco de abajo de la cabeza, repintado con el mismo
+// trazo (20) → la silueta sigue siendo un círculo perfecto. Las patillas nacen con grosor 0 en el contorno (sin esquinas).
 const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), mx = m[0] + lookSh() * .6;
-  const R = 383, C = [590, 775], ang = d => [C[0] + R * Math.cos(d * Math.PI / 180), C[1] + R * Math.sin(d * Math.PI / 180)];
-  const [lx, ly] = ang(122), [rx, ry] = ang(58);
-  const sc = [[lx, ly], [425, 1150], [470, 1196], [530, 1226], [590, 1238], [650, 1226], [710, 1196], [755, 1150], [rx, ry]];
-  let chin = ''; for (let k = 1; k < sc.length; k++) { const [x0, y0] = sc[k - 1], [x1, y1] = sc[k]; const nx = (y1 - y0), ny = -(x1 - x0), L = Math.hypot(nx, ny) || 1; chin += ` Q${((x0 + x1) / 2 - nx / L * 15).toFixed(1)},${((y0 + y1) / 2 - ny / L * 15).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`; }
-  const out = `M${C[0] - R},780 A${R},${R} 0 0 0 ${lx.toFixed(1)},${ly.toFixed(1)}${chin} A${R},${R} 0 0 0 ${C[0] + R},780`;
-  const P = out + ` L${C[0] + R - 70},780 C${C[0] + R - 72},870 905,930 845,962 C780,995 ${mx + 210},${my - 20} ${mx + 150},${my - 36} C${mx + 80},${my - 52} ${mx - 80},${my - 52} ${mx - 150},${my - 36} C${mx - 210},${my - 20} 400,995 335,962 C275,930 ${C[0] - R + 72},870 ${C[0] - R + 70},780Z`;
+  const R = 375, C = [590, 775], y0 = 790, dx = Math.sqrt(R * R - (y0 - C[1]) ** 2), L0 = C[0] - dx, R0 = C[0] + dx;
+  const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 0 0 ${R0.toFixed(1)},${y0}`;
+  const P = out + ` C${R0 - 10},880 905,935 845,965 C780,998 ${mx + 210},${my - 20} ${mx + 150},${my - 36} C${mx + 80},${my - 52} ${mx - 80},${my - 52} ${mx - 150},${my - 36} C${mx - 210},${my - 20} 400,998 335,965 C275,935 ${L0 + 10},880 ${L0.toFixed(1)},${y0}Z`;
   const H = ` M${mx - 90},${my + 16} C${mx - 90},${my + 78} ${mx + 90},${my + 78} ${mx + 90},${my + 16} C${mx + 58},${my - 4} ${mx - 58},${my - 4} ${mx - 90},${my + 16}Z`;
   const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my);
-  const pelo = [...Array(28)].map((_, i) => { const u = i / 27, x = 230 + u * 720, a = (u - .5) * 1.1, y0 = 880 + 300 * (1 - Math.cos(a * 2.2)) * .22 + (Math.abs(u - .5) < .2 ? 200 : 60), L = 70 + 40 * Math.abs(Math.sin(i * 2.3));
-    return `<path d="M${x.toFixed(0)},${y0.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
+  const pelo = [...Array(28)].map((_, i) => { const u = i / 27, x = 240 + u * 700, a = (u - .5) * 1.1, yy = 880 + 300 * (1 - Math.cos(a * 2.2)) * .22 + (Math.abs(u - .5) < .2 ? 170 : 50), L = 60 + 40 * Math.abs(Math.sin(i * 2.3));
+    return `<path d="M${x.toFixed(0)},${yy.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
   return `<defs><clipPath id="${cid}"><path d="${P}${H}" clip-rule="evenodd"/></clipPath></defs>
    <path d="${P}${H}" fill="#1e1a18" fill-rule="evenodd"/>
-   <g clip-path="url(#${cid})">${pelo}<path d="M300,900 C330,1000 390,1080 460,1120" stroke="#6a605c" stroke-width="12" fill="none" opacity=".4" stroke-linecap="round"/></g>
-   <path d="${P}${H}" fill="none" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+   <g clip-path="url(#${cid})">${pelo}<path d="M300,900 C330,1000 390,1070 460,1105" stroke="#6a605c" stroke-width="12" fill="none" opacity=".4" stroke-linecap="round"/></g>
+   <path d="${P.slice(out.length).replace(/^ C/, 'M' + R0.toFixed(1) + ',' + y0 + ' C').replace(/Z$/, '')}${H}" fill="none" stroke="${TKc}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="${out}" fill="none" stroke="${TKc}" stroke-width="20" stroke-linecap="round"/>
    <path d="M${mx - 125},${my - 40} C${mx - 60},${my - 92} ${mx + 60},${my - 92} ${mx + 125},${my - 40} C${mx + 80},${my - 22} ${mx - 80},${my - 22} ${mx - 125},${my - 40}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/>`; };
 const puro = (f) => { const g = _g(f), m = g.m || [595, 1000], x = m[0] + lookSh() + 70, y = Math.min(m[1], 1010) + 6;
   return `<g transform="translate(${x},${y}) rotate(12)"><rect x="0" y="-16" width="170" height="34" rx="14" fill="#6a3e1e" stroke="${TKc}" stroke-width="8"/><rect x="40" y="-16" width="26" height="34" fill="#c8302a"/><circle cx="170" cy="1" r="14" fill="#f08a3a"/>
