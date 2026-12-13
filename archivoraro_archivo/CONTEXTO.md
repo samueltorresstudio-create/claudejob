@@ -514,3 +514,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - el desenfoque de los vuelos se limita a .55 (antes los segundos 18, 32 y 36 eran pura papilla de arena);
     - la frase 15 tiene la cámara más cerca del sargento.
 - Archivos: video/85_bailarin_v6_SIN_VOZ{_VER,_SUBIR}.mp4 cuando termine el render.
+- (86) El usuario pasó una lista de 30 inventos bélicos reales contraintuitivos para elegir. Valoración en `textos/ideas_2026-12-13_guerras_lista30_video86.txt`: valen blindaje reactivo (el mejor), cañón sin retroceso, buceo sin burbujas, señuelo de tuberías contra torpedo acústico y tanque con falda de lona; el resto, modernos/invisibles, ya hechos u obvios. Esperando elección.
