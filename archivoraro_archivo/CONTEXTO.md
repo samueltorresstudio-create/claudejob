@@ -432,3 +432,11 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Tanda 19: «vaya mierda, no estás pensando». Tanda 20 (`textos/ideas_2026-12-12_guerras_tanda20_video85.txt`), filtradas con las 6 piezas del 80/82: el que no se muere («el zombi»), la mina devuelta («la niñera»), cañones contra su propia trinchera («el cobarde»). Esperando elección.
 - Tanda 20: «quiero ideas REALES como la del erizo checo». Tanda 21 (`textos/ideas_2026-12-13_guerras_tanda21_video85.txt`), objetos de guerra reales: mina antitanque que no salta con personas («el bailarín»), mina con cuernos («el ganadero»), sumidero de granadas («el jardinero»), espárragos de Rommel («el agricultor»), globos de barrera («el payaso»). Esperando elección.
 - Tanda 21 (13-12, pedida desde la sesión del 84): cristalero, pastor (balas al cielo), radio de las vacas, agua de beber en la ladera, tanque enterrado. Archivo textos/ideas_2026-12-13_guerras_tanda21_video85.txt. Esperando elección.
+
+### 13-12-2026 · 85 elegido: idea 1 de la tanda 21 «LA MINA QUE NO EXPLOTA (el bailarín)»
+- El usuario: «Haz bocetos de la uno… no quiero volver a ver un vídeo con tantos errores como el de la nieve».
+- Guion v1: `textos/guion_85_mina_bailarin.txt` (≈188 palabras, aún sin aprobar).
+- Bocetos v7 (10 planos: e1–e3 escenario/reparto, b1 gancho, b2 mote, b4 comandante prismáticos, b5 pisan, b6 avanza, b7 BUM, b8 final): `proyectos/85_mina_bailarin/boc/` (hoja: `hoja_bocetos_v7.jpg`). ESPERANDO el «sí» del usuario.
+- Pipeline: decorado del 83 (campo de minas + Sherman sin rodillo, gris, nº 7, escotilla) parcheado con `three/hacer_scene85.py`; planos en `three/planos85.py` (encuadre automático `encuadre85.py`); render `boc85.js` + `comp85.html`. Montar el espacio de trabajo en sesión nueva: `bash proyectos/85_mina_bailarin/preparar_85.sh /tmp/ws85` (probado).
+- Corregido en bocetos: brazos que cruzaban la cara (en pose `d`, dx>0 = HACIA FUERA en los dos brazos; dx<0 cruza el cuerpo), b8 solapado (ahora sargento izq., comandante al fondo en medio, bailarín dcha.), b7 tanque cortado (ahora entero + comandante en la escotilla).
+- Falta: decorado de la comparación (báscula del baño + pluma, corte 1); tanque dañado/humeando en b8; luego clip de prueba 8–10 s (preguntar PC o nube).

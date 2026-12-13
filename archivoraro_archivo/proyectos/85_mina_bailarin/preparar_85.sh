@@ -1,0 +1,12 @@
+#!/bin/bash
+# Monta el espacio de trabajo del 85 (bocetos/vídeo) en una sesión nueva. Uso: bash preparar_85.sh [carpeta]
+# Luego: cd carpeta && WS=$PWD node boc85.js planos85.json boc85vN [plano1,plano2]  ·  python3 hoja.py boc85vN hoja.jpg 5
+set -e
+W=${1:-/tmp/ws85}; mkdir -p $W
+P=$(cd "$(dirname "$0")" && pwd); R=$P/..
+cd $W; [ -d node_modules/three ] || { npm init -y >/dev/null; npm i three@0.170.0 >/dev/null; }
+cp $R/82_cabezas_carton/video/{page_q.html,caras82.js,chars82.js} $W/
+bash $R/83_tanque_cadenas/three/sync83.sh $W
+cd $P/three && python3 hacer_scene85.py ../../83_tanque_cadenas/three/scene83.js scene85.js && python3 planos85.py
+cp scene85.js boc85.js comp85.html planos85.json hoja.py $W/
+echo "listo en $W"
