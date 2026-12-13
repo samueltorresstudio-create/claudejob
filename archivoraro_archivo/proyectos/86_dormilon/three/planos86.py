@@ -136,7 +136,7 @@ shot("06b_burla_risa", ep([(-1.0, 0, -0.6, H['fg']), (-1.9, 0, 0.45, H['tl'])], 
 # 07 PRISMÁTICOS: el sargento sube al escalón y mira la colina; lo que ve: la plancha de acero en la cresta
 shot("07a_prismaticos", ep([(0.3, .55, -0.6, H['sg'])], extra=RIFLE, m=1.7),
      [dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14])] + FONDO_E[:1])
-shot("07b_vista_prismaticos", dict(p=[0.45, 3.2, -2.6], l=[AG[0], AG[1] - .32, AG[2]], fov=7, hide=HIDE_RIFLE), fx=[dict(t="prism")])
+shot("07b_vista_prismaticos", dict(p=[0.45, 3.2, -2.6], l=[AG[0], AG[1] - .2, AG[2]], fov=4.4, hide=HIDE_RIFLE), fx=[dict(t="prism")])
 # 08 ENEMIGO: detrás de su plancha, tan tranquilo, con su café, retorciéndose el bigote; nuestras balas solo hacen chispas
 EN = [PL[0] + .8, PL[2] - .6]   # sentado de lado junto a la plancha, el hombro pegado al canto
 cam_en = dict(p=[PL[0] + 4.9, PL[1] + 2.0, PL[2] - 5.8], l=[PL[0] - .05, PL[1] + 1.25, PL[2] - .3], fov=34)   # más lejos: se ve él entero, la plancha y el agujero
@@ -147,7 +147,7 @@ shot("08b_balas_plancha", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0
 shot("08c_enemigo_saluda", cam_en, [dict(who="en", foot=EN, face="k_contento", pose=SALUDA, legIK=SENTADO, lean=6, head=[0, 14, 8], look=[-14, -4], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=24)])
 # 09 AGUJERITO: la cámara se acerca al agujero del tamaño de una moneda (se para la música)
-shot("09_agujero", dict(p=[AG[0] - dv[0] * 3.2 + .4, AG[1] - dv[1] * 3.2 + .12, AG[2] - dv[2] * 3.2], l=[AG[0], AG[1] - .08, AG[2]], fov=36))   # 3/4: se ve el canto grueso del agujero y los sacos
+shot("09_agujero", dict(p=[AG[0] - dv[0] * 3.2 + .4, AG[1] - dv[1] * 3.2 - .05, AG[2] - dv[2] * 3.2], l=[AG[0], AG[1] - .02, AG[2]], fov=36))   # 3/4: se ve el canto grueso del agujero y los sacos
 # 10–11 CORTE 1 · CASA: en pijama mira por la mirilla: luz… alguien pone el ojo fuera: negro, se lleva un susto
 cam_casa = dict(p=[-218.4, 1.45, 3.0], l=[-219.9, 1.25, -2.3], fov=40)
 shot("10_mirilla_luz", cam_casa, [dict(who="dmP", foot=[-220.35, -1.95], face="k_contento", lean=10, head=[0, 14, 6], look=[14, -4])], fx=[dict(t="brillo", p=MI, r=26)])

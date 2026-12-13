@@ -350,6 +350,11 @@ for row in range(5):
         for k in range(3):
             x = PX + sd * (PW / 2 + .26 + k * .56 + (.28 if row % 2 else 0) - .1)
             ell(ns, (x, y, PZF + .02), (.3, .12, .21), random.uniform(-.06, .06), M['sandbag2' if (row + k) % 3 else 'sandbag'])
+for row in range(6):                                   # sacos pegados al canto de la plancha: sin rendijas de cielo a los lados
+    y = base + .06 + row * .16
+    if y > yt + .02: break
+    for sd in (-1, 1): ell(ns, (PX + sd * (PW / 2 + .1), y, PZF + .06), (.2, .11, .2), sd * .1, M['sandbag2' if row % 2 else 'sandbag'])
+for sd in (-1, 1): ns.box((PX + sd * (PW / 2 + .35), (base + yt) / 2, PZF - .3), (.8, yt - base + .3, .06), M['dirt'])   # tierra detrás de los sacos de los lados (el agujero sigue con cielo)
 for k in range(3):
     ell(ns, (PX - .45 + k * .45, base + .08, PZF + .3), (.27, .12, .2), random.uniform(-.1, .1), M['sandbag2'])   # fila de delante, abajo (no tapa el agujero)
 for sd in (-1, 1): ell(ns, (PX + sd * (PW / 2 + .02), yt + .07, PZF), (.26, .11, .2), sd * .2, M['sandbag2'])    # un saco en cada esquina de arriba
