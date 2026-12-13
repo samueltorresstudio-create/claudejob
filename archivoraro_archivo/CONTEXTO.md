@@ -511,9 +511,9 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - `tumbado()` ya no gira al personaje como una tabla: se cae DE CULO, patalea con las piernas abiertas y se agarra la barriga de risa. Afecta al sargento (frase 2), al cocinero (frase 4), a eb (frase 6, segundo 27) y a los enemigos del BUM. Lleva `legIK.fijo=1` para que el post-proceso de andar no cruce las piernas.
   - Barba del sij (`barbaPoblada`): ahora es una barba entera con mechones, en vez de una correa negra que se salía de la cabeza.
   - Retención:
-    - el desenfoque de los vuelos se limita a .55 (antes los segundos 18, 32 y 36 eran pura papilla de arena);
+    - el desenfoque de los vuelos se limita a .3 (antes los segundos 18, 32 y 36 eran pura papilla de arena);
     - la frase 15 tiene la cámara más cerca del sargento.
-- Archivos: video/85_bailarin_v6_SIN_VOZ{_VER,_SUBIR}.mp4 cuando termine el render.
+- ENTREGADA: video/85_bailarin_v6_SIN_VOZ{_VER,_SUBIR}.mp4 (completo 123 MB, gitignored). Desenfoque de vuelos con tope .3; fotogramas rotos 1404-1405 (46,8 s, cámara dentro de algo en el baño) sustituidos por mezcla 1403/1406. Comprobador: solo «sin sonido» (esperado). Quedan avisos de «plano relleno» de ~0,3 s en los barridos de 18, 32 y 62 s (la cámara mira al suelo a mitad de vuelo); propuesta al usuario: cambiarlos por barridos más cortos.
 - (86) El usuario pasó una lista de 30 inventos bélicos reales contraintuitivos para elegir. Valoración en `textos/ideas_2026-12-13_guerras_lista30_video86.txt`: valen blindaje reactivo (el mejor), cañón sin retroceso, buceo sin burbujas, señuelo de tuberías contra torpedo acústico y tanque con falda de lona; el resto, modernos/invisibles, ya hechos u obvios. Esperando elección.
 - (86) Corrección: el blindaje reactivo y el pastelero NO se entienden (el usuario: «no entiendo la del blindaje», «¿qué chorro?»). Regla nueva: una idea que necesita explicar cómo funciona un arma por dentro no vale. De la lista de 30 la mejor es el buceo sin burbujas. Sigue recomendado el dormilón (tanda 24).
 - (86) Top 5 de todo lo propuesto en este chat (tandas 22-24 y lista de 30), mirando primero que se entienda: 1 dormilón, 2 farolero, 3 hortelano, 4 almirante, 5 lavacoches. Esperando elección.

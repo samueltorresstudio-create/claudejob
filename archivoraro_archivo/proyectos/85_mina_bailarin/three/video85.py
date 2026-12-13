@@ -745,7 +745,7 @@ def frame(T, fps):
     f1 = [a - b for a, b in zip(l, p)]; f2 = [a - b for a, b in zip(l2, p2)]
     cosang = sum(a * b for a, b in zip(f1, f2)) / (math.hypot(*f1) * math.hypot(*f2) + 1e-9)
     angv = math.degrees(math.acos(max(-1, min(1, cosang)))) * fps; mv = math.dist(p, p2) * fps
-    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(.55, .55 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope más bajo (antes 1: segundos de papilla)
+    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(.3, .3 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope .3 (antes 1: segundos de papilla de arena)
     sc = tank_anim(T, tank_sc(T)) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
     if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM]]
