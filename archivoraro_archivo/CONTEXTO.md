@@ -519,7 +519,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - (86) Top 5 de todo lo propuesto en este chat (tandas 22-24 y lista de 30), mirando primero que se entienda: 1 dormilón, 2 farolero, 3 hortelano, 4 almirante, 5 lavacoches. Esperando elección.
 - (86) ELEGIDA: el dormilón. El usuario: «no está mal, pero hay que hacerla muy interactiva y fluida, con muchas animaciones y efectos especiales para que no sea aburrida». Esquema: `proyectos/86_dormilon/boc/esquema_dormilon.png`. Guion v1 con lista de momentos: `textos/guion_86_dormilon.txt` (≈199 palabras, 2 cortes: puerta con mirilla). Esperando su «sí» al guion.
 
-### Vídeo 85 · v7 (13-12-2026, en render)
+### Vídeo 85 · v7 (13-12-2026, ENTREGADA)
 - Quejas del usuario sobre la v6 (muy enfadado): la barba con fallos, la risa del segundo 27 nada realista, los camiones de fondo parecen juguetes, la historia lenta visualmente, y en la última escena (la de la sombrilla) los de delante tapan los tanques.
 - Hecho:
   - `barbaPoblada` v6b: recortada con clipPath al círculo de la cabeza (r 350) más una barbilla festoneada; patillas finas, hueco de la boca y bigote que siguen a la boca.
@@ -544,3 +544,12 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - `blender/trinchera86.py` → trinchera de OTOÑO nueva (tiza blanca, mimbre trenzado entre estacas, chapas onduladas, hojas caídas, abedules amarillos, refugio con estufa, teléfono, tinaja de ron), POSTE con el fusil atado y la cuerda del gatillo cruzando la trinchera hasta la caja donde duerme; COLINA enemiga con la PLANCHA de acero y su agujerito contra el cielo (objeto `ojo_plancha` para apagarla); RECIBIDOR con puerta y MIRILLA en x=-220 (`ojo_mirilla` para ponerla negra). El .glb no se sube (se regenera, ~2 min).
   - `three/scene86.js` (derivado de scene82: ambientes otono/mediodia, SHOT con profundidad y sol, `show`/`hide`, HGT por rayo), `chars86_2d.js` (reparto NUEVO: dm dormilón con gorro de lana y capote, dmT con el gorro tapándole los ojos, dmP en pijama; sg sargento gorra de plato y bigote de morsa; pc pecoso; fg flaco gafas; gr grandullón; fondo tl/vd/ps; en francotirador enemigo con bigote de puntas), `comp86.html` (DRAW2 del 85 + FX86: mira, prismáticos, chispa, brillo, estrella, fogonazo, bala dorada, vapor, gota, latido, cuerda), `boc86.js`, `planos86.py`, `encuadre86.py`, `hoja.py`. Montar: `bash proyectos/86_dormilon/preparar_86.sh /tmp/ws86`.
   - Pendiente de mejorar: el dormilón «sentado» en la caja se lee regular; dentro de la trinchera estrecha los personajes salen muy grandes; el sargento tapa al dormilón en b16.
+- v7 ENTREGADA: video/85_bailarin_v7_SIN_VOZ{_VER,_SUBIR}.mp4 (completo 122 MB, gitignored).
+  - Comprobador: solo «sin sonido» (esperado) y ya ningún «plano relleno».
+  - Fotogramas 1404–1405 (cámara dentro de algo en el baño) mezclados de nuevo.
+- GUION v9 (fórmula del 80/82) en `85_mina_bailarin/guion85_ELEVENLABS.txt`, 213 palabras:
+  - el usuario pidió «salta» en vez de «baila» y «hazlo como lo hago yo normalmente, con buen gancho y retención»;
+  - frase misteriosa «Yo no peso lo suficiente», que se paga con la báscula;
+  - [angry] en el sargento y [deadpan] en el remate.
+  - TXT de video85.py actualizado; los tiempos definitivos saldrán del MP3 (DURS).
+- Siguiente: el MP3 del usuario → DURS + subtítulos blancos + sonido → render final.
