@@ -709,3 +709,24 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Se oculta la cuerda del gatillo en todo el gancho: la ata en la frase 5 y antes se veía por error.
 - Clip v2 ENTREGADO en `clip/`. Comprobador: 0 errores.
 - PROPUESTA DE REGLA para `quejas_usuario.md` (sin añadir aún: es un archivo compartido y hay que pedir permiso): «Una acción con las manos tiene que verse entera: la cámara donde el personaje 2D no tape el objeto, personaje al lado y en plano medio; lo que cambia, que cambie en pantalla; anticipación → acción grande → reacción; no enseñar cosas que en la historia aún no existen».
+- (86, VÍDEO COMPLETO en marcha, 13-12-2026) Quejas del usuario sobre el clip v2:
+  - no es fluido;
+  - el cordón está mal;
+  - la cámara se mueve rara o demasiado rápido;
+  - las plantas (las de la plancha) tienen un contorno muy grueso.
+  - Pidió: «Hazlo todo muy fluido y no robótico… crea el vídeo completo y usa el comprobador estrictamente antes de renderizar. No me preguntes nada».
+- Hecho para corregirlo:
+  - **Cámara medida**: `scratchpad/camspeed.py` saca la velocidad por medio segundo. Antes daba picos de 97 m/s y 355°/s; ahora el máximo ronda 60-75°/s en movimientos largos y solo hay UN movimiento por cambio de escena.
+  - **La mira es un ZOOM sin moverse**: primero gira hacia la colina y luego acerca (1,5-1,8 s), desde un sitio detrás del fusil (`SCP`). Antes volaba por encima del parapeto.
+  - Si dos claves tienen el mismo sitio y la misma mirada, la cámara se queda quieta: el Catmull-Rom se pasaba y la mira se desviaba.
+  - Filtro gaussiano de σ = 0,24 s.
+  - **Prismáticos**: zoom y luego «zoom inverso» hacia la plancha, que se acerca manteniendo el encuadre. Después, órbita alta (r 7, h 2,2) para que no se meta entre las matas.
+  - **Nudo**: plano medio con fov 47 (él a la izquierda, el poste y el fusil enteros) y vueltas cruzadas en X, más gruesas, que abrazan el fusil y el poste.
+  - **Contorno fino** (inkThin) para `nido_veg`, `nido_red`, `copas`, `campo_detalle`, `cresta_detalle`, `detalles`, `tierra_nadie` y `tocones`. El grosor del contorno también se escala con el fov.
+  - Los paseos con prisa ahora son a paso normal (vuelta a la caja 1,5 s, al fusil 1,45 s). El sargento se aparta antes para no tapar la cámara y vigila un poco a la derecha del fusil.
+  - En la frase 1 la bala enemiga pega en los sacos, vista desde la bahía: ya no va a la mira, porque eran dos viajes de más.
+- Scripts del vídeo completo:
+  - `three/video86.py` (modos `frames`, `key`, `words`, `plan`); `three/audio86.py` (sonido completo).
+  - Fotogramas clave en paralelo: `scratchpad/kv4.sh 2 kv`.
+- Duración ≈ 75,5 s, con tiempos de voz PROVISIONALES: cuando llegue el MP3 de ElevenLabs hay que volver a cuadrar `WORDS`.
+- Estado: fotogramas clave revisados (3 vueltas) → previsualización a 6 fps + comprobador → render a 30 fps → entrega.

@@ -186,7 +186,7 @@ SCOPE = [0.45, 3.2, -2.6]
 BEHIND = [POSTE[0] - dv[0] * 2.5 - .12, POSTE[1] + .9, POSTE[2] - dv[2] * 2.5]
 BEH_L = [AG[0], AG[1] - 14.0, AG[2]]
 EN = [PL[0] + .8, PL[2] - .6]
-SG_RIFLE = [0.95, -0.5]
+SG_RIFLE = [1.25, -0.5]   # un poco a la derecha del fusil: al girar hacia la mira no pasa su cara gigante por el cuadro
 CAM_BEH = ([0.3, 3.2, 2.2], [1.45, 2.33, -0.6], 47)   # detrás, mirando a la colina: poste, fusil y quien está al lado
 CAM_BAY = ([-8.6, 4.75, -0.70], [1.05, 2.30, 1.15], 32)  # la bahía con la caja del dormilón
 def P_(name, **ov):
@@ -235,10 +235,10 @@ T_ZOUT16 = T_OUT16 + 1.5; T_ALMOHADA = TOT - 1.3
 
 # ================= cámara =================
 # Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
-SCP = [-0.15, 3.25, 2.2]                                   # sitio de la mira: un poco a la izquierda, para que su cabeza no asome por el borde
+SCP = [-0.45, 3.25, 2.2]                                   # sitio de la mira: un poco a la izquierda, para que su cabeza no asome por el borde
 AGd = norm([AG[k] - SCP[k] for k in range(3)])
 def lookAt(p, P): return P
-SC_W = (SCP, [SCP[0] + AGd[0] * 10, SCP[1] + AGd[1] * 10 - 1.2, SCP[2] + AGd[2] * 10], 34)    # mira hacia la colina, abierto
+SC_W = (SCP, [SCP[0] + AGd[0] * 10, SCP[1] + AGd[1] * 10, SCP[2] + AGd[2] * 10], 34)   # misma dirección que la mira: el zoom no se desvía    # mira hacia la colina, abierto
 SC_N = (SCP, AG, 2.4)                                                  # dentro de la mira
 PLd = norm([PL[k] - [-1.2, 3.4, 1.6][k] for k in range(3)])
 PR_W = ([-1.2, 3.4, 1.6], [0.3, 2.3, -0.6], 40)                               # el sargento con los prismáticos, de espaldas
@@ -248,8 +248,8 @@ def dz(dist, f0=3.0, d0=None):   # zoom inverso hacia la plancha: misma escala d
     P = [P0[k] + (PL[k] - P0[k]) * u for k in range(3)]; P[1] += .9 * u
     f = 2 * math.degrees(math.atan(math.tan(math.radians(f0 / 2)) * d0 / dist))
     return (P, [PL[0], PL[1] + .35, PL[2]], f)
-C_PL = [PL[0] + .3, PL[1] + .75, PL[2] - .2]   # plancha y el francotirador sentado detrás
-def orb(ang, r=6.4, h=1.3, f=36):   # órbita alrededor de la plancha (ang 0 = de frente, desde nuestro lado)
+C_PL = [PL[0] + .3, PL[1] + .95, PL[2] - .2]   # plancha y el francotirador sentado detrás
+def orb(ang, r=7.0, h=2.2, f=34):   # órbita alrededor de la plancha (ang 0 = de frente, desde nuestro lado)
     a = math.radians(ang); return ([C_PL[0] + r * math.sin(a), C_PL[1] + h, C_PL[2] + r * math.cos(a)], C_PL, f)
 BAYM = ([-4.4, 3.55, -0.3], [1.0, 1.95, 1.25], 36)
 BAYW = ([-5.4, 4.3, -0.55], [1.15, 2.2, 0.75], 36)
@@ -277,12 +277,14 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_BURLA + .6, BAYW[0], BAYW[1], BAYW[2]),
     (T_PRIS - 1.15, [-5.5, 4.3, -0.6], [1.1, 2.2, 0.7], 36),
     (T_PRIS + .05, PR_W[0], PR_W[1], PR_W[2]),                                      # el sargento con los prismáticos
-    (T_VUELO0 - .3, PR_W[0], [PLd[0] * 10 + PR_W[0][0], PLd[1] * 10 + PR_W[0][1] - 1.0, PLd[2] * 10 + PR_W[0][2]], 34),
+    (T_VUELO0 - .3, PR_W[0], [PLd[0] * 10 + PR_W[0][0], PLd[1] * 10 + PR_W[0][1] + .035 * 10, PLd[2] * 10 + PR_W[0][2]], 34),
     (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos
     (T_PZ1 + .3, PR_N[0], PR_N[1], PR_N[2]),
     (T_PZ1 + 1.0, *dz(32)),                                                        # se acerca manteniendo el encuadre
-    (T_VUELO1, *dz(5.6)),
-    (T_ORB0 + 2.3, *orb(85)),                                                      # rodea la plancha: el francotirador detrás
+    (T_VUELO1, *dz(8.0)),
+    (T_VUELO1 + .35, *dz(7.6)),                                                    # frena antes de rodear (que la curva no se meta hacia la plancha)
+    (T_ORB0 + 1.2, *orb(28, 7.4, 1.9)),
+    (T_ORB0 + 2.3, *orb(68)),                                                      # rodea la plancha: el francotirador detrás
     (T_ORB1, *orb(40, 6.2, 1.0)),                                                   # de frente-lado: las balas rebotan
     (T_PUSH9, *orb(22, 5.4, .7, 34)),
     (C1, P_('09_agujero')[0], [AG[0], AG[1] - .1, AG[2]], 16),
@@ -309,6 +311,8 @@ def raw_path(keys, T):
     if T >= keys[-1][0]: k = keys[-1]; return k[1], k[2], k[3]
     i = max(j for j in range(len(keys) - 1) if keys[j][0] <= T)
     k0, k1 = keys[i], keys[i + 1]; r = (T - k0[0]) / (k1[0] - k0[0]); u = ease(r) * .6 + r * .4
+    if k0[1] == k1[1] and k0[2] == k1[2]:   # mismo sitio y misma mirada: quieta (solo cambia el zoom), sin que la curva se pase
+        return k0[1], k0[2], math.exp(math.log(k0[3]) + (math.log(k1[3]) - math.log(k0[3])) * ease(r))
     km, k2 = keys[max(0, i - 1)], keys[min(len(keys) - 1, i + 2)]
     def dl(k): d = norm([k[2][j] - k[1][j] for j in range(3)]); return d
     P = cr(km[1], k0[1], k1[1], k2[1], u); D = norm(cr(dl(km), dl(k0), dl(k1), dl(k2), u))
@@ -476,7 +480,7 @@ def enemigo(T):
 def casa(T):
     if not (C1 <= T < C2): return []
     k = [(C1, dict(who="dmP", foot=[-220.35, -1.95], face="k_contento", lean=10, head=[0, 14, 6], look=[14, -4], pose=QUIETO)),
-         (T_NEGRA, dict(who="dmP", foot=[-220.35, -1.6], face="k_sorpresa", pose=UP, lean=-10, head=[0, -14, -8], look=[14, -4], bl=.15))]
+         (T_NEGRA, dict(who="dmP", foot=[-220.12, -1.75], face="k_sorpresa", pose=UP, lean=-10, head=[0, -14, -8], look=[14, -4], bl=.15))]
     c = act(k, T, H['dmP'])
     if T >= T_NEGRA: c["sacudes"] = [(T_NEGRA, .9)]
     return [c]
