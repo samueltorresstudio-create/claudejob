@@ -158,3 +158,4 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
   - Ningún vehículo de cajas: todo vehículo visible se modela en Blender con detalle (como tanque85/camion85).
   - Plano final con muchas cosas: los personajes abajo y abiertos a los lados; lo importante (tanques) arriba sin nada delante. Nada de sombrillas/extras tapando.
   - Vuelos de cámara: la mirada sube con la cámara (no mirar al suelo a mitad de vuelo).
+- (13-12-2026, vídeo 85) Las frases de diálogo (enfado, pregunta) deben sonar DISTINTAS a la narración: generarlas aparte con otra ref/tono y comprobar que la pregunta sube al final.

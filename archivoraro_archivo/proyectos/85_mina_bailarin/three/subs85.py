@@ -8,7 +8,7 @@ nrm = lambda s: re.sub(r'[^a-z0-9ñ]', '', unicodedata.normalize('NFD', s.lower(
 CH = []; cur = []
 def flush():
     global cur
-    if cur: CH.append([cur[0][0], cur[-1][1], re.sub(r'[,.:;]+$', '', ' '.join(w[2] for w in cur)).upper()]); cur = []
+    if cur: CH.append([cur[0][0], cur[-1][1], re.sub(r'[,.:;…]+$', '', ' '.join(w[2] for w in cur).replace('«', '').replace('»', '')).upper()]); cur = []
 for i, w in enumerate(W):
     nx = W[i + 1] if i + 1 < len(W) else None
     if cur and len(' '.join(x[2] for x in cur) + ' ' + w[2]) > 17: flush()

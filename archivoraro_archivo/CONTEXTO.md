@@ -578,3 +578,8 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Sonido: `three/audio85.py` → `audio/audio85.wav`.
   - Subtítulos: `three/subs85.py` (pinta encima de los fotogramas).
   - Render final en curso (out8, 1910 fotogramas, 4 procesos).
+
+### 85 · 13-12-2026 — v8 CON VOZ entregada
+- Queja: «no se diferencia los tonos enfadado ni de pregunta» → se regeneraron solo las frases de diálogo (A sargento enfadado: ref «serio» +1,5 semitonos y +2 dB; B «¿vals o pasodoble?»: ref «plan»; C «¿esas son sus minas?»: toma con final que sube), encajadas en los mismos huecos de voz85.wav (no hubo que re-renderizar). Script: tonos85.py.
+- Entregado: render/85_bailarin_FINAL_VER.mp4, _FINAL_SUBIR.mp4 (34 MB); el completo (116 MB) solo en local/gitignore. Comprobador: 0 errores (aviso de «subtítulo de color» al final = falso positivo, no hay subtítulo).
+- Pendiente: lo que diga el usuario; luego portada, títulos y descripción.
