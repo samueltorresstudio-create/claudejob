@@ -54,7 +54,7 @@ async function worker(list, out) {
     console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
   } else if (mode === 'part') {
     const N = +process.argv[3], k = +process.argv[4];
-    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
+    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k && i % (+process.env.STEP || 1) === 0), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
   } else if (mode === 'montar') {
     execSync(`ffmpeg -loglevel error -y -framerate ${process.env.FPS || 30} -i ${process.env.OUTD || 'frames'}/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 85_bailarin_SIN_VOZ.mp4`, { cwd: D, stdio: 'inherit' });
     execSync(`ffmpeg -loglevel error -y -i 85_bailarin_SIN_VOZ.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 85_bailarin_SIN_VOZ_VER.mp4`, { cwd: D, stdio: 'inherit' });

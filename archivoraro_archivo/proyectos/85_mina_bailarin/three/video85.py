@@ -191,6 +191,9 @@ def fx(*a): FX.append(list(a))
 def salto_seq(c, T, seq, idle="rodillas"):
     c = dict(c)
     for (t0, dur, kind, amp) in seq:
+        if t0 - .18 <= T < t0:   # anticipación: se agacha y echa los brazos atrás
+            x = (T - t0 + .18) / .18; c["legIK"] = {"hip": [0, 110 * math.sin(math.pi * x * .5)], "L": [-30, 0], "R": [30, 0], "kneeOut": .6}; c["squash"] = .07 * x
+            c["pose"] = P2([200, 300], [200, 300]); c["lean"] = c.get("lean", 0) + 6 * x; return c
         if t0 <= T < t0 + dur:
             u = (T - t0) / dur; s = math.sin(math.pi * u); c["air"] = amp * s; c["squash"] = -.05 * s
             if kind == "normal": c["legIK"] = mix_leg(JUMP_LAND, JUMP_AIR, s); c["pose"] = P2([300, -470 + 60 * s], [300, -470 + 60 * s])
@@ -381,12 +384,13 @@ def avance(T):
     jab = max(0, math.sin(tau * 6)) ** 2
     out.append(dict(who="ce", id="ce", foot="hatch", up=1.0, face=faces(tau, [(0, "k_chulo"), (1.4, "k_contento"), (2.8, "k_chulo")]), pose=P2([120, 430], [470 + 60 * jab, -280 - 60 * jab]) if tau > .6 else P2([300, -460], [300, -460]), lean=6, look=[-14, 0], habla=1))
     w = math.sin(T * 9)
-    out.append(dict(who="ea", id="ea", foot=[19.5, 3.05], face=faces(tau, [(0, "k_contento"), (1.8, "k_sorpresa"), (2.6, "k_contento")]), look=[12, -2], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]), lean=-6, head=[0, -10, -6]))
-    out.append(dict(who="eb", id="eb", foot=[23.5, 1.0], face="k_contento", look=[14, 0], pose=P2([300 + 60 * w, -460], [300 - 60 * w, -460]), air=.25 * abs(math.sin(T * 5)) if tau > 1.2 else 0))
+    out.append(dict(who="ea", id="ea", foot=[23.0, 2.3], face=faces(tau, [(0, "k_contento"), (1.8, "k_sorpresa"), (2.6, "k_contento")]), look=[12, -2], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]), lean=-6, head=[0, -10, -6]))
+    out.append(dict(who="eb", id="eb", foot=[25.5, .9], face="k_contento", look=[14, 0], pose=P2([300 + 60 * w, -460], [300 - 60 * w, -460]), air=.25 * abs(math.sin(T * 5)) if tau > 1.2 else 0))
     return out
 
 # ===== frases 12–13: el baño (personajes a escala: el bailarín deja caer la pluma; el sargento suelta el coche) =====
 BO = [-300.0, 23.04688, 300.0]
+SX_MANO = [360, 400]          # brazo del sargento hacia la báscula (la mano coincide con window.__CARH de desierto85.js)
 def bano(T):
     i = 11 if T < T0[12] else 12; tau = T - T0[11]; out = []
     y = 23.04688
@@ -396,7 +400,7 @@ def bano(T):
     else: bl.update(face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 2.2, "k_contento")]), pose=P2([-40, 280], [-40, 280], l={"out": "out"}, r={"out": "out"}) if tau < D[11] + .6 else UP, look=[4, 12])
     out.append(bl)
     sx = dict(who="sx", id="sx", foot=[BO[0] + .62, y, BO[2] - 1.1], look=[-8, 10], face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 1.8, "k_contento")]),
-              pose=P2([-10, 470], [330, -80]) if tau < D[11] + .5 else P2([300, -440], [300, -440]))
+              pose=P2([-10, 470], SX_MANO) if tau < D[11] + .75 else P2([300, -440], [300, -440]))
     if tau > 1.5: out.append(sx)
     h = gorra("bl", [bl["foot"][0], bl["foot"][2]], T, T0[11] + D[11] + .6, .9, dx=-.25, up=.5, spin=360)
     if h: h["foot"] = [h["foot"][0], y + h.pop("dy"), h["foot"][1]]; out.append(h); bl["noHat"] = True
@@ -508,12 +512,12 @@ def cam_seg(i, tau):
     if i == 5: return path([C(0, [-12.6, 2.3, 7.2], [-3.0, 1.3, 2.8], 44), C(d * .7, [-11.0, 3.0, 7.6], [-1, 1.2, 2.5], 44), C(d, [-9.0, 5.0, 7.0], [20, 1.5, 0], 46)], tau)
     if i == 6: return path([C(0, [47.6, 4.0, 9.6], [56.2, 4.3, .8], 38), C(d, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37)], tau)
     if i == 7: return path([C(0, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37), C(d, [50.6, 3.7, 9.6], [57.0, 4.3, .4], 36)], tau)
-    if i == 8: return path([C(0, [6.0, 1.35, 5.6], [12.6, 1.25, 1.2], 42), C(d, [5.0, 1.25, 4.8], [10.4, 1.2, .2], 42)], tau)
+    if i == 8: return path([F(0, [(14.5, 1.6), (16.2, 2.4)], -112, ch=1.6, fov=42), F(d * .45, [(11.5, 1.25), (14.5, 2.3)], -118, ch=1.5, fov=42), F(d, [(9.0, -1.25, 2.6), (12.9, 2.1, 2.6)], -125, ch=1.5, fov=42)], tau)
     if i == 9: return path([C(0, [10.5, 1.1, 3.6], [30, 1.6, .9], 30), C(d, [11.0, .9, 3.0], [27, 1.5, 1.0], 28)], tau)
     if i == 10: return path([C(0, [9.0, .45, 1.9], [13, .5, 1.25], 34), C(d, [9.8, .32, 1.6], [12.6, .25, 1.25], 32)], tau)
     if i in (11, 12):   # báscula del baño (decorado aparte, corte 1)
         O = [-300, BANO_Y, 300]; tt = tau + (D[11] if i == 12 else 0); dd = D[11] + D[12]
-        ks = [C(0, [-.3, 1.3, 1.42], [.08, 1.25, -.9], 62), C(1.1, [-.3, 1.1, 1.25], [.05, .7, -.6], 58), C(2.6, [-.25, .8, .42], [0, .05, -.14], 42), C(D[11] + .4, [-.22, .82, .42], [0, .05, -.12], 42), C(dd - 1.3, [-.25, .85, .45], [0, .05, -.12], 42), C(dd, [-.22, 1.28, 1.42], [.25, 1.22, -.9], 62)]
+        ks = [C(0, [-.3, 1.3, 1.42], [.08, 1.25, -.9], 62), C(1.1, [-.3, 1.1, 1.25], [.05, .7, -.6], 58), C(2.6, [-.25, .8, .42], [0, .05, -.14], 42), C(D[11] - .2, [-.25, .82, .45], [0, .05, -.12], 42), C(D[11] + .3, [-.05, 1.38, 1.42], [.32, 1.2, -.75], 74), C(D[11] + .8, [-.15, 1.0, .9], [.15, .5, -.3], 50), C(D[11] + 1.35, [-.22, .8, .42], [0, .05, -.12], 42), C(D[11] + 2.5, [-.24, .84, .46], [0, .05, -.12], 42), C(dd, [-.22, 1.28, 1.42], [.25, 1.22, -.9], 62)]
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
     if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
     if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
@@ -532,7 +536,7 @@ def seg_of(T): return max(j for j in range(16) if T0[j] <= T or j == 0)
 def raw(T):
     i = seg_of(T); tau = T - T0[i]; p, l, f = cam_seg(i, tau); chars = seg_chars(i, T)
     for j in (i + 1, i):   # vuelo entre i-1 → i (o i → i+1) salvo cortes
-        if j <= 0 or j >= 16 or j in CUTS: continue
+        if j <= 0 or j >= 16 or j in CUTS or j == 12: continue   # el baño (11→12) es un solo recorrido de cámara
         tb = T0[j]
         if abs(T - tb) >= FL / 2: continue
         ta = tb - FL / 2; a = cam_seg(j - 1, ta - T0[j - 1]); a2 = cam_seg(j - 1, ta - T0[j - 1] - .3)
@@ -545,6 +549,94 @@ def world_t(i, tau, T):
     if i == 11: return 100 + min(tau, 3.0)
     if i == 12: tt = D[11] + tau; return 103.0 + max(0, tt - (D[11] + .7))
     return T
+
+# ---------------- FLUIDEZ (13-12-2026, el usuario: «movimientos muchísimo más fluidos, más realistas») ----------------
+# Nada cambia de golpe: cada personaje es la media ponderada de sus últimos fotogramas (brazos, cuerpo y cabeza ~0,27 s;
+# piernas, saltos y botes ~0,1 s). Las caras cambian con transición (faceFrom/faceU). Los que andan no se suavizan en pies.
+H_S = 1 / 30
+def cs_at(T, i, chars, t):
+    return [life(c, t if i not in (11, 12) else T, k) for k, c in enumerate(chars)]
+_CACHE = {}
+def _sample(Tk):
+    key = round(Tk, 4)
+    if key not in _CACHE:
+        if len(_CACHE) > 400: _CACHE.clear()
+        if Tk < 0: _CACHE[key] = None
+        else:
+            i, tau, p, l, f, chars = raw(Tk); _CACHE[key] = (i, {c.get("id", c["who"]): c for c in cs_at(Tk, i, chars, world_t(i, tau, Tk))})
+    return _CACHE[key]
+STAND = {"hip": [0, 0], "L": [-28, 0], "R": [28, 0], "kneeOut": .35, "rotL": 0, "rotR": 0}
+def _avg(vals, ws):
+    sw = sum(ws)
+    if isinstance(vals[0], list): return [sum(v[j] * w for v, w in zip(vals, ws)) / sw for j in range(len(vals[0]))]
+    return sum(v * w for v, w in zip(vals, ws)) / sw
+def suave(T, i, cs):
+    smp = []
+    for k in range(1, 9):
+        sk = _sample(T - k * H_S)
+        if sk is None: break
+        if sk[0] != i and (i in CUTS or sk[0] in CUTS or (i in (11, 12)) != (sk[0] in (11, 12))): break
+        smp.append((k, sk[1]))
+    out = []
+    for c in cs:
+        cid = c.get("id", c["who"])
+        if c.get("hatOf") or not smp: out.append(c); continue
+        hist = [(k, d[cid]) for k, d in smp if cid in d and not d[cid].get("hatOf")]
+        c = dict(c); walking = "wdir" in c
+        def mixf(key, default, kmax, tau):
+            vs = [c.get(key, default)] ; ws = [1.0]
+            for k, h in hist:
+                if k > kmax: break
+                vs.append(h.get(key, default)); ws.append(math.exp(-k / tau))
+            return _avg(vs, ws)
+        for key, dfl in (("lean", 0), ("head", [0, 0, 0]), ("look", [0, 0]), ("rot", 0)):
+            if key in c or any(key in h for _, h in hist): c[key] = mixf(key, dfl, 8, 3.0)
+        for key, dfl in (("air", 0), ("squash", 0), ("up", c.get("up", 1.0))):
+            if key in c or any(key in h for _, h in hist): c[key] = mixf(key, dfl, 3, 1.4)
+        if not walking and ("legIK" in c or any("legIK" in h for _, h in hist)):
+            base = dict(STAND, **(c.get("legIK") or {})); lg = {}
+            for kk in ("hip", "L", "R", "kneeOut", "rotL", "rotR"):
+                vs = [base[kk]]; ws = [1.0]
+                for k, h in hist:
+                    if k > 3: break
+                    hb = dict(STAND, **(h.get("legIK") or {})); vs.append(hb[kk]); ws.append(math.exp(-k / 1.4))
+                lg[kk] = _avg(vs, ws)
+            c["legIK"] = lg
+        if c.get("pose"):
+            pz = {sd: dict(v) for sd, v in c["pose"].items()}
+            for sd, v in pz.items():
+                if "d" not in v: continue
+                vs = [v["d"]]; ws = [1.0]
+                for k, h in hist:
+                    hv = (h.get("pose") or REPOSO).get(sd, {}); vs.append(hv.get("d", [-10, 470])); ws.append(math.exp(-k / 3.0))
+                v["d"] = _avg(vs, ws)
+            c["pose"] = pz
+        f0 = c.get("face")
+        for k, h in hist[:6]:
+            if h.get("face") != f0 and h.get("face"):
+                u = (k - .5) * H_S / .16
+                if u < 1: c["faceFrom"] = h["face"]; c["faceU"] = round(u, 3)
+                break
+        out.append(c)
+    return out
+
+# ---------------- EL MUNDO REACCIONA ----------------
+def hatch_ang(T):   # la tapa de la escotilla siempre abierta; con el BUM da golpes y rebota
+    a = T - T_BOOM
+    if 0 <= a < 3: return -2.5 + .9 * math.sin(a * 14) * math.exp(-a * 2.2)
+    return -2.5
+def fx_vivo(T, cs, i):
+    out = []
+    if i in (11, 12): return out
+    for c in cs:   # arena que levantan los pies al andar
+        if "wdir" in c and c.get("legIK") and isinstance(c.get("foot"), list) and len(c["foot"]) == 2:
+            t0 = math.floor(T / .3) * .3
+            out.append(["arena", c["foot"][0], None, c["foot"][1], round(t0, 3), .8])
+    for k in range(3):   # paladas de arena del que cava en el campamento
+        t0 = (math.floor(T / 1.1) - k) * 1.1 + .35
+        if 0 <= T - t0 < .8 and i in (0, 1, 2, 3, 4, 5, 15): out.append(["arena", -12.6, None, -10.0, round(t0, 3), 2.2])
+    return out
+
 def frame(T, fps):
     i, tau, p, l, f, chars = raw(T); t = world_t(i, tau, T)
     _, _, p2, l2, _, _ = raw(min(TOT, T + 1 / fps))
@@ -559,7 +651,9 @@ def frame(T, fps):
     fr["fx"] = [f for f in FX if f[4] - .05 <= t <= f[4] + 2.5] if i not in (11, 12) else []
     if i in (13, 14) and T > T_BOOM + 1.95:   # la gorra humea: humo desde la cabeza del comandante (cúpula + altura)
         fr["humo"] = [T_BOOM + 1.95, 1.95 - .25]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
-    cs = [life(c, t if i not in (11, 12) else T, k) for k, c in enumerate(chars)]
+    cs = suave(T, i, cs_at(T, i, chars, t))
+    if i not in (11, 12): fr["hatch"] = hatch_ang(T)
+    fr["fx"] = fr["fx"] + fx_vivo(T, cs, i)
     for c in cs:   # ESTILO: manos = bolas de tinta (nunca «open»), manos no gigantes
         for v in (c.get("pose") or {}).values():
             if isinstance(v, dict) and v.get("hand") == "open": v["hand"] = "fist"

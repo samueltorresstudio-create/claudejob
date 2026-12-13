@@ -365,17 +365,39 @@ export function buildDesert(C){
      g.fillStyle='rgba(240,236,228,.9)';for(let k=0;k<26;k++){const y=h-60+k*1.6,L=10+k*.6;g.fillRect(w/2-L,y,2*L*Math.random()*.4+L*.6,1);}
      g.strokeStyle='#f2ece2';g.lineWidth=5;g.beginPath();g.moveTo(w/2,h-4);g.lineTo(w/2,26);g.stroke();},[1,1]);
    const fg=new THREE.PlaneGeometry(.075,.25,1,8);const fp=fg.attributes.position;for(let i=0;i<fp.count;i++)fp.setZ(i,.015*Math.sin(fp.getY(i)*12)+.01*Math.abs(fp.getX(i))*20);const FE=add(fg,STD({map:featT,transparent:true,alphaTest:.35,side:THREE.DoubleSide,roughness:1}),0,1,0,0,true,R);
-   // coche de hierro de juguete: carrocería con morro y maletero, cabina redondeada, ventanillas, paragolpes cromados, faros y ruedas con tapacubos
-   const car=new THREE.Group();R.add(car);const cM=STD({color:0xc0302a,roughness:.3,metalness:.55});const glC=STD({color:0x9ad0e8,roughness:.05,metalness:.3,side:THREE.DoubleSide});
-   const bodyS=new THREE.Shape();bodyS.moveTo(-.13,.02);bodyS.lineTo(.13,.02);bodyS.quadraticCurveTo(.145,.02,.145,.04);bodyS.lineTo(.14,.07);bodyS.quadraticCurveTo(.13,.08,.1,.082);bodyS.lineTo(.045,.085);
-   bodyS.quadraticCurveTo(.03,.14,-.005,.142);bodyS.lineTo(-.06,.142);bodyS.quadraticCurveTo(-.09,.14,-.1,.09);bodyS.lineTo(-.125,.085);bodyS.quadraticCurveTo(-.145,.08,-.145,.05);bodyS.lineTo(-.145,.035);bodyS.quadraticCurveTo(-.145,.02,-.13,.02);
-   const bg=new THREE.ExtrudeGeometry(bodyS,{depth:.12,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:3,curveSegments:10});bg.translate(0,0,-.06);add(bg,cM,0,0,0,0,true,car);
-   for(const z of[-.0665,.0665]){const w=new THREE.Shape();w.moveTo(.036,.088);w.quadraticCurveTo(.024,.132,-.004,.134);w.lineTo(-.024,.134);w.lineTo(-.024,.088);w.closePath();const w2=new THREE.Shape();w2.moveTo(-.032,.088);w2.lineTo(-.032,.134);w2.lineTo(-.058,.134);w2.quadraticCurveTo(-.082,.13,-.09,.088);w2.closePath();
-     for(const sh of[w,w2])add(new THREE.ShapeGeometry(sh),glC,0,0,z,0,false,car);}
-   add(new THREE.BoxGeometry(.075,.04,.11).rotateZ(-.9),glC,.035,.112,0,0,false,car);add(new THREE.BoxGeometry(.05,.035,.11).rotateZ(.9),glC,-.088,.112,0,0,false,car);
-   for(const x of[-.152,.152])add(new THREE.BoxGeometry(.012,.018,.14),cro,x,.038,0,0,false,car);
-   for(const z of[-.042,.042]){add(new THREE.CylinderGeometry(.011,.011,.006,12).rotateZ(Math.PI/2),STD({color:0xfff6c8,emissive:0x665a20,roughness:.1}),.149,.06,z,0,false,car);add(new THREE.BoxGeometry(.004,.01,.016),STD({color:0xd02010,emissive:0x400000}),-.152,.06,z,0,false,car);}
-   for(const [x,z] of[[-.088,-.068],[.088,-.068],[-.088,.068],[.088,.068]]){add(new THREE.CylinderGeometry(.031,.031,.026,18).rotateX(Math.PI/2),M.goma,x,.031,z,0,true,car);add(new THREE.CylinderGeometry(.016,.016,.028,12).rotateX(Math.PI/2),cro,x,.031,z,0,false,car);}
+   // COCHE DE HOJALATA DE JUGUETE (v3, el usuario: «el coche de la báscula mejor»): carrocería redondeada de dos colores con aletas,
+   // estribos, parrilla cromada de barras, faros con aro, parachoques, ruedas de banda blanca con tapacubos, parabrisas con marco,
+   // matrícula, llave de cuerda en el costado, costuras de chapa y remaches. Escala de juguete (~0,3 m).
+   const car=new THREE.Group();R.add(car);
+   const red=STD({color:0xc4241c,roughness:.28,metalness:.55}),cream=STD({color:0xf2e8cc,roughness:.35,metalness:.35}),glC=STD({color:0xa8d8ec,roughness:.03,metalness:.4,transparent:true,opacity:.75,side:THREE.DoubleSide}),blk=STD({color:0x141414,roughness:.6});
+   const cr2=STD({color:0xe8ecf0,roughness:.12,metalness:1.0});
+   const prof=(pts,depth,bev,mat,z0)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++){const p=pts[k];if(p.length===4)sh.quadraticCurveTo(p[0],p[1],p[2],p[3]);else sh.lineTo(p[0],p[1]);}
+     const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:5,curveSegments:16});g.translate(0,0,z0-depth/2);return add(g,mat,0,0,0,0,true,car);};
+   // cuerpo bajo (rojo): morro largo redondeado, maletero en cola de pato
+   prof([[-.13,.035],[.12,.035],[.15,.04,.152,.06],[.15,.075],[.14,.088,.11,.09],[.04,.092],[-.06,.092],[-.12,.09],[-.15,.085,-.152,.065],[-.15,.045],[-.148,.035,-.13,.035]],.1,.012,red,0);
+   // cabina (crema) con techo curvo
+   prof([[-.085,.09],[.045,.09],[.03,.135,-.005,.142],[-.05,.142],[-.09,.138,-.1,.09]],.088,.01,cream,0);
+   // ventanillas (cristal) a los dos lados y lunas
+   for(const z of[-.0545,.0545]){prof([[.035,.096],[.024,.128,-.002,.133],[-.018,.133],[-.018,.096]],.002,.0,glC,z);prof([[-.026,.096],[-.026,.133],[-.05,.133],[-.078,.13,-.088,.096]],.002,0,glC,z);}
+   add(new THREE.PlaneGeometry(.08,.044).rotateY(Math.PI/2).rotateZ(-.62),glC,.03,.116,0,0,false,car);add(new THREE.PlaneGeometry(.075,.04).rotateY(Math.PI/2).rotateZ(.75),glC,-.088,.115,0,0,false,car);
+   // aletas sobre las ruedas (medio toro) y estribos
+   for(const [x,z] of[[-.088,-.062],[.088,-.062],[-.088,.062],[.088,.062]]){const fe=new THREE.TorusGeometry(.04,.011,8,20,Math.PI);add(fe,red,x,.045,z+(z>0?.006:-.006),0,true,car);}
+   for(const z of[-.068,.068])add(new THREE.BoxGeometry(.11,.006,.016),cr2,0,.038,z,0,false,car);
+   // parrilla cromada de barras, faros con aro, parachoques, matrícula, intermitentes
+   for(let k=0;k<7;k++)add(new THREE.BoxGeometry(.004,.03,.004),cr2,.157,.062,-.03+k*.01,0,false,car);add(new THREE.BoxGeometry(.006,.034,.07),blk,.153,.062,0,0,false,car);
+   for(const z of[-.045,.045]){add(new THREE.SphereGeometry(.013,14,10,0,Math.PI*2,0,Math.PI/2).rotateZ(-Math.PI/2),STD({color:0xfffbe0,emissive:0x8a7a30,emissiveIntensity:.6,roughness:.05}),.15,.075,z,0,false,car);
+     add(new THREE.TorusGeometry(.013,.003,6,16).rotateY(Math.PI/2),cr2,.151,.075,z,0,false,car);add(new THREE.SphereGeometry(.006,8,6),STD({color:0xd02010,emissive:0x500000}),-.153,.07,z*.9,0,false,car);}
+   for(const x of[-.163,.163]){add(new THREE.CylinderGeometry(.006,.006,.12,10).rotateX(Math.PI/2),cr2,x,.045,0,0,false,car);for(const z of[-.06,.06])add(new THREE.SphereGeometry(.007,8,6),cr2,x,.045,z,0,false,car);}
+   const plT=tex(128,48,(g,w,h)=>{g.fillStyle='#f4f0e0';g.fillRect(0,0,w,h);g.strokeStyle='#222';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4);g.fillStyle='#222';g.font='bold 30px "DejaVu Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('B-85',w/2,h/2+1);},[1,1]);
+   add(new THREE.PlaneGeometry(.04,.015).rotateY(-Math.PI/2),STD({map:plT,roughness:.5}),-.158,.058,0,0,false,car);
+   // ruedas: neumático negro, banda blanca, tapacubos cromado
+   for(const [x,z] of[[-.088,-.06],[.088,-.06],[-.088,.06],[.088,.06]]){add(new THREE.TorusGeometry(.024,.011,10,22),blk,x,.035,z,0,true,car);add(new THREE.CylinderGeometry(.022,.022,.016,20).rotateX(Math.PI/2),STD({color:0xf4f2ea,roughness:.5}),x,.035,z,0,false,car);
+     add(new THREE.SphereGeometry(.013,12,8).scale(1,1,.5),cr2,x,.035,z+(z>0?.008:-.008),0,false,car);}
+   // llave de cuerda, costuras de chapa y remaches
+   rod([-.04,.07,-.06],[-.04,.07,-.085],.004,cr2,car);add(new THREE.TorusGeometry(.012,.003,6,14,Math.PI*1.6).rotateY(Math.PI/2),cr2,-.04,.07,-.088,0,false,car);
+   for(let k=0;k<6;k++)for(const z of[-.0615,.0615])add(new THREE.SphereGeometry(.0025,6,4),cr2,-.12+k*.048,.084,z,0,false,car);
+   car.scale.setScalar(1.08);
+   const CARH=[.22,.92,-.5];window.__CARH=CARH;   // dónde lo sujeta el sargento antes de soltarlo
    const cro2=cro;
    const FX0=[.1,1.08,-.88];window.__FX0=FX0;
    // muelle que salta de la báscula al caer el coche
@@ -386,7 +408,7 @@ export function buildDesert(C){
      const fu=Math.min(1,Math.max(0,(u-.3)/2.3));FE.position.set(FX0[0]*(1-fu)+.1*Math.sin(fu*9)*(1-fu),.12+(FX0[1]-.12)*(1-fu),FX0[2]*(1-fu)+.02*fu+.04*Math.cos(fu*7)*(1-fu));FE.rotation.set(-Math.PI/2*fu*.9,.4+fu*2,(1-fu)*.6*Math.sin(fu*9));
      FE.visible=u>-50&&u<20;
      // coche: cae en u=3.6 → bota; la aguja salta al tope y vibra, el cristal se raja
-     const cu=u-3.6;car.visible=u>3.6-.54&&u<20;car.position.set(.02,cu<0?.065+4.9*cu*cu:.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(0,.5,cu<0?-.3*Math.max(0,-cu):0);
+     const cu=u-3.6;car.visible=u>2.0&&u<20;if(cu<-.6){car.position.set(CARH[0],CARH[1]+.006*Math.sin(u*9),CARH[2]);}else if(cu<0){const q=(cu+.6)/.6;car.position.set(CARH[0]+(.02-CARH[0])*q,CARH[1]+(.065-CARH[1])*q*q,CARH[2]+(.07-CARH[2])*q);}else car.position.set(.02,.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(cu<0&&cu>-.6?(cu+.6)*1.2:0,.5,cu<-.6?.15:(cu<0?-.5*(cu+.6)+.15*(1+cu/.6):0));
      const hit=cu>0?1:0;nd.rotation.y=Math.PI/4-(hit?Math.PI*1.45*Math.min(1,cu*6)+.06*Math.sin(cu*40)*Math.exp(-cu*3):0);
      glM.opacity=hit?Math.min(1,cu*8):0;SC.position.y=hit?-.01*Math.exp(-cu*6)*Math.abs(Math.sin(cu*30)):0;});}
   return {update:t=>UPD.forEach(f=>f(t)),G};}
