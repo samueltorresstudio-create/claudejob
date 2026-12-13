@@ -179,8 +179,12 @@ def tank_sc(T):
 # --- v4 (13-12-2026, el usuario: «el tanque grande hazlo mejor, más animado, mira los vídeos»): como en la referencia @segmentzero,
 # la torreta vigila y luego apunta al bailarín, el cañón cabecea con inercia, faros encendidos, el tanque se mece con la risa y los
 # golpes del comandante, acelerón con humo negro y morro levantado, arena de las cadenas, y en el BUM la torreta salta y el cañón cae.
+D6_ORIG = 6.41
+def tau6(T):   # (v8, con voz) tiempo interno de las frases 7–8 con la frase 7 comprimida a su duración real: las mismas acciones, sin saltos en T0[7]
+    k = D6_ORIG / D[6]
+    return (T - T0[6]) * k if T < T0[7] else D6_ORIG + (T - T0[7])
 def tank_anim(T, s):
-    s = dict(s); tau = T - T0[6]; tur = 0.0; gun = 0.0; dy = s.get("dy", 0); tilt = s.get("tilt", 0); rec = 0.0
+    s = dict(s); tau = tau6(T); tur = 0.0; gun = 0.0; dy = s.get("dy", 0); tilt = s.get("tilt", 0); rec = 0.0
     s["faro"] = 1.0
     if T < T0[8]:
         tur = .22 * math.sin(tau * .55) - .1                       # la torreta vigila despacio de un lado a otro
@@ -307,7 +311,7 @@ fx("polvo", BL1[0], None, BL1[1], round(T0[2] + 1.6, 3), 1.2); fx("polvo", BL2[0
 fx("vapor", SX[0], None, SX[1], round(T0[1] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25); fx("vapor", SX[0], None, SX[1], round(T0[1] + 3.5, 3), 3.8, 1, HH["sx"] * HATK + .25)
 fx("vapor", SX[0], None, SX[1], round(T0[3] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25)
 fx("polvo", SX[0], None, SX[1] - .1, round(T0[2] + 2.75, 3), .9)            # el sargento se cae de culo
-fx("brillo", 56.4, None, .2, round(T0[5] + 3.9, 3), 5.0, 1, 3.9)            # destello de los prismáticos enemigos a lo lejos
+fx("brillo", 56.4, None, .2, round(min(T0[5] + 3.9, T0[6] - .75), 3), 5.0, 1, 3.9)            # destello de los prismáticos enemigos a lo lejos
 def ours(T):
     out = []; tau1 = T - T0[1]; tau2 = T - T0[2]; tau3 = T - T0[3]; tau4 = T - T0[4]; tau5 = T - T0[5]
     # --- el bailarín
@@ -384,7 +388,7 @@ def ours(T):
 # ===== frases 7–8: el comandante se parte de risa, se escurre por la escotilla y vuelve; los suyos se ríen, uno se cae al suelo =====
 fx("escape", 56 + 2.7, None, .55, round(T0[6] + .3, 3), .7, 1, 1.4)             # el tanque parado echa humo al ralentí
 def enemigos_b4(T):
-    tau = T - T0[6]; out = []
+    tau = tau6(T); out = []
     ce = dict(who="ce", id="ce", foot="hatch", up=1.0)
     if tau < 1.6: ce.update(face=faces(tau, [(0, "k_chulo"), (.9, "k_chulo")]), pose=PRISB, look=[-14, 2], lean=-2 - 6 * ss(.3, .8, tau), head=[0, 8 * ss(.3, .8, tau), 0])
     elif tau < 2.3: ce.update(face="k_sorpresa", pose=P2([-10, 470], [260, 140], r={"prop": "prismaticos", "ps": .9}), lean=-6, head=[0, -16, -4], look=[-16, 0])   # baja los prismáticos: ¿qué?
@@ -413,7 +417,7 @@ def enemigos_b4(T):
     else:
         x = T - T0[7]; ea = baile(dict(ea, face="k_contento", look=[-12, 0]), T, 3)   # imita el baile encima del tanque
         eb.update(face="k_contento", pose=P2([150, 160 + 70 * math.sin(T * 14)], [150, 160 - 70 * math.sin(T * 14)]), look=[-12, -6])   # aplaude
-    eb = carcajada(eb, T, T0[6] + 5.0, T0[7] + .4, sd=1.3)
+    eb = carcajada(eb, T, T0[6] + min(5.0, D[6] * .72), T0[7] + .4, sd=1.3)
     out += [ea, eb]
     u = (T % 8) / 8
     out.append(walker(dict(who="eb", id="eb2", face="k_chulo", pose={"L": {"d": [-10, 470], "hand": "fist"}, "R": {"d": [120, 300], "hand": "fist", "prop": "bidonP", "ps": .5, "front": 1}}),

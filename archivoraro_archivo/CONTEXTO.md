@@ -570,3 +570,11 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - (85, 13-12) El usuario: «vas a tener que crear tú la voz como hacíamos antes» → voz local OmniVoice (método por defecto de `antiguo/skill/references/voz_local.md`: referencia «alegre» de SU voz, bloques largos, speed 1.05, num_step 64, temp .3, 2 tomas por bloque, sin atempo).
   - La red no dejaba Hugging Face → el usuario aprobó un ENTORNO NUEVO «claudejob» (personal) con huggingface.co y sus CDN (us.aws.cdn.hf.co, cdn-lfs*.hf.co, *.xethub.hf.co). Usar ese entorno en las sesiones siguientes.
   - Instalación: venv en scratchpad `ovenv` (`pip install omnivoice faster-whisper`). Script: `85_mina_bailarin/gen85.py` (bloques en `bloques.json`, 5 bloques del guion v9; quitar las etiquetas [angry]/[deadpan], que no entiende).
+- (85) VOZ HECHA (local, OmniVoice «alegre»): `85_mina_bailarin/audio/voz85.{wav,mp3}`, 62,7 s.
+  - 5 bloques, toma 1 de cada uno (todas pasan Whisper); el usuario pidió que tarde menos, así que se cortó la última toma.
+  - Palabras: `audio/words85.json` ([t0,t1,palabra,línea]). Tiempos del vídeo: `audio/durs.txt`.
+  - Variables para el render: `DURS=$(cat audio/durs.txt) BOOM1=48.11 BOOM2=59.74`.
+  - video85: `tau6()` comprime la frase 7 a su duración real; el destello de los prismáticos se mantiene antes de T0[6]-.75.
+  - Sonido: `three/audio85.py` → `audio/audio85.wav`.
+  - Subtítulos: `three/subs85.py` (pinta encima de los fotogramas).
+  - Render final en curso (out8, 1910 fotogramas, 4 procesos).
