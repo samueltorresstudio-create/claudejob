@@ -223,3 +223,4 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
   - Si el truco depende de CÓMO hace algo el enemigo (mira y dispara por un agujero), el guion lo dice con palabras y la imagen lo enseña (cañón saliendo por el agujero).
   - Con los personajes 2D (siempre de frente) una pose de apuntar vista de espaldas no se entiende: se enseña con el objeto en 3D, no con la pose.
   - Un solo personaje por nombre: no llamar «francotirador» a dos personajes distintos.
+  - CAUSA TÉCNICA (para no repetirlo): pjT dibuja la cara y `faceTop` con `bigEyes` (por defecto en models80) → `translate(fdx,18)·scale(1.16)` alrededor de (595,900); el círculo de la cabeza NO lleva ese transform. Todo lo que deba casar con el contorno de la cabeza (barbas, cascos pegados, patillas) se dibuja dentro de un `<g>` con el transform inverso (ver `barbaPoblada` v10 en chars85_2d.js).

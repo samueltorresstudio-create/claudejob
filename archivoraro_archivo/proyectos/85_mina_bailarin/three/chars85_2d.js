@@ -153,23 +153,29 @@ const bigoteManillar = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Mat
   return `<path d="M${x},${y + 4} C${x - 70},${y - 40} ${x - 170},${y - 20} ${x - 220},${y + 10} C${x - 260},${y + 30} ${x - 290},${y - 10} ${x - 270},${y - 50} C${x - 300},${y - 10} ${x - 290},${y + 60} ${x - 220},${y + 52} C${x - 150},${y + 46} ${x - 70},${y + 40} ${x},${y + 30}
     C${x + 70},${y + 40} ${x + 150},${y + 46} ${x + 220},${y + 52} C${x + 290},${y + 60} ${x + 300},${y - 10} ${x + 270},${y - 50} C${x + 290},${y - 10} ${x + 260},${y + 30} ${x + 220},${y + 10} C${x + 170},${y - 20} ${x + 70},${y - 40} ${x},${y + 4}Z" fill="#a8582a" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${x - 40},${y + 14} C${x - 100},${y} ${x - 160},${y + 6} ${x - 200},${y + 24}" stroke="#d07a44" stroke-width="9" fill="none" opacity=".7"/>`; };
-// barba poblada negra v9 (el usuario: «sigue mal, se sale del círculo de la cabeza por fuera»): TODO dentro del círculo de la cabeza
-// (590,775 r 375, el mismo que dibuja pjt). El borde de fuera de la barba ES el arco de abajo de la cabeza, repintado con el mismo
-// trazo (20) → la silueta sigue siendo un círculo perfecto. Las patillas nacen con grosor 0 en el contorno (sin esquinas).
-const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), mx = m[0] + lookSh() * .6;
+// barba poblada negra v10 (el usuario: «sigue mal, se sale del círculo de la cabeza por fuera»). CAUSA REAL: pjT dibuja la cara (y faceTop)
+// con bigEyes → transform translate(fdx,18)·scale 1.16 alrededor de (595,900), pero el círculo de la cabeza NO. Por eso la barba se
+// dibuja en coordenadas de CABEZA (se deshace ese transform) y sale exactamente del círculo 590,775 r 375; la boca se pasa a ese espacio.
+// Solo el bigote queda en espacio de cara (sigue a la boca).
+const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my0 = Math.min(m[1], 1010), mx0 = m[0] + lookSh();
+  const lk = window.__LOOK || [0, 0], fdx = Math.max(-60, Math.min(60, lk[0] * 2.4)), K = 1.16;
+  const INV = `translate(${(-fdx).toFixed(1)},-18) translate(595,900) scale(${(1 / K).toFixed(5)}) translate(-595,-900)`;   // inverso de translate(fdx,18)·T(595,900)·S(K)·T(-595,-900) aplicado por fuera
+  const mx = 595 + (mx0 - 595) * K + fdx, my = 900 + (my0 - 900) * K + 18;   // boca en espacio de cabeza
   const R = 375, C = [590, 775], y0 = 790, dx = Math.sqrt(R * R - (y0 - C[1]) ** 2), L0 = C[0] - dx, R0 = C[0] + dx;
+  const cxm = Math.max(470, Math.min(720, mx));   // el centro del hueco de la barba no se va a los lados
   const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 0 0 ${R0.toFixed(1)},${y0}`;
-  const P = out + ` C${R0 - 10},880 905,935 845,965 C780,998 ${mx + 210},${my - 20} ${mx + 150},${my - 36} C${mx + 80},${my - 52} ${mx - 80},${my - 52} ${mx - 150},${my - 36} C${mx - 210},${my - 20} 400,998 335,965 C275,935 ${L0 + 10},880 ${L0.toFixed(1)},${y0}Z`;
-  const H = ` M${mx - 90},${my + 16} C${mx - 90},${my + 78} ${mx + 90},${my + 78} ${mx + 90},${my + 16} C${mx + 58},${my - 4} ${mx - 58},${my - 4} ${mx - 90},${my + 16}Z`;
+  const inner = ` C${R0 - 10},880 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${mx + 230},${my - 24} ${mx + 165},${my - 42} C${mx + 90},${my - 60} ${mx - 90},${my - 60} ${mx - 165},${my - 42} C${mx - 230},${my - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${L0 + 10},880 ${L0.toFixed(1)},${y0}`;
+  const P = out + inner + 'Z';
+  const H = ` M${mx - 100},${my + 18} C${mx - 100},${my + 88} ${mx + 100},${my + 88} ${mx + 100},${my + 18} C${mx + 64},${my - 4} ${mx - 64},${my - 4} ${mx - 100},${my + 18}Z`;
   const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my);
   const pelo = [...Array(28)].map((_, i) => { const u = i / 27, x = 240 + u * 700, a = (u - .5) * 1.1, yy = 880 + 300 * (1 - Math.cos(a * 2.2)) * .22 + (Math.abs(u - .5) < .2 ? 170 : 50), L = 60 + 40 * Math.abs(Math.sin(i * 2.3));
     return `<path d="M${x.toFixed(0)},${yy.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
-  return `<defs><clipPath id="${cid}"><path d="${P}${H}" clip-rule="evenodd"/></clipPath></defs>
+  return `<g transform="${INV}"><defs><clipPath id="${cid}"><path d="${P}${H}" clip-rule="evenodd"/></clipPath></defs>
    <path d="${P}${H}" fill="#1e1a18" fill-rule="evenodd"/>
    <g clip-path="url(#${cid})">${pelo}<path d="M300,900 C330,1000 390,1070 460,1105" stroke="#6a605c" stroke-width="12" fill="none" opacity=".4" stroke-linecap="round"/></g>
-   <path d="${P.slice(out.length).replace(/^ C/, 'M' + R0.toFixed(1) + ',' + y0 + ' C').replace(/Z$/, '')}${H}" fill="none" stroke="${TKc}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-   <path d="${out}" fill="none" stroke="${TKc}" stroke-width="20" stroke-linecap="round"/>
-   <path d="M${mx - 125},${my - 40} C${mx - 60},${my - 92} ${mx + 60},${my - 92} ${mx + 125},${my - 40} C${mx + 80},${my - 22} ${mx - 80},${my - 22} ${mx - 125},${my - 40}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/>`; };
+   <path d="M${R0.toFixed(1)},${y0}${inner}${H}" fill="none" stroke="${TKc}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="${out}" fill="none" stroke="${TKc}" stroke-width="20" stroke-linecap="round"/></g>
+   <path d="M${mx0 - 125},${my0 - 40} C${mx0 - 60},${my0 - 92} ${mx0 + 60},${my0 - 92} ${mx0 + 125},${my0 - 40} C${mx0 + 80},${my0 - 22} ${mx0 - 80},${my0 - 22} ${mx0 - 125},${my0 - 40}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/>`; };
 const puro = (f) => { const g = _g(f), m = g.m || [595, 1000], x = m[0] + lookSh() + 70, y = Math.min(m[1], 1010) + 6;
   return `<g transform="translate(${x},${y}) rotate(12)"><rect x="0" y="-16" width="170" height="34" rx="14" fill="#6a3e1e" stroke="${TKc}" stroke-width="8"/><rect x="40" y="-16" width="26" height="34" fill="#c8302a"/><circle cx="170" cy="1" r="14" fill="#f08a3a"/>
    <path d="M180,-14 C200,-60 170,-90 200,-130 C230,-170 200,-200 220,-240" stroke="#d8d4cc" stroke-width="12" fill="none" opacity=".6" stroke-linecap="round"/></g>`; };
