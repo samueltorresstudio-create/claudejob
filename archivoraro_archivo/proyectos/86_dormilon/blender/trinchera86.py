@@ -332,6 +332,11 @@ for n_, (dx, dy, r) in enumerate([(-.3, -.12, .03), (.27, .1, .034), (-.18, .2, 
     pts = [(x + (r if k % 2 == 0 else r * .5) * random.uniform(.8, 1.2) * math.cos(k * math.pi / 7), y + (r if k % 2 == 0 else r * .5) * random.uniform(.8, 1.2) * math.sin(k * math.pi / 7)) for k in range(14)]
     pl.prism(pts, z, z + .002, M['lead'])
     pl.prism([(x + r * .38 * math.cos(k * .785), y + r * .38 * math.sin(k * .785)) for k in range(8)], z + .002, z + .004, M['steel'])
+for k in range(28):                                     # aro de hierro remachado alrededor del agujero (se lee bien de lejos)
+    a0, a1 = k / 28 * 2 * math.pi, (k + 1) / 28 * 2 * math.pi
+    p0 = (PX + (HW_ + .022) * math.cos(a0), cy0 + (HH_ + .022) * math.sin(a0), zf + .004); p1 = (PX + (HW_ + .022) * math.cos(a1), cy0 + (HH_ + .022) * math.sin(a1), zf + .004)
+    pl.cyl(p0, p1, .013, M['iron'], seg=6)
+    if k % 4 == 0: pl.cyl((p0[0] + (p0[0] - PX) * .25, p0[1] + (p0[1] - cy0) * .3, zf), (p0[0] + (p0[0] - PX) * .25, p0[1] + (p0[1] - cy0) * .3, zf + .016), .008, M['steel2'], seg=6)
 # tornillos en el borde
 for (dx, dy) in [(-.42, yb + .2), (.42, yb + .2), (-.42, yt - .06), (.42, yt - .06), (0, yt - .05), (-.42, (yb + yt) / 2), (.42, (yb + yt) / 2)]:
     pl.cyl((PX + dx, dy, zf), (PX + dx, dy, zf + .018), .016, M['steel2'], seg=10)

@@ -584,3 +584,39 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Entregado: render/85_bailarin_FINAL_VER.mp4, _FINAL_SUBIR.mp4 (34 MB); el completo (116 MB) solo en local/gitignore. Comprobador: 0 errores (aviso de «subtítulo de color» al final = falso positivo, no hay subtítulo).
 - Pendiente: lo que diga el usuario; luego portada, títulos y descripción.
 - 13-12-2026: el usuario pidió QUITAR LA VOZ («lo subo mañana con voz de ElevenLabs»). Entregado render/85_bailarin_SIN_VOZ_VER/_SUBIR (música + efectos, SIN subtítulos; los subtítulos dependen del ritmo de la voz nueva). audio85.py tiene SINVOZ=1. PASO SIGUIENTE: cuando pase el MP3 de ElevenLabs → alinear con Whisper, nuevos DURS/BOOM1/BOOM2, re-render, subs85.py, audio85.py con la voz nueva.
+
+### Vídeo 86 · bocetos v4 (13-12-2026, noche): accesorios, disparo, plancha y fondos
+- Pedidos del usuario, en orden:
+  - «el campo de guerra está muy vacío»;
+  - «mejora brutalmente 07, 08, 09, 12 y 15; la plancha metálica es rarísima»;
+  - «mejora los accesorios (gorros, cascos, bigotes, barbas), la animación del disparo, la zona de la plancha y los fondos, que están muy sosos»;
+  - «los prismáticos y la plancha siguen raros; usa el comprobador».
+- Entregada `86_dormilon/boc/hoja86_v4.jpg`, con 38 planos en `boc/bocetos86_v4/`.
+- Campo de batalla (v3 del escenario): 21 cráteres más; dos cinturones de alambrada con caballos de frisa; cañón destrozado; carro volcado; árboles rotos; puesto del francotirador enemigo con cajas, cafetera, periscopio y fusil apoyado.
+- Plancha rehecha:
+  - chapa con agujero ovalado de verdad, remaches por todo el borde y aro de hierro remachado alrededor del agujero;
+  - pocas manchas de camuflaje suaves (las de picos parecían rarísimas) e impactos de plomo con chorretones de óxido;
+  - embutida entre sacos, con sacos pegados al canto para que no se vea cielo por las rendijas;
+  - red de camuflaje echada sobre los sacos a los lados.
+  - Lo que NO funcionó: un toldo de red por encima tapaba al enemigo y se veía negro por debajo, y los flecos dejaban sombras raras en la chapa.
+- Nido de la plancha: ramas clavadas en los sacos, matas, piedras, tablas detrás (por debajo de la línea del agujero, que sigue mostrando cielo), tarima, caja de munición y manta.
+- Prismáticos (07b): antes la zona donde se solapan las dos lentes salía NEGRA. Ahora la máscara se pinta aparte (lienzo propio con destination-out), el borde va solo por fuera y la plancha queda centrada (fov 3).
+- Fondos (bloque `fondo_lejos`): 3 globos cautivos, 3 biplanos, 2 molinos, 2 iglesias (la enemiga en ruinas), pueblo enemigo, filas de chopos, almiares, setos, línea de postes, camión y más columnas de humo.
+- Accesorios en `chars86_2d.js`:
+  - bigoteMorsa y bigoteKaiser nuevos, barba de días (sombra y puntos) y venda en la cabeza;
+  - gorra alemana con cinta y vivo rojo;
+  - casco brodie con barboquejo y sin logo;
+  - el gorro de lana deja ver la boca de dmT.
+- Disparo partido en tres planos:
+  - 14b_tira: tira de la cuerda, que va tensa, y el fusil tiembla;
+  - 14c_disparo: cámara detrás del fusil mirando a la tierra de nadie, con fogonazo, estrella, onda, chispas, humo y luz del fogonazo;
+  - 14d_humo: el humo en la bahía.
+  - FX nuevos en `comp86.html`: `disparo`, `humoD`, `onda`. `scene86.js` admite `flash` (luz) y `offs` (retroceso del fusil).
+- Comprobador sobre un vídeo de los bocetos (1,5 s por plano):
+  - sin fallos de imagen;
+  - solo lo esperable en bocetos sueltos: sin sonido, imagen quieta, un corte por plano, subtítulos.
+  - `chk86.py`: los «se tapan» son personajes de fondo detrás (aceptado desde la v2); en 11 dmP roza el borde izquierdo (igual que en las versiones que ya vio).
+- Pendiente:
+  - que el usuario vea la v4;
+  - aprobar el guion v1c;
+  - clip de prueba.
