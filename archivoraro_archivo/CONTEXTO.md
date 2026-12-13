@@ -699,3 +699,13 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - el cañón enemigo apenas se distingue en el agujerito;
   - mientras grita, la gorra del sargento todavía roza el gorro del dormilón.
 - Siguiente: lo que diga el usuario del clip → vídeo entero sin voz.
+- (86, clip v2) El usuario: «No me gusta nada la animación de atar, no se aprecia nada». Tenía razón. El dormilón tapaba el poste, las vueltas de cuerda eran un objeto fijo que ya estaba puesto desde el principio y el «tirón» era un leve movimiento de brazos. Rehecho así:
+  - la cámara está detrás, mirando a la colina, y el dormilón queda en el escalón AL LADO del poste, en plano medio;
+  - las vueltas se dibujan en 2D y aparecen una a una (5 vueltas, una cada 0,22 s), y el cabo da la vuelta al poste hasta su mano;
+  - anticipación y ¡TIRÓN!: el nudo se aprieta y salta polvo;
+  - después se sacude las manos, bosteza y la cámara sube y gira hacia la bahía.
+- Cosas nuevas:
+  - `HANDXY` en comp86: un punto `{hand:'dm', near:[x,y,z]}` dentro de un FX `cuerda` se engancha a la mano dibujada de verdad. Calibrar la mano a ojo falla en cuanto cambia la cámara.
+  - Se oculta la cuerda del gatillo en todo el gancho: la ata en la frase 5 y antes se veía por error.
+- Clip v2 ENTREGADO en `clip/`. Comprobador: 0 errores.
+- PROPUESTA DE REGLA para `quejas_usuario.md` (sin añadir aún: es un archivo compartido y hay que pedir permiso): «Una acción con las manos tiene que verse entera: la cámara donde el personaje 2D no tape el objeto, personaje al lado y en plano medio; lo que cambia, que cambie en pantalla; anticipación → acción grande → reacción; no enseñar cosas que en la historia aún no existen».
