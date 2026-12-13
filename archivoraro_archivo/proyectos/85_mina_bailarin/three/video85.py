@@ -134,22 +134,22 @@ def fondo(T):
 
 # ---------------- GUION v5 (17 frases; 14-12: más corto al principio, frase 16 nueva con varios tanques) ----------------
 TXT = [
- "Este soldado baila encima de una mina antitanque… y no explota.",
- "Su sargento le grita: «¡Bájate de ahí, que nos vas a volar a todos!»",
+ "Este soldado salta encima de una mina antitanque… y no explota.",
+ "Su sargento se pone blanco: «¡Bájate de ahí, que nos vas a volar a todos!»",
  "Pero él ni le mira. Salta en otra. Y en otra.",
- "Desde ese día, la compañía le llama «el bailarín».",
+ "Salta tanto que la compañía le llama «el bailarín».",
  "«¡Bailarín, sácame a bailar!»",
- "Y cada mañana baila sobre las minas… delante del enemigo.",
+ "Y cada mañana salta sobre las minas… delante del enemigo.",
  "Al otro lado, el comandante de los tanques le ve con los prismáticos… y se parte de risa.",
  "«¿Esas son sus minas? ¡Si salta encima y no le pasa nada!»",
  "Manda a sus soldados por delante. Pisan una. Nada. Pisan otra. Nada.",
- "Así que sube a su tanque y avanza por el mismo camino.",
- "Pero esa mina no está rota.",
+ "Así que se sube a su tanque y avanza por el mismo camino.",
+ "Error. Esa mina no está rota.",
  "Es como la báscula del baño: con una pluma, ni se mueve.",
  "Necesita algo que pese de verdad… como un tanque.",
  "La cadena pisa la primera mina… y ¡BUM!",
  "El comandante sale por la escotilla, con la gorra humeando.",
- "Y el sargento, el que le gritaba, se sube a la mina de al lado… y se pone a bailar.",
+ "Y el sargento que le gritaba se sube a la mina de al lado… y salta con él.",
  "Desde entonces, cada tanque que lo intenta… ¡BUM! Y los nuestros ni se levantan de la silla."]   # v5: tanques que revientan uno a uno
 WPS = 3.3
 D = [max(2.0, round(len(x.split()) / WPS + .35, 2)) for x in TXT]
