@@ -33,10 +33,15 @@ def heart(a, b, g=.12):
 # ---------- música ----------
 E0 = V.T0[6] - .2                       # el enemigo: sin melodía
 MO.optA(m, 0, V.T_ASOMA - .6, .9); MO.optA(m, V.T_ASOMA - .6, V.T_PING, .6, mel=False); MO.optA(m, V.T_PING + .2, E0, .9)
-MO.optA(m, E0, V.T_PUSH9 + .2, .7, mel=False)
+MO.optA(m, E0, V.T_PUSH9 + .2, .7, mel=False); MO.optA(m, V.T_PUSH9 + .2, V.C1, .3, mel=False)   # «su error»: baja, pero sin silencio muerto
 # silencio en «Y ese agujerito es justo su error.» → la casa (silencio de casa) → tensión
 MO.optA(m, V.C2, V.T_DISP14 - .1, .55, mel=False); MO.optA(m, V.T_BRILLA - .1, CUT, .95)
-m.amb(m.bed_noise(150, 1100, .5, .2), 0, V.C1, .012); m.amb(m.bed_noise(200, 900, .2, .1), V.C1, V.C2, .006); m.amb(m.bed_noise(150, 1100, .5, .2), V.C2, CUT, .012)
+m.amb(m.bed_noise(150, 1100, .5, .2), 0, V.C1, .012); m.amb(m.bed_noise(200, 900, .2, .1), V.C1, V.C2, .02)
+# la casa: tic-tac de reloj (que no haya silencios muertos) y música muy baja sin melodía
+k = V.C1 + .15
+while k < V.C2 - .1: m.add(m.layer(m.tone(2400 if int((k - V.C1) / .5) % 2 else 1900, .03, .0005, .025), m.noise(.02, 2500, 8000, .0005, .015)), k, .05); k += .5
+MO.optA(m, V.C1 + .1, V.C2 - .1, .35, mel=False)
+m.amb(m.bed_noise(150, 1100, .5, .2), 0, 0.01, .0); m.amb(m.bed_noise(150, 1100, .5, .2), V.C2, CUT, .012)
 # ---------- frases 1-2 (como el clip) ----------
 for k in range(V.NV): m.whoosh(V.T_ATA0 + k * V.VUELTA + .05, .022, .18); rope(V.T_ATA0 + k * V.VUELTA + .12, .03)
 rope(V.T_NUDO - .08, .09); thud(V.T_NUDO + .01, .14); m.add(m.layer(m.hit(320, 120, .08, .05), m.noise(.04, 1500, 6000, .0005, .03)), V.T_NUDO, .12)
