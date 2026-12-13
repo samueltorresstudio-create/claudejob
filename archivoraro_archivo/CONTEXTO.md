@@ -495,7 +495,7 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - 4 tanques (copias del tanque: sana y quemada, `s.xt`, sección L de `hacer_scene85.py`) avanzan y revientan uno a uno, con humo negro y llamas;
     - en primer plano, sk, gd y cn sentados en cajas de «MUNICIÓN» con mesita, tetera y sombrilla (`window.__SILLAS`, en el campo en x≈-1,3), de espaldas a los tanques y riéndose;
     - el sargento y el bailarín bailan al fondo.
-- Pendiente: render de la v5, comprobador, entrega y opinión del usuario. El salacot que roza el borde a los 47 s (ahora ~42 s) sigue pendiente.
+- v5 renderizada y entregada (13-12): `video/85_bailarin_v5_SIN_VOZ{,_VER,_SUBIR}.mp4` (el completo fuera de git, 122 MB). Comprobador: solo «sin sonido». Arreglados además: salacot del baño (cámara más abierta al empezar la frase 12) y fotograma roto a 18,37 s (mezcla de vecinos). Pendiente: opinión del usuario; luego voz MP3 (guion v5 de 17 frases en video85.py) y subtítulos blancos.
 
 ## Sesión nueva (13-12-2026) · VÍDEO 86 (chat aparte; el 85 sigue en su propio chat)
 - Reglas de este chat (el usuario): no tocar la carpeta del 85 ni los archivos compartidos (skill, engine_3d, quejas, CONTEXTO) sin avisar; antes de cada push `git pull --rebase origin claude/archivoraro-skill`; si hay conflicto en CONTEXTO.md o en las quejas, quedarse con las DOS versiones.

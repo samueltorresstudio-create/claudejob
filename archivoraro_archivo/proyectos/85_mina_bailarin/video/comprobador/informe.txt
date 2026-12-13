@@ -1,17 +1,18 @@
-COMPROBADOR · 85_bailarin_v4_SIN_VOZ.mp4 · 69.10 s · 1080x1920 · 30 fps · 118 MB · ligera: 85_bailarin_v4_SIN_VOZ_VER.mp4
-1 ERRORES · 7 AVISOS
+COMPROBADOR · 85_bailarin_v5_SIN_VOZ.mp4 · 68.87 s · 1080x1920 · 30 fps · 122 MB · ligera: 85_bailarin_v5_SIN_VOZ_VER.mp4
+1 ERRORES · 8 AVISOS
 
 ERRORES (no se entrega así):
     0.00         s  [ENTREGA] el vídeo NO tiene sonido
 
 AVISOS (míralos uno a uno):
-    0.00– 46.57 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
-    0.53– 46.57 s  [SUBTÍTULOS] 46.0 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
-   36.10         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
-   48.27– 51.23 s  [SUBTÍTULOS] 3.0 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
-   52.10         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
-   54.87– 68.07 s  [SUBTÍTULOS] 13.2 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
-   54.87– 69.07 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
+    0.00– 41.83 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
+    0.53– 41.83 s  [SUBTÍTULOS] 41.3 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
+   32.00         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
+   43.77– 45.80 s  [SUBTÍTULOS] 2.0 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
+   46.80         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
+   48.93– 67.87 s  [SUBTÍTULOS] 18.9 s sin subtítulo (¿se ha perdido el texto? ¿la voz habla y no se escribe?)
+   48.93– 68.83 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
+   62.47– 62.53 s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
 
 A MANO (lo que el programa no puede saber):
   · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
