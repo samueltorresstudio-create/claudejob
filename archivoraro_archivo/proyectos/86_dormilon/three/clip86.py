@@ -82,6 +82,9 @@ QUIETO = {"L": {"d": [-10, 470]}, "R": {"d": [-10, 470]}}
 NUDO = {"L": {"d": [60, -430], "hand": "fist", "front": 1}, "R": {"d": [140, -470], "hand": "fist", "front": 1}}
 TIRON = {"L": {"d": [-40, -300], "hand": "fist", "front": 1}, "R": {"d": [20, -330], "hand": "fist", "front": 1}}       # tira del nudo hacia sí
 MANOS = {"L": {"d": [160, 120], "hand": "fist", "front": 1}, "R": {"d": [200, 100], "hand": "fist", "front": 1}}         # se sacude las manos
+REACH = {"L": {"d": [430, -380], "hand": "fist"}, "R": {"d": [330, -400], "hand": "fist", "front": 1}}
+ANT = {"L": {"d": [400, -330], "hand": "fist"}, "R": {"d": [380, -320], "hand": "fist", "front": 1}}
+TIRA2 = {"L": {"d": [260, -170], "hand": "fist", "front": 1}, "R": {"d": [170, -190], "hand": "fist", "front": 1}}   # las dos manos juntas delante del pecho, tirando
 BOSTEZO = {"L": {"d": [330, -420], "hand": "fist"}, "R": {"d": [330, -420], "hand": "fist"}}                             # se estira
 GORRO = {"L": {"d": [120, -380], "hand": "fist", "front": 1}, "R": {"d": [120, -380], "hand": "fist", "front": 1}}
 DORMIDO = {"L": {"d": [-60, 470]}, "R": {"d": [-60, 470]}}
@@ -106,7 +109,13 @@ WORDS = [(0.00, .22, "Este", 0), (.25, .65, "soldado", 0), (.72, .92, "ata", 0),
          (8.55, 8.75, "«¡Nos", 1), (8.78, 9.05, "están", 1), (9.08, 9.60, "cazando…", 1), (9.85, 9.93, "y", 1), (9.96, 10.10, "tú", 1),
          (10.13, 10.60, "echándote", 1), (10.63, 10.73, "la", 1), (10.76, 11.25, "siesta!»", 1)]
 TOT = 11.9
-T_TIRON = (.35, 1.15)          # tirones del nudo
+T_ATA0, VUELTA, NV = .05, .22, 5   # da 5 vueltas de cuerda al poste (una cada .22 s)
+T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38   # anticipación y TIRÓN que aprieta el nudo
+T_TIRON = (T_NUDO,)
+DM_ATA = [0.92, -0.5]                       # en el escalón, al lado del poste (la cámara le ve desde atrás, mirando a la colina)
+HAND_ATA = [1.77, 2.45, -0.62]                # dónde cae su mano estirada (calibrado con bocetos)
+HAND_TIRA = [1.06, 2.22, -0.6]               # su mano al tirar (calibrado)
+CABO_R, CABO_Y = .14, 2.5
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
 T_ASOMA, T_DISP = 5.0, 5.45    # cañón por el agujerito / disparo
 T_PING = 6.45                  # la bala en el saco junto a su cabeza
@@ -121,8 +130,10 @@ AGL = [AG[0], AG[1] - .1, AG[2]]
 DMBOX = [0.8, 1.84]
 # (t, p, l, fov, ease)  ease: 1 = suave, 0 = velocidad constante
 CAM = [
-    (0.0, [-7.9, 3.55, -0.62], [1.55, 2.40, -0.55], 32, 1),     # 01a un poco más abierto
-    (2.2, [-6.6, 3.25, -0.50], [1.45, 2.25, -0.40], 32, .6),    # acercamiento lento
+    (0.0, [-0.2, 3.25, 2.3], [1.3, 2.15, -0.6], 40, 1),         # desde atrás mirando a la colina: el poste, el fusil y él al lado
+    (1.3, [-0.15, 3.2, 2.2], [1.22, 2.15, -0.6], 40, 1),        # acercamiento muy lento mientras da vueltas
+    (2.1, [-0.35, 3.3, 2.3], [1.05, 2.05, -0.5], 41, .6),       # tras el tirón: se abre un poco para que no se salga al echarse atrás
+    (2.75, [-2.6, 4.7, 1.2], [0.9, 1.9, 0.9], 36, .6),          # sube por encima de las paredes y gira hacia la bahía
     (3.4, [-7.4, 3.85, -0.30], [1.00, 1.75, 1.40], 32, .6),     # le sigue hasta la caja (bahía)
     (4.15, BEHIND, [AG[0], AG[1] - 14.0, AG[2]], 36, .5),        # detrás del fusil: se ve la línea hasta la colina
     (4.75, SCOPE, AGL, 4.6, 1, 'fijo'),                                 # golpe de zoom siguiendo la línea
@@ -141,21 +152,26 @@ def camera(T):
 # ---------------- personajes ----------------
 H = {'dm': 1.92, 'dmT': 1.92, 'sg': 1.88, 'tl': 1.80, 'vd': 1.82}
 def dormilon(T):
-    if T < T_BAJA:   # en el escalón con el nudo
-        c = dict(who="dm", foot=[1.55, -0.55], face="k_esfuerzo", pose=NUDO, lean=-6, head=[0, -10, 4], look=[8, -12])
-        for tt in T_TIRON:
-            x = T - tt
-            if -.12 < x < .35:   # anticipación → tirón → rebote
-                k = ss(-.12, 0, x) * (1 - ss(.1, .35, x)); c["pose"] = {s: {**NUDO[s], "d": mix(NUDO[s]["d"], TIRON[s]["d"], k)} for s in NUDO}; c["lean"] = -6 - 8 * k; c["fija"] = 1
-        if T > 1.55:   # satisfecho: se sacude las manos
-            k = ss(1.55, 1.8, T); c["face"] = "k_contento"; w = math.sin(T * 22)
-            c["pose"] = {s: {**MANOS[s], "d": [MANOS[s]["d"][0] + 40 * w * (1 if s == "L" else -1), MANOS[s]["d"][1]]} for s in MANOS} if k > .5 else c["pose"]
-            c["lean"] = -6 + 4 * k; c["look"] = [-6, 4]
-        if T > 2.0:   # bostezo
-            c["face"] = "k_sorpresa"; c["pose"] = BOSTEZO; c["lean"] = -10; c["head"] = [0, -14, -6]; c["blink"] = 1; c["fija"] = 1
+    if T < T_BAJA:   # v2 del nudo: de pie en el escalón AL LADO del poste (no delante), da vueltas de cuerda y tira
+        c = dict(who="dm", foot=list(DM_ATA), face="k_esfuerzo", lean=2, zBias=.6, head=[0, -6, 6], look=[12, -8], fija=1)
+        if T < T_ANT:   # da vueltas: el brazo estirado hace círculos alrededor del poste, el otro acompaña
+            a = (T - T_ATA0) / VUELTA * 2 * math.pi
+            c["pose"] = {"L": {"d": [430 + 55 * math.cos(a), -380 + 55 * math.sin(a)], "hand": "fist"},
+                         "R": {"d": [330 + 30 * math.cos(a + 1), -400 + 30 * math.sin(a + 1)], "hand": "fist", "front": 1}}
+            c["lean"] = 2 + 3 * math.sin(a)
+        elif T < T_NUDO:   # anticipación: se pega al poste, agarra el cabo con las dos manos
+            k = ss(T_ANT, T_NUDO, T); c["pose"] = {s: {**REACH[s], "d": mix(REACH[s]["d"], ANT[s]["d"], k)} for s in REACH}; c["lean"] = 2 + 5 * k
+        elif T < 1.75:   # ¡TIRÓN!: se echa atrás con todo el cuerpo, el cabo tenso
+            k = ss(T_NUDO, T_NUDO + .08, T); c["pose"] = TIRA2; c["lean"] = 7 - 13 * k + 4 * math.exp(-(T - T_NUDO) * 10) * math.sin((T - T_NUDO) * 40)
+            c["head"] = [0, -14 * k, -8 * k]
+            if T > T_NUDO + .25: c["face"] = "k_contento"; c["lean"] = -8 + 6 * ss(T_NUDO + .25, 1.75, T)
+        else:   # satisfecho: se sacude las manos y bosteza
+            c["face"] = "k_contento"; w = math.sin(T * 22)
+            c["pose"] = {s: {**MANOS[s], "d": [MANOS[s]["d"][0] + 40 * w * (1 if s == "L" else -1), MANOS[s]["d"][1]]} for s in MANOS}; c["lean"] = -4; c["look"] = [-6, 4]
+            if T > 2.0: c["face"] = "k_sorpresa"; c["pose"] = BOSTEZO; c["lean"] = -10; c["head"] = [0, -14, -6]; c["blink"] = 1
         return c
     if T < T_SIENTA:   # baja del escalón y va a su caja
-        pos, d, mov = route([[1.55, -0.55], [1.45, 0.25], [1.05, 1.2], DMBOX], T_BAJA, T_SIENTA - .05, T)
+        pos, d, mov = route([[0.82, -0.6], [1.0, 0.25], [1.0, 1.2], DMBOX], T_BAJA, T_SIENTA - .05, T)
         c = dict(who="dm", foot=pos, face="k_contento", lean=4, look=[-4, 6], blink=1)
         if mov: leg, pose, head = walk2(d, 1, H['dm'], .8); c.update(legIK=leg, pose=pose, head=head)
         return c
@@ -200,10 +216,38 @@ def fondo(T):
     out.append(dict(who="vd", foot=[4.5, 1.8], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
     return out
 
+def cuerda_poste(T, cam):
+    # las vueltas de cuerda se dibujan aquí (el objeto del GLB se oculta) para que aparezcan una a una; solo la mitad que mira a la cámara
+    p, l, fov = cam; P = POSTE
+    fwd = [l[k] - p[k] for k in range(3)]; to = [P[k] - p[k] for k in range(3)]
+    n = math.sqrt(sum(v * v for v in to)) * math.sqrt(sum(v * v for v in fwd))
+    if fov < 12 or sum(a * b for a, b in zip(fwd, to)) / n < .55: return []
+    a0 = math.atan2(p[2] - P[2], p[0] - P[0]); out = []
+    nv = NV if T >= T_ANT else int((T - T_ATA0) / VUELTA) if T > T_ATA0 else 0
+    r = CABO_R * (1 - .1 * ss(T_NUDO, T_NUDO + .08, T))          # el nudo se aprieta con el tirón
+    for k in range(nv):
+        y = CABO_Y + k * .04 * (1 - .15 * ss(T_NUDO, T_NUDO + .08, T))
+        out.append(dict(t="cuerda", w=7, pts=[[P[0] + math.cos(a) * r, y, P[2] + math.sin(a) * r] for a in [a0 - math.pi / 2 + i * math.pi / 12 for i in range(13)]]))
+    front = [P[0] + math.cos(a0) * r, CABO_Y + max(0, nv - 1) * .04, P[2] + math.sin(a0) * r]
+    if T_ATA0 < T < T_ANT:   # el cabo da la vuelta: va del poste a su mano por delante o por detrás
+        a = a0 + (T - T_ATA0) / VUELTA * 2 * math.pi; R = .32
+        q = [P[0] + math.cos(a) * R, CABO_Y + nv * .04 + .02, P[2] + math.sin(a) * R]
+        h = {"hand": "dm", "near": POSTE}
+        pts = ([front, q, h] if math.cos(a - a0) > -.2 else [q, h])
+        out.append(dict(t="cuerda", w=6, pts=pts))
+    elif T_ANT <= T < 1.75:   # agarra el cabo y tira: tenso
+        h = {"hand": "dm", "near": POSTE}
+        out.append(dict(t="cuerda", w=6, pts=[front, h]))
+    elif T >= 1.75:   # cabos atados al fusil
+        out.append(dict(t="cuerda", w=5, pts=[front, [P[0] + .04, P[1] + .1, P[2] - .05]]))
+    return out
+
 def fx(T):
-    f = []
+    cam = camera(T); f = []
+    f += cuerda_poste(T, cam)
     for tt in T_TIRON:
-        if 0 <= T - tt < .4: f.append(dict(t="polvo", p=[2.0, 2.95, -0.78], r=18 + 40 * (T - tt), col="230,215,180"))
+        if 0 <= T - tt < .45: f.append(dict(t="polvo", p=[2.0, 2.62, -0.62], r=16 + 60 * (T - tt), col="230,215,180"))
+        if 0 <= T - tt < .2: f.append(dict(t="temblor", p=[2.0, 2.62, -0.7], r=40))
     if T_ASOMA - .4 <= T < 5.95:
         if 0 <= T - T_DISP < .12: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=70 + 260 * (T - T_DISP)))
         if T_DISP <= T: u = T - T_DISP; f.append(dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.9, r=22 + 30 * u, n=6, sp=.4 + u, rise=.4 + u))
@@ -219,6 +263,7 @@ def frame(T, fps):
     p, l, fov = camera(T)
     s = dict(t=round(T, 4), p=[round(v, 4) for v in p], l=[round(v, 4) for v in l], fov=round(fov, 3), mood="otono")
     narrow = fov < 12
+    s["hide"] = ["cuerda"]   # «cuerda» oculta también «cuerdas_poste»: el gatillo aún no tiene cuerda (la ata en la frase 5) y las vueltas van en 2D
     if narrow:
         s["hide"] = ["fusil", "cuerdas_poste", "poste", "cuerda"]
         if T >= T_ASOMA - .3:

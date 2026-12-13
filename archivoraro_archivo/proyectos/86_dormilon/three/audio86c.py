@@ -26,7 +26,8 @@ def kick(w, g=.3): m.add(m.layer(m.noise(.05, 800, 7000, .0005, .04), m.hit(200,
 MO.optA(m, 0, V.T_ASOMA - .6, .9); MO.optA(m, V.T_ASOMA - .6, V.T_PING, .6, mel=False); MO.optA(m, V.T_PING + .2, CUT, .9)
 m.amb(m.bed_noise(150, 1100, .5, .2), 0, CUT, .012)
 # efectos
-for tt in V.T_TIRON: rope(tt - .05); thud(tt + .02, .06)
+for k in range(V.NV): m.whoosh(V.T_ATA0 + k * V.VUELTA + .05, .022, .18); rope(V.T_ATA0 + k * V.VUELTA + .12, .03)   # cada vuelta de cuerda
+for tt in V.T_TIRON: rope(tt - .08, .09); thud(tt + .01, .14); m.add(m.layer(m.hit(320, 120, .08, .05), m.noise(.04, 1500, 6000, .0005, .03)), tt, .12)   # ¡tirón! el nudo se aprieta
 m.whoosh(V.T_BAJA + .05, .03, .3)
 for k in range(5): step(V.T_BAJA + .15 + k * .16)
 thud(V.T_SIENTA, .12)
