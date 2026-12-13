@@ -479,3 +479,8 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - en el BUM la torreta salta y el cañón cae (`tank_anim` en `video85.py`).
   - Revisión automática de tirones (segundas diferencias de air/lean/rot/up/foot): arreglados el giro fantasma -360→0 del comandante, su caída de 0,9 m y el paso teletransportado del sargento.
 - Pendiente: render 30 fps de la v4, comprobador, entrega de los 3 archivos y esperar la opinión del usuario. Después: voz MP3 y subtítulos blancos.
+
+## Sesión nueva (13-12-2026) · VÍDEO 86 (chat aparte; el 85 sigue en su propio chat)
+- Reglas de este chat (el usuario): no tocar la carpeta del 85 ni los archivos compartidos (skill, engine_3d, quejas, CONTEXTO) sin avisar; antes de cada push `git pull --rebase origin claude/archivoraro-skill`; si hay conflicto en CONTEXTO.md o en las quejas, quedarse con las DOS versiones.
+- Tanda 22 (`textos/ideas_2026-12-13_guerras_tanda22_video86.txt`): desmontaje del 80/82/84 en 9 piezas + 31 ideas en sucio con el motivo de descarte + 5 finales: el acomodador (quitar la barricada, el cañón largo del tanque se atasca en el callejón: escalera en el pasillo), el almirante (barca boca abajo hundida para cruzar el río bajo el agua: vaso en el fregadero), el cerrajero (puertas del refugio para cruzar el hielo fino tumbados: chincheta), el topo (casa a oscuras con un agujerito que proyecta al francotirador en la pared: persiana) y el mudanzas (vaciar el barco para que el torpedo pase por debajo: mochila en la piscina). Recomendada: el acomodador.
+- Estado: esperando la elección del usuario. Siguiente: guion de 180–200 palabras.
