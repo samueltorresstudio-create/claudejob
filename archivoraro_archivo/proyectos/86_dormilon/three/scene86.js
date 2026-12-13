@@ -124,7 +124,7 @@ new GLTFLoader().parse(Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,'',g
   if(d.map)boxUV(o.geometry,rep);o.material=new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},d));if(!d.map&&d.color!==undefined)o.material.color.set(d.color);
   const nm=(o.parent&&o.parent.name&&o.parent.name!=='Scene'?o.parent.name:o.name);
   o.castShadow=!NOSHADOW.test(nm);o.receiveShadow=true;
-  if(!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,/^(plancha|puerta|nido_veg|nido_red|copas|campo_detalle|cresta_detalle|detalles|tierra_nadie|tocones)/.test(nm)?inkThin:inkM);   // vegetación y detalles: contorno fino (queja 13-12: plantas con contorno gordísimo)h.castShadow=false;h.receiveShadow=false;o.add(h);}});
+  if(!NOINK.test(nm)){let g=o.geometry.clone();['normal','uv'].forEach(a=>g.deleteAttribute(a));g=mergeVertices(g,1e-3);g.computeVertexNormals();g.clearGroups();const h=new THREE.Mesh(g,/^(plancha|puerta|nido_veg|nido_red|copas|campo_detalle|cresta_detalle|detalles|tierra_nadie|tocones)/.test(nm)?inkThin:inkM);/* vegetación y detalles: contorno fino (queja 13-12) */h.castShadow=false;h.receiveShadow=false;o.add(h);}});
  scene.add(gl.scene);window.DONE=true;});
 // ---- bandera del canal (logo Archivo Raro) ----
 const FLAG_POS=window.FLAG_POS||[9.5,1.05,1.75];
