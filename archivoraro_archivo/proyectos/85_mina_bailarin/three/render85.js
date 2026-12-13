@@ -17,7 +17,7 @@ async function worker(list, out) {
   const r = await b.newPage({ viewport: { width: 64, height: 64 } });
   for (const [i, s] of list) {
     const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`); if (fs.existsSync(f)) continue;
-    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0], r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2]] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
+    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0] + ((c.off && c.off[0]) || 0), r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2] + ((c.off && c.off[1]) || 0)] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], id: c.id || ('p' + k) }));
     await q.evaluate(async ([img, cam, chars, depth, sun]) => { await DRAW2(cam, chars, img, depth, sun); }, [d.img, d.cam, chars, d.depth, d.sun]);
     if (s.dust > 0 || s.blur > 0) {   // transiciones sin corte: polvo que tapa la cámara y barrido con desenfoque de movimiento

@@ -169,7 +169,7 @@ X0_GO = X_MINE + CONTACT + dist_at(T_BOOM - T_GO)
 def tank_sc(T):
     if T < T0[6] - 1: return {"x0": 70, "v": 0, "dir": -1}
     if T < T0[8]: return {"x0": 56, "v": 0, "dir": -1}
-    if T < T_GO: return {"x0": X0_GO, "v": 0, "dir": -1}
+    if T < T_GO: return {"x0": X0_GO, "v": 0, "dir": -1, "dy": .015 * abs(math.sin(T * 41)) * ss(T_GO - .7, T_GO - .2, T), "tilt": .01 * math.sin(T * 37) * ss(T_GO - .7, T_GO - .2, T)}
     if T < T_BOOM: return {"x0": X0_GO, "v": V, "t0": T_GO, "acc": ACC, "dir": -1}
     a = T - T_BOOM; xb = X_MINE + CONTACT
     return {"x0": xb, "v": 0, "dir": -1, "dy": .45 * math.exp(-3.5 * a) * abs(math.sin(min(a, .9) * 3.5)), "tilt": -.09 * math.exp(-2 * a) * math.sin(min(a, 1.2) * 4) - .03}
@@ -177,122 +177,306 @@ def tank_x(T):
     s = tank_sc(T)
     return s["x0"] - (dist_at(T - s.get("t0", 0)) if s["v"] else 0)
 
-# ---------------- personajes por frase ----------------
+# ---------------- personajes por frase · v2 «A CADA RATO PASA ALGO DISTINTO» (13-12-2026) ----------------
+# El usuario: «es muy soso, añade más animaciones, que no se repitan; en los vídeos que te pasé a cada rato pasa algo distinto».
+# Lista de momentos (2–4 por frase, ninguno igual): ver movimiento85.md · «v2 momentos».
 BL0, BL1, BL2, BL3 = MINES[0], MINES[1], MINES[2], MINES[3]
 SX = [-10.8, 4.8]; SK = [-10.6, 3.6]; GD = [-11.1, 2.4]
-def ours(T):   # el bailarín, el sargento, el sij y el gordito (frases 1–6)
-    out = []
+HH = {"bl": 1.94, "sx": 1.84, "sk": 1.82, "gd": 1.74, "ce": 1.82, "ea": 1.86, "eb": 1.78, "co": 1.76, "ca": 1.78, "cb": 1.78, "cn": 1.8, "rd": 1.82}
+HATK = 1.19                                   # la gorra (pivote) está a 1,19·H sobre los pies
+FX = []                                       # efectos fijos [tipo, x, y|None, z, t0, escala, dir, dy]
+def fx(*a): FX.append(list(a))
+
+# --- saltos variados (nunca el mismo dos veces seguidas): (t0, dur, tipo, altura)
+def salto_seq(c, T, seq, idle="rodillas"):
+    c = dict(c)
+    for (t0, dur, kind, amp) in seq:
+        if t0 <= T < t0 + dur:
+            u = (T - t0) / dur; s = math.sin(math.pi * u); c["air"] = amp * s; c["squash"] = -.05 * s
+            if kind == "normal": c["legIK"] = mix_leg(JUMP_LAND, JUMP_AIR, s); c["pose"] = P2([300, -470 + 60 * s], [300, -470 + 60 * s])
+            elif kind == "encogido": c["legIK"] = {"hip": [0, -20], "L": [-30, -260 * s], "R": [30, -260 * s], "kneeOut": .9}; c["pose"] = P2([200, -60], [200, -60])
+            elif kind == "estrella": c["legIK"] = {"hip": [0, -10], "L": [-200 * s, -40 * s], "R": [200 * s, -40 * s], "kneeOut": .1}; c["pose"] = P2([420, -330], [420, -330])
+            elif kind == "spagat": c["legIK"] = {"hip": [0, -10], "L": [-300 * s, -150 * s], "R": [300 * s, -150 * s], "kneeOut": .05}; c["pose"] = P2([440, -120], [440, -120])
+            elif kind == "giro": c["legIK"] = mix_leg(JUMP_LAND, JUMP_AIR, s); c["pose"] = P2([150, -480], [150, -480]); c["flip"] = (int(u * 4) % 2 == 1) != bool(c.get("flip"))
+            return c
+        if t0 + dur <= T < t0 + dur + .35:   # caída: aplastamiento y rodillas
+            x = (T - t0 - dur) / .35; c["squash"] = .1 * math.exp(-x * 4) * math.cos(x * 8); c["legIK"] = {"hip": [0, 90 * (1 - x)], "L": [-30, 0], "R": [30, 0], "kneeOut": .6}
+            c["pose"] = P2([360, -200 - 200 * x], [360, -200 - 200 * x]); return c
+    c["legIK"] = {"hip": [0, 20 + 15 * math.sin(T * 6)], "L": [-28, 0], "R": [28, 0], "kneeOut": .45}
+    return c
+def landings(seq, pos, sc=1.0):
+    for (t0, dur, kind, amp) in seq: fx("polvo", pos[0], None, pos[1], round(t0 + dur, 3), sc * (1.3 if amp > .6 else 1.0))
+def puntillas(c, T, t0, dur=1.4):   # se queda a la pata coja como una bailarina (brazos abiertos, pierna atrás)
+    x = (T - t0) / dur; k = ss(0, .2, x) * (1 - ss(.85, 1, x)); c = dict(c)
+    c["legIK"] = {"hip": [0, 10], "L": [-10, 0], "R": [mix(28, 200, k), mix(0, -260, k)], "kneeOut": .2}; c["pose"] = P2([mix(300, 470, k), mix(-470, -60, k)], [mix(300, 470, k), mix(-470, -60, k)])
+    c["lean"] = c.get("lean", 0) - 12 * k; c["head"] = [0, -10 * k, -10 * k]; return c
+def piruleta(c, T, t0, dur=.8, vueltas=3):   # pirueta: se da la vuelta varias veces (cambia de lado), puntillas
+    x = (T - t0) / dur; c = dict(c); c["flip"] = (int(x * vueltas * 2) % 2 == 1) != bool(c.get("flip")); c["squash"] = -.04
+    c["legIK"] = {"hip": [0, -15], "L": [-10, 0], "R": [60, -200], "kneeOut": .7}; c["pose"] = P2([200, -500], [200, -500]); return c
+def tumbado(c, t, t0, t1, lado=-1, sube=.4):   # se cae de espaldas (de risa o del susto) y pataleando; se levanta en t1
+    k = ss(t0, t0 + .3, t) * (1 - ss(t1, t1 + sube, t)); c = dict(c)
+    if k <= 0: return c
+    c["rot"] = lado * 82 * k; c["zBias"] = 1.2; c["noCast"] = True; w = math.sin(t * 13)
+    c["legIK"] = {"hip": [0, 10], "L": [-40, -180 * max(0, w) * k], "R": [40, -180 * max(0, -w) * k], "kneeOut": .7}
+    c["pose"] = P2([300 + 80 * w, -200], [300 - 80 * w, 100]); c["risa"] = 1; return c
+def gorra(who, base, T, t0, dur, dx=0, dz=0, up=1.0, spin=540, fin=None, hatch_up=None, did=None):
+    """gorra/casco que sale volando: vuelve a la cabeza (fin=None) o cae al suelo (fin='suelo'). Devuelve el objeto o None."""
+    u = (T - t0) / dur
+    if u < 0: return None
+    H = HH[who]; land = .05 if fin == "suelo" else H * HATK
+    if u >= 1 and fin != "suelo": return None
+    u = min(u, 1); arc = 4 * up * u * (1 - u); dy = H * HATK + (land - H * HATK) * u + arc
+    o = dict(who=who, id=did or (who + "_gorra"), hatOf=who, rot=(spin * u if fin != "suelo" else spin * u + (0 if u < 1 else 0)), noCast=True)
+    if hatch_up is not None: o.update(foot="hatch", up=hatch_up - dy, off=[dx * u, dz * u])
+    else: o.update(foot=[base[0] + dx * u, base[1] + dz * u], dy=dy)
+    if fin == "suelo" and u >= 1: o["rot"] = 90 + spin * 0
+    return o
+def gorra_viva(T, t0, dur): return t0 <= T < t0 + dur
+
+# ===== frases 1–6: el bailarín, el sargento, el sij y el gordito =====
+R0 = T0[0]; SEQ0 = [(R0 + .15, .55, "normal", .45), (R0 + .95, .62, "encogido", .62), (R0 + 1.85, .5, "normal", .38), (R0 + 2.6, .75, "estrella", .78), (R0 + 3.75, .62, "giro", .55)]
+R1 = T0[1]; SEQ1 = [(R1 + .25, .55, "normal", .42), (R1 + 3.6, .6, "encogido", .55), (R1 + 4.5, .55, "normal", .4)]
+R5 = T0[5]; SEQ5 = [(R5 + 2.2, .55, "normal", .45), (R5 + 3.2, .7, "estrella", .7)]
+landings(SEQ0, BL0); landings(SEQ1, BL0); landings(SEQ5, BL3)
+fx("polvo", BL1[0], None, BL1[1], round(T0[2] + 1.6, 3), 1.2); fx("polvo", BL2[0], None, BL2[1], round(T0[2] + 2.9, 3), 1.2); fx("polvo", BL3[0], None, BL3[1], round(T0[5] + 1.7, 3), 1.2)
+fx("vapor", SX[0], None, SX[1], round(T0[1] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25); fx("vapor", SX[0], None, SX[1], round(T0[1] + 3.5, 3), 3.8, 1, HH["sx"] * HATK + .25)
+fx("vapor", SX[0], None, SX[1], round(T0[3] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25)
+fx("polvo", SX[0], None, SX[1] - .1, round(T0[2] + 2.75, 3), .9)            # el sargento se cae de culo
+fx("brillo", 56.4, None, .2, round(T0[5] + 3.9, 3), 5.0, 1, 3.9)            # destello de los prismáticos enemigos a lo lejos
+def ours(T):
+    out = []; tau1 = T - T0[1]; tau2 = T - T0[2]; tau3 = T - T0[3]; tau4 = T - T0[4]; tau5 = T - T0[5]
     # --- el bailarín
-    bl = dict(who="bl", id="bl", dy=MINA, look=[-6, -4])
-    if T < T0[2] + 1.0:
-        bl = salto(dict(bl, foot=list(BL0)), T); bl["face"] = faces(T, [(0, "k_contento"), (1.6, "k_chulo"), (2.6, "k_contento"), (T0[1] + 1.5, "k_chulo"), (T0[1] + 3.2, "k_contento")])
-    elif T < T0[2] + 1.6: bl = salto_a(dict(bl, face="k_chulo"), BL0, BL1, T0[2] + 1.0, .6, T)
-    elif T < T0[2] + 2.3: bl = salto(dict(bl, foot=list(BL1), face="k_contento"), T, .3)
-    elif T < T0[2] + 2.9: bl = salto_a(dict(bl, face="k_chulo"), BL1, BL2, T0[2] + 2.3, .6, T)
-    elif T < T0[5] + 1.0: bl = baile(dict(bl, foot=list(BL2), face=faces(T, [(0, "k_contento"), (T0[3] + 1.2, "k_chulo"), (T0[4], "k_contento")])), T)
-    elif T < T0[5] + 1.7: bl = salto_a(dict(bl, face="k_contento"), BL2, BL3, T0[5] + 1.0, .7, T)
-    else: bl = baile(dict(bl, foot=list(BL3), face=faces(T, [(0, "k_chulo"), (T0[5] + 3.0, "k_contento")]), look=[12, -2]), T, 1)
-    out.append(bl)
-    # --- el sargento: grita desde la alambrada, se agacha, se lleva las manos arriba
-    sx = dict(who="sx", id="sx", foot=list(SX), look=[14, 0])
-    if T < T0[1]: sx.update(face=faces(T, [(0, "k_sorpresa"), (1.4, "k_rabia")]), pose=P2([260, -380], [260, -380]), lean=-6 + 4 * math.sin(T * 5))
+    bl = dict(who="bl", id="bl", dy=MINA, foot=list(BL0), look=[-6, -4])
+    if T < T0[1]:
+        bl = salto_seq(bl, T, SEQ0); bl["face"] = faces(T, [(0, "k_contento"), (1.0, "k_chulo"), (1.9, "k_contento"), (2.7, "k_sorpresa"), (3.4, "k_contento")])
+        if T > R0 + 4.45: bl.update(pose=P2([240, 260], [240, 260]), face="k_chulo", look=[0, 14], head=[0, 12, 8], lean=6)   # «…con los dos pies»: se señala los pies
     elif T < T0[2]:
-        tau = T - T0[1]; jab = max(0, math.sin(tau * 8)) ** 2
-        sx.update(face=faces(tau, [(0, "k_rabia"), (2.4, "k_sorpresa"), (3.0, "k_rabia")]), habla=1, lean=8 + 6 * jab, head=[0, 10, 6],
-                  pose=P2([-40, 380], [470 + 80 * jab, -200 - 80 * jab]))
+        if tau1 < 1.0: bl = salto_seq(bl, T, SEQ1); bl["face"] = "k_contento"
+        elif tau1 < 2.5: bl = puntillas(bl, T, R1 + 1.0, 1.5); bl["face"] = "k_chulo"; bl["look"] = [16, -6]          # ni caso: a la pata coja, nariz arriba
+        elif tau1 < 3.4: bl = piruleta(bl, T, R1 + 2.6, .8, 3); bl["face"] = "k_contento"
+        else: bl = salto_seq(bl, T, SEQ1); bl["face"] = faces(tau1, [(0, "k_chulo"), (4.3, "k_contento")])
     elif T < T0[3]:
-        tau = T - T0[2]; k = spring(tau / .4)   # se agacha y levanta los brazos cada vez que salta en otra
-        sx.update(face="k_sorpresa", lean=-10 * k, legIK={"hip": [0, 90 * k], "L": [-40, 0], "R": [40, 0], "kneeOut": .7}, pose=P2([300, -440], [300, -440]), head=[0, -16 * k, -8])
+        if tau2 < 1.0: bl.update(face="k_chulo", look=[16, -8], head=[0, -14, -12], lean=-6, pose=P2([-40, 280], [-40, 280], l={"out": "out"}, r={"out": "out"}))   # en jarras, ni le mira
+        elif tau2 < 1.6: bl = salto_a(dict(bl, face="k_contento"), BL0, BL1, T0[2] + 1.0, .6, T, .6); bl["legIK"] = {"hip": [0, -10], "L": [-280 * math.sin(math.pi * (tau2 - 1) / .6), -140], "R": [280 * math.sin(math.pi * (tau2 - 1) / .6), -140], "kneeOut": .05}
+        elif tau2 < 2.3: bl = dict(bl, foot=list(BL1), face="k_chulo", pose=P2([440, -300], [440, -300]), lean=-8, legIK={"hip": [0, 30], "L": [-60, 0], "R": [60, 0], "kneeOut": .4})   # ¡tachán!
+        elif tau2 < 2.9: bl = salto_a(dict(bl, face="k_contento"), BL1, BL2, T0[2] + 2.3, .6, T, .5); bl["legIK"] = {"hip": [0, -20], "L": [-30, -240], "R": [30, -240], "kneeOut": .9}
+        else: bl = salto_seq(dict(bl, foot=list(BL2), face="k_contento"), T, [])
+    elif T < T0[5] + 1.0:
+        bl = baile(dict(bl, foot=list(BL2), face=faces(T, [(0, "k_contento"), (T0[3] + 1.2, "k_chulo"), (T0[4], "k_contento")])), T)
+        if 1.6 < tau3 < 2.7 and T < T0[4]:   # reverencia a la compañía
+            k = ss(1.6, 1.9, tau3) * (1 - ss(2.4, 2.7, tau3)); bl.update(lean=16 * k, head=[0, 22 * k, 6 * k], pose=P2([mix(280, 380, k), mix(-460, 160, k)], [mix(280, -20, k), mix(-460, 440, k)]), face="k_chulo")
+        if T0[4] + .6 < T < T0[4] + 1.5: bl = piruleta(bl, T, T0[4] + .6, .9, 4); bl["face"] = "k_contento"
+    elif T < T0[5] + 1.7: bl = salto_a(dict(bl, face="k_contento"), BL2, BL3, T0[5] + 1.0, .7, T); bl["flip"] = (T - T0[5] - 1.0) > .35
+    else:
+        bl = dict(bl, foot=list(BL3))
+        if tau5 < 2.2: bl.update(face="k_contento", look=[16, -4], pose=P2([-10, 470], [470, -300 + 120 * math.sin(T * 10)]), lean=-5)   # saluda al enemigo
+        elif tau5 < 4.0: bl = salto_seq(bl, T, SEQ5); bl["face"] = faces(tau5, [(0, "k_chulo"), (3.2, "k_contento")])
+        else: bl = baile(dict(bl, face="k_chulo", look=[12, -2]), T, 1); bl["pose"] = P2([-40, 280], [420, -420 + 80 * math.sin(T * 8)], l={"out": "out"})   # salsa: mano en la cadera
+    out.append(bl)
+    # --- el sargento: llega corriendo, frena, grita (vapor), se le cae el quepis, se cae de culo, se levanta furioso
+    sx = dict(who="sx", id="sx", foot=list(SX), look=[14, 0])
+    if T < T0[1] - .1:
+        sx = walker(dict(sx, face="k_sorpresa"), [-14.6, 6.4], SX, R0 + 2.4, R0 + 4.6, T, 1.84) if T >= R0 + 2.4 else dict(sx, foot=[-14.6, 6.4], face="k_sorpresa")
+        if R0 + 2.4 <= T < R0 + 4.6: sx.update(lean=14, face="k_rabia", pose=P2([200, 100 + 150 * math.sin(T * 12)], [200, 100 - 150 * math.sin(T * 12)]))   # corre con los brazos a tope
+    elif T < T0[2]:
+        t = tau1 + .1; jab = max(0, math.sin(t * 8)) ** 2
+        if t < .4: sx.update(face="k_sorpresa", lean=-14 * (1 - t / .4), legIK={"hip": [0, 60], "L": [-80, 0], "R": [60, 0], "kneeOut": .5}, pose=P2([300, -100], [300, -100]))   # frena derrapando
+        else: sx.update(face=faces(t, [(0, "k_rabia"), (2.0, "k_sorpresa"), (3.0, "k_rabia")]), habla=1, lean=8 + 6 * jab, head=[0, 10, 6], pose=P2([-40, 380], [470 + 80 * jab, -200 - 80 * jab]))
+        if 2.0 <= t < 2.95: sx["noHat"] = True; sx["pose"] = P2([200, -440], [200, -440])
+    elif T < T0[3]:
+        k = spring(tau2 / .4)
+        if tau2 < 1.6: sx.update(face="k_sorpresa", lean=-10 * k, legIK={"hip": [0, 90 * k], "L": [-40, 0], "R": [40, 0], "kneeOut": .7}, pose=P2([300, -440], [300, -440]), head=[0, -16 * k, -8])
+        elif tau2 < 2.4: sx.update(face="k_sorpresa", air=.3 * math.sin(math.pi * min(1, (tau2 - 1.6) / .45)), pose=P2([420, -380], [420, -380]))   # bote del susto
+        else: sx = tumbado(dict(sx, face="k_sorpresa"), T, T0[2] + 2.45, T0[3] + .7)
     else:
         sx.update(face=faces(T, [(0, "k_rabia"), (T0[4] + .8, "k_sorpresa"), (T0[5], "k_rabia")]), pose=JARRAS, lean=-3, look=[16, 2])
+        sx = tumbado(sx, T, T0[2] + 2.45, T0[3] + .7)
+        if T0[4] - .3 < T < T0[4] + 1.4: sx.update(face="k_sorpresa", lean=-8, head=[0, -10, -10])
     out.append(sx)
-    # --- el sij y el gordito llegan andando del campamento (frase 4) y se burlan
+    h = gorra("sx", SX, T, T0[1] + 1.9, 1.05, dx=-.25, dz=.1, up=.9, spin=560)
+    if h: out.append(h)
+    # --- el sij y el gordito llegan andando y se burlan; el gordito se cae de la risa
     if T >= T0[3] - .2:
-        tau = T - T0[3]
-        sk = walker(dict(who="sk", id="sk", face="k_contento", look=[14, 0]), [-13.4, 0.6], SK, 0, 1.8, tau, 1.82)
-        gd = walker(dict(who="gd", id="gd", face="k_contento", look=[14, 0]), [-14.2, -.2], GD, .2, 2.1, tau, 1.74)
-        if tau >= 1.8:
+        sk = walker(dict(who="sk", id="sk", face="k_contento", look=[14, 0]), [-13.4, 0.6], SK, 0, 1.8, tau3, 1.82)
+        gd = walker(dict(who="gd", id="gd", face="k_contento", look=[14, 0]), [-14.2, -.2], GD, .2, 2.1, tau3, 1.74)
+        if tau3 >= 1.8:
             if T < T0[4]: sk.update(pose=SENALA, risa=1, lean=-5, habla=1)
-            elif T < T0[5]:   # «¿me concedes este baile?»: reverencia de burla ofreciendo la mano
-                k = spring((T - T0[4]) / .5); sk.update(face="k_chulo", habla=1, lean=14 * k, head=[0, 18 * k, 10 * k], pose=P2([-10, 470], [mix(-10, 430, k), mix(470, 120, k)]))
-            else: sk.update(pose=RISA, risa=1, lean=-8, look=[14, 0])
-        if tau >= 2.1: gd.update(pose=RISA, risa=1, lean=10 + 6 * abs(math.sin(T * 8)), head=[0, 22, 8], look=[-12, 0] if T < T0[4] else [14, 0])
+            elif T < T0[5]:
+                k = spring(tau4 / .5); sk.update(face="k_chulo", habla=1, lean=14 * k, head=[0, 18 * k, 10 * k], pose=P2([-10, 470], [mix(-10, 430, k), mix(470, 120, k)]))
+            else: sk.update(pose=P2([200, 120 + 60 * math.sin(T * 14)], [200, 120 - 60 * math.sin(T * 14)]), face="k_contento", look=[14, 0])   # aplaude
+        if tau3 >= 2.1:
+            gd.update(pose=RISA, risa=1, lean=10 + 6 * abs(math.sin(T * 8)), head=[0, 22, 8], look=[-12, 0] if T < T0[4] else [14, 0])
+            gd = tumbado(gd, T, T0[4] + .8, T0[5] + 1.6, lado=1)
         out += [sk, gd]
     return out
 
-def enemigos_b4(T):   # frases 7–8: el comandante en la escotilla, uno subido al tanque, otro abajo
+# ===== frases 7–8: el comandante se parte de risa, se escurre por la escotilla y vuelve; los suyos se ríen, uno se cae al suelo =====
+fx("escape", 56 + 2.7, None, .55, round(T0[6] + .3, 3), .7, 1, 1.4)             # el tanque parado echa humo al ralentí
+def enemigos_b4(T):
     tau = T - T0[6]; out = []
     ce = dict(who="ce", id="ce", foot="hatch", up=1.0)
-    t_risa = 3.4
-    if tau < t_risa: ce.update(face=faces(tau, [(0, "k_chulo"), (1.6, "k_sorpresa"), (2.4, "k_contento")]), pose=PRISB, look=[-14, 2], lean=-2)
-    elif T < T0[7]:
-        x = tau - t_risa; sw = math.sin(x * 9); k = spring(x / .4)   # se parte de risa: cabeza atrás, se tambalea hacia fuera (casi se cae)
-        ce.update(face="k_contento", risa=1, pose=P2([120 + 40 * sw, 430], [330 + 60 * sw, -430 - 60 * sw]), lean=-10 - 10 * k - 8 * abs(sw), head=[0, -20, -12 - 6 * sw], fija=1)
+    if tau < 1.6: ce.update(face=faces(tau, [(0, "k_chulo"), (.9, "k_chulo")]), pose=PRISB, look=[-14, 2], lean=-2 - 6 * ss(.3, .8, tau), head=[0, 8 * ss(.3, .8, tau), 0])
+    elif tau < 2.3: ce.update(face="k_sorpresa", pose=P2([-10, 470], [260, 140], r={"prop": "prismaticos", "ps": .9}), lean=-6, head=[0, -16, -4], look=[-16, 0])   # baja los prismáticos: ¿qué?
+    elif tau < 4.2:
+        x = tau - 2.3; sw = math.sin(x * 9); k = spring(x / .4)
+        ce.update(face="k_contento", risa=1, pose=P2([120 + 40 * sw, 430], [330 + 60 * sw, -430 - 60 * sw]), lean=-8 - 12 * k - 8 * abs(sw), head=[0, -20, -12 - 6 * sw], fija=1)
+    elif tau < 4.9:   # se escurre por la escotilla de la risa (brazos arriba, casi desaparece)
+        x = (tau - 4.2) / .7; ce.update(face="k_sorpresa", up=1.0 + .8 * math.sin(math.pi * x) * (1 if x < .5 else 1), pose=P2([300, -480], [300, -480]), lean=6, fija=1)
+        if x > .5: ce["up"] = 1.0 + .8 * (1 - spring((x - .5) * 2 / .7))
+    elif T < T0[7]:   # vuelve a salir y aporrea la torreta de la risa
+        x = tau - 4.9; hit = abs(math.sin(x * 7)); ce.update(face="k_contento", risa=1, pose=P2([120, 430], [380, 160 + 240 * hit]), lean=12 * hit, head=[0, 14 * hit, 8], squash=.04 * hit, fija=1)
     else:
-        x = T - T0[7]; jab = max(0, math.sin(x * 6)) ** 2
-        ce.update(face=faces(x, [(0, "k_chulo"), (2.2, "k_contento")]), habla=1, pose=P2([120, 430], [470 + 60 * jab, -180 - 60 * jab]), lean=4, look=[-14, 0], risa=x > 2.2)
+        x = T - T0[7]
+        if 1.7 < x < 3.3:   # «¡si salta encima!»: imita al bailarín dando botes en la escotilla
+            b = abs(math.sin((x - 1.7) * 6)); ce.update(face="k_contento", up=1.0 - .22 * b, pose=P2([300, -470 + 80 * b], [300, -470 + 80 * b]), lean=-4, risa=1)
+        else:
+            jab = max(0, math.sin(x * 6)) ** 2
+            ce.update(face=faces(x, [(0, "k_chulo"), (3.3, "k_contento")]), habla=1, pose=P2([120, 430], [470 + 60 * jab, -180 - 60 * jab]), lean=4, look=[-14, 0], risa=x > 3.3)
     out.append(ce)
     ea = dict(who="ea", id="ea", foot=[58.0, .9], dy=1.42, flip=True, face="k_contento", look=[-16, -6])
     eb = dict(who="eb", id="eb", foot=[54.6, 1.65], flip=True, face="k_chulo", look=[-16, -10])
-    if tau > t_risa + .3: ea.update(pose=RISA, risa=1, lean=8 + 6 * abs(math.sin(T * 8)), head=[0, 16, 8]); eb.update(face="k_contento", pose=RISA, risa=1, lean=-7, head=[0, -14, -10])
-    else: ea.update(pose=REPOSO, face="k_chulo"); eb.update(pose=JARRAS)
+    if tau < 2.6: ea.update(pose=REPOSO, face="k_chulo", look=[10, -8]); eb.update(pose=JARRAS)
+    elif tau < 4.2: ea.update(pose=RISA, risa=1, lean=8 + 6 * abs(math.sin(T * 8)), head=[0, 16, 8]); eb.update(face="k_contento", pose=RISA, risa=1, lean=-7, head=[0, -14, -10])
+    elif tau < 4.9: ea.update(face="k_sorpresa", pose=P2([440, -100], [440, -100]), lean=14, head=[0, 10, 0], look=[10, 8]); eb.update(face="k_sorpresa", pose=P2([300, -440], [300, -440]))
+    elif T < T0[7]: ea.update(pose=P2([300, 200 + 200 * abs(math.sin(T * 9))], [300, 200 + 200 * abs(math.cos(T * 9))]), risa=1, lean=22, head=[0, 20, 8]); eb.update(face="k_contento", pose=RISA)   # se da palmadas en las rodillas
+    else:
+        x = T - T0[7]; ea = baile(dict(ea, face="k_contento", look=[-12, 0]), T, 3)   # imita el baile encima del tanque
+        eb.update(face="k_contento", pose=P2([150, 160 + 70 * math.sin(T * 14)], [150, 160 - 70 * math.sin(T * 14)]), look=[-12, -6])   # aplaude
+    eb = tumbado(eb, T, T0[6] + 5.0, T0[7] + .4, lado=1)
     out += [ea, eb]
-    # fondo enemigo: uno carga un bidón de un lado a otro, otro vigila junto al antiaéreo
     u = (T % 8) / 8
     out.append(walker(dict(who="eb", id="eb2", face="k_chulo", pose={"L": {"d": [-10, 470], "hand": "fist"}, "R": {"d": [120, 300], "hand": "fist", "prop": "bidonP", "ps": .5, "front": 1}}),
                       [61.0, 8.0] if u < .5 else [57.5, 5.0], [57.5, 5.0] if u < .5 else [61.0, 8.0], 0, 1, (u % .5) / .5, 1.78))
     out.append(dict(who="ea", id="ea2", foot=[60.5, -2.5], face="k_chulo", pose=PRISB, look=[-14, -2]))
     return out
 
-def soldados_b5(T):   # frase 9: pisan una (nada), pisan otra (nada); el comandante les hace señas desde el tanque
+# ===== frase 9: pisan una (nada, de puntillas y con los ojos como platos), pisan otra (nada), el otro lo celebra =====
+fx("arena", MINES[8][0], None, MINES[8][1], round(T0[8] + 1.2, 3), 1.0); fx("arena", MINES[7][0], None, MINES[7][1], round(T0[8] + 3.3, 3), 1.0)
+fx("polvo", 12.9, None, 2.1, round(T0[8] + 4.35, 3), .8)
+def soldados_b5(T):
     tau = T - T0[8]; out = []
     m1, m2 = MINES[8], MINES[7]
-    # ea: anda hasta la mina 8, la pisa con miedo, nada; sigue hasta la 7, nada
-    if tau < 1.2: ea = walker(dict(who="ea", id="ea", face="k_sorpresa", look=[0, 10]), [14.5, 1.6], [m1[0], m1[1]], 0, 1.2, tau, 1.86)
+    if tau < 1.2: ea = walker(dict(who="ea", id="ea", face="k_sorpresa", look=[0, 10]), [14.5, 1.6], [m1[0], m1[1]], 0, 1.2, tau, 1.86); ea["lean"] = 10   # de puntillas, encogido
     elif tau < 2.3:
         x = tau - 1.2; ea = dict(who="ea", id="ea", foot=list(m1), dy=MINA, face=faces(x, [(0, "k_sorpresa"), (.7, "k_contento")]), look=[0, 14] if x < .7 else [12, 0],
-                                 pose=P2([380, -60], [380, -60]), legIK={"hip": [0, 70 * (1 - ss(.6, 1.0, x))], "L": [-40, 0], "R": [40, 0], "kneeOut": .6}, head=[0, 14 * (1 - ss(.6, 1, x)), 4])
+                                 pose=P2([380, -60], [380, -60]) if x < .7 else P2([400, -440], [400, -440]), legIK={"hip": [0, 70 * (1 - ss(.6, 1.0, x))], "L": [-40, 0], "R": [40, 0], "kneeOut": .6}, head=[0, 14 * (1 - ss(.6, 1, x)), 4],
+                                 air=.25 * math.sin(math.pi * min(1, max(0, (x - .75) / .4))))
     elif tau < 3.3: ea = walker(dict(who="ea", id="ea", face="k_chulo", look=[0, 10]), list(m1), [m2[0], m2[1]], 2.3, 3.3, tau, 1.86)
     else:
         x = tau - 3.3; ea = dict(who="ea", id="ea", foot=list(m2), dy=MINA, face=faces(x, [(0, "k_sorpresa"), (.6, "k_contento")]), look=[0, 14] if x < .6 else [-12, 0],
                                  pose=P2([380, -60], [380, -60]) if x < .6 else P2([260, -380], [260, -380]), legIK={"hip": [0, 70 * (1 - ss(.5, .9, x))], "L": [-40, 0], "R": [40, 0], "kneeOut": .6})
+        if x > .6: ea = baile(ea, T, 5); ea["face"] = "k_contento"
     eb = walker(dict(who="eb", id="eb", face="k_sorpresa", look=[-10, 8]), [16.2, 2.4], [12.9, 2.1], .4, 3.0, tau, 1.78)
     if tau > 3.0: eb.update(face="k_contento", pose=SENALA, look=[-12, 0])
+    if tau > 4.0: eb.update(air=.35 * math.sin(math.pi * min(1, (tau - 4.0) / .35)), pose=UP)   # bote de alegría
     out += [ea, eb]
     out.append(dict(who="ce", id="ce", foot="hatch", up=1.0, face="k_chulo", pose=P2([120, 430], [470 + 60 * max(0, math.sin(tau * 5)), -160]), lean=5, look=[-14, 2], habla=1))
     return out
 
-def avance(T):   # frases 10–11: el tanque avanza por el camino; los dos soldados se apartan y miran
-    tau = T - T0[9]; out = [dict(who="ce", id="ce", foot="hatch", up=1.0, face=faces(tau, [(0, "k_chulo"), (2.6, "k_contento")]), pose=SENALA, lean=6, look=[-14, 0])]
-    out.append(walker(dict(who="ea", id="ea", face="k_contento", look=[12, -2]), list(MINES[7]), [7.6, -3.6], 0, 1.6, tau, 1.86))
-    out.append(walker(dict(who="eb", id="eb", face="k_chulo", look=[12, -2]), [12.9, 2.1], [10.2, -4.4], .2, 2.2, tau, 1.78))
+# ===== frases 10–11: el motor ruge (humo negro, tirón), los suyos le vitorean al pasar; la arena tiembla sobre la mina =====
+fx("escape", X0_GO + 2.7, None, .55, round(T_GO - .25, 3), 1.3, 1, 1.4); fx("escape", X0_GO + 2.7, None, -.55, round(T_GO + .45, 3), 1.0, 1, 1.4)
+for _k in range(7): fx("arena", MINES[8][0], None, MINES[8][1], round(T0[10] + .1 + _k * .3, 3), .6 + _k * .12)
+def avance(T):
+    tau = T - T0[9]; out = []
+    jab = max(0, math.sin(tau * 6)) ** 2
+    out.append(dict(who="ce", id="ce", foot="hatch", up=1.0, face=faces(tau, [(0, "k_chulo"), (1.4, "k_contento"), (2.8, "k_chulo")]), pose=P2([120, 430], [470 + 60 * jab, -280 - 60 * jab]) if tau > .6 else P2([300, -460], [300, -460]), lean=6, look=[-14, 0], habla=1))
+    w = math.sin(T * 9)
+    out.append(dict(who="ea", id="ea", foot=[19.5, 3.05], face=faces(tau, [(0, "k_contento"), (1.8, "k_sorpresa"), (2.6, "k_contento")]), look=[12, -2], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]), lean=-6, head=[0, -10, -6]))
+    out.append(dict(who="eb", id="eb", foot=[23.5, 1.0], face="k_contento", look=[14, 0], pose=P2([300 + 60 * w, -460], [300 - 60 * w, -460]), air=.25 * abs(math.sin(T * 5)) if tau > 1.2 else 0))
     return out
 
-def bum(T):   # frases 14–15: la oruga pisa la mina → ¡BUM! el comandante sale disparado y la gorra humea
+# ===== frases 12–13: el baño (personajes a escala: el bailarín deja caer la pluma; el sargento suelta el coche) =====
+BO = [-300.0, 23.04688, 300.0]
+def bano(T):
+    i = 11 if T < T0[12] else 12; tau = T - T0[11]; out = []
+    y = 23.04688
+    bl = dict(who="bl", id="bl", foot=[BO[0] - .12, y, BO[2] - 1.05], look=[8, 10])
+    if tau < .5: bl.update(face="k_chulo", pose=P2([-10, 470], [330, -40]), head=[0, 10, 4])
+    elif tau < 3.2: bl.update(face=faces(tau, [(0, "k_contento"), (1.8, "k_chulo")]), pose=P2([-10, 470], [330, 40]), head=[0, 14, 4], look=[0, 14])
+    else: bl.update(face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 2.2, "k_contento")]), pose=P2([-40, 280], [-40, 280], l={"out": "out"}, r={"out": "out"}) if tau < D[11] + .6 else UP, look=[4, 12])
+    out.append(bl)
+    sx = dict(who="sx", id="sx", foot=[BO[0] + .62, y, BO[2] - 1.1], look=[-8, 10], face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 1.8, "k_contento")]),
+              pose=P2([-10, 470], [330, -80]) if tau < D[11] + .5 else P2([300, -440], [300, -440]))
+    if tau > 1.5: out.append(sx)
+    h = gorra("bl", [bl["foot"][0], bl["foot"][2]], T, T0[11] + D[11] + .6, .9, dx=-.25, up=.5, spin=360)
+    if h: h["foot"] = [h["foot"][0], y + h.pop("dy"), h["foot"][1]]; out.append(h); bl["noHat"] = True
+    return out
+
+# ===== frases 14–15: ¡BUM! el comandante sale disparado dando vueltas, la gorra aún más alto; rueda que sale rodando; tiznado y tosiendo =====
+fx("polvo", 7.6, None, -3.6, round(T_BOOM + .1, 3), 1.6); fx("polvo", 10.2, None, -4.4, round(T_BOOM + .35, 3), 1.2)
+def bum(T):
     out = []; a = T - T_BOOM
     ce = dict(who="ce", id="ce", foot="hatch")
-    if a < 0: ce.update(up=1.0, face="k_chulo", pose=SENALA, lean=6, look=[-14, 0])
-    else:
-        pop = .85 * math.exp(-2.2 * a) * abs(math.sin(min(a, 1.3) * 2.4)); up = 1.0 - (.75 if a > .15 else 5 * a * .75) + pop * 0
-        ce.update(up=max(.25, up), air=pop, face="k_sorpresa", pose=P2([330, -420], [330, -420]) if a < 1.6 else P2([200, 120], [200, 120]),
-                  lean=-12 * math.exp(-a) + 6 * math.sin(a * 3) * math.exp(-a * .5), head=[8 * math.sin(a * 5), -10, 12 * math.sin(a * 3.3)], sacude=[T_BOOM, 1.4], fija=1)
+    if a < 0: ce.update(up=1.0, face=faces(a, [(-9, "k_chulo"), (-1.4, "k_contento")]), pose=SENALA, lean=6, look=[-14, 0], habla=1)
+    elif a < 1.25:   # sale disparado dando una vuelta y vuelve a caer dentro
+        u = a / 1.25; ce.update(up=1.0, pivot=[595, 1250], air=.91 + 1.7 * math.sin(math.pi * u) ** .8, rot=-360 * ease(u), face="k_sorpresa", pose=P2([330 + 80 * math.sin(a * 20), -420], [330 - 80 * math.sin(a * 20), -420]), noHat=True, fija=1, zBias=2.0, noCast=True)
+        if u > .85: ce["up"] = 1.0 + 1.2 * (u - .85) / .15
+    else:   # dentro; asoma poco a poco, tiznado, con la gorra humeando
+        x = a - 1.25; ce.update(up=2.2 - 1.45 * ss(.2, 1.6, x), face=faces(x, [(0, "k_sorpresa"), (2.6, "k_rabia")]), pose=P2([200, 120], [200, 120]) if x < 2.4 else P2([120, 430], [470 + 60 * max(0, math.sin(x * 9)), -260]),
+                                             lean=-4, head=[8 * math.sin(a * 5), -10, 12 * math.sin(a * 3.3)], sacude=[T_BOOM + 1.25, 1.0], fija=1)
+        if a < 1.95: ce["noHat"] = True
+    if a > .12: ce["tint"] = "rgba(28,22,18,.5)"
     out.append(ce)
+    if 0 <= a < 1.95:   # la gorra vuela más alto y le cae justo en la cabeza
+        u = a / 1.95; hu = 2.2 - 1.45 * ss(.2, 1.6, max(0, a - 1.25)) if a > 1.25 else 1.0
+        out.append(dict(who="ce", id="ce_gorra", hatOf="ce", foot="hatch", up=hu - (HH["ce"] * HATK + 4 * 3.2 * u * (1 - u)), off=[.35 * math.sin(math.pi * u), .2 * math.sin(math.pi * u)], rot=720 * u, noCast=True, zBias=2.0, tint="rgba(28,22,18,.45)"))
     for k, (w, p) in enumerate((("ea", [7.6, -3.6]), ("eb", [10.2, -4.4]))):
         c = dict(who=w, id=w, foot=p, face="k_contento" if a < 0 else "k_sorpresa", look=[12, -2], sacude=[T_BOOM, 1.2])
-        if a > 0: c.update(pose=P2([260, -400], [260, -400]), lean=-10, head=[0, -12, 6])
+        if a < 0: c.update(pose=P2([200, -470 + 60 * math.sin(T * 8 + k)], [380, -300]) if k == 0 else P2([300, -460], [300, -460]), lean=-6)
+        elif w == "ea": c.update(pose=P2([260, -400], [260, -400]), lean=-14, head=[0, -12, 6], legIK={"hip": [0, 120 * ss(0, .3, a)], "L": [-60, 0], "R": [60, 0], "kneeOut": .7})
+        else:
+            c = tumbado(c, T, T_BOOM + .05, T_BOOM + 4.6, lado=1); c["noHat"] = True; c["face"] = "k_sorpresa"
+            h = gorra("eb", p, T, T_BOOM + .05, 1.1, dx=1.2, dz=.6, up=1.8, spin=600, fin="suelo")
+            if h: out.append(h)
         out.append(c)
     return out
+_CX = X_MINE + CONTACT + .52   # cúpula del tanque parado tras el BUM (tanque girado: x + .52)
+fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + 3.2, 3), 1.0, -1); fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + 3.9, 3), 1.2, -1)
 
-def final(T):   # frase 16: el sargento va a la mina de al lado y baila; el bailarín le mira contento; el sij y el gordito se parten
-    tau = T - T0[15]; out = []
+# ===== frase 16: el sargento llega, mira a los lados, tantea la mina con el pie, se sube y baila; todos se le unen; se le vuela el quepis =====
+R15 = T0[15]
+SEQ15 = [(R15 + 3.55, .55, "normal", .45), (R15 + 4.2, .6, "encogido", .55)]
+landings(SEQ15, BL0)
+fx("arena", BL0[0], None, BL0[1], round(R15 + 2.95, 3), 1.0); fx("arena", BL0[0], None, BL0[1], round(R15 + 3.25, 3), 1.0)
+def final(T):
+    tau = T - R15; out = []
     sx = walker(dict(who="sx", id="sx", face="k_chulo", look=[12, 0]), [-10.6, 4.2], list(BL0), .2, 2.2, tau, 1.84)
-    if tau >= 2.2: sx = salto(dict(sx, foot=list(BL0), dy=MINA, face=faces(tau, [(0, "k_chulo"), (4.0, "k_contento")])), T) if tau < 4.0 else baile(dict(sx, foot=list(BL0), dy=MINA, face="k_contento"), T)
+    if 2.2 <= tau < 2.9:   # mira a un lado y a otro (que nadie le vea)
+        lk = -16 if tau < 2.55 else 16; sx.update(face="k_chulo", look=[lk, 0], head=[0, 0, lk * .6], lean=lk * .2, pose=P2([-10, 470], [-10, 470]))
+    elif 2.9 <= tau < 3.55:   # tantea la mina con la punta del pie
+        tap = abs(math.sin((tau - 2.9) * 9.7)); sx.update(face="k_sorpresa", foot=[BL0[0] - .35, BL0[1]], legIK={"hip": [0, 30], "L": [-20, 0], "R": [160, -90 * tap], "kneeOut": .3}, pose=P2([300, -60], [300, -60]), lean=-8, look=[10, 14])
+    elif 3.55 <= tau < 4.85: sx = salto_seq(dict(sx, foot=list(BL0), dy=MINA), T, SEQ15); sx["face"] = "k_sorpresa" if tau < 4.2 else "k_contento"
+    elif tau >= 4.85: sx = baile(dict(sx, foot=list(BL0), dy=MINA, face="k_contento"), T)
+    if tau > 6.4: sx["noHat"] = True
     out.append(sx)
+    h = gorra("sx", BL0, T, R15 + 6.4, 1.0, dx=-.6, dz=.5, up=1.2, spin=500, fin="suelo")
+    if h: out.append(h)
     bl = dict(who="bl", id="bl", foot=list(BL1), dy=MINA, face=faces(tau, [(0, "k_sorpresa"), (2.6, "k_contento")]), look=[-14, 0], pose=REPOSO if tau < 2.6 else P2([260, -380], [260, -380]))
     if tau > 4.0: bl = baile(dict(bl), T, 2)
+    if 5.6 < tau < 6.4: bl = piruleta(bl, T, R15 + 5.6, .8, 3); bl["face"] = "k_contento"
     out.append(bl)
-    out.append(dict(who="sk", id="sk", foot=[-11.4, 1.0], face="k_contento", pose=RISA, risa=1, lean=-8, look=[14, 0]))
-    out.append(dict(who="gd", id="gd", foot=[-11.9, -.4], face=faces(tau, [(0, "k_sorpresa"), (2.4, "k_contento")]), pose=RISA, risa=1, lean=10, head=[0, 20, 8], look=[14, 0]))
+    sk = dict(who="sk", id="sk", foot=[-11.4, 1.0], face="k_contento", pose=RISA, risa=1, lean=-8, look=[14, 0])
+    gd = dict(who="gd", id="gd", foot=[-11.9, -.4], face=faces(tau, [(0, "k_sorpresa"), (2.4, "k_contento")]), pose=RISA, risa=1, lean=10, head=[0, 20, 8], look=[14, 0])
+    if 4.0 < tau < 5.4: sk.update(pose=P2([150, 160 + 70 * math.sin(T * 14)], [150, 160 - 70 * math.sin(T * 14)]), risa=0); gd.update(pose=P2([150, 160 - 70 * math.sin(T * 14)], [150, 160 + 70 * math.sin(T * 14)]))
+    if tau >= 5.4: sk = baile(sk, T, 4); gd = baile(gd, T, 6); gd["face"] = "k_contento"
+    out += [sk, gd]
+    return out
+
+# extras del campamento: cuando el bailarín empieza a ser famoso (frase 4 en adelante) dejan lo que hacen y le vitorean
+def fondo_v2(T):
+    base = fondo(T)
+    on = (T0[3] - .2 <= T < T0[5] + 2.0) or T >= R15 + 4.0
+    if not on: return base
+    out = []
+    for k, c in enumerate(base):
+        x = T - (T0[3] if T < R15 else R15 + 4.0) - k * .25
+        if x < 0: out.append(c); continue
+        w = math.sin(T * 9 + k)
+        c = dict(c, face="k_contento", look=[14, 0], fija=1)
+        c.pop("legIK", None)
+        c["pose"] = P2([300 + 60 * w, -460], [300 - 60 * w, -460]) if k % 2 == 0 else P2([150, 160 + 70 * math.sin(T * 14 + k)], [150, 160 - 70 * math.sin(T * 14 + k)])
+        c["air"] = .18 * abs(math.sin(T * 6 + k)) if k % 2 == 0 else 0
+        out.append(c)
     return out
 
 # ---------------- cámara por frase (coordenadas del mundo) ----------------
@@ -329,7 +513,7 @@ def cam_seg(i, tau):
     if i == 10: return path([C(0, [9.0, .45, 1.9], [13, .5, 1.25], 34), C(d, [9.8, .32, 1.6], [12.6, .25, 1.25], 32)], tau)
     if i in (11, 12):   # báscula del baño (decorado aparte, corte 1)
         O = [-300, BANO_Y, 300]; tt = tau + (D[11] if i == 12 else 0); dd = D[11] + D[12]
-        ks = [C(0, [-.9, .85, 1.25], [0, .22, 0], 44), C(2.4, [-.48, .4, .62], [0, .08, -.05], 42), C(D[11] + .4, [-.4, .62, .5], [0, .05, -.08], 42), C(dd, [-.46, .68, .56], [0, .05, -.08], 42)]
+        ks = [C(0, [-.3, 1.3, 1.42], [.08, 1.25, -.9], 62), C(1.1, [-.3, 1.1, 1.25], [.05, .7, -.6], 58), C(2.6, [-.25, .8, .42], [0, .05, -.14], 42), C(D[11] + .4, [-.22, .82, .42], [0, .05, -.12], 42), C(dd - 1.3, [-.25, .85, .45], [0, .05, -.12], 42), C(dd, [-.22, 1.28, 1.42], [.25, 1.22, -.9], 62)]
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
     if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
     if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
@@ -337,13 +521,13 @@ def cam_seg(i, tau):
 BANO_Y = 23.04688
 FL = 1.25                     # vuelo de cámara entre frases (sin corte)
 def seg_chars(i, T):
-    if i <= 5: return ours(T) + fondo(T)
+    if i <= 5: return ours(T) + fondo_v2(T)
     if i <= 7: return enemigos_b4(T)
     if i == 8: return soldados_b5(T)
     if i <= 10: return avance(T)
-    if i <= 12: return []
+    if i <= 12: return bano(T)
     if i <= 14: return bum(T)
-    return final(T) + fondo(T)
+    return final(T) + fondo_v2(T)
 def seg_of(T): return max(j for j in range(16) if T0[j] <= T or j == 0)
 def raw(T):
     i = seg_of(T); tau = T - T0[i]; p, l, f = cam_seg(i, tau); chars = seg_chars(i, T)
@@ -371,8 +555,10 @@ def frame(T, fps):
     sc = tank_sc(T) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
     if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM]]
-    if i in (13, 14) and T > T_BOOM + .4:   # la gorra humea: humo desde la cabeza del comandante (cúpula + altura)
-        fr["humo"] = [T_BOOM + .4, 1.95 - .25]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
+    if i in (13, 14): fr["rueda"] = [T_BOOM + .05]
+    fr["fx"] = [f for f in FX if f[4] - .05 <= t <= f[4] + 2.5] if i not in (11, 12) else []
+    if i in (13, 14) and T > T_BOOM + 1.95:   # la gorra humea: humo desde la cabeza del comandante (cúpula + altura)
+        fr["humo"] = [T_BOOM + 1.95, 1.95 - .25]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
     cs = [life(c, t if i not in (11, 12) else T, k) for k, c in enumerate(chars)]
     for c in cs:   # ESTILO: manos = bolas de tinta (nunca «open»), manos no gigantes
         for v in (c.get("pose") or {}).values():

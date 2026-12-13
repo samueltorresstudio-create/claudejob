@@ -22,7 +22,7 @@ window.DRAW=(cam,chars,extra='')=>{const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m
 // 3) sombra proyectada en el suelo en la dirección del sol (como la del tanque); 4) lo que está delante en 3D (hierba, sacos, tanque) lo TAPA
 // (máscara con la profundidad de la escena); 5) mismo etalonaje que el fondo.
 const LOADIMG=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});
-function charG(cam,ch){const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);
+function charG(cam,ch){if(ch.hatOf&&!ch.svg){ch.svg=CAST82[ch.hatOf].hat(ch.id+'h');ch.pivot=ch.pivot||[590,420];ch.noCast=true;ch.H=ch.H||CAST82[ch.hatOf].H;}const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);
  const S=pxw*(ch.H||(CAST82[ch.who]&&CAST82[ch.who].H)||1.6)/1700;const pv=ch.pivot||[595,2100];
  return {f,pxw,S,g:'<g transform="translate('+f[0]+','+f[1]+') rotate('+(ch.rot||0)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g>'};}
 window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{const C=document.getElementById('C'),X=C.getContext('2d');document.getElementById('L').innerHTML='';document.getElementById('bg').style.display='none';

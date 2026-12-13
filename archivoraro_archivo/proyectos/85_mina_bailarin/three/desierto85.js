@@ -336,7 +336,7 @@ export function buildDesert(C){
    {const b=new THREE.Group();b.position.set(-1.05,0,-.55);R.add(b);const tub=new THREE.CylinderGeometry(.42,.38,.55,24,1,true);tub.scale(2.0,1,1);add(tub,STD({color:0xf8f6f0,roughness:.2,side:THREE.DoubleSide}),0,.42,0,0,true,b);
     add(new THREE.TorusGeometry(.42,.035,8,30).scale(2.0,1,1).rotateX(Math.PI/2),pM,0,.7,0,0,true,b);for(const [x,z] of[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]])add(new THREE.SphereGeometry(.06,8,6),cro,x,.08,z,0,true,b);
     add(new THREE.CylinderGeometry(.4,.4,.02,24).scale(2,1,1),STD({color:0xb8d8e8,roughness:.05,metalness:.2,transparent:true,opacity:.8}),0,.6,0,0,false,b);
-    add(ell(.07,1.2,1,1),STD({color:0xf0c820,roughness:.4}),.3,.66,.05,0,true,b);add(new THREE.SphereGeometry(.05,10,8),STD({color:0xf0c820,roughness:.4}),.36,.74,.05,0,true,b);add(new THREE.ConeGeometry(.02,.05,6).rotateZ(-Math.PI/2),STD({color:0xe0601a}),.42,.73,.05,0,false,b);
+    {const dk=new THREE.Group();dk.position.set(.3,.6,.05);b.add(dk);window.__DUCK=dk;add(ell(.07,1.2,1,1),STD({color:0xf0c820,roughness:.4}),0,.06,0,0,true,dk);add(new THREE.SphereGeometry(.05,10,8),STD({color:0xf0c820,roughness:.4}),.06,.14,0,0,true,dk);add(new THREE.ConeGeometry(.02,.05,6).rotateZ(-Math.PI/2),STD({color:0xe0601a}),.12,.13,0,0,false,dk);}
     rod([-.9,0,0],[-.9,.9,0],.015,cro,b);rod([-.9,.9,0],[-.7,1.05,0],.015,cro,b);}
    {const sk=new THREE.Group();sk.position.set(1.15,0,-1.2);R.add(sk);add(new THREE.CylinderGeometry(.08,.12,.8,14),pM,0,.4,0,0,true,sk);add(ell(.3,1.2,.35,1),pM,0,.85,.05,0,true,sk);
     rod([0,.9,-.15],[0,1.05,-.05],.015,cro,sk);add(new THREE.BoxGeometry(.6,.75,.02),STD({color:0xe8f0f4,roughness:.02,metalness:.9}),0,1.55,-.08,0,false,sk);add(new THREE.BoxGeometry(.66,.81,.015),cro,0,1.55,-.09,0,false,sk);
@@ -377,12 +377,16 @@ export function buildDesert(C){
    for(const z of[-.042,.042]){add(new THREE.CylinderGeometry(.011,.011,.006,12).rotateZ(Math.PI/2),STD({color:0xfff6c8,emissive:0x665a20,roughness:.1}),.149,.06,z,0,false,car);add(new THREE.BoxGeometry(.004,.01,.016),STD({color:0xd02010,emissive:0x400000}),-.152,.06,z,0,false,car);}
    for(const [x,z] of[[-.088,-.068],[.088,-.068],[-.088,.068],[.088,.068]]){add(new THREE.CylinderGeometry(.031,.031,.026,18).rotateX(Math.PI/2),M.goma,x,.031,z,0,true,car);add(new THREE.CylinderGeometry(.016,.016,.028,12).rotateX(Math.PI/2),cro,x,.031,z,0,false,car);}
    const cro2=cro;
-   UPD.push(t=>{const u=t-BT0;
+   const FX0=[.1,1.08,-.88];window.__FX0=FX0;
+   // muelle que salta de la báscula al caer el coche
+   const spC=new THREE.CatmullRomCurve3([...Array(60).keys()].map(i=>new THREE.Vector3(Math.cos(i*.7)*.03,i*.0035,Math.sin(i*.7)*.03)));const SPR=add(new THREE.TubeGeometry(spC,200,.004,6),cro,0,0,0,0,true,R);SPR.visible=false;
+   UPD.push(t=>{const u=t-BT0;{const cu=u-3.6;SPR.visible=cu>0&&u<20;if(cu>0){const b=Math.max(0,1.2*cu-2.6*cu*cu)*0+ (cu<.5?Math.sin(cu/.5*Math.PI)*.35:0);SPR.position.set(.17+cu*.25,.04+b,-.2+cu*.1);SPR.rotation.set(cu*6,0,.5+cu*9*Math.exp(-cu));SPR.scale.y=1+.4*Math.sin(cu*30)*Math.exp(-cu*3);}
+     const dk=window.__DUCK;if(dk){const a=cu;dk.position.y=.6+(a>0&&a<.6?Math.sin(a/.6*Math.PI)*.35:0);dk.rotation.z=a>0&&a<.6?a*10:0;}}
      // pluma: baja balanceándose y se posa en la báscula (la aguja ni se mueve)
-     const fu=Math.min(1,Math.max(0,(u-.3)/2.3));FE.position.set(.0+.1*Math.sin(fu*9)*(1-fu),.12+1.3*(1-fu),.02+.04*Math.cos(fu*7));FE.rotation.set(-Math.PI/2*fu*.9,.4+fu*2,(1-fu)*.6*Math.sin(fu*9));
+     const fu=Math.min(1,Math.max(0,(u-.3)/2.3));FE.position.set(FX0[0]*(1-fu)+.1*Math.sin(fu*9)*(1-fu),.12+(FX0[1]-.12)*(1-fu),FX0[2]*(1-fu)+.02*fu+.04*Math.cos(fu*7)*(1-fu));FE.rotation.set(-Math.PI/2*fu*.9,.4+fu*2,(1-fu)*.6*Math.sin(fu*9));
      FE.visible=u>-50&&u<20;
      // coche: cae en u=3.6 → bota; la aguja salta al tope y vibra, el cristal se raja
-     const cu=u-3.6;car.visible=u>2.6&&u<20;car.position.set(.02,cu<0?.065+Math.max(0,-cu)*2.2:.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(0,.5,cu<0?-.3*Math.max(0,-cu):0);
+     const cu=u-3.6;car.visible=u>3.6-.54&&u<20;car.position.set(.02,cu<0?.065+4.9*cu*cu:.065+Math.max(0,.04*Math.sin(cu*18)*Math.exp(-cu*5)),.07);car.rotation.set(0,.5,cu<0?-.3*Math.max(0,-cu):0);
      const hit=cu>0?1:0;nd.rotation.y=Math.PI/4-(hit?Math.PI*1.45*Math.min(1,cu*6)+.06*Math.sin(cu*40)*Math.exp(-cu*3):0);
      glM.opacity=hit?Math.min(1,cu*8):0;SC.position.y=hit?-.01*Math.exp(-cu*6)*Math.abs(Math.sin(cu*30)):0;});}
   return {update:t=>UPD.forEach(f=>f(t)),G};}
