@@ -142,3 +142,8 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - FLUIDEZ: nunca cambiar de pose de golpe. Toda la animación pasa por un suavizado temporal (media ponderada de los últimos ~0,25 s; piernas y saltos ~0,1 s) y las caras cambian con transición (faceFrom/faceU). Anticipación antes de cada salto/gesto y asentamiento después.
 - DENTRO DEL MUNDO: los personajes tocan cosas (escotilla, alambre, objetos que sujetan y sueltan), levantan arena al andar, sus golpes mueven el decorado (tapa de la escotilla, tanque que se mece), los extras trabajan con efectos (paladas de arena).
 - Objetos de primer plano (el coche de juguete) con detalle de juguete real, no cajas.
+
+## 13-12-2026 · v4 del 85 («un poco aburrida»)
+- No centrar el principio en la MISMA acción (saltar sobre la mina una y otra vez): cada frase, una acción distinta y otros personajes haciendo cosas (pintar un cartel, sentarse, reverencia…).
+- Comprobar SIEMPRE que los vehículos no atraviesan a ningún personaje (ancho del tanque ±1,5 m a cada lado de su camino).
+- Prefiere escenas con más escala: varios tanques en lugar de uno, explotando uno a uno, con los nuestros tranquilos (sentados, riéndose) en primer plano.

@@ -479,6 +479,23 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
     - en el BUM la torreta salta y el cañón cae (`tank_anim` en `video85.py`).
   - Revisión automática de tirones (segundas diferencias de air/lean/rot/up/foot): arreglados el giro fantasma -360→0 del comandante, su caída de 0,9 m y el paso teletransportado del sargento.
 - v4 renderizada y entregada (13-12): `video/85_bailarin_v4_SIN_VOZ{,_VER,_SUBIR}.mp4` (el completo no está en git, 118 MB). Comprobador: solo el ERROR esperado «sin sonido» (versión sin voz). Pendiente: opinión del usuario; luego voz MP3 y subtítulos blancos. Ojo: a los 47 s el salacot del soldado del baño roza el borde de arriba (avisado).
+- El usuario tras la v4 (13-12): «es un poco aburrida; al principio te centras demasiado en saltar encima de la bomba, es repetitivo; hay bugs de que el tanque traspasa a un soldado; no quiero un solo tanque: una toma con varios tanques que van explotando uno a uno mientras los otros están riéndose sentados tan tranquilos».
+- v5 hecho:
+  - Guion v5 de 17 frases (199 palabras, 68,9 s). Cambios:
+    - textos más cortos en las frases 2, 4, 5, 6, 7, 9 y 12;
+    - frase 13: «Necesita algo que pese de verdad… como un tanque»;
+    - frase 17 nueva: «Desde entonces, cada tanque que lo intenta… ¡BUM! Y los nuestros ni se levantan de la silla.»
+  - Principio con menos saltos:
+    - gancho de 3 saltos (antes 5);
+    - mientras el sargento grita, el bailarín pasa de él (puntillas, pirueta) y se sienta encima de la mina;
+    - el gordito pinta la pancarta «EL BAILARÍN» con brocha (`window.__LET`, `fr.letrero`);
+    - reverencia al enemigo en lugar de saltos.
+  - Fallo del tanque arreglado: en las frases 10–11 los dos soldados enemigos estaban en el camino del tanque (eb en z=0,9); ahora están en z=3,0 y 3,3.
+  - Frase 17:
+    - 4 tanques (copias del tanque: sana y quemada, `s.xt`, sección L de `hacer_scene85.py`) avanzan y revientan uno a uno, con humo negro y llamas;
+    - en primer plano, sk, gd y cn sentados en cajas de «MUNICIÓN» con mesita, tetera y sombrilla (`window.__SILLAS`, en el campo en x≈-1,3), de espaldas a los tanques y riéndose;
+    - el sargento y el bailarín bailan al fondo.
+- Pendiente: render de la v5, comprobador, entrega y opinión del usuario. El salacot que roza el borde a los 47 s (ahora ~42 s) sigue pendiente.
 
 ## Sesión nueva (13-12-2026) · VÍDEO 86 (chat aparte; el 85 sigue en su propio chat)
 - Reglas de este chat (el usuario): no tocar la carpeta del 85 ni los archivos compartidos (skill, engine_3d, quejas, CONTEXTO) sin avisar; antes de cada push `git pull --rebase origin claude/archivoraro-skill`; si hay conflicto en CONTEXTO.md o en las quejas, quedarse con las DOS versiones.
