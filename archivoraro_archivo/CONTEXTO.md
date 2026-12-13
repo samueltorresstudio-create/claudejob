@@ -730,3 +730,4 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Fotogramas clave en paralelo: `scratchpad/kv4.sh 2 kv`.
 - Duración ≈ 75,5 s, con tiempos de voz PROVISIONALES: cuando llegue el MP3 de ElevenLabs hay que volver a cuadrar `WORDS`.
 - Estado: fotogramas clave revisados (3 vueltas) → previsualización a 6 fps + comprobador → render a 30 fps → entrega.
+- 13-12-2026 (noche): barba del sij rehecha (v10): una sola pieza con la cabeza, toda dentro del círculo. La causa de que se saliera era `bigEyes` (la cara va escalada 1.16 y la cabeza no). Render completo en marcha en scratchpad/3d/out10 → luego montar otra vez 85_bailarin_SIN_VOZ (_VER/_SUBIR/completo) con audio/audio85_SIN_VOZ.wav. Sigue pendiente la voz de ElevenLabs del usuario.
