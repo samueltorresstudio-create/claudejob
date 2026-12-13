@@ -19,7 +19,7 @@ def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
                          'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
                          'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
-                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw', 'barb']}
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw', 'barb', 'leafd', 'leafb']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -280,12 +280,16 @@ for k in range(0, len(xs), 2):                                                  
 wr.finish()
 # ---------------- otoño: hojas caídas por todas partes y matas secas ----------------
 lf = OB('hojas', 0)
-for i in range(2600):
-    x = random.uniform(-40, 46); z = random.uniform(-48, 26); d = dseg(x, z)
+LEAF = [(0, -.5), (.22, -.28), (.3, 0), (.2, .25), (0, .5), (-.2, .25), (-.3, 0), (-.22, -.28)]   # silueta de hoja (no cajitas: parecían piezas de Lego)
+def hoja(x, y, z, sz, ry, m):
+    vs = lf.prism([(u * sz, v * sz) for u, v in LEAF], 0, .003, m)
+    bmesh.ops.transform(lf.bm, matrix=Matrix.Translation(Vector((x, y, z))) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(-math.pi / 2 + random.uniform(-.25, .25), 4, 'X'), verts=vs)
+for i in range(1700):
+    x = random.uniform(-40, 46); z = random.uniform(-14, 26); d = dseg(x, z)
     if HW + .1 < d < 1.4: continue
-    y = (.17 if d < HW else hgt(x, z) + .02)
     if d < HW and random.random() < .5: continue
-    lf.box((x, y, z), (.12, .01, .08), M[random.choice(['leafy', 'leafo', 'leafr', 'leafo'])], ry=random.uniform(0, 3.14))
+    y = (.17 if d < HW else hgt(x, z) + .015)
+    hoja(x, y, z, random.uniform(.09, .14), random.uniform(0, 6.28), M[random.choice(['leafd', 'leafd', 'leafb', 'leafy', 'leafo'])])
 lf.finish()
 tf = OB('matas', 0)
 for i in range(500):
@@ -612,7 +616,7 @@ for i in range(45):                                  # cascos, cajas, sacos y fu
     x = random.uniform(-38, 44); z = random.uniform(-48, -9)
     if not libre(x, z): continue
     y = hgt(x, z, False); t = random.random()
-    if t < .3: nm.sph((x, y + .05, z), .18, M['steel'], sc=(1.4, .5, 1.4), seg=10, rings=5)
+    if t < .3: nm.sph((x, y + .07, z), .15, M['plate'], sc=(1, .6, 1), seg=12, rings=6); nm.cyl((x, y + .03, z), (x, y + .045, z), .23, M['plate'], seg=14)   # casco tirado: cúpula y ala (no un aro negro)
     elif t < .5: nm.box((x, y + .12, z), (.5, .3, .32), M['crate'], ry=random.uniform(0, 3), rz=random.uniform(-.3, .3))
     elif t < .75: ell(nm, (x, y + .08, z), (.3, .12, .2), random.uniform(0, 3), M['sandbag2'], seg=8, rings=5)
     elif t < .9: nm.cyl((x, y - .3, z), (x + random.uniform(-.3, .3), y + .9, z + random.uniform(-.2, .2)), .03, M['riflew'], seg=6)    # fusil clavado
@@ -658,7 +662,7 @@ for i in range(30):                                   # ladera de delante: resto
     if abs(x - PX) < 1.6: continue
     y = ey(x, z); t = random.random()
     if t < .35: ne.cyl((x, y - .2, z), (x + random.uniform(-.3, .3), y + random.uniform(.4, .9), z), .03, M['iron'], seg=5)
-    elif t < .6: ne.sph((x, y + .05, z), .17, M['steel2'], sc=(1.4, .5, 1.4), seg=10, rings=5)
+    elif t < .6: ne.sph((x, y + .07, z), .15, M['steel'], sc=(1, .7, 1), seg=12, rings=6); ne.cyl((x, y + .03, z), (x, y + .05, z), .2, M['steel'], seg=14)
     elif t < .8: ell(ne, (x, y + .08, z), (.3, .12, .2), random.uniform(0, 3), M['sandbag2'], seg=8, rings=5)
     else: ne.box((x, y + .1, z), (.45, .25, .3), M['crate'], ry=random.uniform(0, 3), rz=random.uniform(-.4, .4))
 ne.finish()

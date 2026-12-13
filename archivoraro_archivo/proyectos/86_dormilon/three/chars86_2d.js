@@ -69,11 +69,11 @@ ROPA.pijama86 = (P, y0, y1) => { const c = PAL82.PIJAMA, by = y0 + P.h * .62;
   <rect x="${595 + P.wm * .3}" y="${y0 + P.h * .22}" width="110" height="100" rx="8" fill="${c[1]}" stroke="${TKc}" stroke-width="6"/>` + _vol(P, y0, y1, c); };
 // ---------- GORROS ----------
 // gorro de lana con elásticos y borla (el dormilón); tapa=true: bajado hasta tapar los ojos (duerme)
-function gorroLana86(id, tapa) { const dy = tapa ? 230 : 0;
-  return `<g transform="translate(0,${dy})">${_hg(id + "Gl", "#7a9a6a", "#4e6e44", "#2e4428")}<path d="M235,600 C225,380 380,250 590,248 C800,250 955,380 945,600 Z" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16"/>
-  ${[...Array(12)].map((_, i) => `<path d="M${300 + i * 52},${300 + Math.abs(i - 5.5) * 26} C${296 + i * 52},420 ${300 + i * 52},500 ${300 + i * 52},560" stroke="#2e4428" stroke-width="7" fill="none" opacity=".45"/>`).join('')}
-  <path d="M225,520 C420,560 760,560 955,520 L960,640 C760,680 420,680 220,640Z" fill="#5a7a4e" stroke="${TKc}" stroke-width="14"/>${[...Array(20)].map((_, i) => `<path d="M${250 + i * 36},${545 + Math.abs(i - 9.5) * 1.4} l0,${100 - Math.abs(i - 9.5) * 1.2}" stroke="#2e4428" stroke-width="7" opacity=".5"/>`).join('')}
-  ${[...Array(9)].map((_, i) => { const a = i / 9 * 6.28; return `<path d="M590,232 l${Math.cos(a) * 70},${Math.sin(a) * 50 - 20}" stroke="#c03a30" stroke-width="26" stroke-linecap="round"/>`; }).join('')}<circle cx="590" cy="215" r="58" fill="#c03a30" stroke="${TKc}" stroke-width="10"/><circle cx="570" cy="195" r="16" fill="#e86a5a"/></g>`; }
+function gorroLana86(id, tapa) { const dy = tapa ? 230 : 0, k = (352 + dy) / 352;
+  return `<g transform="translate(0,248) scale(1,${k}) translate(0,-248)">${_hg(id + "Gl", "#7a9a6a", "#4e6e44", "#2e4428")}<path d="M235,600 C225,380 380,250 590,248 C800,250 955,380 945,600 Z" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16" vector-effect="non-scaling-stroke"/>
+  ${[...Array(12)].map((_, i) => `<path d="M${300 + i * 52},${300 + Math.abs(i - 5.5) * 26} C${296 + i * 52},420 ${300 + i * 52},500 ${300 + i * 52},560" stroke="#2e4428" stroke-width="7" fill="none" opacity=".45"/>`).join('')}</g>
+  <g transform="translate(0,${dy})"><path d="M225,520 C420,560 760,560 955,520 L960,640 C760,680 420,680 220,640Z" fill="#5a7a4e" stroke="${TKc}" stroke-width="14"/>${[...Array(20)].map((_, i) => `<path d="M${250 + i * 36},${545 + Math.abs(i - 9.5) * 1.4} l0,${100 - Math.abs(i - 9.5) * 1.2}" stroke="#2e4428" stroke-width="7" opacity=".5"/>`).join('')}</g>
+  ${[...Array(9)].map((_, i) => { const a = i / 9 * 6.28; return `<path d="M590,232 l${Math.cos(a) * 70},${Math.sin(a) * 50 - 20}" stroke="#c03a30" stroke-width="26" stroke-linecap="round"/>`; }).join('')}<circle cx="590" cy="215" r="58" fill="#c03a30" stroke="${TKc}" stroke-width="10"/><circle cx="570" cy="195" r="16" fill="#e86a5a"/>`; }
 // gorra de plato con visera (el sargento): copa rígida, cinta oscura, insignia de latón, visera negra brillante y barboquejo de cuero
 function gorraVisera86(id) { return _hg(id + "Gv", "#b4a674", "#8a7c4c", "#4e4428") + `<path d="M170,470 C170,350 380,300 600,300 C820,300 1020,350 1010,470 C870,505 330,505 170,470Z" fill="url(#${id}Gv)" stroke="${TKc}" stroke-width="16"/>
   <path d="M250,470 C360,520 840,520 940,470 L930,560 C800,600 400,600 260,560Z" fill="#6a5c36" stroke="${TKc}" stroke-width="14"/><path d="M262,520 C400,560 800,560 930,520" stroke="#3e3420" stroke-width="12" fill="none" opacity=".6"/>
@@ -113,18 +113,18 @@ const bigoteMorsa = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.m
     <path d="${sh}" fill="url(#${id})"/><g clip-path="url(#${id}c)">${st}</g><path d="${sh}" fill="none" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${x - 120},${y - 38} C${x - 70},${y - 56} ${x - 30},${y - 54} ${x - 6},${y - 40}" stroke="#a88a6a" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>`; };
 // bigote káiser (el francotirador enemigo): grueso en el centro, puntas enceradas hacia arriba con rizo y brillo
-const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 40, x = m[0] + lookSh();
-  const half = (sd) => `M${x},${y - 18} C${x + sd * 50},${y - 40} ${x + sd * 110},${y - 30} ${x + sd * 160},${y - 54} C${x + sd * 200},${y - 74} ${x + sd * 214},${y - 120} ${x + sd * 196},${y - 150} C${x + sd * 186},${y - 166} ${x + sd * 166},${y - 162} ${x + sd * 168},${y - 146} C${x + sd * 186},${y - 140} ${x + sd * 186},${y - 112} ${x + sd * 168},${y - 92} C${x + sd * 140},${y - 62} ${x + sd * 90},${y + 10} ${x},${y + 26}Z`;
+const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 22, x = m[0] + lookSh();
+  const half = (sd) => `M${x},${y - 18} C${x + sd * 50},${y - 40} ${x + sd * 110},${y - 30} ${x + sd * 160},${y - 40} C${x + sd * 200},${y - 52} ${x + sd * 214},${y - 80} ${x + sd * 196},${y - 100} C${x + sd * 186},${y - 74} ${x + sd * 166},${y - 108} ${x + sd * 168},${y - 96} C${x + sd * 186},${y - 60} ${x + sd * 186},${y - 74} ${x + sd * 168},${y - 60} C${x + sd * 140},${y - 62} ${x + sd * 90},${y + 10} ${x},${y + 26}Z`;
   return [-1, 1].map(sd => `<path d="${half(sd)}" fill="#24180f" stroke="${TKc}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M${x + sd * 30},${y - 14} C${x + sd * 80},${y - 26} ${x + sd * 130},${y - 30} ${x + sd * 170},${y - 70}" stroke="#6a5444" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M${x + sd * 30},${y - 14} C${x + sd * 80},${y - 26} ${x + sd * 130},${y - 30} ${x + sd * 170},${y - 50}" stroke="#6a5444" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
     ${[0, 1, 2].map(k => `<path d="M${x + sd * (20 + k * 34)},${y - 4 + k * 2} q${sd * 18},${-6} ${sd * 34},${-14 - k * 4}" stroke="#4a382a" stroke-width="5" fill="none" opacity=".8"/>`).join('')}`).join('')
     + `<path d="M${x - 20},${y - 20} C${x - 8},${y - 30} ${x + 8},${y - 30} ${x + 20},${y - 20}" stroke="${TKc}" stroke-width="6" fill="none"/>`; };
 // barba de varios días (el grandullón): sombra azulada por la mandíbula y el labio, con puntitos finos
-const barbaDias86 = (f) => { const g = _g(f), m = g.m || [595, 1000], x = 590 + lookSh() * .6, id = 'bb' + (__acc86++);
-  const zone = `M215,830 C250,1010 400,1150 590,1150 C780,1150 930,1010 965,830 C900,930 800,${m[1] - 30} 700,${m[1] - 40} C660,${m[1] - 60} 520,${m[1] - 60} 480,${m[1] - 40} C380,${m[1] - 30} 280,930 215,830Z`;
-  let dots = ''; for (let i = 0; i < 260; i++) { const a = (i * 2.39996) % (Math.PI * 2), r = Math.sqrt((i % 97) / 97); const px = x + Math.cos(a) * 340 * r, py = 1000 + Math.sin(a) * 150 * r + 20; dots += `<circle cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="${4 + i % 3}" fill="#3a2c24"/>`; }
-  return `<defs><clipPath id="${id}"><path d="${zone}" transform="translate(${lookSh() * .6},0)"/></clipPath></defs>
-    <g clip-path="url(#${id})"><circle cx="590" cy="775" r="372" fill="#4a5a66" opacity=".22"/><g opacity=".55">${dots}</g></g>`; };
+const barbaDias86 = (f) => { const g = _g(f), m = g.m || [595, 1000], sx = lookSh() * .6, id = 'bb' + (__acc86++);
+  const zone = `M240,850 C280,1020 420,1135 590,1135 C760,1135 900,1020 940,850 C880,935 790,${m[1] - 34} 700,${m[1] - 44} C650,${m[1] - 62} 530,${m[1] - 62} 480,${m[1] - 44} C390,${m[1] - 34} 300,935 240,850Z`;
+  let dots = ''; for (let i = 0; i < 170; i++) { const a = (i * 2.39996) % (Math.PI * 2), r = Math.sqrt((i % 89) / 89); const px = 590 + sx + Math.cos(a) * 330 * r, py = 1010 + Math.sin(a) * 125 * r; dots += `<circle cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="${2.5 + (i % 3) * .8}" fill="#2e2620"/>`; }
+  return `<defs><clipPath id="${id}h"><circle cx="590" cy="775" r="350"/></clipPath><clipPath id="${id}"><path d="${zone}" transform="translate(${sx},0)"/></clipPath><filter id="${id}f" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <g clip-path="url(#${id}h)"><g clip-path="url(#${id})"><path d="${zone}" transform="translate(${sx},0)" fill="#3c4c58" opacity=".28" filter="url(#${id}f)"/><g opacity=".35">${dots}</g></g></g>`; };
 const gafas86 = (f) => typeof gafas83 === 'function' ? gafas83(f, '#2a2018', false) : '';
 const pecas86 = (f) => { const g = _g(f); return [[-90, 40], [-60, 62], [-110, 70], [90, 40], [60, 62], [110, 70], [-75, 90], [80, 92]].map(([dx, dy]) => `<circle cx="${(dx < 0 ? g.L[0] : g.R[0]) + dx * .4 + lookSh()}" cy="${g.L[1] + dy}" r="9" fill="#c88a5a" opacity=".7"/>`).join(''); };
 const vendaCabeza86 = (f) => `<path d="M228,700 C420,628 760,628 952,700" stroke="#efe8d8" stroke-width="64" fill="none" stroke-linecap="round"/>
@@ -151,7 +151,7 @@ Object.assign(CAST82, {
     hat: id => `<g transform="translate(0,-40)">${gorraVisera86(id)}</g>`, faceTop: (id, f) => bigoteMorsa(f) },
   // EL PECOSO (el de la almohada): pelirrojo con pecas, casco de plato, jersey de lana
   pc: { tipo: 'normal', equip: ['tirantes:#c8b488', 'cantimplora'], ropa: 'jersey86', pal: 'JERSEY', H: 1.80, medidas: { pierna: 640 }, sleeve: '#6e5a48',
-    hat: id => `<g transform="translate(0,-70) rotate(-6,590,600)">${brodie(id, PAL82.KAKI).replace(typeof helmetLogo === 'function' ? helmetLogo(id) : '@@', '')}<path d="M265,640 C330,900 460,1010 590,1020" stroke="#6a5432" stroke-width="16" fill="none"/><path d="M265,640 C330,900 460,1010 590,1020" stroke="${TKc}" stroke-width="4" fill="none" opacity=".6"/></g>`, faceTop: (id, f) => pecas86(f) },
+    hat: id => `<path d="M276,600 A348,348 0 1 0 904,600" stroke="#5a4428" stroke-width="15" fill="none"/><path d="M276,600 A348,348 0 1 0 904,600" stroke="#9a7c4c" stroke-width="5" fill="none" opacity=".7"/><g transform="translate(0,-70) rotate(-6,590,600)">${brodie(id, PAL82.KAKI)}</g>`, faceTop: (id, f) => pecas86(f) },
   // EL FLACO DE LAS GAFAS: gorra blanda con orejeras, gafas redondas, guerrera con cartucheras
   fg: { tipo: 'flaco', equip: ['hombreras', 'parche:#2a5a8a:#e8c84a', 'cartucheras:#c8b488:#b4a074', 'tirantes:#c8b488'], ropa: 'guer86', pal: 'OLIVA', H: 1.86, medidas: { pierna: 700 }, sleeve: '#a89a62',
     hat: id => `<g transform="translate(0,-40)">${gorraBlanda86(id)}</g>`, faceTop: (id, f) => gafas86(f) },

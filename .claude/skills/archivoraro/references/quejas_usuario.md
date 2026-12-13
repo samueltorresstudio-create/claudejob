@@ -189,7 +189,7 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
   - Bigotes con mechones y dos tonos (morsa) o con puntas enceradas y brillos (káiser).
   - Barba de días = sombra azulada + puntitos recortados a la zona de la mandíbula.
   - Gorra alemana con cinta y vivo rojo y escarapelas pequeñas.
-  - Casco con barboquejo y sin logos inventados.
+  - Casco con barboquejo por debajo de la barbilla y con el logo del canal (nada de otros logos inventados).
   - Ningún gorro tapa la boca.
   - Revisarlos en una galería de cabezas a tamaño grande antes de los bocetos.
 - [ ] **DISPARO CON TIEMPO** («mejora mucho la animación de disparo»).
@@ -206,3 +206,15 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
   - Montar los bocetos en un mp4 (1,5 s por plano) y pasar `comprobador.py`. En bocetos solo se aceptan los avisos de sonido, imagen quieta, cortes y subtítulos.
   - Después mirar a mano el suelo y el cielo de cada plano.
 - (13-12-2026, vídeo 85) «La barba arréglala y hazla una sola pieza con la cabeza, está mal puesta»: una barba debe ser UNA forma cuyo borde exterior sea el propio contorno de la cabeza (mismo círculo, tapando su trazo) + barbilla; nunca una pieza recortada dentro de la cabeza con su propio borde aparte.
+- [ ] **(86 v6) SUELO Y DETALLES DEL FONDO QUE NO QUEDEN FEOS** («esos detalles del fondo son feísimos»).
+  - Hojas caídas = hojitas planas con silueta de hoja y colores apagados, nunca cajitas de color fuerte (parecen piezas de Lego).
+  - El color del terreno nunca con una sola onda grande de borde duro (parece camuflaje). Usar ruido en varias escalas, bordes difuminados y tonos parecidos (hierba seca y barro seco); el barro más oscuro solo en los cráteres.
+  - Cascos tirados = cúpula + ala. Una media esfera aplastada con tinta se ve como un agujero negro o un neumático.
+- [ ] **(86 v6) ACCESORIOS BIEN PUESTOS** («la barba está mal, el gorro y algunos accesorios están mal puestos»).
+  - La barba se recorta SIEMPRE también al círculo de la cabeza (590,775,r 350), no solo a su zona: si no, se sale del contorno. Sombra difuminada y puntitos finos (con muchos puntos gordos parece lija).
+  - Gorro que tapa los ojos: se ESTIRA la copa hacia abajo, no se baja entero (si no, asoma la cabeza por encima).
+  - Barboquejo: un arco por DEBAJO de la barbilla, de lado a lado; nunca una línea que cruza la cara hasta la boca.
+  - Bigote káiser a la altura de la boca y con puntas cortas; demasiado alto parece una sonrisa.
+- [ ] **(86 v6) LOGO DEL CANAL SIEMPRE** («que no se te olvide poner la bandera o algo que esté el logo del canal»).
+  - Bandera negra con la carpeta y el ojo, «ARCHIVO RARO» (`logoCanvas` en scene82/85/86), colocada donde se vea en los planos principales: se calcula con la dirección de las cámaras, no se deja en un rincón.
+  - Logo en los cascos de los nuestros (`helmetLogo`). No quitarlo salvo en cascos con funda de tela.
