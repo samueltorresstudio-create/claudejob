@@ -1,14 +1,14 @@
-VÍDEO 85 · «EL BAILARÍN» (la mina antitanque que no explota con el peso de una persona) · GUION v1 (≈188 palabras) · 13-12-2026
-Reparto: tq = el bailarín (flaco, boina, pecas, tirita) · sg = sargento (gritón) · s1 gordito, s2 bajito con gafas · of = comandante enemigo del tanque (gorra de plato, monóculo) · al = soldados enemigos
+VÍDEO 85 · «EL BAILARÍN» (la mina antitanque que no explota con el peso de una persona) · GUION v2 (reparto nuevo del desierto) (≈188 palabras) · 13-12-2026
+Reparto (desierto, 1942): bl = el bailarín (altísimo, salacot, pañuelo rojo) · sx = sargento (ancho, quepis, bigote de manillar) · sk = el sij (turbante, barba) · gd = el gordito (pañuelo y gafas de moto) · ce = comandante enemigo (gorra con gafas, puro, cicatriz) · ea/eb = soldados enemigos · fondo: co cocinero, rd radio, ca/cb cavando, cn centinela
 Cortes previstos: 1) a la comparación de la báscula del baño (decorado aparte) · 2) vuelta al campo de minas para el BUM.
 
 [b1] Este soldado se pone a saltar encima de una mina… con los dos pies.
-[b1] [angry] Su sargento se tira al suelo: «¡Bájate de ahí, que nos vas a volar a todos!»
+[b1] [angry] Su sargento le grita desde la alambrada: «¡Bájate de ahí, que nos vas a volar a todos!»
 Pero él ni le mira. Salta en otra. Y en otra.
-[b2] Desde ese día, toda la compañía le llama «el bailarín».
+[b2] (el sij le señala y el gordito se parte de risa) Desde ese día, toda la compañía le llama «el bailarín».
 «Oye, bailarín, ¿me concedes este baile?»
 Y se pone más raro: cada mañana sale a bailar sobre las minas… delante del enemigo.
-[b4] Al otro lado, el comandante de los tanques le ve por los prismáticos… y casi se cae de la escotilla de la risa.
+[b4] Al otro lado, el comandante de los tanques le ve por los prismáticos… y casi se cae de la escotilla de la risa (sus soldados, uno subido al tanque, se ríen con él).
 «¿Esas son sus minas? ¡Si salta encima y no le pasa nada!»
 [b5] Así que manda a sus soldados por delante. Pisan una. Nada. Pisan otra. Nada.
 [b6] Y el comandante avanza con su tanque por el mismo camino.

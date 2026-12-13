@@ -48,7 +48,7 @@ shot("b2_mote",EP([(-5.9,MINA,2.7,H['bl'],True),(-10.6,0,3.9,H['sk']),(-11.0,0,2
   dict(who="sk",foot=[-10.6,3.9],face="k_contento",pose=SENALA,lean=-5,head=[0,-10,-8],look=[14,0]),dict(who="gd",foot=[-11.0,2.7],face="k_contento",pose=RISA,lean=10,head=[0,24,8],look=[-12,0])]+FONDO)
 # b4 COMANDANTE: en la escotilla, tras su duna, mirando con prismáticos (y el puro); dos de sus soldados al lado
 hx,hy,hz=HATCH(56)
-shot("b4_comandante",dict(p=[48.6,3.9,9.0],l=[56.0,4.1,0.0],fov=33,hand=0),[
+shot("b4_comandante",dict(p=[48.6,3.9,9.0],l=[56.8,4.4,0.6],fov=38,hand=0),[
   dict(who="ce",foot="hatch",up=1.0,face="k_contento",pose=RISAESC,lean=-10,head=[0,-20,-12]),dict(who="ea",foot=[58.0,0.9],dy=1.42,face="k_contento",pose=RISA,lean=8,head=[0,16,8],look=[-16,-6],flip=True),dict(who="eb",foot=[53.6,3.5],face="k_contento",pose=RISA,lean=-7,head=[0,-14,-10],look=[-16,-10],flip=True)],sc={"x0":56,"v":0,"dir":-1})
 # b5 PISAN: el soldado enemigo pisa una mina… y nada; el otro detrás; el tanque esperando
 shot("b5_pisan",EP([(6.5,MINA,1.25,H['ea']),(8.0,0,0.2,H['eb'])],yaw=18,elev=7),[

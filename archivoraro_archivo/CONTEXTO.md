@@ -448,3 +448,10 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Botas: opción `boots:true` en pjT (`proyectos/80_canon_curvo/video/pjt.js`), botas altas negras; comp85 las pone a todos.
 - Minas de la historia (hacer_scene85.py): 0 (-7,4, 3,4) la del bailarín (b1, y b8 la del sargento), 1 (-5,9, 2,7) (b2 y b8 el bailarín), 4 (1,5, 1,25) la que revienta el tanque.
 - Bocetos v8 desierto (12 planos): `boc/hoja_bocetos_v8_desierto.jpg` y `boc/v8_desierto/`. ESPERANDO el «sí» del usuario. Pendiente: comparación de la báscula del baño (corte 1); el tanque sigue siendo el modelo del 83 pintado de arena.
+
+### 13-12-2026 (noche) · 85 bocetos v9: altura, movimiento y ROPA con estilo
+- El usuario: personajes demasiado bajitos → todos ≈1,74–1,94 m con piernas largas (eb ya no es `bajito`).
+- «Analiza y copia cómo se mueven los personajes del vídeo del pincho» → reglas en `quejas_usuario.md` y plan por plano en `proyectos/85_mina_bailarin/movimiento85.md`. En los bocetos: cuerpos inclinados, cabezas ladeadas, miradas al que habla, el comandante riéndose agarrado a la escotilla, un soldado SUBIDO al tanque señalándole. Arreglado `comp85.html`: la pose pisaba `lean`/`head`.
+- «La ropa tiene mucho estilo en ese vídeo, se nota que tiene realismo dentro del mundo» → `chars85_2d.js`: `_vol` (volumen con luz arriba-izquierda, borde y bajo oscuros, trama de tela, sombra bajo el cuello), `_pliegues`, costuras punteadas, `_equipo` (CAST.equip: hombreras, parche de unidad, correaje cruzado, tirantes de lona, cartucheras, cantimplora, funda de pistola, medalla); gorros con degradado y brillo (`_hg`); quitado el logotipo del 82 del casco del centinela. `comp85.html` pasa `window.__EQUIP`.
+- Guion v2 con los nombres del reparto nuevo (`textos/guion_85_mina_bailarin.txt`).
+- Entregado: `boc/hoja_bocetos_v9_ropa_mov.jpg` (+ `boc/v9/*.jpg`, `boc/reparto_ropa_v9.png`). **Esperando OK del usuario** → luego escena de la báscula (corte 1) y clip de prueba 8–10 s con subtítulos (preguntar PC o nube).
