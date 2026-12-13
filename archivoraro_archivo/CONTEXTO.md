@@ -659,3 +659,18 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - clip de prueba.
 - (13-12-2026, el usuario, REGLA PARA SIEMPRE) «Quiero que seas estricto y sincero siempre, sin darme siempre la razón; sé realista y justo». Cuando proponga un cambio: decir si tiene razón, si la tiene a medias o si no, con el porqué, y proponer la alternativa mejor.
 - (86) Pregunta del usuario sobre el guion v1c: «¿habría que presentar al francotirador antes?». Respuesta: razón a medias. La amenaza ya está en el gancho y en la patada del sargento, pero es vaga («un enemigo»). El fallo de verdad es que hay DOS «francotiradores» (el nuestro en el gancho y el enemigo en la frase 7), y eso confunde. Propuesta: gancho «Este soldado ata su fusil a un poste… y se echa a dormir, con un francotirador enemigo cazándolos.» y frase 7 «…ese francotirador está tranquilo detrás de una plancha de acero». No adelantar el bloque entero del enemigo: rompe la fórmula (gancho = el absurdo del protagonista) y costaría un corte. Esperando su respuesta.
+
+### Vídeo 86 · guion v1d y bocetos v7 (13-12-2026, noche)
+- Guion v1d en `textos/guion_86_dormilon.txt` (196 palabras, ≈66 s, «Verás:» al 66 %). El usuario aceptó los cambios y pidió quitar «en la bota»:
+  - solo un francotirador (el nuestro es «soldado»), presentado en el gancho;
+  - «Mira y dispara por un agujerito»;
+  - «si no está, se ve una lucecita»;
+  - «Los demás ya le llaman».
+  - Falta su «sí» final al guion completo.
+- Bocetos v7: `boc/hoja86_v7.jpg`, con 39 planos en `boc/bocetos86_v7/`.
+  - Plano NUEVO 01ab_francotirador: la cámara sigue la línea del fusil hasta la colina y el cañón del enemigo asoma por el agujerito y dispara.
+  - 08b: el cañón por el agujero mientras nuestras balas rebotan.
+  - Objeto `ojo_canon` en el GLB, que solo se ve con show.
+  - Se probó un 08d con el enemigo apuntando, pero con los personajes 2D de frente no se entendía y se quitó. Lección en las quejas.
+- Comprobador: solo lo esperable en bocetos.
+- Siguiente paso: que el usuario vea la v7 y apruebe el guion; luego el clip de prueba.

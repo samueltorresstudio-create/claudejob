@@ -91,9 +91,9 @@ shot("00e_fondo_y_enemigo", EP([(x, 2.3, 4.2, H[w]) for w, x in rep2], yaw=0, el
 shot("01a_gancho_nudo", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE, m=1.7),
      [dict(who="dm", foot=[1.55, -0.55], face="k_esfuerzo", pose=NUDO, lean=-6, head=[0, -10, 4], look=[8, -12])] + FONDO_E[:1],
      fx=[dict(t="polvo", p=[2.0, 2.95, -0.78], r=26, col="230,215,180")])
-# 01a2 (v1d: «con un francotirador enemigo cazándolos» → SE VE): la cámara sigue la línea del fusil hasta la colina, sin corte:
+# 01ab (v1d: «con un francotirador enemigo cazándolos» → SE VE): la cámara sigue la línea del fusil hasta la colina, sin corte:
 # el cañón del enemigo asoma por el agujerito de la plancha y dispara (fogonazo y humo)
-shot("01a2_francotirador", dict(p=[0.45, 3.2, -2.6], l=[AG[0], AG[1] - .1, AG[2]], fov=4.2, show=["ojo_canon"], hide=HIDE_RIFLE),
+shot("01ab_francotirador", dict(p=[0.45, 3.2, -2.6], l=[AG[0], AG[1] - .1, AG[2]], fov=4.2, show=["ojo_canon"], hide=HIDE_RIFLE),
      fx=[dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=70), dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.9, r=30, n=6, sp=.6, rise=.4)])
 # … una bala enemiga rebota en el saco junto a su cabeza: él ni se inmuta; los de atrás se agachan tapándose
 shot("01b_gancho_bala", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE, m=1.7),
