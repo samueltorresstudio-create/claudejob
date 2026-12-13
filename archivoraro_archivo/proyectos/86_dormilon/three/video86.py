@@ -209,7 +209,7 @@ T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_
 T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 # frase 6: burla
 T_BURLA = T_TROP + .8
-T_SG_PRIS0 = T_BURLA + .6
+T_SG_PRIS0 = T_BURLA + .1
 # frase 7: prismáticos → zoom → la cámara se acerca a la plancha (zoom inverso: el encuadre se mantiene)
 T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + 1.4
 T_VUELO1 = tw(6, "plancha") + .1
@@ -264,6 +264,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_GOLPE + .6, [-4.8, 4.15, -0.45], [1.0, 2.1, 1.1], 36),
     (T0[2] + .2, [-4.6, 4.0, -0.3], [1.0, 2.05, 1.25], 35),
     (fin(2) + .2, CLOSE[0], CLOSE[1], CLOSE[2]),                                   # acercamiento lento a su cara (el dedo)
+    (T_LEV + 1.0, [-1.7, 3.3, 1.2], [1.0, 2.05, 0.7], 42),                         # le sigue mientras anda (siempre en cuadro)
     (T_FUSIL + .15, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),                            # le acompaña al fusil
     (T_SCOPE_IN, CAM_BEH[0], [1.43, 2.33, -0.62], 47),
     (T_ZIN, SC_W[0], SC_W[1], SC_W[2]),                                            # gira hacia la colina
@@ -410,13 +411,13 @@ def k_sg():
             (tw(1, "siesta") + .1, dict(who="sg", foot=[1.3, 0.15], face="k_rabia", pose=GRITA, lean=10, head=[0, 16, 6], look=[14, 12], bl=.3)),
             # frase 3: se queda de piedra
             (T_DEDO + .1, dict(who="sg", foot=[1.3, 0.15], face="k_sorpresa", pose=QUIETO, lean=-12, head=[0, -18, -10], look=[12, 12], bl=.25)),
-            (fin(2) - .6, dict(who="sg", foot=[1.3, 0.15], face="k_sorpresa", pose=QUIETO, lean=-6, head=[0, -8, -6], look=[-14, 2], bl=.4)),
+            (fin(2) - .9, dict(who="sg", foot=[1.3, 0.15], face="k_sorpresa", pose=QUIETO, lean=-6, head=[0, -8, -6], look=[-14, 2], bl=.4)),
             # frase 4: se va al fondo negando con la cabeza
-            (T_LEV - .7, dict(who="sg", face="k_rabia", lean=4, look=[-10, 4], sgn=-1, ruta=[[1.3, 0.15], [3.0, 1.2], [5.2, 1.6]], t1=T_LEV + 1.6)),
-            (T_LEV + 1.6, dict(who="sg", foot=[5.2, 1.6], face="k_chulo", pose=QUIETO, lean=0, look=[-14, 4], bl=.3)),
+            (fin(2) - .4, dict(who="sg", face="k_rabia", lean=4, look=[-10, 4], sgn=-1, ruta=[[1.3, 0.15], [3.0, 1.2], [5.2, 1.6]], t1=T_LEV + 1.0)),
+            (T_LEV + 1.0, dict(who="sg", foot=[5.2, 1.6], face="k_chulo", pose=QUIETO, lean=0, look=[-14, 4], bl=.3)),
             # frase 6-7: sube al escalón con los prismáticos
-            (T_SG_PRIS0, dict(who="sg", face="k_chulo", lean=2, look=[-8, -6], sgn=-1, ruta=[[5.2, 1.6], [3.4, 1.1], [1.6, -0.1], [0.3, -0.6]], t1=T_PRIS)),
-            (T_PRIS, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14], bl=.4)),
+            (T_SG_PRIS0, dict(who="sg", face="k_chulo", lean=2, look=[-8, -6], sgn=-1, ruta=[[5.2, 1.6], [3.4, 1.1], [1.6, -0.1], [0.3, -0.6]], t1=T_PRIS - .7)),
+            (T_PRIS - .3, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=PRIS, lean=-4, look=[0, -14], bl=.4)),
             (C1 - 1.5, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=QUIETO, lean=0, look=[0, -14], bl=.4)),
             # frase 12-13: vigila por la mira junto al fusil
             (C2, dict(who="sg", foot=SG_RIFLE, face="k_sorpresa", pose=AJUSTA, lean=6, head=[0, -8, 6], look=[12, -10], zBias=.6, fija=1)),
