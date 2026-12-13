@@ -115,7 +115,8 @@ export function buildDesert(C){
     rod([-l/2-.15,h+.2,0],[-l/2-1.4,0,0],.008,M.cuerda,g,3);rod([l/2+.15,h+.2,0],[l/2+1.4,0,0],.008,M.cuerda,g,3);return g;}
   CAMP.tents.forEach(([x,z,ry],i)=>tent(x,z,ry,3.2,i==2?3.4:4.4,i==2?1.7:2.05));
   // ---------- camión con lona y bidones ----------
-  function truck(x,z,ry,mat,burnt){const g=grp(x,z,ry);const P=burnt?M.quemado:mat;
+  function truck(x,z,ry,mat,burnt){(window.__TRUCKS=window.__TRUCKS||[]).push({x,z,ry,burnt:!!burnt,ene:mat===M.enemigo,mat});return new THREE.Group();   // v6: el modelo es camion85.glb (scene85); lo de abajo era el de cajas («parecen juguetes»)
+    const g=grp(x,z,ry);const P=burnt?M.quemado:mat;
     add(new THREE.BoxGeometry(5.8,.25,1.9),M.oscuro,0,.75,0,0,true,g);
     add(new THREE.BoxGeometry(1.6,1.25,2.0),P,1.9,1.55,0,0,true,g);add(new THREE.BoxGeometry(1.2,.85,1.7),P,3.1,1.25,0,0,true,g);
     add(new THREE.BoxGeometry(.05,.5,1.7),burnt?M.oscuro:M.cristal,2.72,1.82,0,0,false,g);add(new THREE.BoxGeometry(.6,.45,.04),burnt?M.oscuro:M.cristal,1.95,1.85,1.01,0,false,g);

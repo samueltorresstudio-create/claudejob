@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import {hgt85,buildDesert,CAMP} from './desierto85.js';import GCRAB from './glb85_tanque.js';import INFO0 from './tanque85_info.js';import {buildCalle} from './calle83.js';
+import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import {hgt85,buildDesert,CAMP} from './desierto85.js';import GCRAB from './glb85_tanque.js';import INFO0 from './tanque85_info.js';import GCAMION from './glb85_camion.js';import {buildCalle} from './calle83.js';
 const B64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);
@@ -318,7 +318,10 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);addMarks(g.scene);
  CALLE=buildCalle(scene,{tex,STD,hgt});window.CALLE={Y0:CALLE.Y0,X0:CALLE.X0,Z0:CALLE.Z0};const H0=window.HGT;window.HGT=(x,z)=>{if(CALLE.G.visible){const [lx,lz]=CALLE.loc(x,z);if(Math.abs(lx)<35&&Math.abs(lz)<5.6)return CALLE.Y0+(Math.abs(lz)>3.05?.16:0);}return H0?H0(x,z):hgt(x,z);};
  {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.98,.74,3.88),soilM);nb.position.set(51.0,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);const sl=new THREE.Mesh(new THREE.BoxGeometry(.04,.16,1.6),STD({color:0x14100c}));sl.position.set(50.0,hgt(50,0)+.6,0);scene.add(sl);} // nido: tierra con una tronera estrecha (antes un bloque negro) // parte de atrás del nido: tierra, no un bloque negro
- if(++ready===2)window.DONE=true;});});
+ L.parse(B64(GCAMION),'',gt=>{prep(gt.scene,true);const isL=o=>/^lona/.test(o.name)||(o.parent&&/^lona/.test(o.parent.name));
+  for(const q of (window.__TRUCKS||[])){const c=gt.scene.clone(true);c.traverse(o=>{if(!o.isMesh)return;if(q.burnt){if(isL(o))o.visible=false;else o.material=MAT.quemado;}else if(!q.ene&&(o.material===MAT.oliva||o.material===MAT.oliva2))o.material=(q.mat.__sucio||(q.mat.__sucio=Object.assign(q.mat.clone(),{color:new THREE.Color(o.material===MAT.oliva2?0x8e8c6c:0x9a9674),roughness:.8})));});
+   const G=new THREE.Group();G.add(c);G.position.set(q.x,hgt(q.x,q.z)-(q.burnt?.12:0),q.z);G.rotation.set(q.burnt?-.06:0,q.ry,q.burnt?.08:0);scene.add(G);}
+ if(++ready===2)window.DONE=true;});});});
 const CHARS={};window.CHARS=CHARS;let MB=null,HATCH=null;window.MINES85=MINES;
 // tapa de la cúpula del jefe abierta (gira hacia atrás) para que asome el comandante
 let TUR=null,GUN=null,GUN0=null;

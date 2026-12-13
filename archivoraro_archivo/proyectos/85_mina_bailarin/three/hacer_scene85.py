@@ -120,4 +120,10 @@ R("function addHatch(root){","function xTanks(t,s){const L=window.__XT;if(!s.xt)
   "  if(burn){const top=new THREE.Vector3(-.4,2.6,0);g.updateMatrixWorld(true);g.localToWorld(top);for(let k=0;k<18;k++){const a=((t*.45+k/18+j*.37)%1);P(TX.puff,top.x+a*1.6+Math.sin(k*3+a*5)*.3,top.y+a*5.5,top.z+a*.8,.5+a*2.4,k%3?'#2a2622':'#45403a',(1-a)*.7,false,k+j);}\n"
   "   for(let k=0;k<4;k++){const f=hash(k*7+j+Math.floor(t*12));P(TX.fire,top.x+(f-.5)*.6,top.y-.3+f*.4,top.z+(hash(k+j*3)-.5)*.6,.5+f*.5,'#ffffff',.7,true,f*6);}}});}\n"
   "function addHatch(root){")
+# M · CAMIONES DE VERDAD (85 v6, el usuario: «los camiones de fondo parecen juguetes»): camion85.glb en los sitios que apunta desierto85.js (window.__TRUCKS)
+R("import INFO0 from './tanque85_info.js';","import INFO0 from './tanque85_info.js';import GCAMION from './glb85_camion.js';")
+R(" if(++ready===2)window.DONE=true;});});"," L.parse(B64(GCAMION),'',gt=>{prep(gt.scene,true);const isL=o=>/^lona/.test(o.name)||(o.parent&&/^lona/.test(o.parent.name));\n"
+  "  for(const q of (window.__TRUCKS||[])){const c=gt.scene.clone(true);c.traverse(o=>{if(!o.isMesh)return;if(q.burnt){if(isL(o))o.visible=false;else o.material=MAT.quemado;}else if(!q.ene&&(o.material===MAT.oliva||o.material===MAT.oliva2))o.material=(q.mat.__sucio||(q.mat.__sucio=Object.assign(q.mat.clone(),{color:new THREE.Color(o.material===MAT.oliva2?0x8e8c6c:0x9a9674),roughness:.8})));});\n"
+  "   const G=new THREE.Group();G.add(c);G.position.set(q.x,hgt(q.x,q.z)-(q.burnt?.12:0),q.z);G.rotation.set(q.burnt?-.06:0,q.ry,q.burnt?.08:0);scene.add(G);}\n"
+  " if(++ready===2)window.DONE=true;});});});")
 open(sys.argv[2],'w').write(src);print('ok',n,'cambios')
