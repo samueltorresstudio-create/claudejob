@@ -69,7 +69,7 @@ ROPA.pijama86 = (P, y0, y1) => { const c = PAL82.PIJAMA, by = y0 + P.h * .62;
   <rect x="${595 + P.wm * .3}" y="${y0 + P.h * .22}" width="110" height="100" rx="8" fill="${c[1]}" stroke="${TKc}" stroke-width="6"/>` + _vol(P, y0, y1, c); };
 // ---------- GORROS ----------
 // gorro de lana con elásticos y borla (el dormilón); tapa=true: bajado hasta tapar los ojos (duerme)
-function gorroLana86(id, tapa) { const dy = tapa ? 300 : 0;
+function gorroLana86(id, tapa) { const dy = tapa ? 230 : 0;
   return `<g transform="translate(0,${dy})">${_hg(id + "Gl", "#7a9a6a", "#4e6e44", "#2e4428")}<path d="M235,600 C225,380 380,250 590,248 C800,250 955,380 945,600 Z" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16"/>
   ${[...Array(12)].map((_, i) => `<path d="M${300 + i * 52},${300 + Math.abs(i - 5.5) * 26} C${296 + i * 52},420 ${300 + i * 52},500 ${300 + i * 52},560" stroke="#2e4428" stroke-width="7" fill="none" opacity=".45"/>`).join('')}
   <path d="M225,520 C420,560 760,560 955,520 L960,640 C760,680 420,680 220,640Z" fill="#5a7a4e" stroke="${TKc}" stroke-width="14"/>${[...Array(20)].map((_, i) => `<path d="M${250 + i * 36},${545 + Math.abs(i - 9.5) * 1.4} l0,${100 - Math.abs(i - 9.5) * 1.2}" stroke="#2e4428" stroke-width="7" opacity=".5"/>`).join('')}
@@ -93,28 +93,44 @@ function brodieSaco86(id) { const lg = typeof helmetLogo === 'function' ? helmet
   ${[...Array(5)].map((_, i) => `<path d="M${300 + i * 12},${520 - i * 46} C450,${480 - i * 50} 730,${480 - i * 50} ${880 - i * 12},${520 - i * 46}" stroke="#5e4c2a" stroke-width="6" fill="none" stroke-dasharray="16 10"/>`).join('')}</g>
   <path d="M880,560 C930,600 960,660 940,700" stroke="#a08856" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M880,560 C930,600 960,660 940,700" stroke="${TKc}" stroke-width="5" fill="none"/>`; }
 // gorro de cuartel redondo sin visera con cinta roja y escarapela (el francotirador enemigo)
-function feldmutze86(id) { return _hg(id + "Fm", "#9aa094", "#6c7266", "#3e423a") + `<path d="M220,560 C200,420 360,330 600,328 C840,330 1000,420 980,560 C820,590 380,590 220,560Z" fill="url(#${id}Fm)" stroke="${TKc}" stroke-width="16"/>
-  <path d="M215,470 C420,500 780,500 985,470 L990,560 C780,600 420,600 210,560Z" fill="#c8302a" stroke="${TKc}" stroke-width="12"/><path d="M220,488 C420,516 780,516 980,488" stroke="#e8605a" stroke-width="6" fill="none" opacity=".6"/>
-  <circle cx="600" cy="520" r="30" fill="#f4f0e4" stroke="${TKc}" stroke-width="7"/><circle cx="600" cy="520" r="18" fill="#c8302a"/><circle cx="600" cy="520" r="8" fill="#1a1a1a"/>
-  <circle cx="600" cy="420" r="24" fill="#1a1a1a" stroke="${TKc}" stroke-width="5"/><circle cx="600" cy="420" r="13" fill="#f4f0e4"/><circle cx="600" cy="420" r="6" fill="#c8302a"/>`; }
+function feldmutze86(id) { return _hg(id + "Fm", "#9aa094", "#6c7266", "#3e423a") + `<path d="M210,560 C190,410 360,320 600,318 C840,320 1010,410 990,560 C820,592 380,592 210,560Z" fill="url(#${id}Fm)" stroke="${TKc}" stroke-width="16"/>
+  <path d="M232,420 C400,370 800,370 968,420" stroke="#c8302a" stroke-width="9" fill="none"/><path d="M300,350 C420,330 520,326 600,326" stroke="#c8ccc0" stroke-width="14" fill="none" opacity=".45" stroke-linecap="round"/>
+  <path d="M212,500 C420,528 780,528 988,500 L990,556 C780,590 420,590 210,556Z" fill="#a8281f" stroke="${TKc}" stroke-width="11"/><path d="M216,512 C420,538 780,538 984,512" stroke="#e05a50" stroke-width="5" fill="none" opacity=".7"/>
+  <circle cx="600" cy="532" r="21" fill="#f4f0e4" stroke="${TKc}" stroke-width="6"/><circle cx="600" cy="532" r="13" fill="#a8281f"/><circle cx="600" cy="532" r="5" fill="#1a1a1a"/>
+  <circle cx="600" cy="452" r="17" fill="#1a1a1a" stroke="${TKc}" stroke-width="5"/><circle cx="600" cy="452" r="10" fill="#f4f0e4"/><circle cx="600" cy="452" r="4" fill="#a8281f"/>`; }
 // gorro de dormir con borla (en casa)
 function gorroDormir86(id) { return `<path d="M230,600 C220,380 400,240 600,250 C760,260 900,330 1000,420 C1060,480 1090,560 1050,640 C1000,600 960,560 930,540 C940,560 950,590 945,610 C780,580 400,580 230,600Z" fill="#5a7ab0" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
   ${[0, 1, 2].map(i => `<path d="M${380 + i * 170},${280 + i * 20} C${420 + i * 170},400 ${410 + i * 170},500 ${400 + i * 170},590" stroke="#f4f0e4" stroke-width="36" fill="none" opacity=".85"/>`).join('')}
   <path d="M225,540 C420,580 760,580 950,545 L955,640 C760,680 420,680 220,640Z" fill="#f4f0e4" stroke="${TKc}" stroke-width="14"/><circle cx="1050" cy="650" r="60" fill="#f4f0e4" stroke="${TKc}" stroke-width="10"/>`; }
 // ---------- DETALLES DE CARA ----------
-// bigote de morsa (sargento): espeso y caído, tapa casi la boca por arriba
-const bigoteMorsa = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 40, x = m[0] + lookSh();
-  return `<path d="M${x},${y - 34} C${x - 80},${y - 60} ${x - 170},${y - 40} ${x - 200},${y + 20} C${x - 210},${y + 60} ${x - 190},${y + 90} ${x - 160},${y + 96} C${x - 150},${y + 50} ${x - 100},${y + 30} ${x},${y + 20}
-    C${x + 100},${y + 30} ${x + 150},${y + 50} ${x + 160},${y + 96} C${x + 190},${y + 90} ${x + 210},${y + 60} ${x + 200},${y + 20} C${x + 170},${y - 40} ${x + 80},${y - 60} ${x},${y - 34}Z" fill="#4a3424" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
-    ${[-1, 1].map(sd => [0, 1, 2].map(k => `<path d="M${x + sd * (40 + k * 45)},${y - 20 + k * 6} q${sd * 14},40 ${sd * 6},${70 - k * 6}" stroke="#7a5a40" stroke-width="7" fill="none" opacity=".7"/>`).join('')).join('')}`; };
-// bigote de puntas hacia arriba (el francotirador enemigo, se lo retuerce)
-const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 44, x = m[0] + lookSh();
-  return `<path d="M${x},${y} C${x - 60},${y - 30} ${x - 140},${y - 20} ${x - 200},${y - 60} C${x - 230},${y - 90} ${x - 240},${y - 140} ${x - 220},${y - 170} C${x - 214},${y - 120} ${x - 190},${y - 70} ${x - 150},${y - 40} C${x - 100},${y - 10} ${x - 40},${y + 30} ${x},${y + 24}
-    C${x + 40},${y + 30} ${x + 100},${y - 10} ${x + 150},${y - 40} C${x + 190},${y - 70} ${x + 214},${y - 120} ${x + 220},${y - 170} C${x + 240},${y - 140} ${x + 230},${y - 90} ${x + 200},${y - 60} C${x + 140},${y - 20} ${x + 60},${y - 30} ${x},${y}Z" fill="#2a2018" stroke="${TKc}" stroke-width="9" stroke-linejoin="round"/>`; };
+// v4 · accesorios mejorados (el usuario: «mejorar y poner bien gorros, cascos, bigotes, barbas…»)
+let __acc86 = 0;
+// bigote de morsa (sargento): espeso, caído sobre la boca, con mechones en dos tonos y canas
+const bigoteMorsa = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 38, x = m[0] + lookSh(), id = 'bm' + (__acc86++);
+  const sh = `M${x},${y - 40} C${x - 60},${y - 70} ${x - 150},${y - 62} ${x - 196},${y - 10} C${x - 226},${y + 26} ${x - 222},${y + 84} ${x - 196},${y + 118} C${x - 176},${y + 90} ${x - 150},${y + 62} ${x - 110},${y + 50} C${x - 70},${y + 40} ${x - 30},${y + 36} ${x},${y + 42} C${x + 30},${y + 36} ${x + 70},${y + 40} ${x + 110},${y + 50} C${x + 150},${y + 62} ${x + 176},${y + 90} ${x + 196},${y + 118} C${x + 222},${y + 84} ${x + 226},${y + 26} ${x + 196},${y - 10} C${x + 150},${y - 62} ${x + 60},${y - 70} ${x},${y - 40}Z`;
+  let st = ''; for (let k = 0; k < 26; k++) { const sd = k % 2 ? 1 : -1, t = (k >> 1) / 12, x0 = x + sd * (8 + t * 175), y0 = y - 46 + Math.abs(t - .45) * 40; st += `<path d="M${x0},${y0} q${sd * (10 + t * 30)},${50 + t * 20} ${sd * (4 + t * 26)},${88 + t * 40 - Math.abs(t - .5) * 30}" stroke="${k % 5 == 0 ? '#9a8a7a' : k % 3 ? '#6a4a32' : '#2e2016'}" stroke-width="${k % 3 ? 8 : 6}" fill="none" stroke-linecap="round"/>`; }
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4230"/><stop offset="1" stop-color="#3a2618"/></linearGradient><clipPath id="${id}c"><path d="${sh}"/></clipPath></defs>
+    <path d="${sh}" fill="url(#${id})"/><g clip-path="url(#${id}c)">${st}</g><path d="${sh}" fill="none" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M${x - 120},${y - 38} C${x - 70},${y - 56} ${x - 30},${y - 54} ${x - 6},${y - 40}" stroke="#a88a6a" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>`; };
+// bigote káiser (el francotirador enemigo): grueso en el centro, puntas enceradas hacia arriba con rizo y brillo
+const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 40, x = m[0] + lookSh();
+  const half = (sd) => `M${x},${y - 18} C${x + sd * 50},${y - 40} ${x + sd * 110},${y - 30} ${x + sd * 160},${y - 54} C${x + sd * 200},${y - 74} ${x + sd * 214},${y - 120} ${x + sd * 196},${y - 150} C${x + sd * 186},${y - 166} ${x + sd * 166},${y - 162} ${x + sd * 168},${y - 146} C${x + sd * 186},${y - 140} ${x + sd * 186},${y - 112} ${x + sd * 168},${y - 92} C${x + sd * 140},${y - 62} ${x + sd * 90},${y + 10} ${x},${y + 26}Z`;
+  return [-1, 1].map(sd => `<path d="${half(sd)}" fill="#24180f" stroke="${TKc}" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M${x + sd * 30},${y - 14} C${x + sd * 80},${y - 26} ${x + sd * 130},${y - 30} ${x + sd * 170},${y - 70}" stroke="#6a5444" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+    ${[0, 1, 2].map(k => `<path d="M${x + sd * (20 + k * 34)},${y - 4 + k * 2} q${sd * 18},${-6} ${sd * 34},${-14 - k * 4}" stroke="#4a382a" stroke-width="5" fill="none" opacity=".8"/>`).join('')}`).join('')
+    + `<path d="M${x - 20},${y - 20} C${x - 8},${y - 30} ${x + 8},${y - 30} ${x + 20},${y - 20}" stroke="${TKc}" stroke-width="6" fill="none"/>`; };
+// barba de varios días (el grandullón): sombra azulada por la mandíbula y el labio, con puntitos finos
+const barbaDias86 = (f) => { const g = _g(f), m = g.m || [595, 1000], x = 590 + lookSh() * .6, id = 'bb' + (__acc86++);
+  const zone = `M215,830 C250,1010 400,1150 590,1150 C780,1150 930,1010 965,830 C900,930 800,${m[1] - 30} 700,${m[1] - 40} C660,${m[1] - 60} 520,${m[1] - 60} 480,${m[1] - 40} C380,${m[1] - 30} 280,930 215,830Z`;
+  let dots = ''; for (let i = 0; i < 260; i++) { const a = (i * 2.39996) % (Math.PI * 2), r = Math.sqrt((i % 97) / 97); const px = x + Math.cos(a) * 340 * r, py = 1000 + Math.sin(a) * 150 * r + 20; dots += `<circle cx="${px.toFixed(0)}" cy="${py.toFixed(0)}" r="${4 + i % 3}" fill="#3a2c24"/>`; }
+  return `<defs><clipPath id="${id}"><path d="${zone}" transform="translate(${lookSh() * .6},0)"/></clipPath></defs>
+    <g clip-path="url(#${id})"><circle cx="590" cy="775" r="372" fill="#4a5a66" opacity=".22"/><g opacity=".55">${dots}</g></g>`; };
 const gafas86 = (f) => typeof gafas83 === 'function' ? gafas83(f, '#2a2018', false) : '';
 const pecas86 = (f) => { const g = _g(f); return [[-90, 40], [-60, 62], [-110, 70], [90, 40], [60, 62], [110, 70], [-75, 90], [80, 92]].map(([dx, dy]) => `<circle cx="${(dx < 0 ? g.L[0] : g.R[0]) + dx * .4 + lookSh()}" cy="${g.L[1] + dy}" r="9" fill="#c88a5a" opacity=".7"/>`).join(''); };
-const barbaDias86 = (f) => { const g = _g(f), m = g.m || [595, 1000]; let s = ''; for (let i = 0; i < 70; i++) { const a = Math.PI * (.12 + .76 * (i / 69)), r = 300 + (i * 37 % 50); s += `<circle cx="${590 + Math.cos(a) * r * 1.02 + lookSh() * .5}" cy="${775 + Math.sin(a) * r * .95}" r="6" fill="#5a4a40" opacity=".55"/>`; } return s; };
-const vendaCabeza86 = (f) => `<path d="M240,700 C420,640 760,640 940,700" stroke="#f4f0e4" stroke-width="56" fill="none"/><path d="M240,700 C420,640 760,640 940,700" stroke="${TKc}" stroke-width="6" fill="none" opacity=".4"/><circle cx="380" cy="682" r="16" fill="#c84a3a" opacity=".6"/>`;
+const vendaCabeza86 = (f) => `<path d="M228,700 C420,628 760,628 952,700" stroke="#efe8d8" stroke-width="64" fill="none" stroke-linecap="round"/>
+  <path d="M236,690 C430,622 760,622 944,690" stroke="#fffaf0" stroke-width="18" fill="none" opacity=".8"/>${[0, 1, 2, 3, 4].map(k => `<path d="M${300 + k * 130},${662 - Math.sin((k + .5) / 5 * Math.PI) * 18} l40,64" stroke="#c8bca4" stroke-width="7" opacity=".8"/>`).join('')}
+  <path d="M228,700 C420,628 760,628 952,700" stroke="${TKc}" stroke-width="7" fill="none" opacity=".5"/><ellipse cx="380" cy="684" rx="26" ry="18" fill="#b8402e" opacity=".75"/>
+  <path d="M930,690 q60,10 70,70 q-30,-10 -50,-40Z M930,700 q40,40 30,100 q-25,-30 -40,-70Z" fill="#efe8d8" stroke="${TKc}" stroke-width="6"/>`;
 // ---------- objetos de mano ----------
 if (window.ACT && ACT.PROP) {
   ACT.PROP.almohada = s => `<g transform="scale(${s}) rotate(-70)"><path d="M-170,-90 C-120,-120 120,-120 170,-90 C190,-30 190,30 170,90 C120,120 -120,120 -170,90 C-190,30 -190,-30 -170,-90Z" fill="#f6f2e8" stroke="${TKc}" stroke-width="10"/><path d="M-170,-90 l-30,-26 M170,-90 l30,-26 M-170,90 l-30,26 M170,90 l30,26" stroke="${TKc}" stroke-width="10"/><path d="M-90,-40 C-30,-10 30,-10 90,-40" stroke="#c8c0b0" stroke-width="9" fill="none"/></g>`;
@@ -135,7 +151,7 @@ Object.assign(CAST82, {
     hat: id => `<g transform="translate(0,-40)">${gorraVisera86(id)}</g>`, faceTop: (id, f) => bigoteMorsa(f) },
   // EL PECOSO (el de la almohada): pelirrojo con pecas, casco de plato, jersey de lana
   pc: { tipo: 'normal', equip: ['tirantes:#c8b488', 'cantimplora'], ropa: 'jersey86', pal: 'JERSEY', H: 1.80, medidas: { pierna: 640 }, sleeve: '#6e5a48',
-    hat: id => `<g transform="translate(0,-70) rotate(-6,590,600)">${brodie(id, PAL82.KAKI)}</g>`, faceTop: (id, f) => pecas86(f) },
+    hat: id => `<g transform="translate(0,-70) rotate(-6,590,600)">${brodie(id, PAL82.KAKI).replace(typeof helmetLogo === 'function' ? helmetLogo(id) : '@@', '')}<path d="M265,640 C330,900 460,1010 590,1020" stroke="#6a5432" stroke-width="16" fill="none"/><path d="M265,640 C330,900 460,1010 590,1020" stroke="${TKc}" stroke-width="4" fill="none" opacity=".6"/></g>`, faceTop: (id, f) => pecas86(f) },
   // EL FLACO DE LAS GAFAS: gorra blanda con orejeras, gafas redondas, guerrera con cartucheras
   fg: { tipo: 'flaco', equip: ['hombreras', 'parche:#2a5a8a:#e8c84a', 'cartucheras:#c8b488:#b4a074', 'tirantes:#c8b488'], ropa: 'guer86', pal: 'OLIVA', H: 1.86, medidas: { pierna: 700 }, sleeve: '#a89a62',
     hat: id => `<g transform="translate(0,-40)">${gorraBlanda86(id)}</g>`, faceTop: (id, f) => gafas86(f) },

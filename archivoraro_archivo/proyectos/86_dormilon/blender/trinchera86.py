@@ -19,7 +19,7 @@ def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
                          'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
                          'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
-                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead']}
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -605,8 +605,156 @@ for i in range(30):                                   # ladera de delante: resto
     elif t < .8: ell(ne, (x, y + .08, z), (.3, .12, .2), random.uniform(0, 3), M['sandbag2'], seg=8, rings=5)
     else: ne.box((x, y + .1, z), (.45, .25, .3), M['crate'], ry=random.uniform(0, 3), rz=random.uniform(-.4, .4))
 ne.finish()
+# ---------------- v5 · NIDO DEL FRANCOTIRADOR (el usuario: «mejorar brutalmente la zona de la plancha, está muy mal y rara») ----------------
+# red de camuflaje combada sobre cuatro palos con ramas encima y flecos colgando, ramas clavadas en los sacos, matas en los sacos,
+# revestimiento de tablas detrás (por debajo de la línea del agujero), tarima, piedras, manta enrollada y caja de munición.
+random.seed(5086)
+nn = OB('nido_red', .01)
+nx0, nx1, nz0, nz1 = PX - 2.3, PX + 2.3, PZF + .2, PZ - 2.1
+yF = cy0 + .95; yB = hgt(PX, nz1, False) + 1.75
+for (x, z, yy) in [(nx0, nz0, yF), (nx1, nz0, yF), (nx0, nz1, yB), (nx1, nz1, yB)]:
+    nn.cyl((x, hgt(x, z, False) - .2, z), (x, yy + .04, z), .045, M['stake'], seg=6)
+NI, NJ = 14, 8; V = []
+for j in range(NJ + 1):
+    row = []
+    for i in range(NI + 1):
+        u, v = i / NI, j / NJ; x = nx0 + (nx1 - nx0) * u; z = nz0 + (nz1 - nz0) * v
+        y = yF + (yB - yF) * v - .28 * math.sin(math.pi * u) * math.sin(math.pi * v) + .025 * math.sin(i * 2.1 + j * 1.3)
+        row.append(nn.bm.verts.new((x, y, z)))
+    V.append(row)
+kn = nn.mi(M['net'])
+for j in range(NJ):
+    for i in range(NI):
+        f = nn.bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])); f.material_index = kn
+        f2 = nn.bm.faces.new((V[j + 1][i], V[j + 1][i + 1], V[j][i + 1], V[j][i])); f2.material_index = kn   # doble cara
+def net_y(x, z):
+    u = (x - nx0) / (nx1 - nx0); v = (z - nz0) / (nz1 - nz0)
+    return yF + (yB - yF) * v - .28 * math.sin(math.pi * u) * math.sin(math.pi * v)
+for k in range(26):                                    # ramas y hojas encima de la red
+    x = random.uniform(nx0 + .2, nx1 - .2); z = random.uniform(nz1 + .2, nz0 - .1); y = net_y(x, z)
+    nn.ico((x, y + .07, z), random.uniform(.16, .3), M[('leafg', 'leafo', 'tuft', 'leafy')[k % 4]], sc=(1.3, .55, 1.0))
+    if k % 3 == 0: nn.cyl((x - .3, y + .03, z), (x + .35, y + .06, z + .1), .018, M['tree'], seg=5)
+for k in range(17):                                    # flecos de arpillera colgando del borde de delante
+    x = nx0 + .15 + k * (nx1 - nx0 - .3) / 16
+    if abs(x - PX) < .35: continue
+    L = random.uniform(.18, .42); y = net_y(x, nz0)
+    nn.prism([(x - .04, y), (x + .04, y), (x + .02 + random.uniform(-.02, .02), y - L), (x - .03, y - L * .85)], nz0 - .005, nz0 + .005, M[('net', 'camo1', 'camo3')[k % 3]])
+for sd in (-1, 1):                                     # cuerdas de los vientos
+    for (z, yy) in [(nz0, yF), (nz1, yB)]:
+        x = nx0 if sd < 0 else nx1; xg = x + sd * 1.1; zg = z + (.5 if z == nz0 else -.5)
+        nn.cyl((x, yy, z), (xg, hgt(xg, zg, False), zg), .008, M['rope'], seg=4)
+        nn.cyl((xg, hgt(xg, zg, False) - .1, zg), (xg, hgt(xg, zg, False) + .15, zg), .02, M['stake'], seg=5)
+nn.finish()
+nv = OB('nido_veg', .01)
+for sd in (-1, 1):                                     # ramas de camuflaje clavadas en los sacos a los lados de la plancha
+    for k in range(4):
+        x = PX + sd * (PW / 2 + .15 + k * .32); y0 = base + .55 + (k % 2) * .15; z = PZF + .05
+        tip = (x + sd * random.uniform(.05, .25), y0 + random.uniform(.45, .75), z + random.uniform(-.05, .1))
+        nv.cyl((x, y0, z), tip, .016, M['tree'], seg=5)
+        for q in range(3):
+            t = .45 + q * .25; p = (x + (tip[0] - x) * t + random.uniform(-.08, .08), y0 + (tip[1] - y0) * t, z + (tip[2] - z) * t + random.uniform(-.05, .05))
+            nv.ico(p, random.uniform(.09, .14), M[('leafg', 'leafo', 'leafr', 'tuft')[(k + q) % 4]], sc=(1.2, .8, .7))
+for k in range(40):                                    # matas de hierba seca sobre los sacos y al pie
+    x = PX + random.choice((-1, 1)) * random.uniform(.55, 2.2); z = PZF + random.uniform(-.1, .9)
+    y = max(hgt(x, z, False), base + .1 + (.36 if abs(x - PX) < 1.6 and z < PZF + .2 else 0))
+    for q in range(3):
+        a = q * 2.1 + k; nv.cyl((x, y, z), (x + .07 * math.cos(a), y + random.uniform(.16, .3), z + .07 * math.sin(a)), .012, M['tuft' if k % 3 else 'leafg'], seg=4, r1=.002)
+for k in range(24):                                    # piedras en la ladera de delante
+    x = PX + random.uniform(-3, 3); z = PZF + random.uniform(.4, 3.5)
+    if abs(x - PX) < .5: continue
+    nv.ico((x, hgt(x, z, False) + .02, z), random.uniform(.06, .16), M['stone'], sc=(1.3, .6, 1.0))
+nv.finish()
+nb = OB('nido_madera', .01)
+zr = PZ - 1.15; ytop = cy0 - .28
+for k in range(12):                                    # revestimiento de tablas detrás del puesto (más bajo que el agujero)
+    x = PX - 2.6 + k * .45; y0 = hgt(x, zr, False) - .3
+    nb.cyl((x, y0, zr), (x, ytop + .05, zr), .04, M['stake'], seg=6)
+for r in range(3):
+    y = ytop - .12 - r * .2; nb.box((PX, y, zr + .05), (5.2, .17, .035), M['plank'], rz=.01 * (r - 1))
+for k in range(9):                                     # tarima del tirador
+    z = PZF - .2 - k * .11; nb.box((PX, base + .03, z), (1.1, .03, .08), M['duck'])
+nb.box((PX - .5, base + .02, PZF - .65), (.06, .05, .95), M['stake']); nb.box((PX + .5, base + .02, PZF - .65), (.06, .05, .95), M['stake'])
+x, z = PX + .9, PZF - .5; nb.box((x, base + .12, z), (.42, .22, .26), M['crate'], ry=.3)              # caja de munición
+nb.cyl((PX - .85, base + .1, PZF - .45), (PX - .85, base + .1, PZF - .95), .1, M['blanket'], seg=10)   # manta enrollada
+nb.cyl((PX - .85, base + .1, PZF - .7), (PX - .85, base + .1, PZF - .71), .105, M['rope'], seg=10)
+nb.finish()
+
+# ---------------- v5 · FONDOS CON VIDA (el usuario: «los escenarios de fondo están muy sosos») ----------------
+random.seed(586)
+bg = OB('fondo_lejos', .03)
+def globo(x, y, z, s, ry):                             # globo cautivo de observación con su cesta y el cable
+    bg.sph((x, y, z), 1, M['balloon'], sc=(6 * s, 2.1 * s, 2.1 * s), seg=20, rings=12)
+    for a in (0, 2.1, 4.2):
+        bg.sph((x + 5 * s, y + math.sin(a) * 1.5 * s, z + math.cos(a) * 1.5 * s), 1, M['balloon'], sc=(1.6 * s, .9 * s, .9 * s), seg=10, rings=6)
+    bg.box((x - .5 * s, y - 3.2 * s, z), (.9 * s, .7 * s, .9 * s), M['wicker'])
+    for d in (-1, 1): bg.cyl((x - 1.5 * s * d, y - 1.6 * s, z), (x - .5 * s, y - 2.9 * s, z), .04 * s, M['rope'], seg=4)
+    bg.cyl((x - .5 * s, y - 3.5 * s, z), (x - .5 * s + 4, max(0, hgt(x, z, False)), z + 3), .06, M['wire'], seg=4)
+globo(-78, 36, -205, 1.4, 0); globo(120, 30, -250, 1.1, 0); globo(-150, 26, 160, .9, 0)
+def avion(x, y, z, s, ry, rz=0):                       # biplano de juguete (alas de lona, fuselaje con escarapela)
+    o = OB('avion', .02)
+    o.cyl((-1.6 * s, 0, 0), (1.6 * s, 0, 0), .26 * s, M['camo1'], seg=10, r1=.12 * s)
+    for yy in (.35, -.25): o.box((-.5 * s, yy * s, 0), (.7 * s, .06 * s, 3.8 * s), M['balloon'])
+    for zz in (-1.3, 1.3):
+        for xx in (-.75, -.25): o.cyl((xx * s, -.25 * s, zz * s), (xx * s, .35 * s, zz * s), .03 * s, M['stake'], seg=4)
+    o.box((1.5 * s, .05 * s, 0), (.4 * s, .05 * s, 1.3 * s), M['balloon']); o.box((1.55 * s, .3 * s, 0), (.35 * s, .5 * s, .05 * s), M['camo2'])
+    o.cyl((-1.75 * s, 0, 0), (-1.6 * s, 0, 0), .07 * s, M['dark'], seg=6); o.box((-1.78 * s, 0, 0), (.03 * s, 1.1 * s, .12 * s), M['plank'])
+    for zz in (-1.4, 1.4): o.cyl((-.5 * s, .39 * s, zz * s), (-.5 * s, .4 * s, zz * s), .25 * s, M['flagr'], seg=12); o.cyl((-.5 * s, .4 * s, zz * s), (-.5 * s, .41 * s, zz * s), .13 * s, M['flagw'], seg=12)
+    o.cyl((-1.1 * s, -.3 * s, -.4 * s), (-1.1 * s, -.65 * s, -.5 * s), .03 * s, M['iron'], seg=4); o.cyl((-1.1 * s, -.3 * s, .4 * s), (-1.1 * s, -.65 * s, .5 * s), .03 * s, M['iron'], seg=4)
+    for zz in (-.5, .5): o.cyl((-1.1 * s, -.68 * s, zz * s - .06 * s), (-1.1 * s, -.68 * s, zz * s + .06 * s), .16 * s, M['dark'], seg=10)
+    bmesh.ops.transform(o.bm, matrix=Matrix.Translation(Vector((x, y, z))) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Rotation(rz, 4, 'X'), verts=o.bm.verts[:])
+    o.finish()
+avion(48, 28, -125, 1.6, .5, .25); avion(62, 31, -138, 1.6, .45, -.15); avion(-40, 34, 120, 1.4, 2.6, .3)
+def molino(x, z, s):                                   # molino de viento en una loma con aspas (una rota)
+    y = hgt(x, z, False) - .3
+    bg.cyl((x, y, z), (x, y + 7 * s, z), 2.2 * s, M['wall'], seg=12, r1=1.6 * s); bg.cyl((x, y + 7 * s, z), (x, y + 9.2 * s, z), 1.8 * s, M['roof'], seg=12, r1=.1)
+    bg.box((x, y + 1.1 * s, z + 2.0 * s), (.9 * s, 1.8 * s, .3 * s), M['door'])
+    for k, a in enumerate((.3, .3 + math.pi / 2, .3 + math.pi, .3 + 3 * math.pi / 2)):
+        L = 5.5 * s if k != 2 else 2.6 * s; c = (x + math.cos(a) * L / 2, y + 7.4 * s + math.sin(a) * L / 2, z + 2.1 * s)
+        bg.box(c, (L, .22 * s, .1 * s), M['stake'], rz=a)
+        bg.box((x + math.cos(a) * L * .6, y + 7.4 * s + math.sin(a) * L * .6, z + 2.15 * s), (L * .7, .9 * s, .04 * s), M['canvas'], rz=a)
+molino(-62, -100, 1.0); molino(80, 50, .8)
+def iglesia(x, z, s, rota):                            # iglesia de pueblo (la del enemigo, medio en ruinas)
+    y = hgt(x, z, False) - .3
+    bg.box((x, y + 2.5 * s, z), (9 * s, 5 * s, 4.5 * s), M['wall'])
+    vs = bg.prism([(-2.6 * s, 0), (2.6 * s, 0), (0, 2.6 * s)], -4.5 * s, 4.5 * s if not rota else 1.5 * s, M['roof'])
+    bmesh.ops.transform(bg.bm, matrix=Matrix.Translation(Vector((x, y + 5 * s, z))) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), verts=vs)
+    tx = x - 5.5 * s; bg.box((tx, y + 6 * s, z), (2.6 * s, 12 * s, 2.6 * s), M['wall'])
+    if rota: bg.cyl((tx, y + 12 * s, z), (tx + .6 * s, y + 14.5 * s, z), 1.7 * s, M['roof'], seg=4, r1=.4 * s)
+    else: bg.cyl((tx, y + 12 * s, z), (tx, y + 17 * s, z), 1.9 * s, M['roof'], seg=4, r1=.02)
+    for k in range(3): bg.box((tx, y + 9.5 * s, z + 1.31 * s), (.5 * s, 1 * s, .05 * s), M['dark'])
+iglesia(46, -112, 1.0, True); iglesia(-92, 70, .9, False)
+for (x, z, w, d, h, ry) in [(36, -104, 4, 3, 2.6, .2), (56, -108, 3.6, 3, 2.4, -.2), (62, -98, 4.2, 3.4, 2.2, .1), (30, -115, 3.4, 3, 2.3, .4), (70, -112, 3.8, 3.2, 2.5, 0),
+                            (-30, -112, 4, 3, 2.4, .3), (-38, -106, 3.4, 3, 2.2, -.3)]:
+    y = hgt(x, z, False) - .2; bg.box((x, y + h / 2, z), (w, h, d), M['wall'], ry=ry)
+    vs = bg.prism([(-w / 2 - .25, 0), (w / 2 + .25, 0), (0, h * .6)], -d / 2 - .25, d / 2 + .25 if (x + z) % 3 else 0, M['roof'])
+    bmesh.ops.transform(bg.bm, matrix=Matrix.Translation(Vector((x, y + h, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
+    bg.box((x + w * .2, y + h * .5, z + d / 2 + .01), (.6, .7, .05), M['dark'])
+for k in range(14):                                    # filas de chopos (álamos altos y estrechos) en el horizonte
+    for (x0, z0, dx, dz) in [(-108, -96, 4.2, -.4), (20, -124, 4.0, .3)]:
+        x, z = x0 + k * dx, z0 + k * dz; y = hgt(x, z, False)
+        bg.cyl((x, y - .3, z), (x, y + 3, z), .25, M['tree'], seg=6)
+        bg.sph((x, y + 6.5, z), 1, M[('leafy', 'leafo', 'leafg')[k % 3]], sc=(1.5, 5.2, 1.5), seg=10, rings=8)
+for k in range(12):                                    # chopos detrás de nuestra trinchera
+    x, z = -100 + k * 7.5, 56 + math.sin(k) * 1.5; y = hgt(x, z, False)
+    bg.cyl((x, y - .3, z), (x, y + 3, z), .25, M['tree'], seg=6); bg.sph((x, y + 6.5, z), 1, M[('leafo', 'leafy', 'leafr')[k % 3]], sc=(1.5, 5, 1.5), seg=10, rings=8)
+for k in range(16):                                    # almiares de paja en los campos de detrás
+    x, z = random.uniform(-100, 100), random.uniform(28, 55)
+    if -12 < x < 14: continue
+    y = hgt(x, z, False); bg.sph((x, y + .6, z), 1, M['sackm'], sc=(1.4, 1.5, 1.4), seg=12, rings=8); bg.cyl((x, y + 1.9, z), (x, y + 2.5, z), .05, M['stake'], seg=4)
+for k in range(10):                                    # cercas de piedra / setos entre campos
+    x0 = random.uniform(-100, 80); z0 = random.uniform(24, 58)
+    if -14 < x0 < 16: continue
+    bg.box((x0, hgt(x0, z0, False) + .35, z0), (random.uniform(8, 16), .7, .6), M['leafg'], ry=random.uniform(-.3, .3))
+for k in range(18):                                    # carretera con postes y un camión en la loma de detrás: postes de la línea
+    x = -100 + k * 11; z = 46 + math.sin(k * .7) * 2; y = hgt(x, z, False)
+    bg.cyl((x, y - .2, z), (x, y + 4.2, z), .1, M['post'], seg=5); bg.box((x, y + 3.9, z), (.9, .08, .08), M['post'])
+    if k: bg.cyl((x - 11, hgt(x - 11, 46 + math.sin((k - 1) * .7) * 2, False) + 3.9, 46 + math.sin((k - 1) * .7) * 2), (x, y + 3.9, z), .015, M['wire'], seg=3)
+x, z = -60, 40; y = hgt(x, z, False)                   # camión de suministros parado
+bg.box((x, y + 1.1, z), (4.2, 1.2, 1.8), M['camo2']); bg.box((x - 2.6, y + 1.0, z), (1.4, 1.4, 1.7), M['camo1']); bg.box((x + .4, y + 2.1, z), (3.4, .9, 1.8), M['canvas'])
+for (dx, dz) in [(-2.6, .9), (-2.6, -.9), (1.0, .9), (1.0, -.9)]: bg.cyl((x + dx, y + .45, z + dz - .15), (x + dx, y + .45, z + dz + .15), .45, M['dark'], seg=12)
+bg.finish()
 # columnas de humo de incendios lejanos (las pinta scene86.js con sprites)
-HUMOS = [[x, hgt(x, z, False) + .5, z, sz] for (x, z, sz) in [(-26, -44, 1.6), (34, -58, 2.0), (-44, -70, 2.4), (18, -30, 1.0), (60, -40, 2.2), (-14, -60, 1.4)]]
+HUMOS = [[x, hgt(x, z, False) + .5, z, sz] for (x, z, sz) in [(-26, -44, 1.6), (34, -58, 2.0), (-44, -70, 2.4), (18, -30, 1.0), (60, -40, 2.2), (-14, -60, 1.4), (46, -112, 2.6), (-70, -95, 1.8), (90, -80, 2.0), (-100, 40, 1.6)]]
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera86.glb'), export_format='GLB', export_apply=True)
 INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZF], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, 1.6, DZ + .07], humos=HUMOS)
 json.dump(INFO, open(os.path.join(OUT, 'trinchera86_info.json'), 'w'))

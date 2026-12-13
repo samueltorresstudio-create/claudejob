@@ -73,6 +73,7 @@ FONDO_W = [dict(who="tl", foot=[-8.0, 0.45], face="k_chulo", pose=TELEF, look=[1
 def dormido(cara="k_contento", pose=DORMIDO, **k):
     d = dict(who="dmT", foot=DMF, face=cara, pose=pose, legIK=SIENTA, lean=-8, head=[0, -12, -8], zBias=.5); d.update(k); return d
 cam_scope = [I['poste'][0] - .05, I['poste'][1] + .13, I['poste'][2] + .35]
+dv0 = [AG[k] - I['poste'][k] for k in range(3)]; L0 = math.sqrt(sum(v * v for v in dv0)); dv0 = [v / L0 for v in dv0]
 dv = [AG[k] - cam_scope[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in dv)); dv = [v / L for v in dv]
 cam_scope = [cam_scope[k] + dv[k] * 1.8 for k in range(3)]   # delante del parapeto: nada tapa la vista estrecha
 HIDE_RIFLE = ["fusil", "cuerdas_poste", "poste", "cuerda"]
@@ -162,9 +163,19 @@ shot("13b_se_apaga", dict(p=cam_scope, l=AG, fov=2.6, show=["ojo_plancha"], hide
 # 14 NO LE DESPIERTA: agarra él la cuerda… y tira: fogonazo
 shot("14a_agarra_cuerda", ep([DM, (1.0, 0, 0.25, H['sg'])], yaw=-100, m=2.1, elev=14),
      [dormido(), dict(who="sg", foot=[1.0, 0.25], face="k_rabia", pose=TIRA_PREP, legIK=AGACHA, lean=10, head=[0, 12, 6], look=[12, 10])], fx=[dict(t="cuerda", pts=CUERDA)])
-shot("14b_tira_fogonazo", ep([DM, (0.75, 0, 0.2, H['sg'])], yaw=-100, m=2.1, elev=14),
-     [dormido(), dict(who="sg", foot=[0.75, 0.2], face="k_rabia", pose=TIRA, lean=-14, head=[0, -16, -8], look=[12, -8])],
-     fx=[dict(t="cuerda", pts=CUERDA[:2] + [[1.5, 1.0, -0.4], [1.0, 0.95, 0.15], [0.9, 1.05, 0.28]]), dict(t="fogonazo", p=[2.55, 2.95, -1.75], r=160, ang=-.4), dict(t="polvo", p=[2.4, 2.75, -1.3], r=46)])
+# DISPARO en tres tiempos (v4, el usuario: «mejorar mucho la animación de disparo»): tirón (anticipación) → disparo (fogonazo, retroceso, onda, polvo) → humo
+MUZ = [round(I['poste'][k] + dv0[k] * 1.0, 3) for k in range(3)]
+MUZ2 = [MUZ[k] + dv0[k] * 2.0 for k in range(3)]
+CUERDA_TENSA = CUERDA[:2] + [[1.5, 1.0, -0.4], [1.0, 0.95, 0.15], [0.9, 1.05, 0.28]]
+shot("14b_tira", ep([DM, (0.75, 0, 0.2, H['sg'])], yaw=-100, m=2.1, elev=14),
+     [dormido(), dict(who="sg", foot=[0.75, 0.2], face="k_esfuerzo", pose=TIRA, lean=-16, head=[0, -18, -8], look=[12, -8], legIK=AGACHA)],
+     fx=[dict(t="cuerda", pts=CUERDA_TENSA), dict(t="temblor", p=[1.6, 1.9, -0.45], r=60)])
+shot("14c_disparo", dict(p=[2.75, 3.1, 0.15], l=[1.85, 2.7, -3.2], fov=40, flash=2.0, offs={"fusil": [-0.001, -0.008, 0.07]}),
+     fx=[dict(t="cuerda", pts=CUERDA_TENSA), dict(t="onda", p=MUZ, r=190), dict(t="disparo", p=MUZ, p2=MUZ2, r=120),
+         dict(t="humoD", p=MUZ, p2=MUZ2, r=46, n=7, sp=.7, rise=.3), dict(t="polvo", p=[2.3, 2.45, -1.25], r=44, col="214,196,150"), dict(t="polvo", p=[1.6, 2.5, -1.2], r=34, col="214,196,150")])
+shot("14d_humo", ep([DM, (0.75, 0, 0.2, H['sg'])], yaw=-100, m=2.1, elev=14),
+     [dormido(), dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10])],
+     fx=[dict(t="cuerda", pts=CUERDA), dict(t="humoD", p=[1.75, 2.75, -0.2], ang=-.4, r=60, n=10, sp=1.1, rise=1.6), dict(t="humoD", p=[1.3, 2.5, 0.4], ang=-.2, r=32, n=6, sp=.8, col="226,220,206")])
 # 15 LA BALA DORADA (como el 82): la cámara la sigue… entra por el agujerito: estrella sin letras; el gorro y el fusil del enemigo salen volando
 shot("15a_bala_sigue", dict(p=[AG[0] - dv[0] * 9 + .5, AG[1] - dv[1] * 9 + .3, AG[2] - dv[2] * 9], l=AG, fov=30),
      fx=[dict(t="bala", px0=[700, 1400], px1=[555, 990], w=26, s=1.4), dict(t="velocidad", r0=420)])
