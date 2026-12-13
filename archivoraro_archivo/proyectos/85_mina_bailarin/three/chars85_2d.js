@@ -110,7 +110,6 @@ function gorraTrop(id, gafas) { return `<path d="M250,560 C240,400 380,300 590,2
   ${gafas ? `<path d="M280,440 C440,410 740,410 905,440" stroke="#2a2218" stroke-width="28" fill="none"/>${[470, 710].map(x => `<ellipse cx="${x}" cy="430" rx="86" ry="64" fill="#4a3a28" stroke="${TKc}" stroke-width="10"/><ellipse cx="${x}" cy="430" rx="60" ry="42" fill="#d8b04a" opacity=".9" stroke="${TKc}" stroke-width="6"/><path d="M${x - 34},414 L${x - 8},406" stroke="#fff6d0" stroke-width="10" stroke-linecap="round"/>`).join('')}` : `<circle cx="590" cy="470" r="26" fill="#c8c0a0" stroke="${TKc}" stroke-width="7"/>`}`; }
 function salacotE(id) { return salacot(id, PAL82.TROP) + `<path d="M520,212 C540,180 640,180 660,212" fill="#786e42" stroke="${TKc}" stroke-width="10"/>`; }
 // ---------- DETALLES DE CARA ----------
-const narizQuemada = (f) => { const g = _g(f), y = (g.L[1] + g.R[1]) / 2; return `<g transform="translate(${lookSh()},0)"><ellipse cx="${(g.L[0] + g.R[0]) / 2 + 6}" cy="${y + 62}" rx="46" ry="30" fill="#ef7a6a" opacity=".55"/>${[g.L, g.R].map(([x]) => `<ellipse cx="${x + (x < 600 ? -40 : 40)}" cy="${y + 96}" rx="58" ry="30" fill="#f08a78" opacity=".38"/>`).join('')}</g>`; };
 const bigoteManillar = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 50, x = m[0] + lookSh();
   return `<path d="M${x},${y + 4} C${x - 70},${y - 40} ${x - 170},${y - 20} ${x - 220},${y + 10} C${x - 260},${y + 30} ${x - 290},${y - 10} ${x - 270},${y - 50} C${x - 300},${y - 10} ${x - 290},${y + 60} ${x - 220},${y + 52} C${x - 150},${y + 46} ${x - 70},${y + 40} ${x},${y + 30}
     C${x + 70},${y + 40} ${x + 150},${y + 46} ${x + 220},${y + 52} C${x + 290},${y + 60} ${x + 300},${y - 10} ${x + 270},${y - 50} C${x + 290},${y - 10} ${x + 260},${y + 30} ${x + 220},${y + 10} C${x + 170},${y - 20} ${x + 70},${y - 40} ${x},${y + 4}Z" fill="#a8582a" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
@@ -134,9 +133,9 @@ if (window.ACT && ACT.PROP) {
 }
 // ---------- REPARTO 85 ----------
 Object.assign(CAST82, {
-  // EL BAILARÍN: altísimo y larguirucho, salacot que le queda grande, pañuelo rojo, nariz quemada por el sol
+  // EL BAILARÍN: altísimo y larguirucho, salacot que le queda grande, pañuelo rojo (SIN coloretes: el usuario no los quiere nunca)
   bl: { tipo: 'flaco', ropa: 'drillPan', pal: 'DRILL', H: 1.94, medidas: { wt: 150, wm: 150, wb: 138, h: 860, pierna: 920, lx: 44 }, sleeve: '#d6bc8c',
-    hat: id => `<g transform="translate(0,-40) rotate(-7,590,600) scale(1.08) translate(-45,-20)">${salacot(id, PAL82.DRILL)}</g>`, faceTop: (id, f) => narizQuemada(f) },
+    hat: id => `<g transform="translate(0,-40) rotate(-7,590,600) scale(1.08) translate(-45,-20)">${salacot(id, PAL82.DRILL)}</g>` },
   // SARGENTO: bajito y ancho como un armario, quepis con cogotera, bigote de manillar pelirrojo
   sx: { tipo: 'fuerte', ropa: 'drillSarg', pal: 'DRILL2', H: 1.6, medidas: { wt: 380, wm: 340, wb: 270, h: 720, pierna: 380, lx: 100 }, sleeve: '#bc9c6a',
     hat: id => `<g transform="translate(0,-60)">${quepis(id)}</g>`, faceTop: (id, f) => bigoteManillar(f) },
@@ -146,10 +145,10 @@ Object.assign(CAST82, {
   // EL GORDITO: bajo y redondo, pañuelo en la cabeza y gafas de motorista en la frente
   gd: { tipo: 'gordo', ropa: 'drill', pal: 'DRILL', H: 1.52, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-55)">${panueloGafas(id)}</g>` },
   // FONDO: cocinero, radiotelegrafista, dos cavando, centinela
-  co: { tipo: 'pera', ropa: 'cocina', pal: 'DRILL', H: 1.62, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${gorroCocina(id)}</g>`, faceTop: (id, f) => narizQuemada(f) },
+  co: { tipo: 'pera', ropa: 'cocina', pal: 'DRILL', H: 1.62, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${gorroCocina(id)}</g>` },
   rd: { tipo: 'flaco', ropa: 'drill', pal: 'DRILL', H: 1.74, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${cuartelero(id, PAL82.DRILL2)}</g>${auriculares(id)}`, faceTop: (id, f) => gafasRedondas(f) },
   ca: { tipo: 'fuerte', ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, medidas: { wt: 330, wm: 290, wb: 220, h: 780, pierna: 600 }, hat: id => `<g transform="translate(0,-40)">${slouch(id)}</g>` },
-  cb: { tipo: 'normal', ropa: 'tirantes2', pal: 'TIRAS', H: 1.68, hat: id => `<g transform="translate(0,-40)">${cuatroNudos(id)}</g>`, faceTop: (id, f) => narizQuemada(f) },
+  cb: { tipo: 'normal', ropa: 'tirantes2', pal: 'TIRAS', H: 1.68, hat: id => `<g transform="translate(0,-40)">${cuatroNudos(id)}</g>` },
   cn: { tipo: 'pera', ropa: 'drill', pal: 'DRILL2', H: 1.7, sleeve: '#bc9c6a', hat: id => `<g transform="translate(0,-70)">${brodieArena(id)}</g>` },
   // ENEMIGOS: el comandante (barrigón, gorra tropical con gafas, bufanda, puro) y dos soldados (salacot / gorra)
   ce: { tipo: 'pera', ropa: 'tropJefe', pal: 'TROP', H: 1.72, medidas: { wt: 210, wm: 360, wb: 330, h: 820, pierna: 460 }, sleeve: '#a49a66',

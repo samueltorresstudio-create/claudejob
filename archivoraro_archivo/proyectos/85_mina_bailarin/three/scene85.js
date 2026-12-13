@@ -130,7 +130,7 @@ const moundG=(r0,closed)=>{const pr=closed?[[0,.05],[.06,.052],[.12,.045],[.2,.0
  cl.slice(1).forEach(x=>x.computeVertexNormals());return mergeGeometries(cl.map(x=>x.index?x.toNonIndexed():x));};
 const soilM=STD({map:soilT,color:0xf0e0c8,roughness:1});
 // minas del pasillo: las tres primeras seguidas («¡Bum! … Y otra. Y otra.»)
-const MINES=[[-6.0,3.0],[-4.4,3.6],[-2.9,2.6],[-1.4,3.4],[1.5,1.25],[4.0,-1.25],[6.5,1.25],[9.0,-1.25],[11.5,1.25],[14.0,-.2],[3.0,-3.6],[7.8,3.9]].map(([x,z])=>({x,z,type:0,off:true,vis:1}));
+const MINES=[[-7.4,3.4],[-5.9,2.7],[-4.6,3.8],[-3.0,2.8],[1.5,1.25],[4.0,-1.25],[6.5,1.25],[9.0,-1.25],[11.5,1.25],[14.0,-.2],[3.0,-3.6],[7.8,3.9]].map(([x,z])=>({x,z,type:0,off:true,vis:1}));
 {for(let i=0;i<0;i++){const x=-7+rnd()*45,z=(rnd()<.5?-1:1)*(3+rnd()*17);MINES.push({x,z,off:true,type:rnd()<.4?1:0});}}
 // las tres minas que encuentra el de la bayoneta «en un solo metro», junto a la alambrada
 
@@ -325,7 +325,7 @@ function addHatch(root){const g=new THREE.Group();g.position.set(-.55+.3,2.78,.3
  const hole=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,24),MAT.negro);hole.position.set(-.55,2.765,.38);root.add(hole);
  window.TANK85=TANK;}
 // ---------- SHOT ----------
-window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(HATCH.rotation.z=s.hatch??-2.5);if(CALLE)CALLE.G.visible=!!s.calle;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
+window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(HATCH.visible=s.hatch!=null,HATCH.rotation.z=s.hatch??-2.5);if(CALLE)CALLE.G.visible=!!s.calle;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
  if(s.sun)SUNDIR=new THREE.Vector3(...s.sun).normalize();skyU.sunDir.value.copy(SUNDIR);
  const tx=xAt(t),dist=tx-SC.x0,spin=spinAt(t),rx=tx+INFO.rotor.x;
  TANK.position.set(tx,hgt(tx,0)-.005,0);

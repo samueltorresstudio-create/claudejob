@@ -18,7 +18,7 @@ export function hgt85(x,z){
   y+=far*(4+9*dune((x*.6+z*.8)*.012+.3*Math.sin(z*.01)))*(.7+.3*Math.sin(x*.007-z*.011));
   y+=ss(260,420,d)*30*(.5+.5*Math.sin(Math.atan2(z,x)*2.0+1.2));               // cordones lejanos
   return y;}
-export const CAMP={kitchen:[-21,9.5],truck:[-24,-9],tents:[[-30,6,0.15],[-33.5,-1,-.1],[-28,14.5,.35]],pit:[-15,-5],crates:[-12.8,3.2],radio:[-25.5,1.6],sign:[-11.2,-1.2]};
+export const CAMP={kitchen:[-19.5,-2.5],truck:[-25,-11],tents:[[-31,-3.5,0.15],[-34.5,-11,-.1],[-28.5,-18.5,.35]],pit:[-14.6,-6.2],crates:[-12.9,-1.2],radio:[-23.5,-6.8],sign:[-11.2,1.4]};
 export function buildDesert(C){
   const {scene,tex,blot,specks,STD,MAT,rnd,hash}=C;const hgt=hgt85;const G=new THREE.Group();G.name='desierto85';scene.add(G);
   const UPD=[];
@@ -79,7 +79,7 @@ export function buildDesert(C){
   // ---------- piedras y matorrales (instanciados) ----------
   const tm=new THREE.Matrix4(),tq=new THREE.Quaternion(),tsv=new THREE.Vector3(),tp=new THREE.Vector3(),te=new THREE.Euler(),tc=new THREE.Color();
   const inst=(geo,mat,n,place,cast=true)=>{const im=new THREE.InstancedMesh(geo,mat,n);im.castShadow=cast;im.receiveShadow=true;let k=0,guard=0;while(k<n&&guard++<n*40){const r=place(k);if(!r)continue;te.set(r.rx||0,r.ry||0,r.rz||0);tq.setFromEuler(te);tsv.set(...r.s);tp.set(r.x,r.y,r.z);tm.compose(tp,tq,tsv);im.setMatrixAt(k,tm);if(r.c){tc.set(r.c);im.setColorAt(k,tc);}k++;}im.count=k;G.add(im);return im;};
-  const clearZone=(x,z)=>(x>-11.5&&x<44&&Math.abs(z)<4.5)||(Math.abs(x+2.9)<2.5&&Math.abs(z-2.6)<2.5);   // calle del tanque y la mina del bailarín sin estorbos
+  const clearZone=(x,z)=>(x>-11.5&&x<44&&Math.abs(z)<4.5)||(x>-10&&x<-1.5&&z>1.2&&z<5.4);   // calle del tanque y la mina del bailarín sin estorbos
   const rockG=new THREE.DodecahedronGeometry(1,0);
   inst(rockG,M.roca,900,()=>{const x=-70+rnd()*180,z=-60+rnd()*120;if(clearZone(x,z))return null;const s=.04+Math.pow(rnd(),3)*.35;return {x,y:hgt(x,z)-s*.25,z,s:[s*(1+rnd()*.6),s*.6,s],ry:rnd()*6,rx:rnd(),c:rnd()<.5?'#c4a682':'#9c8264'};});
   inst(rockG,M.roca2,40,()=>{const x=-80+rnd()*200,z=-65+rnd()*130;if(Math.abs(z)<26&&x>-45&&x<60)return null;const s=.6+rnd()*1.4;return {x,y:hgt(x,z)-s*.3,z,s:[s*1.4,s*.7,s],ry:rnd()*6,rx:rnd()*.4};});
@@ -95,7 +95,7 @@ export function buildDesert(C){
   const arc=(cx,cz,R,a0,a1,n)=>[...Array(n+1)].map((_,i)=>{const a=a0+(a1-a0)*i/n;return [cx+Math.cos(a)*R,cz+Math.sin(a)*R];});
   bagLine(arc(CAMP.pit[0],CAMP.pit[1],2.6,-2.4,2.4,10),4);                           // nido de la ametralladora con red encima
   bagLine([[-13.2,8],[-13.2,12],[-15,15]],3);bagLine([[-13.4,-11],[-14,-15],[-16,-17]],3);
-  bagLine(arc(-36,-12,2.2,0,6.0,12),3);                                               // pozo de mortero detrás
+  bagLine(arc(-20,-17,2.2,0,6.0,12),3);                                               // pozo de mortero detrás
   bagLine([...Array(21)].map((_,i)=>{const z=-26+i*2.6;return [48.5+.004*z*z+.25*Math.sin(z*.4),z];}),3);        // línea enemiga (sacos)
   const bagG=(()=>{const g=new THREE.BoxGeometry(2,2,2,6,3,4);const p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=v.clone().normalize().multiplyScalar(1.25);v.lerp(n,.45);v.y*=1-.25*Math.pow(Math.abs(v.x),3);p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();return g;})();inst(bagG,M.saco,BAGS.length,k=>BAGS[k]);
   // ---------- red de camuflaje sobre el nido ----------
@@ -128,8 +128,8 @@ export function buildDesert(C){
     for(const s of[-1,1])add(new THREE.BoxGeometry(1.1,.08,.42),P,2.6,1.0,s*1.0,0,true,g);
     if(burnt){g.rotation.z=.08;g.rotation.x=-.06;const w=new THREE.CylinderGeometry(.48,.48,.32,16);add(w,M.goma,-3.4,.16,2.4,.5,true,g);}
     return g;}
-  const tr=truck(CAMP.truck[0],CAMP.truck[1],.35,M.pintura,false);
-  const jerry=new THREE.BoxGeometry(.17,.46,.34);for(let i=0;i<9;i++){const x=CAMP.truck[0]+2.2+(i%3)*.2,z=CAMP.truck[1]+1.9+Math.floor(i/3)*.38;add(jerry,M.jerry,x,hgt(x,z)+.23+(i==4?.46:0),z,(rnd()-.5)*.2);}
+  const tr=truck(CAMP.truck[0],CAMP.truck[1],-.25,M.pintura,false);
+  const jerry=new THREE.BoxGeometry(.17,.46,.34);for(let i=0;i<9;i++){const x=CAMP.truck[0]+1.2+(i%3)*.2,z=CAMP.truck[1]+2.1+Math.floor(i/3)*.38;add(jerry,M.jerry,x,hgt(x,z)+.23+(i==4?.46:0),z,(rnd()-.5)*.2);}
   truck(23,-15,2.2,M.pintura,true);                                                     // camión quemado en mitad del campo de minas
   // ---------- cocina de campaña: trípode, olla, fuego y humo ----------
   {const [kx,kz]=CAMP.kitchen,ky=hgt(kx,kz);for(let i=0;i<3;i++){const a=i/3*6.283;rod([kx+Math.cos(a)*.75,ky,kz+Math.sin(a)*.75],[kx,ky+1.45,kz],.025,M.madera);}
@@ -157,28 +157,28 @@ export function buildDesert(C){
    const tb=grp(rx+1,rz+.6,-.3);add(new THREE.BoxGeometry(1.2,.05,.6),M.madera,0,.75,0,0,true,tb);for(const a of[-.55,.55])for(const b of[-.25,.25])add(new THREE.BoxGeometry(.05,.75,.05),M.madera,a,.37,b,0,true,tb);
    add(new THREE.BoxGeometry(.5,.32,.34),M.pintura,-.2,.94,0,0,true,tb);add(new THREE.BoxGeometry(.3,.2,.3),M.pintura,.3,.88,0,0,true,tb);}
   // ---------- tendedero ----------
-  {const a=[-27.2,-4.2],b=[-22.8,-2.4];const ya=hgt(...a),yb=hgt(...b);rod([a[0],ya,a[1]],[a[0],ya+1.9,a[1]],.035,M.madera);rod([b[0],yb,b[1]],[b[0],yb+1.9,b[1]],.035,M.madera);
+  {const a=[-30.5,-8.6],b=[-26.4,-7.0];const ya=hgt(...a),yb=hgt(...b);rod([a[0],ya,a[1]],[a[0],ya+1.9,a[1]],.035,M.madera);rod([b[0],yb,b[1]],[b[0],yb+1.9,b[1]],.035,M.madera);
    const N=7;const ropePts=[...Array(N+1)].map((_,i)=>{const u=i/N;return [a[0]+(b[0]-a[0])*u,ya+1.85+(yb-ya)*u-.22*Math.sin(u*Math.PI),a[1]+(b[1]-a[1])*u];});for(let i=0;i<N;i++)rod(ropePts[i],ropePts[i+1],.006,M.cuerda,G,3);
    const ang=Math.atan2(-(b[1]-a[1]),b[0]-a[0]);const cloth=[[.15,.55,.6,'#c8b48a'],[.32,.32,.5,'#f0ece0'],[.48,.5,.55,'#b8a070'],[.62,.14,.36,'#a8946a'],[.7,.14,.36,'#a8946a'],[.84,.45,.42,'#e8e2d0']];
    cloth.forEach(([u,w,h,c])=>{const i=Math.min(N-1,Math.floor(u*N)),f=u*N-i,P=ropePts[i].map((v,k)=>v+(ropePts[i+1][k]-v)*f);const pl=new THREE.PlaneGeometry(w,h,4,4);pl.translate(0,-h/2,0);const p=pl.attributes.position;for(let k=0;k<p.count;k++)p.setZ(k,Math.sin(p.getX(k)*6+p.getY(k)*4)*.03);pl.computeVertexNormals();
      const m=add(pl,STD({color:c,map:canvasT,side:THREE.DoubleSide,roughness:1}),P[0],P[1],P[2],ang,true);m.userData.u=u;UPD.push(t=>{m.rotation.x=.12*Math.sin(t*2.2+u*9)+.08;});});}
   // ---------- más vida en el campamento: cisterna de agua, toldo con mesa, cajas de munición, ruedas, pasarela ----------
-  {const g=grp(-19.5,-5.5,.9);const tk=new THREE.CylinderGeometry(.6,.6,2.2,16);tk.rotateZ(Math.PI/2);add(tk,M.pintura,0,1.05,0,0,true,g);
+  {const g=grp(-17.8,-10.2,.9);const tk=new THREE.CylinderGeometry(.6,.6,2.2,16);tk.rotateZ(Math.PI/2);add(tk,M.pintura,0,1.05,0,0,true,g);
    for(const s of[-1,1]){const w=new THREE.CylinderGeometry(.42,.42,.25,14);w.rotateX(Math.PI/2);add(w,M.goma,0,.42,s*.72,0,true,g);}
    add(new THREE.BoxGeometry(1.4,.06,.08),M.hierro,1.6,.55,0,0,true,g);const am=STD({map:arrowT('AGUA','#c8aa74')});add(new THREE.PlaneGeometry(.9,.18),am,0,1.05,.61,0,false,g);
    add(new THREE.CylinderGeometry(.04,.04,.3,8),M.hierro,-.3,.55,.55,0,false,g);}
-  {const g=grp(-27,9.8,-.2);const aw=new THREE.PlaneGeometry(3.6,2.6,6,4);const p=aw.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-.08*Math.sin(p.getX(i)*1.2)*Math.cos(p.getY(i)));aw.rotateX(-Math.PI/2+.12);aw.computeVertexNormals();add(aw,M.lona,0,2.15,0,0,true,g);
+  {const g=grp(-26.5,-0.6,-.2);const aw=new THREE.PlaneGeometry(3.6,2.6,6,4);const p=aw.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-.08*Math.sin(p.getX(i)*1.2)*Math.cos(p.getY(i)));aw.rotateX(-Math.PI/2+.12);aw.computeVertexNormals();add(aw,M.lona,0,2.15,0,0,true,g);
    for(const a of[-1.7,1.7])for(const b of[-1.2,1.2])rod([a,0,b],[a,2.15+(b<0?.15:-.15),b],.035,M.madera,g);
    add(new THREE.BoxGeometry(1.6,.05,.8),M.madera,0,.76,0,0,true,g);for(const a of[-.7,.7])for(const b of[-.33,.33])add(new THREE.BoxGeometry(.05,.76,.05),M.madera,a,.38,b,0,true,g);
    for(const [a,b] of[[-.5,.7],[.5,.7],[0,-.75]]){add(new THREE.BoxGeometry(.4,.04,.4),M.lona,a,.45,b,0,true,g);for(const q of[-.17,.17])rod([a+q,0,b-.17],[a-q,.45,b+.17],.012,M.madera,g,4);}
    add(new THREE.CylinderGeometry(.05,.05,.12,10),M.blanco,-.3,.84,.1,0,false,g);add(new THREE.CylinderGeometry(.06,.05,.1,10),M.olla,.35,.83,-.1,0,false,g);add(new THREE.BoxGeometry(.3,.02,.22),M.blanco,.1,.79,.15,.3,false,g);}
-  {const am=new THREE.BoxGeometry(.44,.24,.24);for(let i=0;i<10;i++){const x=-16.6+(i%4)*.46,z=-2.2+Math.floor(i/4)*.26;add(am,M.pintura,x,hgt(x,z)+.12+(i>7?.24:0),z,(rnd()-.5)*.1);}
+  {const am=new THREE.BoxGeometry(.44,.24,.24);for(let i=0;i<10;i++){const x=-16.2+(i%4)*.46,z=-3.3+Math.floor(i/4)*.26;add(am,M.pintura,x,hgt(x,z)+.12+(i>7?.24:0),z,(rnd()-.5)*.1);}
    const ty=new THREE.TorusGeometry(.4,.14,8,16);ty.rotateX(Math.PI/2);for(let i=0;i<3;i++){const x=CAMP.truck[0]-3.6,z=CAMP.truck[1]+2.2;add(ty,M.goma,x,hgt(x,z)+.14+i*.27,z,i);}
-   const db=new THREE.BoxGeometry(.6,.04,1.0);for(let i=0;i<12;i++){const x=-27.5+i*.95,z=1.5+Math.sin(i*.5)*.4;add(db,M.madera,x,hgt(x,z)+.02,z,Math.PI/2+.05*(rnd()-.5),false);}
-   const sp=new THREE.BoxGeometry(.12,1.0,.12);for(let i=0;i<6;i++){const x=-14.2,z=5.5+i*.25;rod([x,hgt(x,z),z],[x+.3,hgt(x,z)+1.0,z+.05],.02+(i%2)*.0,M.madera);}}
+   const db=new THREE.BoxGeometry(.6,.04,1.0);for(let i=0;i<12;i++){const x=-29.5+i*1.0,z=-4.4+Math.sin(i*.5)*.4;add(db,M.madera,x,hgt(x,z)+.02,z,Math.PI/2+.05*(rnd()-.5),false);}
+   const sp=new THREE.BoxGeometry(.12,1.0,.12);for(let i=0;i<6;i++){const x=-14.0,z=4.5+i*.25;rod([x,hgt(x,z),z],[x+.3,hgt(x,z)+1.0,z+.05],.02+(i%2)*.0,M.madera);}}
   // ---------- bidones y poste indicador ----------
-  [[-17.5,-12.5,0],[-17.0,-12.0,1],[-16.6,-12.7,0],[-34,4.5,1],[-19,13.5,0]].forEach(([x,z,r],i)=>{add(new THREE.CylinderGeometry(.29,.29,.88,16),r?M.bidonR:M.bidon,x,hgt(x,z)+.44,z,i);});
-  add(new THREE.CylinderGeometry(.29,.29,.88,16).rotateZ(Math.PI/2),M.bidon,-16.6,hgt(-16.6,-11.6)+.29,-11.6,.6);
+  [[-21.5,-12.5,0],[-21.0,-12.0,1],[-20.6,-12.7,0],[-33,-6.5,1],[-17.2,-0.4,0]].forEach(([x,z,r],i)=>{add(new THREE.CylinderGeometry(.29,.29,.88,16),r?M.bidonR:M.bidon,x,hgt(x,z)+.44,z,i);});
+  add(new THREE.CylinderGeometry(.29,.29,.88,16).rotateZ(Math.PI/2),M.bidon,-20.4,hgt(-20.4,-11.4)+.29,-11.4,.6);
   {const [sx,sz]=CAMP.sign,sy=hgt(sx,sz);rod([sx,sy,sz],[sx,sy+2.5,sz],.05,M.madera);
    [['EL CAIRO 240 km','#d8c49a',2.15,-2.6],['COCINA','#c8b48a',1.75,1.2],['¡MINAS!','#c84a2a',1.35,0]].forEach(([t,c,h,a],i)=>{const m=new THREE.MeshStandardMaterial({map:arrowT(t,c),roughness:.9});const pl=add(new THREE.BoxGeometry(1.3,.24,.03),[M.madera,M.madera,M.madera,M.madera,m,m],sx,sy+h,sz,a+Math.PI/2);pl.translateX(.62);});}
   // ---------- palmeras (detrás del campamento y oasis lejano) ----------
@@ -186,7 +186,7 @@ export function buildDesert(C){
     const top=prev;for(let k=0;k<13;k++){const a=k/13*6.283+rnd()*.3,L=2.2+rnd()*.9,droop=.5+rnd()*.5;const geo=new THREE.PlaneGeometry(L,.55,8,1);geo.translate(L/2,0,0);const p=geo.attributes.position;
       for(let i=0;i<p.count;i++){const xx=p.getX(i);p.setY(i,p.getY(i)*.3+0);p.setZ(i,p.getY(i)/.3);p.setY(i,-droop*xx*xx/L+.35*xx/L);}geo.computeVertexNormals();const m=new THREE.Mesh(geo,M.hoja);m.position.set(...top);m.rotation.y=a;m.castShadow=true;g.add(m);}
     for(let k=0;k<6;k++)add(new THREE.SphereGeometry(.07,6,4),STD({color:0x6a3a1a}),top[0]+Math.cos(k)*.18,top[1]-.25,Math.sin(k)*.18,0,true,g);return g;}
-  palm(-38,15,7.5,.6,.3);palm(-40.5,12,6.2,-.5,1.4);palm(-37,-19,6.8,.4,2.2);
+  palm(-38,-15,7.5,.6,.3);palm(-40.5,-9,6.2,-.5,1.4);palm(-37,9,6.8,.4,2.2);palm(-23,-25,7,.5,1);
   for(let i=0;i<9;i++)palm(-95-rnd()*30,45+rnd()*25,6+rnd()*3,(rnd()-.5)*1.2,rnd()*6);   // oasis lejano
   // ---------- alambre de un hilo con triángulos rojos y carteles ----------
   {const posts=[];const line=(x0,z0,x1,z1,step)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.round(L/step);for(let i=0;i<=n;i++){const u=i/n;posts.push([x0+(x1-x0)*u,z0+(z1-z0)*u,i==n]);}};
@@ -200,7 +200,7 @@ export function buildDesert(C){
    // calle segura de nuestras patrullas: cinta blanca en estacas bajas
    for(const zz of[-17.2,-15.8]){for(let i=0;i<10;i++){const x=-10+i*2.2;const y=hgt(x,zz);add(new THREE.CylinderGeometry(.015,.015,.45,4),M.madera,x,y+.22,zz);if(i<9)rod([x,y+.4,zz],[x+2.2,hgt(x+2.2,zz)+.4,zz],.012,M.cinta,G,3);}}}
   // ---------- huellas del bailarín en la arena (de la alambrada a las minas, y vueltas alrededor) ----------
-  {const P=[];const path=[[-10.6,3.4],[-8.6,3.2],[-6.6,3.0],[-5.0,3.4],[-3.9,2.9],[-3.0,2.5],[-2.2,3.1],[-1.6,3.6],[-2.6,3.7],[-3.6,2.2],[-4.8,2.6],[-6.2,3.6]];
+  {const P=[];const path=[[-10.6,3.5],[-8.8,3.5],[-7.4,3.4],[-5.9,2.7],[-4.6,3.8],[-3.0,2.8],[-2.0,3.7],[-3.6,4.1],[-5.2,3.2],[-6.8,4.0],[-8.4,4.1],[-10.5,4.3]];
    for(let s=0;s<path.length-1;s++){const [ax,az]=path[s],[bx,bz]=path[s+1];const L=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.round(L/.42));const a=Math.atan2(bx-ax,bz-az);
      for(let k=0;k<n;k++){const u=k/n,x=ax+(bx-ax)*u,z=az+(bz-az)*u,side=(P.length%2?1:-1)*.11;P.push({x:x+Math.cos(a)*side,z:z-Math.sin(a)*side,a});}}
    const fg=new THREE.PlaneGeometry(.13,.28);fg.rotateX(-Math.PI/2);inst(fg,M.huella,P.length,k=>{const p=P[k];return {x:p.x,y:hgt(p.x,p.z)+.012,z:p.z,s:[1,1,1],ry:p.a+Math.PI};},false);}

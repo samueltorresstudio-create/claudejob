@@ -117,3 +117,5 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - «Quiero que hagas personajes NUEVOS. No reutilices lo de siempre, más variedad.» → cada vídeo, reparto nuevo (cuerpos, gorros, uniformes, detalles) dentro del mismo estilo de dibujo.
 - «Los escenarios mejores, lo has reutilizado.» → NO reciclar el decorado del vídeo anterior. Pensar en DÓNDE pasaría de verdad la historia y crear el escenario perfecto con todos los detalles.
 - «Aparte de los personajes que ya hay, mete alguno de FONDO para que todo sea más realista» → extras haciendo cosas (cargar sacos, cocinar, vigilar, reparar…).
+- (13-12) «No les pongas COLORETES nunca» → nada de mejillas/nariz rosas en ninguna cara.
+- (13-12) «Mira el vídeo del pincho y el tanque (erizo checo, @segmentzero), mírales los pies y cópiales las BOTAS; pónselas a TODOS los personajes» → botas altas negras de caña (≈2,5× el ancho de la pierna, punta pequeña). En pjT: opción `boots:true` (pjt.js del 80); comp85 la pone por defecto a todos.

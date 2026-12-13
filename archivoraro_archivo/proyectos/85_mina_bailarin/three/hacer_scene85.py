@@ -37,11 +37,11 @@ R("P(TX.puff,x0-a*(.4+SC.v*.0)-.3,","P(TX.puff,x0-(a*.4+.3)*(SC.dir||1),")
 R("P(TX.puff,x0-a*.6,","P(TX.puff,x0-a*.6*(SC.dir||1),")
 # E · minas de la historia (window.MINAS85 si está; si no, estas): pasillo z≈±1,25 por donde viene el tanque + campo
 R("const MINES=[[-5.2,.6],[-3.5,-1.0],[-1.9,1.2],[4.6,-.4],[9.6,.9],[14.8,-1.2],[19.5,1.1],[23.0,-.4],[27.4,.9],[31.6,-1.3],[36.2,.3]].map(([x,z])=>({x,z,type:0}));",
-  "const MINES=[[-6.0,3.0],[-4.4,3.6],[-2.9,2.6],[-1.4,3.4],[1.5,1.25],[4.0,-1.25],[6.5,1.25],[9.0,-1.25],[11.5,1.25],[14.0,-.2],[3.0,-3.6],[7.8,3.9]].map(([x,z])=>({x,z,type:0,off:true,vis:1}));")
+  "const MINES=[[-7.4,3.4],[-5.9,2.7],[-4.6,3.8],[-3.0,2.8],[1.5,1.25],[4.0,-1.25],[6.5,1.25],[9.0,-1.25],[11.5,1.25],[14.0,-.2],[3.0,-3.6],[7.8,3.9]].map(([x,z])=>({x,z,type:0,off:true,vis:1}));")
 R("{for(let i=0;i<40;i++){const x=-7+rnd()*45","{for(let i=0;i<0;i++){const x=-7+rnd()*45")
 R("MINES.push({x:-8.3,z:-3.0,off:true,type:0,vis:1},{x:-7.75,z:-3.35,off:true,type:0,vis:1},{x:-8.15,z:-3.75,off:true,type:0,vis:1});","")
 R("let exploded=!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9);","const mb=(MB||[]).find(q=>q[0]===k);if(mb)te=mb[1];let exploded=(!m.off&&SC.v>0&&t>=te&&te>=(SC.spinT??1e9))||(!!mb&&t>=mb[1]);")
-R("window.SHOT=s=>{const t=s.t||0;","window.SHOT=s=>{const t=s.t||0;MB=s.mb||null;HATCH&&(HATCH.rotation.z=s.hatch??-2.5);")
+R("window.SHOT=s=>{const t=s.t||0;","window.SHOT=s=>{const t=s.t||0;MB=s.mb||null;HATCH&&(HATCH.visible=s.hatch!=null,HATCH.rotation.z=s.hatch??-2.5);")
 R("const CHARS={};window.CHARS=CHARS;","""const CHARS={};window.CHARS=CHARS;let MB=null,HATCH=null;window.MINES85=MINES;
 // tapa de la cúpula del jefe abierta (gira hacia atrás) para que asome el comandante
 function addHatch(root){const g=new THREE.Group();g.position.set(-.55+.3,2.78,.38);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.04,24),MAT.oliva2);lid.position.set(-.3,0,0);lid.castShadow=true;g.add(lid);
