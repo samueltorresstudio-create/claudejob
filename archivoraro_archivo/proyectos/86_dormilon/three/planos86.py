@@ -39,6 +39,7 @@ REMUEVE = {"L": {"d": [-10, 470]}, "R": {"d": [380, 80], "hand": "fist", "prop":
 PALA = {"L": {"d": [120, 330], "front": 1}, "R": {"d": [260, 260], "hand": "fist", "prop": "pala", "ps": .75, "front": 1}}
 TIRA_PREP = {"L": {"d": [200, 160], "hand": "fist", "front": 1}, "R": {"d": [260, 180], "hand": "fist", "front": 1}}   # agarra la cuerda
 TIRA = {"L": {"d": [-120, 260], "hand": "fist", "front": 1}, "R": {"d": [-260, 200], "hand": "fist", "front": 1}}       # tira hacia atrás
+APUNTA = {"L": {"d": [330, -40], "hand": "fist", "front": 1}, "R": {"d": [120, 40], "hand": "fist", "prop": "fusil", "ps": .55, "front": 1}}   # el enemigo apunta por el agujerito
 MIRA = {"L": {"d": [120, -300], "hand": "fist", "front": 1}, "R": {"d": [160, -260], "hand": "fist", "front": 1}}
 CUBRE = {"L": {"d": [120, -380], "hand": "fist", "front": 1}, "R": {"d": [120, -380], "hand": "fist", "front": 1}}     # se tapa la cabeza (agachado)
 DORMIDO = {"L": {"d": [-60, 470]}, "R": {"d": [-60, 470]}}
@@ -90,6 +91,10 @@ shot("00e_fondo_y_enemigo", EP([(x, 2.3, 4.2, H[w]) for w, x in rep2], yaw=0, el
 shot("01a_gancho_nudo", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE, m=1.7),
      [dict(who="dm", foot=[1.55, -0.55], face="k_esfuerzo", pose=NUDO, lean=-6, head=[0, -10, 4], look=[8, -12])] + FONDO_E[:1],
      fx=[dict(t="polvo", p=[2.0, 2.95, -0.78], r=26, col="230,215,180")])
+# 01a2 (v1d: «con un francotirador enemigo cazándolos» → SE VE): la cámara sigue la línea del fusil hasta la colina, sin corte:
+# el cañón del enemigo asoma por el agujerito de la plancha y dispara (fogonazo y humo)
+shot("01a2_francotirador", dict(p=[0.45, 3.2, -2.6], l=[AG[0], AG[1] - .1, AG[2]], fov=4.2, show=["ojo_canon"], hide=HIDE_RIFLE),
+     fx=[dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=70), dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.9, r=30, n=6, sp=.6, rise=.4)])
 # … una bala enemiga rebota en el saco junto a su cabeza: él ni se inmuta; los de atrás se agachan tapándose
 shot("01b_gancho_bala", ep([(1.55, .55, -0.55, H['dm'])], extra=RIFLE, m=1.7),
      [dict(who="dm", foot=[1.55, -0.55], face="k_chulo", pose=NUDO, lean=-4, look=[8, -12]),
@@ -146,6 +151,9 @@ shot("08b_balas_plancha", dict(p=[PL[0] - 1.4, PL[1] + .9, PL[2] + 4.2], l=[PL[0
      fx=[dict(t="chispa", p=[PL[0] - .3, PL[1] + .35, PL[2] + .06], r=60), dict(t="chispa", p=[PL[0] + .35, PL[1] + .62, PL[2] + .06], r=44), dict(t="polvo", p=[PL[0] - .3, PL[1] + .35, PL[2] + .1], r=40, col="200,200,196")])
 shot("08c_enemigo_saluda", cam_en, [dict(who="en", foot=EN, face="k_contento", pose=SALUDA, legIK=SENTADO, lean=6, head=[0, 14, 8], look=[-14, -4], zBias=.2)],
      fx=[dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=24)])
+# 08d (v1d: «Mira y dispara por un agujerito» → SE VE): pegado a la chapa, apunta con el fusil metido en el agujero
+shot("08d_apunta_agujero", dict(p=[PL[0] + 3.4, PL[1] + 1.55, PL[2] - 3.6], l=[PL[0] + .15, PL[1] + .85, PL[2] - .25], fov=30, show=["ojo_canon"]),
+     [dict(who="en", foot=[PL[0] + .7, PL[2] - .75], face="k_chulo", pose=APUNTA, legIK=SENTADO, lean=-14, head=[0, -16, -10], look=[-18, 0], zBias=.2)])
 # 09 AGUJERITO: la cámara se acerca al agujero del tamaño de una moneda (se para la música)
 shot("09_agujero", dict(p=[AG[0] - dv[0] * 3.2 + .4, AG[1] - dv[1] * 3.2 - .05, AG[2] - dv[2] * 3.2], l=[AG[0], AG[1] - .14, AG[2]], fov=31))   # 3/4: se ve el canto grueso del agujero y los sacos
 # 10–11 CORTE 1 · CASA: en pijama mira por la mirilla: luz… alguien pone el ojo fuera: negro, se lleva un susto

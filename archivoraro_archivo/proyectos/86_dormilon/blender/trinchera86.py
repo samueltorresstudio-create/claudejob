@@ -406,6 +406,12 @@ for sd in (-1, 1): ell(ns, (PX + sd * (PW / 2 + .02), yt + .07, PZF), (.26, .11,
 ns.finish()
 ojo = OB('ojo_plancha', 0)                   # el ojo del tirador tapando el agujero (oculto salvo cuando hace falta)
 ojo.box((PX, cy0, PZF - T / 2 - .03), (HW_ * 2.6, HH_ * 2.6, .01), M['eye']); ojo.finish()
+oc = OB('ojo_canon', .004)                  # el fusil del francotirador asomando POR el agujerito (solo en los planos que lo piden con show)
+oc.cyl((PX + .004, cy0 - .006, PZF - .9), (PX + .004, cy0 - .006, PZF + .22), .013, M['rifle'], seg=10)
+oc.cyl((PX + .004, cy0 - .006, PZF + .18), (PX + .004, cy0 - .006, PZF + .23), .017, M['rifle'], seg=10)
+oc.box((PX + .004, cy0 - .03, PZF - .75), (.05, .07, .5), M['riflew'])
+oc.cyl((PX + .004, cy0 + .045, PZF - .95), (PX + .004, cy0 + .045, PZF - .55), .022, M['rifle'], seg=10)    # mira telescópica (detrás de la chapa)
+oc.finish()
 # fondo: lomas suaves y un pueblo en ruinas a la derecha
 hl = OB('colinas', 0, smooth=True)
 for i in range(14):
