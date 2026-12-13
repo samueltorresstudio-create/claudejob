@@ -18,3 +18,19 @@ Reglas sacadas de la referencia (`referencias/ref_guerra_x2/mov.jpg`, hojas 01, 
 | b6 avanza | El tanque arranca (balanceo hacia atrás), el comandante chulo señala al frente con el puro; los soldados caminan detrás. Cámara baja con la mina en primer término. |
 | b7 bum | BUM con temblor de cámara: el comandante sale disparado hacia arriba (brazos arriba, lean −12), la gorra humeando, el tanque se levanta y cae. |
 | b8 final | El sargento salta sobre la mina de al lado (mismo salto que el bailarín) con cara chula; el bailarín le mira sonriendo; el sij se ríe echándose atrás. Al fondo el tanque humea. |
+
+## v2 · momentos (13-12-2026, el usuario: «es muy soso… a cada rato pasa algo distinto»)
+1. Saltos todos distintos (normal, encogido, estrella, con giro) con nube de polvo al caer; al final se señala los pies.
+2. El sargento llega corriendo y frena derrapando; grita con vapor de rabia; se le cae el quepis y lo recoge; el bailarín, ni caso: a la pata coja y pirueta.
+3. Brinco en spagat a la otra mina, «¡tachán!», brinco encogido; el sargento bota del susto y se cae de culo, pataleando.
+4. El sij y el gordito llegan; los del campamento dejan lo que hacen y le vitorean; reverencia del bailarín; el sargento se levanta y echa vapor otra vez.
+5. «¿Me concedes este baile?»: reverencia del sij, pirueta del bailarín, el gordito se cae de risa.
+6. Saluda al enemigo, salsa con la mano en la cadera; destello de prismáticos en la línea enemiga.
+7. El comandante: prismáticos → baja los prismáticos sorprendido → se parte de risa → se escurre por la escotilla → vuelve a salir aporreando la torreta; uno de los suyos se cae al suelo de risa; el tanque echa humo al ralentí.
+8. Imita al bailarín dando botes en la escotilla; el de encima del tanque imita el baile; el otro aplaude.
+9. Pisan de puntillas (arena que salta), alivio y bote; el otro bota de alegría.
+10. El motor ruge (humo negro, tirón del tanque); los dos soldados le vitorean en primer plano; la arena tiembla encima de la mina.
+11. Baño: el bailarín suelta la pluma; el sargento aparece; cae el coche, salta el muelle, el patito bota, al bailarín se le cae el salacot.
+12. ¡BUM!: el comandante sale disparado dando una vuelta, la gorra aún más alto y le cae en la cabeza; rueda que sale rodando; un soldado cae de espaldas y pierde el casco.
+13. Asoma tiznado, gorra humeando, tose humo negro, se enfada.
+14. El sargento mira a los lados, tantea la mina con el pie, se sube y baila; todos se le unen; se le vuela el quepis.
