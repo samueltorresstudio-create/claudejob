@@ -254,12 +254,17 @@ def puntillas(c, T, t0, dur=1.4):   # se queda a la pata coja como una bailarina
 def piruleta(c, T, t0, dur=.8, vueltas=3):   # pirueta: se da la vuelta varias veces (cambia de lado), puntillas
     x = (T - t0) / dur; c = dict(c); c["flip"] = (int(x * vueltas * 2) % 2 == 1) != bool(c.get("flip")); c["squash"] = -.04
     c["legIK"] = {"hip": [0, -15], "L": [-10, 0], "R": [60, -200], "kneeOut": .7}; c["pose"] = P2([200, -500], [200, -500]); return c
-def tumbado(c, t, t0, t1, lado=-1, sube=.4):   # se cae de espaldas (de risa o del susto) y pataleando; se levanta en t1
-    k = ss(t0, t0 + .3, t) * (1 - ss(t1, t1 + sube, t)); c = dict(c)
+def tumbado(c, t, t0, t1, lado=-1, sube=.4):   # v6 (el usuario: «se tira al suelo y está muy raro»): ya no gira como una tabla;
+    # se cae DE CULO al suelo partiéndose de risa: piernas abiertas hacia delante, se mece hacia atrás, patalea y se agarra la barriga; se levanta en t1
+    k = ss(t0, t0 + .28, t) * (1 - ss(t1, t1 + sube, t)); c = dict(c)
     if k <= 0: return c
-    c["rot"] = lado * 82 * k; c["zBias"] = 1.2; c["noCast"] = True; w = math.sin(t * 13)
-    c["legIK"] = {"hip": [0, 10], "L": [-40, -180 * max(0, w) * k], "R": [40, -180 * max(0, -w) * k], "kneeOut": .7}
-    c["pose"] = P2([300 + 80 * w, -200], [300 - 80 * w, 100]); c["risa"] = 1; return c
+    a = t - t0; bote = .1 * math.exp(-a * 7) * abs(math.sin(a * 18)) if a > .28 else 0
+    w = math.sin(t * 12); rock = math.sin(t * 5.5)
+    c["legIK"] = {"hip": [0, (300 - 180 * bote) * k], "L": [-430 * k, (-60 - 260 * max(0, w)) * k], "R": [430 * k, (-60 - 260 * max(0, -w)) * k], "kneeOut": .8, "rotL": -35 * k, "rotR": 35 * k, "fijo": 1}   # pies fuera del cuerpo para que se vean las piernas
+    c["lean"] = c.get("lean", 0) * (1 - k) + (-13 + 11 * rock) * k; c["head"] = [0, (-16 + 8 * rock) * k, 6 * rock * k]
+    slap = max(0, math.sin(t * 9))
+    c["pose"] = P2([170, 300], [170, 300]) if int(t * 1.6) % 2 == 0 else P2([330, 420 - 60 * slap], [330, 420 - 60 * slap])   # se agarra la barriga / palmadas en el suelo
+    c["risa"] = 1; c.pop("rot", None); return c
 def gorra(who, base, T, t0, dur, dx=0, dz=0, up=1.0, spin=540, fin=None, hatch_up=None, did=None):
     """gorra/casco que sale volando: vuelve a la cabeza (fin=None) o cae al suelo (fin='suelo'). Devuelve el objeto o None."""
     u = (T - t0) / dur
@@ -613,7 +618,7 @@ def cam_seg(i, tau):
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
     if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
     if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
-    if i == 15: return path([F(0, [(-10.6, 4.2), (-5.9, 2.7, 2.6), (-11.4, 1.0), (-11.9, -.4)], -112, ch=2.3, fov=42), F(d * .5, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.9), (-11.4, 1.0), (-11.9, -.4)], -118, ch=2.0, fov=41, k=.7), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.66)], tau)
+    if i == 15: return path([F(0, [(-10.6, 4.2), (-7.4, 3.4, 2.6)], -116, ch=1.8, fov=40, k=.82), F(2.4, [(-8.2, 3.6), (-7.4, 3.4, 2.6)], -118, ch=1.5, fov=38, k=.85), F(4.4, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.8)], -120, ch=1.6, fov=40, k=.82), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.72)], tau)   # v6: más cerca (antes plano general de 7 s)
     if i == 16: return path([C(0, [-9.7, 3.25, .1], [14, -.15, .05], 34), C(d * .6, [-9.4, 3.2, .05], [14, -.1, .05], 33.5), C(d, [-9.2, 3.15, .05], [14, -.05, .05], 33)], tau)
 BANO_Y = 23.04688
 FL = 1.25                     # vuelo de cámara entre frases (sin corte)
@@ -697,6 +702,7 @@ def suave(T, i, cs):
                     if k > 3: break
                     hb = dict(STAND, **(h.get("legIK") or {})); vs.append(hb[kk]); ws.append(math.exp(-k / 1.4))
                 lg[kk] = _avg(vs, ws)
+            if (c.get("legIK") or {}).get("fijo"): lg["fijo"] = 1
             c["legIK"] = lg
         if c.get("pose"):
             pz = {sd: dict(v) for sd, v in c["pose"].items()}
@@ -739,7 +745,7 @@ def frame(T, fps):
     f1 = [a - b for a, b in zip(l, p)]; f2 = [a - b for a, b in zip(l2, p2)]
     cosang = sum(a * b for a, b in zip(f1, f2)) / (math.hypot(*f1) * math.hypot(*f2) + 1e-9)
     angv = math.degrees(math.acos(max(-1, min(1, cosang)))) * fps; mv = math.dist(p, p2) * fps
-    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(1, max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60))
+    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(.55, .55 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope más bajo (antes 1: segundos de papilla)
     sc = tank_anim(T, tank_sc(T)) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
     if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM]]
@@ -761,7 +767,7 @@ def frame(T, fps):
     fv = [l[0] - p[0], l[2] - p[2]]; n = math.hypot(*fv) or 1; rgt = [-fv[1] / n, fv[0] / n]
     for c in cs:
         lg = c.get("legIK")
-        if not lg or "rotL" not in lg: continue
+        if not lg or "rotL" not in lg or lg.get("fijo"): continue   # fijo: sentado/caído, no es un paso
         wd = c.get("wdir", [1, 0]); m = math.hypot(*wd) or 1; ff = (wd[0] / m * rgt[0] + wd[1] / m * rgt[1]) * (-1 if c.get("flip") else 1)
         a = abs(ff); sg_ = 1 if ff >= 0 else -1
         lg = dict(lg); lg["L"] = [lg["L"][0] * ff, lg["L"][1] * (1 + .35 * (1 - a))]; lg["R"] = [lg["R"][0] * ff, lg["R"][1] * (1 + .35 * (1 - a))]

@@ -147,3 +147,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - No centrar el principio en la MISMA acción (saltar sobre la mina una y otra vez): cada frase, una acción distinta y otros personajes haciendo cosas (pintar un cartel, sentarse, reverencia…).
 - Comprobar SIEMPRE que los vehículos no atraviesan a ningún personaje (ancho del tanque ±1,5 m a cada lado de su camino).
 - Prefiere escenas con más escala: varios tanques en lugar de uno, explotando uno a uno, con los nuestros tranquilos (sentados, riéndose) en primer plano.
+
+- (v5 del 85) Un personaje que «se tira al suelo» NO puede girar 80° como una tabla rígida: queda rarísimo. Debe caerse de culo con las piernas abiertas pataleando (pies fuera del cuerpo, ±430) y las manos en la barriga.
+- Las barbas deben ser una barba entera dentro de la cabeza, con mechones; nada de una banda negra alrededor de la mandíbula que se sale al mirar a un lado.
+- Los vuelos de cámara no pueden enseñar solo arena desenfocada: desenfoque con tope y algo reconocible siempre en el cuadro.

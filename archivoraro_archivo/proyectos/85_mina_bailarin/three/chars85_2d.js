@@ -153,11 +153,17 @@ const bigoteManillar = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Mat
   return `<path d="M${x},${y + 4} C${x - 70},${y - 40} ${x - 170},${y - 20} ${x - 220},${y + 10} C${x - 260},${y + 30} ${x - 290},${y - 10} ${x - 270},${y - 50} C${x - 300},${y - 10} ${x - 290},${y + 60} ${x - 220},${y + 52} C${x - 150},${y + 46} ${x - 70},${y + 40} ${x},${y + 30}
     C${x + 70},${y + 40} ${x + 150},${y + 46} ${x + 220},${y + 52} C${x + 290},${y + 60} ${x + 300},${y - 10} ${x + 270},${y - 50} C${x + 290},${y - 10} ${x + 260},${y + 30} ${x + 220},${y + 10} C${x + 170},${y - 20} ${x + 70},${y - 40} ${x},${y + 4}Z" fill="#a8582a" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${x - 40},${y + 14} C${x - 100},${y} ${x - 160},${y + 6} ${x - 200},${y + 24}" stroke="#d07a44" stroke-width="9" fill="none" opacity=".7"/>`; };
-// barba poblada negra (por debajo de la boca, para que se vea la expresión) + bigote
-const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), sh = lookSh();
-  return `<g transform="translate(${sh},0)"><path d="M232,860 C250,1000 330,1110 450,1150 C520,1172 660,1172 730,1150 C850,1110 930,1000 948,860 C900,930 850,980 790,1010 C760,${my + 70} 680,${my + 80} 590,${my + 80} C500,${my + 80} 420,${my + 70} 390,1010 C330,980 280,930 232,860Z" fill="#1e1a18" stroke="${TKc}" stroke-width="10"/>
-   ${[...Array(18)].map((_, i) => `<path d="M${300 + i * 34},${1020 + Math.sin(i) * 30} q8,30 -4,56" stroke="#4a4240" stroke-width="6" fill="none" opacity=".6"/>`).join('')}
-   <path d="M${m[0] - 110},${my - 58} C${m[0] - 60},${my - 92} ${m[0] + 60},${my - 92} ${m[0] + 110},${my - 58} C${m[0] + 70},${my - 46} ${m[0] - 70},${my - 46} ${m[0] - 110},${my - 58}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/></g>`; };
+// barba poblada negra v6 (el usuario: «la barba arréglala»; antes parecía una correa alrededor de la cara): barba entera que cubre
+// patillas, mejillas bajas y barbilla, con borde de mechones abajo y cuelga un poco por debajo de la cabeza; deja ver la boca; bigote unido
+const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my = Math.min(m[1], 1010), sh = lookSh() * .6, mx = m[0] + lookSh() * .4;
+  const bot = [[250, 960], [300, 1080], [370, 1160], [450, 1215], [530, 1245], [595, 1255], [660, 1245], [740, 1215], [820, 1160], [890, 1080], [940, 960]];
+  let d = `M222,780 C232,880 ${mx - 230},${my + 10} ${mx - 120},${my + 22} C${mx - 60},${my + 92} ${mx + 60},${my + 92} ${mx + 120},${my + 22} C${mx + 230},${my + 10} 958,880 968,780 L964,860`;
+  for (let k = bot.length - 1; k >= 0; k--) { const [x, y] = bot[k], [px, py] = k < bot.length - 1 ? bot[k + 1] : [964, 860]; d += ` Q${(x + px) / 2 + (k % 2 ? 14 : -14)},${(y + py) / 2 + 26} ${x},${y}`; }
+  d += ` Q236,880 222,780Z`;
+  const pelo = [...Array(22)].map((_, i) => { const x = 300 + i * 27, y = 1060 + Math.sin(i * 1.7) * 40 + (Math.abs(i - 11) < 4 ? 70 : 0); return `<path d="M${x},${y} q10,34 -2,62" stroke="#4e4644" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
+  return `<g transform="translate(${sh},0)"><path d="${d}" fill="#1e1a18" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>${pelo}
+   <path d="M300,930 C330,1030 400,1110 470,1150" stroke="#5a5250" stroke-width="10" fill="none" opacity=".5" stroke-linecap="round"/></g>
+   <path d="M${m[0] + lookSh() - 120},${my - 52} C${m[0] + lookSh() - 60},${my - 96} ${m[0] + lookSh() + 60},${my - 96} ${m[0] + lookSh() + 120},${my - 52} C${m[0] + lookSh() + 80},${my - 36} ${m[0] + lookSh() - 80},${my - 36} ${m[0] + lookSh() - 120},${my - 52}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/>`; };
 const puro = (f) => { const g = _g(f), m = g.m || [595, 1000], x = m[0] + lookSh() + 70, y = Math.min(m[1], 1010) + 6;
   return `<g transform="translate(${x},${y}) rotate(12)"><rect x="0" y="-16" width="170" height="34" rx="14" fill="#6a3e1e" stroke="${TKc}" stroke-width="8"/><rect x="40" y="-16" width="26" height="34" fill="#c8302a"/><circle cx="170" cy="1" r="14" fill="#f08a3a"/>
    <path d="M180,-14 C200,-60 170,-90 200,-130 C230,-170 200,-200 220,-240" stroke="#d8d4cc" stroke-width="12" fill="none" opacity=".6" stroke-linecap="round"/></g>`; };

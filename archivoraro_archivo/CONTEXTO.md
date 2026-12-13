@@ -504,3 +504,13 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - (86) El usuario: «Piensa 10 más, inventadas o reales, y haz un top de todas». Tanda 23 (`textos/ideas_2026-12-13_guerras_tanda23_video86.txt`): ciclista (viga en la cadena del tanque), lavacoches (agua en las cadenas que se congela), peluquero (tijeras al cable del tanque bomba Goliath), aguador (pozos vaciados: la torre de asedio se hunde en el barro), pirómano (contrafuego), saboteador (ruedas pinchadas en las dunas), aguafiestas (tren blindado sin agua), playero (arena caliente en las armaduras), electricista (desimantar el barco), tapicero (colchones contra el ariete). Top de las 15 en el mismo archivo: 1 acomodador, 2 lavacoches, 3 ciclista, 4 almirante, 5 peluquero. Esperando elección.
 - (86, 13-12) DATO DEL USUARIO: el 82 «el titiritero» llegó a **1,6 M** de visitas y el 80 «fusil doblado» a **1,4 M**.
 - (86) El usuario: «Piensa 5 muchísimo mejores que el acomodador». Tanda 24 (`textos/ideas_2026-12-13_guerras_tanda24_video86.txt`), con la misma forma que el 80/82: un soldado y un objeto contra un tirador que mata. Ideas: dormilón (fusil atado y el agujero de la plancha que se apaga como una mirilla), pastelero (carga hueca: le saca explosivo con una cuchara; embudo), hortelano (rincones del búnker; limpiaparabrisas), farolero (sombra chinesca del francotirador en la pared de la iglesia) y sabueso (seguir el cable del vigía; cable del cargador). Recomendada: el dormilón. Esperando elección.
+
+### Vídeo 85 · v6 (13-12-2026, en render)
+- Queja: «En el segundo 27 se tira al suelo un soldado y está muy raro, la barba arréglala, y haz otra comprobación para retener más».
+- Hecho:
+  - `tumbado()` ya no gira al personaje como una tabla: se cae DE CULO, patalea con las piernas abiertas y se agarra la barriga de risa. Afecta al sargento (frase 2), al cocinero (frase 4), a eb (frase 6, segundo 27) y a los enemigos del BUM. Lleva `legIK.fijo=1` para que el post-proceso de andar no cruce las piernas.
+  - Barba del sij (`barbaPoblada`): ahora es una barba entera con mechones, en vez de una correa negra que se salía de la cabeza.
+  - Retención:
+    - el desenfoque de los vuelos se limita a .55 (antes los segundos 18, 32 y 36 eran pura papilla de arena);
+    - la frase 15 tiene la cámara más cerca del sargento.
+- Archivos: video/85_bailarin_v6_SIN_VOZ{_VER,_SUBIR}.mp4 cuando termine el render.
