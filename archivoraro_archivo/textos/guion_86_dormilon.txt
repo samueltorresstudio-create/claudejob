@@ -1,0 +1,46 @@
+86 · EL DORMILÓN — guion v1 (13-12-2026). Idea: tanda 24, nº 1 (fusiles fijos de la 1.ª GM + mirilla). Plantilla: 82.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». ≈199 palabras ≈ 67 s a 2,97 palabras/s. «Verás:» al 66 %.
+Pedido del usuario: «muy interactiva y fluida, con muchas animaciones y efectos especiales, que no sea aburrida».
+
+PARA ELEVENLABS:
+Este francotirador ata su fusil a un caballete… y se echa a dormir, con un enemigo cazándolos.
+[angry] Su sargento le da una patada en la bota: «¡Nos están matando uno a uno… y tú echándote la siesta!»
+Pero él ni abre los ojos. Solo dice: «Cuando se apague la estrella, despiértame.»
+Y se pone más raro. Pasa la tarde moviendo el fusil un milímetro, y otro, mirando un solo punto de la colina.
+Luego ata un cordel al gatillo… y se lo enrolla en el dedo.
+Desde ese día le llaman «el dormilón». «Dormilón, ¿te traemos la almohada?»
+Mientras, en la colina, el francotirador enemigo está tranquilo detrás de una plancha de acero.
+Solo tiene un agujerito del tamaño de una moneda, y las balas le rebotan.
+Y ese agujerito es justo su error.
+Verás: es como la mirilla de la puerta de casa.
+Si ves luz, no hay nadie al otro lado. Si se pone negra… alguien está mirando.
+Y el agujero de la plancha tiene el cielo detrás: brilla como una estrellita.
+Así que el sargento vigila el puntito… brilla… brilla… y se apaga.
+[deadpan] No despierta al dormilón. Tira él del cordel… y la estrella vuelve a brillar.
+
+LISTA DE MOMENTOS (2-4 sucesos por frase; nada de iconos, «zzz», bocadillos ni rótulos; todo dentro de la escena)
+Sitios: trinchera (casi todo) + puerta de una casa para la mirilla. Cortes: 2 (ir a la puerta y volver). Al enemigo se le ve
+SIEMPRE por la mira del fusil o los prismáticos (sin corte).
+ 1. Fotograma 0: el dormilón aprieta el último nudo de un tirón (polvo de la cuerda), bosteza, se tapa los ojos con el casco y se
+    tumba. ¡Ping! una bala rebota en el saco de al lado y salta arena; ni se inmuta.
+ 2. Patada del sargento (la bota rebota), cara roja de rabia con vapor. Detrás un soldado asoma un casco en un palo: ¡ping!,
+    agujero y el casco sale girando (peligro demostrado). Dos soldados se tiran al suelo.
+ 3. Sin abrir los ojos levanta un dedo; la cámara se acerca a su cara; el sargento se queda de piedra (k_sorpresa) y mira a los demás.
+ 4. Pasa la tarde: la luz cambia de mediodía a naranja, las sombras giran. Primer plano de las manos girando el fusil un pelo;
+    el ojo en la mira; vista por la mira que salta un milímetro cada vez hasta la colina.
+ 5. El cordel va del gatillo a su dedo cruzando la trinchera; un soldado que pasa casi tropieza, se queda congelado a la pata coja,
+    todos contienen la respiración; el fusil no se mueve. Él se lo enrolla y se acurruca.
+ 6. El grupo le rodea riéndose: uno le pone una almohada, otro le tapa con una manta, otro se cae de la risa sobre los sacos.
+ 7. Prismáticos del sargento (máscara de prismáticos) → la colina → la plancha de acero; acercamiento al francotirador enemigo:
+    toma café, se atusa el bigote, chulo.
+ 8. Nuestras balas sacan chispas de la plancha (¡ping, ping!); el enemigo bosteza y saca el dedo por el agujero para saludar.
+ 9. Golpe de zoom al agujerito; música que se para.
+10. CORTE 1 → puerta de una casa por dentro, con mirilla: un niño mira, se ve luz.
+11. Fuera llega alguien (el sargento con gorro de dormir) y pega el ojo: la mirilla se pone negra; el niño da un respingo.
+12. CORTE 2 → vuelta a la trinchera, de noche al amanecer: por la mira, el agujero brilla con un destello de estrella.
+13. El sargento pegado a la mira, sudando; latido; el dormilón ronca con el cordel en el dedo; el puntito brilla… brilla… se apaga.
+14. El sargento tira del cordel: fogonazo, la cámara sigue la bala dorada por encima del campo (como el 82) y entra por el agujero;
+    estrella de impacto SIN LETRAS; el casco y el fusil del enemigo salen volando girando; el puntito vuelve a brillar.
+    El dormilón se da la vuelta sin despertarse; el sargento le coloca la almohada. Fundido a negro.
+quejas_usuario.md (A): 199 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país, «Verás:» al 66 %,
+cada frase con imagen que se puede dibujar con personajes, remata el que se burlaba. Pendiente: «sí» del usuario.
