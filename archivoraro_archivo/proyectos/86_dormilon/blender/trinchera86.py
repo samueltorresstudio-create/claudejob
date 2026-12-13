@@ -1,0 +1,320 @@
+# 86 · El dormilón — trinchera 1.ª GM en OTOÑO (escenario NUEVO, no reciclado: tierra de tiza blanca, revestimiento de mimbre trenzado,
+# chapas onduladas, abedules amarillos, hojas caídas, refugio con estufa) + COLINA enemiga con la PLANCHA DE ACERO agujereada en la cresta
+# (con el cielo detrás) + RECIBIDOR de una casa con la PUERTA y su MIRILLA (lejos, en x = -220, para la comparación de «Verás:»).
+# Coordenadas three.js: x a lo largo de la trinchera, y arriba, z hacia la cámara. Suelo de la trinchera y=0, terreno G=2.2. Enemigo hacia -z.
+# BAHÍA PRINCIPAL: x de -18 a 12, centro z=0, parapeto en z=-1. POSTE con el fusil atado en (POSTE_X, -0.78). La cuerda baja al dedo del dormilón.
+# PLANCHA en la cresta (PX, PZ) mirando a la trinchera; el agujero (AG) queda contra el cielo visto desde el poste.
+import bpy, bmesh, math, random, os, json
+from mathutils import Matrix, Vector
+OUT = os.path.dirname(os.path.abspath(__file__))
+bpy.ops.wm.read_factory_settings(use_empty=True)
+MATS = {}
+def mat(name):
+    if name in MATS: return MATS[name]
+    m = bpy.data.materials.new(name); m.use_nodes = True; MATS[name] = m; return m
+exec(open(os.path.join(OUT, 'obj_base.py')).read())
+random.seed(86)
+G = 2.2; HW = 1.0
+def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
+M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
+                         'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
+                         'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar']}
+def ell(o, c, sc, ry, m, seg=14, rings=8):
+    res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
+    o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
+PATH = [(-44, -3), (-26, -3), (-20, 0), (13, 0), (18, -4), (31, -4), (37, 0), (52, 0)]
+SEGS = list(zip(PATH[:-1], PATH[1:]))
+def dseg(x, z):
+    best = 1e9
+    for (a, b) in SEGS:
+        ax, az = a; bx, bz = b; dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz
+        t = max(0, min(1, ((x - ax) * dx + (z - az) * dz) / L2)); best = min(best, math.hypot(x - ax - t * dx, z - az - t * dz))
+    return best
+# cráteres (cerca de la trinchera pocos: es un frente tranquilo de francotiradores)
+CR = [(-8, -16, 2.4, .7), (14, -22, 3.0, .8), (-2, -31, 2.0, .5), (24, -12, 2.0, .5), (-20, -36, 3.2, .9), (9, -40, 2.2, .6), (-28, -14, 2.2, .6), (30, -33, 2.8, .7)]
+PX, PZ = 3.0, -62.0       # plancha del francotirador enemigo
+def ridge(x, z):          # la colina enemiga: loma alargada con la cresta en z≈-62 (más alta en el centro)
+    return 7.6 * math.exp(-((z - PZ) / 13.0) ** 2) * (0.75 + 0.25 * math.cos((x - PX) / 38.0)) + .5 * math.sin(x * .13) * math.exp(-((z - PZ) / 10.0) ** 2)
+def noise(x, z): return math.sin(x * .41 + 1.3) * math.sin(z * .53 - .7) + .6 * math.sin(x * .97 + z * .61) + .4 * math.sin(x * 1.9 - z * 1.3)
+def hgt(x, z, carve=True):
+    y = G + .14 * math.sin(x * .35 + z * .21) * math.sin(z * .4) + .05 * math.sin(x * 1.3 + z * .9) + ridge(x, z)
+    for (cx, cz, r, d) in CR:
+        q = math.hypot(x - cx, z - cz) / r
+        if q < 1.4: y += -d * max(0, 1 - q * q) ** 1.5 + .3 * d * math.exp(-((q - 1.05) / .18) ** 2)
+    d = dseg(x, z)
+    if d < 2.6: y = G + (y - G) * max(0, (d - 1.25) / 1.35)
+    if carve and d < HW + .12: y = 0 if d < HW else G * (d - HW) / .12
+    return y
+def grid(name, x0, x1, z0, z1, n, m, carve):
+    bm = bmesh.new(); vs = []
+    for j in range(m + 1):
+        row = []
+        for i in range(n + 1):
+            x = x0 + (x1 - x0) * i / n; z = z0 + (z1 - z0) * j / m; row.append(bm.verts.new((x, hgt(x, z, carve), z)))
+        vs.append(row)
+    for j in range(m):
+        for i in range(n):
+            f = bm.faces.new((vs[j + 1][i], vs[j + 1][i + 1], vs[j][i + 1], vs[j][i])); c = f.calc_center_median()   # normal hacia arriba (sin recalc)
+            wall = c.y < G - .2 and dseg(c.x, c.z) < HW + .3
+            dirt = noise(c.x, c.z) > .5 or any(math.hypot(c.x - a, c.z - b) < r for (a, b, r, _) in CR)
+            f.material_index = 2 if wall else (1 if dirt else 0)
+    bmesh.ops.transform(bm, matrix=Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1))), verts=bm.verts)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for k in ('grass', 'dirt', 'chalk'): me.materials.append(M[k])
+    for p in me.polygons: p.use_smooth = True
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me))
+grid('campo', -50, 56, -10, 10, 530, 110, True)
+grid('nomansland', -110, 110, -130, -10, 330, 220, False)
+grid('behind', -110, 110, 10, 60, 120, 30, False)
+w = OB('charcos', 0)
+for (cx, cz, r, d) in CR[:5]: w.cyl((cx, hgt(cx, cz) + .05, cz), (cx, hgt(cx, cz) + .07, cz), r * .4, M['water'], seg=20)
+w.finish()
+# ---------------- la trinchera: mimbre trenzado entre estacas, chapas onduladas a trozos, sacos solo arriba ----------------
+wk = OB('mimbre', 0, smooth=True); stk = OB('estacas', 0); sb = OB('sandbags', 0, smooth=True); db = OB('duck', .015); fs = OB('firestep', .03); ch = OB('chapas', .01)
+for si, ((ax, az), (bx, bz)) in enumerate(SEGS):
+    dx, dz = bx - ax, bz - az; L = math.hypot(dx, dz); ux, uz = dx / L, dz / L; ry = math.atan2(-uz, ux)
+    nx, nz = -uz, ux
+    if nz > 0: nx, nz = -nx, -nz
+    main = (ax, az) == (-20, 0)
+    P = lambda t, off: (ax + ux * t + nx * off, az + uz * t + nz * off)
+    for side in (1, -1):
+        off = side * HW
+        t = .5
+        while t < L - .2:               # estacas finas y torcidas
+            x, z = P(t, off - side * .07); stk.cyl((x, -.05, z), (x + random.uniform(-.04, .04), G + .22 + random.uniform(-.05, .08), z), .045, M['stake'], seg=7, r1=.035); t += .75
+        # tramos de chapa ondulada (unos sí, otros no: así la pared no es igual en todas partes)
+        t = 0
+        while t < L - .4:
+            l = random.uniform(2.5, 4.5)
+            if random.random() < .38 and t + l < L:
+                for k in range(int(l / .14)):
+                    x, z = P(t + .07 + k * .14, off - side * (.05 + .02 * (k % 2)))
+                    ch.box((x, .95, z), (.08, 1.7, .02), M['tin' if (k // 9) % 3 else 'rust'], ry=ry)
+            else:
+                for row in range(19):       # mimbre: varas horizontales que entran y salen entre las estacas
+                    y = .08 + row * .113; s = 0
+                    while s < l - .05:
+                        e = min(.75, l - s); x0, z0 = P(t + s, off - side * (.02 + .03 * ((row + int(s / .75)) % 2))); x1, z1 = P(t + s + e, off - side * (.02 + .03 * ((row + int(s / .75) + 1) % 2)))
+                        wk.cyl((x0, y + random.uniform(-.01, .01), z0), (x1, y + random.uniform(-.01, .01), z1), .052, M['wicker'], seg=6); s += e
+            t += l
+        rows = 2 if side == 1 else 1
+        for row in range(rows):
+            t = (.3 if row % 2 else 0)
+            while t < L:
+                x, z = P(t, off + side * .3); ell(sb, (x, G + .1 + row * .19, z), (.31, .12, .2), ry + random.uniform(-.08, .08), M['sandbag' if random.random() < .7 else 'sandbag2'])
+                t += .6
+    t = .1
+    while t < L - .1:                    # tarimas en A (rejilla de listones)
+        x, z = P(t + .1, 0); db.box((x, .12, z), (.11, .04, .74), M['duck'], ry=ry + math.pi / 2 + random.uniform(-.03, .03)); t += .2
+    for o2 in (-.3, .3):
+        x, z = P(L / 2, o2); db.box((x, .07, z), (L, .07, .07), M['post'], ry=ry)
+    if main:
+        x, z = P(L / 2, .74); fs.box((x, .25, z), (L, .5, .5), M['chalk'], ry=ry)
+        t = 0
+        while t < L - .1:
+            x, z = P(t + .9, .74); fs.box((x, .52, z), (1.76, .06, .5), M['plank'], ry=ry); t += 1.8
+for o in (wk, stk, sb, db, fs, ch): o.finish()
+# ---------------- EL POSTE con el fusil atado (lo importante del vídeo) ----------------
+POSTE_X, POSTE_Z = 2.0, -.78
+po = OB('poste', .02)
+po.cyl((POSTE_X, .5, POSTE_Z), (POSTE_X, G + .26, POSTE_Z), .11, M['post'], seg=12)
+po.box((POSTE_X, G + .29, POSTE_Z), (.34, .07, .3), M['post'])               # tabla de apoyo arriba
+po.cyl((POSTE_X - .2, .5, POSTE_Z + .25), (POSTE_X - .05, G + .1, POSTE_Z + .02), .05, M['post'], seg=8)   # tornapuntas
+po.cyl((POSTE_X + .2, .5, POSTE_Z + .25), (POSTE_X + .05, G + .1, POSTE_Z + .02), .05, M['post'], seg=8)
+po.finish()
+# dirección del fusil: del poste a la plancha
+cy = hgt(PX, PZ, False); AG = (PX, cy + .62, PZ)
+R0 = Vector((POSTE_X, G + .42, POSTE_Z)); dv = (Vector(AG) - R0).normalized()
+fu = OB('fusil', .008)
+def along(a): return R0 + dv * a
+up = Vector((0, 1, 0)); side = dv.cross(up).normalized(); upv = side.cross(dv).normalized()
+fu.cyl(along(-.55) - upv * .05, along(.35), .045, M['riflew'], seg=8, r1=.035)          # culata y caja de madera
+fu.cyl(along(-.95) - upv * .1, along(-.55) - upv * .05, .07, M['riflew'], seg=8, r1=.05)
+fu.cyl(along(.3), along(.95), .014, M['rifle'], seg=8)                                  # cañón
+fu.cyl(along(-.25) + upv * .1, along(.15) + upv * .1, .028, M['rifle'], seg=10)         # mira telescópica
+fu.cyl(along(-.3) + upv * .1, along(-.25) + upv * .1, .036, M['rifle'], seg=10)
+fu.cyl(along(.15) + upv * .1, along(.2) + upv * .1, .036, M['rifle'], seg=10)
+for a in (-.15, .05): fu.box(tuple(along(a) + upv * .055), (.03, .06, .03), M['rifle'])
+fu.cyl(along(-.35) + side * .05, along(-.35) + side * .12 + upv * .02, .012, M['rifle'], seg=6)   # cerrojo
+fu.finish()
+TRIG = along(-.42) - upv * .07
+ro = OB('cuerdas_poste', 0, smooth=True)                 # cuerda atándolo al poste (vueltas)
+for k in range(5): ro.torus(tuple(Vector((POSTE_X, G + .3 + k * .035, POSTE_Z)) ), .13, .012, M['rope'], seg=14)
+for a in (-.1, .12):
+    c = along(a); ro.cyl(tuple(c + upv * .07), (POSTE_X + a * .3, G + .25, POSTE_Z), .01, M['rope'], seg=5)
+ro.finish()
+# cuerda del gatillo: baja por la pared y cruza la trinchera hasta la mano del dormilón (en el escalón de tiro, a la izquierda del poste)
+HAND = (POSTE_X - 1.2, .72, .3)   # duerme SENTADO en una caja contra la pared de atrás (en 2D se lee mejor que tumbado)
+cd = OB('cuerda', 0)
+pts = [tuple(TRIG), (POSTE_X - .12, 1.6, -.5), (POSTE_X - .3, .62, -.5), (POSTE_X - .6, .36, -.2), (POSTE_X - 1.05, .36, .15), HAND]   # cruza la trinchera a la altura del tobillo
+for a, b in zip(pts[:-1], pts[1:]): cd.cyl(a, b, .008, M['cord'], seg=5)
+cd.finish()
+# el sitio del dormilón: manta en el suelo junto a la pared de atrás, mochila de almohada, termo y la lata con la vela
+dm = OB('sitio_dormilon', .02)
+dm.box((POSTE_X - 1.3, .17, .5), (2.0, .04, .62), M['blanket'], ry=.02)
+ell(dm, (POSTE_X - 2.2, .28, .55), (.26, .13, .2), .1, M['canvas'])
+dm.box((POSTE_X - 1.2, .3, .7), (.62, .4, .38), M['crate'], ry=.05); dm.box((POSTE_X - 1.2, .51, .7), (.64, .04, .4), M['post'], ry=.05)
+dm.cyl((POSTE_X - .2, .15, .78), (POSTE_X - .2, .38, .78), .05, M['metal'], seg=10)
+dm.finish()
+# ---------------- atrezo de la trinchera: refugio con estufa, teléfono, letrero, farolillos, abrigos, ollas ----------------
+rf = OB('refugio', .03)
+rf.box((-6, .95, 1.05), (1.2, 1.9, .2), M['dark'])
+rf.cyl((-6.65, 0, .95), (-6.65, 1.95, .95), .1, M['post'], seg=12); rf.cyl((-5.35, 0, .95), (-5.35, 1.95, .95), .1, M['post'], seg=12)
+rf.box((-6, 1.99, .95), (1.55, .22, .24), M['post'])
+rf.cyl((-5.5, 1.7, 1.2), (-5.5, G + 1.3, 1.8), .07, M['iron'], seg=10)      # tubo de la estufa saliendo por arriba
+rf.cyl((-5.5, G + 1.3, 1.8), (-5.5, G + 1.42, 1.8), .11, M['iron'], seg=10)
+rf.finish()
+cv = OB('cortina', .01); cv.box((-6.2, 1.0, .92), (.6, 1.8, .03), M['blanket'], rz=.03); cv.finish()
+pr = OB('props', .03)
+pr.cyl((-3.4, 0, .66), (-3.4, .55, .66), .2, M['stove'], seg=14)                # estufa de hierro con cafetera
+pr.cyl((-3.4, .55, .66), (-3.4, .6, .66), .23, M['iron'], seg=14)
+pr.cyl((-3.4, .6, .66), (-3.4, .82, .66), .09, M['tin'], seg=12, r1=.07); pr.cyl((-3.32, .74, .66), (-3.2, .8, .66), .015, M['tin'], seg=5)
+pr.cyl((-3.4, .55, .66), (-3.4, 1.9, .9), .035, M['iron'], seg=8)
+pr.box((-8.2, 1.35, .92), (.32, .4, .2), M['phone']); pr.box((-8.2, 1.42, .82), (.12, .06, .06), M['dark'])   # teléfono de campaña
+pr.cyl((-8.2, 1.35, .82), (-8.6, 1.9, .92), .008, M['wire'], seg=4)
+for (x, z, r) in [(-1.0, .62, .2), (6.5, .6, -.2), (-11, .62, .3), (-12.6, .6, .5)]:
+    pr.box((x, .32, z), (.6, .34, .34), M['crate'], ry=r)
+pr.cyl((5.2, 0, .7), (5.2, .4, .7), .17, M['jar'], seg=14, r1=.12)        # tinaja del ron
+pr.cyl((5.2, .4, .7), (5.2, .48, .7), .06, M['dark'], seg=8)
+for x in [8.0, 8.3, 8.6]:                                                   # fusiles apoyados en la pared de atrás
+    pr.cyl((x, .1, .85), (x + .08, 1.35, .93), .03, M['riflew'], seg=8); pr.cyl((x + .08, 1.35, .93), (x + .1, 1.6, .94), .013, M['rifle'], seg=6)
+pr.box((-1.6, 1.8, .94), (1.0, .34, .04), M['plank']); pr.box((-1.6, 1.8, .91), (.82, .05, .02), M['dark'])   # letrero
+for (x, z) in [(-9.0, .86), (-9.4, .86), (10.0, .86)]:                     # abrigos colgados
+    pr.box((x, 1.45, z), (.34, .74, .08), M['coat']); pr.cyl((x, 1.84, z + .02), (x, 1.88, z + .1), .02, M['metal'], seg=5)
+for (x, z) in [(-4.4, .62), (9.2, .6), (-14, .6)]:
+    pr.cyl((x, 0, z), (x, .3, z), .14, M['metal'], seg=14, r1=.17)
+for (x, z) in [(3.6, .72), (-10.2, .7)]:
+    ell(pr, (x, .3, z), (.26, .2, .17), .3, M['canvas'])
+pr.cyl((-15.5, 1.4, -1.0), (-15.5, 3.0, -1.0), .05, M['metal'], seg=10); pr.box((-15.5, 3.05, -1.0), (.12, .16, .14), M['metal'])   # periscopio
+for k in range(10): x = random.uniform(-16, 10); pr.cyl((x, .12, random.uniform(-.3, .3)), (x, .2, random.uniform(-.3, .3)), .05, M['tin'], seg=8)
+pr.finish()
+LANT = [(-2.4, .86), (4.4, .86), (-10.4, .86), (-16, -.86)]
+fa = OB('farol', .01); fg = OB('farol_luz', .01)
+for (x, z) in LANT:
+    fa.box((x, 1.86, z), (.18, .04, .18), M['metal']); fa.box((x, 1.6, z), (.18, .04, .18), M['metal'])
+    for sx in (-1, 1):
+        for sz in (-1, 1): fa.cyl((x + sx * .08, 1.6, z + sz * .08), (x + sx * .08, 1.86, z + sz * .08), .012, M['metal'], seg=5)
+    fa.cyl((x, 1.88, z), (x, 1.98, z), .015, M['metal'], seg=5); fg.box((x, 1.73, z), (.13, .2, .13), M['flame'])
+fa.finish(); fg.finish()
+# alambrada baja delante y piquetes en espiral (tierra de nadie)
+wr = OB('alambradas', .005)
+for x in range(-36, 40, 4):
+    xx = x + random.uniform(-.3, .3); zz = -7.5; y0 = hgt(xx, zz)
+    wr.cyl((xx, y0 - .2, zz), (xx + random.uniform(-.15, .15), y0 + 1.0, zz), .05, M['iron'], seg=8)
+    for dy in (.35, .75): wr.cyl((xx, y0 + dy, zz), (xx + 4, hgt(xx + 4, zz) + dy, zz), .012, M['wire'], seg=5)
+    for k in range(4): wr.torus((xx + .5 + k, y0 + .4, zz - .4), .4, .012, M['wire'], seg=12, axis='X')
+wr.finish()
+# ---------------- otoño: hojas caídas por todas partes y matas secas ----------------
+lf = OB('hojas', 0)
+for i in range(2600):
+    x = random.uniform(-40, 46); z = random.uniform(-48, 26); d = dseg(x, z)
+    if HW + .1 < d < 1.4: continue
+    y = (.17 if d < HW else hgt(x, z) + .02)
+    if d < HW and random.random() < .5: continue
+    lf.box((x, y, z), (.12, .01, .08), M[random.choice(['leafy', 'leafo', 'leafr', 'leafo'])], ry=random.uniform(0, 3.14))
+lf.finish()
+tf = OB('matas', 0)
+for i in range(500):
+    x = random.uniform(-40, 46); z = random.uniform(-40, 20)
+    if dseg(x, z) < 1.7: continue
+    y = hgt(x, z)
+    for k in range(5):
+        a = k / 5 * 6.28 + random.uniform(0, 1); L = random.uniform(.18, .34)
+        tf.cyl((x, y - .02, z), (x + .07 * math.cos(a), y + L, z + .07 * math.sin(a)), .03, M['tuft'], seg=5, r1=.002)
+tf.finish()
+# ---------------- abedules y árboles de otoño (copas amarillas y naranjas) ----------------
+lv = OB('copas', 0, smooth=True); tk = OB('troncos', .02)
+def autumn_tree(x, z, s, birch):
+    y = hgt(x, z, False); tk.cyl((x, y - .3, z), (x + .1 * s, y + 3.2 * s, z), .18 * s, M['birch' if birch else 'tree'], seg=8, r1=.1 * s)
+    for (dx, dy, dz, r) in [(0, 3.6, 0, 1.1), (-.8, 3.0, .2, .85), (.8, 3.1, -.2, .9), (.2, 4.3, .3, .8), (-.3, 2.8, .8, .7)]:
+        lv.sph((x + dx * s, y + dy * s, z + dz * s), r * s, M[random.choice(['leafy', 'leafo', 'leafy'] if birch else ['leafo', 'leafr', 'leafg'])], seg=14, rings=9)
+for (x, z, s, b) in [(-30, 16, 1.3, 1), (-24, 19, 1.1, 1), (-34, 22, 1.5, 0), (16, 15, 1.2, 1), (22, 18, 1.4, 0), (30, 14, 1.0, 1), (-12, 24, 1.6, 0), (6, 26, 1.3, 1),
+                     (-42, -90, 2.2, 0), (-20, -98, 1.8, 1), (34, -95, 2.4, 0), (52, -88, 1.9, 1), (-60, -84, 2.0, 0), (70, -95, 2.2, 1)]:
+    autumn_tree(x, z, s, b)
+lv.finish(); tk.finish()
+dt = OB('tocones', .03)                     # árboles rotos en tierra de nadie (troncos pelados)
+for (x, z, h, r) in [(-14, -24, 3.2, .3), (20, -28, 2.6, .28), (-30, -46, 4.0, .34), (34, -50, 3.6, .3), (-4, -44, 1.6, .3), (12, -47, 2.2, .26)]:
+    y = hgt(x, z) - .2; dt.cyl((x, y, z), (x + .2, y + h, z + .1), r, M['tree'], seg=10, r1=r * .5)
+    for k in range(3): a = k * 2.1 + .4; dt.cyl((x + .1, y + h * .7, z), (x + .1 + .9 * math.cos(a), y + h * .7 + .7, z + .5 * math.sin(a)), r * .3, M['tree'], seg=6, r1=.02)
+dt.finish()
+# ---------------- LA COLINA ENEMIGA: trinchera en la cresta y la PLANCHA DE ACERO con su agujerito ----------------
+cr = OB('cresta', 0, smooth=True)
+for i in range(120):                         # sacos a lo largo de la cresta (su trinchera), dejando hueco en la plancha
+    x = PX - 36 + i * .6
+    if abs(x - PX) < 1.3: continue
+    z = PZ + .9 + .5 * math.sin(i * .2); ell(cr, (x, hgt(x, z, False) + .12 + (i % 2) * .16, z), (.34, .13, .21), 0, M['sandbag2'], seg=10, rings=6)
+cr.finish()
+# la plancha: mira a la trinchera (normal hacia +z), un poco inclinada; agujero cuadrado-redondeado de 9 cm en el centro
+pl = OB('plancha', .015)
+PW, PH, HOLE = 1.3, .95, .09
+yb = hgt(PX, PZ + .6, False) - .15
+cy0 = AG[1]                                  # centro del agujero
+def pbox(x0, x1, y0, y1, m='steel'): pl.box(((x0 + x1) / 2 + PX, (y0 + y1) / 2, PZ + .6), (x1 - x0, y1 - y0, .06), M[m], rx=-.08)
+pbox(-PW / 2, -HOLE / 2, yb, yb + PH); pbox(HOLE / 2, PW / 2, yb, yb + PH)
+pbox(-HOLE / 2, HOLE / 2, yb, cy0 - HOLE / 2); pbox(-HOLE / 2, HOLE / 2, cy0 + HOLE / 2, yb + PH)
+for (dx, dy) in [(-.5, .12), (.48, .1), (-.45, .8), (.5, .82)]: pl.sph((PX + dx, yb + dy, PZ + .64), .035, M['steel2'], sc=(1, 1, .5), seg=8, rings=5)   # remaches
+for (dx, dy, r) in [(-.3, .3, .05), (.25, .55, .06), (-.1, .72, .045), (.4, .3, .05), (-.42, .6, .04)]:   # marcas de bala (abolladuras brillantes)
+    pl.cyl((PX + dx, yb + dy, PZ + .62), (PX + dx, yb + dy, PZ + .66), r, M['steel2'], seg=10)
+pl.box((PX, yb - .05, PZ + .55), (1.5, .14, .3), M['iron'])
+pl.finish()
+for k in range(2):                           # sacos que sujetan la plancha
+    for sd in (-1, 1): pass
+ns = OB('nido_plancha', 0, smooth=True)
+for k in range(6):
+    sd = -1 if k < 3 else 1; x = PX + sd * (.85 + (k % 3) * .55); z = PZ + .5 + (k % 3) * .15
+    for row in range(3 - (k % 3)): ell(ns, (x, hgt(x, z, False) + .1 + row * .19, z), (.3, .12, .2), .2 * sd, M['sandbag2'])
+ns.finish()
+ojo = OB('ojo_plancha', 0)                   # el ojo del tirador tapando el agujero (oculto salvo cuando hace falta)
+ojo.box((PX, cy0, PZ + .5), (HOLE * 1.3, HOLE * 1.3, .04), M['eye']); ojo.finish()
+# fondo: lomas suaves y un pueblo en ruinas a la derecha
+hl = OB('colinas', 0, smooth=True)
+for i in range(14):
+    x = -140 + i * 22 + random.uniform(-5, 5); hl.sph((x, G - 6, -150 - random.uniform(0, 30)), 1, M['hill' if i % 2 else 'hill2'], sc=(random.uniform(18, 28), random.uniform(8, 12), 14), seg=24, rings=12)
+for i in range(9):
+    x = -110 + i * 28 + random.uniform(-6, 6); hl.sph((x, G - 3, 75 + random.uniform(0, 20)), 1, M['hill2'], sc=(24, random.uniform(8, 12), 14), seg=24, rings=12)
+hl.finish()
+vil = OB('pueblo', .05)
+def house(x, z, w, d, h, ry=0):
+    y = hgt(x, z, False) - .2; vil.box((x, y + h / 2, z), (w, h, d), M['wall'], ry=ry)
+    vs = vil.prism([(-w / 2 - .25, 0), (w / 2 + .25, 0), (0, h * .6)], -d / 2 - .25, d / 2 + .25, M['roof'])
+    bmesh.ops.transform(vil.bm, matrix=Matrix.Translation(Vector((x, y + h, z))) @ Matrix.Rotation(ry, 4, 'Y'), verts=vs)
+for (x, z, w, d, h, ry) in [(-40, 36, 4, 3, 2.6, .2), (-34, 40, 3.4, 3, 2.2, -.1), (-46, 42, 3.6, 3.2, 2.4, .4)]:
+    house(x, z, w, d, h, ry)
+cx_, cz_ = -28, 44; y = hgt(cx_, cz_, False) - .2
+vil.box((cx_, y + 4, cz_), (2.4, 8, 2.4), M['wall']); vil.cyl((cx_, y + 8, cz_), (cx_, y + 11.5, cz_), 1.9, M['roof'], seg=4, r1=.02)
+vil.finish()
+# ---------------- EL RECIBIDOR (comparación de la mirilla) en x = -220 ----------------
+HX, HZ = -220.0, 0.0
+rc = OB('recibidor', .02)
+rc.box((HX, -.05, HZ), (6, .1, 5), M['floor'])
+rc.box((HX, 1.5, HZ - 2.5), (6, 3, .12), M['wallp']); rc.box((HX - 3, 1.5, HZ), (.12, 3, 5), M['wallp']); rc.box((HX + 3, 1.5, HZ), (.12, 3, 5), M['wallp'])
+rc.box((HX, .06, HZ - 2.42), (6, .12, .05), M['frame']); rc.box((HX - 2.94, .06, HZ), (.05, .12, 5), M['frame']); rc.box((HX + 2.94, .06, HZ), (.05, .12, 5), M['frame'])
+rc.box((HX, 2.9, HZ - 2.42), (6, .08, .05), M['frame'])
+rc.finish()
+dr = OB('puerta', .015)                       # puerta de madera con cuarterones, pomo de latón y la MIRILLA a 1,6 m
+DX, DZ, DH = HX + .3, HZ - 2.4, 2.1
+dr.box((DX, DH / 2, DZ), (1.0, DH, .07), M['door'])
+for (dx, dy, w_, h_) in [(-.22, .55, .38, .7), (.22, .55, .38, .7), (-.22, 1.4, .38, .7), (.22, 1.4, .38, .7)]:
+    dr.box((DX + dx, dy, DZ + .04), (w_, h_, .02), M['doorf'])
+dr.box((DX, DH + .06, DZ), (1.22, .12, .1), M['frame']); dr.box((DX - .56, DH / 2, DZ), (.1, DH, .1), M['frame']); dr.box((DX + .56, DH / 2, DZ), (.1, DH, .1), M['frame'])
+dr.sph((DX + .38, 1.0, DZ + .08), .045, M['brass'], seg=12, rings=8); dr.box((DX + .38, 1.0, DZ + .045), (.07, .2, .02), M['brass'])
+dr.cyl((DX, 1.6, DZ + .035), (DX, 1.6, DZ + .065), .035, M['brass'], seg=16)
+dr.finish()
+pe = OB('mirilla_luz', 0); pe.cyl((DX, 1.6, DZ + .066), (DX, 1.6, DZ + .07), .02, M['peep'], seg=16); pe.finish()
+po2 = OB('ojo_mirilla', 0); po2.cyl((DX, 1.6, DZ + .071), (DX, 1.6, DZ + .075), .021, M['eye'], seg=16); po2.finish()
+fu2 = OB('muebles', .02)
+fu2.box((HX - 2.0, .4, HZ - 2.1), (.9, .8, .4), M['door']); fu2.box((HX - 2.0, .82, HZ - 2.1), (.96, .04, .44), M['frame'])     # cómoda
+fu2.cyl((HX - 2.2, .84, HZ - 2.1), (HX - 2.2, 1.2, HZ - 2.1), .025, M['brass'], seg=8); fu2.cyl((HX - 2.2, 1.2, HZ - 2.1), (HX - 2.2, 1.42, HZ - 2.1), .18, M['shade'], seg=14, r1=.1)   # lámpara
+fu2.box((HX - 2.0, 1.9, HZ - 2.4), (.7, .5, .03), M['frame']); fu2.box((HX - 2.0, 1.9, HZ - 2.38), (.6, .4, .02), M['paint'])   # cuadro
+fu2.cyl((HX + 1.6, 0, HZ - 2.1), (HX + 1.6, 1.8, HZ - 2.1), .03, M['frame'], seg=8)   # perchero con abrigo y sombrero
+for a in range(4): fu2.cyl((HX + 1.6, 1.7, HZ - 2.1), (HX + 1.6 + .2 * math.cos(a * 1.57), 1.8, HZ - 2.1 + .2 * math.sin(a * 1.57)), .015, M['frame'], seg=5)
+fu2.box((HX + 1.75, 1.3, HZ - 2.0), (.3, .8, .12), M['coat'])
+fu2.cyl((HX + 1.4, 0, HZ - 1.9), (HX + 1.4, .55, HZ - 1.9), .12, M['jar'], seg=12)    # paragüero
+fu2.box((HX, .01, HZ - 1.2), (1.8, .02, 1.2), M['rug'])
+fu2.box((HX + 2.94, 1.6, HZ - .6), (.05, 1.0, .8), M['glass']); fu2.box((HX + 2.9, 1.6, HZ - .9), (.04, 1.1, .3), M['curtain']); fu2.box((HX + 2.9, 1.6, HZ - .3), (.04, 1.1, .3), M['curtain'])
+fu2.finish()
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera86.glb'), export_format='GLB', export_apply=True)
+INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZ + .6], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, 1.6, DZ + .07])
+json.dump(INFO, open(os.path.join(OUT, 'trinchera86_info.json'), 'w'))
+print('OK', INFO)
