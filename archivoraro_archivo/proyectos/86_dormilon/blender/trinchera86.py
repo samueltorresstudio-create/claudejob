@@ -308,15 +308,23 @@ zf = PZF + T / 2
 frame_plate(pl, PX - PW / 2, PX + PW / 2, yb, yt, PX, cy0, HW_, HH_, PZF - T / 2, zf, M['plate'], M['steel2'])
 # camuflaje pintado: manchas irregulares (sin tocar el agujero)
 random.seed(1986)
-for k in range(9):
+for k in range(6):                                      # camuflaje: pocas manchas grandes y SUAVES (curvas, sin picos), en tonos tierra
     while True:
-        mx, my = PX + random.uniform(-.4, .4), random.uniform(yb + .16, yt - .08)
-        if math.hypot((mx - PX) / 1.4, my - cy0) > .17: break
-    r = random.uniform(.07, .13); pts = []
-    for a in range(9):
-        aa = a / 9 * 2 * math.pi; rr = r * random.uniform(.6, 1.15)
-        pts.append((max(PX - PW / 2 + .01, min(PX + PW / 2 - .01, mx + rr * 1.4 * math.cos(aa))), max(yb + .01, min(yt - .01, my + rr * math.sin(aa)))))
-    pl.prism(pts, zf + .001 + k * .0004, zf + .003 + k * .0004, M[('camo1', 'camo2', 'camo3')[k % 3]])
+        mx, my = PX + random.uniform(-.38, .38), random.uniform(yb + .18, yt - .1)
+        if math.hypot((mx - PX) / 1.3, my - cy0) > .19: break
+    r = random.uniform(.09, .14); f1, f2 = random.uniform(0, 6), random.uniform(0, 6); pts = []
+    for a in range(24):
+        aa = a / 24 * 2 * math.pi; rr = r * (1 + .22 * math.sin(2 * aa + f1) + .1 * math.sin(3 * aa + f2))
+        pts.append((max(PX - PW / 2 + .02, min(PX + PW / 2 - .02, mx + rr * 1.5 * math.cos(aa))), max(yb + .02, min(yt - .02, my + rr * math.sin(aa)))))
+    pl.prism(pts, zf + .001 + k * .0004, zf + .003 + k * .0004, M[('camo1', 'camo3')[k % 2]])
+for k in range(40):                                     # remaches por todo el borde (se lee como chapa de acero de verdad)
+    t = k / 40; per = 2 * (PW + (yt - yb)); d = t * per
+    if d < PW: x, y = PX - PW / 2 + d, yb + .17
+    elif d < PW + (yt - yb): x, y = PX + PW / 2 - .035, yb + (d - PW)
+    elif d < 2 * PW + (yt - yb): x, y = PX + PW / 2 - (d - PW - (yt - yb)), yt - .035
+    else: x, y = PX - PW / 2 + .035, yt - (d - 2 * PW - (yt - yb))
+    x = max(PX - PW / 2 + .035, min(PX + PW / 2 - .035, x)); y = max(yb + .17, min(yt - .035, y))
+    pl.cyl((x, y, zf), (x, y, zf + .012), .01, M['steel'], seg=6)
 # impactos de plomo: salpicadura plana irregular (polígono en estrella), cráter oscuro y chorretón de óxido (prismas: sin engordar)
 for n_, (dx, dy, r) in enumerate([(-.3, -.12, .03), (.27, .1, .034), (-.18, .2, .026), (.36, -.2, .028), (-.38, .08, .024), (.12, -.24, .03), (.2, .24, .022), (-.08, -.3, .02)]):
     x, y = PX + dx, cy0 + dy; z = zf + .006 + n_ * .0003
@@ -606,45 +614,30 @@ for i in range(30):                                   # ladera de delante: resto
     else: ne.box((x, y + .1, z), (.45, .25, .3), M['crate'], ry=random.uniform(0, 3), rz=random.uniform(-.4, .4))
 ne.finish()
 # ---------------- v5 · NIDO DEL FRANCOTIRADOR (el usuario: «mejorar brutalmente la zona de la plancha, está muy mal y rara») ----------------
-# red de camuflaje combada sobre cuatro palos con ramas encima y flecos colgando, ramas clavadas en los sacos, matas en los sacos,
+# red de camuflaje echada sobre los sacos a los lados (con hojas), ramas clavadas en los sacos, matas en los sacos,
 # revestimiento de tablas detrás (por debajo de la línea del agujero), tarima, piedras, manta enrollada y caja de munición.
 random.seed(5086)
 nn = OB('nido_red', .01)
-nx0, nx1, nz0, nz1 = PX - 2.3, PX + 2.3, PZF + .2, PZ - 2.1
-yF = cy0 + .95; yB = hgt(PX, nz1, False) + 1.75
-for (x, z, yy) in [(nx0, nz0, yF), (nx1, nz0, yF), (nx0, nz1, yB), (nx1, nz1, yB)]:
-    nn.cyl((x, hgt(x, z, False) - .2, z), (x, yy + .04, z), .045, M['stake'], seg=6)
-NI, NJ = 14, 8; V = []
-for j in range(NJ + 1):
-    row = []
-    for i in range(NI + 1):
-        u, v = i / NI, j / NJ; x = nx0 + (nx1 - nx0) * u; z = nz0 + (nz1 - nz0) * v
-        y = yF + (yB - yF) * v - .28 * math.sin(math.pi * u) * math.sin(math.pi * v) + .025 * math.sin(i * 2.1 + j * 1.3)
-        row.append(nn.bm.verts.new((x, y, z)))
-    V.append(row)
+ytopS = yt + .14                                       # red echada por ENCIMA de los sacos a cada lado de la plancha (no tapa ni el agujero ni al tirador)
+def red_y(x, z, sd):
+    d = abs(x - PX) - (PW / 2 + .05); u = max(0, min(1, d / 1.9))
+    y = ytopS + .08 - (ytopS - base - .25) * u * u - .12 * ((z - PZF) / .5) ** 2
+    return y + .03 * math.sin(x * 9 + z * 7) + .05 * math.sin(x * 3.1)
 kn = nn.mi(M['net'])
-VB = [[nn.bm.verts.new((v.co.x, v.co.y - .012, v.co.z)) for v in row] for row in V]   # cara de abajo (vértices propios)
-for j in range(NJ):
-    for i in range(NI):
-        f = nn.bm.faces.new((V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])); f.material_index = kn
-        f2 = nn.bm.faces.new((VB[j + 1][i], VB[j + 1][i + 1], VB[j][i + 1], VB[j][i])); f2.material_index = kn
-def net_y(x, z):
-    u = (x - nx0) / (nx1 - nx0); v = (z - nz0) / (nz1 - nz0)
-    return yF + (yB - yF) * v - .28 * math.sin(math.pi * u) * math.sin(math.pi * v)
-for k in range(26):                                    # ramas y hojas encima de la red
-    x = random.uniform(nx0 + .2, nx1 - .2); z = random.uniform(nz1 + .2, nz0 - .1); y = net_y(x, z)
-    nn.ico((x, y + .07, z), random.uniform(.16, .3), M[('leafg', 'leafo', 'tuft', 'leafy')[k % 4]], sc=(1.3, .55, 1.0))
-    if k % 3 == 0: nn.cyl((x - .3, y + .03, z), (x + .35, y + .06, z + .1), .018, M['tree'], seg=5)
-for k in range(17):                                    # flecos de arpillera colgando del borde de delante
-    x = nx0 + .15 + k * (nx1 - nx0 - .3) / 16
-    if abs(x - PX) < .35: continue
-    L = random.uniform(.18, .42); y = net_y(x, nz0)
-    nn.prism([(x - .04, y), (x + .04, y), (x + .02 + random.uniform(-.02, .02), y - L), (x - .03, y - L * .85)], nz0 - .005, nz0 + .005, M[('net', 'camo1', 'camo3')[k % 3]])
-for sd in (-1, 1):                                     # cuerdas de los vientos
-    for (z, yy) in [(nz0, yF), (nz1, yB)]:
-        x = nx0 if sd < 0 else nx1; xg = x + sd * 1.1; zg = z + (.5 if z == nz0 else -.5)
-        nn.cyl((x, yy, z), (xg, hgt(xg, zg, False), zg), .008, M['rope'], seg=4)
-        nn.cyl((xg, hgt(xg, zg, False) - .1, zg), (xg, hgt(xg, zg, False) + .15, zg), .02, M['stake'], seg=5)
+for sd in (-1, 1):
+    NI, NJ = 12, 5; V = []
+    for j in range(NJ + 1):
+        z = PZF + .55 - j * (1.0 / NJ); row = []
+        for i in range(NI + 1):
+            x = PX + sd * (PW / 2 + .05 + i * 1.95 / NI); row.append(nn.bm.verts.new((x, red_y(x, z, sd), z)))
+        V.append(row)
+    for j in range(NJ):
+        for i in range(NI):
+            q = (V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i]) if sd > 0 else (V[j + 1][i], V[j + 1][i + 1], V[j][i + 1], V[j][i])
+            nn.bm.faces.new(q).material_index = kn
+    for k in range(9):                                 # hojas y ramitas enganchadas en la red
+        x = PX + sd * random.uniform(PW / 2 + .15, PW / 2 + 1.8); z = PZF + random.uniform(-.35, .4)
+        nn.ico((x, red_y(x, z, sd) + .05, z), random.uniform(.1, .2), M[('leafg', 'leafo', 'tuft', 'leafy', 'leafr')[k % 5]], sc=(1.3, .55, 1.0))
 nn.finish()
 nv = OB('nido_veg', .01)
 for sd in (-1, 1):                                     # ramas de camuflaje clavadas en los sacos a los lados de la plancha
