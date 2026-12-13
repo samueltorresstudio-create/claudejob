@@ -71,4 +71,12 @@ R("lane:tex(512,512,(g,w,h)=>{g.fillStyle='#6a4a30';","lane:tex(512,512,(g,w,h)=
 R("L.parse(B64(GCAMPO),'',g=>{prep(g.scene,false);g.scene.traverse(o=>{if(/^(arboles|setos|troncos|restos_tanque)/.test(o.name))o.visible=false;});buildVeg(scene,hgt,MAT);scene.add(g.scene);g.scene.traverse(o=>{if(o.name==='terreno')o.traverse(m=>{if(m.isMesh){m.castShadow=false;}});});if(++ready===2)window.DONE=true;});",
   "window.DES=buildDesert({scene,tex,blot,specks,STD,MAT,rnd,hash});window.CAMP=CAMP;if(++ready===2)window.DONE=true;")
 R("window.SHOT=s=>{const t=s.t||0;","window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);")
+# H · TANQUE NUEVO (13-12-2026, el usuario: «tanques mucho mejor»): blender/tanque85.py → tanque85.glb (cúpula del jefe en INFO.cupola)
+R("import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';","import GCRAB from './glb85_tanque.js';import INFO0 from './tanque85_info.js';")
+R("g.position.set(-.55+.3,2.78,.38);","const CU=INFO.cupola;g.position.set(CU[0]+.3,CU[1]+.01,CU[2]);")
+R("hole.position.set(-.55,2.765,.38);root.add(hole);","hole.visible=false;")
+R("const hp=new THREE.Vector3(-.55,2.76,.38);","const hp=new THREE.Vector3(...INFO.cupola);")
+R("P(sq('7',false),.34,.34,1.55,1.48,s*1.318,ry);","{const o=P(sq('7',false),.36,.36,-.62,2.02,s*.905,ry);o.rotation.x=-s*.25;}")
+# los dos tanques del fondo enemigo: copias del modelo nuevo (antes, cajas extruidas)
+R(" const WRK=new THREE.Group();"," for(const [x,z,ry] of [[57,-9,Math.PI+.15],[60,11,Math.PI-.2]]){const c=g.scene.clone(true);c.traverse(o=>{if(o.name==='antena')o.rotation.z=.05;});const G2=new THREE.Group();G2.add(c);G2.position.set(x,hgt(x,z)-.05,z);G2.rotation.y=ry;scene.add(G2);}\n const WRK=new THREE.Group();")
 open(sys.argv[2],'w').write(src);print('ok',n,'cambios')

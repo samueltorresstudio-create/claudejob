@@ -226,7 +226,7 @@ export function buildDesert(C){
     for(let i=0;i<4;i++)add(jerry,M.jerry,-2.3,1.68,-.75+i*.4,0,true,g);add(new THREE.BoxGeometry(.9,.25,1.6),M.lona,-1.9,1.6,0,0,true,g);
     for(let i=0;i<5;i++)add(new THREE.BoxGeometry(.18,.05,.5),M.goma,2.55,1.2-i*.0,-.9+i*.45,0,true,g).rotation.z=-.75;
     return g;}
-  tankE(57,-9,Math.PI+.15);tankE(60,11,Math.PI-.2);
+  // tanques del fondo: ahora son copias del modelo nuevo (scene85, tanque85.glb)
   tent(63,-1,1.4,3,4,1.8,false);tent(66,7,1.7,3,4,1.8,false);truck(64,-15,1.6,M.enemigo,false);
   {const y=hgt(61,3);rod([61,y,3],[61,y+6,3],.03,M.hierro);}
   // ---------- lejos: postes de telégrafo junto a la pista y cantil rocoso ----------
@@ -235,4 +235,87 @@ export function buildDesert(C){
   {const mesaM=STD({color:0xc89a68,roughness:1});for(let i=0;i<7;i++){const a=-.75+i*.2+rnd()*.06,R=420+rnd()*60;const x=Math.cos(a)*R,z=Math.sin(a)*R;const r0=30+rnd()*30,h=18+rnd()*16;
    const geo=new THREE.CylinderGeometry(r0*.8,r0*1.25,h,40,8);const p=geo.attributes.position,v=new THREE.Vector3();for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k);const an=Math.atan2(v.z,v.x),yy=v.y/h+.5;const n=1+.12*Math.sin(an*5+i)+.07*Math.sin(an*13+yy*7)+.05*Math.sin(yy*25);
      const sh=yy>.92?1:(yy<.3?1+(.3-yy)*.8:1);v.x*=n*sh;v.z*=n*sh;if(Math.abs(v.y-h/2)<.01)v.y+=Math.sin(an*3)*.6;p.setXYZ(k,v.x,v.y,v.z);}geo.computeVertexNormals();add(geo,mesaM,x,hgt(x,z)+h/2-3,z,rnd()*6,false);}}
+  // =================== MÁS DETALLE (13-12-2026, el usuario: «más detalles en los escenarios») ===================
+  const ell=(r,sx,sy,sz)=>{const g=new THREE.SphereGeometry(r,14,10);g.scale(sx,sy,sz);return g;};
+  // tela que ondea (banderín, manga de viento, toldos): plano con las x>0 moviéndose con t
+  function flag(par,x,y,z,w,h,mat,ry=0,amp=.12){const geo=new THREE.PlaneGeometry(w,h,10,4);geo.translate(w/2,0,0);const P0=geo.attributes.position.array.slice();
+    const m=add(geo,mat,x,y,z,ry,true,par);m.material.side=THREE.DoubleSide;UPD.push(t=>{const p=geo.attributes.position;for(let i=0;i<p.count;i++){const u=P0[i*3]/w;p.setZ(i,amp*u*Math.sin(t*5.2-u*6+P0[i*3+1]*2)+amp*.4*u*Math.sin(t*3.1-u*3));}p.needsUpdate=true;geo.computeVertexNormals();});return m;}
+  const penT=tex(256,128,(g,w,h)=>{g.fillStyle='#b8302a';g.beginPath();g.moveTo(0,0);g.lineTo(w,h/2);g.lineTo(0,h);g.fill();g.fillStyle='#e8dcc0';g.fillRect(0,h*.4,w*.55,h*.2);},[1,1]);
+  const penE=tex(256,128,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#e8d040':'#2a2a26';g.fillRect(i*w/4,j*h/2,w/4,h/2);}},[1,1]);
+  const sockT=tex(256,64,(g,w,h)=>{for(let i=0;i<5;i++){g.fillStyle=i%2?'#f0ece0':'#e0602a';g.fillRect(i*w/5,0,w/5,h);}},[1,1]);
+  const munT=crateT('MUNICIÓN','.303 · 1000 CART.');const comT=crateT('VÍVERES','GALLETA · CORNED BEEF');
+  // --- moto con sidecar (nuestra) y moto enemiga
+  function moto(x,z,ry,mat,side=true){const g=grp(x,z,ry);const w=new THREE.TorusGeometry(.3,.09,8,18);
+    for(const xx of[-.7,.7])add(w,M.goma,xx,.39,0,0,true,g);add(new THREE.BoxGeometry(1.1,.32,.24),mat,0,.66,0,0,true,g);add(new THREE.BoxGeometry(.5,.28,.3),mat,.15,.92,0,0,true,g);
+    add(ell(.2,1.3,.5,.9),M.goma,-.3,1.0,0,0,true,g);rod([.62,.7,0],[.55,1.25,0],.03,M.hierro,g);rod([.5,1.25,-.32],[.5,1.25,.32],.02,M.hierro,g);add(new THREE.CylinderGeometry(.09,.09,.08,12).rotateZ(Math.PI/2),M.cristal,.72,1.05,0,0,false,g);
+    rod([-.4,.45,.1],[.5,.45,.14],.04,M.hierro,g);
+    if(side){add(ell(.38,1.6,.7,.9),mat,-.05,.66,.8,0,true,g);add(w,M.goma,-.05,.39,1.05,0,true,g);rod([-.6,.5,.1],[-.2,.5,.7],.03,M.hierro,g);rod([.4,.5,.1],[.2,.5,.7],.03,M.hierro,g);
+      add(new THREE.BoxGeometry(.5,.04,.4),M.lona,-.1,.95,.8,0,true,g);}
+    return g;}
+  moto(-16.6,-7.6,-.6,M.pintura,true);moto(54.2,7.2,2.6,M.enemigo,true);moto(64.5,-6,1.2,M.enemigo,false);
+  // --- banderín del campamento y manga de viento (se mueven con el viento)
+  {const x=-15.6,z=-12.4,y=hgt(x,z);rod([x,y,z],[x,y+5.2,z],.04,M.madera);add(new THREE.SphereGeometry(.07,8,6),M.blanco,x,y+5.25,z);flag(G,x,y+4.85,z,1.3,.6,STD({map:penT,roughness:.9}),.4,.16);
+   for(const a of[0,2.1,4.2])rod([x,y+4.6,z],[x+Math.cos(a)*1.6,y,z+Math.sin(a)*1.6],.005,M.cuerda,G,3);}
+  {const x=-12.4,z=-14.2,y=hgt(x,z);rod([x,y,z],[x,y+3.6,z],.035,M.hierro);const sg=new THREE.CylinderGeometry(.22,.1,1.3,14,6,true);sg.rotateZ(Math.PI/2);sg.translate(.66,0,0);
+   const sm=add(sg,STD({map:sockT,side:THREE.DoubleSide,roughness:.9}),x,y+3.5,z,.4,true);UPD.push(t=>{sm.rotation.z=-.25+.08*Math.sin(t*2.3);sm.rotation.y=.4+.12*Math.sin(t*1.4);});}
+  {const x=61,z=3,y=hgt(x,z);flag(G,x,y+5.6,z,1.1,.6,STD({map:penE,roughness:.9}),.4,.14);}
+  // --- piedras pintadas de blanco bordeando los caminos del campamento (costumbre del ejército)
+  {const P=[];const line=(x0,z0,x1,z1,n)=>{for(let i=0;i<n;i++){const u=i/(n-1);P.push([x0+(x1-x0)*u+(hash(P.length)-.5)*.06,z0+(z1-z0)*u]);}};
+   line(-12.5,-4.3,-28.5,-5.2,34);line(-12.5,-2.6,-28.5,-3.0,34);line(-19.5,-5.4,-19.8,-12.5,14);line(-21.2,-5.4,-21.4,-12.5,14);
+   inst(new THREE.DodecahedronGeometry(.11,0),M.blanco,P.length,k=>{const [x,z]=P[k];return {x,y:hgt(x,z)+.03,z,s:[1.2,.6,1],ry:k};});}
+  // --- pirámide de bidones junto a la cocina, cajas de munición y víveres apiladas
+  {const jb=new THREE.BoxGeometry(.17,.46,.34);let k=0;for(let r=0;r<3;r++)for(let i=0;i<4-r;i++){const x=-21.6+i*.36+r*.18,z=-3.6;add(jb,M.jerry,x,hgt(x,z)+.23+r*.46,z,Math.PI/2+(hash(k++)-.5)*.1);}}
+  {const box=new THREE.BoxGeometry(.9,.42,.62);const cm=[M.madera,M.madera,M.madera,M.madera,STD({map:munT,roughness:.9}),STD({map:munT,roughness:.9})],vm=[M.madera,M.madera,M.madera,M.madera,STD({map:comT,roughness:.9}),STD({map:comT,roughness:.9})];
+   [[-15.8,-9.4,0,cm],[-15.8,-9.4,1,cm],[-14.85,-9.3,0,cm],[-15.3,-9.35,2,cm],[-23.2,-1.8,0,vm],[-23.2,-1.8,1,vm],[-22.3,-1.6,0,vm]].forEach(([x,z,l,m],i)=>add(box,m,x,hgt(x,z)+.21+l*.42,z,(hash(i+50)-.5)*.3));}
+  // --- palangana con espejo y toalla, y caseta de letrina lejos
+  {const g=grp(-24.4,-3.0,.9);for(const [a,b] of[[-.25,-.2],[.25,-.2],[0,.25]])rod([a,0,b],[a*.6,.85,b*.6],.02,M.madera,g);add(new THREE.CylinderGeometry(.28,.18,.14,16),M.olla,0,.9,0,0,true,g);
+   add(new THREE.CylinderGeometry(.26,.26,.02,16),STD({color:0x9ab0b8,roughness:.1,metalness:.3}),0,.95,0,0,false,g);rod([0,.85,-.2],[0,1.6,-.2],.02,M.madera,g);add(new THREE.BoxGeometry(.3,.4,.02),STD({color:0xd8e4e8,roughness:.05,metalness:.8}),0,1.45,-.19,0,false,g);
+   add(new THREE.PlaneGeometry(.3,.5),M.blanco,.25,.65,.1,1.2,false,g).material.side=THREE.DoubleSide;}
+  {const g=grp(-36.5,-1.5,.3);add(new THREE.BoxGeometry(1.1,2.1,1.1),M.madera,0,1.05,0,0,true,g);add(new THREE.BoxGeometry(1.3,.06,1.3),M.lonaOsc,0,2.14,0,0,true,g);add(new THREE.BoxGeometry(.06,.18,.18),M.oscuro,.56,1.8,0,0,false,g);}
+  // --- cañón antitanque en su pozo de sacos con red, junto a la calle de patrulla
+  {const g=grp(-15.6,-16.6,1.1);add(new THREE.BoxGeometry(1.3,.9,.06),M.pintura,.4,.75,0,0,true,g).rotation.y=Math.PI/2;
+   const br=new THREE.CylinderGeometry(.05,.06,2.4,12);br.rotateZ(Math.PI/2);add(br,M.pintura,1.6,.85,0,0,true,g);add(new THREE.CylinderGeometry(.09,.09,.3,12).rotateZ(Math.PI/2),M.pintura,.3,.85,0,0,true,g);
+   for(const s of[-1,1]){add(new THREE.TorusGeometry(.38,.1,8,18),M.goma,.1,.4,s*.6,0,true,g);rod([.1,.4,s*.6],[-1.6,.05,s*.9],.05,M.pintura,g);}
+   for(let i=0;i<14;i++){const a=-1.2+i*.18*1.0,R=1.9;add(ell(.3,1.3,.55,.9),M.saco,Math.cos(a)*R,.16+(i%2)*.0,Math.sin(a)*R*1.1,-a,true,g);add(ell(.3,1.3,.55,.9),M.saco,Math.cos(a+.09)*R,.42,Math.sin(a+.09)*R*1.1,-a,true,g);}
+   const nt=new THREE.PlaneGeometry(4.2,3.4,8,8);const p=nt.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.5-.12*(p.getX(i)**2+p.getY(i)**2)*.3);nt.rotateX(-Math.PI/2);nt.computeVertexNormals();add(nt,M.red,.2,1.35,0,0,true,g);}
+  // --- segundo camión (con lona) y bidones con bomba de mano
+  truck(-30.5,-15.2,.35,M.pintura,false);
+  {const x=-27.2,z=-13.0;for(let i=0;i<6;i++){const xx=x+(i%3)*.62,zz=z+Math.floor(i/3)*.62;add(new THREE.CylinderGeometry(.29,.29,.88,16),i%2?M.bidon:M.bidonR,xx,hgt(xx,zz)+.44,zz,i);}
+   rod([x,hgt(x,z)+.88,z],[x,hgt(x,z)+1.35,z],.025,M.hierro);rod([x,hgt(x,z)+1.35,z],[x+.3,hgt(x,z)+1.3,z],.02,M.hierro);}
+  // --- camellos tumbados junto a las palmeras (con manta), uno rumiando
+  function camello(x,z,ry,head=0){const g=grp(x,z,ry);const C=STD({color:0xb88a5a,roughness:1}),C2=STD({color:0x9a6e44,roughness:1});
+    add(ell(.5,1.9,.85,1.05),C,0,.48,0,0,true,g);add(ell(.38,1.1,1.0,.95),C,.05,.92,0,0,true,g);                     // cuerpo y joroba
+    add(new THREE.BoxGeometry(1.0,.03,1.15),STD({map:canvasT,color:0xc84a3a,roughness:1}),0,1.0,0,0,true,g).rotation.z=.05;      // manta
+    for(const s of[-1,1]){add(ell(.16,1.9,.7,.9),C2,.55,.14,s*.42,0,true,g);add(ell(.16,1.9,.7,.9),C2,-.55,.14,s*.42,0,true,g);}  // patas dobladas
+    const nk=new THREE.Group();nk.position.set(.82,.62,0);g.add(nk);const segs=[[.18,.22],[.32,.5],[.4,.78],[.42,1.0]];let pv=[0,0,0];segs.forEach(([a,b])=>{const pp=[a,b,0];rod(pv,pp,.12,C,nk,8);pv=pp;});
+    const hd=new THREE.Group();hd.position.set(...pv);nk.add(hd);add(ell(.14,1.9,.9,.85),C,.18,.02,0,0,true,hd);for(const s of[-1,1])add(new THREE.SphereGeometry(.035,6,5),M.oscuro,.16,.08,s*.1,0,false,hd);
+    for(const s of[-1,1])add(ell(.04,.6,1.4,.6),C2,.02,.14,s*.08,0,false,hd);
+    add(new THREE.CylinderGeometry(.03,.02,.45,6),C2,-.95,.5,0,0,false,g).rotation.z=.6;                                    // cola
+    UPD.push(t=>{hd.rotation.z=.15*Math.sin(t*1.3+head)-.1;hd.position.y=pv[1]+.015*Math.sin(t*6+head);nk.rotation.y=.12*Math.sin(t*.7+head);});return g;}
+  camello(-33.8,-12.2,1.9,0);camello(-35.6,-14.6,2.6,2);
+  // --- tierra de nadie: coche blindado quemado, cráter viejo, casco y restos, rodadas antiguas
+  {const g=grp(26,11,.7,-.1);add(new THREE.BoxGeometry(3.6,1.0,1.8),M.quemado,0,.9,0,0,true,g);add(new THREE.BoxGeometry(1.4,.6,1.5),M.quemado,-.3,1.65,0,.2,true,g);
+   add(new THREE.CylinderGeometry(.04,.05,1.4,8).rotateZ(Math.PI/2),M.quemado,.8,1.7,.1,.4,true,g);for(const [a,b] of[[-1.3,-.95],[1.3,-.95],[-1.3,.95]])add(new THREE.TorusGeometry(.38,.13,8,16),M.goma,a,.38,b,0,true,g);
+   add(new THREE.TorusGeometry(.38,.13,8,16),M.goma,1.9,.14,1.5,0,true,g).rotation.x=Math.PI/2;g.rotation.z=.12;}
+  {const x=12.5,z=-6.5,y=hgt(x,z);const cr=new THREE.RingGeometry(.5,1.6,24);cr.rotateX(-Math.PI/2);add(cr,STD({color:0x5a4430,roughness:1,transparent:true,opacity:.55,depthWrite:false}),x,y+.015,z,0,false);
+   add(new THREE.CircleGeometry(.6,18).rotateX(-Math.PI/2),STD({color:0x3a2c20,roughness:1}),x,y+.02,z,0,false);for(let i=0;i<10;i++){const a=i*.63,R=1.5+hash(i)*.8;add(new THREE.DodecahedronGeometry(.12+hash(i+9)*.12,0),M.roca2,x+Math.cos(a)*R,y+.05,z+Math.sin(a)*R,i);}}
+  add(ell(.22,1,.55,1.15),STD({color:0x6e6a48,roughness:.8,metalness:.3}),19.5,hgt(19.5,6.5)+.06,6.5,.6);                // casco abandonado
+  {const tr=[];for(let i=0;i<70;i++){const x=20+i*.4,z=-12+Math.sin(i*.08)*2.5;for(const s of[-1.1,1.1])tr.push([x,z+s,Math.atan2(.4,Math.cos(i*.08)*.2)]);}
+   const tg=new THREE.PlaneGeometry(.38,.42);tg.rotateX(-Math.PI/2);inst(tg,STD({color:0x8a6a48,transparent:true,opacity:.35,depthWrite:false,roughness:1}),tr.length,k=>{const [x,z,a]=tr[k];return {x,y:hgt(x,z)+.01,z,s:[1,1,1],ry:a};},false);}
+  // --- lado enemigo: cañón antiaéreo con red, pirámide de bidones, toldo con mesa y teléfono de campaña, cajas
+  {const g=grp(62.5,-4.5,2.4);for(const a of[0,Math.PI/2])add(new THREE.BoxGeometry(4.2,.18,.3),M.enemigo,0,.15,0,a,true,g);add(new THREE.CylinderGeometry(.45,.6,.6,14),M.enemigo,0,.5,0,0,true,g);
+   const T=new THREE.Group();T.position.set(0,.85,0);T.rotation.z=.55;g.add(T);add(new THREE.BoxGeometry(1.6,.45,.5),M.enemigo,.2,0,0,0,true,T);
+   const bb=new THREE.CylinderGeometry(.07,.09,4.4,12);bb.rotateZ(Math.PI/2);add(bb,M.enemigo,2.6,.05,0,0,true,T);add(new THREE.BoxGeometry(.06,1.1,1.6),M.enemigo,.9,.2,0,0,true,T);
+   for(const s of[-1,1])add(new THREE.CylinderGeometry(.08,.08,.9,10).rotateZ(Math.PI/2),M.hierro,-.2,.25,s*.32,0,true,T);
+   for(let i=0;i<12;i++){const a=i/12*6.283,R=3.2;add(ell(.3,1.3,.55,.9),M.saco,Math.cos(a)*R,.16,Math.sin(a)*R,-a,true,g);add(ell(.3,1.3,.55,.9),M.saco,Math.cos(a+.26)*R,.42,Math.sin(a+.26)*R,-a,true,g);}}
+  {for(let r=0;r<3;r++)for(let i=0;i<4-r;i++){const x=58.2,z=3.8+i*.6+r*.3;const c=new THREE.CylinderGeometry(.29,.29,.88,16).rotateX(Math.PI/2);add(c,i%2?M.bidon:M.enemigo,x,hgt(x,z)+.29+r*.52,z,Math.PI/2);}}
+  {const g=grp(60.5,9.5,1.3);const aw=new THREE.PlaneGeometry(3.2,2.4);aw.rotateX(-Math.PI/2+.1);add(aw,M.lona,0,2.1,0,0,true,g);for(const a of[-1.5,1.5])for(const b of[-1.1,1.1])rod([a,0,b],[a,2.1+(b<0?.12:-.12),b],.035,M.madera,g);
+   add(new THREE.BoxGeometry(1.4,.05,.7),M.madera,0,.76,0,0,true,g);for(const a of[-.6,.6])for(const b of[-.3,.3])add(new THREE.BoxGeometry(.05,.76,.05),M.madera,a,.38,b,0,true,g);
+   add(new THREE.BoxGeometry(.3,.2,.22),M.enemigo,-.3,.89,0,0,true,g);add(new THREE.BoxGeometry(.5,.02,.35),M.blanco,.25,.8,.05,.2,false,g);}
+  {const box=new THREE.BoxGeometry(.8,.4,.55);[[55.5,-3,0],[55.5,-3,1],[56.3,-2.8,0],[57.0,10.5,0],[57.6,10.8,0],[57.3,10.6,1]].forEach(([x,z,l],i)=>add(box,M.madera,x,hgt(x,z)+.2+l*.4,z,(hash(i+80)-.5)*.4));}
+  // --- campo de minas visto desde dentro: montoncitos de piedras con la punta pintada de rojo (marcas viejas), estacas con trapos, rueda suelta, matas
+  {const cairn=[[2,-9],[5.5,-12],[9,-10.5],[13,-13],[16,-9.5],[-2,-11],[20,-12.5],[3.5,-17]];cairn.forEach(([x,z],k)=>{const y=hgt(x,z);for(let i=0;i<6;i++)add(new THREE.DodecahedronGeometry(.16-.02*i,0),i>3?STD({color:0xb03a2a,roughness:.9}):M.roca,x+(hash(k*7+i)-.5)*.2,y+.08+i*.09,z+(hash(k*5+i)-.5)*.2,i);});
+   [[0,-6],[7,-7],[11,-15],[18,-6.5],[-4,-8]].forEach(([x,z],k)=>{const y=hgt(x,z);rod([x,y,z],[x+.05,y+1.1,z],.025,M.madera);flag(G,x+.05,y+1.0,z,.35,.22,STD({color:k%2?0xe8e0cc:0xc84a3a,roughness:1}),k,.06);});
+   add(new THREE.TorusGeometry(.4,.14,8,16),M.goma,6.2,hgt(6.2,-14)+.12,-14,0,true).rotation.x=1.35;add(new THREE.CylinderGeometry(.2,.2,.6,12),M.oxido,14.5,hgt(14.5,-7.5)+.12,-7.5,0,true).rotation.z=1.4;
+   for(let i=0;i<5;i++){const x=1+i*3.6,z=-19.5-hash(i)*2;add(new THREE.BoxGeometry(.5,.08,.12),M.madera,x,hgt(x,z)+.04,z,hash(i+3)*3,true);}}
   return {update:t=>UPD.forEach(f=>f(t)),G};}

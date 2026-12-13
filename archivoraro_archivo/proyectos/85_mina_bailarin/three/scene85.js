@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import {hgt85,buildDesert,CAMP} from './desierto85.js';import GCRAB from './glb83_crab.js';import INFO0 from './crab83_info.js';import {buildCalle} from './calle83.js';
+import {makeChar,CAST83} from './char83.js';import {buildVeg,WIND,groundColor,windify} from './veg83.js';import {hgt85,buildDesert,CAMP} from './desierto85.js';import GCRAB from './glb85_tanque.js';import INFO0 from './tanque85_info.js';import {buildCalle} from './calle83.js';
 const B64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);
@@ -216,7 +216,7 @@ function addMarks(root){
  const ser=decal(.9,.14,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#ecebe0';g.font=`bold ${h*.8|0}px "DejaVu Sans",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('T152368',w/2,h/2);});
  const P=(m,w,h,x,y,z,ry)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.y=ry;root.add(o);return o;};
  for(const s of [-1,1]){const ry=s>0?0:Math.PI;
-  P(sq('7',false),.34,.34,1.55,1.48,s*1.318,ry);       // cuadrado rojo delante del costado
+  {const o=P(sq('7',false),.36,.36,-.62,2.02,s*.905,ry);o.rotation.x=-s*.25;}       // cuadrado rojo delante del costado
                       // matrícula
  }
  window.MARKS=root;}
@@ -314,15 +314,16 @@ L.parse(B64(GCRAB),'',g=>{(async()=>INFO0)().then(info=>{INFO=info;prep(g.scene,
  g.scene.traverse(o=>{if(/^(rueda|rodillo|motriz|tensora|rotor|antena)/.test(o.name))PARTS[o.name]=o;});buildTracks();g.scene.traverse(o=>{if(/^(brazos|rotor)/.test(o.name))o.visible=false;});addHatch(g.scene);
  const wr=g.scene.clone(true);const BURN=MAT.quemado;wr.traverse(o=>{if(/^(brazos|rotor)/.test(o.name))o.visible=false;if(o.isMesh){o.material=(o.material===MAT.goma)?MAT.goma:BURN;}});
  wr.traverse(o=>{if(o.name==='torreta'||o.name==='torreta_det'){o.rotation.y=.9;o.position.y+=.15;}});
+ for(const [x,z,ry] of [[57,-9,Math.PI+.15],[60,11,Math.PI-.2]]){const c=g.scene.clone(true);c.traverse(o=>{if(o.name==='antena')o.rotation.z=.05;});const G2=new THREE.Group();G2.add(c);G2.position.set(x,hgt(x,z)-.05,z);G2.rotation.y=ry;scene.add(G2);}
  const WRK=new THREE.Group();WRK.add(wr);WRK.position.set(14,hgt(14,-10.5)-.25,-10.5);WRK.rotation.set(.04,.55,.12);addMarks(g.scene);
  CALLE=buildCalle(scene,{tex,STD,hgt});window.CALLE={Y0:CALLE.Y0,X0:CALLE.X0,Z0:CALLE.Z0};const H0=window.HGT;window.HGT=(x,z)=>{if(CALLE.G.visible){const [lx,lz]=CALLE.loc(x,z);if(Math.abs(lx)<35&&Math.abs(lz)<5.6)return CALLE.Y0+(Math.abs(lz)>3.05?.16:0);}return H0?H0(x,z):hgt(x,z);};
  {const nb=new THREE.Mesh(new THREE.BoxGeometry(1.98,.74,3.88),soilM);nb.position.set(51.0,hgt(50,0)+.34,0);nb.castShadow=nb.receiveShadow=true;scene.add(nb);const sl=new THREE.Mesh(new THREE.BoxGeometry(.04,.16,1.6),STD({color:0x14100c}));sl.position.set(50.0,hgt(50,0)+.6,0);scene.add(sl);} // nido: tierra con una tronera estrecha (antes un bloque negro) // parte de atrás del nido: tierra, no un bloque negro
  if(++ready===2)window.DONE=true;});});
 const CHARS={};window.CHARS=CHARS;let MB=null,HATCH=null;window.MINES85=MINES;
 // tapa de la cúpula del jefe abierta (gira hacia atrás) para que asome el comandante
-function addHatch(root){const g=new THREE.Group();g.position.set(-.55+.3,2.78,.38);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.04,24),MAT.oliva2);lid.position.set(-.3,0,0);lid.castShadow=true;g.add(lid);
+function addHatch(root){const g=new THREE.Group();const CU=INFO.cupola;g.position.set(CU[0]+.3,CU[1]+.01,CU[2]);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.29,.29,.04,24),MAT.oliva2);lid.position.set(-.3,0,0);lid.castShadow=true;g.add(lid);
  const hd=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.18),MAT.negro);hd.position.set(-.3,.04,0);g.add(hd);root.add(g);HATCH=g;
- const hole=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,24),MAT.negro);hole.position.set(-.55,2.765,.38);root.add(hole);
+ const hole=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,24),MAT.negro);hole.visible=false;
  window.TANK85=TANK;}
 // ---------- SHOT ----------
 window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(HATCH.visible=s.hatch!=null,HATCH.rotation.z=s.hatch??-2.5);if(CALLE)CALLE.G.visible=!!s.calle;{const f=s.fill??0;hemi.intensity=.95+f*.3;GS.children[0].material.uniforms.lift.value=f*.45;}WIND.value=t+(s.windT||0);if(s.sc)SC=Object.assign({x0:-14,v:0,t0:0,spinT:null},s.sc);used=0;POOL.forEach(p=>p.visible=false);
@@ -383,7 +384,7 @@ window.SHOT=s=>{const t=s.t||0;window.DES&&DES.update(t);MB=s.mb||null;HATCH&&(H
   r.setRenderTarget(DRT);r.render(scene,cam);r.setRenderTarget(null);DQ.material.uniforms.cn.value=cam.near;DQ.material.uniforms.cf.value=cam.far;r.render(DS,GC);
   depth=r.domElement.toDataURL('image/png');POOL.forEach((p,i)=>p.visible=vis[i]);motes.visible=mv;birds.visible=bv;sky.visible=true;}
  r.render(scene,cam);r.copyFramebufferToTexture(FBT);r.render(GS,GC);
- const hp=new THREE.Vector3(-.55,2.76,.38);TANK.updateMatrixWorld(true);hp.applyMatrix4(TANK.children[0]?TANK.matrixWorld:TANK.matrixWorld);
+ const hp=new THREE.Vector3(...INFO.cupola);TANK.updateMatrixWorld(true);hp.applyMatrix4(TANK.children[0]?TANK.matrixWorld:TANK.matrixWorld);
  return {hatchW:hp.toArray(),img:r.domElement.toDataURL('image/jpeg',.92),depth,sun:SUNDIR.toArray(),cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()},tx};};
 // distancia (z de vista, metros) codificada en RGB de 24 bits: d = (R*65536+G*256+B)/16777215*400
 const DRT=new THREE.WebGLRenderTarget(W,H,{depthTexture:new THREE.DepthTexture(W,H,THREE.UnsignedIntType)});
