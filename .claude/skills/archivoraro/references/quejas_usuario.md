@@ -159,3 +159,49 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
   - Plano final con muchas cosas: los personajes abajo y abiertos a los lados; lo importante (tanques) arriba sin nada delante. Nada de sombrillas/extras tapando.
   - Vuelos de cámara: la mirada sube con la cámara (no mirar al suelo a mitad de vuelo).
 - (13-12-2026, vídeo 85) Las frases de diálogo (enfado, pregunta) deben sonar DISTINTAS a la narración: generarlas aparte con otra ref/tono y comprobar que la pregunta sube al final.
+
+## 13-12-2026 · vídeo 86 «el dormilón»: correcciones de los bocetos v2→v4 (valen para TODOS los vídeos)
+El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer los mismos errores en los siguientes vídeos».
+
+- [ ] **ESCENARIO LLENO** («pon más detalles», «los campos de guerra los veo muy vacíos», «los fondos están muy sosos»).
+  - Trinchera con vida: baldas con latas, fiambreras colgadas, papeles clavados, máscaras de gas, mesa con naipes, pico y pala, barril, cajas de munición, cable del teléfono, escalas, casquillos, camilla y brasero.
+  - Tierra de nadie con cráteres, varios cinturones de alambrada, caballos de frisa, piquetes torcidos, árboles rotos, restos (cañón, carro volcado, cascos, sacos).
+  - Horizonte con cosas que se reconozcan: globos cautivos, biplanos, molino, iglesia en ruinas, pueblo, filas de chopos, almiares, setos, postes del telégrafo, columnas de humo.
+  - Nada de lomas lisas vacías.
+- [ ] **OBJETOS CLAVE MODELADOS DE VERDAD** («la plancha metálica es rarísima, está muy mal y rara»).
+  - Un objeto protagonista (plancha, puerta, arma) no puede ser 4 cajas.
+  - Forma real: agujero de verdad con canto, remaches, aro alrededor del agujero, impactos con chorretones.
+  - Va embutido en su sitio: sacos pegados al canto, sin rendijas por las que se vea el cielo.
+  - El camuflaje pintado son pocas manchas grandes y SUAVES (curvas). Las manchas en estrella o con picos quedan rarísimas.
+  - Para pegatinas finas usar `prism()`, no `box()`: obj_base engorda las cajas pequeñas unos mm y salen asteriscos gigantes.
+- [ ] **NADA QUE TAPE A LOS PERSONAJES NI AL OBJETO CLAVE.**
+  - Un toldo o red por encima del puesto tapaba al enemigo desde su cámara y se veía negro por debajo. La red va echada sobre los sacos de los lados.
+  - Los flecos colgando dejaban sombras raras encima de la chapa.
+  - El periscopio le tapaba la cara al enemigo.
+  - Antes de dar por buena una pieza nueva, mirar TODOS los planos donde sale.
+- [ ] **ALAMBRADA REALISTA** («la alambrada mejórala»).
+  - Nunca aros negros sueltos (torus): parecen hulahops.
+  - Concertina = espiral CONTINUA de alambre fino, algo irregular, con púas.
+  - Piquetes de hierro con el rabo en espiral arriba, 3 hilos de espino tensos con comba y púas cada 25 cm, una diagonal en cruz y vientos a estaquillas.
+  - Color acero oxidado (gris), no negro, y sin tinta.
+  - Funciones `pua()`, `espino()`, `concertina()` y `piquete()` en `86_dormilon/blender/trinchera86.py`: reutilizarlas.
+- [ ] **ACCESORIOS BIEN HECHOS** («mejora todo lo de gorros, cascos, bigotes, barbas»).
+  - Bigotes con mechones y dos tonos (morsa) o con puntas enceradas y brillos (káiser).
+  - Barba de días = sombra azulada + puntitos recortados a la zona de la mandíbula.
+  - Gorra alemana con cinta y vivo rojo y escarapelas pequeñas.
+  - Casco con barboquejo y sin logos inventados.
+  - Ningún gorro tapa la boca.
+  - Revisarlos en una galería de cabezas a tamaño grande antes de los bocetos.
+- [ ] **DISPARO CON TIEMPO** («mejora mucho la animación de disparo»).
+  - Nunca un fogonazo suelto en un solo plano. Tres tiempos: anticipación (tira de la cuerda tensa, el fusil tiembla), DISPARO (fogonazo con estrella, núcleo blanco, chispas, onda, humo que sale en la dirección del cañón, luz del fogonazo en la escena y retroceso del arma) y después humo y reacción.
+  - Cámara del disparo detrás del arma, mirando hacia donde va la bala, con el fogonazo entero dentro del cuadro.
+- [ ] **VISTAS POR PRISMÁTICOS O MIRA.**
+  - La máscara se pinta aparte (lienzo propio con destination-out) para que la zona donde se solapan las dos lentes NO salga negra. El borde oscuro va solo por fuera.
+  - Lo que se mira va CENTRADO y grande dentro de las lentes; nada de enseñar sacos o hierba en primer plano.
+- [ ] **ENCUADRES** (quejas de 07, 08, 09, 12 y 15).
+  - Cámaras nunca dentro de paredes ni de sacos.
+  - Planos de detalle con el objeto entero y algo de contexto alrededor, sin un nubarrón ocupando medio cielo.
+  - Personajes que no se tapen la cabeza ni salgan cortados (pasar `chk86.py` o equivalente antes del render).
+- [ ] **COMPROBADOR TAMBIÉN EN BOCETOS** («usa el comprobador»).
+  - Montar los bocetos en un mp4 (1,5 s por plano) y pasar `comprobador.py`. En bocetos solo se aceptan los avisos de sonido, imagen quieta, cortes y subtítulos.
+  - Después mirar a mano el suelo y el cielo de cada plano.

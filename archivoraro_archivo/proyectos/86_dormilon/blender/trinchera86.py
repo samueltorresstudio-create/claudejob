@@ -19,7 +19,7 @@ def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
                          'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
                          'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
-                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw']}
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw', 'barb']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -234,13 +234,49 @@ for (x, z) in LANT:
         for sz in (-1, 1): fa.cyl((x + sx * .08, 1.6, z + sz * .08), (x + sx * .08, 1.86, z + sz * .08), .012, M['metal'], seg=5)
     fa.cyl((x, 1.88, z), (x, 1.98, z), .015, M['metal'], seg=5); fg.box((x, 1.73, z), (.13, .2, .13), M['flame'])
 fa.finish(); fg.finish()
-# alambrada baja delante y piquetes en espiral (tierra de nadie)
-wr = OB('alambradas', .005)
-for x in range(-36, 40, 4):
-    xx = x + random.uniform(-.3, .3); zz = -7.5; y0 = hgt(xx, zz)
-    wr.cyl((xx, y0 - .2, zz), (xx + random.uniform(-.15, .15), y0 + 1.0, zz), .05, M['iron'], seg=8)
-    for dy in (.35, .75): wr.cyl((xx, y0 + dy, zz), (xx + 4, hgt(xx + 4, zz) + dy, zz), .012, M['wire'], seg=5)
-    for k in range(4): wr.torus((xx + .5 + k, y0 + .4, zz - .4), .4, .012, M['wire'], seg=12, axis='X')
+# alambrada (v6, el usuario: «la alambrada mejórala»): ya NO son aros negros sueltos. Concertina = espiral CONTINUA de alambre fino
+# con púas, piquetes de hierro con el rabo en espiral arriba, hilos de espino tensos (con comba) y púas cada 25 cm. Color acero oxidado.
+def pua(o, p, d, L=.035):                             # una púa: dos alambritos cruzados alrededor del hilo
+    d = Vector(d).normalized(); n1 = d.orthogonal().normalized(); n2 = d.cross(n1)
+    for n in (n1 + n2 * .6, n1 * -.6 + n2):
+        n = n.normalized(); o.cyl(tuple(Vector(p) - n * L), tuple(Vector(p) + n * L), .005, M['barb'], seg=3, caps=False)
+def espino(o, a, b, comba=.05, r=.0065, paso=.25):     # hilo de espino de a a b con comba y púas
+    a, b = Vector(a), Vector(b); L = (b - a).length; n = max(2, int(L / paso)); prev = a
+    for k in range(1, n + 1):
+        t = k / n; q = a + (b - a) * t; q.y -= comba * 4 * t * (1 - t)
+        o.cyl(tuple(prev), tuple(q), r, M['barb'], seg=3, caps=False)
+        if k < n: pua(o, q, q - prev)
+        prev = q
+def concertina(o, a, b, R=.42, paso=.32, suelo=True, r=.0075):   # espiral continua a lo largo de a→b (apoyada en el suelo)
+    a, b = Vector(a), Vector(b); d = b - a; L = d.length; d.normalize(); up = Vector((0, 1, 0)); side = d.cross(up).normalized(); up2 = side.cross(d).normalized()
+    nseg = 10; vueltas = L / paso; N = max(4, int(vueltas * nseg)); prev = None
+    for k in range(N + 1):
+        t = k / N; ang = t * vueltas * 2 * math.pi; rr = R * (1 + .06 * math.sin(k * .7))   # vueltas algo irregulares (se ve hecha a mano)
+        c = a + d * (L * t); q = c + up2 * (rr * math.sin(ang)) + side * (rr * math.cos(ang))
+        if suelo: q.y = max(q.y, hgt(q.x, q.z, False) + .02)
+        if prev is not None:
+            o.cyl(tuple(prev), tuple(q), r, M['barb'], seg=3, caps=False)
+            if k % 2 == 0: pua(o, q, q - prev, .04)
+        prev = q
+def piquete(o, x, z, h=1.05, inc=0.):                  # piquete de hierro en T con el rabo en espiral arriba (por donde pasa el hilo)
+    y = hgt(x, z, False); top = (x + inc, y + h, z)
+    o.cyl((x, y - .25, z), top, .022, M['iron'], seg=6); o.box((x + inc * .5, y + h * .5, z), (.012, h, .07), M['iron'])
+    for k in range(6):
+        a0, a1 = k * 1.2, (k + 1) * 1.2; o.cyl((top[0] + .045 * math.cos(a0), top[1] + k * .012, z + .045 * math.sin(a0)), (top[0] + .045 * math.cos(a1), top[1] + (k + 1) * .012, z + .045 * math.sin(a1)), .006, M['iron'], seg=3, caps=False)
+    return y
+wr = OB('alambradas', .002)
+zz = -7.5; xs = []; x = -36.0
+while x < 40:
+    xs.append(x + random.uniform(-.25, .25)); x += 3.0
+ys = [piquete(wr, x, zz, 1.05, random.uniform(-.08, .08)) for x in xs]
+for (x0, y0), (x1, y1) in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
+    for dy in (.25, .55, .85): espino(wr, (x0, y0 + dy, zz), (x1, y1 + dy, zz), comba=.03 + random.uniform(0, .05))
+    espino(wr, (x0, y0 + .9, zz), (x1, y1 + .2, zz), comba=.02)                                       # diagonal en cruz
+for (x0, x1) in [(-36, 1.0), (5.0, 40)]:                                                              # concertina delante (hueco bajo la línea de tiro)
+    concertina(wr, (x0, hgt(x0, zz - .75, False) + .4, zz - .75), (x1, hgt(x1, zz - .75, False) + .4, zz - .75))
+for k in range(0, len(xs), 2):                                                                       # vientos: alambre del piquete a una estaquilla
+    x = xs[k]; y = ys[k]; xg, zg = x + .3, zz - 1.4; yg = hgt(xg, zg, False)
+    espino(wr, (x, y + .95, zz), (xg, yg + .05, zg), comba=.0); wr.cyl((xg, yg - .1, zg), (xg, yg + .12, zg), .015, M['stake'], seg=4)
 wr.finish()
 # ---------------- otoño: hojas caídas por todas partes y matas secas ----------------
 lf = OB('hojas', 0)
@@ -551,15 +587,17 @@ def caballo(x, z, ry):                               # caballo de frisa: dos asp
         ex, ez = x + e * c, z - e * sn
         for sd in (-1, 1): nw.cyl((ex - sd * .4 * sn, y, ez - sd * .4 * c), (ex + sd * .4 * sn, y + .9, ez + sd * .4 * c), .03, M['stake'], seg=5)
     nw.cyl((x - .9 * c, y + .45, z + .9 * sn), (x + .9 * c, y + .45, z - .9 * sn), .03, M['stake'], seg=5)
-    for k in range(5): nw.torus((x + (-.8 + k * .4) * c, y + .45, z - (-.8 + k * .4) * sn), .38, .01, M['wire'], seg=12, axis='X')
+    concertina(nw, (x - .95 * c, y + .45, z + .95 * sn), (x + .95 * c, y + .45, z - .95 * sn), R=.36, paso=.28, suelo=False)
+    for e in (-.9, .9): espino(nw, (x + e * c - .4 * sn, y + .15, z - e * sn - .4 * c), (x + e * c + .4 * sn, y + .75, z - e * sn + .4 * c), comba=.0)
 for zz, x0, x1 in [(-15.5, -38, 42), (-51.0, -34, 40)]:    # dos cinturones de alambre más (el nuestro y el suyo)
     x = x0
     while x < x1:
         if libre(x, zz) or zz < -40:
             if random.random() < .3: caballo(x + 1, zz + random.uniform(-.5, .5), random.uniform(-.2, .2))
             else:
-                y = hgt(x, zz, False); nw.cyl((x, y - .2, zz), (x + random.uniform(-.2, .2), y + random.uniform(.6, 1.1), zz), .04, M['iron'], seg=6)
-                for dy in (.3, .65): nw.cyl((x, y + dy, zz), (x + 3, hgt(x + 3, zz, False) + dy + random.uniform(-.15, .1), zz), .01, M['wire'], seg=4)
+                y = piquete(nw, x, zz, random.uniform(.8, 1.1), random.uniform(-.2, .2))
+                for dy in (.3, .65): espino(nw, (x, y + dy, zz), (x + 3, hgt(x + 3, zz, False) + dy + random.uniform(-.15, .1), zz), comba=random.uniform(.03, .2), paso=.35)
+                if random.random() < .5: concertina(nw, (x, y + .4, zz + .6), (x + 3, hgt(x + 3, zz, False) + .4, zz + .6), R=.38, paso=.4)
         x += 3 + random.uniform(-.4, .4)
 for i in range(60):                                  # piquetes sueltos y torcidos
     x = random.uniform(-40, 45); z = random.uniform(-48, -10)
@@ -593,7 +631,8 @@ for k in range(26):
     if abs(x - PX) < 3: continue
     z = PZ + 8 + math.sin(k) * .6; y = hgt(x, z, False)
     nw.cyl((x, y - .2, z), (x, y + .9, z), .04, M['iron'], seg=5)
-    if k: nw.cyl((x - 2.7, hgt(x - 2.7, z, False) + .6, z), (x, y + .6, z), .01, M['wire'], seg=4)
+    if k:
+        for dy in (.35, .7): espino(nw, (x - 2.7, hgt(x - 2.7, z, False) + dy, z), (x, y + dy, z), comba=.08, paso=.4)
 for (x, z) in [(PX - 14, PZ + 1.4), (PX + 12, PZ + 1.2), (PX - 25, PZ + 1.6)]:
     y = hgt(x, z, False); nm.box((x, y + .45, z), (.8, .6, .05), M['steel'], rx=-.1)
     for k in range(5): ell(nm, (x - .9 + k * .45, y + .15, z + .3), (.3, .13, .2), 0, M['sandbag2'], seg=8, rings=5)
