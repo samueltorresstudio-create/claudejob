@@ -806,3 +806,5 @@ Datos de esta versión:
 - **Al grabar en ElevenLabs:** el MP3 tiene que incluir la frase nueva.
 - **Duración:** 75,87 s.
 - **Comprobador:** 0 errores y 7 avisos, los mismos que en la v10.
+
+- 14-12-2026 · Vídeo 85: el usuario aún no ha pasado el MP3 de ElevenLabs (no llegó adjunto). Le di otra vez el guion v9 para pegar en ElevenLabs. Pidió «pon los subtítulos del vídeo» → subtítulos BLANCOS (subs85.py, words85.json = tiempos de la voz local con los que se montó la v11) pintados sobre la v11 SIN_VOZ sin tocar la imagen (decodificado de render/85_bailarin_SIN_VOZ_SUBIR.mp4, porque los fotogramas de out11 se perdieron). Entregado render/85_bailarin_SIN_VOZ_SUBS{_VER,_SUBIR}.mp4 (el completo, 80 MB, gitignored y hecho a partir del _SUBIR: no es un render nuevo). Comprobador: 0 errores, 1 aviso falso (62,8–63,6 s «subtítulo de color»: ahí no hay subtítulo). OJO: cuando llegue la voz de ElevenLabs los subtítulos se rehacen con sus tiempos (Whisper → words, DURS, BOOM1/BOOM2, render completo).
