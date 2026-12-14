@@ -73,11 +73,12 @@ m.sting(V.T_PUSH9 + .05, .045)
 m.add(m.hit(80, 50, .25, .2), V.T_NEGRA, .2); m.sting(V.T_NEGRA + .02, .05)
 # frases 12-13: latido y la luz se apaga
 m.whoosh(V.C2 + .8, .03, .5); m.ding(V.tw(11, "lucecita"), .018, 1568)   # v9: se abre el círculo de la mira; se enciende la lucecita
-heart(V.T_IN13 - .5, V.T_DISP14)
+heart(V.T_IN13 - .5, V.T_IMPACTO - .05)   # v9: el latido sigue mientras la bala vuela
 m.ding(V.tw(12, "brilla"), .02, 1760); m.ding(V.tw(12, "brilla", 1), .02, 1760); m.add(m.hit(70, 40, .4, .3), V.T_APAGA, .25)
 # frase 14: va a la cuerda, tira, disparo, bala, impacto
 walk(V.T_SG_VA0, V.T_SG_VA1); rope(V.T_TIRA14 - .1, .1)
 shot(V.T_DISP14, .5); m.whoosh(V.T_IN15, .05, .8)
+m.add(m.layer(m.tone(2300, 1.3, .25, .35) * .35, m.noise(1.3, 1500, 7000, .3, .4) * .5), V.T_IN15 + .5, .06); m.whoosh(V.T_IMPACTO - .5, .05, .5)   # v9: silbido de la bala por la mira
 m.add(m.layer(m.tone(1800, .4, .0005, .35) * .5, m.noise(.08, 2000, 9000, .0005, .06)), V.T_IMPACTO, .2); thud(V.T_IMPACTO + .02, .15)
 m.ding(V.T_BRILLA + .05, .03, 2093); m.whoosh(V.T_OUT16 + .2, .03, .5); snore(V.END + .2, .04); snore(V.END + 1.2, .035)
 # ---------- mezcla ----------

@@ -772,3 +772,11 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Disparo: el círculo crece a pantalla completa (bala, impacto, gorro volando) y se cierra sobre la bahía. Ya no hay colinas vacías.
   - Sombra fantasma: con el sol bajo, la sombra 2D del sargento se alargaba hasta el cielo (silueta gris gigante). Arreglo: `noCast` del sargento entre C2 y T_CB14. **Lección: con el sol bajo y la cámara junto a un personaje, mirar si su sombra sale al cielo.**
   - Montaje: `bash montar86.sh $WS` (ins86 → subs85 → audio → 3 archivos). Render: `video86.py frames 30` → frames/ y `video86.py scope` → scope/.
+- (86, 14-12-2026) **v9 ENTREGADO** en `86_dormilon/video/` (_VER 9 MB, _SUBIR 35 MB; el completo de 118 MB no está en git). 78,0 s. Comprobador: 0 errores y 7 avisos revisados:
+  - el oscuro o «relleno» es la mira a pantalla completa;
+  - lo borroso de 46–48 s es el zoom al agujero (ya aprobado);
+  - los huecos sin subtítulo son pausas sin voz;
+  - el «subtítulo de color» es un falso positivo.
+  - El silencio de la bala final se arregló con un silbido y con el latido hasta el impacto.
+  - Puntos flojos: «vuelve a brillar» sale ~0,6 s antes de que brille (voz provisional); en el primer plano del sargento el subtítulo le tapa el bigote.
+  - Siguiente: la opinión del usuario y el MP3 de ElevenLabs.
