@@ -782,3 +782,16 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Siguiente: la opinión del usuario y el MP3 de ElevenLabs.
 
 - 14-12-2026 · Vídeo 85: ENTREGADO SIN_VOZ v11 (render out11, gorros v2 + barba v11 + sargento suave). Comprobador 0 errores, 6 avisos esperados (sin subtítulos por no haber voz). Pendiente: MP3 de ElevenLabs del usuario → alinear, DURS/BOOM nuevos, render con voz y subtítulos blancos, comprobador, 3 archivos.
+### 86 «El dormilón» — v10 ENTREGADO (14-12-2026)
+Quejas del usuario sobre la v9 y cómo se han arreglado:
+- **El cordón atravesaba la gorra del sargento:** la cuerda 2D del poste ya no se pinta si él está delante (`tapado()`). Con la cámara alta, la cuerda 3D del gatillo le tapaba el cuerpo: arreglado con `zBias` 1.0 del sargento entre C2 y T_IN15.
+- **La bala era mala:** ahora es una bala de latón vista desde detrás, que se aleja en perspectiva, con anillos de aire, estela y giro (FX `balaT`).
+- **El final se quedaba quieto unos 9 s:** ahora hay celebración, el sargento hace «chsss», le pone la almohada, el dormilón la abraza, salen las Zzz y acaba con un dedo a cámara. Ese tramo no tiene voz, son 4 s sin subtítulo y es a propósito.
+- **El personaje de la mirilla estaba quieto unos 5 s:** ahora entra con la taza, señala, se agacha a mirar, explica, vuelve a mirar, se asusta y se aparta.
+- **Al recibidor le faltaban detalles y techo:** se ha añadido en Blender el techo con vigas, una lámpara corta, zócalo, reloj, consola con flores, cuadros, espejo, estantería, radiador, zapatos, paraguas y un gato dormido.
+- **La mirilla estaba a la altura del pecho:** subida a y = 1.86.
+
+Datos de esta versión:
+- Duración: 76,65 s, por encima de la regla de 61–70 s. Si el usuario quiere recortar, hay que acortar la voz y los tiempos.
+- Comprobador sobre el vídeo completo: 0 errores y 7 avisos, aceptados. Son los mismos que en la v9 más el final sin voz.
+- Archivos en `86_dormilon/video/`: `_VER` y `_SUBIR` están en git; el completo, de 122 MB, no.

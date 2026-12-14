@@ -512,6 +512,7 @@ def sargento(T):
     if T_IN13 - .5 <= T < T_APAGA: c["calma"] = .3
     if T_APAGA <= T < T_MIRA_DM + .5: c["sacudes"] = [(T_APAGA, .6)]
     if C2 <= T < T_CB14: c["noCast"] = True   # v9: con el sol bajo y la cámara a su lado, su sombra salía como un fantasma gris en el cielo
+    if C2 <= T < T_IN15: c["zBias"] = 1.0   # v10: con la cámara alta, la cuerda 3D del gatillo (detrás de él) le tapaba el cuerpo
     return c
 
 def extras(T):
