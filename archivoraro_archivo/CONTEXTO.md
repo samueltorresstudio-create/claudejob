@@ -820,3 +820,11 @@ Datos de esta versión:
 - Duración 75,12 s. Comprobador: 0 errores, 7 avisos (los de siempre: 7.6 s subtítulo de color y 1.7 s sin texto, la mirilla borrosa a 46.5–48 y la mira a pantalla completa oscura a 71.4–72).
 - Archivos: 86_dormilon/video/ (_VER, _SUBIR, completo). Pendiente: lo que diga el usuario.
 - 14-12-2026 · 85: el usuario cambió «¿Hoy toca vals o pasodoble?» por **«¿Hoy toca bachata o flamenco?»** (guion85_ELEVENLABS.txt, video85.py, tonos85.py y words85.json). Entregada `render/85_bailarin_v12b{_VER,_SUBIR}.mp4` (igual que la v12 con ese subtítulo; completo gitignored). Comprobador 0 errores.
+
+### 86 «El dormilón» · v13 ENTREGADO (14-12-2026)
+- Quejas: «el bigote del francotirador está raro»; «el general (el sargento) aparece de repente atravesando una pared».
+- Hecho:
+  - Bigote káiser rehecho en chars86_2d.js: dos alas gruesas que se afinan, con las puntas enroscadas hacia arriba, y sin el arco central que parecía una boca.
+  - El sargento nacía a T_SG0 en [4.6,1.3], en mitad del plano y pegado al muro de la bahía. Ahora sale 0,9 s antes desde la trinchera principal ([7.0,0.1], fuera de plano) y entra andando por el borde izquierdo hacia los 9,0 s.
+- Lección: el render reutiliza los fotogramas guardados si no cambia su huella, y la huella solo depende de video86.py. Si se cambia chars86_2d.js, hay que borrar a mano los fotogramas en los que sale ese personaje.
+- Comprobador: 0 errores y 7 avisos, los de siempre. Duración: 75,12 s.
