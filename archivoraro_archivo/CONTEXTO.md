@@ -836,3 +836,15 @@ Datos de esta versión:
 - Fotogramas rotos del baño (cámara dentro de algo) en 1361–1363 → mezclados entre 1360 y 1364.
 - Pendiente de opinión del usuario: los personajes siguen moviendo la boca aunque ahora lo narra todo el narrador (no se tocó la imagen). Licencia OmniVoice: no comercial.
 - **85 v14 en curso (14-12-2026):** quejas de la v13: «la barba sigue mal, barba y boca tienen que ir juntas» y «algunos personajes traspasan el tanque». Hecho: barbaPoblada dibuja su propia boca (comp85.html pasa window.__TALK); en el plano del comandante con prismáticos (23–29 s) eb z 1.65→2.5, ea dy 1.42→1.80, fuera ea2. Re-render solo de los fotogramas que cambian (frames14) + resto de frames13.
+
+### ⛔ REGLA NUEVA (el usuario, 14-12-2026): todos los vídeos deben durar ENTRE 61 Y 71 SEGUNDOS («para YouTube siempre»).
+### 86 «El dormilón» · v14 EN CURSO (14-12-2026)
+- El usuario pidió las mejoras 1, 2, 3, 4, 5 y 7 de mi lista. La 6 (final en bucle) NO la quiere.
+- Hecho en video86.py y comp86.html:
+  1. La frase 2 entra 0,8 s antes (D2 = D1 − 0,8). Ya no hay 1,7 s sin voz tras el ¡ping!
+  2. Voz algo más rápida: RATE = (.052, .037, .15, .24, .2), antes .06 + .042·letras con pausas .2/.3/.25. GAP = {9: .7, 11: .25, 14: .65}. Duración: 75,1 s → 66,3 s.
+  3. La mira negra a pantalla completa dura menos y sale antes (T_OUT16 = T_BRILLA + .6).
+  4. Bala: líneas de velocidad hacia el agujero; en el impacto, destello en la mira, chispas con gravedad y esquirlas.
+  5. Disparo: destello blanco en toda la pantalla, fogonazo de .3 s y temblor más fuerte (.13).
+  7. Francotirador en «tranquilo»: pose RELAJA (antes, las manos en las mejillas).
+- Ajustes por el recorte: T_FUSIL = T_LEV + 1.45; T_ZIN1 limitado por T_SCOPE_OUT; T_PZ1 = T_VUELO0 + .85.

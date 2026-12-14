@@ -57,6 +57,7 @@ ABRAZA = {"L": {"d": [170, -330], "hand": "fist", "prop": "almohada", "ps": 1.4,
 ABRAZA_DEDO = {"L": {"d": [170, -330], "hand": "fist", "prop": "almohada", "ps": 1.4, "front": 1}, "R": {"d": [250, -380], "front": 1}}   # …y el dedo, sin abrir los ojos
 MANTA = {"L": {"d": [200, -60], "hand": "fist", "front": 1}, "R": {"d": [330, -200], "hand": "fist", "prop": "manta", "ps": .8}}
 RODILLAS = P2([70, 340], [70, 340], 1, 1); RISA = {"L": {"d": [-200, 290], "front": 1, "out": "down"}, "R": {"d": [470, -160], "hand": "fist"}}
+RELAJA = {"L": {"d": [150, 110], "hand": "fist", "front": 1}, "R": {"d": [-40, -170], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}}   # v14: taza al pecho y mano en la barriga (antes las manos en las mejillas)
 RETUERCE = {"L": {"d": [-120, -300], "hand": "fist", "front": 1}, "R": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}}
 SALUDA = {"L": {"d": [-60, -300], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}, "R": {"d": [330, -430], "hand": "fist"}}
 VUELA = P2([330, -420], [330, -420]); UP = P2([300, -470], [300, -470]); EQUILIBRIO = P2([380, -60], [380, -60])
@@ -158,27 +159,29 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "¿Y el dormilón? Ni se enteró."]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
-GAP = {9: 1.0, 11: .3, 14: .82}   # 14: espera a que se cierre la mira y empiece la fiesta   # antes de cada corte: un respiro
+GAP = {9: .7, 11: .25, 14: .65}   # v14: duración 61–71 s (YouTube); antes {9: 1.0, 11: .3, 14: .82}
+RATE = (.052, .037, .15, .24, .2)   # v14: voz algo más ágil (antes .06+.042·letras, pausas .2/.3/.25)   # 14: espera a que se cierre la mira y empiece la fiesta   # antes de cada corte: un respiro
 import clip86 as _C
 # v8 (el usuario: «quiero que se presente en escena al principio al francotirador»): tras dormirse, la cámara gira a la colina,
 # acerca hasta la plancha, la rodea y se ve al tirador apuntando por el agujerito; dispara y la cámara SIGUE A LA BALA hasta el saco junto al dormilón.
 T_GIRO, T_HILL, T_TELE, T_ACER, T_LADO = 3.55, 4.5, 5.1, 5.75, 6.75
 T_DISP1 = 7.15; T_BALA0 = T_DISP1 + .08; T_PING = T_BALA0 + .75
-D1 = round(T_PING - 5.5, 3)                         # lo que se corre todo lo que venía detrás del ¡ping! del clip
+D1 = round(T_PING - 5.5, 3)
+D2 = round(D1 - .8, 3)   # v14: la frase 2 entra 0,8 s antes (había 1,7 s sin voz tras el ¡ping!)                         # lo que se corre todo lo que venía detrás del ¡ping! del clip
 F1_TAIL = [(3.95, 4.1), (4.13, 4.25), (4.35, 5.05), (5.3, 5.75), (6.5, 7.2)]
 def build_words():
     W = [list(w) for w in _C.WORDS]
     for k, (a, b) in zip(range(13, 18), F1_TAIL): W[k][0], W[k][1] = a, b    # «con un francotirador enemigo cazándolos»: se ve al tirador (v8)
-    for w in W[18:]: w[0] = round(w[0] + D1, 3); w[1] = round(w[1] + D1, 3)
+    for w in W[18:]: w[0] = round(w[0] + D2, 3); w[1] = round(w[1] + D2, 3)
     T0 = [0.0, W[18][0]]; t = W[-1][1] + .6   # frases 1-2: los tiempos del clip (sus momentos están medidos) + la presentación del tirador
     for li, fr in enumerate(FR):
         if li < 2: continue
         t += GAP.get(li, 0); T0.append(t)
         for w in fr.split():
-            d = .06 + .042 * letras(w); W.append([round(t, 3), round(t + d, 3), w, li]); t += d + .03
-            if re.search(r'[,:]$', w): t += .2
-            elif re.search(r'[.…?!»]$', w): t += .3
-        t += .25
+            d = RATE[0] + RATE[1] * letras(w); W.append([round(t, 3), round(t + d, 3), w, li]); t += d + .03
+            if re.search(r'[,:]$', w): t += RATE[2]
+            elif re.search(r'[.…?!»]$', w): t += RATE[3]
+        t += RATE[4]
     return W, T0
 WORDS, T0 = build_words()
 END = WORDS[-1][1]; TOT = round(END + 6.3, 2)
@@ -217,12 +220,12 @@ T_ATA0, VUELTA, NV = .05, .28, 4   # vueltas más lentas: a 30 fps cada vuelta y
 T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
 T_ASOMA = T_LADO - .55                               # el cañón enemigo sale por el agujerito (se ve aún de frente)
-T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75 + D1, 7.75 + D1, 7.75 + D1, 8.08 + D1
+T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75 + D2, 7.75 + D2, 7.75 + D2, 8.08 + D2
 # frase 3: el dedo
 T_DEDO = tw(2, "Solo") - .15
 # frase 4: se levanta, va al fusil (andando, sin prisa), lo ajusta; la mira salta milímetro a milímetro
-T_LEV = T0[3] + .05; T_FUSIL = T_LEV + 1.75
-T_SCOPE_IN = T_FUSIL + .6; T_ZIN = T_SCOPE_IN + .7; T_ZIN1 = T_ZIN + 1.8; T_SCOPE_OUT = fin(3) - .4
+T_LEV = T0[3] + .05; T_FUSIL = T_LEV + 1.45   # v14: 1.75 → 1.45 (la frase es más corta)
+T_SCOPE_OUT = fin(3) - .4; T_SCOPE_IN = T_FUSIL + .5; T_ZIN = T_SCOPE_IN + .5; T_ZIN1 = min(T_ZIN + 1.8, T_SCOPE_OUT - .5)
 SALTOS = [tw(3, "milímetro") + .1, tw(3, "milímetro", 1) + .05, tw(3, "mirando") + .1, tw(3, "solo") + .05, tw(3, "punto") + .05, tw(3, "colina") - .05]
 # frase 5: ata la cuerda al gatillo, vuelve a la caja desenrollándola (andando), se sienta y se la enrolla en el dedo
 T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_VUELVE + 1.5; T_CORD_ON = T_SIENTA2 + .9   # hasta aquí la cuerda va en 2D, pegada a la mano
@@ -231,7 +234,7 @@ T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 T_BURLA = T_TROP + .8
 T_SG_PRIS0 = T_BURLA + .1
 # frase 7: prismáticos → zoom → la cámara se acerca a la plancha (zoom inverso: el encuadre se mantiene)
-T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + 1.0
+T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + .85
 T_VUELO1 = tw(6, "plancha") + .1
 T_SALUDA = tw(6, "acero") - .2
 # frase 8: el cañón asoma y dispara; nuestras balas rebotan
@@ -250,7 +253,7 @@ T_ZOUT14 = T_APAGA + .15; T_BEH14 = T_ZOUT14 + 1.3; T_CB14 = T_BEH14 + .6
 T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 = T_BEH14 - .1, T_AGARRA - .05
 T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
 T_IN15 = T_DISP14 + .45; T_ZIN15 = T_IN15 + .4; T_ZIN15b = T_ZIN15 + .45   # v12: el disparo se ve; la bala, sin tiempo muerto
-T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .9
+T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .6   # v14: la mira negra a pantalla completa dura menos (antes +.9)
 TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
 T_FIESTA, T_CHIST, T_CALLAN = T_OUT16 + .35, T_OUT16 + .8, T_OUT16 + 1.15   # celebran… ¡chsss!… se callan
@@ -311,7 +314,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_DISP1 + .3, orbE(118, 6.2, 2.2, 36)[0], bala1(.22), 44),                   # ¡pum! gira con la bala…
     (T_BALA0 + .5, sigue(.5, 3.0, 1.8, 1.4), bala1(.85), 44),                     # …y la sigue colina abajo
     (T_PING, sigue(.94, 3.2, 1.0, .3), PINGP, 42),                                 # ¡ping! en el saco junto a su cabeza
-    (T_PING + .8, [-2.6, 3.9, -0.1], [0.95, 2.0, 1.4], 38),
+    (T_PING + .45, [-2.6, 3.9, -0.1], [0.95, 2.0, 1.4], 38),
     (T_SG0 + .4, [-4.6, 4.1, -0.4], [1.0, 2.05, 1.15], 36),
     (T_GOLPE + .6, [-4.8, 4.15, -0.45], [1.0, 2.1, 1.1], 36),
     (T0[2] + .2, [-4.6, 4.0, -0.3], [1.0, 2.05, 1.25], 35),
@@ -329,7 +332,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_VUELO0 - .3, PR_W[0], PR_N[1], 34),
     (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos: la plancha (a él no se le ve: está detrás)
     (T_PZ1 + .15, PR_N[0], PR_N[1], PR_N[2]),
-    (T_PZ1 + .6, *dz(30)),                                                         # se acerca manteniendo el encuadre
+    (T_PZ1 + .45, *dz(30)),                                                         # se acerca manteniendo el encuadre
     (tw(6, "tranquilo"), *dz(11)),
     (tw(6, "detrás") + .05, *orbE(48, 8.5, 3.2, 36)),                              # sube y rodea por fuera de los sacos…
     ((tw(6, "detrás") + tw(6, "una")) / 2 + .08, *orbE(86, 6.0, 8.0, 40)),          # …pasando por encima del muro
@@ -397,7 +400,7 @@ def build_cam():
             out[n0 + idx] = (P, [P[k] + D[k] * 10 for k in range(3)], math.exp(acc[6]))
     return out
 CAMS = build_cam()
-SHAKES = [(T_GOLPE, .05, 9), (T_DISP14, .06, 8), (T_NUDO, .015, 12)]
+SHAKES = [(T_GOLPE, .05, 9), (T_DISP14, .13, 6), (T_NUDO, .015, 12)]   # v14: el disparo sacude más
 def camera(i):
     i = max(0, min(max(CAMS), i)); p, l, fov = CAMS[i]; T = i / FPS; p = list(p)
     for t0, a, dec in SHAKES:
@@ -572,7 +575,7 @@ def enemigo(T):
     if T_TELE - .4 <= T < T_PING + .3: return [en_aim(T, T_DISP1)]      # frase 1: se le presenta apuntando
     if not (T_VUELO0 + .5 <= T < C1): return []
     k = [(T_VUELO0 + .5, dict(who="en", foot=EN_REL, face="k_chulo", pose=TAZA, legIK=LEG_EN, lean=-10, head=[0, -12, -8], look=[-12, 0], zBias=.05)),
-         (tw(6, "tranquilo"), dict(who="en", foot=EN_REL, face="k_contento", pose=RETUERCE, legIK=LEG_EN, lean=-12, head=[0, -14, -10], look=[-12, 4], zBias=.05, bl=.4)),
+         (tw(6, "tranquilo"), dict(who="en", foot=EN_REL, face="k_contento", pose=RELAJA, legIK=LEG_EN, lean=-12, head=[0, -14, -10], look=[-12, 4], zBias=.05, bl=.4)),
          (T_SALUDA, dict(who="en", foot=EN_REL, face="k_contento", pose=SALUDA, legIK=LEG_EN, lean=4, head=[0, 12, 8], look=[-14, -4], zBias=.05, bl=.35)),
          (T0[7] - .1, dict(who="en", foot=EN_AIM, face="k_chulo", pose=APUNTA, legIK=LEG_EN, lean=-5, head=[0, -8, -6], look=[-16, 2], zBias=.05, fija=1, bl=.5))]
     c = act(k, T, H['en'])
@@ -719,13 +722,19 @@ def fx(T, cam):
         sgc = sargento(T)
         if sgc and fov > 12: f.append(dict(t="gota", p=[sgc["foot"][0] - .25, 2.95, sgc["foot"][1]], r=18))
     # frase 14: disparo de nuestro fusil (visto en la bahía), la bala por la mira, impacto
-    if 0 <= T - T_DISP14 < .2 and fov > 12:
+    if 0 <= T - T_DISP14 < .1 and fov > 12: f.append(dict(t="flash", a=round(.75 * (1 - (T - T_DISP14) / .1), 3)))   # v14: destello blanco
+    if 0 <= T - T_DISP14 < .3 and fov > 12:
         MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; MUZ2 = [MUZ[k] + dv[k] * 2.0 for k in range(3)]
         f += [dict(t="onda", p=MUZ, r=200 + 420 * (T - T_DISP14)), dict(t="disparo", p=MUZ, p2=MUZ2, r=150 + 300 * (T - T_DISP14))]
     if T_DISP14 <= T < T_DISP14 + 1.2 and fov > 12:
         MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; u = T - T_DISP14; f.append(dict(t="humoD", p=MUZ, ang=-.6, r=45 + 50 * u, n=9, sp=.6 + u, rise=.4 + u, a=1 - u / 1.2))
     if T_IN15 + .25 <= T < T_IMPACTO and fov < 8:
+        f.append(dict(t="velocidad", x=B_B[0], y=B_B[1], u=round(T * 7, 3), a=round(.55 * ss(T_IN15 + .25, T_IN15 + .35, T), 3)))   # v14: líneas de velocidad hacia el agujero
         f.append(bala_tras(T))
+    if 0 <= T - T_IMPACTO < .7 and fov < 8:   # v14: impacto: destello en la mira y chispas que salen volando
+        u = T - T_IMPACTO
+        if u < .12: f.append(dict(t="flashC", a=round(.7 * (1 - u / .12), 3)))
+        f.append(dict(t="chispasI", p=AG, u=round(u, 3)))
     if 0 <= T - T_IMPACTO < .45 and fov < 8: f.append(dict(t="estrella", p=AG, r=90 + 80 * (T - T_IMPACTO), a=1 - (T - T_IMPACTO) / .6))
     if T_IMPACTO <= T < T_IMPACTO + .9 and fov < 8:
         u = T - T_IMPACTO; f.append(dict(t="fusil", p=[AG[0] + .3 + .6 * u, AG[1] + .4 + 1.6 * u - 1.2 * u * u, AG[2]], ang=-.7 + 6 * u, s=.13))
@@ -764,10 +773,10 @@ def ins(T):
         k = ease_back((T - a) / .4); cx, cy, r = INS_TOP[0], INS_TOP[1], INS_R * k
         m = ss(T_MIRA_DM, T_MIRA_DM + .6, T) * (1 - ss(T_IN15 - .1, T_IN15 + .2, T))   # mientras va a la cuerda: pequeño arriba a la derecha
         cx -= 230 * m; cy -= 140 * m; r -= 140 * m              # (a la izquierda: a la derecha está el fogonazo de nuestro fusil)
-        g = ss(T_IN15, T_IN15 + .55, T) * (1 - ss(T_OUT16, T_OUT16 + .55, T))         # el disparo: a pantalla completa… y vuelve
+        g = ss(T_IN15, T_IN15 + .55, T) * (1 - ss(T_OUT16, T_OUT16 + .4, T))         # el disparo: a pantalla completa… y vuelve
         cx += (540 - cx) * g; cy += (900 - cy) * g; r += (520 - r) * g
-        r *= 1 - ss(T_OUT16 + .2, T_OUT16 + .7, T)
-        full = ss(T_IN15, T_IN15 + .45, T) * (1 - ss(T_OUT16 + .25, T_OUT16 + .7, T))
+        r *= 1 - ss(T_OUT16 + .1, T_OUT16 + .45, T)
+        full = ss(T_IN15, T_IN15 + .45, T) * (1 - ss(T_OUT16, T_OUT16 + .35, T))   # v14: sale antes (el comprobador: 0,6 s oscuro y vacío)
         return (cx, cy, r, full) if r > 2 or full > .01 else None
     return None
 
