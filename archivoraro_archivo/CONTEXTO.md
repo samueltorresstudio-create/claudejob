@@ -795,3 +795,14 @@ Datos de esta versión:
 - Duración: 76,65 s, por encima de la regla de 61–70 s. Si el usuario quiere recortar, hay que acortar la voz y los tiempos.
 - Comprobador sobre el vídeo completo: 0 errores y 7 avisos, aceptados. Son los mismos que en la v9 más el final sin voz.
 - Archivos en `86_dormilon/video/`: `_VER` y `_SUBIR` están en git; el completo, de 122 MB, no.
+
+### 86 «El dormilón» — v11 ENTREGADO (14-12-2026)
+- **Queja del usuario sobre la v10:** «La última escena que no ha voz ni nada no la entiendo».
+- **Arreglo:** frase final nueva en el guion, la 14: «¿Y el dormilón? Ni se enteró.»
+  - «¿Y el dormilón?» sale con el «chsss» del sargento.
+  - «Ni se enteró» sale con la almohada abrazada y las Zzz.
+  - He quitado el dedo final, que no se leía.
+- **Regla aprendida:** el final necesita voz; una escena muda no se entiende.
+- **Al grabar en ElevenLabs:** el MP3 tiene que incluir la frase nueva.
+- **Duración:** 75,87 s.
+- **Comprobador:** 0 errores y 7 avisos, los mismos que en la v10.
