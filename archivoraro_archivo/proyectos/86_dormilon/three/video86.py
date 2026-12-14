@@ -158,7 +158,7 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "¿Y el dormilón? Ni se enteró."]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
-GAP = {9: 1.0, 11: .3, 14: 1.57}   # 14: espera a que se cierre la mira y empiece la fiesta   # antes de cada corte: un respiro
+GAP = {9: 1.0, 11: .3, 14: .82}   # 14: espera a que se cierre la mira y empiece la fiesta   # antes de cada corte: un respiro
 import clip86 as _C
 # v8 (el usuario: «quiero que se presente en escena al principio al francotirador»): tras dormirse, la cámara gira a la colina,
 # acerca hasta la plancha, la rodea y se ve al tirador apuntando por el agujerito; dispara y la cámara SIGUE A LA BALA hasta el saco junto al dormilón.
@@ -249,7 +249,7 @@ T_OUT12 = T_IN12b; T_IN13 = tw(12, "brilla") - .45; T_APAGA = tw(12, "apaga")
 T_ZOUT14 = T_APAGA + .15; T_BEH14 = T_ZOUT14 + 1.3; T_CB14 = T_BEH14 + .6
 T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 = T_BEH14 - .1, T_AGARRA - .05
 T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
-T_IN15 = T_DISP14 + .15; T_ZIN15 = T_IN15 + .6; T_ZIN15b = T_ZIN15 + 1.3
+T_IN15 = T_DISP14 + .45; T_ZIN15 = T_IN15 + .4; T_ZIN15b = T_ZIN15 + .45   # v12: el disparo se ve; la bala, sin tiempo muerto
 T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .9
 TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
@@ -360,7 +360,9 @@ SEG_C = [  # C2 → final
     (T_APAGA, *CAM_S12c),                                                          # …brilla… brilla… y se apaga
     (T_APAGA + .35, *CAM_S12c),
     (tw(13, "dormilón") + .2, *CAM_DOS),                                          # v9: retrocede y sube: el dormilón roncando delante,
-    (T_IN15, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),  # el sargento al fondo va él a la cuerda
+    (T_AGARRA + .1, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),
+    (T_TIRA14 - .05, [0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50),                    # v12: sube: el sargento tira… y se ve el fusil disparar
+    (T_IN15, [0.15, 3.78, 3.05], [1.3, 1.92, -0.2], 49),  # el sargento al fondo va él a la cuerda
     (T_OUT16 - .5, *BAYW),                                                         # (tapado por la mira a pantalla completa) ya en la bahía, abierto: celebran
     (T_CALLAN + .1, *BAYW),
     (T_ACURRUCA, BAYM[0], BAYM[1], 34),                                            # la almohada
@@ -498,7 +500,7 @@ def k_sg():
             (T_SG_VA0, dict(who="sg", face="k_chulo", lean=4, look=[-6, 6], sgn=-1, ruta=[SG_RIFLE, [1.05, 0.2], [0.75, 0.2]], t1=T_SG_VA1)),
             (T_AGARRA, dict(who="sg", foot=[0.75, 0.2], face="k_rabia", pose=TIRA_PREP, legIK=AGACHA, lean=10, head=[0, 12, 6], look=[12, 10], bl=.25)),
             (T_TIRA14, dict(who="sg", foot=[0.75, 0.2], face="k_esfuerzo", pose=TIRA, legIK=AGACHA, lean=-16, head=[0, -18, -8], look=[12, -8], bl=.1)),
-            (T_DISP14 + .4, dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10], bl=.3)),
+            (T_DISP14 + .06, dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10], bl=.3)),
             (T_OUT16 - .2, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=6, head=[0, 10, 6], look=[12, 12], legIK=DE_PIE, bl=.4)),
             (T_CHIST, dict(who="sg", foot=[0.4, 0.35], face="k_rabia", pose=CHIST, lean=-6, head=[0, -10, -8], look=[14, -6], legIK=DE_PIE, bl=.15)),   # ¡chsss! a los que celebran
             (T_ALMOHADA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14], bl=.35)),
@@ -519,20 +521,20 @@ def extras(T):
     if C1 <= T < C2: return []
     out = []
     # telefonista con su taza (se agacha al oír la bala); en la burla se ríe
-    tlk = [(0, dict(who="tl", foot=[6.0, 0.55], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4)),
-           (T_PING + .15, dict(who="tl", foot=[6.0, 0.55], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=10, look=[-12, -6], fija=1, bl=.3)),
-           (T0[3], dict(who="tl", foot=[6.0, 0.55], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4, bl=.5)),
+    tlk = [(0, dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4)),
+           (T_PING + .15, dict(who="tl", foot=[4.55, 0.45], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=10, look=[-12, -6], fija=1, bl=.3)),
+           (T0[3], dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4, bl=.5)),
            (T_BURLA, dict(who="tl", foot=[2.7, 1.25], face="k_contento", pose=RISA, lean=10, head=[0, 18, 8], look=[-12, 8], risa=1, bl=.5))]
     c = act(tlk, T, H['tl'])
     if T >= T_BURLA: c["risa"] = 1
-    if T >= T0[6] - .5: c = dict(c, foot=[6.0, 0.55], pose=TAZA, face="k_contento", risa=0)
+    if T >= T0[6] - .5: c = dict(c, foot=[4.55, 0.45], pose=TAZA, face="k_contento", risa=0)
     if T >= T_OUT16 - .4:   # v10: ¡le han dado! celebran… el sargento les manda callar
         c = act([(T_OUT16 - .4, dict(who="tl", foot=[2.6, -0.35], face="k_contento", pose=UP, lean=10, head=[0, 16, 8], look=[-12, 8], risa=1)),
                   (T_CALLAN, dict(who="tl", foot=[2.6, -0.35], face="k_sorpresa", pose=CUBRE, lean=-8, head=[0, -12, -6], look=[-12, 4], bl=.15))], T, H['tl'])
         if T < T_CALLAN: c["air"] = .12 * abs(math.sin((T - T_FIESTA) * 7.5)) ; c["risa"] = int(T < T_CALLAN)
     out.append(c)
     dig = math.sin(T * 3.2)
-    if T < T_OUT16 - .4: out.append(dict(who="vd", foot=[4.5, 1.8], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
+    if T < T_OUT16 - .4: out.append(dict(who="vd", foot=[3.55, 1.65], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
     else:
         c = act([(T_OUT16 - .4, dict(who="vd", foot=[3.4, 1.0], face="k_contento", pose=VUELA, lean=-8, head=[0, -14, -6], look=[-12, 8], risa=1)),
                  (T_CALLAN + .1, dict(who="vd", foot=[3.4, 1.0], face="k_sorpresa", pose=QUIETO, lean=6, head=[0, 10, 6], look=[-12, 2], bl=.2))], T, H['vd'])
@@ -650,7 +652,7 @@ def cuerda_gatillo(T, cam):
 def fov_of(cam): return cam[2]
 B_A, B_B = [780.0, 1500.0], [540.0, 960.0]   # entra por abajo del círculo de la mira → el agujero (centro de la pasada)
 def _bpos(T):
-    u = max(0, min(1, (T - (T_IN15 + .25)) / (T_IMPACTO - T_IN15 - .25))); k = (1 - u) / (1 + 5 * u)   # perspectiva: rápido cerca, lento lejos
+    u = max(0, min(1, (T - (T_IN15 + .25)) / (T_IMPACTO - T_IN15 - .25))); k = (1 - u) / (1 + 2.2 * u)   # perspectiva: rápido cerca, lento lejos
     return [B_B[j] + (B_A[j] - B_B[j]) * k for j in range(2)], .1 + 2.1 * k
 def bala_tras(T):   # v10: la bala vista desde detrás (antes era un palito que subía)
     (x, y), s_ = _bpos(T); t0 = T_IN15 + .25; rings = []
@@ -715,22 +717,22 @@ def fx(T, cam):
         sgc = sargento(T)
         if sgc and fov > 12: f.append(dict(t="gota", p=[sgc["foot"][0] - .25, 2.95, sgc["foot"][1]], r=18))
     # frase 14: disparo de nuestro fusil (visto en la bahía), la bala por la mira, impacto
-    if 0 <= T - T_DISP14 < .16 and fov > 12:
+    if 0 <= T - T_DISP14 < .2 and fov > 12:
         MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; MUZ2 = [MUZ[k] + dv[k] * 2.0 for k in range(3)]
-        f += [dict(t="onda", p=MUZ, r=150 + 300 * (T - T_DISP14)), dict(t="disparo", p=MUZ, p2=MUZ2, r=90 + 200 * (T - T_DISP14))]
+        f += [dict(t="onda", p=MUZ, r=200 + 420 * (T - T_DISP14)), dict(t="disparo", p=MUZ, p2=MUZ2, r=150 + 300 * (T - T_DISP14))]
     if T_DISP14 <= T < T_DISP14 + 1.2 and fov > 12:
-        MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; u = T - T_DISP14; f.append(dict(t="humoD", p=MUZ, ang=-.6, r=30 + 30 * u, n=7, sp=.6 + u, rise=.4 + u, a=1 - u / 1.2))
+        MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; u = T - T_DISP14; f.append(dict(t="humoD", p=MUZ, ang=-.6, r=45 + 50 * u, n=9, sp=.6 + u, rise=.4 + u, a=1 - u / 1.2))
     if T_IN15 + .25 <= T < T_IMPACTO and fov < 8:
         f.append(bala_tras(T))
     if 0 <= T - T_IMPACTO < .45 and fov < 8: f.append(dict(t="estrella", p=AG, r=90 + 80 * (T - T_IMPACTO), a=1 - (T - T_IMPACTO) / .6))
     if T_IMPACTO <= T < T_IMPACTO + .9 and fov < 8:
-        u = T - T_IMPACTO; f.append(dict(t="fusil", p=[AG[0] + .3 + .6 * u, AG[1] + .4 + 1.6 * u - 1.2 * u * u, AG[2]], ang=-.7 + 6 * u, s=.35))
+        u = T - T_IMPACTO; f.append(dict(t="fusil", p=[AG[0] + .3 + .6 * u, AG[1] + .4 + 1.6 * u - 1.2 * u * u, AG[2]], ang=-.7 + 6 * u, s=.13))
     if T >= T_ACURRUCA + .2 and fov > 12:   # v10: ronca a gusto
         u = T - T_ACURRUCA - .2; f.append(dict(t="zzz", p=[DMBOX[0] - .1, 2.35, DMBOX[1] + .1], u=round(u, 3)))
     return f
 
 def hat_fly(T):   # el gorro del enemigo sale volando por encima de la plancha (se ve por la mira)
-    if not (T_IMPACTO <= T < T_IMPACTO + 1.1): return []
+    return []   # v12: en la mira salía un gorro gigante que no se entendía
     u = T - T_IMPACTO
     return [dict(hatOf="en", foot=[AG[0] - .3 - .4 * u, AG[1] + .2 + 1.9 * u - 1.6 * u * u, AG[2]], rot=40 + 400 * u, noCast=True, H=1.84)]
 
@@ -742,6 +744,8 @@ def scope_cam(T):
         for k, s_ in enumerate(SALTOS):
             u = ss(s_, s_ + .12, T); o = [o[j] + (OFF3[k + 1][j] - o[j]) * u for j in range(3)]
         return SCP, [AG[0] + o[0], AG[1] + o[1], AG[2]], o[2]
+    if T_DISP14 <= T < T_IN15 + .3:   # v12: el culatazo sacude la mira
+        e = math.exp(-(T - T_DISP14) * 7); return SCP, [AG[0] + .25 * e * math.sin((T - T_DISP14) * 40), AG[1] + 1.1 * e, AG[2]], 2.4 + 1.5 * e
     if T < T_IN15:  # frases 11-12: la colina → el agujerito (zoom dentro del círculo)
         f_ = math.exp(math.log(16) + (math.log(2.4) - math.log(16)) * ss(C2 + 1.0, C2 + 3.0, T)); return SCP, list(AG), f_
     return SCP, list(AG), 2.4
