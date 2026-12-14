@@ -86,7 +86,7 @@ laugh(V.T_FIESTA, .05, 392); laugh(V.T_FIESTA + .25, .045, 494); thud(V.T_FIESTA
 m.add(m.noise(.55, 2500, 7000, .04, .3), V.T_CHIST, .09)                      # ¡chsss!
 m.add(m.noise(.25, 200, 1200, .02, .2), V.T_ALMOHADA + .3, .06)                # la almohada
 snore(V.T_ACURRUCA + .2, .045); snore(V.T_ACURRUCA + 1.3, .04)
-m.ding(V.T_DEDO_FIN + .05, .03, 1568)
+
 # ---------- mezcla ----------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
 bed = m.bed / rms(m.bed) * .06; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6

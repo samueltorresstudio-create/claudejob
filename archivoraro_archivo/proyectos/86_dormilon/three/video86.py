@@ -154,10 +154,11 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "Si ves luz, no hay nadie al otro lado. Si se pone negra… alguien está mirando.",
       "Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.",
       "Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.",
-      "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar."]
+      "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.",
+      "¿Y el dormilón? Ni se enteró."]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
-GAP = {9: 1.0, 11: .3}   # antes de cada corte: un respiro
+GAP = {9: 1.0, 11: .3, 14: 1.57}   # 14: espera a que se cierre la mira y empiece la fiesta   # antes de cada corte: un respiro
 import clip86 as _C
 # v8 (el usuario: «quiero que se presente en escena al principio al francotirador»): tras dormirse, la cámara gira a la colina,
 # acerca hasta la plancha, la rodea y se ve al tirador apuntando por el agujerito; dispara y la cámara SIGUE A LA BALA hasta el saco junto al dormilón.
@@ -250,10 +251,10 @@ T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 =
 T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
 T_IN15 = T_DISP14 + .15; T_ZIN15 = T_IN15 + .6; T_ZIN15b = T_ZIN15 + 1.3
 T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .9
-TOT = round(T_OUT16 + 4.3, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
+TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
 T_FIESTA, T_CHIST, T_CALLAN = T_OUT16 + .35, T_OUT16 + .8, T_OUT16 + 1.15   # celebran… ¡chsss!… se callan
-T_ALMOHADA = T_OUT16 + 1.6; T_ACURRUCA = T_ALMOHADA + .45; T_DEDO_FIN = T_OUT16 + 3.0
+T_ALMOHADA = tw(14, "Ni") - .35; T_ACURRUCA = tw(14, "enteró"); T_DEDO_FIN = TOT + 9   # v11: sin dedo final (no se leía)
 
 # ================= cámara =================
 # Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
@@ -363,8 +364,7 @@ SEG_C = [  # C2 → final
     (T_OUT16 - .5, *BAYW),                                                         # (tapado por la mira a pantalla completa) ya en la bahía, abierto: celebran
     (T_CALLAN + .1, *BAYW),
     (T_ACURRUCA, BAYM[0], BAYM[1], 34),                                            # la almohada
-    (T_DEDO_FIN - .1, [-2.6, 3.0, 1.3], [0.85, 1.9, 1.84], 30),                    # se acerca a él… y levanta el dedo
-    (TOT, [-4.0, 3.9, -0.2], [0.95, 2.0, 1.3], 32),
+    (TOT, [-2.6, 3.0, 1.3], [0.85, 1.9, 1.84], 30),                                # «ni se enteró»: se acerca a él, abrazado a la almohada
 ]
 def raw_path(keys, T):
     if T <= keys[0][0]: k = keys[0]; return k[1], k[2], k[3]
