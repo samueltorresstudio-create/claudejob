@@ -80,7 +80,13 @@ walk(V.T_SG_VA0, V.T_SG_VA1); rope(V.T_TIRA14 - .1, .1)
 shot(V.T_DISP14, .5); m.whoosh(V.T_IN15, .05, .8)
 m.add(m.layer(m.tone(2300, 1.3, .25, .35) * .35, m.noise(1.3, 1500, 7000, .3, .4) * .5), V.T_IN15 + .5, .06); m.whoosh(V.T_IMPACTO - .5, .05, .5)   # v9: silbido de la bala por la mira
 m.add(m.layer(m.tone(1800, .4, .0005, .35) * .5, m.noise(.08, 2000, 9000, .0005, .06)), V.T_IMPACTO, .2); thud(V.T_IMPACTO + .02, .15)
-m.ding(V.T_BRILLA + .05, .03, 2093); m.whoosh(V.T_OUT16 + .2, .03, .5); snore(V.END + .2, .04); snore(V.END + 1.2, .035)
+m.ding(V.T_BRILLA + .05, .03, 2093); m.whoosh(V.T_OUT16 + .2, .03, .5)
+# v10: final: celebran (risas y saltos) → ¡chsss! → almohada → ronca → el dedo
+laugh(V.T_FIESTA, .05, 392); laugh(V.T_FIESTA + .25, .045, 494); thud(V.T_FIESTA + .1, .05); thud(V.T_FIESTA + .45, .05)
+m.add(m.noise(.55, 2500, 7000, .04, .3), V.T_CHIST, .09)                      # ¡chsss!
+m.add(m.noise(.25, 200, 1200, .02, .2), V.T_ALMOHADA + .3, .06)                # la almohada
+snore(V.T_ACURRUCA + .2, .045); snore(V.T_ACURRUCA + 1.3, .04)
+m.ding(V.T_DEDO_FIN + .05, .03, 1568)
 # ---------- mezcla ----------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
 bed = m.bed / rms(m.bed) * .06; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6

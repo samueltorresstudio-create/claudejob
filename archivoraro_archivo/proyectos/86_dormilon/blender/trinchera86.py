@@ -19,7 +19,7 @@ def OB(n, bev=.02, smooth=False): o = Obj(n, smooth); o.bev = bev; return o
 M = {k: mat(k) for k in ['grass', 'dirt', 'chalk', 'wicker', 'stake', 'plank', 'post', 'sandbag', 'sandbag2', 'duck', 'crate', 'metal', 'tin', 'iron', 'tree',
                          'birch', 'water', 'canvas', 'blanket', 'dark', 'wire', 'flame', 'rust', 'tuft', 'leafy', 'leafo', 'leafr', 'leafg', 'hill', 'hill2', 'wall', 'roof',
                          'steel', 'steel2', 'rifle', 'riflew', 'rope', 'cord', 'stove', 'phone', 'eye', 'wallp', 'floor', 'door', 'doorf', 'brass', 'peep', 'rug', 'frame',
-                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw', 'barb', 'leafd', 'leafb']}
+                         'paint', 'lamp', 'shade', 'curtain', 'glass', 'pillow', 'mug', 'coat', 'jar', 'sign1', 'sign2', 'sign3', 'sign4', 'sock', 'sock2', 'sackm', 'flagE', 'plate', 'camo1', 'camo2', 'camo3', 'lead', 'net', 'stone', 'balloon', 'flagr', 'flagw', 'barb', 'leafd', 'leafb', 'ceil', 'wains', 'clockf', 'vase', 'shoe', 'dmat', 'photo', 'mirror', 'cat', 'book1', 'book2', 'book3']}
 def ell(o, c, sc, ry, m, seg=14, rings=8):
     res = bmesh.ops.create_uvsphere(o.bm, u_segments=seg, v_segments=rings, radius=1)
     o._fin(res['verts'], m, Matrix.Translation(Vector(c)) @ Matrix.Rotation(ry, 4, 'Y') @ Matrix.Diagonal((*sc, 1)))
@@ -449,10 +449,11 @@ for (dx, dy, w_, h_) in [(-.22, .55, .38, .7), (.22, .55, .38, .7), (-.22, 1.4, 
     dr.box((DX + dx, dy, DZ + .04), (w_, h_, .02), M['doorf'])
 dr.box((DX, DH + .06, DZ), (1.22, .12, .1), M['frame']); dr.box((DX - .56, DH / 2, DZ), (.1, DH, .1), M['frame']); dr.box((DX + .56, DH / 2, DZ), (.1, DH, .1), M['frame'])
 dr.sph((DX + .38, 1.0, DZ + .08), .045, M['brass'], seg=12, rings=8); dr.box((DX + .38, 1.0, DZ + .045), (.07, .2, .02), M['brass'])
-dr.cyl((DX, 1.6, DZ + .035), (DX, 1.6, DZ + .065), .035, M['brass'], seg=16)
+MY = 1.86                                     # v10: a la altura del ojo del personaje (dibujado con cabeza grande); antes 1,6 y quedaba en su pecho
+dr.cyl((DX, MY, DZ + .035), (DX, MY, DZ + .065), .035, M['brass'], seg=16)
 dr.finish()
-pe = OB('mirilla_luz', 0); pe.cyl((DX, 1.6, DZ + .066), (DX, 1.6, DZ + .07), .02, M['peep'], seg=16); pe.finish()
-po2 = OB('ojo_mirilla', 0); po2.cyl((DX, 1.6, DZ + .071), (DX, 1.6, DZ + .075), .021, M['eye'], seg=16); po2.finish()
+pe = OB('mirilla_luz', 0); pe.cyl((DX, MY, DZ + .066), (DX, MY, DZ + .07), .02, M['peep'], seg=16); pe.finish()
+po2 = OB('ojo_mirilla', 0); po2.cyl((DX, MY, DZ + .071), (DX, MY, DZ + .075), .021, M['eye'], seg=16); po2.finish()
 fu2 = OB('muebles', .02)
 fu2.box((HX - 2.0, .4, HZ - 2.1), (.9, .8, .4), M['door']); fu2.box((HX - 2.0, .82, HZ - 2.1), (.96, .04, .44), M['frame'])     # cómoda
 fu2.cyl((HX - 2.2, .84, HZ - 2.1), (HX - 2.2, 1.2, HZ - 2.1), .025, M['brass'], seg=8); fu2.cyl((HX - 2.2, 1.2, HZ - 2.1), (HX - 2.2, 1.42, HZ - 2.1), .18, M['shade'], seg=14, r1=.1)   # lámpara
@@ -464,6 +465,72 @@ fu2.cyl((HX + 1.4, 0, HZ - 1.9), (HX + 1.4, .55, HZ - 1.9), .12, M['jar'], seg=1
 fu2.box((HX, .01, HZ - 1.2), (1.8, .02, 1.2), M['rug'])
 fu2.box((HX + 2.94, 1.6, HZ - .6), (.05, 1.0, .8), M['glass']); fu2.box((HX + 2.9, 1.6, HZ - .9), (.04, 1.1, .3), M['curtain']); fu2.box((HX + 2.9, 1.6, HZ - .3), (.04, 1.1, .3), M['curtain'])
 fu2.finish()
+
+# ---------------- v10 · el recibidor con TECHO y muchos detalles (el usuario: «tiene poquísimos detalles, no tiene ni techo») ----------------
+tc = OB('techo_casa', .02)                    # techo (se ve desde la cámara, que está en el lado abierto) + vigas + cornisas
+tc.box((HX, 3.06, HZ + .6), (6.3, .12, 6.4), M['ceil'])
+for z in (-1.6, -.2, 1.2, 2.6): tc.box((HX, 2.94, z), (6.0, .14, .18), M['frame'])
+tc.box((HX - 2.9, 2.93, HZ), (.1, .1, 5), M['frame']); tc.box((HX + 2.9, 2.93, HZ), (.1, .1, 5), M['frame'])
+tc.finish()
+tl_ = OB('techo_lampara', .01)                # lámpara colgante encendida
+LX, LZ = HX - .7, HZ - .3                       # v10: lámpara corta y apartada: no tapa la cara en los primeros planos
+tl_.cyl((LX, 3.0, LZ), (LX, 2.8, LZ), .008, M['eye'], seg=5); tl_.cyl((LX, 2.82, LZ), (LX, 2.6, LZ), .05, M['shade'], seg=16, r1=.28)
+tl_.sph((LX, 2.62, LZ), .07, M['peep'], seg=10, rings=6); tl_.cyl((LX, 3.0, LZ), (LX, 2.97, LZ), .08, M['brass'], seg=12)
+tl_.finish()
+dc = OB('detalles_casa', .01)
+# zócalo de madera hasta 1 m (sin tapar la puerta) y moldura
+for (x0, x1) in ((HX - 3.0, DX - .62), (DX + .62, HX + 3.0)):
+    dc.box(((x0 + x1) / 2, .5, HZ - 2.425), (x1 - x0, 1.0, .03), M['wains']); dc.box(((x0 + x1) / 2, 1.0, HZ - 2.41), (x1 - x0, .05, .05), M['frame'])
+for xw in (HX - 2.925, HX + 2.925):
+    dc.box((xw, .5, HZ), (.03, 1.0, 5.0), M['wains']); dc.box((xw + (.015 if xw < HX else -.015), 1.0, HZ), (.05, .05, 5.0), M['frame'])
+# reloj de pared con péndulo
+CX_, CY_ = HX - 1.15, 2.2
+dc.cyl((CX_, CY_, HZ - 2.44), (CX_, CY_, HZ - 2.39), .24, M['brass'], seg=24); dc.cyl((CX_, CY_, HZ - 2.39), (CX_, CY_, HZ - 2.375), .2, M['clockf'], seg=24)
+dc.box((CX_, CY_ + .06, HZ - 2.37), (.02, .14, .01), M['eye']); dc.box((CX_ + .05, CY_, HZ - 2.37), (.11, .02, .01), M['eye'])
+dc.box((CX_, CY_ - .5, HZ - 2.42), (.18, .55, .05), M['door']); dc.cyl((CX_, CY_ - .3, HZ - 2.39), (CX_, CY_ - .62, HZ - 2.39), .008, M['brass'], seg=5); dc.cyl((CX_, CY_ - .64, HZ - 2.4), (CX_, CY_ - .64, HZ - 2.38), .05, M['brass'], seg=12)
+# interruptor y ganchos con llaves junto a la puerta
+dc.box((DX - .8, 1.25, HZ - 2.43), (.09, .13, .02), M['lamp']); dc.box((DX - .8, 1.27, HZ - 2.415), (.02, .04, .02), M['brass'])
+for k in range(3): dc.cyl((DX + .75 + k * .1, 1.45, HZ - 2.43), (DX + .75 + k * .1, 1.45, HZ - 2.38), .008, M['brass'], seg=5)
+dc.box((DX + .75, 1.38, HZ - 2.385), (.025, .1, .01), M['brass']); dc.box((DX + .85, 1.37, HZ - 2.385), (.025, .12, .01), M['iron'])
+# mesita con jarrón de flores (a la izquierda de la puerta)
+MX = DX - 1.15
+dc.box((MX, .78, HZ - 2.2), (.55, .04, .32), M['door'])
+for (dx, dz) in ((-.24, -.12), (.24, -.12), (-.24, .12), (.24, .12)): dc.cyl((MX + dx, 0, HZ - 2.2 + dz), (MX + dx, .78, HZ - 2.2 + dz), .02, M['frame'], seg=6)
+dc.cyl((MX, .8, HZ - 2.2), (MX, 1.05, HZ - 2.2), .07, M['vase'], seg=12, r1=.045)
+for k, (dx, dy, mm) in enumerate(((-.07, 1.2, 'leafr'), (.06, 1.24, 'leafy'), (0, 1.3, 'leafr'), (.09, 1.14, 'leafo'), (-.1, 1.12, 'leafy'))):
+    dc.cyl((MX, 1.0, HZ - 2.2), (MX + dx, dy - .03, HZ - 2.2 + (k % 2) * .04), .006, M['leafg'], seg=4); dc.sph((MX + dx, dy, HZ - 2.2 + (k % 2) * .04), .045, M[mm], seg=8, rings=5)
+dc.box((MX + .16, .84, HZ - 2.15), (.14, .08, .1), M['book2'])
+# felpudo, zapatos y zapatillas
+dc.box((DX, .012, DZ + .45), (.85, .02, .5), M['dmat'])
+for (x, z, r) in ((DX + .8, DZ + .35, .1), (DX + .95, DZ + .38, -.1), (DX - .75, DZ + .5, .3), (DX - .62, DZ + .52, .2)):
+    dc.sph((x, .045, z), .1, M['shoe'], sc=(.5, .45, 1.0), seg=10, rings=6)
+# paraguas en el paragüero y sombrero en el perchero
+for (dx, dz, mm) in ((-.04, .02, 'flagr'), (.05, -.03, 'curtain')):
+    dc.cyl((HX + 1.4 + dx, .1, HZ - 1.9 + dz), (HX + 1.4 + dx * 2.5, .95, HZ - 1.9 + dz * 2), .035, M[mm], seg=8, r1=.02)
+    dc.torus((HX + 1.4 + dx * 2.5, 1.0, HZ - 1.9 + dz * 2), .04, .012, M['door'], seg=10, axis='Z')
+dc.sph((HX + 1.78, 1.86, HZ - 2.1), .13, M['coat'], sc=(1, .55, 1), seg=12, rings=6); dc.cyl((HX + 1.78, 1.82, HZ - 2.1), (HX + 1.78, 1.84, HZ - 2.1), .22, M['coat'], seg=16)
+dc.box((HX + 1.45, 1.25, HZ - 2.0), (.06, .55, .08), M['flagr'])   # bufanda colgando
+# cuadros y espejo en la pared izquierda
+for (z, h_, w_, mm) in ((-1.4, .5, .4, 'photo'), (-.6, .35, .5, 'paint'), (.6, .95, .6, 'mirror')):
+    dc.box((HX - 2.9, 1.75, z), (.04, h_ + .1, w_ + .1), M['frame']); dc.box((HX - 2.875, 1.75, z), (.02, h_, w_), M[mm])
+# estantería con libros en la pared derecha, y radiador bajo la ventana
+dc.box((HX + 2.8, 1.5, HZ + 1.0), (.25, .03, 1.1), M['frame']); dc.box((HX + 2.8, 2.0, HZ + 1.0), (.25, .03, 1.1), M['frame'])
+z = HZ + .5; k = 0
+for sh in (1.5, 2.0):
+    z = HZ + .5
+    while z < HZ + 1.5:
+        w_ = .05 + (k * 7 % 5) * .012; h_ = .2 + (k * 3 % 4) * .03
+        dc.box((HX + 2.8, sh + .015 + h_ / 2, z + w_ / 2), (.2, h_, w_), M[('book1', 'book2', 'book3')[k % 3]]); z += w_ + .005; k += 1
+for k in range(9): dc.box((HX + 2.88, .45, HZ - 1.0 + k * .1), (.08, .6, .06), M['iron'])
+dc.box((HX + 2.88, .78, HZ - .6), (.12, .05, .95), M['iron'])
+dc.finish()
+# el gato durmiendo en la alfombra (como el dormilón)
+gt = OB('gato_casa', .01, smooth=True)
+GX, GZ = HX + .85, HZ - .7
+gt.sph((GX, .13, GZ), .2, M['cat'], sc=(1.35, .6, 1.0), seg=14, rings=8); gt.sph((GX - .26, .14, GZ + .08), .11, M['cat'], seg=12, rings=8)
+for dz in (-.05, .05): gt.cyl((GX - .29, .22, GZ + .08 + dz), (GX - .3, .3, GZ + .08 + dz * 1.4), .035, M['cat'], seg=6, r1=.003)
+gt.cyl((GX + .24, .08, GZ), (GX + .25, .06, GZ + .25), .035, M['cat'], seg=6); gt.cyl((GX + .25, .06, GZ + .25), (GX + .05, .05, GZ + .34), .03, M['cat'], seg=6, r1=.02)
+gt.finish()
 
 # ---------------- v2 · MÁS DETALLE (el usuario: «más detalles, todo mejor») ----------------
 # CARTELES con texto en español (la textura con el texto se pinta en scene86.js por el nombre del material)
@@ -814,6 +881,6 @@ bg.finish()
 # columnas de humo de incendios lejanos (las pinta scene86.js con sprites)
 HUMOS = [[x, hgt(x, z, False) + .5, z, sz] for (x, z, sz) in [(-26, -44, 1.6), (34, -58, 2.0), (-44, -70, 2.4), (18, -30, 1.0), (60, -40, 2.2), (-14, -60, 1.4), (46, -112, 2.6), (-70, -95, 1.8), (90, -80, 2.0), (-100, 40, 1.6)]]
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'trinchera86.glb'), export_format='GLB', export_apply=True)
-INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZF], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, 1.6, DZ + .07], humos=HUMOS)
+INFO = dict(poste=[POSTE_X, G + .42, POSTE_Z], trig=list(TRIG), hand=list(HAND), plancha=[PX, yb, PZF], agujero=list(AG), casa=[HX, HZ], puerta=[DX, DZ], mirilla=[DX, MY, DZ + .07], humos=HUMOS)
 json.dump(INFO, open(os.path.join(OUT, 'trinchera86_info.json'), 'w'))
 print('OK', INFO)

@@ -48,10 +48,13 @@ DCUERDA = P2([-60, 470], [260, 120], fr=1)                      # dormido con la
 PUNOS = P2([260, 120], [260, 120]); SENALA_ABAJO = P2([200, 300], [450, 160]); GRITA = P2([300, 60], [380, -120])
 TAZA = {"L": {"d": [-10, 470]}, "R": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}}
 CUBRE = P2([120, -380], [120, -380], 1, 1)
+CHIST = {"L": {"d": [200, -120], "hand": "fist", "prop": "almohada", "ps": 1.4, "front": 1}, "R": {"d": [170, -400], "front": 1}}   # almohada en una mano, el dedo en los labios
 PALA = lambda k: {"L": {"d": [120, 330 - 120 * k], "front": 1}, "R": {"d": [260, 260 - 160 * k], "hand": "fist", "prop": "pala", "ps": .75, "front": 1}}
 PRIS = {"L": {"d": [-90, -560], "hand": "fist", "front": 1}, "R": {"d": [-90, -560], "hand": "fist", "prop": "prismaticos", "ps": .9, "front": 1}}
 ALMOHADA = {"L": {"d": [200, -120], "hand": "fist", "front": 1}, "R": {"d": [380, -220], "hand": "fist", "prop": "almohada", "ps": .8, "front": 1}}
-ALMOHADA_PON = {"L": {"d": [300, 60], "hand": "fist", "front": 1}, "R": {"d": [420, 40], "hand": "fist", "prop": "almohada", "ps": .8, "front": 1}}
+ALMOHADA_PON = {"L": {"d": [300, 60], "hand": "fist", "front": 1}, "R": {"d": [420, 40], "hand": "fist", "prop": "almohada", "ps": 1.4, "front": 1}}
+ABRAZA = {"L": {"d": [170, -330], "hand": "fist", "prop": "almohada", "ps": 1.4, "front": 1}, "R": {"d": [-60, 470]}}              # v10: dormido abrazado a la almohada
+ABRAZA_DEDO = {"L": {"d": [170, -330], "hand": "fist", "prop": "almohada", "ps": 1.4, "front": 1}, "R": {"d": [250, -380], "front": 1}}   # …y el dedo, sin abrir los ojos
 MANTA = {"L": {"d": [200, -60], "hand": "fist", "front": 1}, "R": {"d": [330, -200], "hand": "fist", "prop": "manta", "ps": .8}}
 RODILLAS = P2([70, 340], [70, 340], 1, 1); RISA = {"L": {"d": [-200, 290], "front": 1, "out": "down"}, "R": {"d": [470, -160], "hand": "fist"}}
 RETUERCE = {"L": {"d": [-120, -300], "hand": "fist", "front": 1}, "R": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}}
@@ -154,7 +157,7 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar."]
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
-GAP = {9: 1.0, 11: 1.0}   # antes de cada corte: un respiro
+GAP = {9: 1.0, 11: .3}   # antes de cada corte: un respiro
 import clip86 as _C
 # v8 (el usuario: «quiero que se presente en escena al principio al francotirador»): tras dormirse, la cámara gira a la colina,
 # acerca hasta la plancha, la rodea y se ve al tirador apuntando por el agujerito; dispara y la cámara SIGUE A LA BALA hasta el saco junto al dormilón.
@@ -247,7 +250,10 @@ T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 =
 T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
 T_IN15 = T_DISP14 + .15; T_ZIN15 = T_IN15 + .6; T_ZIN15b = T_ZIN15 + 1.3
 T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .9
-T_ZOUT16 = T_OUT16 + 1.5; T_ALMOHADA = TOT - 1.3
+TOT = round(T_OUT16 + 4.3, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
+T_ZOUT16 = T_OUT16 + 1.5
+T_FIESTA, T_CHIST, T_CALLAN = T_OUT16 + .35, T_OUT16 + .8, T_OUT16 + 1.15   # celebran… ¡chsss!… se callan
+T_ALMOHADA = T_OUT16 + 1.6; T_ACURRUCA = T_ALMOHADA + .45; T_DEDO_FIN = T_OUT16 + 3.0
 
 # ================= cámara =================
 # Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
@@ -337,7 +343,15 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_PUSH9, *orbE(14, 4.6, .55, 30)),
     (C1, P_('09_agujero')[0], [AG[0], AG[1] - .1, AG[2]], 16),
 ]
-SEG_B = [(C1, [-218.4, 1.45, 3.0], [-219.9, 1.3, -2.3], 40), (C2, [-218.85, 1.5, 2.6], [-220.45, 1.4, -2.3], 40)]   # empuje suave: que no se salga del cuadro al saltar
+SEG_B = [  # v10: el recibidor (con techo): entra, señala la mirilla, mira, explica, vuelve a mirar… ¡negra!, se aparta
+    (C1, [-219.0, 1.9, 3.4], [-219.9, 1.55, -2.3], 50),                         # abierto: techo, lámpara, el gato…
+    (tw(9, "mirilla") + .2, [-219.3, 1.8, 2.7], [-219.9, 1.5, -2.3], 46),
+    (T0[10] - .1, [-219.5, 1.7, 2.2], [-219.9, 1.45, -2.3], 44),
+    (tw(10, "Si", 1), [-219.6, 1.68, 1.7], [-219.85, 1.5, -2.35], 40),
+    (T_NEGRA + .05, [-220.0, 2.05, 1.8], [-219.95, 1.9, -2.4], 46),              # la mirilla negra y su cara (a 3,5 m: nunca se mete en él)
+    (T_NEGRA + .45, [-220.0, 2.05, 1.8], [-219.95, 1.9, -2.4], 46),
+    (tw(10, "mirando"), [-219.4, 1.68, 2.0], [-219.85, 1.45, -2.0], 42),         # se aparta asustado
+    (C2, [-219.3, 1.7, 2.35], [-219.85, 1.45, -1.9], 44)]
 SEG_C = [  # C2 → final
     (C2, [0.36, 3.22, 2.35], [1.47, 2.33, -0.6], 48),                               # el sargento junto al fusil
     (C2 + 1.1, *CAM_S12a),                                                         # v9: baja un poco: él abajo, la mira en el círculo de arriba
@@ -346,9 +360,10 @@ SEG_C = [  # C2 → final
     (T_APAGA + .35, *CAM_S12c),
     (tw(13, "dormilón") + .2, *CAM_DOS),                                          # v9: retrocede y sube: el dormilón roncando delante,
     (T_IN15, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),  # el sargento al fondo va él a la cuerda
-    (T_OUT16 - .5, BAYM[0], BAYM[1], 34),                                          # (tapado por la mira a pantalla completa) ya en la bahía
-    (T_ZOUT16, BAYM[0], BAYM[1], 34),
-    (T_ZOUT16 + 2.7, BAYM[0], BAYM[1], 34),                                             # vuelve con el dormilón: la almohada
+    (T_OUT16 - .5, *BAYW),                                                         # (tapado por la mira a pantalla completa) ya en la bahía, abierto: celebran
+    (T_CALLAN + .1, *BAYW),
+    (T_ACURRUCA, BAYM[0], BAYM[1], 34),                                            # la almohada
+    (T_DEDO_FIN - .1, [-2.6, 3.0, 1.3], [0.85, 1.9, 1.84], 30),                    # se acerca a él… y levanta el dedo
     (TOT, [-4.0, 3.9, -0.2], [0.95, 2.0, 1.3], 32),
 ]
 def raw_path(keys, T):
@@ -417,7 +432,8 @@ def k_dm():
          (T_SIENTA2, dict(who="dm", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-8, head=[0, -12, -8], zBias=.5, pose=DCUERDA, bl=.3)),
          (T_SIENTA2 + .35, dict(who="dmT", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-8, head=[0, -12, -8], zBias=.5, pose=DCUERDA, bl=.25)),
          # frase 14: ni se entera; al final se acurruca
-         (T_ALMOHADA + .4, dict(who="dmT", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-14, head=[0, -18, -12], zBias=.5, pose=DCUERDA, bl=.6))]
+         (T_ACURRUCA, dict(who="dmT", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-14, head=[0, -18, -12], zBias=.5, pose=ABRAZA, bl=.3)),
+         (T_DEDO_FIN, dict(who="dmT", foot=DMBOX, face="k_chulo", legIK=SIENTA, lean=-10, head=[0, -14, -10], zBias=.5, pose=ABRAZA_DEDO, bl=.25))]   # sin abrir los ojos: el dedo
     return K
 K_DM = k_dm()
 def dormilon(T):
@@ -483,8 +499,10 @@ def k_sg():
             (T_AGARRA, dict(who="sg", foot=[0.75, 0.2], face="k_rabia", pose=TIRA_PREP, legIK=AGACHA, lean=10, head=[0, 12, 6], look=[12, 10], bl=.25)),
             (T_TIRA14, dict(who="sg", foot=[0.75, 0.2], face="k_esfuerzo", pose=TIRA, legIK=AGACHA, lean=-16, head=[0, -18, -8], look=[12, -8], bl=.1)),
             (T_DISP14 + .4, dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10], bl=.3)),
-            (T_OUT16 - .2, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=ALMOHADA, lean=6, head=[0, 10, 6], look=[12, 12], legIK=DE_PIE, bl=.4)),
-            (T_ALMOHADA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14], bl=.45))]
+            (T_OUT16 - .2, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=6, head=[0, 10, 6], look=[12, 12], legIK=DE_PIE, bl=.4)),
+            (T_CHIST, dict(who="sg", foot=[0.4, 0.35], face="k_rabia", pose=CHIST, lean=-6, head=[0, -10, -8], look=[14, -6], legIK=DE_PIE, bl=.15)),   # ¡chsss! a los que celebran
+            (T_ALMOHADA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14], bl=.35)),
+            (T_ACURRUCA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=QUIETO, lean=4, head=[0, 8, 6], look=[12, 10], bl=.3))]   # ya la tiene él
 K_SG = k_sg()
 def sargento(T):
     if C1 <= T < C2: return None
@@ -507,9 +525,18 @@ def extras(T):
     c = act(tlk, T, H['tl'])
     if T >= T_BURLA: c["risa"] = 1
     if T >= T0[6] - .5: c = dict(c, foot=[6.0, 0.55], pose=TAZA, face="k_contento", risa=0)
+    if T >= T_OUT16 - .4:   # v10: ¡le han dado! celebran… el sargento les manda callar
+        c = act([(T_OUT16 - .4, dict(who="tl", foot=[2.6, -0.35], face="k_contento", pose=UP, lean=10, head=[0, 16, 8], look=[-12, 8], risa=1)),
+                  (T_CALLAN, dict(who="tl", foot=[2.6, -0.35], face="k_sorpresa", pose=CUBRE, lean=-8, head=[0, -12, -6], look=[-12, 4], bl=.15))], T, H['tl'])
+        if T < T_CALLAN: c["air"] = .12 * abs(math.sin((T - T_FIESTA) * 7.5)) ; c["risa"] = int(T < T_CALLAN)
     out.append(c)
     dig = math.sin(T * 3.2)
-    out.append(dict(who="vd", foot=[4.5, 1.8], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
+    if T < T_OUT16 - .4: out.append(dict(who="vd", foot=[4.5, 1.8], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
+    else:
+        c = act([(T_OUT16 - .4, dict(who="vd", foot=[3.4, 1.0], face="k_contento", pose=VUELA, lean=-8, head=[0, -14, -6], look=[-12, 8], risa=1)),
+                 (T_CALLAN + .1, dict(who="vd", foot=[3.4, 1.0], face="k_sorpresa", pose=QUIETO, lean=6, head=[0, 10, 6], look=[-12, 2], bl=.2))], T, H['vd'])
+        if T < T_CALLAN + .1: c["air"] = .1 * abs(math.sin((T - T_FIESTA) * 6.5 + 1))
+        out.append(c)
     # frase 5: el flaco pasa leyendo… se engancha en la cuerda: a la pata coja; el fusil ni se mueve
     if T_FG0 <= T < T0[6] - .3:
         fgk = [(T_FG0, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], sgn=-1, ruta=[[3.6, 0.15], [2.3, 0.4], [1.3, 0.55]], t1=T_TROP)),   # viene por el fondo: no tapa al dormilón
@@ -548,12 +575,21 @@ def enemigo(T):
     rb = [s_ for s_ in CHISPAS if T >= s_]                                # cada bala nuestra que rebota: respingo y se ríe
     if rb and T < T_PUSH9: c["sacudes"] = c.get("sacudes", []) + [(x, .35) for x in rb]
     return [c]
-def casa(T):
+SENALA_UP = P2([-10, 470], [430, -430], fr=1)
+def casa(T):   # v10: nunca quieto (el usuario: «el personaje está quieto como 5 segundos»)
     if not (C1 <= T < C2): return []
-    k = [(C1, dict(who="dmP", foot=[-220.35, -1.95], face="k_contento", lean=10, head=[0, 14, 6], look=[14, -4], pose=QUIETO)),
-         (T_NEGRA, dict(who="dmP", foot=[-220.12, -1.75], face="k_sorpresa", pose=UP, lean=-10, head=[0, -14, -8], look=[14, -4], bl=.15))]
+    PU = [-220.05, -2.0]      # junto a la puerta: al inclinarse, su cabeza queda sobre la mirilla
+    k = [(C1, dict(who="dmP", face="k_contento", lean=4, look=[-8, 4], pose=TAZA, ruta=[[-218.3, -1.4], [-219.2, -1.75], PU], t1=tw(9, "mirilla") - .05)),   # entra en zapatillas con su taza
+         (tw(9, "mirilla"), dict(who="dmP", foot=PU, face="k_chulo", pose=SENALA_UP, lean=-4, head=[0, -6, 6], look=[14, -8], bl=.25)),     # «la mirilla»: la señala
+         (tw(9, "puerta") - .1, dict(who="dmP", foot=PU, face="k_chulo", pose=TAZA, lean=14, head=[0, 16, 8], look=[16, -4], legIK=AGACHA, bl=.3)),       # pega el ojo
+         (T0[10] - .05, dict(who="dmP", foot=PU, face="k_contento", pose=DEDO, lean=-6, head=[0, -8, -6], look=[0, 0], legIK=DE_PIE, bl=.3)),           # «si ves luz»: a cámara, el dedo
+         (tw(10, "no"), dict(who="dmP", foot=PU, face="k_chulo", pose=MANOS, lean=4, head=[0, 10, 10], look=[-4, 2], legIK=DE_PIE, bl=.25)),            # «no hay nadie»: se encoge de hombros
+         (tw(10, "Si", 1) - .1, dict(who="dmP", foot=PU, face="k_chulo", pose=TAZA, lean=14, head=[0, 16, 8], look=[16, -4], legIK=AGACHA, bl=.3)),     # vuelve a mirar…
+         (T_NEGRA, dict(who="dmP", foot=[-219.95, -1.8], face="k_sorpresa", pose=UP, lean=-10, head=[0, -14, -8], look=[14, -4], legIK=DE_PIE, bl=.12)),   # ¡negra!: salta atrás
+         (tw(10, "alguien"), dict(who="dmP", face="k_sorpresa", pose=CUBRE, lean=-8, look=[14, -6], ruta=[[-219.95, -1.8], [-219.7, -1.4], [-219.45, -1.1]], t1=tw(10, "mirando") + .1)),   # retrocede tapándose la boca
+         (tw(10, "mirando") + .1, dict(who="dmP", foot=[-219.45, -1.1], face="k_sorpresa", pose=CUBRE, lean=-4, head=[0, -6, -4], look=[-6, 2], bl=.3))]
     c = act(k, T, H['dmP'])
-    if T >= T_NEGRA: c["sacudes"] = [(T_NEGRA, .9)]
+    if T >= T_NEGRA: c["sacudes"] = [(T_NEGRA, .9)] + ([(tw(10, "mirando") + .2, .35)] if T >= tw(10, "mirando") + .2 else [])
     return [c]
 
 # ================= efectos =================
@@ -562,9 +598,25 @@ def visible(cam, P, lim=.55):
     n = math.sqrt(sum(v * v for v in to)) * math.sqrt(sum(v * v for v in fwd)) or 1
     return sum(a * b for a, b in zip(fwd, to)) / n > lim
 ROPE = "#d9bc82"
+def tapado(T, cam, P):
+    """v10: ¿hay un personaje delante de P (en pantalla y más cerca)? La cuerda 2D se pinta encima de todo: si alguien
+    está delante del poste, no se pinta (el usuario vio el cordón atravesándole la gorra al sargento)."""
+    from encuadre86 import proyecta
+    p, l, fov = cam; q = proyecta(p, l, fov, P)
+    if not q: return False
+    for c in [x for x in (dormilon(T), sargento(T)) if x]:
+        f = c.get("foot")
+        if not f or len(f) != 2 or math.dist([p[0], p[2]], f) > math.dist([p[0], p[2]], [P[0], P[2]]) - .15: continue
+        gy = .5 if f[1] < 0 else .15      # en el escalón de tiro (junto al parapeto) o en las tablas
+        b = proyecta(p, l, fov, (f[0], gy, f[1])); t = proyecta(p, l, fov, (f[0], gy + H.get(c["who"], 1.9) * 1.45, f[1]))   # (la cabeza dibujada es grande)
+        if not b or not t: continue
+        hgt = b[1] - t[1]; cx = (b[0] + t[0]) / 2
+        if t[1] - 20 <= q[1] <= b[1] and abs(q[0] - cx) <= hgt * .3: return True
+    return False
 def cuerda_poste(T, cam):
     p, l, fov = cam
     if fov < 12 or not visible(cam, POSTE) or C1 <= T < C2: return []
+    if C2 <= T < T_CB14 and tapado(T, cam, [POSTE[0], 2.6, POSTE[2]]): return []   # el sargento junto al fusil, delante del poste
     a0 = math.atan2(p[2] - POSTE[2], p[0] - POSTE[0]); out = []
     nv = NV if T >= T_ANT else (int((T - T_ATA0) / VUELTA) if T > T_ATA0 else 0)
     sq = ss(T_NUDO, T_NUDO + .08, T); r = .17 * (1 - .12 * sq)
@@ -595,6 +647,20 @@ def cuerda_gatillo(T, cam):
         return [dict(t="cuerda", w=4, col=ROPE, pts=CUERDA_GAT[:2] + [[1.5, 1.0, -0.4], {"hand": "sg", "near": [0.9, 1.0, 0.3]}])]
     return []
 def fov_of(cam): return cam[2]
+B_A, B_B = [780.0, 1500.0], [540.0, 960.0]   # entra por abajo del círculo de la mira → el agujero (centro de la pasada)
+def _bpos(T):
+    u = max(0, min(1, (T - (T_IN15 + .25)) / (T_IMPACTO - T_IN15 - .25))); k = (1 - u) / (1 + 5 * u)   # perspectiva: rápido cerca, lento lejos
+    return [B_B[j] + (B_A[j] - B_B[j]) * k for j in range(2)], .1 + 2.1 * k
+def bala_tras(T):   # v10: la bala vista desde detrás (antes era un palito que subía)
+    (x, y), s_ = _bpos(T); t0 = T_IN15 + .25; rings = []
+    tt = t0 + .03
+    while tt < T:
+        (rx, ry), rs = _bpos(tt); a = T - tt
+        if a < .45: rings.append([round(rx, 1), round(ry, 1), round(52 * rs * (1 + a * 2.4), 1), round(.55 * (1 - a / .45), 3)])
+        tt += .085
+    (tx, ty), _ = _bpos(max(t0, T - .18))
+    ang = math.atan2(B_B[1] - B_A[1], B_B[0] - B_A[0])
+    return dict(t="balaT", x=round(x, 1), y=round(y, 1), s=round(s_, 3), tx=round(tx, 1), ty=round(ty, 1), ang=round(ang, 3), spin=round(T * 30, 2), rings=rings)
 def fx(T, cam):
     f = cuerda_poste(T, cam) + cuerda_gatillo(T, cam); p, l, fov = cam
     if 0 <= T - T_NUDO < .45: f.append(dict(t="polvo", p=[2.0, 2.62, -0.62], r=16 + 60 * (T - T_NUDO), col="230,215,180", a=1 - (T - T_NUDO) / .45))
@@ -629,8 +695,10 @@ def fx(T, cam):
             f += [dict(t="chispa", p=pt, r=50 * (1 - u)), dict(t="polvo", p=pt, r=30 + 40 * u, col="200,200,196", a=1 - u / .3)]
     if T_SALUDA - 1.5 <= T < T_SALUDA + 1 and visible(cam, PL): f.append(dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=22, a=float(int(T * 3) % 3 == 0)))
     # casa
-    if C1 <= T < T_NEGRA: f.append(dict(t="brillo", p=MI, r=24 + 3 * math.sin(T * 5)))
-    if 0 <= T - T_NEGRA < .6: f.append(dict(t="temblor", p=[-220.35, 1.9, -1.6], r=90, a=1 - (T - T_NEGRA) / .6))
+    ojo = (tw(9, "puerta") + .1 <= T < T0[10] - .05) or (tw(10, "Si", 1) + .1 <= T < T_NEGRA)   # con el ojo pegado, la luz no se pinta encima de su cara
+    if C1 <= T < T_NEGRA and not ojo: f.append(dict(t="brillo", p=MI, r=24 + 3 * math.sin(T * 5)))
+    if 0 <= T - T_NEGRA < .6: f.append(dict(t="temblor", p=[-219.95, 1.9, -1.8], r=90, a=1 - (T - T_NEGRA) / .6))
+    if tw(10, "mirando") <= T < C2: f.append(dict(t="gota", p=[-219.25, 2.1, -1.1], r=18))
     # frase 12-13: la lucecita (brilla en la mira, late) … se apaga
     luz = (C2 <= T < T_APAGA) or (T >= T_BRILLA)
     if luz and fov < 6:
@@ -651,11 +719,13 @@ def fx(T, cam):
         f += [dict(t="onda", p=MUZ, r=150 + 300 * (T - T_DISP14)), dict(t="disparo", p=MUZ, p2=MUZ2, r=90 + 200 * (T - T_DISP14))]
     if T_DISP14 <= T < T_DISP14 + 1.2 and fov > 12:
         MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; u = T - T_DISP14; f.append(dict(t="humoD", p=MUZ, ang=-.6, r=30 + 30 * u, n=7, sp=.6 + u, rise=.4 + u, a=1 - u / 1.2))
-    if T_IN15 + .3 <= T < T_IMPACTO and fov < 8:
-        u = ss(T_IN15 + .3, T_IMPACTO, T); f.append(dict(t="bala", px0=[600, 1500], px1=[600 - 60 * u, 1500 - 560 * u], w=20, s=1.0 - .5 * u))
+    if T_IN15 + .25 <= T < T_IMPACTO and fov < 8:
+        f.append(bala_tras(T))
     if 0 <= T - T_IMPACTO < .45 and fov < 8: f.append(dict(t="estrella", p=AG, r=90 + 80 * (T - T_IMPACTO), a=1 - (T - T_IMPACTO) / .6))
     if T_IMPACTO <= T < T_IMPACTO + .9 and fov < 8:
         u = T - T_IMPACTO; f.append(dict(t="fusil", p=[AG[0] + .3 + .6 * u, AG[1] + .4 + 1.6 * u - 1.2 * u * u, AG[2]], ang=-.7 + 6 * u, s=.35))
+    if T >= T_ACURRUCA + .2 and fov > 12:   # v10: ronca a gusto
+        u = T - T_ACURRUCA - .2; f.append(dict(t="zzz", p=[DMBOX[0] - .1, 2.35, DMBOX[1] + .1], u=round(u, 3)))
     return f
 
 def hat_fly(T):   # el gorro del enemigo sale volando por encima de la plancha (se ve por la mira)
