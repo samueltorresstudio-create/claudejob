@@ -829,3 +829,9 @@ Datos de esta versión:
 - Lección: el render reutiliza los fotogramas guardados si no cambia su huella, y la huella solo depende de video86.py. Si se cambia chars86_2d.js, hay que borrar a mano los fotogramas en los que sale ese personaje.
 - Comprobador: 0 errores y 7 avisos, los de siempre. Duración: 75,12 s.
 - 14-12-2026 · 85 **v13 CON VOZ LOCAL (OmniVoice «alegre»)**. El usuario pidió un guion sin cambios de tono ni preguntas, todo narrado («verás, él no pesa lo suficiente»): `guion85_OMNIVOICE.txt` (v10). Voz: bloques `voz/bloques.json` en scratchpad (5 bloques, tomas elegidas con `three/tomas85.py`: b0_t2,b1_t1,b2_t1,b3_t2,b4_t1), unidos y alineados con `three/alinear85.py` → `audio/voz85.{wav,mp3}`, `words85.json`, `durs.txt`, `boom.txt` (BOOM1=49.04, BOOM2=60.78). Total 64,6 s. Audio con voz: `audio/audio85.wav`. Render out frames13 en marcha. Sesión en el entorno «claudejob» (Hugging Face).
+
+### 85 «El bailarín» — v13 ENTREGADA (14-12-2026)
+- Voz OmniVoice (guion85_OMNIVOICE.txt, todo narrado, sin enfados ni preguntas; «Verás, él no pesa lo suficiente»). Tiempos en audio/durs.txt, BOOM 49.04 y 60.78.
+- Entregados render/85_bailarin_v13{_VER,_SUBIR}.mp4 (completo 114 MB solo local, en .gitignore). Comprobador: 0 errores, 1 aviso falso (subtítulo de color al final, no hay).
+- Fotogramas rotos del baño (cámara dentro de algo) en 1361–1363 → mezclados entre 1360 y 1364.
+- Pendiente de opinión del usuario: los personajes siguen moviendo la boca aunque ahora lo narra todo el narrador (no se tocó la imagen). Licencia OmniVoice: no comercial.
