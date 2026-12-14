@@ -3,7 +3,7 @@ import json, sys, time, numpy as np, soundfile as sf, torch
 from omnivoice.models.omnivoice import OmniVoice, OmniVoiceGenerationConfig
 torch.set_num_threads(2); R = json.load(open('refs.json')); S = json.load(open('slots.json'))
 J = [('A', '¡¿Tú sabes lo que tienes debajo de las botas?!', ['serio']),
-     ('B', '¡Eh, bailarín! ¿Hoy toca vals… o pasodoble?', ['plan']),
+     ('B', '¡Eh, bailarín! ¿Hoy toca bachata… o flamenco?', ['plan']),
      ('C', '¿Esas son sus minas? ¡Si están todas rotas!', ['plan'])]
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
 for k, txt, refs in J:

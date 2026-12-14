@@ -138,7 +138,7 @@ TXT = [
  "Su sargento le agarra del cuello: «¿Tú sabes lo que tienes debajo de las botas?»",
  "Pero él ni le mira. Solo dice: «Yo no peso lo suficiente»… y salta a la siguiente.",
  "Desde ese día, la compañía entera le llama «el bailarín».",
- "«¡Eh, bailarín! ¿Hoy toca vals o pasodoble?»",
+ "«¡Eh, bailarín! ¿Hoy toca bachata o flamenco?»",
  "Y cada mañana salta por el campo de minas… delante del enemigo.",
  "Al otro lado, el comandante de los tanques le ve con prismáticos… y se parte de risa.",
  "«¿Esas son sus minas? ¡Si están todas rotas!»",
