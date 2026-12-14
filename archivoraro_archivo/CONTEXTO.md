@@ -813,3 +813,9 @@ Datos de esta versión:
   - Sonido: `engine()` y `tracks()` de audio85.py rehechos sin pulsos.
   - Render completo out en scratchpad/ws85/frames (sin voz; subtítulos con words85.json como la entrega anterior). Luego mezclar 1404–1405 (como siempre), subs85.py, audio con SINVOZ=1, montar 3 archivos.
 - 14-12-2026 · Vídeo 85 **v12 ENTREGADA** (sin voz, con subtítulos blancos de words85.json): `render/85_bailarin_v12{_VER,_SUBIR}.mp4` (el completo, 112 MB, gitignored). Barba fija + sin morph en el sij; tanques sin tuc-tuc (`audio/audio85_SIN_VOZ.wav` actualizado). Fotogramas rotos del baño (ahora 1333–1335, 44,4 s) fundidos entre 1332 y 1336. Comprobador: 0 errores, solo el aviso falso del final. Pendiente: opinión del usuario y el MP3 de ElevenLabs (entonces: Whisper → words/DURS/BOOM1/BOOM2 → render y subtítulos con la voz).
+
+### 86 «El dormilón» · v12 ENTREGADO (14-12-2026)
+- Queja: extras «como bug» atravesando la trinchera en la patada; mejorar disparo del sargento y la bala.
+- Hecho: telefonista a [4.55,0.45] y el que cava a [3.55,1.65] (dentro de la bahía, sin farol en la cara); la cámara sube al tirar del cordón para que se vea la boca del fusil; fogonazo, onda y humo más grandes; el sargento se encoge al instante; retroceso en la mira; bala más rápida (k=(1-u)/(1+2.2u)) que entra en «vuelve a brillar»; sombrero gigante de la mira quitado y fusil enemigo pequeño.
+- Duración 75,12 s. Comprobador: 0 errores, 7 avisos (los de siempre: 7.6 s subtítulo de color y 1.7 s sin texto, la mirilla borrosa a 46.5–48 y la mira a pantalla completa oscura a 71.4–72).
+- Archivos: 86_dormilon/video/ (_VER, _SUBIR, completo). Pendiente: lo que diga el usuario.
