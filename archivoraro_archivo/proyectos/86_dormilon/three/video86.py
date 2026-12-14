@@ -534,7 +534,7 @@ def fx(T, cam):
         f.append(dict(t="vapor", p=[sg["foot"][0], 2.3, sg["foot"][1]], r=28 + 6 * math.sin(T * 9), a=.6 + .4 * abs(math.sin(T * 3))))
     if 0 <= T - T_GOLPE < .3: u = T - T_GOLPE; f += [dict(t="polvo", p=[0.95, 0.3, 1.6], r=26 + 50 * u), dict(t="arco", p=[1.2, 0.9, 0.55], r=120, a0=-.6, a1=.9, a=1 - u / .3)]
     # frase 4: la mira (entra y sale fundida)
-    m = ss(14, 6, fov)
+    m = ss(26, 5, fov)   # la máscara entra despacio (antes 0,25 s: el comprobador lo veía como parpadeo)
     if m > .02 and (T_SCOPE_IN < T < T_SCOPE_OUT + 1.7 or T >= C2): f.append(dict(t="mira", a=m))
     if T_SCOPE_IN < T < T_SCOPE_OUT + 1.2:
         for s_ in SALTOS:
@@ -543,7 +543,7 @@ def fx(T, cam):
     if 0 <= T - T_TROP < .5: f.append(dict(t="temblor", p=[1.1, 1.4, 0.5], r=70, a=1 - (T - T_TROP) / .5))
     # frase 7: prismáticos (entra y sale fundido)
     if T_VUELO0 - .5 < T < T_ORB0:
-        pa = ss(12, 5, fov)
+        pa = ss(24, 4, fov)
         if pa > .02: f.append(dict(t="prism", a=pa))
     # frase 8: el cañón dispara; nuestras balas rebotan
     if 0 <= T - T_DISP8 < .14: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=60 + 220 * (T - T_DISP8)))
