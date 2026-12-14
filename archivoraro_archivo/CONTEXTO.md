@@ -835,3 +835,4 @@ Datos de esta versión:
 - Entregados render/85_bailarin_v13{_VER,_SUBIR}.mp4 (completo 114 MB solo local, en .gitignore). Comprobador: 0 errores, 1 aviso falso (subtítulo de color al final, no hay).
 - Fotogramas rotos del baño (cámara dentro de algo) en 1361–1363 → mezclados entre 1360 y 1364.
 - Pendiente de opinión del usuario: los personajes siguen moviendo la boca aunque ahora lo narra todo el narrador (no se tocó la imagen). Licencia OmniVoice: no comercial.
+- **85 v14 en curso (14-12-2026):** quejas de la v13: «la barba sigue mal, barba y boca tienen que ir juntas» y «algunos personajes traspasan el tanque». Hecho: barbaPoblada dibuja su propia boca (comp85.html pasa window.__TALK); en el plano del comandante con prismáticos (23–29 s) eb z 1.65→2.5, ea dy 1.42→1.80, fuera ea2. Re-render solo de los fotogramas que cambian (frames14) + resto de frames13.
