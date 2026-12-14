@@ -780,3 +780,5 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - El silencio de la bala final se arregló con un silbido y con el latido hasta el impacto.
   - Puntos flojos: «vuelve a brillar» sale ~0,6 s antes de que brille (voz provisional); en el primer plano del sargento el subtítulo le tapa el bigote.
   - Siguiente: la opinión del usuario y el MP3 de ElevenLabs.
+
+- 14-12-2026 · Vídeo 85: ENTREGADO SIN_VOZ v11 (render out11, gorros v2 + barba v11 + sargento suave). Comprobador 0 errores, 6 avisos esperados (sin subtítulos por no haber voz). Pendiente: MP3 de ElevenLabs del usuario → alinear, DURS/BOOM nuevos, render con voz y subtítulos blancos, comprobador, 3 archivos.
