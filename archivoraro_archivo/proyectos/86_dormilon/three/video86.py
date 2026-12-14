@@ -205,7 +205,7 @@ T_LEV = T0[3] + .05; T_FUSIL = T_LEV + 1.75
 T_SCOPE_IN = T_FUSIL + .6; T_ZIN = T_SCOPE_IN + .7; T_ZIN1 = T_ZIN + 1.8; T_SCOPE_OUT = fin(3) - .4
 SALTOS = [tw(3, "milímetro") + .1, tw(3, "milímetro", 1) + .05, tw(3, "mirando") + .1, tw(3, "solo") + .05, tw(3, "punto") + .05, tw(3, "colina") - .05]
 # frase 5: ata la cuerda al gatillo, vuelve a la caja desenrollándola (andando), se sienta y se la enrolla en el dedo
-T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_VUELVE + 1.5; T_CORD_ON = T_SIENTA2 + .35
+T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_VUELVE + 1.5; T_CORD_ON = T_SIENTA2 + .9   # hasta aquí la cuerda va en 2D, pegada a la mano
 T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 # frase 6: burla
 T_BURLA = T_TROP + .8
@@ -273,7 +273,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_SCOPE_OUT + 1.3, SC_W[0], SC_W[1], SC_W[2]),                                # sale de la mira sin moverse
     (T_SCOPE_OUT + 1.95, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
     (T_VUELVE - .15, CAM_BEH[0], [1.4, 2.3, -0.45], 47),
-    (T_SIENTA2 - .3, [-2.0, 3.5, 0.9], [1.0, 1.95, 0.9], 40),
+    (T_SIENTA2 - .3, [-2.0, 3.5, 0.9], [0.95, 1.95, 1.35], 40),   # mira hacia la caja: el dormilón entero en «dedo»
     (T_SIENTA2 + .8, BAYM[0], BAYM[1], BAYM[2]),                                   # le acompaña de vuelta a la caja
     (T_BURLA + .6, BAYW[0], BAYW[1], BAYW[2]),
     (T_PRIS - 1.15, [-5.5, 4.3, -0.6], [1.1, 2.2, 0.7], 36),
@@ -391,8 +391,12 @@ def dormilon(T):
     if T_GAT + .3 <= T < T_VUELVE - .15:
         a = (T - T_GAT) * 2 * math.pi / .3; c["pose"] = P2([400 + 35 * math.cos(a), -330 + 35 * math.sin(a)], [340, -330], fr=1)
     # se enrolla la cuerda en el dedo (frase 5)
-    if T_SIENTA2 + .1 <= T < T_SIENTA2 + 1.1:
-        a = (T - T_SIENTA2) * 2 * math.pi / .35; c["pose"] = P2([-60, 470], [260 + 25 * math.cos(a), 120 + 25 * math.sin(a)], fr=1); c["fija"] = 1
+    # sube la mano delante del pecho (que se vea el dedo), da vueltas y la baja despacio a la rodilla
+    if T_SIENTA2 - .05 <= T < T_SIENTA2 + .9:
+        k = ss(T_SIENTA2 - .05, T_SIENTA2 + .3, T) * (1 - ss(T_SIENTA2 + .55, T_SIENTA2 + .9, T))
+        a = (T - T_SIENTA2) * 2 * math.pi / .4; r = 34 * k
+        cx, cy = 260 - 30 * k, 120 - 270 * k
+        c["pose"] = P2([-60, 470], [cx + r * math.cos(a), cy + r * math.sin(a)], fr=1); c["fija"] = 1
     if T >= T_SIENTA + .5 and c.get("who") == "dmT":   # duerme: respira hondo
         c["head"] = [c["head"][0], c["head"][1] + 4 * math.sin(T * 2.0), c["head"][2]]; c["calma"] = .5
     sac = []
@@ -519,7 +523,8 @@ def cuerda_gatillo(T, cam):
         return [dict(t="cuerda", w=4, col=ROPE, sag=.15, pts=[TRIG, {"hand": "dm", "near": TRIG}])]
     if T_VUELVE <= T < T_CORD_ON:    # la va desenrollando hasta la caja
         u = ss(T_VUELVE, T_SIENTA2, T); n = 2 + int(u * 3)
-        return [dict(t="cuerda", w=4, col=ROPE, sag=.05, pts=CUERDA_GAT[:n] + [{"hand": "dm", "near": CUERDA_GAT[min(n, 5)]}])]
+        near = [DMBOX[0], 2.4, DMBOX[1]] if T >= T_SIENTA2 + .05 else CUERDA_GAT[min(n, 5)]   # al enrollar: la mano que sube
+        return [dict(t="cuerda", w=4, col=ROPE, sag=.05, pts=CUERDA_GAT[:n] + [{"hand": "dm", "near": near}])]
     if T >= T_CORD_ON and T_TIRA14 - .1 <= T < T_DISP14 + .5:   # el sargento la tensa
         return [dict(t="cuerda", w=4, col=ROPE, pts=CUERDA_GAT[:2] + [[1.5, 1.0, -0.4], {"hand": "sg", "near": [0.9, 1.0, 0.3]}])]
     return []

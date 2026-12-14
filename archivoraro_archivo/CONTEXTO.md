@@ -733,3 +733,18 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - 13-12-2026 (noche): barba del sij rehecha (v10): una sola pieza con la cabeza, toda dentro del círculo. La causa de que se saliera era `bigEyes` (la cara va escalada 1.16 y la cabeza no). Render completo en marcha en scratchpad/3d/out10 → luego montar otra vez 85_bailarin_SIN_VOZ (_VER/_SUBIR/completo) con audio/audio85_SIN_VOZ.wav. Sigue pendiente la voz de ElevenLabs del usuario.
 
 - 14-12-2026 · Vídeo 85: render out10 con barba v10 terminado y montado → render/85_bailarin_SIN_VOZ (completo, _VER, _SUBIR). Comprobador 0 errores. ENTREGADO al usuario. Falta: mañana el MP3 de ElevenLabs → alinear, nuevos DURS/BOOM, re-render con voz y subtítulos.
+- (86, 14-12-2026) **VÍDEO COMPLETO ENTREGADO** en `86_dormilon/video/` (`86_dormilon_VER.mp4`, `86_dormilon_SUBIR.mp4`; el completo de 95 MB no se sube a git, está en .gitignore, y se regenera con el render).
+  - Comprobador: 0 errores. Los 5 avisos son falsos positivos: el «subtítulo de color» es el cielo rosa o el brillo; los 4,7 s sin subtítulo son el final, sin voz; el «relleno» es la máscara de la mira.
+  - Últimos arreglos tras revisar fotograma a fotograma:
+    - en «cuerda al gatillo» se ve al dormilón (antes, la colina);
+    - las gafas (fg) entran por el fondo y no tapan al dormilón;
+    - en «dedo» sube la mano delante, se enrolla la cuerda y la cámara le encuadra entero; la cuerda 2D se engancha a la mano que sube (`near` alto);
+    - la mira sale antes (`T_SCOPE_OUT=fin(3)-.4`);
+    - el prisma tiene un fundido más corto (`pa=ss(11,4,fov)`);
+    - el gesto del dedo de la frase 3 es `DEDO=P2([-60,470],[250,-340],fr=1)`.
+  - Fallo de render visto: al parar y reanudar `render86.js`, a veces sale un fotograma con el estado anterior («fotograma suelto roto» en el comprobador). Se arregla borrándolo y renderizando otra vez.
+  - Puntos flojos conocidos:
+    - la voz es PROVISIONAL: con el MP3 de ElevenLabs hay que volver a cuadrar `WORDS` y rehacer el render;
+    - sentado en la caja, el dormilón parece casi de pie;
+    - en la órbita de la plancha hay un poste de cartel en primer plano.
+  - Siguiente paso: la opinión del usuario sobre el vídeo y el MP3 de la voz.
