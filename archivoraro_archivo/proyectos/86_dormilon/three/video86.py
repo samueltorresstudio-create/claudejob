@@ -192,11 +192,18 @@ C1, C2 = T0[9] - .02, T0[11] - .02      # los dos cortes (a la casa y de vuelta)
 DM_ATA = [0.92, -0.5]; DMBOX = [0.8, 1.84]
 dv = norm([AG[k] - POSTE[k] for k in range(3)])
 SCOPE = [0.45, 3.2, -2.6]
+RIFLE_MID = [POSTE[k] + dv[k] * .35 for k in range(3)]
 BEHIND = [POSTE[0] - dv[0] * 2.5 - .12, POSTE[1] + .9, POSTE[2] - dv[2] * 2.5]
 BEH_L = [AG[0], AG[1] - 14.0, AG[2]]
 EN = [PL[0] + .8, PL[2] - .6]
 SG_RIFLE = [1.25, -0.5]   # un poco a la derecha del fusil: al girar hacia la mira no pasa su cara gigante por el cuadro
 CAM_BEH = ([0.3, 3.2, 2.2], [1.45, 2.33, -0.6], 47)   # detrás, mirando a la colina: poste, fusil y quien está al lado
+CAM_M3a = ([-0.1, 3.35, 3.4], [1.3, 3.35, -1.0], 50)   # v9 frase 3: él abajo, cielo arriba para el círculo de la mira
+CAM_M3b = ([0.05, 3.3, 3.05], [1.3, 3.3, -1.0], 49)
+CAM_S12a = ([-0.5, 3.3, 2.6], [1.45, 3.3, -0.6], 50)  # v9 frases 11-12: el sargento abajo
+CAM_S12b = ([-0.35, 3.15, 1.65], [1.4, 3.15, -0.6], 47)
+CAM_S12c = ([-0.15, 3.05, 1.15], [1.4, 3.05, -0.6], 46)
+CAM_DOS = ([0.1, 3.75, 2.95], [1.05, 1.2, 0.3], 52)
 CAM_BAY = ([-8.6, 4.75, -0.70], [1.05, 2.30, 1.15], 32)  # la bahía con la caja del dormilón
 def P_(name, **ov):
     s = PLAN[name]; return (ov.get('p', s['p']), ov.get('l', s['l']), ov.get('fov', s['fov']))
@@ -304,12 +311,8 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (fin(2) + .2, CLOSE[0], CLOSE[1], CLOSE[2]),                                   # acercamiento lento a su cara (el dedo)
     (T_LEV + 1.0, [-1.7, 3.3, 1.2], [1.0, 2.05, 0.7], 42),                         # le sigue mientras anda (siempre en cuadro)
     (T_FUSIL + .15, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),                            # le acompaña al fusil
-    (T_SCOPE_IN, CAM_BEH[0], [1.43, 2.33, -0.62], 47),
-    (T_ZIN, SC_W[0], SC_W[1], SC_W[2]),                                            # gira hacia la colina
-    (T_ZIN1, SC_N[0], SC_N[1], SC_N[2]),                                           # y acerca: dentro de la mira
-    (T_SCOPE_OUT, SC_N[0], SC_N[1], 2.3),
-    (T_SCOPE_OUT + 1.3, SC_W[0], SC_W[1], SC_W[2]),                                # sale de la mira sin moverse
-    (T_SCOPE_OUT + 1.95, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
+    (T_SCOPE_IN, *CAM_M3a),                                                        # v9: la cámara se queda con ÉL (abajo) y la mira sale
+    (fin(3) + .1, *CAM_M3b),                                                       # en un círculo grande arriba: se ven los dos a la vez
     (T_VUELVE - .15, CAM_BEH[0], [1.4, 2.3, -0.45], 47),
     (T_SIENTA2 - .3, [-2.0, 3.5, 0.9], [0.95, 1.95, 1.35], 40),   # mira hacia la caja: el dormilón entero en «dedo»
     (T_SIENTA2 + .8, BAYM[0], BAYM[1], BAYM[2]),                                   # le acompaña de vuelta a la caja
@@ -337,17 +340,14 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
 SEG_B = [(C1, [-218.4, 1.45, 3.0], [-219.9, 1.3, -2.3], 40), (C2, [-218.85, 1.5, 2.6], [-220.45, 1.4, -2.3], 40)]   # empuje suave: que no se salga del cuadro al saltar
 SEG_C = [  # C2 → final
     (C2, [0.36, 3.22, 2.35], [1.47, 2.33, -0.6], 48),                               # el sargento junto al fusil
-    (T_TURN12, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
-    (T_IN12, SC_W[0], SC_W[1], SC_W[2]),
-    (T_IN12b, SC_N[0], SC_N[1], SC_N[2]),
-    (T_ZOUT14, SC_N[0], SC_N[1], 2.3),
-    (T_BEH14, SC_W[0], SC_W[1], SC_W[2]),
-    (T_CB14, [0.25, 3.15, 2.35], [1.2, 1.85, -0.4], 50),                          # mira al dormilón… y va él a la cuerda (agachado: encuadre más bajo)
-    (T_IN15, [0.25, 3.15, 2.35], [1.18, 1.87, -0.42], 50),
-    (T_ZIN15, SC_W[0], SC_W[1], SC_W[2]),
-    (T_ZIN15b, SC_N[0], SC_N[1], SC_N[2]),                                         # la bala por la mira
-    (T_OUT16, SC_N[0], SC_N[1], 2.3),
-    (T_ZOUT16, SC_W[0], SC_W[1], SC_W[2]),
+    (C2 + 1.1, *CAM_S12a),                                                         # v9: baja un poco: él abajo, la mira en el círculo de arriba
+    (tw(12, "sargento"), *CAM_S12b),                                               # «el sargento vigila»: se acerca a su cara
+    (T_APAGA, *CAM_S12c),                                                          # …brilla… brilla… y se apaga
+    (T_APAGA + .35, *CAM_S12c),
+    (tw(13, "dormilón") + .2, *CAM_DOS),                                          # v9: retrocede y sube: el dormilón roncando delante,
+    (T_IN15, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),  # el sargento al fondo va él a la cuerda
+    (T_OUT16 - .5, BAYM[0], BAYM[1], 34),                                          # (tapado por la mira a pantalla completa) ya en la bahía
+    (T_ZOUT16, BAYM[0], BAYM[1], 34),
     (T_ZOUT16 + 2.7, BAYM[0], BAYM[1], 34),                                             # vuelve con el dormilón: la almohada
     (TOT, [-4.0, 3.9, -0.2], [0.95, 2.0, 1.3], 32),
 ]
@@ -408,6 +408,8 @@ def k_dm():
          (T_LEV, dict(who="dm", foot=DMBOX, face="k_chulo", legIK=DE_PIE, lean=4, look=[-6, -4], zBias=.5, pose=QUIETO, bl=.4)),
          (T_LEV + .4, dict(who="dm", face="k_chulo", lean=4, look=[6, -6], ruta=[DMBOX, [1.0, 1.2], [1.0, 0.25], DM_ATA], t1=T_FUSIL)),
          (T_FUSIL, dict(who="dm", foot=DM_ATA, face="k_chulo", pose=AJUSTA, lean=4, head=[0, -6, 6], look=[12, -10], zBias=.6, fija=1, bl=.3)),
+         (SALTOS[1] - .1, dict(who="dm", foot=DM_ATA, face="k_esfuerzo", pose=AJUSTA, lean=6, head=[0, -8, 8], look=[14, -10], zBias=.6, fija=1, bl=.25)),   # concentrado
+         (SALTOS[4] - .05, dict(who="dm", foot=DM_ATA, face="k_chulo", pose=AJUSTA, lean=3, head=[0, -4, 6], look=[14, -12], zBias=.6, fija=1, bl=.25)),     # «un solo punto»: ahí
          (T_SCOPE_OUT + .4, dict(who="dm", foot=DM_ATA, face="k_contento", pose=AJUSTA, lean=2, head=[0, -4, 4], look=[12, -10], zBias=.6, fija=1, bl=.3)),
          # frase 5: ata la cuerda al gatillo
          (T_GAT, dict(who="dm", foot=DM_ATA, face="k_esfuerzo", pose=REACH, lean=4, head=[0, -8, 4], look=[14, -2], zBias=.6, fija=1, bl=.3)),
@@ -469,7 +471,12 @@ def k_sg():
             (C1 - 1.5, dict(who="sg", foot=[0.3, -0.6], face="k_chulo", pose=QUIETO, lean=0, look=[0, -14], bl=.4)),
             # frase 12-13: vigila por la mira junto al fusil
             (C2, dict(who="sg", foot=SG_RIFLE, face="k_sorpresa", pose=AJUSTA, lean=6, head=[0, -8, 6], look=[12, -10], zBias=.6, fija=1)),
-            (T_APAGA, dict(who="sg", foot=SG_RIFLE, face="k_sorpresa", pose=AJUSTA, lean=8, head=[0, -10, 6], look=[12, -10], zBias=.6, fija=1, bl=.15)),
+            (C2 + 1.3, dict(who="sg", foot=SG_RIFLE, face="k_chulo", pose=AJUSTA, lean=4, head=[0, -6, 6], look=[14, -12], zBias=.6, fija=1, bl=.3)),
+            (tw(11, "lucecita") - .1, dict(who="sg", foot=SG_RIFLE, face="k_contento", pose=AJUSTA, lean=2, head=[0, -4, 4], look=[14, -12], zBias=.6, fija=1, bl=.25)),
+            (tw(12, "vigila"), dict(who="sg", foot=SG_RIFLE, face="k_esfuerzo", pose=AJUSTA, lean=8, head=[0, -10, 8], look=[14, -12], zBias=.6, fija=1, bl=.3)),
+            (tw(12, "brilla") - .05, dict(who="sg", foot=SG_RIFLE, face="k_chulo", pose=AJUSTA, lean=5, head=[0, -6, 6], look=[14, -12], zBias=.6, fija=1, bl=.2)),
+            (tw(12, "brilla", 1) - .05, dict(who="sg", foot=SG_RIFLE, face="k_esfuerzo", pose=AJUSTA, lean=9, head=[0, -12, 8], look=[14, -12], zBias=.6, fija=1, bl=.2)),
+            (T_APAGA, dict(who="sg", foot=SG_RIFLE, face="k_sorpresa", pose=AJUSTA, lean=-10, head=[0, -16, -8], look=[12, -10], zBias=.6, fija=1, bl=.1)),   # ¡se apaga!: respingo
             # frase 14: mira al dormilón… no le despierta: va él a la cuerda
             (T_MIRA_DM, dict(who="sg", foot=SG_RIFLE, face="k_chulo", pose=QUIETO, lean=-4, look=[-14, 6], zBias=.6, bl=.35)),
             (T_SG_VA0, dict(who="sg", face="k_chulo", lean=4, look=[-6, 6], sgn=-1, ruta=[SG_RIFLE, [1.05, 0.2], [0.75, 0.2]], t1=T_SG_VA1)),
@@ -484,7 +491,9 @@ def sargento(T):
     c = act(K_SG, T, H['sg'])
     if c is None: return None
     if tw(1, "Nos") - .05 <= T < tw(1, "siesta", fin=True): c["habla"] = 1; c["lean"] = c.get("lean", 0) + 2 * math.sin(T * 6)
-    if T_IN13 - .5 <= T < T_MIRA_DM: c["calma"] = .3
+    if T_IN13 - .5 <= T < T_APAGA: c["calma"] = .3
+    if T_APAGA <= T < T_MIRA_DM + .5: c["sacudes"] = [(T_APAGA, .6)]
+    if C2 <= T < T_CB14: c["noCast"] = True   # v9: con el sol bajo y la cámara a su lado, su sombra salía como un fantasma gris en el cielo
     return c
 
 def extras(T):
@@ -601,11 +610,10 @@ def fx(T, cam):
         f.append(dict(t="vapor", p=[sg["foot"][0], 2.3, sg["foot"][1]], r=28 + 6 * math.sin(T * 9), a=.6 + .4 * abs(math.sin(T * 3))))
     if 0 <= T - T_GOLPE < .3: u = T - T_GOLPE; f += [dict(t="polvo", p=[0.95, 0.3, 1.6], r=26 + 50 * u), dict(t="arco", p=[1.2, 0.9, 0.55], r=120, a0=-.6, a1=.9, a=1 - u / .3)]
     # frase 4: la mira (entra y sale fundida)
-    m = ss(26, 5, fov)   # la máscara entra despacio (antes 0,25 s: el comprobador lo veía como parpadeo)
-    if m > .02 and (T_SCOPE_IN < T < T_SCOPE_OUT + 1.7 or T >= C2): f.append(dict(t="mira", a=m))
-    if T_SCOPE_IN < T < T_SCOPE_OUT + 1.2:
+    # v9: la mira va en un círculo compuesto aparte (ins86.py); aquí, el temblor del fusil en cada empujoncito
+    if T_SCOPE_IN < T < fin(3) + .3:
         for s_ in SALTOS:
-            if 0 <= T - s_ < .15: f.append(dict(t="temblor", px=[540, 1400], r=60, a=1 - (T - s_) / .15))
+            if 0 <= T - s_ < .18: f.append(dict(t="temblor", p=RIFLE_MID, r=46, a=1 - (T - s_) / .18))
     # frase 5: tropiezo
     if 0 <= T - T_TROP < .5: f.append(dict(t="temblor", p=[1.3, 1.4, 0.55], r=70, a=1 - (T - T_TROP) / .5))
     # frase 7: prismáticos (entra y sale fundido)
@@ -626,9 +634,13 @@ def fx(T, cam):
     # frase 12-13: la lucecita (brilla en la mira, late) … se apaga
     luz = (C2 <= T < T_APAGA) or (T >= T_BRILLA)
     if luz and fov < 6:
-        pulse = .75 + .25 * math.sin(T * 6)
-        if C2 <= T < T_APAGA and T > tw(12, "brilla"): pulse = .6 + .4 * abs(math.sin((T - tw(12, "brilla")) * 5))
-        f.append(dict(t="brillo", px=None, p=AG, r=20 + 10 * pulse, a=min(1, .5 + pulse)))
+        if T < T_APAGA:
+            on = .35 + .65 * ss(tw(11, "lucecita") - .35, tw(11, "lucecita") + .1, T)          # «se ve una lucecita»: se enciende
+            bump = sum(math.exp(-((T - b) / .2) ** 2) for b in (tw(12, "brilla"), tw(12, "brilla", 1)))   # «brilla… brilla…»
+            r_ = (30 + 22 * on + 30 * bump) * (1 - .6 * ss(T_APAGA - .25, T_APAGA, T)); a_ = min(1, .4 + .6 * on)
+        else:
+            k_ = ss(T_BRILLA, T_BRILLA + .25, T); r_ = 30 + 30 * k_ * math.exp(-(T - T_BRILLA) * 1.5) + 10 * k_; a_ = k_
+        f.append(dict(t="brillo", px=None, p=AG, r=round(r_, 2), a=round(a_, 3)))
     if T_IN13 - .5 <= T < T_DISP14: f.append(dict(t="latido", a=.2 + .25 * abs(math.sin(T * 7)) + .2 * ss(T_APAGA - .3, T_APAGA, T)))
     if T_OUT12 + .6 <= T < T_IN13 + .2:
         sgc = sargento(T)
@@ -651,8 +663,39 @@ def hat_fly(T):   # el gorro del enemigo sale volando por encima de la plancha (
     u = T - T_IMPACTO
     return [dict(hatOf="en", foot=[AG[0] - .3 - .4 * u, AG[1] + .2 + 1.9 * u - 1.6 * u * u, AG[2]], rot=40 + 400 * u, noCast=True, H=1.84)]
 
-def frame(i):
-    T = i / FPS; p, l, fov = camera(i)
+# ================= v9 · la mira en un círculo (segunda pasada desde el fusil, compuesta encima con ins86.py) =================
+OFF3 = [(-1.7, .95, 6.5), (-1.2, .6, 5.2), (-.8, .38, 4.3), (-.45, .2, 3.5), (-.18, .07, 2.9), (0, 0, 2.5), (0, 0, 2.3)]   # milímetro a milímetro
+def scope_cam(T):
+    if T < C1:     # frase 3: salta a saltitos hacia el agujero
+        o = list(OFF3[0])
+        for k, s_ in enumerate(SALTOS):
+            u = ss(s_, s_ + .12, T); o = [o[j] + (OFF3[k + 1][j] - o[j]) * u for j in range(3)]
+        return SCP, [AG[0] + o[0], AG[1] + o[1], AG[2]], o[2]
+    if T < T_IN15:  # frases 11-12: la colina → el agujerito (zoom dentro del círculo)
+        f_ = math.exp(math.log(16) + (math.log(2.4) - math.log(16)) * ss(C2 + 1.0, C2 + 3.0, T)); return SCP, list(AG), f_
+    return SCP, list(AG), 2.4
+def ease_back(u):   # sale con un pelín de rebote
+    u = max(0, min(1, u)); return 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2
+INS_TOP, INS_R = (540, 530), 370
+def ins(T):
+    """círculo de la mira: (cx, cy, r, full) — full = cuánto se ennegrece el resto (1 = mira a pantalla completa)"""
+    a3, b3 = T_SCOPE_IN - .1, fin(3) + .15
+    if a3 <= T < b3 + .3:
+        k = ease_back((T - a3) / .4) * (1 - ss(b3, b3 + .3, T)); return (*INS_TOP, INS_R * k, 0) if k > .01 else None
+    a = C2 + .8
+    if a <= T < T_ZOUT16:
+        k = ease_back((T - a) / .4); cx, cy, r = INS_TOP[0], INS_TOP[1], INS_R * k
+        m = ss(T_MIRA_DM, T_MIRA_DM + .6, T) * (1 - ss(T_IN15 - .1, T_IN15 + .2, T))   # mientras va a la cuerda: pequeño arriba a la derecha
+        cx -= 230 * m; cy -= 140 * m; r -= 140 * m              # (a la izquierda: a la derecha está el fogonazo de nuestro fusil)
+        g = ss(T_IN15, T_IN15 + .55, T) * (1 - ss(T_OUT16, T_OUT16 + .55, T))         # el disparo: a pantalla completa… y vuelve
+        cx += (540 - cx) * g; cy += (900 - cy) * g; r += (520 - r) * g
+        r *= 1 - ss(T_OUT16 + .2, T_OUT16 + .7, T)
+        full = ss(T_IN15, T_IN15 + .45, T) * (1 - ss(T_OUT16 + .25, T_OUT16 + .7, T))
+        return (cx, cy, r, full) if r > 2 or full > .01 else None
+    return None
+
+def frame(i, scope=False):
+    T = i / FPS; p, l, fov = scope_cam(T) if scope else camera(i)
     s = dict(t=round(T, 4), p=[round(v, 4) for v in p], l=[round(v, 4) for v in l], fov=round(fov, 3))
     s["mood"] = "otono" if T < T0[3] + 1 else (["otono", "tarde", round(ss(T0[3] + 1, fin(3), T), 3)] if T < fin(3) else "tarde")
     hide = ["cuerdas_poste"]
@@ -678,6 +721,10 @@ def frame(i):
     if 0 <= T - T_DISP14 < .4: e = math.exp(-(T - T_DISP14) * 10); offs["fusil"] = [-0.001 * e, -0.008 * e, round(.07 * e, 4)]; s["flash"] = round(2.0 * math.exp(-(T - T_DISP14) * 14), 3)
     if show: s["show"] = show
     if offs: s["offs"] = offs
+    if scope:   # pasada de la mira: solo la colina, el tirador y lo que se ve por el cristal
+        s["idx"] = i; s["chars"] = [life(c, T, k) for k, c in enumerate(enemigo(T))] + hat_fly(T)
+        s["fx"] = [f for f in fx(T, (p, l, fov)) if f["t"] not in ("mira", "latido", "gota", "temblor", "prism")]
+        return s
     # desenfoque solo si la cámara gira de verdad deprisa
     p2, l2, f2 = camera(i + 1); d1 = norm([l[k] - p[k] for k in range(3)]); d2 = norm([l2[k] - p2[k] for k in range(3)])
     w = math.degrees(math.acos(max(-1, min(1, sum(a * b for a, b in zip(d1, d2)))))) * FPS; z = abs(math.log(f2 / fov)) * FPS
@@ -691,6 +738,8 @@ def frame(i):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "plan"
     if mode == "frames": print(json.dumps([frame(i) for i in range(int(TOT * FPS))]))
+    elif mode == "scope": print(json.dumps([frame(i, True) for i in range(int(TOT * FPS)) if ins(i / FPS)]))
+    elif mode == "ins": print(json.dumps({i: [round(v, 2) for v in ins(i / FPS)] for i in range(int(TOT * FPS)) if ins(i / FPS)}))
     elif mode == "key":
         r = float(sys.argv[2]) if len(sys.argv) > 2 else 2; n = int(TOT * r)
         print(json.dumps([dict(frame(int(k / r * FPS)), name=f"k{k:03d}") for k in range(n)]))

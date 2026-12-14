@@ -55,7 +55,7 @@ m.ding(V.T_DEDO + .1, .025, 1568); snore(V.fin(2) + .2)
 walk(V.T_LEV + .4, V.T_FUSIL); walk(V.T_LEV + .3, V.T_LEV + 2.6, .3, .03)
 m.whoosh(V.T_SCOPE_IN + .1, .03, .6)
 for s in V.SALTOS: click(s, .1)
-m.whoosh(V.T_SCOPE_OUT + .1, .03, .5)
+m.whoosh(V.fin(3) + .15, .03, .4)   # v9: el círculo de la mira se cierra
 # frase 5: cuerda al gatillo, vuelve, tropiezo
 for k in range(4): rope(V.T_GAT + .3 + k * .3, .04)
 walk(V.T_VUELVE, V.T_SIENTA2 - .05); thud(V.T_SIENTA2, .08); walk(V.T_FG0, V.T_TROP, .3, .04)
@@ -72,13 +72,14 @@ m.sting(V.T_PUSH9 + .05, .045)
 # casa: la mirilla se pone negra
 m.add(m.hit(80, 50, .25, .2), V.T_NEGRA, .2); m.sting(V.T_NEGRA + .02, .05)
 # frases 12-13: latido y la luz se apaga
+m.whoosh(V.C2 + .8, .03, .5); m.ding(V.tw(11, "lucecita"), .018, 1568)   # v9: se abre el círculo de la mira; se enciende la lucecita
 heart(V.T_IN13 - .5, V.T_DISP14)
 m.ding(V.tw(12, "brilla"), .02, 1760); m.ding(V.tw(12, "brilla", 1), .02, 1760); m.add(m.hit(70, 40, .4, .3), V.T_APAGA, .25)
 # frase 14: va a la cuerda, tira, disparo, bala, impacto
 walk(V.T_SG_VA0, V.T_SG_VA1); rope(V.T_TIRA14 - .1, .1)
 shot(V.T_DISP14, .5); m.whoosh(V.T_IN15, .05, .8)
 m.add(m.layer(m.tone(1800, .4, .0005, .35) * .5, m.noise(.08, 2000, 9000, .0005, .06)), V.T_IMPACTO, .2); thud(V.T_IMPACTO + .02, .15)
-m.ding(V.T_BRILLA + .05, .03, 2093); snore(V.END + .2, .04); snore(V.END + 1.2, .035)
+m.ding(V.T_BRILLA + .05, .03, 2093); m.whoosh(V.T_OUT16 + .2, .03, .5); snore(V.END + .2, .04); snore(V.END + 1.2, .035)
 # ---------- mezcla ----------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
 bed = m.bed / rms(m.bed) * .06; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6

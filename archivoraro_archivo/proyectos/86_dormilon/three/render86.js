@@ -43,7 +43,7 @@ async function worker(list, out) {
   await b.close();
 }
 (async () => {
-  const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames86c.json'), 'utf8')).map((s, i) => [i, s]);
+  const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames86c.json'), 'utf8')).map((s, i) => [s.idx ?? i, s]);   // v9: la pasada de la mira lleva su nº de fotograma (idx)
   if (mode === 'prueba') {
     fs.mkdirSync(path.join(D, 'prueba'), { recursive: true }); const t0 = Date.now();
     const pick = [S[0], S[Math.floor(S.length / 3)], S[S.length - 1]];
