@@ -47,13 +47,20 @@ def ratchet(w, n=8, g=.04):
 def glass(w, g=.08):
     for k, f in enumerate((3100, 4200, 5300, 2700)): m.add(m.tone(f, .5, .0005, .4), w + k * .02, g * .5)
     m.add(m.noise(.3, 3000, 10000, .001, .25), w, g)
+def _lento(n, hz, seed):   # modulación aleatoria SUAVE (sin ritmo fijo): ruido filtrado muy por debajo de 1 Hz…hz
+    r = np.random.default_rng(seed).standard_normal(n // 400 + 4); x = np.interp(np.arange(n) / 400, np.arange(len(r)), r)
+    k = max(1, int(SR / hz / 400)) * 400; x = np.convolve(x, np.ones(k) / k, 'same'); return x / (np.abs(x).max() + 1e-9)
 def engine(a, b, g=.05, f=38):
-    n = int((b - a) * SR); x = np.arange(n) / SR
-    s = (np.sin(2 * np.pi * f * x) + .5 * np.sin(2 * np.pi * f * 2.02 * x) + .3 * np.sign(np.sin(2 * np.pi * f * .5 * x))) * (1 + .3 * np.sin(2 * np.pi * 7 * x))
-    s = s * np.clip(x / .4, 0, 1) * np.clip((b - a - x) / .3, 0, 1); m.add(s, a, g)
+    # v12 (el usuario: «el sonido de cuando avanzan los tanques es como tuctuctuc, molesta»): fuera la onda cuadrada a 19 Hz y el
+    # trémolo a 7 Hz que hacían el «tuc-tuc». Ahora: retumbo grave continuo (ruido 35–220 Hz + fundamental suave) que respira despacio.
+    n = int((b - a) * SR); x = np.arange(n) / SR; md = _lento(n, 1.5, int(a * 100))
+    s = m.band(rng.standard_normal(n), 35, 220) * 3.0 + .5 * np.sin(2 * np.pi * f * x + .8 * np.sin(2 * np.pi * .4 * x)) + .2 * np.sin(2 * np.pi * f * 2 * x)
+    s = s * (1 + .15 * md) * np.clip(x / .8, 0, 1) * np.clip((b - a - x) / .5, 0, 1); m.add(s, a, g)
 def tracks(a, b, every=.18, g=.03):
-    k = a
-    while k < b: clank(k, g); k += every
+    # v12: sin golpecitos periódicos. Las cadenas son un traqueteo metálico continuo, bajo y apagado (300–1100 Hz), con
+    # variaciones lentas al azar; el ritmo regular de clics era lo que molestaba.
+    n = int((b - a) * SR); x = np.arange(n) / SR; md = .6 + .4 * _lento(n, 3, int(b * 100))
+    s = m.band(rng.standard_normal(n), 300, 1100) * md * np.clip(x / .6, 0, 1) * np.clip((b - a - x) / .4, 0, 1); m.add(s, a, g * .5)
 # ---------- música y ambiente ----------
 E0, E1 = T0[6], T0[10]                                  # el enemigo: música sin melodía, más tensa
 B0, B1 = T0[11], T0[13]                                 # baño

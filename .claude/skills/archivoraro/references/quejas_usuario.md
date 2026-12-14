@@ -231,3 +231,8 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
 - Cómo comprobarlo antes de render: `t_heads.js` saca a todo el reparto en fila con caras distintas y mirada a un lado.
 - Barba del sij: patillas que suben hasta el turbante (una sola pieza cabeza+turbante+barba), el hueco centrado, y nada fuera del círculo.
 - Sargento: inclinarse ±14° con golpes secos de 8 rad/s parece un cajón que pivota. Inclinación máxima ±6°, movimientos suaves.
+
+- (85 v12, 14-12-2026) «La barba sigue mal y se bugea»: dos causas.
+  - El contorno de la barba se calculaba con la boca de CADA cara (contento y chulo tienen la boca a 73 px de distancia) y saltaba al cambiar de expresión. Regla: el contorno de un accesorio de cara (barba, bigote grande) es FIJO; solo el hueco de la boca sigue a la boca.
+  - El morph de caras (faceFrom/faceU) mezclaba un ojo con la boca durante 3 fotogramas, dentro del hueco de la barba. Regla: a los personajes con barba, cambio de cara SIN morph; revisar SIEMPRE fotograma a fotograma los cambios de cara (en una hoja de muestras cada 10 fotogramas no se ve).
+- (85 v12) «El sonido de cuando avanzan los tanques es como tuctuctuc, molesta un poco»: nada de pulsos regulares (onda cuadrada, trémolo rápido, clics cada 0,18 s) en sonidos largos de motor o cadenas. Motor = retumbo grave continuo que respira despacio; cadenas = traqueteo continuo bajo y apagado, con variación lenta al azar.

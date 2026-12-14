@@ -162,12 +162,16 @@ const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my0 = Mat
   const INV = `translate(${(-fdx).toFixed(1)},-18) translate(595,900) scale(${(1 / K).toFixed(5)}) translate(-595,-900)`;   // inverso de translate(fdx,18)·T(595,900)·S(K)·T(-595,-900) aplicado por fuera
   const mx = 595 + (mx0 - 595) * K + fdx, my = 900 + (my0 - 900) * K + 18;   // boca en espacio de cabeza
   const R = 375, C = [590, 775], y0 = 562, dx = Math.sqrt(R * R - (y0 - C[1]) ** 2), L0 = C[0] - dx, R0 = C[0] + dx;
-  const cxm = Math.max(545, Math.min(635, mx));   // el centro del hueco de la barba no se va a los lados
+  // v12 (el usuario: «la barba sigue mal y se bugea»): el CONTORNO de la barba ya no depende de la boca de cada cara (al cambiar de
+  // expresión la boca salta de sitio y el borde de la barba saltaba con ella). Contorno fijo (solo sigue la mirada, que es suave);
+  // únicamente el hueco de la boca (H) sigue a la boca real.
+  const bx = 595 + 25 * K + fdx, by = 900 + 46 * K + 18;   // boca media de sus dos caras (contento 656,930 · chulo 583,963 → 620,946) en espacio de cabeza
+  const cxm = bx;
   const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 ${y0 < C[1] ? 1 : 0} 0 ${R0.toFixed(1)},${y0}`;
-  const inner = ` L${C[0] + 318},${y0 + 6} C${C[0] + 348},700 ${C[0] + 346},790 ${C[0] + 322},860 C${C[0] + 300},910 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${mx + 230},${my - 24} ${mx + 165},${my - 42} C${mx + 90},${my - 60} ${mx - 90},${my - 60} ${mx - 165},${my - 42} C${mx - 230},${my - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${C[0] - 300},910 ${C[0] - 322},860 C${C[0] - 346},790 ${C[0] - 348},700 ${C[0] - 318},${y0 + 6} L${L0.toFixed(1)},${y0}`;
+  const inner = ` L${C[0] + 318},${y0 + 6} C${C[0] + 348},700 ${C[0] + 346},790 ${C[0] + 322},860 C${C[0] + 300},910 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${bx + 230},${by - 24} ${bx + 165},${by - 42} C${bx + 90},${by - 60} ${bx - 90},${by - 60} ${bx - 165},${by - 42} C${bx - 230},${by - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${C[0] - 300},910 ${C[0] - 322},860 C${C[0] - 346},790 ${C[0] - 348},700 ${C[0] - 318},${y0 + 6} L${L0.toFixed(1)},${y0}`;
   const P = out + inner + 'Z';
   const H = ` M${mx - 100},${my + 18} C${mx - 100},${my + 88} ${mx + 100},${my + 88} ${mx + 100},${my + 18} C${mx + 64},${my - 4} ${mx - 64},${my - 4} ${mx - 100},${my + 18}Z`;
-  const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my);
+  const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my) + '_' + Math.round(fdx * 10);
   const pelo = [...Array(28)].map((_, i) => { const u = i / 27, x = 240 + u * 700, a = (u - .5) * 1.1, yy = 880 + 300 * (1 - Math.cos(a * 2.2)) * .22 + (Math.abs(u - .5) < .2 ? 170 : 50), L = 60 + 40 * Math.abs(Math.sin(i * 2.3));
     return `<path d="M${x.toFixed(0)},${yy.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
   return `<g transform="${INV}"><defs><clipPath id="${cid}"><path d="${P}${H}" clip-rule="evenodd"/></clipPath></defs>

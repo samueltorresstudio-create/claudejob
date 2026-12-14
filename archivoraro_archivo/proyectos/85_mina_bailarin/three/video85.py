@@ -741,7 +741,7 @@ def suave(T, i, cs):
         for k, h in hist[:6]:
             if h.get("face") != f0 and h.get("face"):
                 u = (k - .5) * H_S / .16
-                if u < 1: c["faceFrom"] = h["face"]; c["faceU"] = round(u, 3)
+                if u < 1 and c.get("who") != "sk": c["faceFrom"] = h["face"]; c["faceU"] = round(u, 3)   # el sij (barba) cambia de cara sin transición: el morph metía un ojo en el hueco de la boca (v12)
                 break
         out.append(c)
     return out
