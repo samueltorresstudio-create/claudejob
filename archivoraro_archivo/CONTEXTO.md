@@ -759,3 +759,16 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Punto flojo conocido: de 41,5 a 46,5 s (frase 8, de frente) no se ve ningún personaje (está tapado por la chapa, que es lo lógico); al final del empuje se le intuye por el agujero.
 
 - 14-12-2026 · Vídeo 85, el usuario: «la barba sigue mal, el general al principio se mueve raro, los gorros/cascos están todos mal puestos». Hecho: gorros v2 (abrazan la cabeza, ver quejas_usuario), barba v11 con patillas hasta el turbante, sargento más suave al principio. Render completo out11 en marcha → montar SIN_VOZ otra vez.
+- (86, 14-12-2026, v9) El usuario: «Para el render y mejora mucho la escena de la mirilla y toda esa escena». Diagnóstico sincero de la versión anterior:
+  - 3 veces la cámara giraba a una colina vacía (2–3 s sin personajes) para meterse en la mira;
+  - dentro de la mira había 6 s de la misma imagen;
+  - «milímetro a milímetro» no se movía nada;
+  - la lucecita era un puntito.
+- Rehecho (v9):
+  - **La mira es un CÍRCULO grande arriba** (`ins86.py`), compuesto encima de cada fotograma a partir de una 2.ª pasada de render desde el fusil (`video86.py scope`, que lleva `idx`; render86.js nombra por idx). Abajo siempre está el personaje. Hay retícula con puntos de milésima, tubo con brillo, viñeta y sombra.
+  - Frase 3: la vista salta a saltitos (`OFF3`, uno por cada palabra de `SALTOS`) hasta el agujero, con clic y temblor en el fusil; la cara del dormilón va chulo → concentrado → chulo → contento.
+  - Frases 11-12: el círculo se abre y hace zoom de la colina al agujerito. La lucecita se enciende con «lucecita», crece con cada «brilla» (sin bucles) y se apaga. El sargento cambia de cara cada 1–2 s, la cámara se acerca a su cara y, al apagarse, da un respingo.
+  - Frase 13: la cámara retrocede y sube (`CAM_DOS`): el dormilón roncando delante y el sargento al fondo tirando de la cuerda; el círculo se hace pequeño arriba a la izquierda (la mira, negra).
+  - Disparo: el círculo crece a pantalla completa (bala, impacto, gorro volando) y se cierra sobre la bahía. Ya no hay colinas vacías.
+  - Sombra fantasma: con el sol bajo, la sombra 2D del sargento se alargaba hasta el cielo (silueta gris gigante). Arreglo: `noCast` del sargento entre C2 y T_CB14. **Lección: con el sol bajo y la cámara junto a un personaje, mirar si su sombra sale al cielo.**
+  - Montaje: `bash montar86.sh $WS` (ins86 → subs85 → audio → 3 archivos). Render: `video86.py frames 30` → frames/ y `video86.py scope` → scope/.
