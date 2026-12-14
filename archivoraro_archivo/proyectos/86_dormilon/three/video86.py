@@ -156,8 +156,17 @@ import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
 GAP = {9: 1.0, 11: 1.0}   # antes de cada corte: un respiro
 import clip86 as _C
+# v8 (el usuario: «quiero que se presente en escena al principio al francotirador»): tras dormirse, la cámara gira a la colina,
+# acerca hasta la plancha, la rodea y se ve al tirador apuntando por el agujerito; dispara y la cámara SIGUE A LA BALA hasta el saco junto al dormilón.
+T_GIRO, T_HILL, T_TELE, T_ACER, T_LADO = 3.55, 4.5, 5.1, 5.75, 6.75
+T_DISP1 = 7.15; T_BALA0 = T_DISP1 + .08; T_PING = T_BALA0 + .75
+D1 = round(T_PING - 5.5, 3)                         # lo que se corre todo lo que venía detrás del ¡ping! del clip
+F1_TAIL = [(3.95, 4.1), (4.13, 4.25), (4.35, 5.05), (5.3, 5.75), (6.5, 7.2)]
 def build_words():
-    W = [list(w) for w in _C.WORDS]; T0 = [0.0, _C.WORDS[18][0]]; t = W[-1][1] + .6   # frases 1-2: los tiempos del clip (sus momentos están medidos)
+    W = [list(w) for w in _C.WORDS]
+    for k, (a, b) in zip(range(13, 18), F1_TAIL): W[k][0], W[k][1] = a, b    # «con un francotirador enemigo cazándolos»: se ve al tirador (v8)
+    for w in W[18:]: w[0] = round(w[0] + D1, 3); w[1] = round(w[1] + D1, 3)
+    T0 = [0.0, W[18][0]]; t = W[-1][1] + .6   # frases 1-2: los tiempos del clip (sus momentos están medidos) + la presentación del tirador
     for li, fr in enumerate(FR):
         if li < 2: continue
         t += GAP.get(li, 0); T0.append(t)
@@ -196,8 +205,8 @@ def P_(name, **ov):
 T_ATA0, VUELTA, NV = .05, .28, 4   # vueltas más lentas: a 30 fps cada vuelta ya no salta
 T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
-T_ASOMA, T_DISP1, T_PING = 5.0, 5.35, 5.5          # la bala enemiga pega en los sacos junto a la caja (se ve desde la bahía)
-T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75, 7.75, 7.75, 8.08
+T_ASOMA = T_LADO - .55                               # el cañón enemigo sale por el agujerito (se ve aún de frente)
+T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75 + D1, 7.75 + D1, 7.75 + D1, 8.08 + D1
 # frase 3: el dedo
 T_DEDO = tw(2, "Solo") - .15
 # frase 4: se levanta, va al fusil (andando, sin prisa), lo ajusta; la mira salta milímetro a milímetro
@@ -211,7 +220,7 @@ T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 T_BURLA = T_TROP + .8
 T_SG_PRIS0 = T_BURLA + .1
 # frase 7: prismáticos → zoom → la cámara se acerca a la plancha (zoom inverso: el encuadre se mantiene)
-T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + 1.4
+T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + 1.0
 T_VUELO1 = tw(6, "plancha") + .1
 T_SALUDA = tw(6, "acero") - .2
 # frase 8: el cañón asoma y dispara; nuestras balas rebotan
@@ -242,16 +251,32 @@ SC_W = (SCP, AG, 34)   # misma dirección que la mira: el zoom no se desvía    
 SC_N = (SCP, AG, 2.4)                                                  # dentro de la mira
 PLd = norm([PL[k] - [-1.2, 3.4, 1.6][k] for k in range(3)])
 PR_W = ([-1.2, 3.4, 1.6], [0.3, 2.3, -0.6], 40)                               # el sargento con los prismáticos, de espaldas
-PR_N = ([-1.2, 3.4, 1.6], [PL[0], PL[1] + .35, PL[2]], 3.0)
+PR_N = ([-1.2, 3.4, 1.6], [PL[0], PL[1] + 1.0, PL[2]], 3.0)   # v8: el centro de la chapa grande
 def dz(dist, f0=3.0, d0=None):   # zoom inverso hacia la plancha: misma escala del encuadre
     P0 = PR_N[0]; d0 = math.dist(P0, PL); u = 1 - dist / d0
     P = [P0[k] + (PL[k] - P0[k]) * u for k in range(3)]; P[1] += .9 * u
     f = 2 * math.degrees(math.atan(math.tan(math.radians(f0 / 2)) * d0 / dist))
-    return (P, [PL[0], PL[1] + .35, PL[2]], f)
+    return (P, [PL[0], PL[1] + 1.0, PL[2]], f)
 C_PL = [PL[0] + .3, PL[1] + .95, PL[2] - .2]   # plancha y el francotirador sentado detrás
 def orb(ang, r=7.0, h=2.2, f=34):   # órbita alrededor de la plancha (ang 0 = de frente, desde nuestro lado)
     a = math.radians(ang); return ([C_PL[0] + r * math.sin(a), C_PL[1] + h, C_PL[2] + r * math.cos(a)], C_PL, f)
 BAYM = ([-4.4, 3.55, -0.3], [1.0, 1.95, 1.25], 36)
+# ---- v8 · el puesto del francotirador: él sentado DETRÁS de la plancha (de frente no se le ve; de lado, apuntando por el agujerito)
+EN_AIM = [PL[0] - .2, PL[2] - .55]           # detrás de la chapa; de lado, el fusil que sale por el agujero le pasa por la mejilla
+EN_REL = [PL[0] + .3, PL[2] - .8]            # recostado con su café (frase 7)
+C_EN = [PL[0] + .1, AG[1] - .2, PL[2] - .3]  # centro del puesto (chapa + tirador)
+PG = [-1.2, 4.05, 1.5]                       # desde la bahía, por encima del parapeto, mirando a la colina
+def dzg(dist, P0=PG, tgt=C_EN, f0=3.6):      # se acerca por la línea de la mirada manteniendo el encuadre (zoom inverso)
+    d0 = math.dist(P0, tgt); u = 1 - dist / d0
+    P = [P0[k] + (tgt[k] - P0[k]) * u for k in range(3)]
+    return (P, list(tgt), 2 * math.degrees(math.atan(math.tan(math.radians(f0 / 2)) * d0 / dist)))
+def orbE(ang, r, h, f):                      # alrededor del puesto (0 = de frente, desde nuestro lado; 90 = por su derecha)
+    a = math.radians(ang); return ([C_EN[0] + r * math.sin(a), C_EN[1] + h, C_EN[2] + r * math.cos(a)], list(C_EN), f)
+M0 = [AG[0], AG[1] - .01, AG[2] + .3]; PINGP = [1.45, 2.05, 2.25]   # boca del cañón enemigo → saco junto a la cabeza del dormilón
+def bala1(u): return [M0[k] + (PINGP[k] - M0[k]) * u for k in range(3)]
+BDIR = norm([PINGP[k] - M0[k] for k in range(3)])
+def sigue(u, back, up, side=0.0):           # cámara detrás de la bala, un poco por encima
+    b = bala1(u); return [b[0] - BDIR[0] * back + side, b[1] - BDIR[1] * back + up, b[2] - BDIR[2] * back]
 BAYW = ([-5.4, 4.3, -0.55], [1.15, 2.2, 0.75], 36)
 CLOSE = ([-3.1, 3.05, 0.45], [0.85, 2.05, 1.7], 30)
 SEG_A = [  # 0 → C1 (trinchera y colina)
@@ -259,7 +284,20 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (1.4, [0.3, 3.18, 2.15], [1.45, 2.33, -0.6], 47),
     (2.0, [0.15, 3.25, 2.25], [1.3, 2.2, -0.45], 46),
     (3.2, [-2.0, 3.5, 0.9], [1.0, 1.95, 0.9], 40),
-    (4.6, BAYM[0], BAYM[1], BAYM[2]),                                              # se va con él a la caja: un solo movimiento largo
+    (T_GIRO, [-2.0, 3.55, 0.95], [0.95, 1.95, 1.35], 39),                         # dormido en su caja
+    ((T_GIRO + T_HILL) / 2, [-1.6, 3.95, 1.25], [2.0, 5.2, -4.0], 34),           # sube un poco y mira por encima del parapeto (no barre la pared de cerca)
+    (T_HILL, PG, C_EN, 30),                                                        # gira a la colina: «con un francotirador…»
+    (T_TELE, PG, C_EN, 3.6),                                                       # zoom a la plancha: de frente no se le ve
+    (T_TELE + .2, PG, C_EN, 3.6),
+    (T_ACER, *dzg(13.0)),                                                          # se acerca manteniendo el encuadre
+    (T_ACER + .45, *orbE(46, 9.0, 3.0, 34)),                                       # de 60 a 85° el muro de sacos lo tapa todo: se cruza por ENCIMA
+    (T_ACER + .75, *orbE(82, 6.0, 8.0, 40)),
+    (T_LADO, *orbE(112, 6.8, 2.3, 36)),                                            # la rodea por fuera de los sacos: el tirador DETRÁS de la chapa, apuntando
+    (T_DISP1 + .02, *orbE(118, 6.2, 2.2, 36)),
+    (T_DISP1 + .3, orbE(118, 6.2, 2.2, 36)[0], bala1(.22), 44),                   # ¡pum! gira con la bala…
+    (T_BALA0 + .5, sigue(.5, 3.0, 1.8, 1.4), bala1(.85), 44),                     # …y la sigue colina abajo
+    (T_PING, sigue(.94, 3.2, 1.0, .3), PINGP, 42),                                 # ¡ping! en el saco junto a su cabeza
+    (T_PING + .8, [-2.6, 3.9, -0.1], [0.95, 2.0, 1.4], 38),
     (T_SG0 + .4, [-4.6, 4.1, -0.4], [1.0, 2.05, 1.15], 36),
     (T_GOLPE + .6, [-4.8, 4.15, -0.45], [1.0, 2.1, 1.1], 36),
     (T0[2] + .2, [-4.6, 4.0, -0.3], [1.0, 2.05, 1.25], 35),
@@ -279,15 +317,21 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_PRIS - 1.15, [-5.5, 4.3, -0.6], [1.1, 2.2, 0.7], 36),
     (T_PRIS + .05, PR_W[0], PR_W[1], PR_W[2]),                                      # el sargento con los prismáticos
     (T_VUELO0 - .3, PR_W[0], PR_N[1], 34),
-    (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos
-    (T_PZ1 + .3, PR_N[0], PR_N[1], PR_N[2]),
-    (T_PZ1 + 1.0, *dz(32)),                                                        # se acerca manteniendo el encuadre
-    (T_VUELO1, *dz(8.0)),
-    (T_VUELO1 + .35, *dz(7.6)),                                                    # frena antes de rodear (que la curva no se meta hacia la plancha)
-    (T_ORB0 + 1.2, *orb(28, 7.4, 1.9)),
-    (T_ORB0 + 2.3, *orb(68)),                                                      # rodea la plancha: el francotirador detrás
-    (T_ORB1, *orb(40, 6.2, 1.0)),                                                   # de frente-lado: las balas rebotan
-    (T_PUSH9, *orb(22, 5.4, .7, 34)),
+    (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos: la plancha (a él no se le ve: está detrás)
+    (T_PZ1 + .15, PR_N[0], PR_N[1], PR_N[2]),
+    (T_PZ1 + .6, *dz(30)),                                                         # se acerca manteniendo el encuadre
+    (tw(6, "tranquilo"), *dz(11)),
+    (tw(6, "detrás") + .05, *orbE(48, 8.5, 3.2, 36)),                              # sube y rodea por fuera de los sacos…
+    ((tw(6, "detrás") + tw(6, "una")) / 2 + .08, *orbE(86, 6.0, 8.0, 40)),          # …pasando por encima del muro
+    (tw(6, "una") + .1, *orbE(128, 6.0, 2.3, 38)),                                # …por detrás: ahí está, tan tranquilo con su café
+    (fin(6), *orbE(140, 5.8, 2.4, 38)),
+    (T_DISP8, *orbE(116, 6.2, 2.2, 36)),                                           # «mira y dispara»: de lado, el fusil por el agujerito
+    (T_DISP8 + .15, *orbE(114, 6.2, 2.3, 36)),                                     # aguanta el fogonazo de lado
+    (T_DISP8 + .42, *orbE(84, 6.0, 7.6, 40)),                                      # vuelve al frente por encima de los sacos
+    (T_DISP8 + .65, *orbE(52, 7.5, 3.0, 36)),
+    (tw(7, "agujerito") + .35, *orbE(38, 4.8, .9, 34)),                           # de frente: solo se ve el cañón en el agujero
+    (T_ORB1, *orbE(28, 4.8, .8, 34)),                                              # nuestras balas rebotan en la chapa
+    (T_PUSH9, *orbE(14, 4.6, .55, 30)),
     (C1, P_('09_agujero')[0], [AG[0], AG[1] - .1, AG[2]], 16),
 ]
 SEG_B = [(C1, [-218.4, 1.45, 3.0], [-219.9, 1.3, -2.3], 40), (C2, [-218.85, 1.5, 2.6], [-220.45, 1.4, -2.3], 40)]   # empuje suave: que no se salga del cuadro al saltar
@@ -476,11 +520,24 @@ def extras(T):
         out.append(dict(who="gr", foot=[2.8, -0.6], face="k_contento", pose=MANTA, lean=-8, head=[0, -16, -8], look=[-12, 12], risa=int(T > fin(5) - .4)))
     return out
 
+APUNTA = P2([300, -330], [-120, -300], 1, 1)        # las dos manos hacia el fusil (de lado: hacia la chapa)
+LEG_EN = {"hip": [0, 600], "L": [-150, 0], "R": [150, 0], "kneeOut": .9}     # sentado bajo: la gorra queda por debajo del canto de la chapa
+def en_aim(T, t_disp):   # el tirador apuntando por el agujerito (mira a la chapa); al disparar, culatazo y sonrisa
+    c = dict(who="en", foot=EN_AIM, face="k_chulo", pose=APUNTA, legIK=LEG_EN, lean=-5, head=[0, -8, -6], look=[-16, 2], zBias=.05, fija=1)
+    if T >= t_disp: c["sacudes"] = [(t_disp, .7)]
+    if T >= t_disp + .3: c.update(face="k_contento", head=[0, -2, -10])
+    return c
 def enemigo(T):
+    if T_TELE - .4 <= T < T_PING + .3: return [en_aim(T, T_DISP1)]      # frase 1: se le presenta apuntando
     if not (T_VUELO0 + .5 <= T < C1): return []
-    c = dict(who="en", foot=EN, face="k_chulo", pose=TAZA, legIK=SENTADO, lean=-8, head=[0, -10, -6], look=[-14, 0], zBias=.2)
-    if T > tw(6, "tranquilo"): c["pose"] = RETUERCE
-    if T > T_SALUDA: c.update(pose=SALUDA, face="k_contento", lean=6, head=[0, 14, 8], look=[-14, -4])
+    k = [(T_VUELO0 + .5, dict(who="en", foot=EN_REL, face="k_chulo", pose=TAZA, legIK=LEG_EN, lean=-10, head=[0, -12, -8], look=[-12, 0], zBias=.05)),
+         (tw(6, "tranquilo"), dict(who="en", foot=EN_REL, face="k_contento", pose=RETUERCE, legIK=LEG_EN, lean=-12, head=[0, -14, -10], look=[-12, 4], zBias=.05, bl=.4)),
+         (T_SALUDA, dict(who="en", foot=EN_REL, face="k_contento", pose=SALUDA, legIK=LEG_EN, lean=4, head=[0, 12, 8], look=[-14, -4], zBias=.05, bl=.35)),
+         (T0[7] - .1, dict(who="en", foot=EN_AIM, face="k_chulo", pose=APUNTA, legIK=LEG_EN, lean=-5, head=[0, -8, -6], look=[-16, 2], zBias=.05, fija=1, bl=.5))]
+    c = act(k, T, H['en'])
+    if T >= T0[7] - .1 + .5: c = en_aim(T, T_DISP8)
+    rb = [s_ for s_ in CHISPAS if T >= s_]                                # cada bala nuestra que rebota: respingo y se ríe
+    if rb and T < T_PUSH9: c["sacudes"] = c.get("sacudes", []) + [(x, .35) for x in rb]
     return [c]
 def casa(T):
     if not (C1 <= T < C2): return []
@@ -532,7 +589,12 @@ def fov_of(cam): return cam[2]
 def fx(T, cam):
     f = cuerda_poste(T, cam) + cuerda_gatillo(T, cam); p, l, fov = cam
     if 0 <= T - T_NUDO < .45: f.append(dict(t="polvo", p=[2.0, 2.62, -0.62], r=16 + 60 * (T - T_NUDO), col="230,215,180", a=1 - (T - T_NUDO) / .45))
-    # frase 1: el cañón enemigo dispara
+    # frase 1 (v8): el tirador dispara por el agujerito y la cámara sigue la bala colina abajo
+    if 0 <= T - T_DISP1 < .16: f += [dict(t="onda", p=M0, r=60 + 160 * (T - T_DISP1)), dict(t="disparo", p=M0, p2=PINGP, r=60 + 170 * (T - T_DISP1))]
+    if T_DISP1 <= T < T_DISP1 + .9 and visible((p, l, fov), M0, .3): u = T - T_DISP1; f.append(dict(t="humoD", p=M0, p2=PINGP, r=18 + 16 * u, n=6, sp=.5 + u, rise=.6 + u, a=1 - u / .9))
+    if T_BALA0 <= T < T_PING:
+        u = (T - T_BALA0) / (T_PING - T_BALA0); b0, b1 = bala1(max(0, u - .05)), bala1(u)
+        if visible((p, l, fov), b1, .4) and visible((p, l, fov), b0, .4): f.append(dict(t="bala", p0=b0, p1=b1, w=16, s=.75))
     if 0 <= T - T_PING < .35: u = T - T_PING; f += [dict(t="chispa", p=[1.45, 2.05, 2.25], r=52 * (1 - u)), dict(t="polvo", p=[1.45, 2.05, 2.25], r=30 + 60 * u, a=1 - u / .35)]
     sg = sargento(T)
     if sg and T_SG0 <= T < tw(1, "siesta", fin=True) + .3:
@@ -551,11 +613,11 @@ def fx(T, cam):
         pa = ss(11, 4, fov)
         if pa > .02: f.append(dict(t="prism", a=pa))
     # frase 8: el cañón dispara; nuestras balas rebotan
-    if 0 <= T - T_DISP8 < .14: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=60 + 220 * (T - T_DISP8)))
-    if T_DISP8 <= T < T_DISP8 + .8: u = T - T_DISP8; f.append(dict(t="humoD", p=[AG[0], AG[1], AG[2] + .3], ang=-1.6, r=24 + 20 * u, n=5, sp=.5 + u, rise=.5 + u, a=1 - u / .8))
+    if 0 <= T - T_DISP8 < .14: f.append(dict(t="disparo", p=M0, p2=PINGP, r=60 + 220 * (T - T_DISP8)))
+    if T_DISP8 <= T < T_DISP8 + .8: u = T - T_DISP8; f.append(dict(t="humoD", p=M0, p2=PINGP, r=24 + 20 * u, n=5, sp=.5 + u, rise=.5 + u, a=1 - u / .8))
     for k, s_ in enumerate(CHISPAS):
         if 0 <= T - s_ < .3:
-            u = T - s_; pt = [[PL[0] - .3, PL[1] + .35, PL[2] + .06], [PL[0] + .35, PL[1] + .62, PL[2] + .06], [PL[0] - .05, PL[1] + .15, PL[2] + .06]][k]
+            u = T - s_; pt = [[PL[0] - .38, PL[1] + .75, PL[2] + .06], [PL[0] + .4, PL[1] + 1.45, PL[2] + .06], [PL[0] - .12, PL[1] + 1.25, PL[2] + .06]][k]
             f += [dict(t="chispa", p=pt, r=50 * (1 - u)), dict(t="polvo", p=pt, r=30 + 40 * u, col="200,200,196", a=1 - u / .3)]
     if T_SALUDA - 1.5 <= T < T_SALUDA + 1 and visible(cam, PL): f.append(dict(t="chispa", p=[PL[0] + .4, PL[1] + .7, PL[2] + .05], r=22, a=float(int(T * 3) % 3 == 0)))
     # casa
@@ -598,10 +660,18 @@ def frame(i):
     if fov < 12: hide = ["fusil", "poste", "cuerda"]
     s["hide"] = hide
     show = []; offs = {}
-    if fov < 12 and (T_ASOMA - .3 <= T < 6.2):
-        show.append("ojo_canon"); k = ss(T_ASOMA - .3, T_ASOMA + .2, T); offs["ojo_canon"] = [0, 0, round(.35 * (1 - k) + .12 * math.exp(-max(0, T - T_DISP1) * 12) * (T >= T_DISP1), 3)]
-    if T_CANON - .2 <= T < T_PUSH9:
-        show.append("ojo_canon"); k = ss(T_CANON - .2, T_CANON + .2, T); offs["ojo_canon"] = [0, 0, round(.35 * (1 - k) + .12 * math.exp(-max(0, T - T_DISP8) * 12) * (T >= T_DISP8), 3)]
+    ang = abs(math.degrees(math.atan2(p[0] - C_EN[0], p[2] - C_EN[2])))         # 0 = de frente (desde nuestro lado), 90 = de lado
+    frente = ang < 62 or math.dist(p, C_EN) > 40
+    def canon(t_in, t_disp, t_out):   # sale por el agujerito (antes estaba metido detrás de la chapa), culatazo al disparar, se retira
+        k = ss(t_in - .25, t_in + .2, T) * (1 - ss(t_out - .3, t_out, T)); r = math.exp(-max(0, T - t_disp) * 12) * (T >= t_disp)
+        offs["ojo_canon"] = [0, 0, round(-.32 * (1 - k) - .08 * r, 3)]
+        if k > .02: show.append("ojo_canon")
+    if T_ASOMA - .3 <= T < T_BALA0 + .4:
+        canon(T_ASOMA, T_DISP1, 99)
+        if frente: show.append("ojo_plancha")                              # su ojo en el agujero: se ve negro
+    if T0[7] <= T < T_PUSH9:
+        canon(T_CANON, T_DISP8, T_PUSH9 - .4)
+        if frente and T < T_PUSH9 - .5: show.append("ojo_plancha")
     if T_NEGRA <= T < C2: show.append("ojo_mirilla")
     if T_APAGA <= T < T_IMPACTO: show.append("ojo_plancha")
     if 0 <= T - T_NUDO < .3: e = math.exp(-(T - T_NUDO) * 14); offs["fusil"] = [0, round(.015 * e * math.sin((T - T_NUDO) * 80), 4), 0]

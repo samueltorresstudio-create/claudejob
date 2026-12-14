@@ -16,7 +16,10 @@ async function worker(list, out) {
   await q.goto(url('comp86.html'));
   const r = await b.newPage({ viewport: { width: 64, height: 64 } });
   for (const [i, s] of list) {
-    const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`); if (fs.existsSync(f)) continue;
+    // v8: cada fotograma guarda la huella de su estado; si video86.py cambió, se vuelve a pintar (antes se reutilizaban fotogramas
+    // viejos de otro render y la mira «parpadeaba»: 2 de cada 4 fotogramas eran de la versión anterior)
+    const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`), hf = f.replace(/\.jpg$/, '.h'), h = require('crypto').createHash('md5').update(JSON.stringify(s)).digest('hex');
+    if (fs.existsSync(f) && fs.existsSync(hf) && fs.readFileSync(hf, 'utf8') === h) continue;
     const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) || !!(s.fx && s.fx.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0] + ((c.off && c.off[0]) || 0), r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2] + ((c.off && c.off[1]) || 0)] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], id: c.id || ('p' + k) }));
     await q.evaluate(async ([img, cam, chars, depth, sun, fx]) => { await DRAW2(cam, chars, img, depth, sun); if (fx && fx.length) FX(cam, fx); }, [d.img, d.cam, chars, d.depth, d.sun, s.fx || null]);
@@ -35,6 +38,7 @@ async function worker(list, out) {
       }, [b64, s.dust || 0, s.blur || 0, i]);
       fs.writeFileSync(f, Buffer.from(o, 'base64'));
     } else { await q.screenshot({ path: f + '.tmp.jpg', type: 'jpeg', quality: 92 }); fs.renameSync(f + '.tmp.jpg', f); }
+    fs.writeFileSync(hf, h);
   }
   await b.close();
 }
@@ -50,7 +54,8 @@ async function worker(list, out) {
     const ps = [...Array(N).keys()].map(k => new Promise(r => { const c = spawn(process.execPath, [__filename, 'part', N, k], { stdio: 'inherit', env: process.env }); c.on('exit', r); }));
     const t = setInterval(() => { const n = fs.readdirSync(path.join(D, process.env.OUTD || 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length; console.log(`${n}/${S.length} fotogramas`); }, 60000);
     await Promise.all(ps); clearInterval(t);
-    const n = fs.readdirSync(path.join(D, process.env.OUTD || 'frames')).filter(f => /^f_\d+\.jpg$/.test(f)).length;
+    const od = path.join(D, process.env.OUTD || 'frames'), cr = require('crypto');
+    const n = S.filter(([i, s]) => { const f = path.join(od, `f_${String(i).padStart(6, '0')}`); return fs.existsSync(f + '.jpg') && fs.existsSync(f + '.h') && fs.readFileSync(f + '.h', 'utf8') === cr.createHash('md5').update(JSON.stringify(s)).digest('hex'); }).length;
     console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
   } else if (mode === 'part') {
     const N = +process.argv[3], k = +process.argv[4];

@@ -161,7 +161,7 @@ po.cyl((POSTE_X - .2, .5, POSTE_Z + .25), (POSTE_X - .05, G + .1, POSTE_Z + .02)
 po.cyl((POSTE_X + .2, .5, POSTE_Z + .25), (POSTE_X + .05, G + .1, POSTE_Z + .02), .05, M['post'], seg=8)
 po.finish()
 # dirección del fusil: del poste a la plancha
-cy = hgt(PX, PZ, False); AG = (PX, cy + .62, PZ + .6)   # v4: el agujero está en la cara de la plancha
+cy = hgt(PX, PZ, False); AG = (PX, cy + .9, PZ + .6)   # v4: el agujero está en la cara de la plancha · v8: a la altura del ojo del tirador SENTADO detrás (antes .62)
 R0 = Vector((POSTE_X, G + .42, POSTE_Z)); dv = (Vector(AG) - R0).normalized()
 fu = OB('fusil', .008)
 def along(a): return R0 + dv * a
@@ -326,7 +326,9 @@ cr.finish()
 # agujero OVALADO con canto visible, camuflaje pintado, impactos de plomo con chorretones de óxido, tornillos,
 # tapa abisagrada abierta encima del agujero y puntales por detrás. Mira a nuestra trinchera (+z).
 PZF = PZ + .6; cy0 = AG[1]; base = hgt(PX, PZF, False)
-PW, T = .96, .045; yb = base - .12; yt = cy0 + .32; HW_, HH_ = .062, .042          # medio ancho / medio alto del agujero
+# v8 (el usuario: «está detrás de la plancha pero no le cubre nada»): chapa de 1,4 × 1,6 m que tapa ENTERO al tirador sentado (cabeza y gorra incluidas)
+PW, T = 1.4, .05; yb = base - .12; yt = base + 1.88; HW_, HH_ = .062, .042          # medio ancho / medio alto del agujero
+SXP, SYP = PW / .96, 1.35                              # escala de los adornos pensados para la chapa vieja
 pl = OB('plancha', .006)
 def frame_plate(o, x0, x1, y0, y1, cx, cy, hw, hh, z0, z1, m_face, m_rim, n=40):
     ins, out = [], []
@@ -350,7 +352,7 @@ frame_plate(pl, PX - PW / 2, PX + PW / 2, yb, yt, PX, cy0, HW_, HH_, PZF - T / 2
 random.seed(1986)
 for k in range(6):                                      # camuflaje: pocas manchas grandes y SUAVES (curvas, sin picos), en tonos tierra
     while True:
-        mx, my = PX + random.uniform(-.38, .38), random.uniform(yb + .18, yt - .1)
+        mx, my = PX + random.uniform(-PW / 2 + .1, PW / 2 - .1), random.uniform(yb + .18, yt - .1)
         if math.hypot((mx - PX) / 1.3, my - cy0) > .19: break
     r = random.uniform(.09, .14); f1, f2 = random.uniform(0, 6), random.uniform(0, 6); pts = []
     for a in range(24):
@@ -367,7 +369,7 @@ for k in range(40):                                     # remaches por todo el b
     pl.cyl((x, y, zf), (x, y, zf + .012), .01, M['steel'], seg=6)
 # impactos de plomo: salpicadura plana irregular (polígono en estrella), cráter oscuro y chorretón de óxido (prismas: sin engordar)
 for n_, (dx, dy, r) in enumerate([(-.3, -.12, .03), (.27, .1, .034), (-.18, .2, .026), (.36, -.2, .028), (-.38, .08, .024), (.12, -.24, .03), (.2, .24, .022), (-.08, -.3, .02)]):
-    x, y = PX + dx, cy0 + dy; z = zf + .006 + n_ * .0003
+    x, y = PX + dx * SXP, cy0 + dy * SYP + .08; z = zf + .006 + n_ * .0003
     L = random.uniform(.05, .13); pl.prism([(x - .007, y - r * .5), (x + .007, y - r * .5), (x + .003, y - r - L), (x - .002, y - r - L * .9)], z - .002, z - .001, M['rust'])
     pts = [(x + (r if k % 2 == 0 else r * .5) * random.uniform(.8, 1.2) * math.cos(k * math.pi / 7), y + (r if k % 2 == 0 else r * .5) * random.uniform(.8, 1.2) * math.sin(k * math.pi / 7)) for k in range(14)]
     pl.prism(pts, z, z + .002, M['lead'])
@@ -378,28 +380,31 @@ for k in range(28):                                     # aro de hierro remachad
     pl.cyl(p0, p1, .013, M['iron'], seg=6)
     if k % 4 == 0: pl.cyl((p0[0] + (p0[0] - PX) * .25, p0[1] + (p0[1] - cy0) * .3, zf), (p0[0] + (p0[0] - PX) * .25, p0[1] + (p0[1] - cy0) * .3, zf + .016), .008, M['steel2'], seg=6)
 # tornillos en el borde
-for (dx, dy) in [(-.42, yb + .2), (.42, yb + .2), (-.42, yt - .06), (.42, yt - .06), (0, yt - .05), (-.42, (yb + yt) / 2), (.42, (yb + yt) / 2)]:
+for (dx, dy) in [(-PW / 2 + .06, yb + .2), (PW / 2 - .06, yb + .2), (-PW / 2 + .06, yt - .06), (PW / 2 - .06, yt - .06), (0, yt - .05), (-PW / 2 + .06, (yb + yt) / 2), (PW / 2 - .06, (yb + yt) / 2)]:
     pl.cyl((PX + dx, dy, zf), (PX + dx, dy, zf + .018), .016, M['steel2'], seg=10)
 # canto superior un poco doblado por los impactos y puntales por detrás
-pl.box((PX + .3, yt + .01, PZF), (.18, .02, T), M['plate'], rz=.12)
-for sd in (-1, 1):
-    pl.cyl((PX + sd * .3, yt - .1, PZF - T / 2 - .01), (PX + sd * .38, base - .05, PZF - .75), .028, M['iron'], seg=8)
-pl.box((PX, yb + .02, PZF - .3), (.9, .06, .5), M['plank'])                                      # tablón de apoyo
+pl.box((PX + .45, yt + .01, PZF), (.22, .02, T), M['plate'], rz=.12)
+for dx in ():                                          # v8: sin puntales (de lado cruzaban el cuerpo del tirador); la chapa la aguantan los sacos
+    pl.cyl((PX + dx, yt - .1, PZF - T / 2 - .01), (PX + dx - .06, base - .05, PZF - .9), .03, M['iron'], seg=8)
+pl.box((PX, yb + .02, PZF - .3), (.9, .06, .5), M['plank'])
+for yy in (yb + .45, yt - .35):                          # v8: por detrás, dos pletinas de hierro remachadas (que de espaldas se lea ACERO, no tabla)
+    pl.box((PX, yy, PZF - T / 2 - .012), (PW - .08, .09, .02), M['iron'])
+    for k in range(7): pl.cyl((PX - PW / 2 + .1 + k * (PW - .2) / 6, yy, PZF - T / 2 - .02), (PX - PW / 2 + .1 + k * (PW - .2) / 6, yy, PZF - T / 2 - .034), .018, M['steel2'], seg=6)                                      # tablón de apoyo
 pl.finish()
 # sacos: la plancha queda EMBUTIDA en el parapeto (a los lados hasta arriba y una fila por delante, abajo)
 ns = OB('nido_plancha', 0, smooth=True)
-for row in range(5):
+for row in range(11):
     y = base + .1 + row * .18
     if y > yt + .05: break
     for sd in (-1, 1):
         for k in range(3):
             x = PX + sd * (PW / 2 + .26 + k * .56 + (.28 if row % 2 else 0) - .1)
             ell(ns, (x, y, PZF + .02), (.3, .12, .21), random.uniform(-.06, .06), M['sandbag2' if (row + k) % 3 else 'sandbag'])
-for row in range(6):                                   # sacos pegados al canto de la plancha: sin rendijas de cielo a los lados
+for row in range(12):                                  # sacos pegados al canto de la plancha: sin rendijas de cielo a los lados
     y = base + .06 + row * .16
     if y > yt + .02: break
     for sd in (-1, 1): ell(ns, (PX + sd * (PW / 2 + .1), y, PZF + .06), (.2, .11, .2), sd * .1, M['sandbag2' if row % 2 else 'sandbag'])
-for sd in (-1, 1): ns.box((PX + sd * (PW / 2 + .35), (base + yt) / 2, PZF - .3), (.8, yt - base + .3, .06), M['dirt'])   # tierra detrás de los sacos de los lados (el agujero sigue con cielo)
+for sd in (-1, 1): ns.box((PX + sd * (PW / 2 + .35), (base + yt) / 2, PZF - .14), (.8, yt - base + .3, .06), M['dirt'])   # v8: pegada a los sacos (de lado no tapa al tirador)   # tierra detrás de los sacos de los lados (el agujero sigue con cielo)
 for k in range(3):
     ell(ns, (PX - .45 + k * .45, base + .08, PZF + .3), (.27, .12, .2), random.uniform(-.1, .1), M['sandbag2'])   # fila de delante, abajo (no tapa el agujero)
 for sd in (-1, 1): ell(ns, (PX + sd * (PW / 2 + .02), yt + .07, PZF), (.26, .11, .2), sd * .2, M['sandbag2'])    # un saco en cada esquina de arriba
@@ -487,7 +492,7 @@ dz.box((-9.4, .45, .74), (.5, .6, .3), M['crate'], ry=-.1)   # caja con el telé
 dz.finish()
 # banderín enemigo y estacas en la cresta, junto a la plancha (para que la colina se lea desde lejos)
 ef = OB('cresta_detalle', .01)
-fx_, fz_ = PX + 3.2, PZ + 1.0; fy_ = hgt(fx_, fz_, False)
+fx_, fz_ = PX - 3.4, PZ + 1.0; fy_ = hgt(fx_, fz_, False)   # v8: a la izquierda (a la derecha se cruzaba con la cámara que rodea la plancha)
 ef.cyl((fx_, fy_ - .1, fz_), (fx_, fy_ + 2.4, fz_), .03, M['post'], seg=6); ef.box((fx_ + .3, fy_ + 2.15, fz_), (.6, .38, .02), M['flagE'])
 for k in range(6):
     x = PX - 6 + k * 2.4; z = PZ + 2.2; y = hgt(x, z, False)
@@ -656,8 +661,8 @@ for (dx, dz, r, m) in [(-2.2, -1.0, .3, 'crate'), (-1.8, -2.2, -.2, 'riflew'), (
 x, z = PX - 2.2, PZ - 1.0; y = ey(x, z) + .44
 ne.cyl((x, y, z), (x, y + .2, z), .07, M['tin'], seg=10, r1=.05); ne.cyl((x + .06, y + .14, z), (x + .14, y + .2, z), .012, M['tin'], seg=5)
 ne.cyl((x - .15, y, z + .08), (x - .15, y + .09, z + .08), .04, M['mug'], seg=8)
-x, z = PX - .9, PZ - .35; y = ey(x, z); ne.cyl((x, y - .2, z), (x, y + 1.7, z), .04, M['metal'], seg=8); ne.box((x, y + 1.75, z + .03), (.1, .14, .12), M['metal'])   # periscopio
-x, z = PX - 1.35, PZ - .1; y = ey(x, z); ne.cyl((x, y, z - .3), (x + .05, y + 1.2, z + .05), .03, M['riflew'], seg=6); ne.cyl((x + .05, y + 1.2, z + .05), (x + .06, y + 1.45, z + .1), .012, M['rifle'], seg=5)
+x, z = PX - .9, PZ - 1.05; y = ey(x, z); ne.cyl((x, y - .2, z), (x, y + 1.7, z), .04, M['metal'], seg=8); ne.box((x, y + 1.75, z + .03), (.1, .14, .12), M['metal'])   # periscopio
+x, z = PX - 1.5, PZ - 1.3; y = ey(x, z); ne.cyl((x, y, z - .3), (x + .05, y + 1.2, z + .05), .03, M['riflew'], seg=6); ne.cyl((x + .05, y + 1.2, z + .05), (x + .06, y + 1.45, z + .1), .012, M['rifle'], seg=5)
 for k in range(8):
     x = PX + 3.3 + (k % 4) * .5; z = PZ + .4 + (k // 4) * .1; ell(ne, (x, ey(x, z) + .12 + (k // 4) * .2, z), (.3, .13, .2), 0, M['sandbag2'], seg=8, rings=5)
 x, z = PX - 3.4, PZ - .4; y = ey(x, z); ne.cyl((x, y - .1, z), (x, y + .9, z), .03, M['stake'], seg=5); ne.sph((x, y + .95, z), .19, M['steel2'], sc=(1.3, .7, 1.3), seg=10, rings=6)
@@ -701,7 +706,7 @@ nn.finish()
 nv = OB('nido_veg', .01)
 for sd in (-1, 1):                                     # ramas de camuflaje clavadas en los sacos a los lados de la plancha
     for k in range(4):
-        x = PX + sd * (PW / 2 + .15 + k * .32); y0 = base + .55 + (k % 2) * .15; z = PZF + .05
+        x = PX + sd * (PW / 2 + .15 + k * .32); y0 = yt - .38 + (k % 2) * .15; z = PZF + .05
         tip = (x + sd * random.uniform(.05, .25), y0 + random.uniform(.45, .75), z + random.uniform(-.05, .1))
         nv.cyl((x, y0, z), tip, .016, M['tree'], seg=5)
         for q in range(3):
@@ -727,7 +732,7 @@ for r in range(3):
 for k in range(9):                                     # tarima del tirador
     z = PZF - .2 - k * .11; nb.box((PX, base + .03, z), (1.1, .03, .08), M['duck'])
 nb.box((PX - .5, base + .02, PZF - .65), (.06, .05, .95), M['stake']); nb.box((PX + .5, base + .02, PZF - .65), (.06, .05, .95), M['stake'])
-x, z = PX + .9, PZF - .5; nb.box((x, base + .12, z), (.42, .22, .26), M['crate'], ry=.3)              # caja de munición
+x, z = PX - .7, PZF - 1.25; nb.box((x, base + .12, z), (.42, .22, .26), M["crate"], ry=.3)              # caja de munición (v8: a un lado, que no tape al tirador desde la derecha)
 nb.cyl((PX - .85, base + .1, PZF - .45), (PX - .85, base + .1, PZF - .95), .1, M['blanket'], seg=10)   # manta enrollada
 nb.cyl((PX - .85, base + .1, PZF - .7), (PX - .85, base + .1, PZF - .71), .105, M['rope'], seg=10)
 nb.finish()
