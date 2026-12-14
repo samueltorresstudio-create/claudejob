@@ -43,7 +43,7 @@ QUIETO = P2([-10, 470], [-10, 470]); DORMIDO = P2([-60, 470], [-60, 470])
 REACH = P2([430, -380], [330, -400], fr=1); ANT = P2([400, -330], [380, -320], 1, 1); TIRA2 = P2([260, -170], [170, -190], 1, 1)
 AJUSTA = P2([420, -360], [360, -300], 1, 1)                     # manos en el fusil
 MANOS = P2([160, 120], [200, 100], 1, 1); BOSTEZO = P2([330, -420], [330, -420])
-GORRO = P2([120, -380], [120, -380], 1, 1); DEDO = P2([-60, 470], [140, -470])
+GORRO = P2([120, -380], [120, -380], 1, 1); DEDO = P2([-60, 470], [250, -340], fr=1)   # dedo delante, a la altura de la cara (antes quedaba detrás del gorro)
 DCUERDA = P2([-60, 470], [260, 120], fr=1)                      # dormido con la cuerda en la mano
 PUNOS = P2([260, 120], [260, 120]); SENALA_ABAJO = P2([200, 300], [450, 160]); GRITA = P2([300, 60], [380, -120])
 TAZA = {"L": {"d": [-10, 470]}, "R": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}}
@@ -202,7 +202,7 @@ T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75, 7.75, 7.75, 8.08
 T_DEDO = tw(2, "Solo") - .15
 # frase 4: se levanta, va al fusil (andando, sin prisa), lo ajusta; la mira salta milímetro a milímetro
 T_LEV = T0[3] + .05; T_FUSIL = T_LEV + 1.75
-T_SCOPE_IN = T_FUSIL + .6; T_ZIN = T_SCOPE_IN + .7; T_ZIN1 = T_ZIN + 1.8; T_SCOPE_OUT = fin(3) + .05
+T_SCOPE_IN = T_FUSIL + .6; T_ZIN = T_SCOPE_IN + .7; T_ZIN1 = T_ZIN + 1.8; T_SCOPE_OUT = fin(3) - .4
 SALTOS = [tw(3, "milímetro") + .1, tw(3, "milímetro", 1) + .05, tw(3, "mirando") + .1, tw(3, "solo") + .05, tw(3, "punto") + .05, tw(3, "colina") - .05]
 # frase 5: ata la cuerda al gatillo, vuelve a la caja desenrollándola (andando), se sienta y se la enrolla en el dedo
 T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_VUELVE + 1.5; T_CORD_ON = T_SIENTA2 + .35
@@ -270,8 +270,8 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_ZIN, SC_W[0], SC_W[1], SC_W[2]),                                            # gira hacia la colina
     (T_ZIN1, SC_N[0], SC_N[1], SC_N[2]),                                           # y acerca: dentro de la mira
     (T_SCOPE_OUT, SC_N[0], SC_N[1], 2.3),
-    (T_SCOPE_OUT + 1.5, SC_W[0], SC_W[1], SC_W[2]),                                # sale de la mira sin moverse
-    (T_SCOPE_OUT + 2.2, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
+    (T_SCOPE_OUT + 1.3, SC_W[0], SC_W[1], SC_W[2]),                                # sale de la mira sin moverse
+    (T_SCOPE_OUT + 1.95, CAM_BEH[0], CAM_BEH[1], CAM_BEH[2]),
     (T_VUELVE - .15, CAM_BEH[0], [1.4, 2.3, -0.45], 47),
     (T_SIENTA2 - .3, [-2.0, 3.5, 0.9], [1.0, 1.95, 0.9], 40),
     (T_SIENTA2 + .8, BAYM[0], BAYM[1], BAYM[2]),                                   # le acompaña de vuelta a la caja
@@ -455,10 +455,10 @@ def extras(T):
     out.append(dict(who="vd", foot=[4.5, 1.8], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
     # frase 5: el flaco pasa leyendo… se engancha en la cuerda: a la pata coja; el fusil ni se mueve
     if T_FG0 <= T < T0[6] - .3:
-        fgk = [(T_FG0, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], ruta=[[-1.2, 0.5], [0.4, 0.5], [1.05, 0.5]], t1=T_TROP)),
-               (T_TROP, dict(who="fg", foot=[1.1, 0.5], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-12, head=[0, -16, 4], look=[0, 14], bl=.12)),
-               (T_TROP + .6, dict(who="fg", foot=[1.1, 0.5], face="k_contento", pose=QUIETO, legIK=DE_PIE, lean=0, look=[12, 8], bl=.4)),
-               (T_BURLA + .5, dict(who="fg", foot=[-0.3, 0.75], face="k_contento", pose=RODILLAS, legIK=RODILLA_L, lean=9, head=[0, 14, 8], look=[12, 10], risa=1, bl=.5))]
+        fgk = [(T_FG0, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], sgn=-1, ruta=[[3.6, 0.15], [2.3, 0.4], [1.3, 0.55]], t1=T_TROP)),   # viene por el fondo: no tapa al dormilón
+               (T_TROP, dict(who="fg", foot=[1.3, 0.55], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-12, head=[0, -16, 4], look=[0, 14], bl=.12)),
+               (T_TROP + .6, dict(who="fg", foot=[1.3, 0.55], face="k_contento", pose=QUIETO, legIK=DE_PIE, lean=0, look=[12, 8], bl=.4)),
+               (T_BURLA + .5, dict(who="fg", foot=[1.9, 0.0], face="k_contento", pose=RODILLAS, legIK=RODILLA_L, lean=9, head=[0, 14, 8], look=[12, 10], risa=1, bl=.5))]
         c = act(fgk, T, H['fg']); c["risa"] = int(T >= T_BURLA)
         if T_TROP <= T < T_TROP + .6: c["air"] = .0
         out.append(c)
@@ -540,10 +540,10 @@ def fx(T, cam):
         for s_ in SALTOS:
             if 0 <= T - s_ < .15: f.append(dict(t="temblor", px=[540, 1400], r=60, a=1 - (T - s_) / .15))
     # frase 5: tropiezo
-    if 0 <= T - T_TROP < .5: f.append(dict(t="temblor", p=[1.1, 1.4, 0.5], r=70, a=1 - (T - T_TROP) / .5))
+    if 0 <= T - T_TROP < .5: f.append(dict(t="temblor", p=[1.3, 1.4, 0.55], r=70, a=1 - (T - T_TROP) / .5))
     # frase 7: prismáticos (entra y sale fundido)
     if T_VUELO0 - .5 < T < T_ORB0:
-        pa = ss(24, 4, fov)
+        pa = ss(11, 4, fov)
         if pa > .02: f.append(dict(t="prism", a=pa))
     # frase 8: el cañón dispara; nuestras balas rebotan
     if 0 <= T - T_DISP8 < .14: f.append(dict(t="disparo", p=[AG[0], AG[1] - .006, AG[2] + .25], r=60 + 220 * (T - T_DISP8)))
