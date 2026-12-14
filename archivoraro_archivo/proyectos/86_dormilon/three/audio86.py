@@ -46,7 +46,8 @@ m.amb(m.bed_noise(150, 1100, .5, .2), 0, 0.01, .0); m.amb(m.bed_noise(150, 1100,
 for k in range(V.NV): m.whoosh(V.T_ATA0 + k * V.VUELTA + .05, .022, .18); rope(V.T_ATA0 + k * V.VUELTA + .12, .03)
 rope(V.T_NUDO - .08, .09); thud(V.T_NUDO + .01, .14); m.add(m.layer(m.hit(320, 120, .08, .05), m.noise(.04, 1500, 6000, .0005, .03)), V.T_NUDO, .12)
 walk(V.T_BAJA + .15, V.T_SIENTA - .1); thud(V.T_SIENTA, .1)
-m.whoosh(3.9, .04, .5); m.sting(4.6, .04); shot(V.T_DISP1, .3); m.whoosh(5.9, .04, .5); ping(V.T_PING, .2)
+m.whoosh(V.T_GIRO + .2, .04, .5); m.sting(V.T_TELE - .05, .04); m.whoosh(V.T_ACER - .1, .04, .6); m.whoosh(V.T_ACER + .5, .035, .5)
+shot(V.T_DISP1, .3); m.whoosh(V.T_BALA0 + .05, .05, .7); ping(V.T_PING, .2)   # francotirador presentado: zoom, rodeo, disparo, bala, ¡ping!
 walk(V.T_SG0, V.T_SG1, .25, .07); m.whoosh(V.T_GOLPE - .12, .04, .2); kick(V.T_GOLPE, .32); thud(V.T_GOLPE + .02, .1)
 # frase 3: el dedo · se queda de piedra
 m.ding(V.T_DEDO + .1, .025, 1568); snore(V.fin(2) + .2)
@@ -64,7 +65,7 @@ laugh(V.T_BURLA + .2); laugh(V.T_BURLA + .9, .04, 440); laugh(V.fin(5) - .3, .04
 # frase 7: prismáticos y viaje
 click(V.T_PRIS + .2, .06); m.whoosh(V.T_VUELO0 + .2, .05, 1.4); m.whoosh(V.T_ORB0, .03, .9)
 # frase 8: dispara; nuestras balas rebotan
-shot(V.T_DISP8, .26)
+m.whoosh(V.tw(6, "detrás"), .035, .5); shot(V.T_DISP8, .26); m.whoosh(V.T_DISP8 + .3, .035, .5)
 for s in V.CHISPAS: ping(s, .14)
 # frase 9: golpe de silencio
 m.sting(V.T_PUSH9 + .05, .045)
