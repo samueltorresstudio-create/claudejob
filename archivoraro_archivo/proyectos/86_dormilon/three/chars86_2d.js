@@ -113,12 +113,15 @@ const bigoteMorsa = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.m
     <path d="${sh}" fill="url(#${id})"/><g clip-path="url(#${id}c)">${st}</g><path d="${sh}" fill="none" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
     <path d="M${x - 120},${y - 38} C${x - 70},${y - 56} ${x - 30},${y - 54} ${x - 6},${y - 40}" stroke="#a88a6a" stroke-width="7" fill="none" opacity=".55" stroke-linecap="round"/>`; };
 // bigote káiser (el francotirador enemigo): grueso en el centro, puntas enceradas hacia arriba con rizo y brillo
-const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 22, x = m[0] + lookSh();
-  const half = (sd) => `M${x},${y - 18} C${x + sd * 50},${y - 40} ${x + sd * 110},${y - 30} ${x + sd * 160},${y - 40} C${x + sd * 200},${y - 52} ${x + sd * 214},${y - 80} ${x + sd * 196},${y - 100} C${x + sd * 186},${y - 74} ${x + sd * 166},${y - 108} ${x + sd * 168},${y - 96} C${x + sd * 186},${y - 60} ${x + sd * 186},${y - 74} ${x + sd * 168},${y - 60} C${x + sd * 140},${y - 62} ${x + sd * 90},${y + 10} ${x},${y + 26}Z`;
-  return [-1, 1].map(sd => `<path d="${half(sd)}" fill="#24180f" stroke="${TKc}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M${x + sd * 30},${y - 14} C${x + sd * 80},${y - 26} ${x + sd * 130},${y - 30} ${x + sd * 170},${y - 50}" stroke="#6a5444" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
-    ${[0, 1, 2].map(k => `<path d="M${x + sd * (20 + k * 34)},${y - 4 + k * 2} q${sd * 18},${-6} ${sd * 34},${-14 - k * 4}" stroke="#4a382a" stroke-width="5" fill="none" opacity=".8"/>`).join('')}`).join('')
-    + `<path d="M${x - 20},${y - 20} C${x - 8},${y - 30} ${x + 8},${y - 30} ${x + 20},${y - 20}" stroke="${TKc}" stroke-width="6" fill="none"/>`; };
+// v13 (el usuario: «el bigote del francotirador está raro»): antes las puntas hacían bucles cruzados y el arco del centro parecía una boca
+// torcida. Ahora: dos alas limpias, gruesas junto a la nariz, que se afinan y suben en punta enroscada; mechones claros para el volumen.
+const bigoteKaiser = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 26, x = m[0] + lookSh();
+  const half = (sd) => `M${x},${y - 56} C${x + sd * 60},${y - 74} ${x + sd * 130},${y - 70} ${x + sd * 172},${y - 64}
+    C${x + sd * 204},${y - 62} ${x + sd * 220},${y - 84} ${x + sd * 210},${y - 110} C${x + sd * 202},${y - 126} ${x + sd * 182},${y - 122} ${x + sd * 186},${y - 108}
+    C${x + sd * 190},${y - 90} ${x + sd * 176},${y - 62} ${x + sd * 146},${y - 40} C${x + sd * 108},${y - 8} ${x + sd * 58},${y + 30} ${x},${y + 22}Z`;
+  return [-1, 1].map(sd => `<path d="${half(sd)}" fill="#2a1c12" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M${x + sd * 20},${y - 46} C${x + sd * 70},${y - 58} ${x + sd * 125},${y - 58} ${x + sd * 168},${y - 56}" stroke="#7a604c" stroke-width="8" fill="none" stroke-linecap="round" opacity=".7"/>
+    ${[0, 1, 2, 3].map(k => `<path d="M${x + sd * (22 + k * 32)},${y - 12 - k * 4} q${sd * 22},${-10} ${sd * 38},${-26}" stroke="#55402e" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')}`).join(''); };
 // barba de varios días (el grandullón): sombra azulada por la mandíbula y el labio, con puntitos finos
 const barbaDias86 = (f) => { const g = _g(f), m = g.m || [595, 1000], sx = lookSh() * .6, id = 'bb' + (__acc86++);
   const zone = `M240,850 C280,1020 420,1135 590,1135 C760,1135 900,1020 940,850 C880,935 790,${m[1] - 34} 700,${m[1] - 44} C650,${m[1] - 62} 530,${m[1] - 62} 480,${m[1] - 44} C390,${m[1] - 34} 300,935 240,850Z`;

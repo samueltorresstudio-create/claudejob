@@ -471,7 +471,9 @@ def dormilon(T):
     return c
 
 def k_sg():
-    return [(T_SG0, dict(who="sg", face="k_rabia", lean=8, look=[-12, 8], head=[0, 10, 4], pose=PUNOS, sgn=-1, ruta=[[4.6, 1.3], [2.6, 0.6], [1.35, 0.25]], t1=T_SG1)),
+    # v13 (el usuario: «el general aparece de repente atravesando una pared»): antes nacía a T_SG0 en [4.6,1.3], en mitad del plano y pegado
+    # al muro del fondo de la bahía. Ahora sale 0.9 s antes desde la trinchera principal (fuera de plano, x≈7) y entra andando por el borde.
+    return [(T_SG0 - .9, dict(who="sg", face="k_rabia", lean=8, look=[-12, 8], head=[0, 10, 4], pose=PUNOS, sgn=-1, ruta=[[7.0, 0.1], [5.6, 0.75], [4.6, 1.3], [2.6, 0.6], [1.35, 0.25]], t1=T_SG1)),
             (T_PREP, dict(who="sg", foot=[1.35, 0.25], face="k_rabia", pose=PUNOS, lean=-8, head=[0, -10, -6], look=[12, 10], legIK=PATADA_PREP, bl=.3)),
             (T_GOLPE, dict(who="sg", foot=[1.25, 0.45], face="k_rabia", pose=SENALA_ABAJO, lean=10, head=[0, 16, 8], look=[12, 12], legIK=PATADA, bl=.07)),
             (T_GOLPE + .4, dict(who="sg", foot=[1.3, 0.15], face="k_rabia", pose=GRITA, lean=12, head=[0, 18, 8], look=[14, 12], legIK=DE_PIE, bl=.35)),
