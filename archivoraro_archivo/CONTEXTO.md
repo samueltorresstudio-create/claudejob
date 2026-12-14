@@ -757,3 +757,5 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
   - Herramientas nuevas: `three/prev86.py` (fotogramas sueltos para probar sin renderizar todo) y `three/montar86.sh WS` (subtítulos + audio + los tres archivos).
   - Duración: ≈ 78 s (antes 75,5), fuera de la regla 61–70 s; sigue con la voz PROVISIONAL. Con el MP3 de ElevenLabs hay que volver a cuadrar `WORDS` (y probablemente recortar).
   - Punto flojo conocido: de 41,5 a 46,5 s (frase 8, de frente) no se ve ningún personaje (está tapado por la chapa, que es lo lógico); al final del empuje se le intuye por el agujero.
+
+- 14-12-2026 · Vídeo 85, el usuario: «la barba sigue mal, el general al principio se mueve raro, los gorros/cascos están todos mal puestos». Hecho: gorros v2 (abrazan la cabeza, ver quejas_usuario), barba v11 con patillas hasta el turbante, sargento más suave al principio. Render completo out11 en marcha → montar SIN_VOZ otra vez.

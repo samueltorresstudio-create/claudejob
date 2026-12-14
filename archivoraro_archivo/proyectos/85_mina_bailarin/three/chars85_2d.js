@@ -161,10 +161,10 @@ const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my0 = Mat
   const lk = window.__LOOK || [0, 0], fdx = Math.max(-60, Math.min(60, lk[0] * 2.4)), K = 1.16;
   const INV = `translate(${(-fdx).toFixed(1)},-18) translate(595,900) scale(${(1 / K).toFixed(5)}) translate(-595,-900)`;   // inverso de translate(fdx,18)·T(595,900)·S(K)·T(-595,-900) aplicado por fuera
   const mx = 595 + (mx0 - 595) * K + fdx, my = 900 + (my0 - 900) * K + 18;   // boca en espacio de cabeza
-  const R = 375, C = [590, 775], y0 = 790, dx = Math.sqrt(R * R - (y0 - C[1]) ** 2), L0 = C[0] - dx, R0 = C[0] + dx;
-  const cxm = Math.max(470, Math.min(720, mx));   // el centro del hueco de la barba no se va a los lados
-  const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 0 0 ${R0.toFixed(1)},${y0}`;
-  const inner = ` C${R0 - 10},880 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${mx + 230},${my - 24} ${mx + 165},${my - 42} C${mx + 90},${my - 60} ${mx - 90},${my - 60} ${mx - 165},${my - 42} C${mx - 230},${my - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${L0 + 10},880 ${L0.toFixed(1)},${y0}`;
+  const R = 375, C = [590, 775], y0 = 562, dx = Math.sqrt(R * R - (y0 - C[1]) ** 2), L0 = C[0] - dx, R0 = C[0] + dx;
+  const cxm = Math.max(545, Math.min(635, mx));   // el centro del hueco de la barba no se va a los lados
+  const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 ${y0 < C[1] ? 1 : 0} 0 ${R0.toFixed(1)},${y0}`;
+  const inner = ` L${C[0] + 318},${y0 + 6} C${C[0] + 348},700 ${C[0] + 346},790 ${C[0] + 322},860 C${C[0] + 300},910 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${mx + 230},${my - 24} ${mx + 165},${my - 42} C${mx + 90},${my - 60} ${mx - 90},${my - 60} ${mx - 165},${my - 42} C${mx - 230},${my - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${C[0] - 300},910 ${C[0] - 322},860 C${C[0] - 346},790 ${C[0] - 348},700 ${C[0] - 318},${y0 + 6} L${L0.toFixed(1)},${y0}`;
   const P = out + inner + 'Z';
   const H = ` M${mx - 100},${my + 18} C${mx - 100},${my + 88} ${mx + 100},${my + 88} ${mx + 100},${my + 18} C${mx + 64},${my - 4} ${mx - 64},${my - 4} ${mx - 100},${my + 18}Z`;
   const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my);
@@ -188,6 +188,58 @@ if (window.ACT && ACT.PROP) {
   ACT.PROP.saco = s => `<g transform="scale(${s}) rotate(-80)"><path d="M-120,-80 C-80,-110 80,-110 120,-80 C140,0 130,90 100,110 C40,130 -40,130 -100,110 C-130,90 -140,0 -120,-80Z" fill="#e8dcc0" stroke="${TKc}" stroke-width="10"/><path d="M-90,-82 C-40,-60 40,-60 90,-82" stroke="#a8946c" stroke-width="10" fill="none"/></g>`;
   ACT.PROP.bidonP = s => `<g transform="scale(${s}) rotate(-90)"><rect x="-80" y="-30" width="160" height="200" rx="16" fill="#a8925e" stroke="${TKc}" stroke-width="10"/><path d="M-60,0 L60,150 M60,0 L-60,150" stroke="#7a6640" stroke-width="12"/><rect x="-40" y="-60" width="80" height="34" rx="8" fill="#8a7448" stroke="${TKc}" stroke-width="8"/></g>`;
 }
+
+// ===== GORROS v2 (14-12-2026, el usuario: «los gorros, cascos… están todos mal puestos») =====
+// Antes eran tapas planas más anchas que la cabeza posadas encima. Ahora la copa ES el casquete de la cabeza (círculo 590,775 r375 + holgura)
+// y la base es una curva que abraza la frente; los adornos van recortados dentro del gorro. Coordenadas de CABEZA (los gorros no se mueven con la mirada).
+const _hx = (y, e = 0) => Math.sqrt(Math.max(0, (375 + e) ** 2 - (y - 775) ** 2));
+const _cap = (yb, e = 10, sag = 30) => { const r = 375 + e, d = _hx(yb, e); return `M${(590 - d).toFixed(1)},${yb} A${r},${r} 0 0 1 ${(590 + d).toFixed(1)},${yb} Q590,${yb + 2 * sag} ${(590 - d).toFixed(1)},${yb}Z`; };
+const _clip = (cid, d, inner) => `<defs><clipPath id="${cid}"><path d="${d}"/></clipPath></defs><g clip-path="url(#${cid})">${inner}</g>`;
+quepis = function (id) { const b = 545, d = _hx(b, 6), t = 260; const body = `M${590 - d + 14},${b} L${590 - 250},${t} Q590,${t - 40} ${590 + 250},${t} L${590 + d - 14},${b} Q590,${b + 56} ${590 - d + 14},${b}Z`;
+  return _hg(id + "Qp", "#d4ba8a", "#a8895a", "#6a5232") + `<path d="${body}" fill="url(#${id}Qp)" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  <ellipse cx="590" cy="${t}" rx="250" ry="38" fill="#bc9c6a" stroke="${TKc}" stroke-width="14"/>
+  ${_clip(id + 'QpC', body, `<path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70}" stroke="#6a4a2a" stroke-width="16" fill="none"/><path d="M410,320 C430,300 470,292 520,292" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".3"/>`)}
+  <path d="M${590 - d + 20},${b} Q590,${b + 56} ${590 + d - 20},${b} L${590 + d - 50},${b + 22} Q590,${b + 80} ${590 - d + 50},${b + 22}Z" fill="#1c1a16" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="590" cy="400" r="34" fill="#d4b050" stroke="${TKc}" stroke-width="8"/><path d="M574,386 L590,374 L606,386" stroke="#fff6c8" stroke-width="6" fill="none"/>`; };
+turbante = function (id) { const b = 556, d = _hx(b, 16), r = 391; const P = `M${590 - d},${b} A${r},${r} 0 0 1 ${590 + d},${b} Q${590 + 150},${b - 40} 590,${b + 22} Q${590 - 150},${b - 40} ${590 - d},${b}Z`;
+  return `<defs><radialGradient id="${id}Tu" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#e8d6ae"/><stop offset=".55" stop-color="#c8ae7e"/><stop offset="1" stop-color="#9a8058"/></radialGradient></defs>
+  <path d="${P}" fill="url(#${id}Tu)" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  ${_clip(id + 'TuC', P, [0, 1, 2, 3, 4].map(i => `<path d="M${180 + i * 20},${640 - i * 70} C400,${520 - i * 80} 520,${480 - i * 70} 600,${650 - i * 90}" stroke="#8a7048" stroke-width="9" fill="none" opacity=".6"/><path d="M${1000 - i * 20},${640 - i * 70} C780,${520 - i * 80} 660,${480 - i * 70} 580,${650 - i * 90}" stroke="#8a7048" stroke-width="9" fill="none" opacity=".6"/>`).join('') + `<path d="M380,440 C430,410 500,400 570,398" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".35"/>`)}`; };
+panueloGafas = function (id) { const P = _cap(565, 10, 14), d = _hx(565, 10), sy = 505, sd = _hx(sy, 10);
+  return _hg(id + "Pg", "#dcc496", "#b89a68", "#7a6040") + `<path d="M${590 + d - 30},555 C${590 + d + 50},565 ${590 + d + 90},625 ${590 + d + 80},695 L${590 + d + 24},677 C${590 + d + 26},625 ${590 + d + 6},595 ${590 + d - 40},577Z" fill="#b89a68" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+  <path d="${P}" fill="url(#${id}Pg)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'PgC', P, [0, 1, 2, 3, 4, 5].map(i => `<path d="M${330 + i * 104},${330 + Math.abs(i - 2.5) * 40} L${330 + i * 104},640" stroke="#8a6e46" stroke-width="10" opacity=".5"/>`).join('') + [0, 1].map(i => `<path d="M200,${480 - i * 90} Q590,${420 - i * 100} 980,${480 - i * 90}" stroke="#8a6e46" stroke-width="10" fill="none" opacity=".5"/>`).join('') + `<path d="M${590 - sd},${sy} Q590,${sy + 40} ${590 + sd},${sy}" stroke="#3a2a1a" stroke-width="30" fill="none"/>`)}
+  <path d="M${590 + d - 10},571 m-26,0 a26,22 0 1,0 52,0 a26,22 0 1,0 -52,0" fill="#a88a5a" stroke="${TKc}" stroke-width="10"/>
+  ${[470, 710].map(x => `<ellipse cx="${x}" cy="${sy + 12}" rx="80" ry="58" fill="#5a4630" stroke="${TKc}" stroke-width="10"/><ellipse cx="${x}" cy="${sy + 12}" rx="56" ry="38" fill="#a8d0d8" stroke="${TKc}" stroke-width="6"/><path d="M${x - 30},${sy - 4} L${x - 6},${sy - 12}" stroke="#f4fbfc" stroke-width="10" stroke-linecap="round"/>`).join('')}
+  <path d="M552,${sy + 14} L628,${sy + 14}" stroke="#3a2a1a" stroke-width="18"/>`; };
+gorroCocina = function (id) { const a = 500, b = 552, da = _hx(a, 12), db = _hx(b, 12);
+  return _hg(id + "Gc", "#ffffff", "#f4f0e6", "#c8c0b0") + `<path d="M${590 - da + 20},${a + 10} L300,380 C200,360 200,210 330,190 C360,100 500,90 560,150 C620,80 780,100 800,190 C940,200 950,360 880,380 L${590 + da - 20},${a + 10}Z" fill="url(#${id}Gc)" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M${590 - da},${a} Q590,${a + 50} ${590 + da},${a} L${590 + db},${b} Q590,${b + 40} ${590 - db},${b}Z" fill="#ebe6da" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M440,260 C460,320 470,360 470,410 M720,260 C700,320 700,360 700,410" stroke="#d8d2c4" stroke-width="10" fill="none"/>`; };
+cuartelero = function (id, c) { const b = 560, d = _hx(b, 8); const P = `M${590 - d},${b} C${590 - d + 20},470 ${590 - 200},400 470,385 L800,372 C880,400 ${590 + d - 10},480 ${590 + d},${b} Q590,${b + 36} ${590 - d},${b}Z`;
+  return _hg(id + "Cu", c[4], c[1], c[3]) + `<path d="${P}" fill="url(#${id}Cu)" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  ${_clip(id + 'CuC', P, `<path d="M200,${b - 26} Q590,${b + 20} 980,${b - 26}" stroke="${c[3]}" stroke-width="10" fill="none"/><path d="M470,385 L520,${b + 20}" stroke="${c[3]}" stroke-width="8" opacity=".6"/>`)}
+  <circle cx="380" cy="${b - 40}" r="22" fill="#c8b060" stroke="${TKc}" stroke-width="6"/>`; };
+const auricularesV2 = (id) => `<path d="M206,810 A385,385 0 0 1 974,810" stroke="#2a2a2a" stroke-width="34" fill="none"/>
+  ${[206, 974].map(x => `<ellipse cx="${x}" cy="815" rx="62" ry="96" fill="#3a3632" stroke="${TKc}" stroke-width="12"/><ellipse cx="${x}" cy="815" rx="32" ry="56" fill="#5a5650"/>`).join('')}
+  <path d="M974,900 C990,1000 940,1100 860,1180" stroke="#2a2a2a" stroke-width="10" fill="none"/>`;
+slouch = function (id) { const b = 545, d = _hx(b, 14); const crown = `M${590 - d + 10},${b} C${590 - d + 10},400 420,300 590,296 C760,300 ${590 + d - 10},400 ${590 + d - 10},${b} Q590,${b + 30} ${590 - d + 10},${b}Z`;
+  return `<path d="M100,${b + 10} C150,${b - 30} 1030,${b - 30} 1080,${b + 10} C1100,${b + 40} 900,${b + 52} 590,${b + 54} C280,${b + 52} 80,${b + 40} 100,${b + 10}Z" fill="#9a7e56" stroke="${TKc}" stroke-width="16" stroke-linejoin="round"/>
+  ${_hg(id + "Sl", "#ccb088", "#a8895e", "#6a5236")}<path d="${crown}" fill="url(#${id}Sl)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'SlC', crown, `<path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70} L980,${b + 60} L200,${b + 60}Z" fill="#5a4630"/><path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70}" stroke="${TKc}" stroke-width="10" fill="none"/>`)}
+  <path d="M590,310 C560,380 560,440 590,470 C620,440 620,380 590,310Z" fill="#8a6e48" opacity=".7"/>
+  <path d="M${590 + d - 30},${b - 10} L960,380 C990,370 1030,400 1020,440 L1000,${b + 10}Z" fill="#9a7e56" stroke="${TKc}" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="985" cy="470" r="34" fill="#d8b860" stroke="${TKc}" stroke-width="8"/>`; };
+cuatroNudos = function (id) { const b = 565, P = _cap(b, 8, 14), d = _hx(b, 8);
+  return _hg(id + "Cn", "#ffffff", "#eee8dc", "#bcb4a4") + `${[-1, 1].map(sd => `<path d="M${590 + sd * (d - 20)},${b - 6} l${sd * 46},34 l${-sd * 6},44 l${-sd * 40},-40Z" fill="#f2eee4" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>`).join('')}
+  <path d="${P}" fill="url(#${id}Cn)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'CnC', P, `<path d="M330,420 Q590,370 850,420" stroke="#d4ccbc" stroke-width="8" fill="none"/><path d="M590,400 L590,${b + 30}" stroke="#d4ccbc" stroke-width="8"/>`)}
+  ${[-1, 1].map(sd => `<circle cx="${590 + sd * (d - 14)}" cy="${b - 4}" r="22" fill="#e2ddd0" stroke="${TKc}" stroke-width="8"/>`).join('')}`; };
+gorraTrop = function (id, gafas) { const b = 545, P = _cap(b, 12, 14), d = _hx(b, 12);
+  return _hg(id + "Gt", "#c8be8a", "#a49a66", "#5e5634") + `<path d="${P}" fill="url(#${id}Gt)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'GtC', P, `<path d="M200,${b - 40} Q590,${b + 10} 980,${b - 40}" stroke="#8a8052" stroke-width="12" fill="none"/><path d="M590,420 L590,${b + 30}" stroke="#8a8052" stroke-width="8" opacity=".6"/>` + `<path d="M380,470 C420,420 470,400 540,392" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".28"/>` + (gafas ? `<path d="M200,450 Q590,400 980,450" stroke="#2a2218" stroke-width="26" fill="none"/>` : ''))}
+  <path d="M${590 - d + 30},${b + 2} Q590,${b + 30} ${590 + d - 30},${b + 2} Q${590 + d - 50},${b + 44} 590,${b + 62} Q${590 - d + 50},${b + 44} ${590 - d + 30},${b + 2}Z" fill="#6e6640" stroke="${TKc}" stroke-width="12" stroke-linejoin="round"/>
+  ${gafas ? [470, 710].map(x => `<ellipse cx="${x}" cy="432" rx="80" ry="58" fill="#4a3a28" stroke="${TKc}" stroke-width="10"/><ellipse cx="${x}" cy="432" rx="56" ry="38" fill="#d8b04a" opacity=".9" stroke="${TKc}" stroke-width="6"/><path d="M${x - 32},416 L${x - 8},408" stroke="#fff6d0" stroke-width="10" stroke-linecap="round"/>`).join('') : `<circle cx="590" cy="470" r="24" fill="#c8c0a0" stroke="${TKc}" stroke-width="7"/>`}`; };
 // ---------- REPARTO 85 ----------
 Object.assign(CAST82, {
   // EL BAILARÍN: altísimo y larguirucho, salacot que le queda grande, pañuelo rojo (SIN coloretes: el usuario no los quiere nunca)
@@ -195,21 +247,21 @@ Object.assign(CAST82, {
     hat: id => `<g transform="translate(0,-40) rotate(-7,590,600) scale(1.08) translate(-45,-20)">${salacot(id, PAL82.DRILL)}</g>` },
   // SARGENTO: bajito y ancho como un armario, quepis con cogotera, bigote de manillar pelirrojo
   sx: { tipo: 'fuerte', equip: ['hombreras', 'parche:#c8322a:#1c2a5a', 'correaje', 'cartucheras:#c8b488:#b4a074', 'funda'], ropa: 'drillSarg', pal: 'DRILL2', H: 1.84, medidas: { wt: 380, wm: 340, wb: 270, h: 800, pierna: 620, lx: 100 }, sleeve: '#bc9c6a',
-    hat: id => `<g transform="translate(0,-60)">${quepis(id)}</g>`, faceTop: (id, f) => bigoteManillar(f) },
+    hat: id => quepis(id), faceTop: (id, f) => bigoteManillar(f) },
   // EL SIJ: alto y sereno, turbante, barba negra poblada
   sk: { tipo: 'normal', equip: ['hombreras', 'parche:#c8322a:#1c2a5a', 'tirantes', 'cartucheras', 'cantimplora'], ropa: 'drill', pal: 'DRILL', H: 1.82, medidas: { wt: 240, wm: 240, wb: 220, h: 800, pierna: 640 }, sleeve: '#d6bc8c',
-    hat: id => `<g transform="translate(0,-50)">${turbante(id)}</g>`, faceTop: (id, f) => barbaPoblada(f) },
+    hat: id => turbante(id), faceTop: (id, f) => barbaPoblada(f) },
   // EL GORDITO: bajo y redondo, pañuelo en la cabeza y gafas de motorista en la frente
-  gd: { tipo: 'gordo', equip: ['hombreras', 'parche:#c8322a:#1c2a5a', 'cartucheras', 'cantimplora'], ropa: 'drill', pal: 'DRILL', H: 1.74, medidas: { pierna: 500 }, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-55)">${panueloGafas(id)}</g>` },
+  gd: { tipo: 'gordo', equip: ['hombreras', 'parche:#c8322a:#1c2a5a', 'cartucheras', 'cantimplora'], ropa: 'drill', pal: 'DRILL', H: 1.74, medidas: { pierna: 500 }, sleeve: '#d6bc8c', hat: id => panueloGafas(id) },
   // FONDO: cocinero, radiotelegrafista, dos cavando, centinela
-  co: { tipo: 'pera', equip: [], ropa: 'cocina', pal: 'DRILL', H: 1.76, medidas: { pierna: 600 }, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${gorroCocina(id)}</g>` },
-  rd: { tipo: 'flaco', equip: ['hombreras', 'parche:#c8322a:#1c2a5a'], ropa: 'drill', pal: 'DRILL', H: 1.82, sleeve: '#d6bc8c', hat: id => `<g transform="translate(0,-40)">${cuartelero(id, PAL82.DRILL2)}</g>${auriculares(id)}`, faceTop: (id, f) => gafasRedondas(f) },
-  ca: { tipo: 'fuerte', equip: ['cantimplora'], ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, medidas: { wt: 330, wm: 290, wb: 220, h: 780, pierna: 600 }, hat: id => `<g transform="translate(0,-40)">${slouch(id)}</g>` },
-  cb: { tipo: 'normal', equip: [], ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, hat: id => `<g transform="translate(0,-40)">${cuatroNudos(id)}</g>` },
+  co: { tipo: 'pera', equip: [], ropa: 'cocina', pal: 'DRILL', H: 1.76, medidas: { pierna: 600 }, sleeve: '#d6bc8c', hat: id => gorroCocina(id) },
+  rd: { tipo: 'flaco', equip: ['hombreras', 'parche:#c8322a:#1c2a5a'], ropa: 'drill', pal: 'DRILL', H: 1.82, sleeve: '#d6bc8c', hat: id => cuartelero(id, PAL82.DRILL2) + auricularesV2(id), faceTop: (id, f) => gafasRedondas(f) },
+  ca: { tipo: 'fuerte', equip: ['cantimplora'], ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, medidas: { wt: 330, wm: 290, wb: 220, h: 780, pierna: 600 }, hat: id => slouch(id) },
+  cb: { tipo: 'normal', equip: [], ropa: 'tirantes2', pal: 'TIRAS', H: 1.78, hat: id => cuatroNudos(id) },
   cn: { tipo: 'pera', equip: ['hombreras', 'parche:#c8322a:#1c2a5a', 'tirantes', 'cartucheras'], ropa: 'drill', pal: 'DRILL2', H: 1.8, medidas: { pierna: 600 }, sleeve: '#bc9c6a', hat: id => `<g transform="translate(0,-70)">${brodieArena(id)}</g>` },
   // ENEMIGOS: el comandante (barrigón, gorra tropical con gafas, bufanda, puro) y dos soldados (salacot / gorra)
   ce: { tipo: 'pera', equip: ['hombreras:#6e6640:#d8b040', 'parche:#2e4a2a:#d8b040', 'correaje', 'funda', 'medalla'], ropa: 'tropJefe', pal: 'TROP', H: 1.82, medidas: { wt: 210, wm: 360, wb: 330, h: 820, pierna: 620 }, sleeve: '#a49a66',
-    hat: id => `<g transform="translate(0,-40)">${gorraTrop(id, true)}</g>`, faceTop: (id, f) => puro(f) + cicatriz(f) },
+    hat: id => gorraTrop(id, true), faceTop: (id, f) => puro(f) + cicatriz(f) },
   ea: { tipo: 'flaco', equip: ['hombreras', 'parche:#2e4a2a:#d8b040', 'tirantes:#8a7c50', 'cartucheras:#786e42:#8a8052', 'cantimplora'], ropa: 'trop', pal: 'TROP2', H: 1.86, sleeve: '#b8a878', hat: id => `<g transform="translate(0,-60)">${salacotE(id)}</g>` },
-  eb: { tipo: 'normal', equip: ['hombreras', 'parche:#2e4a2a:#d8b040', 'tirantes:#786e42', 'cartucheras:#786e42:#8a8052', 'cantimplora'], ropa: 'trop', pal: 'TROP', H: 1.78, medidas: { wm: 300, wb: 260, pierna: 600 }, sleeve: '#a49a66', hat: id => `<g transform="translate(0,-40)">${gorraTrop(id, false)}</g>` },
+  eb: { tipo: 'normal', equip: ['hombreras', 'parche:#2e4a2a:#d8b040', 'tirantes:#786e42', 'cartucheras:#786e42:#8a8052', 'cantimplora'], ropa: 'trop', pal: 'TROP', H: 1.78, medidas: { wm: 300, wb: 260, pierna: 600 }, sleeve: '#a49a66', hat: id => gorraTrop(id, false) },
 });

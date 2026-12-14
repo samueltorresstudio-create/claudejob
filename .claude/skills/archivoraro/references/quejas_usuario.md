@@ -224,3 +224,10 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
   - Con los personajes 2D (siempre de frente) una pose de apuntar vista de espaldas no se entiende: se enseña con el objeto en 3D, no con la pose.
   - Un solo personaje por nombre: no llamar «francotirador» a dos personajes distintos.
   - CAUSA TÉCNICA (para no repetirlo): pjT dibuja la cara y `faceTop` con `bigEyes` (por defecto en models80) → `translate(fdx,18)·scale(1.16)` alrededor de (595,900); el círculo de la cabeza NO lleva ese transform. Todo lo que deba casar con el contorno de la cabeza (barbas, cascos pegados, patillas) se dibuja dentro de un `<g>` con el transform inverso (ver `barbaPoblada` v10 en chars85_2d.js).
+
+## 14-12-2026 · vídeo 85: «los gorros, cascos… están todos mal puestos», «la barba sigue mal», «el general al principio se mueve raro»
+- Los gorros eran tapas planas más anchas que la cabeza, posadas encima (base recta a y≈520 con `translate(0,-40…-70)`); algunos tenían adornos que salían por fuera (brillos y rayas fuera de la silueta, que el contorno de pjT convertía en rayas negras flotando sobre la cabeza).
+- REGLA: la copa del gorro es el casquete del círculo de la cabeza (590,775 r375 + 8–16 de holgura) y la base es una curva suave que abraza la frente. Los adornos van recortados dentro con clipPath (helpers `_cap`, `_hx`, `_clip` en chars85_2d.js). La base va como mucho a y≈560–590 en el centro, porque las cejas de k_contento/k_sorpresa llegan a y≈610–640 y no se tapan.
+- Cómo comprobarlo antes de render: `t_heads.js` saca a todo el reparto en fila con caras distintas y mirada a un lado.
+- Barba del sij: patillas que suben hasta el turbante (una sola pieza cabeza+turbante+barba), el hueco centrado, y nada fuera del círculo.
+- Sargento: inclinarse ±14° con golpes secos de 8 rad/s parece un cajón que pivota. Inclinación máxima ±6°, movimientos suaves.

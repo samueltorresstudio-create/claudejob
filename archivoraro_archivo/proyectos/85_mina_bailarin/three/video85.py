@@ -349,11 +349,11 @@ def ours(T):
     sx = dict(who="sx", id="sx", foot=list(SX), look=[14, 0])
     if T < T0[1] - .1:
         sx = walker(dict(sx, face="k_sorpresa"), [-14.6, 6.4], SX, R0 + 2.4, R0 + 4.6, T, 1.84) if T >= R0 + 2.4 else dict(sx, foot=[-14.6, 6.4], face="k_sorpresa")
-        if R0 + 2.4 <= T < R0 + 4.6: sx.update(lean=14, face="k_rabia", pose=P2([200, 100 + 150 * math.sin(T * 12)], [200, 100 - 150 * math.sin(T * 12)]))   # corre con los brazos a tope
+        if R0 + 2.4 <= T < R0 + 4.6: sx.update(lean=6, face="k_rabia", pose=P2([160, 160 + 90 * math.sin(T * 9)], [160, 160 - 90 * math.sin(T * 9)]))   # corre (v2: menos inclinado, el usuario: «se mueve raro»)
     elif T < T0[2]:
-        t = tau1 + .1; jab = max(0, math.sin(t * 8)) ** 2
-        if t < .4: sx.update(face="k_sorpresa", lean=-14 * (1 - t / .4), legIK={"hip": [0, 60], "L": [-80, 0], "R": [60, 0], "kneeOut": .5}, pose=P2([300, -100], [300, -100]))   # frena derrapando
-        else: sx.update(face=faces(t, [(0, "k_rabia"), (2.0, "k_sorpresa"), (3.0, "k_rabia")]), habla=1, lean=8 + 6 * jab, head=[0, 10, 6], pose=P2([-40, 380], [470 + 80 * jab, -200 - 80 * jab]))
+        t = tau1 + .1; jab = .5 + .5 * math.sin(t * 5)   # v2: puño que se agita suave (antes golpes secos de 8 rad/s + balanceo de ±6°)
+        if t < .4: sx.update(face="k_sorpresa", lean=-6 * (1 - ease(t / .4)), legIK={"hip": [0, 60], "L": [-80, 0], "R": [60, 0], "kneeOut": .5}, pose=P2([300, -100], [300, -100]))   # frena derrapando
+        else: sx.update(face=faces(t, [(0, "k_rabia"), (2.0, "k_sorpresa"), (3.0, "k_rabia")]), habla=1, lean=3 + 1.5 * jab, head=[0, 6 + 4 * jab, 4], pose=P2([-40, 380], [430 + 40 * jab, -220 - 50 * jab]))
         if 2.0 <= t < 2.95: sx["noHat"] = True; sx["pose"] = P2([200, -440], [200, -440])
     elif T < T0[3]:
         k = spring(tau2 / .4)
