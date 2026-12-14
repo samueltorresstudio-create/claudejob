@@ -238,7 +238,7 @@ T_ZOUT16 = T_OUT16 + 1.5; T_ALMOHADA = TOT - 1.3
 SCP = [-0.45, 3.25, 2.2]                                   # sitio de la mira: un poco a la izquierda, para que su cabeza no asome por el borde
 AGd = norm([AG[k] - SCP[k] for k in range(3)])
 def lookAt(p, P): return P
-SC_W = (SCP, [SCP[0] + AGd[0] * 10, SCP[1] + AGd[1] * 10, SCP[2] + AGd[2] * 10], 34)   # misma dirección que la mira: el zoom no se desvía    # mira hacia la colina, abierto
+SC_W = (SCP, AG, 34)   # misma dirección que la mira: el zoom no se desvía    # mira hacia la colina, abierto
 SC_N = (SCP, AG, 2.4)                                                  # dentro de la mira
 PLd = norm([PL[k] - [-1.2, 3.4, 1.6][k] for k in range(3)])
 PR_W = ([-1.2, 3.4, 1.6], [0.3, 2.3, -0.6], 40)                               # el sargento con los prismáticos, de espaldas
@@ -278,7 +278,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_BURLA + .6, BAYW[0], BAYW[1], BAYW[2]),
     (T_PRIS - 1.15, [-5.5, 4.3, -0.6], [1.1, 2.2, 0.7], 36),
     (T_PRIS + .05, PR_W[0], PR_W[1], PR_W[2]),                                      # el sargento con los prismáticos
-    (T_VUELO0 - .3, PR_W[0], [PLd[0] * 10 + PR_W[0][0], PLd[1] * 10 + PR_W[0][1] + .035 * 10, PLd[2] * 10 + PR_W[0][2]], 34),
+    (T_VUELO0 - .3, PR_W[0], PR_N[1], 34),
     (T_PZ1, PR_N[0], PR_N[1], PR_N[2]),                                            # zoom de prismáticos
     (T_PZ1 + .3, PR_N[0], PR_N[1], PR_N[2]),
     (T_PZ1 + 1.0, *dz(32)),                                                        # se acerca manteniendo el encuadre
