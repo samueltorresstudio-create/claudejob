@@ -170,16 +170,24 @@ const barbaPoblada = (f) => { const g = _g(f), m = g.m || [595, 1000], my0 = Mat
   const out = `M${L0.toFixed(1)},${y0} A${R},${R} 0 ${y0 < C[1] ? 1 : 0} 0 ${R0.toFixed(1)},${y0}`;
   const inner = ` L${C[0] + 318},${y0 + 6} C${C[0] + 348},700 ${C[0] + 346},790 ${C[0] + 322},860 C${C[0] + 300},910 ${cxm + 315},935 ${cxm + 255},968 C${cxm + 190},1000 ${bx + 230},${by - 24} ${bx + 165},${by - 42} C${bx + 90},${by - 60} ${bx - 90},${by - 60} ${bx - 165},${by - 42} C${bx - 230},${by - 24} ${cxm - 190},1000 ${cxm - 255},968 C${cxm - 315},935 ${C[0] - 300},910 ${C[0] - 322},860 C${C[0] - 346},790 ${C[0] - 348},700 ${C[0] - 318},${y0 + 6} L${L0.toFixed(1)},${y0}`;
   const P = out + inner + 'Z';
-  const H = ` M${mx - 100},${my + 18} C${mx - 100},${my + 88} ${mx + 100},${my + 88} ${mx + 100},${my + 18} C${mx + 64},${my - 4} ${mx - 64},${my - 4} ${mx - 100},${my + 18}Z`;
-  const cid = 'bbC' + Math.round(mx * 10) + '_' + Math.round(my) + '_' + Math.round(fdx * 10);
+  // v14 (el usuario: «la barba sigue mal, la barba y la boca tienen que ir juntas»): la boca de la cara quedaba descolocada respecto al
+  // hueco. Ahora la barba TAPA la boca de la cara y dibuja la suya propia dentro del hueco (piel opaca + boca), todo en el mismo sitio
+  // fijo (bx,by): barba, hueco, boca y bigote se mueven siempre juntos. La boca sigue el gesto (contento/chulo) y se abre al hablar (__TALK).
+  const H = ` M${bx - 100},${by + 18} C${bx - 100},${by + 88} ${bx + 100},${by + 88} ${bx + 100},${by + 18} C${bx + 64},${by - 4} ${bx - 64},${by - 4} ${bx - 100},${by + 18}Z`;
+  const tk = Math.max(0, Math.min(1, window.__TALK || 0)), cy = by + 38;
+  const boca = tk > .05 ? `<ellipse cx="${bx}" cy="${cy}" rx="${(46 - 10 * tk).toFixed(1)}" ry="${(10 + 22 * tk).toFixed(1)}" fill="#4a1c1c" stroke="${TKc}" stroke-width="9"/><ellipse cx="${bx}" cy="${(cy + 6 + 12 * tk).toFixed(1)}" rx="${(22 - 4 * tk).toFixed(1)}" ry="${(3 + 8 * tk).toFixed(1)}" fill="#c8504a"/>`
+    : /contento|risa|sorpresa/.test(f) ? `<path d="M${bx - 62},${cy - 16} C${bx - 40},${cy + 28} ${bx + 40},${cy + 28} ${bx + 62},${cy - 16} Q${bx},${cy - 6} ${bx - 62},${cy - 16}Z" fill="#4a1c1c" stroke="${TKc}" stroke-width="9" stroke-linejoin="round"/>`
+    : `<path d="M${bx - 52},${cy + 4} Q${bx + 6},${cy + 14} ${bx + 58},${cy - 10}" stroke="${TKc}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  const cid = 'bbC' + Math.round(bx * 10) + '_' + Math.round(by) + '_' + Math.round(fdx * 10);
   const pelo = [...Array(28)].map((_, i) => { const u = i / 27, x = 240 + u * 700, a = (u - .5) * 1.1, yy = 880 + 300 * (1 - Math.cos(a * 2.2)) * .22 + (Math.abs(u - .5) < .2 ? 170 : 50), L = 60 + 40 * Math.abs(Math.sin(i * 2.3));
     return `<path d="M${x.toFixed(0)},${yy.toFixed(0)} q${(a * 30).toFixed(0)},${(L * .5).toFixed(0)} ${(a * 50).toFixed(0)},${L.toFixed(0)}" stroke="#4a4240" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>`; }).join('');
   return `<g transform="${INV}"><defs><clipPath id="${cid}"><path d="${P}${H}" clip-rule="evenodd"/></clipPath></defs>
    <path d="${P}${H}" fill="#1e1a18" fill-rule="evenodd"/>
    <g clip-path="url(#${cid})">${pelo}<path d="M300,900 C330,1000 390,1070 460,1105" stroke="#6a605c" stroke-width="12" fill="none" opacity=".4" stroke-linecap="round"/></g>
+   <path d="${H}" fill="#f2e6d2"/>${boca}
    <path d="M${R0.toFixed(1)},${y0}${inner}${H}" fill="none" stroke="${TKc}" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-   <path d="${out}" fill="none" stroke="${TKc}" stroke-width="20" stroke-linecap="round"/></g>
-   <path d="M${mx0 - 125},${my0 - 40} C${mx0 - 60},${my0 - 92} ${mx0 + 60},${my0 - 92} ${mx0 + 125},${my0 - 40} C${mx0 + 80},${my0 - 22} ${mx0 - 80},${my0 - 22} ${mx0 - 125},${my0 - 40}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="8"/>`; };
+   <path d="${out}" fill="none" stroke="${TKc}" stroke-width="20" stroke-linecap="round"/>
+   <path d="M${bx - 130},${by - 2} C${bx - 64},${by - 56} ${bx + 64},${by - 56} ${bx + 130},${by - 2} C${bx + 84},${by + 16} ${bx - 84},${by + 16} ${bx - 130},${by - 2}Z" fill="#1e1a18" stroke="${TKc}" stroke-width="9"/></g>`; };
 const puro = (f) => { const g = _g(f), m = g.m || [595, 1000], x = m[0] + lookSh() + 70, y = Math.min(m[1], 1010) + 6;
   return `<g transform="translate(${x},${y}) rotate(12)"><rect x="0" y="-16" width="170" height="34" rx="14" fill="#6a3e1e" stroke="${TKc}" stroke-width="8"/><rect x="40" y="-16" width="26" height="34" fill="#c8302a"/><circle cx="170" cy="1" r="14" fill="#f08a3a"/>
    <path d="M180,-14 C200,-60 170,-90 200,-130 C230,-170 200,-200 220,-240" stroke="#d8d4cc" stroke-width="12" fill="none" opacity=".6" stroke-linecap="round"/></g>`; };

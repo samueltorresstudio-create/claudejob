@@ -408,8 +408,10 @@ def enemigos_b4(T):
             jab = max(0, math.sin(x * 6)) ** 2
             ce.update(face=faces(x, [(0, "k_chulo"), (3.3, "k_contento")]), habla=1, pose=P2([120, 430], [470 + 60 * jab, -180 - 60 * jab]), lean=4, look=[-14, 0], risa=x > 3.3)
     out.append(ce)
-    ea = dict(who="ea", id="ea", foot=[58.0, .9], dy=1.42, flip=True, face="k_contento", look=[-16, -6])
-    eb = dict(who="eb", id="eb", foot=[54.6, 1.65], flip=True, face="k_chulo", look=[-16, -10])
+    ea = dict(who="ea", id="ea", foot=[58.0, .9], dy=1.80,   # v14: dy 1.42→1.80, tenía los pies metidos en la carrocería
+          flip=True, face="k_contento", look=[-16, -6])
+    eb = dict(who="eb", id="eb", foot=[54.6, 2.5],   # v14: z 1.65→2.5, las ruedas le tapaban las piernas (medio dentro del tanque)
+          flip=True, face="k_chulo", look=[-16, -10])
     if tau < 2.6: ea.update(pose=REPOSO, face="k_chulo", look=[10, -8]); eb.update(pose=JARRAS)
     elif tau < 4.2: ea.update(pose=RISA, risa=1, lean=8 + 6 * abs(math.sin(T * 8)), head=[0, 16, 8]); eb.update(face="k_contento", pose=RISA, risa=1, lean=-7, head=[0, -14, -10])
     elif tau < 4.9: ea.update(face="k_sorpresa", pose=P2([440, -100], [440, -100]), lean=14, head=[0, 10, 0], look=[10, 8]); eb.update(face="k_sorpresa", pose=P2([300, -440], [300, -440]))
@@ -422,7 +424,8 @@ def enemigos_b4(T):
     u = (T % 8) / 8
     out.append(walker(dict(who="eb", id="eb2", face="k_chulo", pose={"L": {"d": [-10, 470], "hand": "fist"}, "R": {"d": [120, 300], "hand": "fist", "prop": "bidonP", "ps": .5, "front": 1}}),
                       [61.0, 8.0] if u < .5 else [57.5, 5.0], [57.5, 5.0] if u < .5 else [61.0, 8.0], 0, 1, (u % .5) / .5, 1.78))
-    out.append(dict(who="ea", id="ea2", foot=[60.5, -2.5], face="k_chulo", pose=PRISB, look=[-14, -2]))
+    # v14: fuera ea2 (detrás del tanque solo se le veía el casco asomando por la torreta, como una cabeza metida dentro)
+    if False: out.append(dict(who="ea", id="ea2", foot=[60.5, -2.5], face="k_chulo", pose=PRISB, look=[-14, -2]))
     return out
 
 # ===== frase 9: pisan una (nada, de puntillas y con los ojos como platos), pisan otra (nada), el otro lo celebra =====
