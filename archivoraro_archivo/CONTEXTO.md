@@ -848,3 +848,4 @@ Datos de esta versión:
   5. Disparo: destello blanco en toda la pantalla, fogonazo de .3 s y temblor más fuerte (.13).
   7. Francotirador en «tranquilo»: pose RELAJA (antes, las manos en las mejillas).
 - Ajustes por el recorte: T_FUSIL = T_LEV + 1.45; T_ZIN1 limitado por T_SCOPE_OUT; T_PZ1 = T_VUELO0 + .85.
+- **85 v14 ENTREGADA (14-12-2026):** render/85_bailarin_v14{_VER,_SUBIR}.mp4 (completo solo local). Comprobador 0 errores (1 aviso falso del final). Barba con boca propia revisada en los planos del baile y del final; tanque: soldado de delante ya no queda tras las ruedas, el de encima pisa la carrocería, fuera el casco que asomaba. Pendiente: opinión del usuario.
