@@ -193,7 +193,7 @@ def P_(name, **ov):
     s = PLAN[name]; return (ov.get('p', s['p']), ov.get('l', s['l']), ov.get('fov', s['fov']))
 
 # ================= tiempos clave =================
-T_ATA0, VUELTA, NV = .05, .22, 5
+T_ATA0, VUELTA, NV = .05, .28, 4   # vueltas más lentas: a 30 fps cada vuelta ya no salta
 T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
 T_ASOMA, T_DISP1, T_PING = 5.0, 5.35, 5.5          # la bala enemiga pega en los sacos junto a la caja (se ve desde la bahía)
