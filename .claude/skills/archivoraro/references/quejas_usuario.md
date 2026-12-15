@@ -257,3 +257,12 @@ El usuario pasó 5 clips de @RicksClips3000 (análisis y catálogo en `archivora
 - [ ] (C) El efecto tiene física creíble (gravedad, rebotes, polvo que se asienta, la luz del efecto ilumina la escena), una reacción física (alguien sale volando, pierde el casco, se cae) y el gran movimiento de cámara SIN CORTE (alejarse para revelar la escala o bajar de golpe a un detalle).
 - [ ] (C) Efectos pequeños en todo el vídeo (polvo, chispas, objetos volando, luces que cambian), siempre DENTRO de la escena.
 - Siguen prohibidos: iconos, círculos-marcador, X, ticks, sellos, «¡PLAF!», estrellitas de mareo (84) y cambiar el dibujo de los personajes (84 v8). Ondas, aros de chispa, ojos que brillan o auras: solo como efecto de la escena o capa de luz, y antes se enseñan en una foto.
+
+## 15-12-2026 (ideas de inventos reales)
+- «No me estás dando inventos, me das curiosidades o trucos.» → Cuando pida INVENTOS: objetos diseñados y fabricados de verdad
+  que parecían absurdos y funcionaron (pilum, balas encadenadas, preservativo en el cañón, torpedo con jinetes). No trucos de
+  soldado ni anécdotas.
+- Guardó: pilum, preservativo en el cañón, balas encadenadas, torpedo con jinetes (maiale). Rechazó por «muy básicas o no es lo que
+  busco»: PIAT, paraván, Liberator, Sten, submarino Hunley, capucha antigás; la lancha explosiva «muy obvia»; la hwacha
+  «ya la vi en otro canal».
+- No le importan la época ni el tipo de protagonista (general, marinero, soldado): el problema era el tipo de idea.

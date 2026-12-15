@@ -885,3 +885,5 @@ Datos de esta versión:
   Archivo: `textos/ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt`. Quiere ideas REALES (preguntó «¿pero eso son reales?»):
   decir siempre qué es real y qué es inventado o leyenda.
 - Estado: sin vídeo elegido todavía.
+- 15-12 (más tarde): aclara que quiere INVENTOS (objetos), no trucos ni curiosidades. Guardó también el torpedo con jinetes
+  (maiale italiano). Detalle y rechazos en el archivo de ideas y en `quejas_usuario.md`.
