@@ -459,7 +459,8 @@ def _blend(A, B, k):
     P = mix(A[0], B[0], k); D = _dirmix(A[1], A[0], B[1], B[0], k)
     return (P, [P[j] + D[j] * 10 for j in range(3)], math.exp(math.log(A[2]) + (math.log(B[2]) - math.log(A[2])) * k))
 CAM_C0 = ([0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50)
-CAM_C1 = ([1.02, 3.05, 1.12], [1.92, 2.3, -0.55], 42)     # carga: se acerca a la cuerda tensa, el fusil y los sacos (casquillos que flotan)
+CAM_W = [2.0, 3.6, 2.5]                                    # punto de paso de la curva (lejos de la cabeza del dormilón, en x 0,8 · z 1,84)
+CAM_C1 = ([1.3, 3.05, 1.05], [1.92, 2.3, -0.55], 42)     # carga: se acerca a la cuerda tensa, el fusil y los sacos (casquillos que flotan)
 CAM_GAT = ([1.6, 2.64, -0.03], TRIG, 32)                  # bajada relámpago al gatillo
 def chase(T, back=1.35, up=.30, side=.22):
     b = bala_p(T); P = [b[j] - dv[j] * back + UPV[j] * up + SIDEV[j] * side for j in range(3)]
@@ -475,7 +476,10 @@ def cam_esp(T):
     if not (T_CARGA0 - .05 <= T < T_LLEGA + .36): return None
     k = ss(T_CARGA0 - .05, T_CARGA0 + .35, T) * (1 - ss(T_LLEGA + .2, T_LLEGA + .36, T))
     S = _st(*CAM_C0)
-    S = _blend(S, _st(*CAM_C1), ease((T - T_CARGA0) / (T_TIRA14 - T_CARGA0)))                       # carga: se acerca despacio
+    e0 = ease(max(0, min(1, (T - T_CARGA0) / (T_TIRA14 - T_CARGA0))))                               # carga: se acerca despacio, por la DERECHA del dormilón (no pasa por encima de él)
+    if e0 > 0:
+        Pb = [(1 - e0) ** 2 * CAM_C0[0][j] + 2 * e0 * (1 - e0) * CAM_W[j] + e0 * e0 * CAM_C1[0][j] for j in range(3)]
+        S = _blend(S, _st(*CAM_C1), e0); S = (Pb, [Pb[j] + (S[1][j] - S[0][j]) for j in range(3)], S[2])
     r = max(0, min(1, (T - T_TIRA14) / (T_DISP14 - .05 - T_TIRA14))); S = _blend(S, _st(*CAM_GAT), r * r * (3 - 2 * r) * .4 + r ** 3 * .6)   # ¡zas! al gatillo
     r2 = max(0, min(1, (T - T_DISP14 + .04) / (T_SLOW1 - .12 - T_DISP14 + .04))); S = _blend(S, CAM_LADO, ease(r2))   # cámara lenta: el fogonazo de perfil, por la izquierda
     if 0 < r2 < 1: S = ([S[0][0], S[0][1] + .3 * math.sin(math.pi * r2), S[0][2]], [S[1][0], S[1][1] + .3 * math.sin(math.pi * r2), S[1][2]], S[2])   # pasa por ENCIMA de los sacos (no los roza)
@@ -487,7 +491,7 @@ def cam_esp(T):
         if T >= T_IMPACTO + .4:   # se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
             S = _blend(S, cap_follow(T), ss(T_IMPACTO + .4, T_IMPACTO + .9, T))
         if T >= T_LLEGA - .6:   # baja a la bahía: la gorra entra por arriba y cae en la cabeza del dormilón
-            kb = ss(T_LLEGA - .6, T_LLEGA, T); P = mix(S[0], BAYW[0], kb); c = cap_p(T)
+            kb = ss(T_LLEGA - .6, T_LLEGA, T); P = mix(S[0], BAYW[0], kb); c = cap_p(T); c = [c[0], c[1] - .2, c[2] + .5]   # el mismo punto al que mira cap_follow (sin salto)
             D = norm(mix(norm([c[j] - P[j] for j in range(3)]), norm([BAYW[1][j] - BAYW[0][j] for j in range(3)]), ss(T_LLEGA - .05, T_LLEGA + .28, T)))   # mientras baja sigue mirando la gorra (no sale de cuadro)
             S = (P, [P[j] + D[j] * 10 for j in range(3)], math.exp(math.log(S[2]) + (math.log(BAYW[2]) - math.log(S[2])) * kb))   # baja mirando al suelo y solo al final levanta la vista (no se ve el borde del mundo)
     p, l, f = S
@@ -622,7 +626,7 @@ def extras(T):
     out = []
     # telefonista con su taza (se agacha al oír la bala); en la burla se ríe
     tlk = [(0, dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4)),
-           (T_PING + .15, dict(who="tl", foot=[4.55, 0.45], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=10, look=[-12, -6], fija=1, bl=.3)),
+           (T_PING + .15, dict(who="tl", foot=[4.55, 0.45], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=10, look=[-12, -6], calma=.45, bl=.3)),
            (T0[3], dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4, bl=.5)),
            (T_BURLA, dict(who="tl", foot=[2.7, 1.25], face="k_contento", pose=RISA, lean=10, head=[0, 18, 8], look=[-12, 8], risa=1, bl=.5))]
     c = act(tlk, T, H['tl'])
@@ -915,7 +919,7 @@ def obj3_esp(T):
             for q in range(3):
                 ang = q * 2.1 + j; off = [math.cos(ang) * .7 * push, math.sin(ang) * .5 * push + sy * .3, 0]
                 p = [c[0] + sx * .6 + off[0], c[1] + off[1], c[2] + (q - 1) * .9]
-                o.append(dict(k="humo3", p=[round(v, 3) for v in p], s=round(sz * (.8 + .25 * q), 3), o=round(.36 * math.exp(-age * 1.2), 3), spin=round(ang, 2)))
+                o.append(dict(k="humo3", p=[round(v, 3) for v in p], s=round(sz * (.8 + .25 * q), 3), o=round(.2 * math.exp(-age * 1.2), 3), spin=round(ang, 2)))
     if T_IMPACTO <= T < T_IMPACTO + .7:   # chispas del impacto, en 3D
         u = T - T_IMPACTO
         for j in range(9):
@@ -979,7 +983,7 @@ def fx_esp(T, cam):
     return [e for e in f if all(delante(cam, e[k], .3) for k in ("p", "p0", "p1") if isinstance(e.get(k), list) and len(e[k]) == 3)]   # nada proyectado desde detrás de la cámara
 def chars_esp(T):
     out = []
-    if T_IMPACTO - .4 <= T < T_LLEGA:   # el tirador detrás de la plancha: apunta… ¡zas!: sin gorra, cae de espaldas
+    if T_CARGA0 <= T < T_LLEGA:   # (entra cuando aún está fuera de cuadro) el tirador detrás de la plancha: apunta… ¡zas!: sin gorra, cae de espaldas
         if T < T_IMPACTO: out.append(en_aim(T, 99))
         else:
             u = min(1, (T - T_IMPACTO) / .45)
@@ -1033,6 +1037,14 @@ def frame(i, scope=False):
     if bl > .03 and abs((i + 1) / FPS - C1) > .05 and abs((i + 1) / FPS - C2) > .05: s["blur"] = round(bl, 3)
     chars = [c for c in [dormilon(T), sargento(T)] if c] + extras(T) + enemigo(T) + casa(T)
     s["chars"] = [life(c, T, k) for k, c in enumerate(chars)] + [life(c, T, 20 + k) if "who" in c else c for k, c in enumerate(chars_esp(T))] + hat_fly(T)
+    if T_CARGA0 < T < T_DISP14 + .5:   # la cámara del efecto pasa por ENCIMA del dormilón: su dibujo, a menos de 0,9 m, se proyectaría gigante (fotograma tapado)
+        dd = norm([l[j] - p[j] for j in range(3)])
+        def _prof(c):
+            fo = c.get("foot")
+            if not fo: return 99
+            fo = fo if len(fo) == 3 else [fo[0], 0.0, fo[1]]
+            return sum((fo[j] - p[j]) * dd[j] for j in range(3))
+        s["chars"] = [c for c in s["chars"] if _prof(c) > .9]
     s["fx"] = fx(T, (p, l, fov)) + fx_esp(T, (p, l, fov))
     o3 = obj3_esp(T)
     if o3: s["obj3"] = o3
