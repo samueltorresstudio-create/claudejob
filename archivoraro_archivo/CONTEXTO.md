@@ -878,3 +878,10 @@ Datos de esta versión:
 - Pedido: «añádelo, pero que no tenga bugs: ni traspasos ni nada que no sea realista y lógico (el fusil traspasando algo no es lógico); súper bien animado, ultra, nada básico, muy exótico, que llame muchísimo la atención. Si al final no me gusta, me quedo con la primera opción (v14)».
 - Plan (frase 14 «Tira él de la cuerda… y la lucecita vuelve a brillar» + frase 15): carga (cuerda que se tensa, polvo, casquillos que tiemblan y flotan) → vibración que corre por la cuerda («twang») + bajada relámpago al gatillo → disparo con onda de aire, gorra del sargento volando, arena de los sacos → la cámara SIGUE A LA BALA hasta el agujerito (sustituye a la bala dentro de la mira) → destello, la plancha tiembla, el francotirador sale despedido y su casco de pincho sube girando → la cámara sigue al casco de vuelta a nuestra trinchera → cae y rebota «clonk» en el casco del dormilón, que sigue durmiendo («¿Y el dormilón? Ni se enteró»).
 - Además: arreglar los 2 fallos del comprobador nuevo (fg aparece de golpe a los 26,0 s; sargento quieto 50,6–52,3 s). La v14 queda guardada como opción de reserva.
+
+## 15-12-2026 · Inventos de guerra REALES (chat nuevo)
+- El usuario pidió ideas de inventos de guerra reales que parecían absurdos y funcionaron, con la fórmula del 80/82. Guardó 3:
+  las lanzas chapuceras (pilum), el fusil con globito (preservativo, ya salió el 08-12) y las bolas encadenadas.
+  Archivo: `textos/ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt`. Quiere ideas REALES (preguntó «¿pero eso son reales?»):
+  decir siempre qué es real y qué es inventado o leyenda.
+- Estado: sin vídeo elegido todavía.
