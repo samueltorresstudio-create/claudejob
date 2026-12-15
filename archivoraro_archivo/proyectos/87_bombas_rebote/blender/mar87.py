@@ -68,16 +68,16 @@ for a, b in zip(V[:-1], V[1:]):
 for f in fs: f.material_index = cab.mi(M['av_vidrio'])
 cab.finish()
 fr = OB('av_marcos')
-for z in [-6.0, -5.2, -4.4, -3.6, -2.9]:
+for z in [-5.9, -4.75, -3.0]:   # pocos marcos (no tapan las caras)
     u = (z + 4.4) / 2.05; sw = max(0, 1 - u * u) ** .5
     pts = [(1.2 * sw * math.cos(a), 1.17 + .93 * sw * math.sin(a), z) for a in [math.pi * i / 10 for i in range(11)]]
-    for p, q in zip(pts[:-1], pts[1:]): fr.cyl(p, q, .045, M['av_marco'], seg=5)
-for a in [math.pi * .5, math.pi * .22, math.pi * .78]:
+    for p, q in zip(pts[:-1], pts[1:]): fr.cyl(p, q, .035, M['av_marco'], seg=6)
+for a in [math.pi * .5]:
     pts = []
     for k in range(13):
         z = -6.35 + k * .32; u = (z + 4.4) / 2.05; sw = max(0, 1 - u * u) ** .5
         pts.append((1.2 * sw * math.cos(a), 1.17 + .93 * sw * math.sin(a), z))
-    for p, q in zip(pts[:-1], pts[1:]): fr.cyl(p, q, .04, M['av_marco'], seg=5)
+    for p, q in zip(pts[:-1], pts[1:]): fr.cyl(p, q, .03, M['av_marco'], seg=6)
 fr.finish()
 # interior de la cabina: suelo, dos asientos, tablero de instrumentos, palanca (se ve a través del cristal)
 inn = OB('av_interior')
@@ -339,8 +339,8 @@ bk.cyl((TX - .2, TY + .78, TZ - .15), (TX - .2, TY + 1.02, TZ - .15), .08, M['bq
 bk.cyl((TX + .15, TY + .78, TZ + .2), (TX + .15, TY + .8, TZ + .2), .13, M['bq_blanco'], seg=12)            # plato
 bk.box((TX + .25, TY + .82, TZ - .2), (.18, .03, .14), M['bq_madera'])                                        # tostada
 bk.box((TX - .1, TY + .8, TZ + .3), (.42, .02, .3), M['bq_blanco'], ry=.4)                                    # periódico
-bk.cyl((TX + 1.0, TY, TZ - .1), (TX + 1.0, TY + .5, TZ - .1), .25, M['bq_madera'], seg=10)                   # silla (asiento)
-bk.box((TX + 1.25, TY + .9, TZ - .1), (.06, .8, .5), M['bq_madera'])
+bk.cyl((TX - 1.0, TY, TZ + .1), (TX - 1.0, TY + .5, TZ + .1), .25, M['bq_madera'], seg=10)                   # silla (asiento), a la izquierda: no tapa al capitán
+bk.box((TX - 1.25, TY + .9, TZ + .1), (.06, .8, .5), M['bq_madera'])
 bk.finish()
 
 # =========================================================== REDES antitorpedo: línea de boyas a 40 m del costado (z = 40), con cables

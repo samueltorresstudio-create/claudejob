@@ -52,7 +52,7 @@ const MAT={
  av_camo:{map:T.camo},av_bajo:{map:T.belly},av_vidrio:{color:0x9ec4d8,transparent:true,opacity:.32,depthWrite:false},av_marco:{color:0x56603a},av_metal:{color:0x6c7278},av_negro:{color:0x1e1e22},
  av_helice:{color:0x232326},av_punta:{color:0xf2c22e},av_spinner:{color:0x2a2c2e},av_escape:{color:0x6a4a3a},av_interior:{color:0x3a4030},av_asiento:{color:0x5a3a26},av_panel:{color:0x2a2c30},av_rueda:{color:0x1a1a1a},
  bomba:{color:0x6a7258},bomba_aro:{color:0x4a4e44},
- bq_casco:{map:T.hull},bq_rojo:{color:0x9a3a2e},bq_negro:{color:0x26282c},bq_cubierta:{map:T.deck},bq_gris:{map:T.grey},bq_gris2:{color:0x8a9098},bq_oscuro:{color:0x40464c},bq_canon:{color:0x5a6066},
+ bq_casco:{map:T.hull},bq_rojo:{color:0x9a3a2e},bq_negro:{color:0x26282c},bq_cubierta:{map:T.deck,side:THREE.DoubleSide},bq_gris:{map:T.grey},bq_gris2:{color:0x8a9098},bq_oscuro:{color:0x40464c},bq_canon:{color:0x5a6066},
  bq_ventana:{map:T.win},bq_bote:{color:0xe8e2d0},bq_lona:{color:0xb8a878},bq_madera:{color:0x8a5a34},bq_mantel:{color:0xf4f0e6},bq_blanco:{color:0xf8f6f0},bq_bandera:{map:flagE},bq_cadena:{color:0x3a3a3c},
  bq_luz:{color:0xfff4c0,emissive:0xffe8a0,emissiveIntensity:.6},
  red_boya:{color:0xe8762a},red_boya2:{color:0x2a2c30},red_cable:{color:0x3a3632},
@@ -179,8 +179,8 @@ function splash(o){const [x,y0,z]=o.p,k=o.k,s=o.s||1,seed=o.seed||1;if(k<=0||k>=
  const hole=new THREE.Path();const HR=FR*Math.max(0,k-.5)*1.3;if(HR>.3){for(let i=0;i<=32;i++){const a=-i/32*6.283,r=HR*(1+.2*Math.sin(a*4+seed));i?hole.lineTo(Math.cos(a)*r,Math.sin(a)*r):hole.moveTo(Math.cos(a)*r,Math.sin(a)*r);}fs.holes.push(hole);}
  const fm=new THREE.Mesh(new THREE.ShapeGeometry(fs).rotateX(-Math.PI/2),mFoamFlat);fm.position.y=.45;G.add(fm);}
 // estela de las hélices: rocío que levantan pegado al agua bajo cada hélice
-function spray(o){const n=o.n||220;for(const hx of o.xs){for(let i=0;i<n;i++){const u=hs(i*3.1+hx),b=(hs(i*7.7+hx)-.5);const back=u*o.len;const y=.15+(1-u)*o.h*hs(i*1.3)*1.0;
-   addP(DROPS,hx+b*(1.2+u*3),y,o.z+back,(.12+.25*hs(i*2.2))*(1-u*.5));}}}
+function spray(o){const n=o.n||520;for(const hx of o.xs){for(let i=0;i<n;i++){const u=hs(i*3.1+hx),b=(hs(i*7.7+hx)-.5);const back=u*o.len;const y=.15+(1-u)*o.h*hs(i*1.3)*1.0;
+   addP(DROPS,hx+b*(1.2+u*3),y,o.z+back,(.05+.1*hs(i*2.2))*(1-u*.5),(.08+.16*hs(i*2.2))*(1-u*.5));}}}
 // HONGO: columna de fuego/humo + sombrero enorme + anillo + onda en el agua.  k: 0..1 (crecimiento), s: escala (altura ≈ 220·s m)
 function hongo(o){const [x,y0,z]=o.p,k=Math.max(0,Math.min(1,o.k)),s=o.s||1;if(k<=0)return;const Hh=220*s*Math.pow(k,.6);
  const fire=['#fff4c0','#ffd060','#ff9a30','#e25a20'],smoke=['#f2dcc0','#d8b090','#a87c64','#6e5048'];
