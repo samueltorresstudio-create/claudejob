@@ -863,6 +863,6 @@ Datos de esta versión:
 - **La v14 del 86 da 2 errores nuevos de verdad**: 26,0 s el de las gafas (fg) aparece de golpe delante del de la radio; 50,6–52,3 s el sargento totalmente quieto apuntando (1,7 s). Pendiente arreglar en la v15 (junto con la voz de ElevenLabs) si el usuario quiere.
 
 ## Sesión nueva (15-12-2026) · VÍDEO 87 (chat aparte; 85 y 86 no se tocan)
-- Carpeta: `proyectos/87_video/` (se renombra cuando haya idea). Estado detallado en su `ESTADO.md`.
+- Carpeta: `proyectos/87_bombas_rebote/` (idea del usuario: bombas de rebote; guion v1 en `textos/guion_87_bombas_rebote.txt`, pendiente de aprobar). Estado detallado en su `ESTADO.md`.
 - Mismas reglas que el chat del 86 (pull --rebase antes de cada push; en conflicto de CONTEXTO/quejas, quedarse con las dos versiones).
 - Siguiente: el usuario da la idea → guion.
