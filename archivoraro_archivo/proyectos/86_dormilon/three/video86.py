@@ -156,7 +156,7 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.",
       "Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.",
       "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.",
-      "¿Y el dormilón? La gorra le dio en la cabeza… y se despertó de golpe: «¿Ya se ha apagado la lucecita?»"]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
+      "¡Zas! En toda la cabeza del dormilón, que se despierta de golpe: «¿Ya se ha apagado la lucecita?»"]   # v17: la gorra le golpea y rebota; se despierta en el mismo instante   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
 GAP = {9: .7, 11: .25, 14: .65}   # v14: duración 61–71 s (YouTube); antes {9: 1.0, 11: .3, 14: .82}
@@ -259,8 +259,11 @@ T_CARGA0 = tw(13, "Tira"); T_TIRA14 = tw(13, "cuerda"); T_DISP14 = round(tw(13, 
 T_SLOW1 = T_DISP14 + .32                       # fin de la cámara lenta del disparo
 T_IMPACTO = tw(13, "vuelve"); T_BRILLA = T_IMPACTO + .15
 T_IN15 = T_DISP14 + 99; T_ZIN15 = T_ZIN15b = T_IN15   # (la mira a pantalla completa ya no existe)
-T_GORRA0 = T_IMPACTO + .04; T_CLONK = tw(14, "cabeza") + .02; T_LLEGA = T_CLONK + .02   # v16: la gorra le da en la cabeza en «cabeza»; la cámara sigue a la gorra y se adelanta justo antes
-T_DESP = tw(14, "despertó"); T_YA = tw(14, "Ya"); T_RIEN = tw(14, "lucecita", fin=True) + .05      # se despierta de golpe · «¿Ya se ha apagado la lucecita?» · se ríen
+T_GORRA0 = T_IMPACTO + .04; T_CLONK = tw(14, "Zas") + .05; T_LLEGA = T_CLONK + .02   # v17: vuelo rápido (~1,9 s): le da en la cabeza en «¡Zas!»; la cámara sigue a la gorra y se adelanta justo antes
+T_DESP = T_CLONK + .03;
+CAP_VUP = 3.2; CAP_GR = 9.8; CAP_Y1 = .1; CAP_Y0 = 2.27   # v17 rebote: hacia arriba · gravedad real · gorra apoyada en el suelo · altura de su cabeza (HEADW[1])
+CAP_DR = (CAP_VUP + math.sqrt(CAP_VUP ** 2 + 2 * CAP_GR * (CAP_Y0 - CAP_Y1))) / CAP_GR; T_CAPSUELO = T_CLONK + CAP_DR   # lo que tarda en caer (≈1,07 s)
+T_YA = tw(14, "Ya"); T_RIEN = tw(14, "lucecita", fin=True) + .05      # se despierta de golpe · «¿Ya se ha apagado la lucecita?» · se ríen
 T_OUT16 = T_IMPACTO + 1.15                     # en la bahía ya celebran (la cámara llega siguiendo a la gorra)
 TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
@@ -376,8 +379,8 @@ SEG_C = [  # C2 → final
     (T_CARGA0 + .3, [0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50),                    # (de aquí a T_LLEGA manda cam_esp: el efecto especial)
     (T_LLEGA - .4, *CAM_ESPERA),                                                   # v16: tras él, la gorra viene desde la colina…
     (T_CLONK, CAM_ESPERA[0], [1.15, 2.4, 0.55], 44),   # …¡clonk! (se acerca un poco)
-    (T_CLONK + .15, CAM_ESPERA[0], [1.15, 2.4, 0.55], 44),
-    (T_DESP - .05, *BAYW),                                                         # de frente: se despierta de golpe
+    (T_CLONK + .25, CAM_ESPERA[0], [1.1, 2.0, 0.65], 46),                          # v17: se despierta de golpe; la gorra rebota y cae al suelo (se ve)
+    (T_CAPSUELO + .35, CAM_ESPERA[0], [1.0, 1.75, 0.8], 44),
     (T_YA, BAYM[0], [BAYM[1][0], BAYM[1][1] + .2, BAYM[1][2]], 35),                                                  # «¿Ya se ha apagado la lucecita?»
     (TOT, [-4.0, 3.5, -0.1], [1.0, 2.25, 1.05], 35),                                # se acerca a su cara; todos se ríen
 ]
@@ -435,7 +438,7 @@ HEADW = [0.855, 2.27, 1.56]                                  # cabeza del dormil
 CAP_H = 6.0                                                # cuánto sube por encima de la recta (≈ 12 m de altura máxima: más alto se ve el borde del mundo)
 T_CAPOFF = T_CLONK                                         # la gorra 3D cae hasta la cabeza; desde el «clonk» va pegada al dibujo del dormilón
 T_CAPA = T_GORRA0 + .3                                     # (solo para el sonido: el silbido empieza aquí)
-CAP_G = 5.0                                                # gravedad «de dibujo» (m/s²): parábola real, sin frenazos en el aire
+CAP_G = 20.0                                               # gravedad «de dibujo» (m/s²): parábola real, sin frenazos en el aire
 CAP_RAMPA = .12                                            # el avance horizontal arranca suave: primero SUBE por encima de la plancha (no la atraviesa)
 def _cap_hor(u):
     a = CAP_RAMPA; f = lambda x: x - a * (1 - math.exp(-x / a)); return f(u) / f(1)
@@ -443,6 +446,14 @@ def cap_p(T, h=None):   # sale de su cabeza, sube, cruza el campo en parábola y
     D = T_CLONK - T_GORRA0; t = max(0, min(D, T - T_GORRA0)); g = _cap_hor(t / D)
     vy = (HEADW[1] - G0[1] + .5 * CAP_G * D * D) / D
     return [G0[0] + (HEADW[0] - G0[0]) * g, G0[1] + vy * t - .5 * CAP_G * t * t, G0[2] + (HEADW[2] - G0[2]) * g]
+CAP_SUELO = [0.4, 1.3]                                     # v17: tras el golpe rebota y cae al suelo de la trinchera, delante de él (HGT = 0 ahí)
+def cap_rebote(T):   # (pos 3D, giro): sube girando, cae, botecito en el suelo y se queda quieta
+    u = T - T_CLONK
+    if u < CAP_DR:
+        k = u / CAP_DR; y = HEADW[1] + CAP_VUP * u - .5 * CAP_GR * u * u
+        return [HEADW[0] + (CAP_SUELO[0] - HEADW[0]) * k, y, HEADW[2] + (CAP_SUELO[1] - HEADW[2]) * k], 12 - 560 * k
+    w = u - CAP_DR; b = .12 * abs(math.sin(w * 11)) * math.exp(-w * 6)
+    return [CAP_SUELO[0], CAP_Y1 + b, CAP_SUELO[1]], -8 + 14 * math.exp(-w * 5) * math.sin(w * 16)
 def cap_rot(T):   # vueltas: rápidas al salir, frena y llega con 12° (la misma inclinación con la que se queda en la cabeza)
     x = max(0, min(1, (T - T_GORRA0) / (T_CLONK - T_GORRA0))); return 12 + 1500 * (1 - x) ** 1.6
 def _dirmix(l0, p0, l1, p1, k):
@@ -483,8 +494,8 @@ def cam_esp(T):
     if T >= T_IMPACTO - .02:   # impacto: retrocede de golpe y se ve la plancha; luego sigue a la gorra de lado
         e = 1 - math.exp(-max(0, T - T_IMPACTO) * 9)
         S = _blend(S, (PR16, [AG[0], AG[1] + .6, AG[2]], 44), e)
-        if T >= T_IMPACTO + .4:   # se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
-            S = _blend(S, cap_follow(T), ss(T_IMPACTO + .4, T_IMPACTO + .9, T))
+        if T >= T_IMPACTO + .12:   # v17 (vuelo rápido): sigue a la gorra en cuanto sale · se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
+            S = _blend(S, cap_follow(T), ss(T_IMPACTO + .12, T_IMPACTO + .6, T))
         if T >= T_LLEGA - 1.1:   # v16: sigue pegada a la gorra y se va colocando de lado (a la izquierda del dormilón): llega con ella a su cabeza, sin latigazo
             kb = ss(T_LLEGA - 1.1, T_LLEGA - .05, T); c = cap_p(T)
             o = mix([-4.6, 3.6, -1.3], [CAM_ESPERA[0][j] - HEADW[j] for j in range(3)], kb)
@@ -981,6 +992,7 @@ def fx_esp(T, cam):
         cola = [c1[j] - dd[j] * .22 for j in range(3)]   # la estela acaba justo detrás de la gorra (sin hueco y sin taparla)
         pts = [q for q in [cap_p(max(T_GORRA0, T - k * .025)) for k in range(10, 0, -1)] + [cola] if delante(cam, q, 1.0)]
         if len(pts) > 2: f.append(dict(t="rastro", pts=pts, w=11, a=round(.55 * ss(T_GORRA0 + .1, T_GORRA0 + .35, T) * (1 - ss(T_CLONK - .2, T_CLONK - .03, T)), 3)))
+    if 0 <= T - T_CAPSUELO < .35: f.append(dict(t="polvo", p=[CAP_SUELO[0], .0, CAP_SUELO[1]], r=round(18 + 50 * (T - T_CAPSUELO), 1), col="215,190,150", a=round(.8 * (1 - (T - T_CAPSUELO) / .35), 3)))   # cae al suelo: polvillo
     if 0 <= T - T_CLONK < .3: f.append(dict(t="polvo", p=[HEADW[0], HEADW[1] + .25, HEADW[2]], r=round(12 + 40 * (T - T_CLONK), 1), col="235,225,200", a=round(1 - (T - T_CLONK) / .3, 3)))
     return [e for e in f if all(delante(cam, e[k], .3) for k in ("p", "p0", "p1") if isinstance(e.get(k), list) and len(e[k]) == 3)]   # nada proyectado desde detrás de la cámara
 def chars_esp(T):
@@ -992,11 +1004,13 @@ def chars_esp(T):
             out.append(dict(who="en", foot=[EN_AIM[0] + .1 * u, EN_AIM[1] - .45 * ease(u)], face="k_sorpresa", pose=UP, legIK=LEG_EN, lean=-10 - 25 * ease(u), head=[0, -20, -10], look=[-10, -14], zBias=.05, noHat=True, sacudes=[(T_IMPACTO, 1.0)]))
     if T_GORRA0 <= T < T_CAPOFF:   # la gorra vuela
         out.append(dict(hatOf="en", foot=[round(v, 3) for v in cap_p(T)], rot=round(cap_rot(T), 1), noCast=True, H=1.92, id="gorraE", zBias=.1))
+    if T >= T_CLONK:   # v17: ¡clonk! no se queda en la cabeza: rebota y cae al suelo
+        cp, cr = cap_rebote(T); out.append(dict(hatOf="en", foot=[round(v, 3) for v in cp], rot=round(cr, 1), noCast=True, H=1.92, id="gorraE", zBias=.1))
     if os.environ.get("CAPDBG") and T > T_CLONK: out.append(dict(hatOf="en", foot=HEADW, rot=12, noCast=True, H=1.92, id="gorraDBG", zBias=.1))
     return out
 CAP_DY = -150                                               # gorra encima del gorro de lana (en unidades del dibujo; calibrado)
-def gorra_cabeza(T):   # la gorra ya pegada al dibujo del dormilón: cae, rebota en su cabeza y se queda torcida
-    if T < T_CAPOFF: return None
+def gorra_cabeza(T):   # v17: ya no se queda en su cabeza (rebota: ver cap_rebote)
+    return None
     u = T - T_CLONK; b = abs(math.sin(u * 14)) * 220 * math.exp(-u * 7); r = 12 + 10 * math.exp(-u * 5) * math.sin(u * 20)
     if T >= T_DESP:   # al despertarse de golpe la gorra salta y vuelve a caer, más torcida
         w = T - T_DESP; b += abs(math.sin(w * 9)) * 420 * math.exp(-w * 4.5); r += -22 * ss(0, .35, w) + 14 * math.exp(-w * 4) * math.sin(w * 18)

@@ -99,6 +99,8 @@ laugh(V.T_FIESTA, .05, 392); laugh(V.T_FIESTA + .25, .045, 494); thud(V.T_FIESTA
 m.add(m.layer(m.sweep(220, 880, .32, .28) * (1 + .4 * np.sin(np.arange(int(.32 * SR)) / SR * 2 * np.pi * 22)) * .6, m.noise(.06, 1500, 6000, .001, .05) * .4), V.T_DESP - .02, .14)   # ¡boing! se despierta de golpe
 m.add(m.noise(.18, 900, 4000, .01, .15), V.T_DESP + .03, .05)                 # aspira de golpe (susto)
 thud(V.T_DESP + .55, .08)                                                      # cae del saltito
+m.whoosh(V.T_CLONK + .05, .03, .5)                                             # v17: la gorra rebota hacia arriba girando
+m.add(m.layer(m.hit(180, 90, .12, .08), m.noise(.12, 400, 2500, .002, .1) * .6), V.T_CAPSUELO, .09)   # cae al suelo (paf)
 laugh(V.T_RIEN, .05, 392); laugh(V.T_RIEN + .2, .045, 494); laugh(V.T_RIEN + .45, .04, 330)
 thud(V.T_RIEN + .15, .04); thud(V.T_RIEN + .5, .04)
 
