@@ -849,3 +849,9 @@ Datos de esta versión:
   7. Francotirador en «tranquilo»: pose RELAJA (antes, las manos en las mejillas).
 - Ajustes por el recorte: T_FUSIL = T_LEV + 1.45; T_ZIN1 limitado por T_SCOPE_OUT; T_PZ1 = T_VUELO0 + .85.
 - **85 v14 ENTREGADA (14-12-2026):** render/85_bailarin_v14{_VER,_SUBIR}.mp4 (completo solo local). Comprobador 0 errores (1 aviso falso del final). Barba con boca propia revisada en los planos del baile y del final; tanque: soldado de delante ya no queda tras las ruedas, el de encima pisa la carrocería, fuera el casco que asomaba. Pendiente: opinión del usuario.
+
+### Vídeo 86 «El dormilón» — v14 ENTREGADO (15-12-2026)
+- 66,28 s (regla 61–71). Comprobador: 0 errores, 4 avisos (subtítulo de color 7,6 s ya existente; zoom a la plancha 41,4–42,7 s «borroso/relleno», es el plano de la aspillera; salida de mirilla 63,1 s).
+- Hecho: sin hueco tras el ping, mirilla oscura más corta, bala con líneas de velocidad + destello y chispas al impactar, fogonazo más largo + flash blanco + temblor fuerte, pose RELAJA del francotirador riendo. NO se hizo el #6 (final en bucle), el usuario no lo quiere.
+- Pendiente/débil: la taza del francotirador no se dibuja; subtítulos algo rápidos; la voz real de ElevenLabs cambiará los tiempos (rehacer words con la voz y volver a montar).
+- Archivos: 86_dormilon/video/86_dormilon{,_SUBIR,_VER}.mp4. Lección: si el render en segundo plano se corta por tiempo, comprobar rf/rs/mt.log por separado (rs.log y mt.log pueden ser de la versión anterior).
