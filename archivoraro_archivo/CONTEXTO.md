@@ -930,3 +930,18 @@ Datos de esta versión:
 - v20 (16-12-2026): queja «entre "este soldado" y "ata su fusil" hay una mini pausa». recortar86.py quita la cola floja de «soldado» (0,24 s) y retrasa el principio lo mismo: desde «ata» el audio es idéntico (comprobado, diferencia 0) y la imagen no cambia; solo se remontó. Comprobador comp27: solo el error A MANO de entradas extravagantes. 63,17 s.
 - Aprendido: un cambio que no mueve tiempos solo pide repintar lo cambiado (caché por fotograma) + montar (~5 min); los fotogramas viven en el scratchpad y en sesión nueva hay que renderizar entero (~30–35 min).
 - **86 (16-12-2026): el usuario rechazó la v20** («sale como descoordinado la voz»; «déjalo, subo el de antes») y va a subir la v19. recortar86.py vuelto a la v19 (audio idéntico, comprobado). Le pasé 86_dormilon_SUBIR_v19.mp4 (sacado del commit 049cc04), las descripciones de textos/publicar_86_dormilon.txt y la portada en el segundo 18,7. El comprobador de la v19 seguía con 1 error A MANO (entradas extravagantes) sin resolver: lo decidió subir él así. Lección: no retrasar el arranque de una frase para tapar una pausa.
+## 15-12-2026 (tarde) · VÍDEO 87 EN PAUSA (el usuario cierra el PC: «cuando te diga que continúes, hazlo»)
+- Ahora se trabaja EN BLENDER DE VERDAD (abierto, add-on MCP en localhost:9876). Scripts en `proyectos/87_bombas_rebote/blender/`
+  (b87_materiales, b87_agua_camara [plano(p,l,fov) en coords three], b87_barco_detalle, b87_botes, b87_logo, b87_estilo_animado,
+  b87_hongo, b87_rebote_sim, b87_clank_sim, b87_bomba_fix, b87_personajes, b87_cupula). Personajes 2D → PNG con `three/sprites87.js`
+  (en Windows: `PW_CHANNEL=msedge`, Playwright instalado en el scratchpad ws87) y metidos como planos en Blender.
+- Estilo pedido: ANIMADO tipo Rick's Clips (no fotorrealista; colores limpios, agua turquesa, explosión de dibujos). Ver
+  `referencias/ref_estilo_ricksclips/ESTILO.md`.
+- Hecho y visto por el usuario: cabina v2 (`bocetos/03_cabina_v2.jpg`): hueco abierto, pilotos sentados, cúpula burbuja sin barrotes,
+  bigote integrado en la cara, manos sin dedos. Respuesta del usuario: «sí, cámbiala si es mejor» → se puede pulir más (encuadre,
+  cielo algo gris, aro de la base en primer plano) pero ya vale.
+- Pendiente al continuar: 1) clank (render t06 f13/f19: agua bien; chispas demasiado realistas → hacerlas de dibujo animado);
+  2) hongo: recolocar el avión en el plano 07 y render final; 3) pasar a los scripts lo aplicado solo en vivo (mundo Light Path + sol 6
+  en b87_estilo_animado; partículas .022/.028, sampling 400, shutter .25 en b87_rebote_sim); 4) bocetos v2 01–09 a resolución
+  completa + hoja; 5) actualizar ESTADO.md.
+- Ojo: el `git push` desde este PC se queda colgado (probablemente esperando credenciales); los commits están en local.
