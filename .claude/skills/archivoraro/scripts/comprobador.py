@@ -37,7 +37,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--audit'); ap.add_argument('--aprobada'); ap.add_argument('--out')
-ap.add_argument('--sin-ligera', action='store_true'); A = ap.parse_args()
+ap.add_argument('--sin-ligera', action='store_true'); ap.add_argument('--pistas'); ap.add_argument('--revision')
+ap.add_argument('--no-duracion', action='store_true', help='solo para bocetos/pruebas sueltas, nunca para el vídeo final'); A = ap.parse_args()
 V = A.video; OUT = A.out or os.path.join(os.path.dirname(os.path.abspath(V)), 'comprobador'); os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920; ERR, AVI = [], []   # (t0, t1, tipo, texto)
 def err(t0, t1, k, s): ERR.append((t0, t1, k, s))
@@ -186,8 +187,105 @@ if not V.endswith(('_VER.mp4', '_SUBIR.mp4')):
     if not os.path.exists(sub_): avi(0, 0, 'ENTREGA', 'falta el _SUBIR.mp4 (regla: entregar _VER, _SUBIR y el completo)')
     elif os.path.getsize(sub_) / 1e6 > 50: avi(0, 0, 'ENTREGA', f'el _SUBIR pesa {os.path.getsize(sub_) / 1e6:.0f} MB (debe rondar 35)')
     elif os.path.getmtime(sub_) < os.path.getmtime(V): avi(0, 0, 'ENTREGA', 'el _SUBIR es más viejo que el vídeo completo: vuelve a sacarlo')
-if DUR > 95: avi(0, 0, 'ENTREGA', f'dura {DUR:.0f} s: más de lo normal para TikTok')
-if DUR < 12: avi(0, 0, 'ENTREGA', f'dura solo {DUR:.0f} s')
+# ================================================================ QUEJAS DEL USUARIO convertidas en pruebas (15-12-2026,
+# el usuario: «cada queja que te di y te dije que corrigieras, añádelas al comprobador para no volver a cometer esos errores»)
+# Calibradas con las versiones viejas del 86 que tenían esos fallos (782d49f, e31715a) y con la v14 que está bien.
+# Q1 DURACIÓN (14-12: «tiene que ser entre 61 y 71 para YouTube siempre»)
+if not A.no_duracion and not (61.0 <= DUR <= 71.0): err(0, 0, 'ENTREGA', f'dura {DUR:.2f} s: SIEMPRE entre 61 y 71 s (regla de YouTube del usuario)')
+# Q2 ESCENA PARADA (86: «al final se queda parado 9 s en la misma escena sin que pase nada», «el personaje está quieto como 5 s»;
+#    84: «muy parado, aburrido»): movimiento medio en ventanas de 1 s (sin la franja del subtítulo)
+mov = np.convolve(np.array(dn, np.float32), np.ones(int(FPS)) / int(FPS), 'same')
+par = [tf(i) for i in range(NF) if mov[i] < .6 and .5 < tf(i) < DUR - .5]
+for t0, t1 in runs(par, 2 / FPS):
+    if t1 - t0 >= 1.0: err(t0, t1, 'PARADO', f'{t1 - t0:.1f} s casi sin movimiento: escena parada (nada quieto más de 1 s)')
+casi = [tf(i) for i in range(NF) if mov[i] < 1.0 and .5 < tf(i) < DUR - .5]
+for t0, t1 in runs(casi, 2 / FPS):
+    if t1 - t0 >= 2.0: avi(t0, t1, 'PARADO', f'{t1 - t0:.1f} s con muy poco movimiento: ¿hay alguien quieto? ¿pasa algo nuevo cada 2–3 s?')
+# Q3 PANTALLA OSCURA (86: mirilla negra a pantalla completa demasiado rato y «la última escena no la entiendo»)
+dk = (Y[:, mask] < 30).mean(1)
+dkr = [tf(i) for i in range(NF) if dk[i] > .5 and lum[i] >= 8]
+for t0, t1 in runs(dkr, 2 / FPS):
+    if t1 - t0 >= 2.0: err(t0, t1, 'OSCURO', f'{t1 - t0:.1f} s con media pantalla en negro (mirilla/prismáticos/sombra): máximo 2 s, que se vea la escena')
+    elif t1 - t0 >= 1.2: avi(t0, t1, 'OSCURO', f'{t1 - t0:.1f} s con media pantalla en negro: que sea solo lo justo')
+# Q4 VOZ Y SUBTÍTULOS (86: hueco sin voz tras el ping, «la última escena que no hay voz ni nada no la entiendo»)
+# un hueco sin subtítulo de más de 1,8 s, o un final de más de 2 s sin voz, es ERROR (el aviso de 1,5 s de arriba sigue)
+for t0, t1 in runs(nosub, .2):
+    if t1 - t0 >= 1.8: err(t0, t1, 'VOZ', f'{t1 - t0:.1f} s sin voz ni subtítulo en mitad del vídeo: nada de huecos')
+hay = [i for i in range(NF) if white[i] > .01 and dark[i] > .01]
+if hay and DUR - tf(hay[-1]) > 2.0: err(tf(hay[-1]), DUR, 'VOZ', f'los últimos {DUR - tf(hay[-1]):.1f} s no tienen voz: el final se cuenta, no se queda colgado')
+# Q5 ESCENARIO POBRE (86: «ese escenario tiene poquísimos detalles, no tiene ni techo»; 86 bocetos: «los campos los veo muy vacíos»)
+pob = [tf(i) for i in range(NF) if lum[i] > 40 and gy[i] < .45 * gmed and tf(i) < DUR - 1.3]
+for t0, t1 in runs(pob, 2 / FPS):
+    if t1 - t0 >= 1.5: avi(t0, t1, 'DETALLE', f'{t1 - t0:.1f} s de imagen con muy poco detalle: ¿escenario vacío, pared lisa, sin techo?')
+# Q6 SONIDO «TUCTUCTUC» (85 v12: pulsos regulares molestos en motores/cadenas)
+if au:
+    ar = subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-vn', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout
+    sa = np.frombuffer(ar, np.int16).astype(np.float32); hop = 80                  # envolvente a 100 Hz
+    env = np.sqrt(np.convolve(sa ** 2, np.ones(hop) / hop, 'same')[::hop] + 1); env = np.log(env)
+    tuc = []
+    for k0 in range(0, len(env) - 200, 50):
+        w = env[k0:k0 + 200] - np.convolve(env[k0:k0 + 200], np.ones(25) / 25, 'same')
+        w = w[12:-12]
+        if w.std() < .15: continue
+        ac = np.correlate(w, w, 'full')[len(w) - 1:]; ac /= ac[0]
+        lag = 8 + int(np.argmax(ac[8:34])); pk = ac[lag]
+        if pk > .55 and 2 * lag < len(ac) and ac[2 * lag] > .35: tuc.append(k0 / 100)
+    for t0, t1 in runs(tuc, .6):
+        avi(t0, t1 + 2, 'SONIDO', 'sonido con pulsos regulares («tuctuctuc»): motores y cadenas = retumbo continuo, sin golpecitos')
+# Q7 PISTAS DE LA ESCENA (--pistas, las escribe cada proyecto: 86 → pistas86.py). Lo que el vídeo no deja ver:
+#    86: «el general aparece de repente atravesando una pared», «unos personajes, cuando el sargento le da la patada, están como
+#    bugeados pasando la trinchera», 85: «algunos personajes traspasan el tanque».
+if A.pistas:
+    PI = json.load(open(A.pistas)); cortes = PI.get('cortes', []); Z = PI.get('zonas')
+    def en_corte(t): return any(abs(t - c) < 1.5 / FPS for c in cortes)
+    def borde(b): return b[0] < 25 or b[1] < 25 or b[2] > W - 25 or b[3] > H - 25
+    def seg_d(x, z, a, b):
+        dx, dz = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dz * dz or 1; u = max(0, min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / L2))
+        return math.hypot(x - a[0] - u * dx, z - a[1] - u * dz)
+    def dentro_zona(p):
+        x, z = p
+        if any(c[0] <= x <= c[1] and c[2] <= z <= c[3] for c in Z.get('cajas', [])): return True
+        for pts, hw in Z.get('caminos', []):
+            if any(seg_d(x, z, a, b) <= hw for a, b in zip(pts, pts[1:])): return True
+        return False
+    GP = {'pop': [], 'salto': [], 'pared': [], 'quieto': []}; prev = {}; quieto = {}
+    for fr in PI['frames']:
+        t = fr['t']; cur = {c['id']: c for c in fr['ch']}
+        for k, c in cur.items():
+            o = prev.get(k); vis = c.get('vis', True)
+            if vis and not o and t > .05 and not en_corte(t) and c.get('bb') and not borde(c['bb']): GP['pop'].append((t, k, 'aparece'))
+            if o and (vis or o.get('vis', True)) and c.get('pie') and o.get('pie') and not en_corte(t):
+                if math.dist(c['pie'], o['pie']) > PI.get('salto_max', .35): GP['salto'].append((t, k))
+            if Z and vis and c.get('pie') and k in Z.get('quien', [k]) and not dentro_zona(c['pie']): GP['pared'].append((t, k))
+            if vis and c.get('pose') is not None and c.get('bb') and (c['bb'][3] - c['bb'][1]) > .2 * H:
+                q = quieto.get(k)
+                if q and q[1] == c['pose'] and q[2] == c.get('pie'): GP['quieto'].append((t, k, bool(c.get('extra'))))
+            quieto[k] = (t, c.get('pose'), c.get('pie'))
+        for k, o in prev.items():
+            if k not in cur and o.get('vis', True) and not en_corte(t) and o.get('bb') and not borde(o['bb']): GP['pop'].append((t, k, 'desaparece'))
+        prev = cur
+    def repP(key, fn, minlen=0.0):
+        by = {}
+        for x in GP[key]: by.setdefault(x[1:], []).append(x[0])
+        for k, ts in by.items():
+            for t0, t1 in runs(ts, 2 / FPS):
+                if t1 - t0 >= minlen: fn(t0, t1, k)
+    repP('pop', lambda a, b, k: err(a, b, 'APARECE', f'{k[0]} {k[1]} de golpe en mitad del plano (que entre andando por un borde o desde detrás de algo)'))
+    repP('salto', lambda a, b, k: err(a, b, 'SALTO', f'{k[0]} da un salto de sitio de un fotograma a otro (teletransporte)'))
+    repP('pared', lambda a, b, k: err(a, b, 'TRASPASA', f'{k[0]} pisa fuera del sitio por donde se puede andar: atraviesa una pared/trinchera/vehículo'), minlen=1 / FPS)
+    repP('quieto', lambda a, b, k: (avi if k[1] else err)(a, b, 'QUIETO', f'{k[0]}{" (figurante)" if k[1] else ""} completamente quieto {b - a:.1f} s (máximo 1 s)'), minlen=1.0)
+else:
+    avi(0, 0, 'PISTAS', 'sin --pistas: no se ha comprobado si alguien aparece de golpe, se teletransporta o atraviesa paredes')
+# Q8 REVISIÓN A MANO OBLIGATORIA: las quejas que un programa no puede ver. Sin --revision con TODO marcado [x] → ERROR.
+REV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'revision_a_mano.txt')
+items = [l.strip() for l in open(REV, encoding='utf-8') if l.strip().startswith('[ ]')]
+if not A.revision:
+    import shutil; shutil.copy(REV, os.path.join(OUT, 'revision_a_mano.txt'))
+    err(0, 0, 'A MANO', f'falta la revisión a mano de las quejas ({len(items)} puntos): rellena {os.path.join(OUT, "revision_a_mano.txt")} marcando [x] y pásala con --revision')
+else:
+    hechos = open(A.revision, encoding='utf-8').read()
+    falta = [it for it in items if '[x] ' + it[4:] not in hechos and '[X] ' + it[4:] not in hechos]
+    if falta: err(0, 0, 'A MANO', f'{len(falta)} quejas sin revisar a mano, p. ej.: {falta[0][4:90]}')
 
 # ---------------------------------------------------------------- PLANOS / SUPERPUESTOS / BUGS / LÓGICA / CARAS (con audit)
 SHOT_T = []

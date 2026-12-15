@@ -89,6 +89,15 @@ node engine_3d/pjT/audit_pjT.js <carpeta_video> <N> <WS>/comp<N>/audit<N>.json 0
 python3 -I scripts/comprobador.py <video>.mp4 --audit <WS>/comp<N>/audit<N>.json \
         [--aprobada audit_de_la_version_que_el_usuario_ya_vio.json] --out <WS>/comp<N>
 ```
+**Quejas del usuario como pruebas (15-12-2026, «cada queja que te di, añádela al comprobador»)**: duración fuera de 61–71 s = ERROR ·
+escena PARADA (≥ 1 s casi sin movimiento = ERROR; ≥ 2 s con muy poco = aviso) · media pantalla en NEGRO ≥ 2 s (mirilla, prismáticos) = ERROR ·
+hueco sin VOZ/subtítulo ≥ 1,8 s o final de > 2 s sin voz = ERROR · escenario POBRE (poco detalle ≥ 1,5 s) · sonido «tuctuctuc» (pulsos regulares) ·
+con `--pistas pistas.json` (cada proyecto lo escribe; ejemplo: `86_dormilon/three/pistas86.py`): personaje que APARECE/desaparece de golpe sin corte,
+SALTO de sitio, pie fuera de la zona andable (ATRAVIESA pared/trinchera/vehículo), personaje QUIETO > 1 s (figurantes = aviso) ·
+y la **REVISIÓN A MANO obligatoria** (`references/revision_a_mano.txt`, 26 puntos de quejas que no se pueden medir): sin `--revision archivo` con todo
+marcado [x] da ERROR. Formato de pistas: `{"fps", "cortes":[t], "salto_max", "frames":[{"t", "ch":[{"id", "pie":[x,z], "bb":[x0,y0,x1,y1], "vis",
+"pose":firma, "extra"}]}], "zonas":{"quien":[ids], "caminos":[[[[x,z]...], semiancho]], "cajas":[[x0,x1,z0,z1]]}}`. `--no-duracion` solo para bocetos.
+
 Sin `--audit` (otros motores) hace igualmente las pruebas de imagen, luces y sonido. Mira:
 imagen (fotogramas sueltos, cámara dentro de algo, negro, congelado) · luces (oscuro, quemado, parpadeos, personaje sin la luz del sitio) ·
 planos (cámara que atraviesa personajes, cabezas/cascos cortados, planos vacíos, cámara quieta > 3 s) · superpuestos (personajes uno dentro de otro,

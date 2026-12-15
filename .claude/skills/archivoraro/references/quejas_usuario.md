@@ -240,3 +240,9 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
 ## 85 v14 (14-12-2026) — «la barba sigue mal, la barba y la boca tienen que ir juntas · algunos personajes traspasan el tanque»
 - Barba con hueco para la boca: NUNCA dejar que se vea la boca de la cara a través del hueco (cada gesto la pone en otro sitio y queda descolocada). La barba tapa la boca de la cara y dibuja SU PROPIA boca dentro del hueco (piel opaca + boca según gesto, que se abre al hablar). Barba, hueco, boca y bigote en el mismo sitio fijo.
 - Personajes junto a un tanque/vehículo: revisar a resolución completa que las ruedas/cadenas no les tapen las piernas (= están medio dentro) y que los que están encima no tengan los pies hundidos en la carrocería. Un personaje detrás del tanque del que solo asoma el casco parece una cabeza metida dentro: quitarlo o moverlo.
+
+## 15-12-2026 · «Cada queja que te di y te dije que corrigieras, añádelas al comprobador para no volver a cometer esos errores»
+- Hecho: el comprobador mide duración 61–71, escenas paradas, pantalla negra larga, huecos y final sin voz, escenario pobre, «tuctuctuc»,
+  y con `--pistas` apariciones de golpe, saltos, atravesar paredes y personajes quietos. Lo que no se puede medir va en
+  `revision_a_mano.txt` (26 puntos): sin marcarlo todo con --revision, el comprobador da ERROR. Cada queja NUEVA se añade también allí
+  (o como prueba automática si se puede medir) en el momento en que el usuario la dice.

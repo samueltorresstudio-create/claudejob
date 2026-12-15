@@ -855,3 +855,9 @@ Datos de esta versión:
 - Hecho: sin hueco tras el ping, mirilla oscura más corta, bala con líneas de velocidad + destello y chispas al impactar, fogonazo más largo + flash blanco + temblor fuerte, pose RELAJA del francotirador riendo. NO se hizo el #6 (final en bucle), el usuario no lo quiere.
 - Pendiente/débil: la taza del francotirador no se dibuja; subtítulos algo rápidos; la voz real de ElevenLabs cambiará los tiempos (rehacer words con la voz y volver a montar).
 - Archivos: 86_dormilon/video/86_dormilon{,_SUBIR,_VER}.mp4. Lección: si el render en segundo plano se corta por tiempo, comprobar rf/rs/mt.log por separado (rs.log y mt.log pueden ser de la versión anterior).
+
+### 15-12-2026 · COMPROBADOR ampliado con las quejas del usuario (pedido: «cada queja… añádelas al comprobador»)
+- Nuevas pruebas en `scripts/comprobador.py` (ver SKILL.md 4b): duración 61–71 = ERROR, escena PARADA, media pantalla NEGRA ≥ 2 s, huecos/final SIN VOZ, escenario POBRE, sonido «tuctuctuc»; con `--pistas` (86: `three/pistas86.py`): APARECE de golpe, SALTO, ATRAVIESA paredes (zona andable), QUIETO > 1 s.
+- Revisión a mano obligatoria: `references/revision_a_mano.txt` (26 puntos); sin `--revision` todo marcado → ERROR. Cada queja nueva se añade ahí o como prueba.
+- Calibrado con 86 viejos (782d49f, e31715a: saltan sus fallos: parado 5,5 s, negro 7,7 s, final sin voz 5,8 s, duración) y con la v14.
+- **La v14 del 86 da 2 errores nuevos de verdad**: 26,0 s el de las gafas (fg) aparece de golpe delante del de la radio; 50,6–52,3 s el sargento totalmente quieto apuntando (1,7 s). Pendiente arreglar en la v15 (junto con la voz de ElevenLabs) si el usuario quiere.
