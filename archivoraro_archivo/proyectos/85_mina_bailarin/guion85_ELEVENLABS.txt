@@ -7,7 +7,7 @@ Gancho en plena acción absurda → sargento enfadado con frase-chiste → «Per
 
 PARA ELEVENLABS:
 Este soldado salta con los dos pies encima de una mina antitanque.
-[angry] Su sargento le agarra del cuello: «¿Tú sabes lo que tienes debajo de las botas?»
+[angry] Su sargento le pega un grito: «¿Tú sabes lo que tienes debajo de las botas?»
 Pero él ni le mira. Solo dice: «Yo no peso lo suficiente»… y salta a la siguiente.
 Desde ese día, la compañía entera le llama «el bailarín».
 «¡Eh, bailarín! ¿Hoy toca bachata o flamenco?»
@@ -21,5 +21,5 @@ Es como la báscula del baño: con una pluma, la aguja ni se mueve.
 Necesita algo que pese de verdad… como un tanque.
 La cadena pisa la primera mina… y ¡BUM!
 El comandante sale por la escotilla tosiendo, con la gorra echando humo.
-[deadpan] Y el sargento que le agarraba del cuello… se sube a la mina de al lado y salta con él.
+[deadpan] Y el sargento que tanto le gritaba… se sube a la mina de al lado y salta con él.
 Desde entonces, cada tanque que lo intenta… ¡BUM! Y los nuestros ni se levantan de la silla.

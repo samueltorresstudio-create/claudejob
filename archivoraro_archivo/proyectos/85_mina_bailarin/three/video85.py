@@ -135,7 +135,7 @@ def fondo(T):
 # ---------------- GUION v5 (17 frases; 14-12: más corto al principio, frase 16 nueva con varios tanques) ----------------
 TXT = [
  "Este soldado salta con los dos pies encima de una mina antitanque.",
- "Su sargento le agarra del cuello: «¿Tú sabes lo que tienes debajo de las botas?»",
+ "Su sargento le pega un grito: «¿Tú sabes lo que tienes debajo de las botas?»",
  "Pero él ni le mira. Solo dice: «Yo no peso lo suficiente»… y salta a la siguiente.",
  "Desde ese día, la compañía entera le llama «el bailarín».",
  "«¡Eh, bailarín! ¿Hoy toca bachata o flamenco?»",
@@ -149,7 +149,7 @@ TXT = [
  "Necesita algo que pese de verdad… como un tanque.",
  "La cadena pisa la primera mina… y ¡BUM!",
  "El comandante sale por la escotilla tosiendo, con la gorra echando humo.",
- "Y el sargento que le agarraba del cuello… se sube a la mina de al lado y salta con él.",
+ "Y el sargento que tanto le gritaba… se sube a la mina de al lado y salta con él.",
  "Desde entonces, cada tanque que lo intenta… ¡BUM! Y los nuestros ni se levantan de la silla."]   # v5: tanques que revientan uno a uno
 WPS = 3.3
 D = [max(2.0, round(len(x.split()) / WPS + .35, 2)) for x in TXT]
