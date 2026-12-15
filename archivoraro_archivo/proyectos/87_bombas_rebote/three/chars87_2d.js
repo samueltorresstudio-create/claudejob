@@ -108,11 +108,21 @@ function gorroCamarero87(id) { const b = 540, P = _cap(b, 8, 10);
   ${_clip(id + 'GwC', P, `<path d="M200,${b - 40} Q590,${b} 980,${b - 40}" stroke="#e4bc46" stroke-width="12" fill="none"/>`)}</g>`; }
 // ---------- DETALLES DE CARA ----------
 let __acc87 = 0;
-// bigote de escoba pelirrojo del copiloto: ancho, recto por abajo, con mechones (distinto de la morsa del 86, del manillar del 85 y del káiser)
-const bigoteEscoba87 = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 40, x = m[0] + lookSh(), id = 'be' + (__acc87++);
-  const sh = `M${x - 160},${y + 30} C${x - 170},${y - 20} ${x - 110},${y - 60} ${x - 40},${y - 54} C${x - 20},${y - 50} ${x},${y - 40} ${x},${y - 40} C${x},${y - 40} ${x + 20},${y - 50} ${x + 40},${y - 54} C${x + 110},${y - 60} ${x + 170},${y - 20} ${x + 160},${y + 30} C${x + 100},${y + 44} ${x - 100},${y + 44} ${x - 160},${y + 30}Z`;
-  let st = ''; for (let k = 0; k < 18; k++) { const xx = x - 145 + k * 17; st += `<path d="M${xx},${y - 40 + Math.abs(k - 8.5) * 2.4} l${(k - 8.5) * .8},${70 - Math.abs(k - 8.5) * 2}" stroke="${k % 3 ? '#a8542a' : '#e08a50'}" stroke-width="7" stroke-linecap="round"/>`; }
-  return `<defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="#c4642e"/><g clip-path="url(#${id})">${st}</g><path d="${sh}" fill="none" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>`; };
+// bigote de escoba pelirrojo del copiloto — v2 (15-12-2026, el usuario: «el bigote está mal; tiene que ir junto con la cara, todo tiene que ser uno»):
+// ya no es una pegatina con contorno negro gordo encima de la cara. Es PARTE DE LA CARA: recortado al círculo de la cabeza, sin contorno negro
+// exterior (solo un borde más oscuro del mismo pelo, como las cejas), nace de la piel con un degradado suave arriba, lleva la misma luz y sombra
+// de la cara (sombra fría abajo como la piel) y va anclado a la boca de la cara REAL (calcoGeom), sin moverse con la mirada más que la boca.
+// sorpresa: ojos enormes y boca alta → bigote fino que tapa la parte de arriba de la «o»
+const bigoteEscoba87 = (f) => { const g = _g(f), m = g.m || [595, 1000], eyeY = Math.max((g.L || [0, 848])[1], (g.R || [0, 848])[1]), yb = m[1] - 10 + (f === 'k_sorpresa' ? 34 : 0), y = yb - 38, kY = f === 'k_sorpresa' ? .58 : Math.max(.5, Math.min(1, (yb - (eyeY + 40)) / 82)), x = m[0] + lookSh(), id = 'be' + (__acc87++);   // borde de abajo a media boca (la boca asoma debajo); si los ojos están cerca se aplasta en vez de pisarlos
+  const W = 118;
+  const sh = `M${x - W},${y + 26} C${x - W - 6},${y - 10} ${x - 86},${y - 46} ${x - 34},${y - 44} C${x - 16},${y - 42} ${x},${y - 32} ${x},${y - 32} C${x},${y - 32} ${x + 16},${y - 42} ${x + 34},${y - 44} C${x + 86},${y - 46} ${x + W + 6},${y - 10} ${x + W},${y + 26} C${x + 70},${y + 38} ${x - 70},${y + 38} ${x - W},${y + 26}Z`;
+  let st = ''; for (let k = 0; k < 22; k++) { const xx = x - W + 10 + k * (2 * W - 20) / 21, dk = k - 10.5; st += `<path d="M${xx.toFixed(1)},${(y - 36 + Math.abs(dk) * 1.6).toFixed(1)} q${(dk * .5).toFixed(1)},28 ${(dk * .9).toFixed(1)},${(62 - Math.abs(dk) * 1.4).toFixed(1)}" stroke="${k % 3 ? '#a2501f' : '#e2894c'}" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"/>`; }
+  return `<defs><clipPath id="${id}h"><circle cx="590" cy="775" r="372"/></clipPath><clipPath id="${id}"><path d="${sh}"/></clipPath>
+    <linearGradient id="${id}g" x1="0" y1="${y - 46}" x2="0" y2="${y + 38}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d07038" stop-opacity=".55"/><stop offset=".28" stop-color="#c4642e"/><stop offset="1" stop-color="#a24c20"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" y1="${y - 46}" x2="0" y2="${y + 38}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6e8cb4" stop-opacity=".28"/></linearGradient></defs>
+  <g clip-path="url(#${id}h)"><g transform="translate(0,${yb}) scale(1,${kY.toFixed(3)}) translate(0,${-yb})"><path d="${sh}" fill="url(#${id}g)"/><g clip-path="url(#${id})">${st}<rect x="${x - W - 10}" y="${y - 50}" width="${2 * W + 20}" height="96" fill="url(#${id}s)"/></g>
+  <path d="M${x - W},${y + 26} C${x - 70},${y + 38} ${x + 70},${y + 38} ${x + W},${y + 26}" stroke="#7a3814" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M${x - 30},${y - 40} C${x - 14},${y - 38} ${x},${y - 30} ${x},${y - 30} C${x},${y - 30} ${x + 14},${y - 38} ${x + 30},${y - 40}" stroke="#7a3814" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></g></g>`; };
 // bigote fino de lápiz del capitán (dos trazos finos sobre el labio)
 const bigoteLapiz87 = (f) => { const g = _g(f), m = g.m || [595, 1000], y = Math.min(m[1], 1010) - 30, x = m[0] + lookSh();
   return [-1, 1].map(sd => `<path d="M${x + sd * 14},${y - 10} C${x + sd * 50},${y - 22} ${x + sd * 100},${y - 22} ${x + sd * 136},${y - 6}" stroke="#1a1410" stroke-width="16" fill="none" stroke-linecap="round"/>`).join(''); };

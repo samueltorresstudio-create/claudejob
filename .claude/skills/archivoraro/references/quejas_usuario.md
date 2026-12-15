@@ -266,3 +266,13 @@ El usuario pasó 5 clips de @RicksClips3000 (análisis y catálogo en `archivora
   busco»: PIAT, paraván, Liberator, Sten, submarino Hunley, capucha antigás; la lancha explosiva «muy obvia»; la hwacha
   «ya la vi en otro canal».
 - No le importan la época ni el tipo de protagonista (general, marinero, soldado): el problema era el tipo de idea.
+
+## 15-12-2026 (vídeo 87, cabina y manos)
+- «Sigue estando bug y feo de la cúpula esa, los dos pilotos»: personajes que se salen de la cúpula, arcos gruesos del marco cruzando
+  las caras, cristal con brillo que lo empaña todo, y pilotos «saliendo de una chapa» porque el fuselaje estaba cerrado por encima.
+  Cabina bien = hueco abierto con interior visible, pilotos SENTADOS (sprite cortado por el culo, en el asiento), cúpula burbuja sin
+  barrotes delante de las caras, cristal casi invisible (solo borde claro). Ver blender/b87_cupula.py del 87.
+- Volvió a recordar: **manos sin dedos**. La regla ya estaba arriba y se saltó con `hand:'open'` en el copiloto. sprites87.js ahora
+  cambia cualquier 'open' por 'fist' automáticamente.
+- Bigote: tiene que ser parte de la cara (sin contorno negro gordo de pegatina, recortado a la cabeza, con la misma luz) y NUNCA
+  pisar los ojos; se ancla justo encima de la boca de cada cara.

@@ -1,0 +1,10 @@
+[
+ {"name": "pi_cabina", "who": "pi", "face": "k_chulo", "look": [10, 0], "pose": {"L": {"d": [200, -120], "hand": "fist", "prop": "palanca", "ps": 0.5, "front": 1}, "R": {"d": [-10, 470]}}},
+ {"name": "cp_cabina", "who": "cp", "face": "k_sorpresa", "look": [-10, 0], "pose": {"L": {"d": [-250, -420], "hand": "fist", "out": "out"}, "R": {"d": [250, -420], "hand": "fist", "out": "out"}}},
+ {"name": "pi_reparto", "who": "pi", "face": "k_chulo"},
+ {"name": "cp_reparto", "who": "cp", "face": "k_contento"},
+ {"name": "cp_reparto_sorpresa", "who": "cp", "face": "k_sorpresa"},
+ {"name": "ca7_reparto", "who": "ca7", "face": "k_chulo", "pose": {"L": {"d": [-10, 470]}, "R": {"d": [260, -140], "hand": "fist", "prop": "taza", "ps": 0.6, "front": 1}}},
+ {"name": "cw_reparto", "who": "cw", "face": "k_contento", "pose": {"L": {"d": [-10, 470]}, "R": {"d": [300, 60], "hand": "fist", "prop": "taza", "ps": 0.6, "front": 1}}},
+ {"name": "mr_reparto", "who": "mr", "face": "k_rabia"}
+]
