@@ -133,24 +133,24 @@ def fondo(T):
     return out
 
 # ---------------- GUION v5 (17 frases; 14-12: más corto al principio, frase 16 nueva con varios tanques) ----------------
-TXT = [   # v10 (14-12-2026): todo narrado para OmniVoice, sin enfados ni preguntas (guion85_OMNIVOICE.txt)
+TXT = [
  "Este soldado salta con los dos pies encima de una mina antitanque.",
- "Su sargento le agarra del cuello y le recuerda lo que tiene debajo de las botas.",
- "Pero él ni le mira. Verás, él no pesa lo suficiente… y salta a la siguiente.",
- "Desde ese día, la compañía entera le llama el bailarín.",
- "Y cada vez que pasa, los demás le piden bachata o flamenco.",
+ "Su sargento le agarra del cuello: «¿Tú sabes lo que tienes debajo de las botas?»",
+ "Pero él ni le mira. Solo dice: «Yo no peso lo suficiente»… y salta a la siguiente.",
+ "Desde ese día, la compañía entera le llama «el bailarín».",
+ "«¡Eh, bailarín! ¿Hoy toca bachata o flamenco?»",
  "Y cada mañana salta por el campo de minas… delante del enemigo.",
  "Al otro lado, el comandante de los tanques le ve con prismáticos… y se parte de risa.",
- "Está convencido de que esas minas están todas rotas.",
+ "«¿Esas son sus minas? ¡Si están todas rotas!»",
  "Manda a sus soldados por delante. Pisan una. Nada. Pisan otra. Nada.",
  "Así que se sube a su tanque, veinte toneladas, y avanza por el mismo camino.",
  "Verás: una mina antitanque no explota con cualquiera.",
  "Es como la báscula del baño: con una pluma, la aguja ni se mueve.",
  "Necesita algo que pese de verdad… como un tanque.",
- "La cadena pisa la primera mina… y bum.",
+ "La cadena pisa la primera mina… y ¡BUM!",
  "El comandante sale por la escotilla tosiendo, con la gorra echando humo.",
  "Y el sargento que le agarraba del cuello… se sube a la mina de al lado y salta con él.",
- "Desde entonces, cada tanque que lo intenta… bum. Y los nuestros ni se levantan de la silla."]   # v5: tanques que revientan uno a uno
+ "Desde entonces, cada tanque que lo intenta… ¡BUM! Y los nuestros ni se levantan de la silla."]   # v5: tanques que revientan uno a uno
 WPS = 3.3
 D = [max(2.0, round(len(x.split()) / WPS + .35, 2)) for x in TXT]
 D[0] += .3; D[13] += .5; D[15] += .6; D[16] += .8      # gancho, BUM y remate respiran un poco más
