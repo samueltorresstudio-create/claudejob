@@ -946,4 +946,5 @@ Datos de esta versión:
   completa + hoja; 5) actualizar ESTADO.md.
 - Escena de Blender guardada tal cual en `proyectos/87_bombas_rebote/blender/escena87.blend` (las cachés de las sims siguen en el scratchpad y pueden perderse; se re-simulan con los scripts).
 - 15-12 (noche): el usuario pasó 3 vídeos más de Rick's Clips (preso/banco, mina de oro, barco pirata) SOLO para analizar; análisis completo en `referencias/ref_estilo_ricksclips/ANALISIS_3videos_15-12.md` (sección 7 = qué aplicar al 87). Leerlo antes de seguir.
+- ⛔ REGLA (15-12): personajes DENTRO del mundo, nunca pegatinas; que interactúen con escenario y personajes. Detalle y lista de comprobación en quejas_usuario.md (15-12).
 - Ojo: el `git push` desde este PC se queda colgado (probablemente esperando credenciales); los commits están en local.

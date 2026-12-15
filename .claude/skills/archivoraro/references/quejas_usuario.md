@@ -276,3 +276,16 @@ El usuario pasó 5 clips de @RicksClips3000 (análisis y catálogo en `archivora
   cambia cualquier 'open' por 'fist' automáticamente.
 - Bigote: tiene que ser parte de la cara (sin contorno negro gordo de pegatina, recortado a la cabeza, con la misma luz) y NUNCA
   pisar los ojos; se ancla justo encima de la boca de cada cara.
+
+## 15-12-2026 · ⛔ PERSONAJES DENTRO DEL MUNDO, NUNCA PEGATINAS (el usuario)
+«Un error que no se ve mucho que cometías antes de empezar con Blender y que no quiero que siga: los personajes tienen que estar
+dentro del escenario, dentro del mundo, y que no parezcan pegatinas; que interactúen con el escenario y con todo el mundo.»
+Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
+- Luz de la escena sobre el personaje: el material del plano NO puede ir con mucha emisión propia (b87_personajes.py llevaba .55 → aspecto
+  pegatina); que lo ilumine el sol/farol del sitio y se tiña de su color (naranja en interior cálido, azul en tormenta).
+- Sombra propia proyectada en el suelo/asiento/cubierta + sombra de contacto oscura en los pies o donde se apoya.
+- Tapado por lo que tiene delante (barandillas, mesas, cúpula, salpicaduras, humo); nunca siempre encima de todo.
+- Apoyado de verdad: pies en el suelo, culo en el asiento, manos en la barandilla/palanca/taza; escala correcta respecto al atrezo.
+- Interacción: lo que pasa en el mundo le afecta (salpicadura que lo moja, viento que mueve la ropa/bufanda, sacudida del avión que
+  lo mueve, polvo, destello que lo ilumina) y él afecta al mundo (coge y mueve objetos, se refleja en el agua, deja huella/polvo).
+- Mismo acabado que el fondo: mismo desenfoque/motion blur, misma neblina de distancia y mismo etalonaje.
