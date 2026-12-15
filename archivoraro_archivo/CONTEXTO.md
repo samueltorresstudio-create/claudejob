@@ -905,3 +905,9 @@ Datos de esta versión:
 - Punto débil: en «¿Y el dormilón?» todavía se ve la gorra volando, no al dormilón (sale 1,5 s después).
 - Copias anteriores: scratchpad video86_v15.py / audio86_v15.py (se pierden al cerrar la sesión; v15 está en el commit a082011).
 - **85 v15 entregada como VERSIÓN DE TRABAJO sin voz (15-12-2026):** render/85_bailarin_v15{_VER,_SUBIR}.mp4. Fotogramas rotos del baño 1333–1335 fundidos. El comprobador nuevo (revisión a mano de 29 puntos) da 1 ERROR: solo 6 puntos comprobados de verdad (comprobador_v15/revision_hecha.txt); faltan, entre otros, el momento de efecto especial, la entrada extravagante de objetos, el logo del canal y la voz con diálogos distintos. NO es el final: el final se hace con el MP3 de ElevenLabs (Whisper → words/DURS/BOOM → render) y tiene que pasar la revisión completa.
+
+## 86 v17 (15-12-2026): el usuario no quiso la gorra quedándose en la cabeza
+- Pidió: «que el gorro viaje más rápido y que le golpee en la cabeza, pero que no se quede en la cabeza; al instante del golpe se despierta». Y pidió el vídeo completo.
+- Hecho: vuelo de 1,86 s (antes 3,8; CAP_G 20), ¡clonk! en «¡Zas!» (63,86 s), rebota girando y cae al suelo delante de él (CAP_SUELO [0.4, 1.3], ~1,07 s, polvillo y «paf»), se despierta en el mismo instante (T_DESP = T_CLONK + .03). gorra_cabeza ya no dibuja gorra en la cabeza.
+- Guion frase 14: «¡Zas! En toda la cabeza del dormilón, que se despierta de golpe: «¿Ya se ha apagado la lucecita?»». TOT 69,45 s.
+- Comprobador (comp20): 1 error, el punto «Nada aparece ya puesto / efectos pequeños en todo el vídeo», que no está comprobado en todo el vídeo (no se marcó por honestidad). Se le pasó al usuario el _VER como vista previa.
