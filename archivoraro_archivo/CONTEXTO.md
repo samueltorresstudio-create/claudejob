@@ -944,4 +944,5 @@ Datos de esta versión:
   2) hongo: recolocar el avión en el plano 07 y render final; 3) pasar a los scripts lo aplicado solo en vivo (mundo Light Path + sol 6
   en b87_estilo_animado; partículas .022/.028, sampling 400, shutter .25 en b87_rebote_sim); 4) bocetos v2 01–09 a resolución
   completa + hoja; 5) actualizar ESTADO.md.
+- Escena de Blender guardada tal cual en `proyectos/87_bombas_rebote/blender/escena87.blend` (las cachés de las sims siguen en el scratchpad y pueden perderse; se re-simulan con los scripts).
 - Ojo: el `git push` desde este PC se queda colgado (probablemente esperando credenciales); los commits están en local.
