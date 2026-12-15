@@ -76,8 +76,8 @@ for f in FR:
         k = c.get('id', c.get('who')); a = c.get('air', 0) or 0
         if prev.get(k, 0) > .05 and a <= .02 and not (B0 <= tt < B1): hop(tt, .07 if k in ('bl', 'sx') else .04)
         prev[k] = a
-# frase 2: el sargento le agarra del cuello (y la gorra sale volando)
-slap(tw(1, 'agarra', d=T0[1] + .6), .3); m.whoosh(tw(1, 'agarra', d=T0[1] + .6) + .2, .05, .35)
+# frase 2: el sargento le pega un grito (y la gorra sale volando)
+slap(tw(1, 'pega', d=T0[1] + .6), .3); m.whoosh(tw(1, 'pega', d=T0[1] + .6) + .2, .05, .35)
 # frase 5: «¡Eh, bailarín!» — vítores y risas del campamento
 laugh(T0[4] + .2); laugh(T0[4] + .9, .04, 440)
 # frase 7: prismáticos y carcajada del comandante
