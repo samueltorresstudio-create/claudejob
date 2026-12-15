@@ -945,4 +945,5 @@ Datos de esta versión:
   en b87_estilo_animado; partículas .022/.028, sampling 400, shutter .25 en b87_rebote_sim); 4) bocetos v2 01–09 a resolución
   completa + hoja; 5) actualizar ESTADO.md.
 - Escena de Blender guardada tal cual en `proyectos/87_bombas_rebote/blender/escena87.blend` (las cachés de las sims siguen en el scratchpad y pueden perderse; se re-simulan con los scripts).
+- 15-12 (noche): el usuario pasó 3 vídeos más de Rick's Clips (preso/banco, mina de oro, barco pirata) SOLO para analizar; análisis completo en `referencias/ref_estilo_ricksclips/ANALISIS_3videos_15-12.md` (sección 7 = qué aplicar al 87). Leerlo antes de seguir.
 - Ojo: el `git push` desde este PC se queda colgado (probablemente esperando credenciales); los commits están en local.
