@@ -156,7 +156,7 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.",
       "Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.",
       "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.",
-      "¿Y el dormilón? Ni se enteró."]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
+      "¿Y el dormilón? La gorra le dio en la cabeza… y se despertó de golpe: «¿Ya se ha apagado la lucecita?»"]   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
 GAP = {9: .7, 11: .25, 14: .65}   # v14: duración 61–71 s (YouTube); antes {9: 1.0, 11: .3, 14: .82}
@@ -259,12 +259,13 @@ T_CARGA0 = tw(13, "Tira"); T_TIRA14 = tw(13, "cuerda"); T_DISP14 = round(tw(13, 
 T_SLOW1 = T_DISP14 + .32                       # fin de la cámara lenta del disparo
 T_IMPACTO = tw(13, "vuelve"); T_BRILLA = T_IMPACTO + .15
 T_IN15 = T_DISP14 + 99; T_ZIN15 = T_ZIN15b = T_IN15   # (la mira a pantalla completa ya no existe)
-T_GORRA0 = T_IMPACTO + .04; T_CLONK = tw(14, "dormilón") + .02; T_LLEGA = T_CLONK - .33
+T_GORRA0 = T_IMPACTO + .04; T_CLONK = tw(14, "cabeza") + .02; T_LLEGA = T_CLONK + .02   # v16: la gorra le da en la cabeza en «cabeza»; la cámara sigue a la gorra y se adelanta justo antes
+T_DESP = tw(14, "despertó"); T_YA = tw(14, "Ya"); T_RIEN = tw(14, "lucecita", fin=True) + .05      # se despierta de golpe · «¿Ya se ha apagado la lucecita?» · se ríen
 T_OUT16 = T_IMPACTO + 1.15                     # en la bahía ya celebran (la cámara llega siguiendo a la gorra)
 TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
 T_FIESTA = T_OUT16 - .3; T_CALLAN = T_CLONK + .05; T_CHIST = T_CLONK + .3   # celebran… ¡clonk! se quedan de piedra… ¡chsss!
-T_ALMOHADA = T_CLONK + .7; T_ACURRUCA = T_ALMOHADA + .45; T_DEDO_FIN = TOT + 9   # v11: sin dedo final (no se leía)
+T_CHIST = T_ALMOHADA = T_ACURRUCA = TOT + 99; T_DEDO_FIN = TOT + 99   # v16: ya no vuelve a dormirse (se despierta)   # v11: sin dedo final (no se leía)
 
 # ================= cámara =================
 # Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
@@ -285,6 +286,7 @@ C_PL = [PL[0] + .3, PL[1] + .95, PL[2] - .2]   # plancha y el francotirador sent
 def orb(ang, r=7.0, h=2.2, f=34):   # órbita alrededor de la plancha (ang 0 = de frente, desde nuestro lado)
     a = math.radians(ang); return ([C_PL[0] + r * math.sin(a), C_PL[1] + h, C_PL[2] + r * math.cos(a)], C_PL, f)
 BAYM = ([-4.4, 3.55, -0.3], [1.0, 1.95, 1.25], 36)
+CAM_ESPERA = ([-5.4, 4.3, -0.55], [1.15, 2.55, 0.35], 50)     # v16: de lado y abierto (como BAYW): la gorra entra por arriba a la izquierda y le golpea la cabeza
 # ---- v8 · el puesto del francotirador: él sentado DETRÁS de la plancha (de frente no se le ve; de lado, apuntando por el agujerito)
 EN_AIM = [PL[0] - .2, PL[2] - .55]           # detrás de la chapa; de lado, el fusil que sale por el agujero le pasa por la mejilla
 EN_REL = [PL[0] + .3, PL[2] - .8]            # recostado con su café (frase 7)
@@ -372,10 +374,12 @@ SEG_C = [  # C2 → final
     (tw(13, "dormilón") + .2, *CAM_DOS),                                          # v9: retrocede y sube: el dormilón roncando delante,
     (T_AGARRA + .1, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),
     (T_CARGA0 + .3, [0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50),                    # (de aquí a T_LLEGA manda cam_esp: el efecto especial)
-    (T_LLEGA, *BAYW),
-    (T_CALLAN + .3, *BAYW),
-    (T_ACURRUCA, BAYM[0], BAYM[1], 34),                                            # la almohada
-    (TOT, [-2.6, 3.0, 1.3], [0.85, 1.9, 1.84], 30),                                # «ni se enteró»: se acerca a él, abrazado a la almohada
+    (T_LLEGA - .4, *CAM_ESPERA),                                                   # v16: tras él, la gorra viene desde la colina…
+    (T_CLONK, CAM_ESPERA[0], [1.15, 2.4, 0.55], 44),   # …¡clonk! (se acerca un poco)
+    (T_CLONK + .15, CAM_ESPERA[0], [1.15, 2.4, 0.55], 44),
+    (T_DESP - .05, *BAYW),                                                         # de frente: se despierta de golpe
+    (T_YA, BAYM[0], [BAYM[1][0], BAYM[1][1] + .2, BAYM[1][2]], 35),                                                  # «¿Ya se ha apagado la lucecita?»
+    (TOT, [-4.0, 3.5, -0.1], [1.0, 2.25, 1.05], 35),                                # se acerca a su cara; todos se ríen
 ]
 def raw_path(keys, T):
     if T <= keys[0][0]: k = keys[0]; return k[1], k[2], k[3]
@@ -430,24 +434,15 @@ G0 = [EN_AIM[0] + .05, AG[1] + .25, EN_AIM[1] + .05]       # su cabeza (sentado 
 HEADW = [0.855, 2.27, 1.56]                                  # cabeza del dormilón (calibrado en el render: ver CAP_DY)
 CAP_H = 6.0                                                # cuánto sube por encima de la recta (≈ 12 m de altura máxima: más alto se ve el borde del mundo)
 T_CAPOFF = T_CLONK                                         # la gorra 3D cae hasta la cabeza; desde el «clonk» va pegada al dibujo del dormilón
-T_CAPA = T_GORRA0 + .45                                    # fase A: sale disparada HACIA ARRIBA por encima de la plancha y se queda un instante arriba
-CAP_UP = 1.7                                               # sube 1,7 m (la plancha acaba 0,6 m por encima de su cabeza: la libra de sobra)
-GA = [G0[0], G0[1] + CAP_UP, G0[2]]
-def _cap_tabla(n=400):   # fase B: arranca, cruza el campo rapidísima y frena un poco al caer (se ve llegar)
-    xs = [i / n for i in range(n + 1)]; sp = [.3 + 1.4 * ss(0, .25, x) * (1 - ss(.7, .9, x)) + .2 * ss(.85, 1, x) for x in xs]
-    acc = [0.0]
-    for i in range(n): acc.append(acc[-1] + (sp[i] + sp[i + 1]) / 2)
-    return [a / acc[-1] for a in acc]
-_CAPT = _cap_tabla()
-def cap_h(T):
-    x = max(0, min(1, (T - T_CAPA) / (T_CLONK - T_CAPA))); i = min(len(_CAPT) - 2, int(x * (len(_CAPT) - 1))); r = x * (len(_CAPT) - 1) - i
-    return _CAPT[i] + (_CAPT[i + 1] - _CAPT[i]) * r
-def cap_p(T, h=None):
-    if h is None and T < T_CAPA:   # fase A: recta hacia arriba, frenando (no avanza hasta estar por encima de la plancha)
-        u = max(0, (T - T_GORRA0) / (T_CAPA - T_GORRA0)); e = 1 - (1 - u) ** 2.5
-        return [G0[0], G0[1] + CAP_UP * e, G0[2]]
-    h = cap_h(T) if h is None else h
-    return [GA[0] + (HEADW[0] - GA[0]) * h, GA[1] + (HEADW[1] - GA[1]) * h + 4 * CAP_H * h * (1 - h), GA[2] + (HEADW[2] - GA[2]) * h]
+T_CAPA = T_GORRA0 + .3                                     # (solo para el sonido: el silbido empieza aquí)
+CAP_G = 5.0                                                # gravedad «de dibujo» (m/s²): parábola real, sin frenazos en el aire
+CAP_RAMPA = .12                                            # el avance horizontal arranca suave: primero SUBE por encima de la plancha (no la atraviesa)
+def _cap_hor(u):
+    a = CAP_RAMPA; f = lambda x: x - a * (1 - math.exp(-x / a)); return f(u) / f(1)
+def cap_p(T, h=None):   # sale de su cabeza, sube, cruza el campo en parábola y cae en la cabeza del dormilón justo en «cabeza»
+    D = T_CLONK - T_GORRA0; t = max(0, min(D, T - T_GORRA0)); g = _cap_hor(t / D)
+    vy = (HEADW[1] - G0[1] + .5 * CAP_G * D * D) / D
+    return [G0[0] + (HEADW[0] - G0[0]) * g, G0[1] + vy * t - .5 * CAP_G * t * t, G0[2] + (HEADW[2] - G0[2]) * g]
 def cap_rot(T):   # vueltas: rápidas al salir, frena y llega con 12° (la misma inclinación con la que se queda en la cabeza)
     x = max(0, min(1, (T - T_GORRA0) / (T_CLONK - T_GORRA0))); return 12 + 1500 * (1 - x) ** 1.6
 def _dirmix(l0, p0, l1, p1, k):
@@ -473,8 +468,8 @@ CAM_LADO = ([MUZ[j] + SIDEV[j] * 1.3 + UPV[j] * .28 - dv[j] * .35 for j in range
 PR16 = [AG[j] - dv[j] * 5.8 + UPV[j] * 1.1 + SIDEV[j] * .5 for j in range(3)]   # tras el impacto: retrocede y se ve la plancha entera
 def cam_esp(T):
     """cámara del efecto especial (de T_CARGA0 a T_LLEGA): (p, l, fov, peso sobre la normal)"""
-    if not (T_CARGA0 - .05 <= T < T_LLEGA + .36): return None
-    k = ss(T_CARGA0 - .05, T_CARGA0 + .35, T) * (1 - ss(T_LLEGA + .2, T_LLEGA + .36, T))
+    if not (T_CARGA0 - .05 <= T < T_LLEGA): return None
+    k = ss(T_CARGA0 - .05, T_CARGA0 + .35, T) * (1 - ss(T_LLEGA - .35, T_LLEGA - .05, T))
     S = _st(*CAM_C0)
     e0 = ease(max(0, min(1, (T - T_CARGA0) / (T_TIRA14 - T_CARGA0))))                               # carga: se acerca despacio, por la DERECHA del dormilón (no pasa por encima de él)
     if e0 > 0:
@@ -490,10 +485,12 @@ def cam_esp(T):
         S = _blend(S, (PR16, [AG[0], AG[1] + .6, AG[2]], 44), e)
         if T >= T_IMPACTO + .4:   # se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
             S = _blend(S, cap_follow(T), ss(T_IMPACTO + .4, T_IMPACTO + .9, T))
-        if T >= T_LLEGA - .6:   # baja a la bahía: la gorra entra por arriba y cae en la cabeza del dormilón
-            kb = ss(T_LLEGA - .6, T_LLEGA, T); P = mix(S[0], BAYW[0], kb); c = cap_p(T); c = [c[0], c[1] - .2, c[2] + .5]   # el mismo punto al que mira cap_follow (sin salto)
-            D = norm(mix(norm([c[j] - P[j] for j in range(3)]), norm([BAYW[1][j] - BAYW[0][j] for j in range(3)]), ss(T_LLEGA - .05, T_LLEGA + .28, T)))   # mientras baja sigue mirando la gorra (no sale de cuadro)
-            S = (P, [P[j] + D[j] * 10 for j in range(3)], math.exp(math.log(S[2]) + (math.log(BAYW[2]) - math.log(S[2])) * kb))   # baja mirando al suelo y solo al final levanta la vista (no se ve el borde del mundo)
+        if T >= T_LLEGA - 1.1:   # v16: sigue pegada a la gorra y se va colocando de lado (a la izquierda del dormilón): llega con ella a su cabeza, sin latigazo
+            kb = ss(T_LLEGA - 1.1, T_LLEGA - .05, T); c = cap_p(T)
+            o = mix([-4.6, 3.6, -1.3], [CAM_ESPERA[0][j] - HEADW[j] for j in range(3)], kb)
+            ol = mix([0, -.2, .5], [CAM_ESPERA[1][j] - HEADW[j] for j in range(3)], kb ** 5)   # sigue mirando hacia abajo (no se ve el borde del mundo) hasta el final
+            ol[1] -= 1.9 * math.sin(math.pi * kb ** 1.3)   # a mitad del viaje mira aún más abajo: el borde del mundo no entra
+            S = ([c[j] + o[j] for j in range(3)], [c[j] + ol[j] for j in range(3)], math.exp(math.log(S[2]) + (math.log(CAM_ESPERA[2]) - math.log(S[2])) * kb))
     p, l, f = S
     tr = .006 * ss(T_CARGA0, T_TIRA14, T) * (T < T_DISP14)                                         # tiembla con la tensión
     p = [p[0] + tr * math.sin(T * 61), p[1] + tr * math.sin(T * 47 + 1), p[2] + tr * math.sin(T * 53 + 2)]
@@ -529,7 +526,9 @@ def k_dm():
          (T_SIENTA2, dict(who="dm", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-8, head=[0, -12, -8], zBias=.5, pose=DCUERDA, bl=.3)),
          (T_SIENTA2 + .35, dict(who="dmT", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-8, head=[0, -12, -8], zBias=.5, pose=DCUERDA, bl=.25)),
          # frase 14: ni se entera; al final se acurruca
-         (T_ACURRUCA, dict(who="dmT", foot=DMBOX, face="k_contento", legIK=SIENTA, lean=-14, head=[0, -18, -12], zBias=.5, pose=ABRAZA, bl=.3)),
+         (T_DESP, dict(who="dm", foot=DMBOX, face="k_sorpresa", legIK=SIENTA, lean=-14, head=[0, -20, -12], look=[-8, -12], zBias=.5, pose=UP, bl=.05)),   # v16: ¡se despierta de golpe!
+         (T_YA - .1, dict(who="dm", foot=DMBOX, face="k_sorpresa", legIK=SIENTA, lean=-4, head=[0, -6, 8], look=[-12, -4], zBias=.5, pose=DEDO, habla=1, bl=.25)),   # «¿Ya se ha apagado la lucecita?» (el dedo de la frase 3)
+         (T_RIEN + .1, dict(who="dm", foot=DMBOX, face="k_sorpresa", legIK=SIENTA, lean=-2, head=[0, -2, 10], look=[-14, 2], zBias=.5, pose=DEDO, bl=.3)),
          (T_DEDO_FIN, dict(who="dmT", foot=DMBOX, face="k_chulo", legIK=SIENTA, lean=-10, head=[0, -14, -10], zBias=.5, pose=ABRAZA_DEDO, bl=.25))]   # sin abrir los ojos: el dedo
     return K
 K_DM = k_dm()
@@ -563,7 +562,9 @@ def dormilon(T):
     if T >= T_GOLPE: sac.append((T_GOLPE, .8))
     if T >= T_DISP14: sac.append((T_DISP14, .3))
     if T >= T_CLONK: sac.append((T_CLONK, .45))
+    if T >= T_DESP: sac.append((T_DESP, 1.0))
     c["sacudes"] = sac
+    if T_DESP <= T < T_DESP + .55: c["air"] = round(.3 * math.sin(math.pi * (T - T_DESP) / .55), 3)   # v16: ¡bote! se despierta de golpe
     g2 = gorra_cabeza(T)
     if g2: c["hat2"] = g2
     return c
@@ -603,9 +604,8 @@ def k_sg():
             (T_DISP14 + .06, dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10], bl=.3)),
             (T_OUT16 - .2, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=6, head=[0, 10, 6], look=[12, 12], legIK=DE_PIE, bl=.4)),
             (T_CLONK + .02, dict(who="sg", foot=[0.4, 0.35], face="k_sorpresa", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=-10, head=[0, -14, -8], look=[14, 6], legIK=DE_PIE, bl=.1)),
-            (T_CHIST, dict(who="sg", foot=[0.4, 0.35], face="k_rabia", pose=CHIST, lean=-6, head=[0, -10, -8], look=[14, -6], legIK=DE_PIE, bl=.15)),   # ¡chsss! a los que celebran
-            (T_ALMOHADA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14], bl=.35)),
-            (T_ACURRUCA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=QUIETO, lean=4, head=[0, 8, 6], look=[12, 10], bl=.3))]   # ya la tiene él
+            (T_DESP + .05, dict(who="sg", foot=[0.4, 0.35], face="k_sorpresa", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=-14, head=[0, -18, -10], look=[14, 4], legIK=DE_PIE, bl=.08)),   # v16: ¡se ha despertado!
+            (T_RIEN, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=8, head=[0, 14, 8], look=[14, 8], legIK=DE_PIE, risa=1, bl=.2))]   # se parte de risa
 K_SG = k_sg()
 def sargento(T):
     if C1 <= T < C2: return None
@@ -634,14 +634,16 @@ def extras(T):
     if T >= T0[6] - .5: c = dict(c, foot=[4.55, 0.45], pose=TAZA, face="k_contento", risa=0)
     if T >= T_OUT16 - .4:   # v10: ¡le han dado! celebran… el sargento les manda callar
         c = act([(T_OUT16 - .4, dict(who="tl", foot=[2.6, -0.35], face="k_contento", pose=UP, lean=10, head=[0, 16, 8], look=[-12, 8], risa=1)),
-                  (T_CALLAN, dict(who="tl", foot=[2.6, -0.35], face="k_sorpresa", pose=CUBRE, lean=-8, head=[0, -12, -6], look=[-12, 4], bl=.15))], T, H['tl'])
+                  (T_CALLAN, dict(who="tl", foot=[2.6, -0.35], face="k_sorpresa", pose=CUBRE, lean=-8, head=[0, -12, -6], look=[-12, 4], bl=.15)),
+                  (T_RIEN, dict(who="tl", foot=[2.6, -0.35], face="k_contento", pose=RISA, lean=10, head=[0, 16, 8], look=[-12, 8], risa=1, bl=.2))], T, H['tl'])
         if T < T_CALLAN: c["air"] = .12 * abs(math.sin((T - T_FIESTA) * 7.5)) ; c["risa"] = int(T < T_CALLAN)
     out.append(c)
     dig = math.sin(T * 3.2)
     if T < T_OUT16 - .4: out.append(dict(who="vd", foot=[3.55, 1.65], face="k_esfuerzo", pose=PALA(dig), lean=8 + 4 * dig, look=[-8, 6], fija=1))
     else:
         c = act([(T_OUT16 - .4, dict(who="vd", foot=[3.4, 1.0], face="k_contento", pose=VUELA, lean=-8, head=[0, -14, -6], look=[-12, 8], risa=1)),
-                 (T_CALLAN + .1, dict(who="vd", foot=[3.4, 1.0], face="k_sorpresa", pose=QUIETO, lean=6, head=[0, 10, 6], look=[-12, 2], bl=.2))], T, H['vd'])
+                 (T_CALLAN + .1, dict(who="vd", foot=[3.4, 1.0], face="k_sorpresa", pose=QUIETO, lean=6, head=[0, 10, 6], look=[-12, 2], bl=.2)),
+                 (T_RIEN + .1, dict(who="vd", foot=[3.4, 1.0], face="k_contento", pose=VUELA, lean=-8, head=[0, -14, -6], look=[-12, 8], risa=1, bl=.2))], T, H['vd'])
         if T < T_CALLAN + .1: c["air"] = .1 * abs(math.sin((T - T_FIESTA) * 6.5 + 1))
         out.append(c)
     # frase 5: el flaco pasa leyendo… se engancha en la cuerda: a la pata coja; el fusil ni se mueve
@@ -995,8 +997,10 @@ def chars_esp(T):
 CAP_DY = -150                                               # gorra encima del gorro de lana (en unidades del dibujo; calibrado)
 def gorra_cabeza(T):   # la gorra ya pegada al dibujo del dormilón: cae, rebota en su cabeza y se queda torcida
     if T < T_CAPOFF: return None
-    u = T - T_CLONK; b = abs(math.sin(u * 14)) * 220 * math.exp(-u * 7)
-    return dict(of="en", dx=8, dy=round(CAP_DY - b, 1), r=round(12 + 10 * math.exp(-u * 5) * math.sin(u * 20), 1))
+    u = T - T_CLONK; b = abs(math.sin(u * 14)) * 220 * math.exp(-u * 7); r = 12 + 10 * math.exp(-u * 5) * math.sin(u * 20)
+    if T >= T_DESP:   # al despertarse de golpe la gorra salta y vuelve a caer, más torcida
+        w = T - T_DESP; b += abs(math.sin(w * 9)) * 420 * math.exp(-w * 4.5); r += -22 * ss(0, .35, w) + 14 * math.exp(-w * 4) * math.sin(w * 18)
+    return dict(of="en", dx=8, dy=round(CAP_DY - b, 1), r=round(r, 1))
 
 def frame(i, scope=False):
     T = i / FPS; p, l, fov = scope_cam(T) if scope else camera(i)

@@ -89,14 +89,18 @@ m.add(m.layer(m.noise(V.T_IMPACTO - V.T_SLOW1, 1500, 7000, .15, .05) * .6, m.swe
 m.add(m.layer(m.tone(1800, .9, .0005, .8, harm=(1, 2.76, 5.4)) * .6, m.noise(.08, 2000, 9000, .0005, .06), m.hit(160, 60, .3, .2) * .6), V.T_IMPACTO, .3)   # ¡CLANG! en la plancha
 m.add(m.tone(2093, .9, .002, .8) * .5, V.T_IMPACTO + .25, .05)                        # la plancha vibra (riiing)
 m.add(m.layer(m.noise(.12, 600, 3000, .002, .1), m.sweep(400, 900, .12, .1) * .4), V.T_GORRA0 + .02, .1)   # ¡fiu! la gorra sale disparada
-m.add(m.layer(m.sweep(1500, 520, V.T_CLONK - V.T_CAPA, .1) * .5, m.noise(V.T_CLONK - V.T_CAPA, 800, 3000, .2, .1) * .3), V.T_CAPA, .07)   # silbido de caída (de dibujos animados)
+WC = V.T_CLONK - 1.7   # v16: el silbido de caída solo en la bajada
+m.add(m.layer(m.sweep(1500, 520, V.T_CLONK - WC, .1) * .5, m.noise(V.T_CLONK - WC, 800, 3000, .2, .1) * .3), WC, .07)   # silbido de caída (de dibujos animados)
 m.ding(V.T_BRILLA + .05, .03, 2093)
 m.add(m.layer(m.hit(420, 180, .14, .1), m.tone(640, .25, .001, .2, harm=(1, 2.3)) * .7, m.noise(.04, 1000, 5000, .0005, .03) * .5), V.T_CLONK, .22)   # ¡CLONK! en la cabeza
 # v10: final: celebran (risas y saltos) → ¡chsss! → almohada → ronca → el dedo
 laugh(V.T_FIESTA, .05, 392); laugh(V.T_FIESTA + .25, .045, 494); thud(V.T_FIESTA + .1, .05); thud(V.T_FIESTA + .45, .05)
-m.add(m.noise(.55, 2500, 7000, .04, .3), V.T_CHIST, .09)                      # ¡chsss!
-m.add(m.noise(.25, 200, 1200, .02, .2), V.T_ALMOHADA + .3, .06)                # la almohada
-snore(V.T_ACURRUCA + .2, .045); snore(V.T_ACURRUCA + 1.3, .04)
+# v16: la gorra le golpea la cabeza → se despierta de golpe (boing + salto) → «¿Ya se ha apagado la lucecita?» → todos se ríen
+m.add(m.layer(m.sweep(220, 880, .32, .28) * (1 + .4 * np.sin(np.arange(int(.32 * SR)) / SR * 2 * np.pi * 22)) * .6, m.noise(.06, 1500, 6000, .001, .05) * .4), V.T_DESP - .02, .14)   # ¡boing! se despierta de golpe
+m.add(m.noise(.18, 900, 4000, .01, .15), V.T_DESP + .03, .05)                 # aspira de golpe (susto)
+thud(V.T_DESP + .55, .08)                                                      # cae del saltito
+laugh(V.T_RIEN, .05, 392); laugh(V.T_RIEN + .2, .045, 494); laugh(V.T_RIEN + .45, .04, 330)
+thud(V.T_RIEN + .15, .04); thud(V.T_RIEN + .5, .04)
 
 # ---------- mezcla ----------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
