@@ -1,0 +1,16 @@
+COMPROBADOR · 85_bailarin_v15.mp4 · 63.67 s · 1080x1920 · 30 fps · 112 MB · ligera: 85_bailarin_v15_VER.mp4
+1 ERRORES · 2 AVISOS
+
+ERRORES (no se entrega así):
+    0.00         s  [A MANO] 23 quejas sin revisar a mano, p. ej.: Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)
+
+AVISOS (míralos uno a uno):
+    0.00         s  [PISTAS] sin --pistas: no se ha comprobado si alguien aparece de golpe, se teletransporta o atraviesa paredes
+   62.80– 63.63 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas
+  · en cada hoja mira el SUELO y el CIELO: formas fantasma, cosas que se transparentan o flotan, agujeros, dibujos sueltos
