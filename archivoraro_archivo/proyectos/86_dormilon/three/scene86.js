@@ -178,9 +178,32 @@ const puffT=tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,4,64,64,
 const MUZ=(()=>{const a=new THREE.Vector3(...INFO86.poste),b=new THREE.Vector3(...INFO86.agujero);return a.clone().add(b.sub(a).normalize().multiplyScalar(1.0));})();const flashL=new THREE.PointLight(0xffd080,0,9,1.2);flashL.position.copy(MUZ);scene.add(flashL);window.MUZ=MUZ;
 const PUFFS=[];[[-5.5,3.65,1.8,.5,12],[7.0,.9,.66,.12,8],...(INFO86.humos||[]).map(([x,y,z,sz])=>[x,y,z,sz,14])].forEach(([x,y,z,sz,n])=>{for(let k=0;k<n;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7}));sp.name='humo_pequeño';scene.add(sp);PUFFS.push({sp,x,y,z,sz,k,n});}});
 function puffs(t){PUFFS.forEach(o=>{const u=((o.k/o.n)+t*.12)%1;const sc=o.sz*(1+u*4);o.sp.position.set(o.x+u*o.sz*3+Math.sin(u*6+o.k)*o.sz*.6,o.y+u*o.sz*9,o.z);o.sp.scale.set(sc,sc,1);o.sp.material.opacity=.7*(1-u)*Math.min(1,u*6);});}
+// v15 · OBJETOS 3D DEL EFECTO ESPECIAL (s.obj3): [{k, p:[x,y,z], d:[dirección] o r:[euler], spin, s:escala, o:opacidad}]
+// Van en el 3D de verdad: los tapa lo que está delante y reciben la luz (nada de dibujos 2D que atraviesan cosas).
+const TM=(c,e)=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},e||{}));
+const O3MK={
+ bala:()=>{const g=new THREE.Group();const cuerpo=new THREE.CylinderGeometry(.016,.016,.055,18),punta=new THREE.SphereGeometry(.016,18,10,0,Math.PI*2,0,Math.PI/2);punta.scale(1,2.2,1);
+   const a=new THREE.Mesh(cuerpo,TM(0xd9a640,{emissive:0x5a3a08,emissiveIntensity:.35})),b=new THREE.Mesh(punta,TM(0xc8743a,{emissive:0x4a2008,emissiveIntensity:.3}));b.position.y=.0275;
+   const ia=new THREE.Mesh(cuerpo,inkThin),ib=new THREE.Mesh(punta,inkThin);ib.position.y=.0275;[a,b].forEach(m=>{m.castShadow=true;});g.add(a,b,ia,ib);return g;},
+ casq:()=>{const g=new THREE.Group();const geo=new THREE.CylinderGeometry(.007,.008,.045,12);const m=new THREE.Mesh(geo,TM(0xe0b450,{emissive:0x3a2604,emissiveIntensity:.25}));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkThin));return g;},
+ piedra:()=>{const g=new THREE.Group();const geo=new THREE.DodecahedronGeometry(.022,0);const m=new THREE.Mesh(geo,TM(0xa49c8e));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkThin));return g;},
+ terron:()=>{const g=new THREE.Group();const geo=new THREE.DodecahedronGeometry(.04,0);geo.scale(1,.7,1.2);const m=new THREE.Mesh(geo,TM(0xc9b07a));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkThin));return g;},
+ humo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xe8e0d0}));return sp;},
+ polvo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xd8c39a}));return sp;},
+ chispa3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc860}));return sp;}};
+const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
+function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
+ for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]);const i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k]();o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
+  const o=pool[i];o.visible=true;o.position.set(...e.p);const sc=e.s??1;
+  if(o.isSprite){o.scale.set(sc,sc,1);o.material.opacity=e.o??.7;o.material.rotation=e.spin||0;continue;}
+  o.scale.setScalar(sc);
+  if(e.d){_d3.set(...e.d).normalize();_q3.setFromUnitVectors(_Y,_d3);_q4.setFromAxisAngle(_Y,e.spin||0);o.quaternion.copy(_q3).multiply(_q4);}
+  else if(e.r)o.rotation.set(...e.r);}}
+// nombre → objeto de nivel más alto con ese nombre (los del GLB están dentro de su grupo: antes «offs» solo miraba scene.children)
+function topNamed(k){const out=[];scene.traverse(o=>{if(o.name&&o.name.startsWith(k)&&!(o.parent&&o.parent.name&&o.parent.name.startsWith(k)))out.push(o);});return out;}
 // SHOT: {p, l, fov, mood, t}
 window.SHOT=s=>{mood(s.mood||'otono');scene.traverse(o=>{if(o.name&&/^(ojo_)/.test(o.name))o.visible=!!(s.show&&s.show.some(h=>o.name.startsWith(h)));});{const zf=Math.min(1.25,Math.tan((s.fov||40)*Math.PI/360)/Math.tan(16*Math.PI/180));inkM.uniforms.k.value=s.ink??.0024*zf;inkThin.uniforms.k.value=.0005*zf;}   // el contorno se escala con el zoom: con teleobjetivo salía gordísimo (plantas de la plancha)
-const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov>=20?.05:.05*Math.pow(20/cam.fov,2);/* teleobjetivo: más precisión de profundidad (motas en la plancha) */cam.updateProjectionMatrix();const t=s.t||0;const MOV=[];if(s.offs)scene.children.forEach(o=>{for(const k in s.offs)if(o.name&&o.name.startsWith(k)){o.position.x+=s.offs[k][0];o.position.y+=s.offs[k][1];o.position.z+=s.offs[k][2];MOV.push([o,s.offs[k]]);}});
+const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov>=20?.05:.05*Math.pow(20/cam.fov,2);/* teleobjetivo: más precisión de profundidad (motas en la plancha) */cam.updateProjectionMatrix();const t=s.t||0;const MOV=[];if(s.offs)for(const k in s.offs)if(k!=='ojo_canon')topNamed(k).forEach(o=>{o.position.x+=s.offs[k][0];o.position.y+=s.offs[k][1];o.position.z+=s.offs[k][2];MOV.push([o,s.offs[k]]);});obj3(s.obj3);
  flashL.intensity=s.flash||0;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}

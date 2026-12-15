@@ -251,13 +251,20 @@ T_OUT12 = T_IN12b; T_IN13 = tw(12, "brilla") - .45; T_APAGA = tw(12, "apaga")
 # frase 14
 T_ZOUT14 = T_APAGA + .15; T_BEH14 = T_ZOUT14 + 1.3; T_CB14 = T_BEH14 + .6
 T_MIRA_DM = T_ZOUT14 + .3; T_AGARRA = tw(13, "Tira") - .05; T_SG_VA0, T_SG_VA1 = T_BEH14 - .1, T_AGARRA - .05
-T_TIRA14 = tw(13, "cuerda") + .1; T_DISP14 = T_TIRA14 + .12
-T_IN15 = T_DISP14 + .45; T_ZIN15 = T_IN15 + .4; T_ZIN15b = T_ZIN15 + .45   # v12: el disparo se ve; la bala, sin tiempo muerto
-T_IMPACTO = T_ZIN15b + .05; T_BRILLA = T_IMPACTO + .3; T_OUT16 = T_BRILLA + .6   # v14: la mira negra a pantalla completa dura menos (antes +.9)
+# v15 · EFECTO ESPECIAL (el usuario: «súper bien animado, ultra, muy exótico, que llame muchísimo la atención, sin bugs»):
+# «Tira» carga (cuerda que se tensa, casquillos y piedras que flotan) → «cuerda…» la vibración corre por la cuerda y la cámara baja de golpe
+# al gatillo → disparo a cámara lenta → la cámara SIGUE A LA BALA hasta el agujerito → «vuelve» impacto: la gorra del tirador sale volando
+# → «a brillar» la lucecita brilla → la cámara sigue a la gorra hasta nuestra trinchera → «¿Y el dormilón?» le cae en la cabeza, ni se entera.
+T_CARGA0 = tw(13, "Tira"); T_TIRA14 = tw(13, "cuerda"); T_DISP14 = round(tw(13, "cuerda", fin=True) - .03, 3)
+T_SLOW1 = T_DISP14 + .32                       # fin de la cámara lenta del disparo
+T_IMPACTO = tw(13, "vuelve"); T_BRILLA = T_IMPACTO + .15
+T_IN15 = T_DISP14 + 99; T_ZIN15 = T_ZIN15b = T_IN15   # (la mira a pantalla completa ya no existe)
+T_GORRA0 = T_IMPACTO + .04; T_CLONK = tw(14, "dormilón") + .02; T_LLEGA = T_CLONK - .33
+T_OUT16 = T_IMPACTO + 1.15                     # en la bahía ya celebran (la cámara llega siguiendo a la gorra)
 TOT = round(fin(14) + 1.0, 2)          # v10: el final ya no se queda 5 s parado (el usuario: «se queda parado como 9 segundos sin que pase nada»)
 T_ZOUT16 = T_OUT16 + 1.5
-T_FIESTA, T_CHIST, T_CALLAN = T_OUT16 + .35, T_OUT16 + .8, T_OUT16 + 1.15   # celebran… ¡chsss!… se callan
-T_ALMOHADA = tw(14, "Ni") - .35; T_ACURRUCA = tw(14, "enteró"); T_DEDO_FIN = TOT + 9   # v11: sin dedo final (no se leía)
+T_FIESTA = T_OUT16 - .3; T_CALLAN = T_CLONK + .05; T_CHIST = T_CLONK + .3   # celebran… ¡clonk! se quedan de piedra… ¡chsss!
+T_ALMOHADA = T_CLONK + .7; T_ACURRUCA = T_ALMOHADA + .45; T_DEDO_FIN = TOT + 9   # v11: sin dedo final (no se leía)
 
 # ================= cámara =================
 # Regla (queja del 13-12): nada de vuelos rápidos. Pocos movimientos, largos, y la mira es un ZOOM sin moverse (gira primero, luego acerca).
@@ -364,10 +371,9 @@ SEG_C = [  # C2 → final
     (T_APAGA + .35, *CAM_S12c),
     (tw(13, "dormilón") + .2, *CAM_DOS),                                          # v9: retrocede y sube: el dormilón roncando delante,
     (T_AGARRA + .1, CAM_DOS[0], [CAM_DOS[1][0], CAM_DOS[1][1] + .05, CAM_DOS[1][2]], 49),
-    (T_TIRA14 - .05, [0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50),                    # v12: sube: el sargento tira… y se ve el fusil disparar
-    (T_IN15, [0.15, 3.78, 3.05], [1.3, 1.92, -0.2], 49),  # el sargento al fondo va él a la cuerda
-    (T_OUT16 - .5, *BAYW),                                                         # (tapado por la mira a pantalla completa) ya en la bahía, abierto: celebran
-    (T_CALLAN + .1, *BAYW),
+    (T_CARGA0 + .3, [0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50),                    # (de aquí a T_LLEGA manda cam_esp: el efecto especial)
+    (T_LLEGA, *BAYW),
+    (T_CALLAN + .3, *BAYW),
     (T_ACURRUCA, BAYM[0], BAYM[1], 34),                                            # la almohada
     (TOT, [-2.6, 3.0, 1.3], [0.85, 1.9, 1.84], 30),                                # «ni se enteró»: se acerca a él, abrazado a la almohada
 ]
@@ -400,12 +406,94 @@ def build_cam():
             out[n0 + idx] = (P, [P[k] + D[k] * 10 for k in range(3)], math.exp(acc[6]))
     return out
 CAMS = build_cam()
-SHAKES = [(T_GOLPE, .05, 9), (T_DISP14, .13, 6), (T_NUDO, .015, 12)]   # v14: el disparo sacude más
+SHAKES = [(T_GOLPE, .05, 9), (T_DISP14 + .02, .05, 5), (T_SLOW1, .06, 7), (T_IMPACTO, .10, 6), (T_CLONK, .03, 9), (T_NUDO, .015, 12)]   # v15: golpes del efecto especial
 def camera(i):
     i = max(0, min(max(CAMS), i)); p, l, fov = CAMS[i]; T = i / FPS; p = list(p)
+    ce = cam_esp(T)
+    if ce: k = ce[3]; p = mix(p, ce[0], k); l = mix(list(l), ce[1], k); fov = math.exp(math.log(fov) + (math.log(ce[2]) - math.log(fov)) * k)
     for t0, a, dec in SHAKES:
         if t0 <= T < t0 + .6: e = math.exp(-(T - t0) * dec); p[1] += a * e * math.sin(T * 70); p[2] += a * e * math.sin(T * 53)
     return p, l, fov
+
+# ================= v15 · EFECTO ESPECIAL: geometría, bala, gorra y cámara =================
+MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]          # boca del cañón
+LB = math.dist(MUZ, AG)
+UPV = [0, 1, 0]; SIDEV = norm([dv[2], 0, -dv[0]])           # «izquierda» de la línea de tiro (x negativas)
+def bala_s(T):   # metros recorridos por la bala: cámara lenta al salir, rapidísima por el campo y frena (bullet time) al llegar al agujero
+    if T < T_DISP14: return 0.0
+    if T < T_SLOW1: u = (T - T_DISP14) / (T_SLOW1 - T_DISP14); return .04 + 1.16 * u ** 1.3
+    u = min(1, (T - T_SLOW1) / (T_IMPACTO - T_SLOW1)); f = .82 * ease(u) + .18 * u
+    return 1.2 + (LB - 1.2) * f
+def bala_p(T): s_ = bala_s(T); return [MUZ[k] + dv[k] * s_ for k in range(3)]
+# la gorra del tirador: sale de detrás de la plancha, sube girando, cruza el campo por encima y cae en la cabeza del dormilón
+G0 = [EN_AIM[0] + .05, AG[1] + .25, EN_AIM[1] + .05]       # su cabeza (sentado detrás de la plancha, el ojo en el agujero)
+HEADW = [0.855, 2.27, 1.56]                                  # cabeza del dormilón (calibrado en el render: ver CAP_DY)
+CAP_H = 6.0                                                # cuánto sube por encima de la recta (≈ 12 m de altura máxima: más alto se ve el borde del mundo)
+T_CAPOFF = T_CLONK                                         # la gorra 3D cae hasta la cabeza; desde el «clonk» va pegada al dibujo del dormilón
+T_CAPA = T_GORRA0 + .45                                    # fase A: sale disparada HACIA ARRIBA por encima de la plancha y se queda un instante arriba
+CAP_UP = 1.7                                               # sube 1,7 m (la plancha acaba 0,6 m por encima de su cabeza: la libra de sobra)
+GA = [G0[0], G0[1] + CAP_UP, G0[2]]
+def _cap_tabla(n=400):   # fase B: arranca, cruza el campo rapidísima y frena un poco al caer (se ve llegar)
+    xs = [i / n for i in range(n + 1)]; sp = [.3 + 1.4 * ss(0, .25, x) * (1 - ss(.7, .9, x)) + .2 * ss(.85, 1, x) for x in xs]
+    acc = [0.0]
+    for i in range(n): acc.append(acc[-1] + (sp[i] + sp[i + 1]) / 2)
+    return [a / acc[-1] for a in acc]
+_CAPT = _cap_tabla()
+def cap_h(T):
+    x = max(0, min(1, (T - T_CAPA) / (T_CLONK - T_CAPA))); i = min(len(_CAPT) - 2, int(x * (len(_CAPT) - 1))); r = x * (len(_CAPT) - 1) - i
+    return _CAPT[i] + (_CAPT[i + 1] - _CAPT[i]) * r
+def cap_p(T, h=None):
+    if h is None and T < T_CAPA:   # fase A: recta hacia arriba, frenando (no avanza hasta estar por encima de la plancha)
+        u = max(0, (T - T_GORRA0) / (T_CAPA - T_GORRA0)); e = 1 - (1 - u) ** 2.5
+        return [G0[0], G0[1] + CAP_UP * e, G0[2]]
+    h = cap_h(T) if h is None else h
+    return [GA[0] + (HEADW[0] - GA[0]) * h, GA[1] + (HEADW[1] - GA[1]) * h + 4 * CAP_H * h * (1 - h), GA[2] + (HEADW[2] - GA[2]) * h]
+def cap_rot(T):   # vueltas: rápidas al salir, frena y llega con 12° (la misma inclinación con la que se queda en la cabeza)
+    x = max(0, min(1, (T - T_GORRA0) / (T_CLONK - T_GORRA0))); return 12 + 1500 * (1 - x) ** 1.6
+def _dirmix(l0, p0, l1, p1, k):
+    d0 = norm([l0[j] - p0[j] for j in range(3)]); d1 = norm([l1[j] - p1[j] for j in range(3)]); return norm(mix(d0, d1, k))
+def _st(p, l, f): return (list(p), list(l), f)
+def _blend(A, B, k):
+    if k <= 0: return A
+    if k >= 1: return B
+    P = mix(A[0], B[0], k); D = _dirmix(A[1], A[0], B[1], B[0], k)
+    return (P, [P[j] + D[j] * 10 for j in range(3)], math.exp(math.log(A[2]) + (math.log(B[2]) - math.log(A[2])) * k))
+CAM_C0 = ([0.1, 3.75, 2.95], [1.3, 1.9, -0.2], 50)
+CAM_C1 = ([1.02, 3.05, 1.12], [1.92, 2.3, -0.55], 42)     # carga: se acerca a la cuerda tensa, el fusil y los sacos (casquillos que flotan)
+CAM_GAT = ([1.6, 2.64, -0.03], TRIG, 32)                  # bajada relámpago al gatillo
+def chase(T, back=1.35, up=.30, side=.22):
+    b = bala_p(T); P = [b[j] - dv[j] * back + UPV[j] * up + SIDEV[j] * side for j in range(3)]
+    return (P, [b[j] + dv[j] * 7 - UPV[j] * .25 for j in range(3)], 46)
+def cap_follow(T):   # de lado (a su izquierda), un poco por encima y mirando hacia abajo: el campo pasa por debajo, el horizonte casi fuera
+    c = cap_p(T); return ([c[0] - 4.6, c[1] + 3.6, c[2] - 1.3], [c[0], c[1] - .2, c[2] + .5], 50)
+def delante(cam, P, m=.6):   # el punto está delante de la cámara (si no, al proyectarlo sale al revés)
+    p, l, f = cam; d = norm([l[j] - p[j] for j in range(3)]); return sum((P[j] - p[j]) * d[j] for j in range(3)) > m
+CAM_LADO = ([MUZ[j] + SIDEV[j] * 1.3 + UPV[j] * .28 - dv[j] * .35 for j in range(3)], [MUZ[j] + dv[j] * .55 for j in range(3)], 44)
+PR16 = [AG[j] - dv[j] * 5.8 + UPV[j] * 1.1 + SIDEV[j] * .5 for j in range(3)]   # tras el impacto: retrocede y se ve la plancha entera
+def cam_esp(T):
+    """cámara del efecto especial (de T_CARGA0 a T_LLEGA): (p, l, fov, peso sobre la normal)"""
+    if not (T_CARGA0 - .05 <= T < T_LLEGA + .36): return None
+    k = ss(T_CARGA0 - .05, T_CARGA0 + .35, T) * (1 - ss(T_LLEGA + .2, T_LLEGA + .36, T))
+    S = _st(*CAM_C0)
+    S = _blend(S, _st(*CAM_C1), ease((T - T_CARGA0) / (T_TIRA14 - T_CARGA0)))                       # carga: se acerca despacio
+    r = max(0, min(1, (T - T_TIRA14) / (T_DISP14 - .05 - T_TIRA14))); S = _blend(S, _st(*CAM_GAT), r * r * (3 - 2 * r) * .4 + r ** 3 * .6)   # ¡zas! al gatillo
+    r2 = max(0, min(1, (T - T_DISP14 + .04) / (T_SLOW1 - .12 - T_DISP14 + .04))); S = _blend(S, CAM_LADO, ease(r2))   # cámara lenta: el fogonazo de perfil, por la izquierda
+    if 0 < r2 < 1: S = ([S[0][0], S[0][1] + .3 * math.sin(math.pi * r2), S[0][2]], [S[1][0], S[1][1] + .3 * math.sin(math.pi * r2), S[1][2]], S[2])   # pasa por ENCIMA de los sacos (no los roza)
+    S = _blend(S, chase(T_SLOW1), ss(T_SLOW1 - .14, T_SLOW1, T))                                    # se pone detrás de la bala cuando sale
+    S = _blend(S, chase(T), ss(T_SLOW1 - .02, T_SLOW1 + .02, T))                                   # sigue a la bala
+    if T >= T_IMPACTO - .02:   # impacto: retrocede de golpe y se ve la plancha; luego sigue a la gorra de lado
+        e = 1 - math.exp(-max(0, T - T_IMPACTO) * 9)
+        S = _blend(S, (PR16, [AG[0], AG[1] + .6, AG[2]], 44), e)
+        if T >= T_IMPACTO + .4:   # se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
+            S = _blend(S, cap_follow(T), ss(T_IMPACTO + .4, T_IMPACTO + .9, T))
+        if T >= T_LLEGA - .6:   # baja a la bahía: la gorra entra por arriba y cae en la cabeza del dormilón
+            kb = ss(T_LLEGA - .6, T_LLEGA, T); P = mix(S[0], BAYW[0], kb); c = cap_p(T)
+            D = norm(mix(norm([c[j] - P[j] for j in range(3)]), norm([BAYW[1][j] - BAYW[0][j] for j in range(3)]), ss(T_LLEGA - .05, T_LLEGA + .28, T)))   # mientras baja sigue mirando la gorra (no sale de cuadro)
+            S = (P, [P[j] + D[j] * 10 for j in range(3)], math.exp(math.log(S[2]) + (math.log(BAYW[2]) - math.log(S[2])) * kb))   # baja mirando al suelo y solo al final levanta la vista (no se ve el borde del mundo)
+    p, l, f = S
+    tr = .006 * ss(T_CARGA0, T_TIRA14, T) * (T < T_DISP14)                                         # tiembla con la tensión
+    p = [p[0] + tr * math.sin(T * 61), p[1] + tr * math.sin(T * 47 + 1), p[2] + tr * math.sin(T * 53 + 2)]
+    return (p, l, f, k)
 
 # ================= personajes =================
 H = {'dm': 1.92, 'dmT': 1.92, 'dmP': 1.92, 'sg': 1.88, 'pc': 1.80, 'fg': 1.86, 'gr': 1.86, 'tl': 1.80, 'vd': 1.82, 'en': 1.84}
@@ -470,7 +558,10 @@ def dormilon(T):
     if T >= T_PING: sac.append((T_PING, .15))
     if T >= T_GOLPE: sac.append((T_GOLPE, .8))
     if T >= T_DISP14: sac.append((T_DISP14, .3))
+    if T >= T_CLONK: sac.append((T_CLONK, .45))
     c["sacudes"] = sac
+    g2 = gorra_cabeza(T)
+    if g2: c["hat2"] = g2
     return c
 
 def k_sg():
@@ -507,6 +598,7 @@ def k_sg():
             (T_TIRA14, dict(who="sg", foot=[0.75, 0.2], face="k_esfuerzo", pose=TIRA, legIK=AGACHA, lean=-16, head=[0, -18, -8], look=[12, -8], bl=.1)),
             (T_DISP14 + .06, dict(who="sg", foot=[0.75, 0.2], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=8, head=[0, 10, 6], look=[-10, -10], bl=.3)),
             (T_OUT16 - .2, dict(who="sg", foot=[0.4, 0.35], face="k_contento", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=6, head=[0, 10, 6], look=[12, 12], legIK=DE_PIE, bl=.4)),
+            (T_CLONK + .02, dict(who="sg", foot=[0.4, 0.35], face="k_sorpresa", pose=dict(ALMOHADA, R=dict(ALMOHADA["R"], ps=1.4)), lean=-10, head=[0, -14, -8], look=[14, 6], legIK=DE_PIE, bl=.1)),
             (T_CHIST, dict(who="sg", foot=[0.4, 0.35], face="k_rabia", pose=CHIST, lean=-6, head=[0, -10, -8], look=[14, -6], legIK=DE_PIE, bl=.15)),   # ¡chsss! a los que celebran
             (T_ALMOHADA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=ALMOHADA_PON, lean=12, head=[0, 18, 8], look=[12, 14], bl=.35)),
             (T_ACURRUCA, dict(who="sg", foot=[0.35, 0.4], face="k_contento", pose=QUIETO, lean=4, head=[0, 8, 6], look=[12, 10], bl=.3))]   # ya la tiene él
@@ -518,6 +610,9 @@ def sargento(T):
     if tw(1, "Nos") - .05 <= T < tw(1, "siesta", fin=True): c["habla"] = 1; c["lean"] = c.get("lean", 0) + 2 * math.sin(T * 6)
     if T_IN13 - .5 <= T < T_APAGA: c["calma"] = .3
     if T_APAGA <= T < T_MIRA_DM + .5: c["sacudes"] = [(T_APAGA, .6)]
+    if C2 + .3 <= T < T_APAGA - .1 and c.get("pose") == AJUSTA:   # v15 (comprobador: «sg quieto 1,7 s»): mientras vigila, retoca la puntería a toquecitos
+        nud = sum(math.exp(-((T - t_) / .09) ** 2) for t_ in [C2 + .5 + .72 * k for k in range(12)])
+        c["pose"] = P2([420 + 34 * nud, -360 - 12 * nud], [360 + 26 * nud, -300 + 8 * nud], 1, 1); c["lean"] = c.get("lean", 0) + 3 * nud
     if C2 <= T < T_CB14: c["noCast"] = True   # v9: con el sol bajo y la cámara a su lado, su sombra salía como un fantasma gris en el cielo
     if C2 <= T < T_IN15: c["zBias"] = 1.0   # v10: con la cámara alta, la cuerda 3D del gatillo (detrás de él) le tapaba el cuerpo
     return c
@@ -546,8 +641,8 @@ def extras(T):
         if T < T_CALLAN + .1: c["air"] = .1 * abs(math.sin((T - T_FIESTA) * 6.5 + 1))
         out.append(c)
     # frase 5: el flaco pasa leyendo… se engancha en la cuerda: a la pata coja; el fusil ni se mueve
-    if T_FG0 <= T < T0[6] - .3:
-        fgk = [(T_FG0, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], sgn=-1, ruta=[[3.6, 0.15], [2.3, 0.4], [1.3, 0.55]], t1=T_TROP)),   # viene por el fondo: no tapa al dormilón
+    if T_FG0 - 1.1 <= T < T0[6] - .3:   # v15 (comprobador: «fg aparece de golpe»): entra andando desde la trinchera de la derecha, fuera de cuadro
+        fgk = [(T_FG0 - 1.1, dict(who="fg", face="k_contento", pose=TAZA, lean=4, look=[0, -6], sgn=-1, ruta=[[6.4, 0.0], [4.6, 0.1], [3.6, 0.15], [2.3, 0.4], [1.3, 0.55]], t1=T_TROP)),   # viene por el fondo: no tapa al dormilón
                (T_TROP, dict(who="fg", foot=[1.3, 0.55], face="k_sorpresa", pose=EQUILIBRIO, legIK=TROPIEZO, lean=-12, head=[0, -16, 4], look=[0, 14], bl=.12)),
                (T_TROP + .6, dict(who="fg", foot=[1.3, 0.55], face="k_contento", pose=QUIETO, legIK=DE_PIE, lean=0, look=[12, 8], bl=.4)),
                (T_BURLA + .5, dict(who="fg", foot=[1.9, 0.0], face="k_contento", pose=RODILLAS, legIK=RODILLA_L, lean=9, head=[0, 14, 8], look=[12, 10], risa=1, bl=.5))]
@@ -651,8 +746,6 @@ def cuerda_gatillo(T, cam):
         u = ss(T_VUELVE, T_SIENTA2, T); n = 2 + int(u * 3)
         near = [DMBOX[0], 2.4, DMBOX[1]] if T >= T_SIENTA2 + .05 else CUERDA_GAT[min(n, 5)]   # al enrollar: la mano que sube
         return [dict(t="cuerda", w=4, col=ROPE, sag=.05, pts=CUERDA_GAT[:n] + [{"hand": "dm", "near": near}])]
-    if T >= T_CORD_ON and T_TIRA14 - .1 <= T < T_DISP14 + .5:   # el sargento la tensa
-        return [dict(t="cuerda", w=4, col=ROPE, pts=CUERDA_GAT[:2] + [[1.5, 1.0, -0.4], {"hand": "sg", "near": [0.9, 1.0, 0.3]}])]
     return []
 def fov_of(cam): return cam[2]
 B_A, B_B = [780.0, 1500.0], [540.0, 960.0]   # entra por abajo del círculo de la mira → el agujero (centro de la pasada)
@@ -721,23 +814,7 @@ def fx(T, cam):
     if T_OUT12 + .6 <= T < T_IN13 + .2:
         sgc = sargento(T)
         if sgc and fov > 12: f.append(dict(t="gota", p=[sgc["foot"][0] - .25, 2.95, sgc["foot"][1]], r=18))
-    # frase 14: disparo de nuestro fusil (visto en la bahía), la bala por la mira, impacto
-    if 0 <= T - T_DISP14 < .1 and fov > 12: f.append(dict(t="flash", a=round(.75 * (1 - (T - T_DISP14) / .1), 3)))   # v14: destello blanco
-    if 0 <= T - T_DISP14 < .3 and fov > 12:
-        MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; MUZ2 = [MUZ[k] + dv[k] * 2.0 for k in range(3)]
-        f += [dict(t="onda", p=MUZ, r=200 + 420 * (T - T_DISP14)), dict(t="disparo", p=MUZ, p2=MUZ2, r=150 + 300 * (T - T_DISP14))]
-    if T_DISP14 <= T < T_DISP14 + 1.2 and fov > 12:
-        MUZ = [POSTE[k] + dv[k] * 1.0 for k in range(3)]; u = T - T_DISP14; f.append(dict(t="humoD", p=MUZ, ang=-.6, r=45 + 50 * u, n=9, sp=.6 + u, rise=.4 + u, a=1 - u / 1.2))
-    if T_IN15 + .25 <= T < T_IMPACTO and fov < 8:
-        f.append(dict(t="velocidad", x=B_B[0], y=B_B[1], u=round(T * 7, 3), a=round(.55 * ss(T_IN15 + .25, T_IN15 + .35, T), 3)))   # v14: líneas de velocidad hacia el agujero
-        f.append(bala_tras(T))
-    if 0 <= T - T_IMPACTO < .7 and fov < 8:   # v14: impacto: destello en la mira y chispas que salen volando
-        u = T - T_IMPACTO
-        if u < .12: f.append(dict(t="flashC", a=round(.7 * (1 - u / .12), 3)))
-        f.append(dict(t="chispasI", p=AG, u=round(u, 3)))
-    if 0 <= T - T_IMPACTO < .45 and fov < 8: f.append(dict(t="estrella", p=AG, r=90 + 80 * (T - T_IMPACTO), a=1 - (T - T_IMPACTO) / .6))
-    if T_IMPACTO <= T < T_IMPACTO + .9 and fov < 8:
-        u = T - T_IMPACTO; f.append(dict(t="fusil", p=[AG[0] + .3 + .6 * u, AG[1] + .4 + 1.6 * u - 1.2 * u * u, AG[2]], ang=-.7 + 6 * u, s=.13))
+    # frase 14: v15 → fx_esp (efecto especial)
     if T >= T_ACURRUCA + .2 and fov > 12:   # v10: ronca a gusto
         u = T - T_ACURRUCA - .2; f.append(dict(t="zzz", p=[DMBOX[0] - .1, 2.35, DMBOX[1] + .1], u=round(u, 3)))
     return f
@@ -775,10 +852,147 @@ def ins(T):
         cx -= 230 * m; cy -= 140 * m; r -= 140 * m              # (a la izquierda: a la derecha está el fogonazo de nuestro fusil)
         g = ss(T_IN15, T_IN15 + .55, T) * (1 - ss(T_OUT16, T_OUT16 + .4, T))         # el disparo: a pantalla completa… y vuelve
         cx += (540 - cx) * g; cy += (900 - cy) * g; r += (520 - r) * g
-        r *= 1 - ss(T_OUT16 + .1, T_OUT16 + .45, T)
+        r *= 1 - ss(T_CARGA0 - .1, T_CARGA0 + .25, T)   # v15: se va al empezar el efecto especial
         full = ss(T_IN15, T_IN15 + .45, T) * (1 - ss(T_OUT16, T_OUT16 + .35, T))   # v14: sale antes (el comprobador: 0,6 s oscuro y vacío)
         return (cx, cy, r, full) if r > 2 or full > .01 else None
     return None
+
+
+# ================= v15 · EFECTO ESPECIAL: objetos 3D y efectos =================
+# casquillos y piedrecitas encima de los sacos del parapeto, junto al fusil (alturas medidas con HGT en la escena)
+SUELTOS = [("casq", 1.32, -1.28, 2.606), ("casq", 1.47, -1.33, 2.583), ("casq", 1.93, -1.27, 2.604), ("casq", 2.05, -1.34, 2.587),
+           ("casq", 2.42, -1.29, 2.602), ("casq", 2.55, -1.33, 2.602), ("piedra", 1.38, -1.36, 2.596), ("piedra", 1.86, -1.22, 2.596),
+           ("piedra", 2.48, -1.37, 2.600), ("piedra", 2.62, -1.24, 2.592), ("piedra", 1.75, -1.30, 2.592), ("piedra", 2.70, -1.30, 2.577)]
+def _r(i, k): return (math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1.0
+def t_lenta(T):   # tiempo «de efecto» tras el disparo: a cámara lenta hasta T_SLOW1 y luego normal
+    if T < T_DISP14: return 0.0
+    if T < T_SLOW1: return (T - T_DISP14) * .25
+    return (T_SLOW1 - T_DISP14) * .25 + (T - T_SLOW1)
+def suelto(i, T):
+    k_, x0, z0, y0 = SUELTOS[i]; rad = .008 if k_ == "casq" else .018; base = [x0, y0 + rad, z0]
+    rot0 = [math.pi / 2, _r(i, 1) * 6, 0] if k_ == "casq" else [_r(i, 2) * 6, _r(i, 3) * 6, _r(i, 4) * 6]
+    if T < T_CARGA0: return base, rot0
+    if T < T_DISP14:   # tiemblan con la tensión… y empiezan a flotar (como en la referencia: algo enorme va a pasar)
+        tr = .003 * ss(T_CARGA0, T_CARGA0 + .4, T); fl = (.04 + .07 * _r(i, 5)) * ss(T_CARGA0 + .35, T_DISP14, T)
+        p = [base[0] + tr * math.sin(T * 83 + i), base[1] + fl + tr * math.sin(T * 71 + i * 2), base[2] + tr * math.sin(T * 67 + i * 3)]
+        w = ss(T_CARGA0 + .35, T_DISP14, T) * (.6 + _r(i, 6)) * 2
+        return p, [rot0[0] + w * (T - T_CARGA0), rot0[1] + w * .7 * (T - T_CARGA0), rot0[2]]
+    # ¡pum!: la onda los lanza lejos del cañón
+    p0 = [base[0], base[1] + .04 + .07 * _r(i, 5), base[2]]; te = t_lenta(T)
+    away = norm([p0[0] - MUZ[0], 0, p0[2] - MUZ[2]]); sp = 2.2 + 1.6 * _r(i, 7)
+    v = [away[0] * sp, 2.4 + 2.0 * _r(i, 8), away[2] * sp + .8]
+    p = [p0[0] + v[0] * te, p0[1] + v[1] * te - 4.9 * te * te, p0[2] + v[2] * te]
+    fy = 2.58 if p[2] > -1.45 else 2.2
+    if p[1] < fy: p[1] = fy + rad
+    return p, [rot0[0] + 18 * te, rot0[1] + 11 * te, rot0[2] + 7 * te]
+HUMO_B = [(14.0, -1.0, .5, 2.6), (24.0, 1.2, .9, 3.0), (33.0, -.8, -.2, 2.4), (45.0, 1.0, .6, 3.2)]   # humo de la batalla que la bala atraviesa
+def obj3_esp(T):
+    o = []
+    if T_CARGA0 - .5 <= T < T_DISP14 + 1.5:
+        for i in range(len(SUELTOS)):
+            p, r = suelto(i, T); o.append(dict(k=SUELTOS[i][0], p=[round(v, 4) for v in p], r=[round(v, 3) for v in r]))
+        if T < T_DISP14:   # motas que suben de los sacos
+            for j in range(7):
+                u = ((T - T_CARGA0) * .5 + j / 7) % 1; a = ss(T_CARGA0, T_CARGA0 + .4, T)
+                o.append(dict(k="polvo3", p=[1.3 + 1.4 * _r(j, 1), 2.62 + .25 * u, -1.25 - .12 * _r(j, 2)], s=round(.05 + .05 * u, 3), o=round(.4 * a * math.sin(math.pi * u), 3)))
+    if T_DISP14 <= T < T_DISP14 + 1.2:   # la arena de los sacos revienta con la onda (cámara lenta)
+        te = t_lenta(T)
+        for j in range(8):
+            x0 = 1.75 + .55 * _r(j, 3); p0 = [x0, 2.6, -1.3 - .1 * _r(j, 4)]; v = [(x0 - 2.0) * 3, 3.0 + 2.5 * _r(j, 5), -1.5 - 2 * _r(j, 6)]
+            p = [p0[0] + v[0] * te, max(2.2, p0[1] + v[1] * te - 4.9 * te * te), p0[2] + v[2] * te]
+            o.append(dict(k="terron", p=[round(v_, 4) for v_ in p], r=[round(8 * te + j, 3), round(5 * te, 3), 0], s=round(.6 + .6 * _r(j, 7), 3)))
+        for j in range(6):
+            p = [1.8 + .5 * _r(j, 8), 2.7 + .6 * te, -1.35 - .5 * te]
+            o.append(dict(k="polvo3", p=[round(v_, 4) for v_ in p], s=round(.25 + 1.4 * te, 3), o=round(.55 * math.exp(-te * 1.6), 3)))
+        if T < T_SLOW1 - .05: o.append(dict(k="chispa3", p=[round(v, 4) for v in MUZ], s=round(.55 * (1 - .5 * ((T - T_DISP14) / .42)), 3), o=.9))
+    if T_DISP14 <= T < T_IMPACTO:   # la bala (de verdad, en 3D: girando sobre sí misma)
+        o.append(dict(k="bala", p=[round(v, 4) for v in bala_p(T)], d=[round(v, 5) for v in dv], spin=round(T * 95, 3), s=1.6))
+    if T_SLOW1 - .1 <= T < T_IMPACTO + .6:   # humo que la bala atraviesa: se abre a su paso
+        bs = bala_s(T)
+        for j, (sj, sx, sy, sz) in enumerate(HUMO_B):
+            c = [MUZ[k] + dv[k] * sj for k in range(3)]; age = max(0, (T - T_SLOW1) - (sj / LB) * (T_IMPACTO - T_SLOW1)) if bs > sj else 0
+            push = 1 + 4.0 * age
+            for q in range(3):
+                ang = q * 2.1 + j; off = [math.cos(ang) * .7 * push, math.sin(ang) * .5 * push + sy * .3, 0]
+                p = [c[0] + sx * .6 + off[0], c[1] + off[1], c[2] + (q - 1) * .9]
+                o.append(dict(k="humo3", p=[round(v, 3) for v in p], s=round(sz * (.8 + .25 * q), 3), o=round(.36 * math.exp(-age * 1.2), 3), spin=round(ang, 2)))
+    if T_IMPACTO <= T < T_IMPACTO + .7:   # chispas del impacto, en 3D
+        u = T - T_IMPACTO
+        for j in range(9):
+            a = j / 9 * 2 * math.pi; v = [math.cos(a) * (1.2 + _r(j, 9)), 1.0 + 2.0 * _r(j, 10), 1.2 + 1.5 * _r(j, 11)]
+            o.append(dict(k="chispa3", p=[round(AG[0] + v[0] * u, 4), round(AG[1] + v[1] * u - 4.9 * u * u, 4), round(AG[2] + .05 + v[2] * u, 4)], s=round(.14 * (1 - u / .7), 3), o=1))
+    return o
+def cuerda_vib(T):   # la cuerda del gatillo a la mano del sargento: tensa, tiembla y una VIBRACIÓN corre hasta el gatillo
+    ctrl = [TRIG, [1.88, 1.6, -0.5], [1.5, 1.0, -0.4]]
+    pts = []
+    for i in range(19):
+        u = i / 18 * 2; a, b = ctrl[min(1, int(u))], ctrl[min(2, int(u) + 1)]; r = u - int(u) if u < 2 else 1
+        pts.append([a[j] + (b[j] - a[j]) * r for j in range(3)])
+    tens = ss(T_CARGA0 - .05, T_CARGA0 + .25, T)
+    out = []
+    for i, p in enumerate(pts):
+        s_ = i / 18                                        # 0 = gatillo, 1 = hacia la mano
+        d = .004 * tens * math.sin(T * 90 + i * 1.3) * (T < T_DISP14)
+        if T_TIRA14 <= T < T_DISP14 + .15:                 # el «twang» que viaja de la mano al gatillo
+            c = 1 - (T - T_TIRA14) / (T_DISP14 - T_TIRA14)
+            d += .07 * math.exp(-((s_ - c) / .16) ** 2) * math.sin(2 * math.pi * (s_ * 3.5 + (T - T_TIRA14) * 22))
+        if T >= T_DISP14: d *= math.exp(-(T - T_DISP14) * 8)
+        out.append([round(p[0] + d, 4), round(p[1] + d * .3, 4), round(p[2] + d * .2, 4)])
+    return out
+def fx_esp(T, cam):
+    from encuadre86 import proyecta
+    p, l, fov = cam; f = []
+    if T_AGARRA <= T < T_DISP14 + .5:   # cuerda del gatillo a su mano (sustituye a la de antes)
+        f.append(dict(t="cuerda", w=5, col=ROPE, pts=cuerda_vib(T) + [{"hand": "sg", "near": [0.9, 1.0, 0.3]}]))
+        if T_TIRA14 <= T < T_DISP14:
+            c = 1 - (T - T_TIRA14) / (T_DISP14 - T_TIRA14); pts = cuerda_vib(T); q = pts[min(18, int(round(c * 18)))]
+            f.append(dict(t="tension", p=q, r=26, sd=round(T * 10, 2)))
+    if 0 <= T - T_DISP14 < .1: f.append(dict(t="flash", a=round(.3 * (1 - (T - T_DISP14) / .1), 3)))
+    if T_DISP14 <= T < T_SLOW1 + .25:   # fogonazo a cámara lenta (crece despacio), onda de aire y humo
+        te = t_lenta(T); MUZ2 = [MUZ[k] + dv[k] * 2.0 for k in range(3)]
+        if te < .1: f += [dict(t="disparo", p=MUZ, p2=MUZ2, r=round(120 + 800 * te, 1), a=round(.85 * (1 - te / .1), 3)), dict(t="onda", p=MUZ, r=round(160 + 3600 * te, 1), a=round(.6 * (1 - te / .1), 3))]
+        f.append(dict(t="humoD", p=MUZ, ang=-.6, r=round(40 + 260 * te, 1), n=9, sp=round(.6 + te * 4, 3), rise=round(.4 + te * 3, 3), a=round(max(0, 1 - te / .45), 3), occ=1))
+    if T_DISP14 <= T < T_IMPACTO:   # estela dorada, anillos de aire y rayas de velocidad
+        bs = bala_s(T); p0 = [MUZ[k] + dv[k] * max(0, bs - .8) for k in range(3)]
+        if delante(cam, p0) and delante(cam, bala_p(T)): f.append(dict(t="bala", p0=p0, p1=bala_p(T), w=14, p=bala_p(T), occ=1))
+        tt = T_DISP14 + .02
+        while tt < T:
+            age = T - tt
+            if age < .3 and delante(cam, bala_p(tt), 1.0): f.append(dict(t="aro3", p=bala_p(tt), n=dv, r=round(.03 + .45 * age, 3), w=4, a=round(.6 * (1 - age / .3), 3), occ=1))
+            tt += .045
+        if T >= T_SLOW1:
+            q = proyecta(p, l, fov, AG) or [540, 960]
+            f.append(dict(t="tunel", x=round(q[0], 1), y=round(q[1], 1), r0=120, u=round(T * 5, 3), a=round(.8 * ss(T_SLOW1, T_SLOW1 + .08, T) * (1 - ss(T_IMPACTO - .12, T_IMPACTO, T)), 3)))
+    if T_IMPACTO <= T < T_IMPACTO + .7:   # ¡clang!: destello, estrella y chispas
+        u = T - T_IMPACTO
+        if u < .06: f.append(dict(t="flashC", a=round(.35 * (1 - u / .06), 3)))
+        if u < .4: f.append(dict(t="estrella", p=AG, r=round(70 + 120 * u, 1), a=round(1 - u / .5, 3)))
+        f.append(dict(t="chispasI", p=AG, u=round(u, 3)))
+    if T >= T_BRILLA and T < T_LLEGA:   # «…y la lucecita vuelve a brillar»
+        k_ = ss(T_BRILLA, T_BRILLA + .2, T); f.append(dict(t="brillo", p=AG, r=round(20 + 26 * k_ + 8 * math.sin(T * 9), 2), a=round(k_, 3)))
+    if T_GORRA0 + .1 <= T < T_CAPOFF:   # rastro de aire detrás de la gorra
+        c1 = cap_p(T); c0 = cap_p(T - .01); dd = norm([c1[j] - c0[j] for j in range(3)]) if math.dist(c0, c1) > 1e-4 else [0, 1, 0]
+        cola = [c1[j] - dd[j] * .22 for j in range(3)]   # la estela acaba justo detrás de la gorra (sin hueco y sin taparla)
+        pts = [q for q in [cap_p(max(T_GORRA0, T - k * .025)) for k in range(10, 0, -1)] + [cola] if delante(cam, q, 1.0)]
+        if len(pts) > 2: f.append(dict(t="rastro", pts=pts, w=11, a=round(.55 * ss(T_GORRA0 + .1, T_GORRA0 + .35, T) * (1 - ss(T_CLONK - .2, T_CLONK - .03, T)), 3)))
+    if 0 <= T - T_CLONK < .3: f.append(dict(t="polvo", p=[HEADW[0], HEADW[1] + .25, HEADW[2]], r=round(12 + 40 * (T - T_CLONK), 1), col="235,225,200", a=round(1 - (T - T_CLONK) / .3, 3)))
+    return [e for e in f if all(delante(cam, e[k], .3) for k in ("p", "p0", "p1") if isinstance(e.get(k), list) and len(e[k]) == 3)]   # nada proyectado desde detrás de la cámara
+def chars_esp(T):
+    out = []
+    if T_IMPACTO - .4 <= T < T_LLEGA:   # el tirador detrás de la plancha: apunta… ¡zas!: sin gorra, cae de espaldas
+        if T < T_IMPACTO: out.append(en_aim(T, 99))
+        else:
+            u = min(1, (T - T_IMPACTO) / .45)
+            out.append(dict(who="en", foot=[EN_AIM[0] + .1 * u, EN_AIM[1] - .45 * ease(u)], face="k_sorpresa", pose=UP, legIK=LEG_EN, lean=-10 - 25 * ease(u), head=[0, -20, -10], look=[-10, -14], zBias=.05, noHat=True, sacudes=[(T_IMPACTO, 1.0)]))
+    if T_GORRA0 <= T < T_CAPOFF:   # la gorra vuela
+        out.append(dict(hatOf="en", foot=[round(v, 3) for v in cap_p(T)], rot=round(cap_rot(T), 1), noCast=True, H=1.92, id="gorraE", zBias=.1))
+    if os.environ.get("CAPDBG") and T > T_CLONK: out.append(dict(hatOf="en", foot=HEADW, rot=12, noCast=True, H=1.92, id="gorraDBG", zBias=.1))
+    return out
+CAP_DY = -150                                               # gorra encima del gorro de lana (en unidades del dibujo; calibrado)
+def gorra_cabeza(T):   # la gorra ya pegada al dibujo del dormilón: cae, rebota en su cabeza y se queda torcida
+    if T < T_CAPOFF: return None
+    u = T - T_CLONK; b = abs(math.sin(u * 14)) * 220 * math.exp(-u * 7)
+    return dict(of="en", dx=8, dy=round(CAP_DY - b, 1), r=round(12 + 10 * math.exp(-u * 5) * math.sin(u * 20), 1))
 
 def frame(i, scope=False):
     T = i / FPS; p, l, fov = scope_cam(T) if scope else camera(i)
@@ -804,7 +1018,8 @@ def frame(i, scope=False):
     if T_NEGRA <= T < C2: show.append("ojo_mirilla")
     if T_APAGA <= T < T_IMPACTO: show.append("ojo_plancha")
     if 0 <= T - T_NUDO < .3: e = math.exp(-(T - T_NUDO) * 14); offs["fusil"] = [0, round(.015 * e * math.sin((T - T_NUDO) * 80), 4), 0]
-    if 0 <= T - T_DISP14 < .4: e = math.exp(-(T - T_DISP14) * 10); offs["fusil"] = [-0.001 * e, -0.008 * e, round(.07 * e, 4)]; s["flash"] = round(2.0 * math.exp(-(T - T_DISP14) * 14), 3)
+    if 0 <= T - T_DISP14 < .8: te = t_lenta(T); e = math.exp(-te * 10) * min(1, te * 60); offs["fusil"] = [-0.001 * e, -0.008 * e, round(.07 * e, 4)]; s["flash"] = round(3.0 * math.exp(-te * 14), 3)
+    if 0 <= T - T_IMPACTO < .9: u = T - T_IMPACTO; offs["plancha"] = [round(.006 * math.exp(-u * 6) * math.sin(u * 70), 4), 0, round(-.03 * math.exp(-u * 6) * math.sin(u * 95), 4)]   # ¡clang!: la chapa vibra
     if show: s["show"] = show
     if offs: s["offs"] = offs
     if scope:   # pasada de la mira: solo la colina, el tirador y lo que se ve por el cristal
@@ -817,8 +1032,10 @@ def frame(i, scope=False):
     bl = min(.22, max(0, (w - 70) / 500) + max(0, (z - 1.5) / 12))
     if bl > .03 and abs((i + 1) / FPS - C1) > .05 and abs((i + 1) / FPS - C2) > .05: s["blur"] = round(bl, 3)
     chars = [c for c in [dormilon(T), sargento(T)] if c] + extras(T) + enemigo(T) + casa(T)
-    s["chars"] = [life(c, T, k) for k, c in enumerate(chars)] + hat_fly(T)
-    s["fx"] = fx(T, (p, l, fov))
+    s["chars"] = [life(c, T, k) for k, c in enumerate(chars)] + [life(c, T, 20 + k) if "who" in c else c for k, c in enumerate(chars_esp(T))] + hat_fly(T)
+    s["fx"] = fx(T, (p, l, fov)) + fx_esp(T, (p, l, fov))
+    o3 = obj3_esp(T)
+    if o3: s["obj3"] = o3
     return s
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ for i in range(int(V.TOT * V.FPS)):
     f = V.frame(i); T = f['t']; ins = V.ins(T); tapado = bool(ins and ins[3] > .9)   # mira a pantalla completa: no se ve la escena
     ch = []
     for c in f['chars']:
-        if not c.get('foot'): continue
+        if not c.get('foot') or 'who' not in c or len(c['foot']) != 2: continue   # (la gorra que vuela no es un personaje)
         k = 'dm' if c['who'] == 'dmT' else c['who']   # dmT sigue al dm de la trinchera; dmP es el de la casa (otro sitio)
         bb, vis = caja(f, c)
         ch.append(dict(id=k, pie=[round(v, 3) for v in c['foot']], bb=bb, vis=vis and not tapado, pose=firma(c), extra=k in EXTRAS))

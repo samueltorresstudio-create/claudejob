@@ -76,11 +76,22 @@ m.whoosh(V.C2 + .8, .03, .5); m.ding(V.tw(11, "lucecita"), .018, 1568)   # v9: s
 heart(V.T_IN13 - .5, V.T_IMPACTO - .05)   # v9: el latido sigue mientras la bala vuela
 m.ding(V.tw(12, "brilla"), .02, 1760); m.ding(V.tw(12, "brilla", 1), .02, 1760); m.add(m.hit(70, 40, .4, .3), V.T_APAGA, .25)
 # frase 14: va a la cuerda, tira, disparo, bala, impacto
-walk(V.T_SG_VA0, V.T_SG_VA1); rope(V.T_TIRA14 - .1, .1)
-shot(V.T_DISP14, .5); m.whoosh(V.T_IN15, .05, .8)
-m.add(m.layer(m.tone(2300, 1.3, .25, .35) * .35, m.noise(1.3, 1500, 7000, .3, .4) * .5), V.T_IN15 + .5, .06); m.whoosh(V.T_IMPACTO - .5, .05, .5)   # v9: silbido de la bala por la mira
-m.add(m.layer(m.tone(1800, .4, .0005, .35) * .5, m.noise(.08, 2000, 9000, .0005, .06)), V.T_IMPACTO, .2); thud(V.T_IMPACTO + .02, .15)
-m.ding(V.T_BRILLA + .05, .03, 2093); m.whoosh(V.T_OUT16 + .2, .03, .5)
+walk(V.T_SG_VA0, V.T_SG_VA1)
+# v15 · EFECTO ESPECIAL: cuerda tensa (cruje) → «twang» → clic → disparo a cámara lenta (grave, largo) → silbido de la bala → ¡CLANG! → la gorra sale, silba cayendo → ¡clonk!
+m.add(m.noise(V.T_TIRA14 - V.T_CARGA0, 300, 1400, .4, .1) * np.linspace(.3, 1, int((V.T_TIRA14 - V.T_CARGA0) * SR))[:len(m.noise(V.T_TIRA14 - V.T_CARGA0, 300, 1400, .4, .1))], V.T_CARGA0, .03)   # la cuerda se tensa
+m.add(m.layer(m.tone(196, .7, .002, .5, harm=(1, 2, 3, 5)) * (1 + .3 * np.sin(np.arange(int(.7 * SR)) / SR * 2 * np.pi * 9)), m.noise(.05, 2000, 8000, .001, .04)), V.T_TIRA14, .13)   # ¡twang! (corre por la cuerda)
+click(V.T_DISP14 - .04, .1)
+m.add(m.layer(m.hit(70, 22, 1.4, 1.1), m.noise(1.2, 80, 900, .01, 1.0) * .8, m.noise(.15, 1500, 7000, .001, .12) * .5), V.T_DISP14, .5)   # ¡BUUM! a cámara lenta
+m.add(m.echo(m.noise(.6, 150, 1200, .01, .5)), V.T_DISP14 + .25, .12)
+m.add(m.sweep(260, 90, .45, .4) * .6, V.T_DISP14 + .02, .12)                         # el aire que se abre (onda)
+m.whoosh(V.T_SLOW1 - .05, .06, .5)
+m.add(m.layer(m.noise(V.T_IMPACTO - V.T_SLOW1, 1500, 7000, .15, .05) * .6, m.sweep(2600, 3400, V.T_IMPACTO - V.T_SLOW1, .05) * .25), V.T_SLOW1, .09)   # la bala silba por el campo
+m.add(m.layer(m.tone(1800, .9, .0005, .8, harm=(1, 2.76, 5.4)) * .6, m.noise(.08, 2000, 9000, .0005, .06), m.hit(160, 60, .3, .2) * .6), V.T_IMPACTO, .3)   # ¡CLANG! en la plancha
+m.add(m.tone(2093, .9, .002, .8) * .5, V.T_IMPACTO + .25, .05)                        # la plancha vibra (riiing)
+m.add(m.layer(m.noise(.12, 600, 3000, .002, .1), m.sweep(400, 900, .12, .1) * .4), V.T_GORRA0 + .02, .1)   # ¡fiu! la gorra sale disparada
+m.add(m.layer(m.sweep(1500, 520, V.T_CLONK - V.T_CAPA, .1) * .5, m.noise(V.T_CLONK - V.T_CAPA, 800, 3000, .2, .1) * .3), V.T_CAPA, .07)   # silbido de caída (de dibujos animados)
+m.ding(V.T_BRILLA + .05, .03, 2093)
+m.add(m.layer(m.hit(420, 180, .14, .1), m.tone(640, .25, .001, .2, harm=(1, 2.3)) * .7, m.noise(.04, 1000, 5000, .0005, .03) * .5), V.T_CLONK, .22)   # ¡CLONK! en la cabeza
 # v10: final: celebran (risas y saltos) → ¡chsss! → almohada → ronca → el dedo
 laugh(V.T_FIESTA, .05, 392); laugh(V.T_FIESTA + .25, .045, 494); thud(V.T_FIESTA + .1, .05); thud(V.T_FIESTA + .45, .05)
 m.add(m.noise(.55, 2500, 7000, .04, .3), V.T_CHIST, .09)                      # ¡chsss!
