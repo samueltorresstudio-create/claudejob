@@ -896,3 +896,11 @@ Datos de esta versión:
 - Débil: el tramo 62,5–63,4 s va muy deprisa y con mucho desenfoque; la gorra es un dibujo 2D que gira en el plano (de canto se ve como un disco); a 63,8 s hay un barrido rápido al bajar a la trinchera.
 - Para retomar: WS de render = scratchpad/ws86 (se pierde al cerrar). Código: three/video86.py (bloque «v15 · EFECTO ESPECIAL»), scene86.js (objetos 3D obj3), comp86.html (FX aro3/rastro/tunel/tension, hat2), audio86.py.
 - **85 v15 en curso (15-12-2026):** el usuario: «el audio dice que le agarra del cuello pero no le agarra; quita el audio y vuelve al guion original con los subtítulos de antes, que voy a usar ElevenLabs otra vez». Hecho: TXT de video85 = guion v9 de ElevenLabs; durs.txt, words85.json, voz85.*, audio85.wav vueltos a la v12b (commit 97691f8); boom.txt borrado (sin BOOM env). Elegido por el usuario: cambiar el texto, no la imagen → frase 2 «Su sargento le pega un grito: …», frase 16 «Y el sargento que tanto le gritaba…» (guion85_ELEVENLABS.txt, video85.py y words85.json). Se mantienen barba con boca propia y tanque de la v14. Audio: audio85_SIN_VOZ.wav. Render completo frames15 (1910 fotogramas).
+
+## 86 v16 HECHO (15-12-2026), PENDIENTE DEL VISTO BUENO DEL CLIP
+- Cambio pedido: la gorra ya no le cae encima, le GOLPEA la cabeza y se despierta de golpe. Guion frase 14: «¿Y el dormilón? La gorra le dio en la cabeza… y se despertó de golpe: «¿Ya se ha apagado la lucecita?»». Fuera chsss, almohada y ronquido. TOT 69,86 s.
+- Cámara: sigue a la gorra por el campo sin corte y se coloca a la izquierda del dormilón (CAM_ESPERA ≈ BAYW abierto, fov 50) justo cuando llega: ¡clonk! (65,8 s) → boing, salto, ojos abiertos (66,6) → «¿Ya se ha apagado la lucecita?» → todos se ríen (68,9). HEADW vuelve a [0.855, 2.27, 1.56].
+- Audio: silbido de caída solo en la bajada, boing + susto al despertar, risas al final.
+- Comprobador (comp19): solo el error de la revisión a mano (faltan «el usuario aprobó el clip» y «efectos pequeños en todo el vídeo»). Clip: video/86_efecto_especial_clip.mp4 (59,6–69,9 s).
+- Punto débil: en «¿Y el dormilón?» todavía se ve la gorra volando, no al dormilón (sale 1,5 s después).
+- Copias anteriores: scratchpad video86_v15.py / audio86_v15.py (se pierden al cerrar la sesión; v15 está en el commit a082011).
