@@ -28,9 +28,11 @@ Y el copiloto, muy serio: «Cuatro saltos, Patitos. Récord.»
 5. Suelta (f11): la bomba cae al agua con un gran efecto (salpicadura, espuma, gotas); el capitán levanta la taza.
 6. Explicación (f12): «Verás:» con piedra plana en el río; flecha curva del giro hacia atrás y cómo se levanta al tocar el agua.
 7. Rebotes (f13): 1, 2, 3 botes con salpicaduras realistas, cámara lenta en el 2.º, pasa sobre las boyas.
-8. Choque (f14): golpe metálico, se hunde girando pegada al casco (vista bajo el agua) y EXPLOSIÓN tipo HONGO NUCLEAR
-   (columna de agua que se abre en hongo con anillo, onda expansiva sobre el agua, sacudida de cámara).
+8. Choque (f14): golpe metálico, se hunde girando pegada al casco (vista bajo el agua, unos metros) y EXPLOSIÓN BRUTAL tipo
+   HONGO NUCLEAR DE FUEGO, exagerada a propósito (el usuario: el invento real, los efectos lo más ilógicos y espectaculares posible):
+   destello blanco, bola de fuego, hongo con anillo, onda expansiva que barre el mar, sacudida fuerte de cámara.
 9. Final (f15–16): capitán nadando con la taza; copiloto serio en cabina.
+EFECTOS: exagerados como en dibujos/acción (regla del usuario 15-12). La lógica solo se exige al invento y a la historia.
 Cortes: ninguno previsto (todo en el fondeadero). Quedan los 2 libres.
 
 ==================== HISTORIAL ====================
