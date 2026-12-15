@@ -1,3 +1,39 @@
+VÍDEO 87 · BOMBAS DE REBOTE · GUION v4 (15-12-2026) · PENDIENTE DE APROBAR
+v4 (el usuario): SIN mote («Patitos» fuera) y sin la frase de las piedras; el rebote se enseña ANTES (≈38 %) y el «Verás:» va justo detrás.
+La tensión pasa al enemigo: ve la bomba saltar y cree que se hundirá antes de llegar a las redes. Remate del copiloto con su propia burla (los peces).
+Efectos exagerados a propósito (regla del usuario): explosión final = hongo nuclear de fuego.
+
+--- TEXTO PARA ELEVENLABS (v4) ---
+Este piloto vuela hacia el barco más grande del enemigo tan bajo que las hélices levantan espuma.
+El copiloto grita: «¡Sube, que nos matamos!»
+Pero él apunta al agua. Y la bomba de debajo empieza a girar hacia atrás.
+El copiloto se lleva las manos a la cabeza: «¿Vas a bombardear a los peces?»
+Él solo contesta: «Una piedra plana no se hunde.»
+Y suelta la bomba, a cien metros del barco.
+Toca el agua… y en vez de hundirse, sale disparada hacia arriba.
+Verás: es como tirar una piedra plana al río. Rasante y girando hacia atrás, al tocar el agua se levanta.
+Mientras, en el barco, el capitán enemigo desayuna tan tranquilo.
+Su barco tiene redes de acero bajo el agua: los torpedos se quedan enredados como sardinas.
+Y las bombas que caen desde arriba acaban en el mar.
+Ve la bomba saltando y se ríe: «Se hundirá antes de llegar.»
+Pero rebota una, dos, tres veces… por encima de las redes. Al capitán se le cae la taza.
+Choca contra el costado, el giro la pega al casco mientras se hunde… y explota bajo el agua, donde no hay blindaje.
+El capitán acaba nadando, todavía con su taza.
+Y el copiloto, muy serio: «Bueno… los peces están a salvo.»
+
+--- PARTES DEL VÍDEO (v4) ---
+1. Gancho (f1–2): avión rasante abriendo un surco en el mar, barco enemigo ya visible delante; piloto y copiloto en cabina.
+2. Bomba girando (f3): plano bueno bajo la panza, gira hacia atrás con el agua pasando a toda velocidad.
+3. Burla (f4–5): copiloto con las manos en la cabeza; respuesta misteriosa del piloto.
+4. Suelta y PRIMER BOTE (f6–7): entra en el agua con salpicadura gigante… y sale disparada hacia arriba (cámara lenta).
+5. Explicación (f8): piedra plana en el río + flecha curva del giro.
+6. Enemigo (f9–12): desayuno, redes con boyas, torpedo enredado, bombas al mar; ve la bomba saltar y se ríe.
+7. Rebotes (f13): columnas de agua enormes en cada bote, pasa sobre las boyas; se le cae la taza.
+8. Choque (f14): ¡CLANG! que sacude el barco, se hunde pegada al casco (vista bajo el agua) y HONGO NUCLEAR DE FUEGO brutal.
+9. Final (f15–16): capitán nadando con la taza; copiloto serio.
+Cortes: ninguno previsto.
+
+==================== HISTORIAL ====================
 VÍDEO 87 · BOMBAS DE REBOTE («Patitos») · GUION v3 (15-12-2026) · PENDIENTE DE APROBAR
 v3: se burla el COPILOTO (primero miedo, luego burla con mote) y remata él; el capitán enemigo solo es el confiado que se ríe.
 Bomba girando desde el principio; explicación del giro en el «Verás:»; piedra por la ventanilla (sin cortes para el mote).
