@@ -246,3 +246,14 @@ El usuario: «todo lo que digo que corrijas añádelo a GitHub para no cometer l
   y con `--pistas` apariciones de golpe, saltos, atravesar paredes y personajes quietos. Lo que no se puede medir va en
   `revision_a_mano.txt` (26 puntos): sin marcarlo todo con --revision, el comprobador da ERROR. Cada queja NUEVA se añade también allí
   (o como prueba automática si se puede medir) en el momento en que el usuario la dice.
+
+## 15-12-2026 · «No quiero que mis vídeos sean normales»: EFECTO ESPECIAL EN CADA VÍDEO y todo EXTRAVAGANTE
+El usuario pasó 5 clips de @RicksClips3000 (análisis y catálogo en `archivoraro_archivo/referencias/ref_efectos_ricksclips/ANALISIS.md`):
+«quiero que sean entretenidos, con muchos efectos especiales y muy buenos visualmente… distinto y extravagante».
+- [ ] (A, guion) El guion marca el **MOMENTO ESPECIAL** (2–4 s, cuando el truco funciona o en el remate) con su lista de capas palabra a palabra: aviso → carga → golpe → consecuencia → remate. La voz no se para durante el efecto.
+- [ ] (A, guion) Lista de **entradas extravagantes**: ningún objeto clave aparece ya puesto. Ejemplo del usuario: en vez de un árbol que ya está, se tira una semilla y el árbol crece al instante. Otros: cae del cielo y rebota, sale del suelo, se monta solo, sale de una nube de polvo.
+- [ ] (B, bocetos) 3 fotos del momento especial (aviso, pico, consecuencia).
+- [ ] (C) **Clip del efecto especial enviado al usuario** en cuanto esté hecho (en movimiento, con subtítulos y sonido), y su opinión antes del vídeo entero.
+- [ ] (C) El efecto tiene física creíble (gravedad, rebotes, polvo que se asienta, la luz del efecto ilumina la escena), una reacción física (alguien sale volando, pierde el casco, se cae) y el gran movimiento de cámara SIN CORTE (alejarse para revelar la escala o bajar de golpe a un detalle).
+- [ ] (C) Efectos pequeños en todo el vídeo (polvo, chispas, objetos volando, luces que cambian), siempre DENTRO de la escena.
+- Siguen prohibidos: iconos, círculos-marcador, X, ticks, sellos, «¡PLAF!», estrellitas de mareo (84) y cambiar el dibujo de los personajes (84 v8). Ondas, aros de chispa, ojos que brillan o auras: solo como efecto de la escena o capa de luz, y antes se enseñan en una foto.

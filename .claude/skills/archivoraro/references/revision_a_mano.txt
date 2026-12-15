@@ -9,6 +9,11 @@ GUION Y VOZ
 [ ] Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)
 [ ] El final se entiende: la última escena tiene voz y cierra la historia, sin bucle (86: «la última escena no la entiendo»)
 
+EFECTOS ESPECIALES (15-12-2026: «no quiero que mis vídeos sean normales»)
+[ ] Hay un MOMENTO ESPECIAL de 2–4 s con una capa por palabra (aviso, carga, golpe, consecuencia), física creíble y reacción física (ref_efectos_ricksclips)
+[ ] El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hecho)
+[ ] Nada aparece ya puesto: los objetos clave entran de forma extravagante (semilla → árbol al instante) y hay efectos pequeños en todo el vídeo
+
 PERSONAJES
 [ ] Accesorios bien puestos en TODOS los fotogramas: gorros, cascos, gafas, bigotes, barbas (85, 86: «el bigote está raro»)
 [ ] Barbas: una sola pieza con la cabeza, con su propia boca dentro, sin bugs al hablar ni al cambiar de cara (85 v6–v14)

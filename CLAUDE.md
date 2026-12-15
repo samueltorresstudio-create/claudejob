@@ -10,6 +10,7 @@ Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y Yo
 - Para cualquier vídeo, idea, guion, portada o descripción usa la skill **`archivoraro`** (`.claude/skills/archivoraro/`). El estilo por defecto es el **ESTILO 3D** (`references/estilo3d.md`).
 - Rama de trabajo: `claude/archivoraro-skill`. Guarda allí todo lo que aprendas (commit y push).
 - **Cámara: máximo 2 cortes por vídeo; el resto, la cámara viaja de un plano a otro sin cortar.**
+- **Nada normal: cada vídeo lleva un EFECTO ESPECIAL espectacular (2–4 s) y todo entra de forma extravagante** (semilla → árbol al instante). Cuando el efecto esté hecho, se le pasa al usuario un clip solo de ese momento. Ver SKILL.md y `referencias/ref_efectos_ricksclips/ANALISIS.md`.
 - Bocetos o fotos antes de hacer vídeo; revisión fotograma a fotograma antes de entregar; las historias se pueden inventar (no hace falta comprobar datos en la web).
 - **Antes de entregar cualquier vídeo: COMPROBADOR** (`.claude/skills/archivoraro/scripts/comprobador.py`, ver SKILL.md 4b). Con un ERROR no se entrega. No cambiar planos que el usuario ya vio sin preguntar. Entregar siempre tres archivos: `_VER.mp4` (ligero), `_SUBIR.mp4` (≈35 MB) y el completo.
 - **Guarda TODO en GitHub a medida que lo hagas** (commit + push en `claude/archivoraro-skill` tras cada paso, también scripts de apoyo y el estado en `archivoraro_archivo/CONTEXTO.md`): el usuario cambiará de cuenta y quiere seguir EXACTAMENTE igual. Nada importante solo en el scratchpad.

@@ -866,3 +866,10 @@ Datos de esta versión:
 - Carpeta: `proyectos/87_bombas_rebote/` (idea del usuario: bombas de rebote; guion v1 en `textos/guion_87_bombas_rebote.txt`, pendiente de aprobar). Estado detallado en su `ESTADO.md`.
 - Mismas reglas que el chat del 86 (pull --rebase antes de cada push; en conflicto de CONTEXTO/quejas, quedarse con las dos versiones).
 - Siguiente: el usuario da la idea → guion.
+
+## 15-12-2026 · REGLA NUEVA: EFECTO ESPECIAL EN CADA VÍDEO y nada normal (chat aparte; 85, 86 y 87 no se tocan)
+- El usuario pasó 5 clips de @RicksClips3000 (árbol que crece de golpe, preso de 150 kg, bofetón que agrieta el fuerte, banco arrancado, vaquero con aura que se cae). Análisis, hojas y catálogo: `referencias/ref_efectos_ricksclips/ANALISIS.md`.
+- El usuario: «no quiero que mis vídeos sean normales, quiero que sean entretenidos, con muchos efectos especiales y muy buenos visualmente… distinto y extravagante». Ejemplo: en vez de un árbol que ya está, se tira una semilla y el árbol crece al instante.
+- Regla (SKILL.md arriba, quejas_usuario.md y revision_a_mano.txt): un MOMENTO ESPECIAL de 2–4 s por vídeo, marcado en el guion con capas por palabra, 3 fotos en los bocetos y **clip del efecto enviado al usuario en cuanto esté hecho**, antes del vídeo entero. Nada aparece ya puesto (entradas extravagantes) y efectos pequeños en todo el vídeo.
+- Lo dije sincero: la referencia es dibujo con 3D estilizado, no fotorrealismo (aquí «realista» = física creíble); los aros, ojos que brillan y auras rozan prohibiciones del 84: solo como efecto de la escena y enseñándolos antes en foto. Cada efecto lleva medio día o un día.
+- Idea para el 87 (sin aplicar, su chat decide): rebote a cámara lenta con gotas al trasluz, golpe con destello, columna de agua gigante y la taza del capitán volando.
