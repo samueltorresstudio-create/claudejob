@@ -76,3 +76,23 @@ aplicarlo al 87 y a lo siguiente.
   plano detalle del barril, de la sopa/taza del capitán al mar).
 - Ritmo: cambio de encuadre cada 1–1,5 s y cámara siempre en movimiento (respetando máximo 2 cortes: usar atravesar objetos,
   seguir al objeto y zooms como transiciones sin corte).
+
+## 8. Cómo se mueven y expresiones (m1 = rico que se ríe, m2 = compañero de celda hablando; 8 fotogramas/s del vídeo a ×2)
+- Los personajes son 2D (dibujo recortado con piezas: cabeza, pelo, cuerpo, brazos, piernas), NO modelos 3D. Van metidos en la
+  escena 3D como un plano, con sombra en el suelo y teñidos por la luz del sitio. Es lo mismo que hacemos nosotros (pjT → PNG →
+  plano en Blender), pero animado fotograma a fotograma.
+- Boca: cambia en CADA palabra (abierta, media, cerrada, enseñando dientes). Ojos: entornados de suficiencia la mayor parte del
+  tiempo; parpadeo de vez en cuando; de golpe se abren como platos en la reacción.
+- Cabeza: se inclina y gira un poco al hablar (el pelo/sombrero se desplaza respecto a la cara, como un giro de 3/4); el sombrero
+  se ladea al reírse.
+- Cuerpo: nunca quieto. Al reírse el rico echa el cuerpo atrás, levanta una pierna y mueve los brazos (codos marcados); el que habla
+  sube y baja el brazo con la taza y gesticula con la otra mano a cada frase. Respiración/balanceo suave continuo.
+- Los de fondo también actúan: el minero del fondo sigue la acción con los ojos y cambia de cara (sorpresa, desconfianza).
+- Reacciones exageradas y rápidas: de sonrisa chula a ojos enormes en 1–2 fotogramas, sin transición lenta.
+- Transición entre planos: a veces fundido cruzado rápido (m2, «But»: se mezclan los dos planos ~0,2 s).
+
+## 9. Decisión para nosotros
+- Personajes: seguir en 2D con nuestro motor (mismo estilo que ya le gusta), NO hacerlos en 3D en Blender. Para que se muevan como
+  los de Rick: exportar una SECUENCIA de PNG por plano (una imagen por fotograma con boca que habla, parpadeos, cabeza que se
+  inclina, brazos que gesticulan, reacciones) y ponerla en Blender como secuencia de imágenes en el plano del personaje, con la luz
+  y la sombra de la escena. sprites87.js hay que ampliarlo para sacar secuencias (pose/cara/talk por fotograma).
