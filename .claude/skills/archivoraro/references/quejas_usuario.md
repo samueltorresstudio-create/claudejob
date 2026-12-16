@@ -295,3 +295,6 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
   solos son cortos (1–2 s) y, siempre que se pueda, llevan a un personaje en el encuadre (en primer plano reaccionando, asomado, de
   fondo) — como Rick's Clips, donde casi cada plano tiene una cara grande.
 - En la revisión antes de renderizar, contar cuántos segundos hay sin personajes y recortarlos.
+
+## 16-12-2026 · NO PREGUNTAR CADA PASO (el usuario: «no me preguntes, tú hazlo lo mejor que puedas»)
+- No pedir «¿vale o lo cambio?» tras cada boceto: enseñarlo y seguir con lo siguiente. Preguntar solo si algo choca con una regla (p. ej. cambiar planos ya vistos).
