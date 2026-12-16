@@ -117,11 +117,12 @@ def chapa_mate():
 def cortar_piernas(sprite_mat, y_corte):
     t = bpy.data.materials[sprite_mat].node_tree
     if 'corte_piernas' not in t.nodes:
-        tx = [x for x in t.nodes if x.type == 'TEX_IMAGE'][0]; bs = [x for x in t.nodes if x.type == 'BSDF_PRINCIPLED'][0]
+        tx = [x for x in t.nodes if x.type == 'TEX_IMAGE'][0]
+        dst = [l.to_socket for l in t.links if l.from_socket == tx.outputs['Alpha']][0]   # alfa del material (mezcla con transparente)
         uv = t.nodes.new('ShaderNodeUVMap'); sp = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(uv.outputs[0], sp.inputs[0])
         gt = t.nodes.new('ShaderNodeMath'); gt.name = 'corte_piernas'; gt.operation = 'GREATER_THAN'; t.links.new(sp.outputs['Y'], gt.inputs[0])
         mu = t.nodes.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; t.links.new(tx.outputs['Alpha'], mu.inputs[0]); t.links.new(gt.outputs[0], mu.inputs[1])
-        t.links.new(mu.outputs[0], bs.inputs['Alpha'])
+        t.links.new(mu.outputs[0], dst)
     t.nodes['corte_piernas'].inputs[1].default_value = (2300 - y_corte) / 2300
 
 def escena_cabina(g):

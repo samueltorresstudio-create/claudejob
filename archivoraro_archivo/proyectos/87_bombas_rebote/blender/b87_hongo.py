@@ -128,3 +128,10 @@ def mat_vapor():
 
 if __name__ != 'lib': ob = build(1.0, CX=0.0, CY=-14.0)
 result = {'obs': [o.name for o in ob]} if __name__ != 'lib' else {}
+
+# plano 07 (15/16-12-2026): cámara plano((70,14,330),(10,95,0),52) y el avión huyendo POR DELANTE del hongo (enseña la panza al ladearse).
+# En pantalla queda en (0.36, 0.49) a ~72 m. La cúpula vieja (av_cabina, av_marcos) va oculta: se usa cupula87.
+def avion_plano07():
+    import math
+    A = bpy.data.objects['AVION']; A.location = (52, -262, 30); A.rotation_euler = (0.12, -0.45, math.pi + 0.55); A.hide_render = False
+    for o in A.children: o.hide_render = o.name in ('av_cabina', 'av_marcos')

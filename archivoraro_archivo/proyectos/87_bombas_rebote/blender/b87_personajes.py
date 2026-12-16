@@ -15,10 +15,14 @@ def sprite_mat(name, png):
     tx = t.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(os.path.join(SP, png), check_existing=True); tx.extension = 'CLIP'
     tx.image.alpha_mode = 'STRAIGHT'
     t.links.new(tx.outputs['Color'], bs.inputs['Base Color']); t.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
-    # luz propia suave (el dibujo ya trae su sombreado) + luz de la escena encima; sin brillo especular de plástico
-    t.links.new(tx.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = .55
+    # SIN luz propia (regla 15-12: con emisión .55 parecían pegatinas): los ilumina solo la luz de la escena y se tiñen de su color.
+    # Translucidez leve para que un sol a contraluz no los deje negros (el plano es fino como papel).
     bs.inputs['Roughness'].default_value = .9; bs.inputs['Specular IOR Level'].default_value = 0
-    t.links.new(bs.outputs[0], out.inputs[0])
+    bs.inputs['Subsurface Weight'].default_value = 0; bs.inputs['Coat Weight'].default_value = 0
+    tl = t.nodes.new('ShaderNodeBsdfTranslucent'); t.links.new(tx.outputs['Color'], tl.inputs['Color'])
+    mx = t.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .22; t.links.new(bs.outputs[0], mx.inputs[1]); t.links.new(tl.outputs[0], mx.inputs[2])
+    tr = t.nodes.new('ShaderNodeBsdfTransparent'); ma = t.nodes.new('ShaderNodeMixShader'); t.links.new(tx.outputs['Alpha'], ma.inputs[0])
+    t.links.new(tr.outputs[0], ma.inputs[1]); t.links.new(mx.outputs[0], ma.inputs[2]); t.links.new(ma.outputs[0], out.inputs[0])
     try: m.surface_render_method = 'DITHERED'
     except Exception: pass
     return m
