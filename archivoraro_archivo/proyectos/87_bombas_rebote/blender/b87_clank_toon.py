@@ -70,7 +70,7 @@ def aplicar():
         est.scale = (s, s, s); est.keyframe_insert('scale', frame=f)
     # grietas negras dibujadas en el casco (se quedan): ramas en zigzag desde el punto del golpe
     kill('grietas_clank'); random.seed(87)
-    cu = bpy.data.curves.new('grietas_clank', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .018; cu.bevel_resolution = 1
+    cu = bpy.data.curves.new('grietas_clank', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .011; cu.bevel_resolution = 1
     for k in range(7):
         a = 2 * math.pi * k / 7 + random.uniform(-.3, .3); L = random.uniform(.5, 1.0); p = [Vector((0, 0, 0))]
         for j in range(4):
@@ -79,8 +79,8 @@ def aplicar():
         for i, q in enumerate(p): sp.points[i].co = (q.x, q.y, q.z, 1)
     mg = bpy.data.materials.get('grieta87') or bpy.data.materials.new('grieta87'); mg.use_nodes = True
     mg.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.01, .01, .012, 1)
-    cu.materials.append(mg); gr = bpy.data.objects.new('grietas_clank', cu); col.objects.link(gr); gr.location = HULL - Vector((0, .02, 0)); gr.rotation_euler = TILT
-    for f, s in ((HIT - 1, 0), (HIT, 2.2)):
+    cu.materials.append(mg); gr = bpy.data.objects.new('grietas_clank', cu); col.objects.link(gr); gr.location = HULL + Vector((.9, -.12, .75)); gr.rotation_euler = TILT   # encima de la línea de agua, a un lado de la bomba (que no parezca un arbolito en el agua)
+    for f, s in ((HIT - 1, 0), (HIT, 1.3)):
         gr.scale = (s, s, s); gr.keyframe_insert('scale', frame=f)
     return dom.name
 
