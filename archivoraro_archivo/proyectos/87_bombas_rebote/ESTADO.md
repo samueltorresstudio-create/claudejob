@@ -16,3 +16,20 @@
 - Montar el espacio de trabajo: `bash preparar_87.sh <carpeta>` y `WS=<carpeta> node boc87.js planos87.json <salida>`.
 - Arreglado en esta vuelta: respaldos de asientos que asomaban por la cúpula, salpicadura de bolas (parecía jabón) → láminas, espuma del agua con forma de gusanos → vetas finas, bomba negra → oliva, montañas que tapaban el cielo, cubierta que se veía negra (cara única), marcos de la cúpula que tapaban caras, mesa del capitán bajo la barandilla.
 - Pendiente: el texto «CLANG» y los destellos 2D de los efectos, el desenfoque de giro de la bomba y de las hélices, la vista submarina, el capitán cayendo al agua.
+
+## Cámaras de los planos reales con personajes (16-12-2026, noche)
+- Script nuevo `blender/b87_camaras.py`: diccionario PLANOS con una cámara por plano (`cam87_pXX`) que se mueve (clave en f0 y f1), AVION
+  colocado por plano, personajes del plano visibles y mirando a su cámara, y efectos solo en su plano (hongo en p08, SIM87 en p04,
+  SIMC87 en p07). Cada objeto guarda `_hr87` = si estaba oculto de origen: montar() nunca enseña dominios ni agua inicial.
+  Uso en Blender: exec de b87_agua_camara.py, b87_personajes.py y b87_camaras.py; `montar('p05_capitan', sprite)`.
+- 10 planos: p01 gancho rasante (pilotos en la cúpula) · p02 cabina (los dos de frente, cámara del boceto aprobado) · p03 bomba bajo la
+  panza · p04 primer bote con el avión subiendo encima del barco · p05 capitán desayunando · p06 rebotes con el capitán en la borda, salvavidas,
+  boyas y red detrás · p07 clank · p08 hongo con el avión delante · p09 capitán en el agua · p10 primer plano del copiloto.
+- Hoja: `bocetos/hoja_planos_87_v1.jpg` (+ `bocetos/planos_v1_XX_*.jpg`). Escena guardada en `escena87.blend`.
+- Fallos encontrados y arreglados: el hongo ya crecido y las metabolas salían en todos los planos; al enseñar SIM87 salía el dominio de la
+  sim (pared blanca); las cámaras de cabina/copiloto quedaban dentro del morro; el capitán de p06 FLOTABA fuera del barco: la cubierta se
+  estrecha hacia popa (borde y=-13,5 en x=40, -12,1 en x=50, -10,2 en x=56). Encuadre de p06 buscado por cálculo (cubierta bajo los pies y
+  boyas por encima del borde).
+- Blender se cerró solo con un `scene.ray_cast` global (sims/metabolas): usar `obj.ray_cast` sobre objetos sueltos.
+- Falta: personajes animados (secuencias PNG por plano: boca, parpadeo, gestos; ANALISIS_3videos §9), la bomba saltando en p06, la taza que
+  cae, protagonismo en p03/p07/p08 (pilotos/marinero muy pequeños), unir los planos con la cámara viajera (máx. 2 cortes) y los tiempos con la voz.
