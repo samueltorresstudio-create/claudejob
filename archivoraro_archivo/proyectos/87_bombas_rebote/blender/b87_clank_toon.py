@@ -51,7 +51,7 @@ def aplicar():
     bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=.07, radius2=.0, depth=9)
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'Y')); bm.to_mesh(sk); bm.free()
     cb = bpy.data.materials['chispa87'].node_tree.nodes['Principled BSDF']
-    cb.inputs['Base Color'].default_value = (1, .95, .55, 1); cb.inputs['Emission Color'].default_value = (1, .88, .35, 1); cb.inputs['Emission Strength'].default_value = 25
+    cb.inputs['Base Color'].default_value = (1, .75, .1, 1); cb.inputs['Emission Color'].default_value = (1, .7, .05, 1); cb.inputs['Emission Strength'].default_value = 6
     st = bpy.data.objects['emisor_chispas'].particle_systems[0].settings; st.count = 220; st.size_random = .4; st.lifetime = 7; st.particle_size = .11; st.normal_factor = 11
     se = bpy.data.objects['emisor_chispas']; se.location = HULL - Vector((0, .3, 0)); se.rotation_euler = TILT
     lo = bpy.data.objects.get('destello_clank')

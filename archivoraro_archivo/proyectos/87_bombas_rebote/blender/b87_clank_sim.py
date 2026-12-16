@@ -22,8 +22,9 @@ def traj(f):
         y = WALL - .87 - (HIT - f) * .45; z = .45 + .5 * math.sin(min(1, (HIT - f) / 6) * math.pi)
         return Vector((X0, y, z)), -(f - 1) * .7
     u = f - HIT    # rebota un palmo hacia atrás y cae pegada al casco, se hunde
-    y = WALL - .87 - .25 * math.sin(min(1, u / 6) * math.pi / 2); z = .45 + .25 * u - .09 * u * u
-    return Vector((X0, y, max(z, -3.0))), -(HIT - 1) * .7 - u * .25
+    y = WALL - .87 - .25 * math.sin(min(1, u / 6) * math.pi / 2); z = .45 + .25 * u - .05 * u * u
+    # 16-12: se hunde más despacio y se queda a z -0.9 (antes llegaba a -3 y chocaba con el fondo de la caja → el agua se disparaba en f18)
+    return Vector((X0, y, max(z, -0.9))), -(HIT - 1) * .7 - u * .25
 
 piv = bpy.data.objects.new('bomba_clank', None); col.objects.link(piv)
 for s in (bpy.data.objects['bomba'], bpy.data.objects['bomba_det']):
