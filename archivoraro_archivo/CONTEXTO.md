@@ -915,3 +915,9 @@ Datos de esta versión:
 - (87, 15-12) **REGLA DEL USUARIO: la IDEA y el INVENTO tienen que ser REALES; los EFECTOS ESPECIALES pueden ser lo más ilógicos y exagerados posible** (una bomba pequeña con explosión de hongo nuclear, un puñetazo al suelo que hace un cráter). No poner pegas de realismo a los efectos. Guion v3 del 87: explosión = hongo nuclear de fuego.
 
 - (87, 15-12) **Bocetos v1 hechos y subidos**, pendientes de validar: `proyectos/87_bombas_rebote/bocetos/` (hoja `hoja_bocetos_87_v1.jpg`). Estado al detalle y lo que falta en `proyectos/87_bombas_rebote/ESTADO.md`.
+
+## 86 v18 CON VOZ (16-12-2026)
+- Voz del usuario: audio/voz86_original.mp3 (ElevenLabs, 73,3 s, «muchas pausas»). Sin Whisper: three/alinear86.py (pausas + DP, como el 84) → audio/words86_voz.json; three/recortar86.py: voz al 104 %, pausas recortadas (coma .10, fin de trozo .15, entre frases .20, suspense .26), «con un francotirador…» en 5,0 s, frase 2 en 8,53 s (tras el ¡ping!), respiro antes de los cortes, «¡Zas!» 1,55 s tras «vuelve» → audio/voz86_recortada.wav + audio/words86.json (los wav no se suben: se regeneran).
+- video86.py usa audio/words86.json si existe (SINVOZ=1 para la versión sin voz); audio86.py mezcla la voz (música agachada, como el 85). TOT 70,66 s.
+- Arreglos: hueco de 2,2 s sin voz (6,4–8,5) → «con un francotirador…» más tarde; dm quieto 1 s al ajustar el fusil (19,2 s) → nueva clave T_FUSIL+.55.
+- Comprobador (comp23): 1 error = el punto a mano «nada aparece ya puesto / entradas extravagantes y efectos pequeños en todo el vídeo», no comprobado (no se marcó por honestidad). Se le pasó el _VER, descripciones (textos/publicar_86_dormilon.txt) y portada: segundo 21,5 (su cara grande con la mira del francotirador encima).

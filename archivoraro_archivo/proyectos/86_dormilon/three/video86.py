@@ -531,6 +531,7 @@ def k_dm():
          (T_LEV, dict(who="dm", foot=DMBOX, face="k_chulo", legIK=DE_PIE, lean=4, look=[-6, -4], zBias=.5, pose=QUIETO, bl=.4)),
          (T_LEV + .4, dict(who="dm", face="k_chulo", lean=4, look=[6, -6], ruta=[DMBOX, [1.0, 1.2], [1.0, 0.25], DM_ATA], t1=T_FUSIL)),
          (T_FUSIL, dict(who="dm", foot=DM_ATA, face="k_chulo", pose=AJUSTA, lean=4, head=[0, -6, 6], look=[12, -10], zBias=.6, fija=1, bl=.3)),
+         (T_FUSIL + .55, dict(who="dm", foot=DM_ATA, face="k_esfuerzo", pose=P2([460, -385], [395, -325], 1, 1), lean=7, head=[0, -10, 9], look=[14, -12], zBias=.6, fija=1, bl=.25)),   # v18: se inclina hacia la mira (no se queda quieto)
          (SALTOS[1] - .1, dict(who="dm", foot=DM_ATA, face="k_esfuerzo", pose=AJUSTA, lean=6, head=[0, -8, 8], look=[14, -10], zBias=.6, fija=1, bl=.25)),   # concentrado
          (SALTOS[4] - .05, dict(who="dm", foot=DM_ATA, face="k_chulo", pose=AJUSTA, lean=3, head=[0, -4, 6], look=[14, -12], zBias=.6, fija=1, bl=.25)),     # «un solo punto»: ahí
          (T_SCOPE_OUT + .4, dict(who="dm", foot=DM_ATA, face="k_contento", pose=AJUSTA, lean=2, head=[0, -4, 4], look=[12, -10], zBias=.6, fija=1, bl=.3)),

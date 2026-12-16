@@ -1,7 +1,7 @@
 # recortar86.py: acorta las pausas de la voz de ElevenLabs (el usuario: «hay un montón de pausas, ajústalo bien») y la
 # coloca sobre el vídeo: → audio/voz86_recortada.wav + audio/words86.json (tiempos finales, los que usa video86.py).
 # Pausas: dentro de frase tras coma .10 s, tras «…/:/./?/!» .15, entre frases .20; suspense «brilla… brilla…» y «negra…» .26. Voz al 104 %.
-# Huecos fijos que pide la imagen: frase 1 «con un francotirador…» cuando la cámara gira a la colina (≥ 3,95 s); frase 2 en 8,53 s
+# Huecos fijos que pide la imagen: frase 1 «con un francotirador…» con el zoom a la plancha (5,0 s); frase 2 en 8,53 s
 # (tras el ¡ping!, como el clip medido); antes de los cortes (frases 10 y 12) un respiro; «¡Zas!» 1,55 s después de «vuelve» (el vuelo de la gorra).
 import json, os, re, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)) + '/../audio/'
@@ -25,7 +25,7 @@ for k, c in enumerate(ch):
     s0, s1 = c[0][0] - PAD, c[-1][1] + PAD
     if k: out_t = place[-1][2] + (place[-1][1] - place[-1][0]) - 2 * PAD + gap_after(ch[k - 1], c)
     li, w0 = c[0][3], c[0][2]
-    if li == 0 and w0 == 'con': out_t = max(out_t, 3.95)
+    if li == 0 and w0 == 'con': out_t = max(out_t, 5.0)    # v18b: «francotirador» con el zoom a la plancha, «cazándolos» mientras apunta (sin hueco de voz > 1,8 s)
     if li == 1 and c[0] is [x for x in R if x[3] == 1][0]: out_t = 8.53
     if li in (9, 11) and c[0] is [x for x in R if x[3] == li][0]: out_t += .25
     if li == 14 and w0 == '¡Zas!':
