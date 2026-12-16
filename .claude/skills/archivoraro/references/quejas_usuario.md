@@ -289,3 +289,9 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - Interacción: lo que pasa en el mundo le afecta (salpicadura que lo moja, viento que mueve la ropa/bufanda, sacudida del avión que
   lo mueve, polvo, destello que lo ilumina) y él afecta al mundo (coge y mueve objetos, se refleja en el agua, deja huella/polvo).
 - Mismo acabado que el fondo: mismo desenfoque/motion blur, misma neblina de distancia y mismo etalonaje.
+
+## 16-12-2026 · ⛔ PROTAGONISMO DE LOS PERSONAJES (el usuario: «quiero protagonismo de los personajes, que la mayoría del tiempo aparezcan en pantalla. La mayoría del tiempo»)
+- Los personajes salen en pantalla la MAYOR PARTE del vídeo (objetivo ≥ 70 % del tiempo). Los planos de efecto, objeto o escenario
+  solos son cortos (1–2 s) y, siempre que se pueda, llevan a un personaje en el encuadre (en primer plano reaccionando, asomado, de
+  fondo) — como Rick's Clips, donde casi cada plano tiene una cara grande.
+- En la revisión antes de renderizar, contar cuántos segundos hay sin personajes y recortarlos.
