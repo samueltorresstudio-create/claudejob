@@ -1,3 +1,22 @@
+86 · EL DORMILÓN — guion v17 PARA ELEVENLABS (16-12-2026), el que se graba (coincide con FR de video86.py; etiquetas al principio de la línea)
+Este soldado ata su fusil a un poste… y se echa a dormir, con un francotirador enemigo cazándolos.
+[angry] Su sargento le da una patada: «¡Nos están cazando… y tú echándote la siesta!»
+Pero él ni abre los ojos. Solo dice: «Cuando se apague la lucecita, despiértame.»
+Y se pone más raro. Pasa la tarde moviendo el fusil milímetro a milímetro, mirando un solo punto de la colina.
+Luego ata una cuerda al gatillo… y se la enrolla en el dedo.
+[sarcastic] Los demás ya le llaman «el dormilón». «Dormilón, ¿te traemos la almohada?»
+Mientras, en la colina, ese francotirador está tranquilo detrás de una plancha de acero.
+Mira y dispara por un agujerito del tamaño de una moneda, y nuestras balas le rebotan.
+Y ese agujerito es justo su error.
+Verás: es como la mirilla de la puerta de casa.
+Si ves luz, no hay nadie al otro lado. Si se pone negra… alguien está mirando.
+Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.
+[tense] Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.
+No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.
+¡Zas! En toda la cabeza del dormilón, que se despierta de golpe:
+[deadpan] [slowly] «¿Ya se ha apagado… la lucecita?»
+
+============================================================================================================
 86 · EL DORMILÓN — guion v1c (estrella → lucecita, cordel → cuerda; «caballete» → «poste», el usuario: no se entiende) (13-12-2026). Idea: tanda 24, nº 1 (fusiles fijos de la 1.ª GM + mirilla). Plantilla: 82.
 Voz: ElevenLabs «Stickmans», estabilidad «Natural». ≈199 palabras ≈ 67 s a 2,97 palabras/s. «Verás:» al 66 %.
 Pedido del usuario: «muy interactiva y fluida, con muchas animaciones y efectos especiales, que no sea aburrida».
