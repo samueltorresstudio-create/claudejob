@@ -7,6 +7,9 @@ import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
 WALL = -12.15; X0 = 6.0; HIT = 12
 hp = Vector((X0, WALL - .02, .45 + .3))
+# el casco REAL está más fuera que la pared de la sim (y ≈ -12.56 a z .75, se abre hacia arriba): estrella, grietas y chispas van en su
+# superficie, inclinadas como el casco (-0.22 rad en x). La estrella va un poco por DELANTE (dibujo animado: tapa el golpe, no se esconde).
+HULL = Vector((X0, -12.6, 1.0)); TILT = (-0.22, 0, 0)
 col = bpy.data.collections['SIMC87']
 
 def kill(n):
@@ -49,7 +52,10 @@ def aplicar():
     bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'Y')); bm.to_mesh(sk); bm.free()
     cb = bpy.data.materials['chispa87'].node_tree.nodes['Principled BSDF']
     cb.inputs['Base Color'].default_value = (1, .95, .55, 1); cb.inputs['Emission Color'].default_value = (1, .88, .35, 1); cb.inputs['Emission Strength'].default_value = 25
-    st = bpy.data.objects['emisor_chispas'].particle_systems[0].settings; st.count = 90; st.size_random = .3; st.lifetime = 6
+    st = bpy.data.objects['emisor_chispas'].particle_systems[0].settings; st.count = 220; st.size_random = .4; st.lifetime = 7; st.particle_size = .11; st.normal_factor = 11
+    se = bpy.data.objects['emisor_chispas']; se.location = HULL - Vector((0, .3, 0)); se.rotation_euler = TILT
+    lo = bpy.data.objects.get('destello_clank')
+    if lo: lo.location = HULL - Vector((0, .8, 0))
     # estrella de impacto
     kill('estrella_clank'); n = 10; pts = []
     for i in range(2 * n):
@@ -57,10 +63,10 @@ def aplicar():
         pts.append((r * math.cos(a), 0, r * math.sin(a)))
     me = bpy.data.meshes.new('estrella_clank'); me.from_pydata([(0, 0, 0)] + pts, [], [(0, i + 1, (i + 1) % (2 * n) + 1) for i in range(2 * n)])
     ms = bpy.data.materials.get('estrella87') or bpy.data.materials.new('estrella87'); ms.use_nodes = True; b = ms.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (1, .97, .75, 1); b.inputs['Emission Color'].default_value = (1, .95, .6, 1); b.inputs['Emission Strength'].default_value = 30
-    me.materials.append(ms); est = bpy.data.objects.new('estrella_clank', me); col.objects.link(est); est.location = hp - Vector((0, .03, 0))
+    b.inputs['Base Color'].default_value = (1, .8, .15, 1); b.inputs['Emission Color'].default_value = (1, .78, .12, 1); b.inputs['Emission Strength'].default_value = 12
+    me.materials.append(ms); est = bpy.data.objects.new('estrella_clank', me); col.objects.link(est); est.location = HULL - Vector((-.35, .55, -.25)); est.rotation_euler = TILT
     est.visible_shadow = False
-    for f, s in ((HIT - 1, 0), (HIT, 1.5), (HIT + 1, 1.1), (HIT + 2, .4), (HIT + 3, 0)):
+    for f, s in ((HIT - 1, 0), (HIT, 1.9), (HIT + 1, 1.5), (HIT + 2, .6), (HIT + 3, 0)):
         est.scale = (s, s, s); est.keyframe_insert('scale', frame=f)
     # grietas negras dibujadas en el casco (se quedan): ramas en zigzag desde el punto del golpe
     kill('grietas_clank'); random.seed(87)
@@ -73,9 +79,37 @@ def aplicar():
         for i, q in enumerate(p): sp.points[i].co = (q.x, q.y, q.z, 1)
     mg = bpy.data.materials.get('grieta87') or bpy.data.materials.new('grieta87'); mg.use_nodes = True
     mg.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.01, .01, .012, 1)
-    cu.materials.append(mg); gr = bpy.data.objects.new('grietas_clank', cu); col.objects.link(gr); gr.location = hp - Vector((0, .015, 0))
-    for f, s in ((HIT - 1, 0), (HIT, 1)):
+    cu.materials.append(mg); gr = bpy.data.objects.new('grietas_clank', cu); col.objects.link(gr); gr.location = HULL - Vector((0, .02, 0)); gr.rotation_euler = TILT
+    for f, s in ((HIT - 1, 0), (HIT, 2.2)):
         gr.scale = (s, s, s); gr.keyframe_insert('scale', frame=f)
     return dom.name
 
 result = {'dominio': aplicar()}
+
+# ---- PROTAGONISMO (16-12): marinero asomado a un ojo de buey del casco, encima de la bomba. Antes del golpe mira tranquilo
+# (k_chulo) y en el golpe pone cara de susto (k_sorpresa). Disco del tamaño del cristal con la cabeza del sprite mapeada; fondo azul
+# oscuro del interior; brillo de cristal por encima. Sprites: three/sprites87_clank.json → mr_ojobuey_*.png
+def marinero_ojo_buey(SP=r"C:\Users\PC CASA\AppData\Local\Temp\claude\s\544784292042\scratchpad\sprites87"):
+    import os
+    C = Vector((7.2, -13.356, 4.4)); R = .19
+    def mat(name, png):
+        m = bpy.data.materials.get(name) or bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree
+        for n in list(t.nodes): t.nodes.remove(n)
+        out = t.nodes.new('ShaderNodeOutputMaterial'); bs = t.nodes.new('ShaderNodeBsdfPrincipled')
+        tx = t.nodes.new('ShaderNodeTexImage'); tx.image = bpy.data.images.load(os.path.join(SP, png), check_existing=True); tx.extension = 'CLIP'
+        mx = t.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = (.05, .07, .11, 1)
+        t.links.new(tx.outputs['Alpha'], mx.inputs['Factor']); t.links.new(tx.outputs['Color'], mx.inputs['B'])
+        t.links.new(mx.outputs['Result'], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = .08; bs.inputs['Coat Weight'].default_value = .6
+        t.links.new(bs.outputs[0], out.inputs[0]); return m
+    def disco(name, png):
+        kill(name); bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=48, radius=R)
+        bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
+        me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); uv = me.uv_layers.new(name='UVMap'); S = 300
+        for p in me.polygons:
+            for li in p.loop_indices:
+                v = me.vertices[me.loops[li].vertex_index].co; uv.data[li].uv = ((695 - v.x / R * S) / 1400, 1 - (775 - v.z / R * S) / 2300)
+        me.materials.append(mat('m_' + name, png)); ob = bpy.data.objects.new(name, me); col.objects.link(ob); ob.location = C; return ob
+    a = disco('ojobuey_mr_normal', 'mr_ojobuey_normal.png'); b = disco('ojobuey_mr_susto', 'mr_ojobuey_sorpresa.png')
+    for ob, vis in ((a, (True, False)), (b, (False, True))):
+        for f, hidden in ((HIT - 1, not vis[0]), (HIT, not vis[1])):
+            ob.hide_render = hidden; ob.keyframe_insert('hide_render', frame=f)
