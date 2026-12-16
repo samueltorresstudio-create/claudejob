@@ -61,11 +61,15 @@ def key_hide(o, ventanas, prop='hide_render'):
     """o visible solo dentro de las ventanas [(f0, f1)]; claves CONSTANT."""
     if o.animation_data and o.animation_data.action:
         for fc in fcurves(o.animation_data.action):
-            if fc.data_path in ('hide_render', 'hide_viewport'): fc.keyframe_points.clear()
+            if fc.data_path == prop: fc.keyframe_points.clear()   # SOLO la propiedad que se anima (antes borraba también la otra y todo quedaba oculto)
     def put(f, h):
         setattr(o, prop, h); o.keyframe_insert(prop, frame=f)
+    vs = []                                     # juntar ventanas que se solapan (planos seguidos): si no, el final de una tapa el principio de la otra
+    for a, b in sorted(ventanas):
+        if vs and a <= vs[-1][1]: vs[-1][1] = max(vs[-1][1], b)
+        else: vs.append([a, b])
     put(1, True)
-    for a, b in ventanas: put(a, False); put(b, True)
+    for a, b in vs: put(max(1, a), False); put(b, True)
     for a in acciones(o):
         for fc in fcurves(a):
             if fc.data_path == prop:
@@ -77,7 +81,9 @@ def col_hide(c, ventanas):
     c.hide_render = False
     objs = list(c.objects) + [o for ch in c.children_recursive for o in ch.objects]   # lista ANTES de tocar nada (iterar all_objects mientras se anima tumba Blender)
     for o in objs:
-        if '_fuera87' not in o: o['_fuera87'] = bool(o.hide_render)
+        if '_fuera87' not in o:     # fuera siempre: los que estaban fuera en el original (_hr87: dominios, efectores) o los que ya animan su propia visibilidad (anillos, ojo de buey)
+            propia = any(fc.data_path == 'hide_render' for ac in acciones(o) for fc in fcurves(ac))
+            o['_fuera87'] = bool(o.get('_hr87', o.hide_render)) or propia
         if o['_fuera87']: continue
         key_hide(o, ventanas); key_hide(o, ventanas, 'hide_viewport')
 
@@ -203,7 +209,10 @@ def mat_seq(name, first_png, corte=None):
     bs.inputs['Roughness'].default_value = .9; bs.inputs['Specular IOR Level'].default_value = 0
     t.links.new(tx.outputs['Color'], bs.inputs['Base Color'])
     tl = t.nodes.new('ShaderNodeBsdfTranslucent'); t.links.new(tx.outputs['Color'], tl.inputs['Color'])
-    mx = t.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .22; t.links.new(bs.outputs[0], mx.inputs[1]); t.links.new(tl.outputs[0], mx.inputs[2])
+    # 17-12: salían grises (AgX apaga el blanco con poca luz). El dibujo emite un poco de su propio color (colores del dibujo aprobados)
+    # y sigue recibiendo la luz y las sombras del escenario (no es pegatina): base + emisión 0.55, sin translúcido.
+    t.links.new(tx.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = .55
+    mx = t.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = 0.0; t.links.new(bs.outputs[0], mx.inputs[1]); t.links.new(tl.outputs[0], mx.inputs[2])
     alpha = tx.outputs['Alpha']
     if corte is not None:          # piernas cortadas (sentados en la cabina): alfa 0 por debajo de v = corte
         uvn = t.nodes.new('ShaderNodeTexCoord'); sp = t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(uvn.outputs['UV'], sp.inputs[0])
@@ -256,10 +265,11 @@ def sombra_contacto(o, r=.55):
     s.location = o.matrix_world.translation + Vector((0, 0, .015)); s.visible_shadow = False
     return s
 
+BAJA = 0.28      # 17-12: los pilotos flotaban sobre el asiento; se hunden en él (el cojín de delante tapa el corte de las piernas)
 def personajes(cam):
     # pilotos sentados en la cabina (pies y cortes como b87_cupula; H = 1.25)
-    pi = sprite_seq('pi', 'pi', 1.25, (-0.42, 3.85, 0.72), parent=A, corte=(2600 - 1800) / 2600, cam=cam)
-    cp = sprite_seq('cp', 'cp', 1.25, (0.44, 3.85, 0.76), parent=A, corte=(2600 - 1885) / 2600, cam=cam)
+    pi = sprite_seq('pi', 'pi', 1.25, (-0.42, 3.85, 0.72 - BAJA), parent=A, corte=(2600 - 1800) / 2600, cam=cam)
+    cp = sprite_seq('cp', 'cp', 1.25, (0.44, 3.85, 0.76 - BAJA), parent=A, corte=(2600 - 1885) / 2600, cam=cam)
     vent_av = [(PL[n]['f0'] - 3, PL[n]['f1'] + 3) for n in ('S01_gancho', 'S02_cabina', 'S03_bomba', 'S04_cabina', 'S05_suelta', 'S06_bote', 'S07_veras', 'S13_hongo', 'S15_copiloto')]
     for o in (pi, cp): key_hide(o, vent_av); key_hide(o, vent_av, 'hide_viewport')
     # capitán: en la mesa del desayuno, en la borda, en el agua
@@ -285,6 +295,7 @@ def rel(t, p, l):
     loc, rot = avion(t); M = Matrix.Translation(loc) @ rot.to_matrix().to_4x4()
     return M @ Vector(p), M @ Vector(l)
 
+BPOS = {}
 def bomba_reb_pos(f):
     SC.frame_set(f); return bpy.data.objects['bomba_rebote'].matrix_world.translation.copy()
 
@@ -301,10 +312,10 @@ def planos_camara():
     orb = []
     for i, u in enumerate((0, .25, .5, .75, 1)):
         a = math.radians(-70 + 95 * u); r = 8.5 - 1.5 * u
-        orb.append((u, (c.x + r * math.cos(a), c.y + r * math.sin(a), c.z + .8 + 1.2 * u), (c.x, c.y, c.z + .2), 42))
-    P['S07_veras'] = ('abs', orb)
+        orb.append((u, (r * math.cos(a), r * math.sin(a), .8 + 1.2 * u), (0, 0, .2), 42))
+    P['S07_veras'] = ('bomba', orb)      # 17-12: la órbita va PEGADA a la bomba (antes giraba sobre un punto fijo y la bomba se salía del cuadro)
     P['S08_capitan'] = ('abs', [(0, (55.4, -10.6, 12.9), (53.6, -3.0, 11.85), 30), (1, (54.4, -10.0, 12.7), (53.6, -2.8, 11.8), 30)])
-    P['S09_redes'] = ('abs', [(0, (27.0, -53.5, 1.5), (13.0, -40.4, .1), 40), (1, (23.0, -51.0, 1.2), (12.0, -40.4, -.1), 40)])
+    P['S09_redes'] = ('abs', [(0, (21.5, -50.5, 1.9), (13.8, -40.8, .9), 40), (.55, (21.0, -50.0, 1.8), (15.6, -41.6, 1.2), 40), (1, (20.6, -49.4, 1.7), (17.0, -42.2, 1.3), 38)])   # barre de la red al marinero   # 17-12: cerca de la red levantada y del marinero
     P['S10_bombas'] = ('abs', [(0, (46.6, -5.8, 13.1), (36.0, -40, 2.0), 42), (1, (45.8, -6.6, 12.7), (37.0, -40, 1.4), 42)])
     t0, t1 = PL['S11_rebotes']['t0'], PL['S11_rebotes']['t1']; L = t1 - t0
     P['S11_rebotes'] = ('abs', [(0, (45.6, -6.8, 12.6), (38.0, -40, 1.0), 40), ((TT['rebote3'] - t0) / L, (45.2, -7.2, 12.4), (37.0, -40, .8), 40),
@@ -312,7 +323,7 @@ def planos_camara():
     P['S12_clank'] = ('abs', [(0, (13.5, -25.5, 2.2), (6.6, -13.0, 2.6), 40), (1, (11.0, -21.5, 3.0), (6.9, -13.0, 3.2), 38)])
     cam_h = bpy.data.objects['Camera']; fw = cam_h.matrix_world.to_3x3() @ Vector((0, 0, -1))
     P['S13_hongo'] = ('abs', [(0, (70, -330, 14), tuple(Vector((70, -330, 14)) + fw * 60), 52), (1, (64, -338, 12), tuple(Vector((64, -338, 12)) + fw * 60 + Vector((0, 0, 8))), 56)])
-    P['S14_agua'] = ('abs', [(0, (43.2, -27.5, .7), (40, -20.5, 1.1), 38), (1, (41.8, -26.4, .9), (40, -20.5, 1.1), 38)])
+    P['S14_agua'] = ('abs', [(0, (42.4, -25.6, .6), (40, -20.5, .55), 38), (1, (41.4, -24.7, .75), (40, -20.5, .6), 36)])   # más cerca del capitán y su taza
     u_pull = (63.95 - PL['S15_copiloto']['t0']) / (PL['S15_copiloto']['t1'] - PL['S15_copiloto']['t0'])
     P['S15_copiloto'] = ('rel', [(0, (.75, 6.1, 2.15), (.44, 3.85, 1.75), 34), (u_pull, (.65, 5.9, 2.1), (.44, 3.85, 1.75), 34), (1, (10, 34, 7), (0, 0, 0), 48)])
     return P
@@ -326,6 +337,8 @@ def pose_plano(P, n, f):
     else:
         _, p, l, fov = ks[-1]; p, l = Vector(p), Vector(l)
     if modo == 'rel': p, l = rel(tF(f), p, l)
+    if modo == 'bomba':
+        c = BPOS.get(f) or BPOS.setdefault(f, bomba_reb_pos(f)); p, l = c + Vector(p), c + Vector(l)
     return Vector(p), look(p, l), fov
 
 def animar_camara():
@@ -374,15 +387,21 @@ def ocultar_viejos():
     # sprites y cámaras de las pruebas anteriores (b87_cupula / b87_camaras): fuera del render
     for o in bpy.data.objects:
         if o.name.startswith('pj_'): o.hide_render = o.hide_viewport = True
-        for k in ('_hr87',):
-            if k in o: del o[k]
+
+def cielo():
+    # 17-12: el horizonte salía GRIS (azul muy pálido que AgX apaga). Degradado más azul desde el horizonte.
+    nt = SC.world.node_tree
+    for n in nt.nodes:
+        if n.type == 'VALTORGB':
+            e = n.color_ramp.elements; e[0].position = 0.0; e[0].color = (.34, .6, .98, 1); e[1].position = .32; e[1].color = (.03, .25, .86, 1)
 
 def montar():
     r = {}
-    render_cfg(); ocultar_viejos()
+    render_cfg(); ocultar_viejos(); cielo()
     r['efectos'] = mover_efectos(); ventanas_efectos()
     animar_avion(); espuma_helices(); barco()
     cam = animar_camara()
     personajes(cam)
+    exec(open(os.path.join(os.path.dirname(bpy.data.filepath), 'b87_props.py'), encoding='utf8').read(), globals()); r['props'] = props()
     SC.frame_set(1)
     return r

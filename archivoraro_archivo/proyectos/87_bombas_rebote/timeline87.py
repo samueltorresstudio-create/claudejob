@@ -148,6 +148,11 @@ ACT = {
                         (60.0, dict(face='k_sorpresa', look=[0, 0]))],
                 habla=[(l(12, .45)[0], l(12)[1])],
                 risa=[(l(12)[0] + .1, l(12, .42)[0])]),
+    # --- marinero enemigo (17-12): en una balsa junto a las boyas, enseña la red y se ríe de los torpedos enredados (personajes ≥70 %)
+    'mr': dict(who='mr', planos=['S09_redes'],
+               claves=[(33.8, dict(face='k_chulo', pose=dict(L={'d': [-10, 470]}, R={'d': [300, 160], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[20, 10])),
+                       (l(10, .45)[0], dict(face='k_contento', pose=dict(L={'d': [-10, 470]}, R={'d': [260, 220], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[25, 15]))],
+               risa=[(l(10, .5)[0], 38.6)]),
 }
 ESTADO_PIE = {'noShadow': True}
 
