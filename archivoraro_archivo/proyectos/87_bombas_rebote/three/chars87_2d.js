@@ -166,7 +166,11 @@ if (window.ACT && ACT.PROP) {
     <path d="M108,-60 C108,-10 100,20 86,40" stroke="#c9c2b4" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
     <ellipse cx="68" cy="-74" rx="62" ry="14" fill="#5a3418" stroke="${TKc}" stroke-width="9"/><ellipse cx="68" cy="-74" rx="62" ry="14" fill="none" stroke="#e4bc46" stroke-width="4"/></g>`;
   // los objetos de KEEP87 no giran con el brazo y miran hacia fuera del cuerpo (la mano agarra el asa)
-  const KEEP87 = { taza: 'taza87' }, _drawArm = ACT.drawArm;
+  // PALANCA v2 (17-12): la vieja era un palito fino encima del puño que parecía un DEDO levantado (y los personajes no tienen dedos).
+  // Ahora es la palanca de suelta de bombas: varilla gorda que BAJA desde el puño hasta una base con ranura, bola roja por encima del puño. Siempre derecha.
+  ACT.PROP.palanca87 = (s) => `<g transform="scale(${s.toFixed(3)})"><rect x="-22" y="-6" width="44" height="700" rx="12" fill="#5a5e66" stroke="${TKc}" stroke-width="10"/><path d="M-8,10 L-8,690" stroke="#9aa0aa" stroke-width="8"/>
+    <circle cx="0" cy="-60" r="46" fill="#d0342a" stroke="${TKc}" stroke-width="9"/><circle cx="-13" cy="-71" r="11" fill="#ff9a8a"/></g>`;
+  const KEEP87 = { taza: 'taza87', palanca: 'palanca87' }, _drawArm = ACT.drawArm;
   ACT.drawArm = (sh, A, o) => { if (!A || !KEEP87[A.prop]) return _drawArm(sh, A, o);
     const sd = A.h[0] >= sh[0] ? 1 : -1, B =   /* mano por fuera del hombro: taza hacia fuera; mano cruzada hacia la cara: taza hacia la boca */ Object.assign({}, A, { prop: undefined }), g = _drawArm(sh, B, o);
     const pr = `<g transform="translate(${A.h[0].toFixed(1)},${(A.h[1] + 6).toFixed(1)})">${ACT.PROP[KEEP87[A.prop]](A.ps || 1, sd)}</g>`;

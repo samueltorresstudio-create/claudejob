@@ -72,9 +72,14 @@ def key_hide(o, ventanas, prop='hide_render'):
                 for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 
 def col_hide(c, ventanas):
-    c.animation_data_clear(); c.hide_render = True; c.keyframe_insert('hide_render', frame=1)
-    for a, b in ventanas:
-        c.hide_render = False; c.keyframe_insert('hide_render', frame=a); c.hide_render = True; c.keyframe_insert('hide_render', frame=b)
+    # Blender 5.3 no deja animar hide_render de una colección: se anima en cada objeto (los que ya estaban fuera del render, p. ej. los
+    # dominios de fluido, se quedan fuera siempre). Se apunta en '_fuera87' para que sea repetible.
+    c.hide_render = False
+    objs = list(c.objects) + [o for ch in c.children_recursive for o in ch.objects]   # lista ANTES de tocar nada (iterar all_objects mientras se anima tumba Blender)
+    for o in objs:
+        if '_fuera87' not in o: o['_fuera87'] = bool(o.hide_render)
+        if o['_fuera87']: continue
+        key_hide(o, ventanas); key_hide(o, ventanas, 'hide_viewport')
 
 # ------------------------------------------------------------------------------------------------ 1 · avión
 A = bpy.data.objects['AVION']

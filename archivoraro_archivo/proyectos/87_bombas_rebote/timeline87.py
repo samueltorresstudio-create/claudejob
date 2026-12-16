@@ -90,7 +90,7 @@ def subtitulos(ws):
 # claves: (t, {face, pose, lean, head, look}) → se mantiene hasta la siguiente; 'habla': lista de (t0, t1) con boca que se mueve;
 # 'risa': (t0, t1) cuerpo que se sacude con boca abierta. Parpadeo y respiración automáticos.
 REP = dict(L={'d': [-10, 470]}, R={'d': [-10, 470]})
-PALANCA = {'d': [200, -120], 'hand': 'fist', 'prop': 'palanca', 'ps': 0.5, 'front': 1}
+PALANCA = {'d': [200, -120], 'hand': 'fist', 'prop': 'palanca', 'ps': 0.9, 'front': 1}
 # OJO signos (pjT): x>0 = hacia FUERA en los dos brazos; x<0 cruza el cuerpo/la cara. 'front': 1 = brazo por delante del cuerpo.
 BRAZOS_ARRIBA = dict(L={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1}, R={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1})
 MANOS_CABEZA = dict(L={'d': [90, -600], 'hand': 'fist', 'out': 'out', 'front': 1}, R={'d': [90, -600], 'hand': 'fist', 'out': 'out', 'front': 1})
@@ -110,7 +110,7 @@ ACT = {
                        (l(4)[0] + .5, dict(face='k_chulo', look=[-20, 0])),                 # mira al copiloto que se queja
                        (l(5)[0], dict(face='k_chulo', look=[-25, 0], head=[0, 0, -6])),
                        (l(5)[1] + .2, dict(face='k_contento', look=[10, 0], head=[0, 0, 0])),
-                       (T['suelta'] - .3, dict(face='k_esfuerzo', pose=dict(L={'d': [-10, 470]}, R={'d': [160, -60], 'hand': 'fist', 'prop': 'palanca', 'ps': 0.5, 'front': 1}))),
+                       (T['suelta'] - .3, dict(face='k_esfuerzo', pose=dict(L={'d': [-10, 470]}, R={'d': [160, -60], 'hand': 'fist', 'prop': 'palanca', 'ps': 0.9, 'front': 1}))),
                        (T['suelta'] + .3, dict(face='k_chulo', pose=dict(L={'d': [-10, 470]}, R=PALANCA))),
                        (l(16)[0], dict(face='k_chulo', look=[-25, 0])),
                        (l(16)[1] + .1, dict(face='k_contento', look=[-15, 0]))],
