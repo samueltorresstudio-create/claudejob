@@ -242,7 +242,7 @@ T_GAT = T0[4] + .15; T_VUELVE = tw(4, "gatillo", fin=True) + .15; T_SIENTA2 = T_
 T_TROP = T_SIENTA2 + .7; T_FG0 = T_TROP - 1.5
 # frase 6: burla
 T_BURLA = T_TROP + .8
-T_SG_PRIS0 = T_BURLA + .1
+T_SG_PRIS0 = min(T_BURLA + .1, T0[6] - 1.4 - 1.8)   # v19: con la voz más seguida el paseo al escalón quedaba en 0,5 s (salto); mínimo 1,8 s, andando y no corriendo
 # frase 7: prismáticos → zoom → la cámara se acerca a la plancha (zoom inverso: el encuadre se mantiene)
 T_PRIS = T0[6] - .7; T_VUELO0 = tw(6, "colina") - .2; T_PRIS_IN = T_VUELO0; T_PZ1 = T_VUELO0 + .85
 T_VUELO1 = tw(6, "plancha") + .1
@@ -650,7 +650,8 @@ def extras(T):
     tlk = [(0, dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4)),
            (T_PING + .15, dict(who="tl", foot=[4.55, 0.45], face="k_sorpresa", pose=CUBRE, legIK=AGACHA, lean=10, look=[-12, -6], calma=.45, bl=.3)),
            (T0[3], dict(who="tl", foot=[4.55, 0.45], face="k_contento", pose=TAZA, look=[-10, 0], lean=-4, bl=.5)),
-           (T_BURLA, dict(who="tl", foot=[2.7, 1.25], face="k_contento", pose=RISA, lean=10, head=[0, 18, 8], look=[-12, 8], risa=1, bl=.5))]
+           (T_BURLA - 1.0, dict(who="tl", face="k_contento", look=[-10, 4], sgn=-1, ruta=[[4.55, 0.45], [3.6, 0.95], [2.7, 1.25]], t1=T_BURLA - .05)),   # v19: antes se deslizaba 2 m sin andar
+           (T_BURLA, dict(who="tl", foot=[2.7, 1.25], face="k_contento", pose=RISA, lean=10, head=[0, 18, 8], look=[-12, 8], risa=1, bl=.3))]
     c = act(tlk, T, H['tl'])
     if T >= T_BURLA: c["risa"] = 1
     if T >= T0[6] - .5: c = dict(c, foot=[4.55, 0.45], pose=TAZA, face="k_contento", risa=0)
