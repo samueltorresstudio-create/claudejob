@@ -70,14 +70,6 @@ def remap(t):
     return q
 W = [[round(remap(a0), 3), round(remap(a1), 3), w, li] for a0, a1, w, li in W]
 print('silencios recortados', len(cuts), round(sum(c1 - c0 for c0, c1 in cuts), 2), 's')
-# v20 (el usuario: «entre "este soldado" y "ata su fusil" hay una mini pausa»): la cola floja de «soldado» (≈.6–.84 s) se quita
-# y el principio se retrasa lo mismo, así desde «ata» todo queda en el mismo sitio (no hace falta volver a renderizar el resto).
-_so = next(w for w in W if w[2] == 'soldado'); _at = next(w for w in W if w[2] == 'ata')
-_c1 = _at[0] + .02; _c0 = _c1 - .24; _d = _c1 - _c0
-_x = int(.004 * sr); _h = v[:int(_c0 * sr)].copy(); _h[-_x:] *= np.linspace(1, 0, _x)
-_t = v[int(_c1 * sr):].copy(); _t[:_x] *= np.linspace(0, 1, _x)
-v = np.concatenate([np.zeros(len(v) - len(_h) - len(_t)), _h, _t])
-W = [[round(a0 + _d, 3), round(min(a1 + _d, _at[0]), 3), w, li] if a1 <= _at[0] + 1e-6 and li == 0 else [a0, a1, w, li] for a0, a1, w, li in W]
 sf.write(H + 'voz86_recortada.wav', v, sr)
 json.dump(W, open(H + 'words86.json', 'w'), ensure_ascii=False)
 print('voz recortada', round(len(v) / sr, 2), 's · última palabra', W[-1][1])
