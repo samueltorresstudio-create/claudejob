@@ -187,6 +187,11 @@ WORDS, T0 = build_words()
 _WV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'words86.json')
 if os.path.exists(_WV) and not os.environ.get('SINVOZ'):   # v18: tiempos REALES de la voz de ElevenLabs (alinear86.py + recortar86.py)
     WORDS = json.load(open(_WV)); T0 = [min(w[0] for w in WORDS if w[3] == li) for li in range(len(FR))]
+    # v18c (el usuario: «hay muchísimas pausas»): la voz va seguida y la presentación del francotirador se ajusta a ELLA:
+    # «francotirador» con el zoom a la plancha, «enemigo cazándolos» mientras la rodea, ¡pum! justo al acabar la frase
+    _cz = max(w[1] for w in WORDS if w[3] == 0)
+    T_DISP1 = round(_cz + .05, 3); T_LADO = T_DISP1 - .3; T_ACER = T_LADO - .85; T_TELE = T_ACER - .6; T_HILL = T_TELE - .3; T_GIRO = T_HILL - .35   # del zoom al acercamiento 0,6 s (con menos se veía solo suelo)
+    T_BALA0 = T_DISP1 + .08; T_PING = T_BALA0 + .6
 END = WORDS[-1][1]; TOT = round(END + 6.3, 2)
 def tw(li, w, n=0, fin=False):
     c = 0; key = re.sub(r'[^a-zñáéíóú]', '', w.lower())
@@ -224,6 +229,8 @@ T_ANT, T_NUDO = T_ATA0 + VUELTA * NV, 1.38
 T_BAJA, T_SIENTA, T_GORRO = 2.35, 3.15, 3.35
 T_ASOMA = T_LADO - .55                               # el cañón enemigo sale por el agujerito (se ve aún de frente)
 T_SG0, T_SG1, T_PREP, T_GOLPE = 6.75 + D2, 7.75 + D2, 7.75 + D2, 8.08 + D2
+if os.path.exists(_WV) and not os.environ.get('SINVOZ'):   # v18c: la patada justo en «patada» (la voz real)
+    T_GOLPE = tw(1, 'patada') + .1; T_SG0 = T_GOLPE - 1.33; T_SG1 = T_PREP = T_GOLPE - .33
 # frase 3: el dedo
 T_DEDO = tw(2, "Solo") - .15
 # frase 4: se levanta, va al fusil (andando, sin prisa), lo ajusta; la mira salta milímetro a milímetro
@@ -330,7 +337,7 @@ SEG_A = [  # 0 → C1 (trinchera y colina)
     (T_BALA0 + .5, sigue(.5, 3.0, 1.8, 1.4), bala1(.85), 44),                     # …y la sigue colina abajo
     (T_PING, sigue(.94, 3.2, 1.0, .3), PINGP, 42),                                 # ¡ping! en el saco junto a su cabeza
     (T_PING + .45, [-2.6, 3.9, -0.1], [0.95, 2.0, 1.4], 38),
-    (T_SG0 + .4, [-4.6, 4.1, -0.4], [1.0, 2.05, 1.15], 36),
+    (max(T_SG0 + .4, T_PING + .7), [-4.6, 4.1, -0.4], [1.0, 2.05, 1.15], 36),
     (T_GOLPE + .6, [-4.8, 4.15, -0.45], [1.0, 2.1, 1.1], 36),
     (T0[2] + .2, [-4.6, 4.0, -0.3], [1.0, 2.05, 1.25], 35),
     (fin(2) + .2, CLOSE[0], CLOSE[1], CLOSE[2]),                                   # acercamiento lento a su cara (el dedo)
@@ -499,8 +506,8 @@ def cam_esp(T):
         S = _blend(S, (PR16, [AG[0], AG[1] + .6, AG[2]], 44), e)
         if T >= T_IMPACTO + .12:   # v17 (vuelo rápido): sigue a la gorra en cuanto sale · se pone a su izquierda, por encima: la gorra cruza la pantalla y debajo pasa el campo (nunca por detrás de la plancha)
             S = _blend(S, cap_follow(T), ss(T_IMPACTO + .12, T_IMPACTO + .6, T))
-        if T >= T_LLEGA - 1.1:   # v16: sigue pegada a la gorra y se va colocando de lado (a la izquierda del dormilón): llega con ella a su cabeza, sin latigazo
-            kb = ss(T_LLEGA - 1.1, T_LLEGA - .05, T); c = cap_p(T)
+        if T >= max(T_LLEGA - 1.1, T_IMPACTO + .62):   # v16: sigue pegada a la gorra y se va colocando de lado (a la izquierda del dormilón): llega con ella a su cabeza, sin latigazo
+            kb = ss(max(T_LLEGA - 1.1, T_IMPACTO + .62), T_LLEGA - .05, T); c = cap_p(T)
             o = mix([-4.6, 3.6, -1.3], [CAM_ESPERA[0][j] - HEADW[j] for j in range(3)], kb)
             ol = mix([0, -.2, .5], [CAM_ESPERA[1][j] - HEADW[j] for j in range(3)], kb ** 5)   # sigue mirando hacia abajo (no se ve el borde del mundo) hasta el final
             ol[1] -= 1.9 * math.sin(math.pi * kb ** 1.3)   # a mitad del viaje mira aún más abajo: el borde del mundo no entra

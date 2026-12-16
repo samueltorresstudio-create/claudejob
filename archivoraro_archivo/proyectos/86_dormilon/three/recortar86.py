@@ -1,7 +1,7 @@
 # recortar86.py: acorta las pausas de la voz de ElevenLabs (el usuario: «hay un montón de pausas, ajústalo bien») y la
 # coloca sobre el vídeo: → audio/voz86_recortada.wav + audio/words86.json (tiempos finales, los que usa video86.py).
 # Pausas: dentro de frase tras coma .10 s, tras «…/:/./?/!» .15, entre frases .20; suspense «brilla… brilla…» y «negra…» .26. Voz al 104 %.
-# Huecos fijos que pide la imagen: frase 1 «con un francotirador…» con el zoom a la plancha (5,0 s); frase 2 en 8,53 s
+# Huecos que pide la imagen (v18c, el usuario: «muchísimas pausas»): frase 2 a 0,75 s del final de la 1 (¡pum! + ¡ping!); +0,10 s antes de los cortes; «¡Zas!» 1,30 s tras «vuelve» (vuelo de la gorra).
 # (tras el ¡ping!, como el clip medido); antes de los cortes (frases 10 y 12) un respiro; «¡Zas!» 1,55 s después de «vuelve» (el vuelo de la gorra).
 import json, os, re, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)) + '/../audio/'
@@ -25,12 +25,11 @@ for k, c in enumerate(ch):
     s0, s1 = c[0][0] - PAD, c[-1][1] + PAD
     if k: out_t = place[-1][2] + (place[-1][1] - place[-1][0]) - 2 * PAD + gap_after(ch[k - 1], c)
     li, w0 = c[0][3], c[0][2]
-    if li == 0 and w0 == 'con': out_t = max(out_t, 5.0)    # v18b: «francotirador» con el zoom a la plancha, «cazándolos» mientras apunta (sin hueco de voz > 1,8 s)
-    if li == 1 and c[0] is [x for x in R if x[3] == 1][0]: out_t = 8.53
-    if li in (9, 11) and c[0] is [x for x in R if x[3] == li][0]: out_t += .25
+    if li == 1 and c[0] is [x for x in R if x[3] == 1][0]: out_t = max(out_t, place[-1][2] + place[-1][1] - place[-1][0] - PAD + .75 - PAD)   # v18c: tras el ¡pum! y el ¡ping! (0,75 s), no 2,5 s
+    if li in (9, 11) and c[0] is [x for x in R if x[3] == li][0]: out_t += .10
     if li == 14 and w0 == '¡Zas!':
         vu = next(x for x in R if x[3] == 13 and x[2] == 'vuelve')
-        pv = next(p for p in place if p[0] <= vu[0] <= p[1]); out_t = max(out_t, pv[2] + vu[0] - pv[0] + 1.55)
+        pv = next(p for p in place if p[0] <= vu[0] <= p[1]); out_t = max(out_t, pv[2] + vu[0] - pv[0] + 1.30)
     place.append((s0, s1, out_t))
 N = int((place[-1][2] + place[-1][1] - place[-1][0] + .3) * sr); v = np.zeros(N); fade = int(.012 * sr)
 for s0, s1, t in place:
