@@ -113,6 +113,41 @@ def toon(CX=0.0, CY=-14.0, t=1.0):
     C = Vector((CX, CY, 0))
     return obs, rayas(C), destello(C + Vector((0, 0, 40))), C
 
+def anim(F0=200, C=Vector((0.0, -14.0, 0.0))):
+    # animación del plano 07 a partir del fotograma F0 (los fotogramas 1-30 son del clank/rebote):
+    #   F0..F0+3  destello blanco-amarillo que crece hasta tapar la pantalla y se apaga
+    #   F0+1..    el hongo NACE de la base (vacío hongo_raiz en C: escala 0 → sube rápido, el sombrero se abre) y sigue hinchándose despacio
+    #   F0+2..    rayas amarillas salen disparadas (escala desde C) y se apagan en F0+16
+    sc = bpy.context.scene; E = bpy.data.collections['E87']
+    def vacio(nm):
+        o = bpy.data.objects.get(nm)
+        if o is None: o = bpy.data.objects.new(nm, None); E.objects.link(o)
+        o.animation_data_clear(); o.location = C; o.scale = (1, 1, 1); return o
+    def hijo(o, p):
+        mw = o.matrix_world.copy(); o.parent = p; o.matrix_parent_inverse = p.matrix_world.inverted(); o.matrix_world = mw
+    raiz = vacio('hongo_raiz'); bpy.context.view_layer.update()
+    for nm in ('hongo87_humo', 'hongo87_fuego', 'hongo87_vapor', 'hongo87_luz'):
+        o = bpy.data.objects.get(nm)
+        if o: o.parent = None; hijo(o, raiz)
+    for f, s in ((F0, (.02, .02, .02)), (F0 + 3, (.25, .25, .45)), (F0 + 8, (.6, .6, .85)), (F0 + 18, (.88, .88, .98)), (F0 + 40, (1, 1, 1)), (F0 + 90, (1.08, 1.08, 1.04))):
+        raiz.scale = s; raiz.keyframe_insert('scale', frame=f)
+    rv = vacio('hongo_rayas_raiz'); bpy.context.view_layer.update()
+    ry = bpy.data.objects['hongo_rayas']; ry.parent = None; hijo(ry, rv)
+    for f, s in ((F0 + 1, .01), (F0 + 4, 1.0), (F0 + 10, 1.35), (F0 + 16, 1.5)):
+        rv.scale = (s, s, s); rv.keyframe_insert('scale', frame=f)
+    for f, h in ((F0, True), (F0 + 2, False), (F0 + 16, True)):
+        ry.hide_render = h; ry.keyframe_insert('hide_render', frame=f)
+    d = bpy.data.objects['hongo_destello']; d.animation_data_clear()
+    for f, R, h in ((F0 - 1, 1, True), (F0, 10, False), (F0 + 2, 160, False), (F0 + 4, 110, False), (F0 + 6, 1, True)):
+        d.scale = (R, R, R); d.hide_render = h; d.keyframe_insert('scale', frame=f); d.keyframe_insert('hide_render', frame=f)
+    lt = bpy.data.objects.get('hongo87_luz')
+    if lt:
+        lt.data.animation_data_clear()
+        for f, e in ((F0, 0), (F0 + 2, 3e7), (F0 + 8, 8e6), (F0 + 40, 6e6)):
+            lt.data.energy = e; lt.data.keyframe_insert('energy', frame=f)
+    if sc.frame_end < F0 + 90: sc.frame_end = F0 + 90
+    return True
+
 if __name__ != 'lib':
     toon()
     result = {'ok': True}
