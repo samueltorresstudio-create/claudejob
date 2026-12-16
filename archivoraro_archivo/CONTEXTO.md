@@ -956,3 +956,5 @@ Datos de esta versión:
 - 16-12: el push desde este PC YA FUNCIONA (el usuario inició sesión en GitHub con git credential-manager github login --device; si vuelve a fallar, repetirlo con $env:GCM_GUI_PROMPT = 'false' y pasarle el código). Subir tras cada paso.
 
 - 16-12 (noche): CÁMARAS de los 10 planos reales con personajes hechas (`blender/b87_camaras.py`, hoja `bocetos/hoja_planos_87_v1.jpg`). Detalle, fallos arreglados (capitán flotando: el barco se estrecha hacia popa) y lo que falta en el ESTADO.md del 87. Siguiente: personajes animados con secuencias PNG por plano y unir los planos con la cámara viajera.
+
+- **87 (17-12):** bigote v3 del copiloto (eje de la cara, sobre el labio, sigue al habla) y taza v2 del capitán (porcelana de lado, asa, plato y vapor; mira a la boca al beber). Foto: `bocetos/arreglo_bigote_taza_v3.jpg`. Pilotos añadidos a S07 y S13 en timeline87.py. Secuencias regenerándose; siguiente: montaje en Blender (b87_montaje.py, hacer antes copia escena87_pre_montaje.blend).

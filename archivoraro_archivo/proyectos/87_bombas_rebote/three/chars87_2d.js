@@ -113,6 +113,26 @@ let __acc87 = 0;
 // exterior (solo un borde más oscuro del mismo pelo, como las cejas), nace de la piel con un degradado suave arriba, lleva la misma luz y sombra
 // de la cara (sombra fría abajo como la piel) y va anclado a la boca de la cara REAL (calcoGeom), sin moverse con la mirada más que la boca.
 // sorpresa: ojos enormes y boca alta → bigote fino que tapa la parte de arriba de la «o»
+// v3 (17-12-2026, el usuario: «el bigote está descuadrado»): la v2 iba centrada en la BOCA (en k_contento la boca va de lado y el bigote
+// se iba con ella), se apoyaba ENCIMA de la boca tapándola y tenía forma de salchicha de dos bultos. Ahora:
+//  · centrado en el EJE DE LA CARA (punto medio de los ojos + el mismo desplazamiento de la mirada que ojos y boca);
+//  · el borde de abajo apoyado justo sobre el labio de arriba (la boca se ve entera) y sube/baja con la boca al hablar (window.__TALK);
+//  · si no cabe entre ojos y boca se hace más fino (nunca pisa los ojos); en sorpresa tapa solo el borde de arriba de la «o»;
+//  · forma de escoba de una pieza: arco con muesca en el centro, puntas que caen, flecos de pelo abajo y borde fino del mismo pelo.
+const bigoteEscoba87v3 = (f) => { const g = _g(f), m = g.m || [595, 1000], L = g.L || [512, 848], R = g.R || [698, 848], id = 'be' + (__acc87++);
+  const tk = window.__TALK || 0, s = tk > 0 ? .45 + .8 * tk : 1, top = 995 + (m[1] - 995) * s;          // borde de arriba de la boca con el labial
+  const x = (L[0] + R[0]) / 2 + lookSh(), eyeB = Math.max(L[1], R[1]) + (f === 'k_sorpresa' ? 0 : 34);
+  const yb = f === 'k_sorpresa' ? m[1] + 26 : top + 2;                                               // borde de abajo (el labio asoma)
+  const H = Math.max(32, Math.min(54, yb - eyeB)), yt = yb - H, W = f === 'k_sorpresa' ? 96 : 110;
+  const sh = `M${x},${yt + H * .28} C${x - 18},${yt - 4} ${x - 70},${yt - 6} ${x - W + 18},${yt + H * .3} C${x - W - 4},${yt + H * .52} ${x - W - 10},${yb + 6} ${x - W - 2},${yb + 14}
+    C${x - W * .62},${yb + 2} ${x - W * .3},${yb} ${x},${yb - 4} C${x + W * .3},${yb} ${x + W * .62},${yb + 2} ${x + W + 2},${yb + 14}
+    C${x + W + 10},${yb + 6} ${x + W + 4},${yb - H * .48} ${x + W - 18},${yt + H * .3} C${x + 70},${yt - 6} ${x + 18},${yt - 4} ${x},${yt + H * .28}Z`;
+  let fr = ''; for (let k = 0; k < 19; k++) { const u = -1 + 2 * k / 18, xx = x + u * (W - 6), y0 = yt + H * (.35 + .2 * Math.abs(u)), y1 = yb + 3 + 9 * Math.abs(u) ** 2;
+    fr += `<path d="M${xx.toFixed(1)},${y0.toFixed(1)} Q${(xx + u * 6).toFixed(1)},${((y0 + y1) / 2).toFixed(1)} ${(xx + u * 10).toFixed(1)},${y1.toFixed(1)}" stroke="${k % 3 ? '#9a4a1c' : '#e8935a'}" stroke-width="7" stroke-linecap="round" fill="none"/>`; }
+  return `<defs><clipPath id="${id}c"><path d="${sh}"/></clipPath>
+    <linearGradient id="${id}g" x1="0" y1="${yt}" x2="0" y2="${yb + 14}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d97a40"/><stop offset=".55" stop-color="#c0602c"/><stop offset="1" stop-color="#9a4820"/></linearGradient></defs>
+    <path d="${sh}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">${fr}<path d="M${x - W},${yt + H * .3} Q${x},${yt + H * .05} ${x + W},${yt + H * .3}" stroke="#f3b07a" stroke-width="8" fill="none" opacity=".55"/></g>
+    <path d="${sh}" fill="none" stroke="#6a2e10" stroke-width="7" stroke-linejoin="round"/>`; };
 const bigoteEscoba87 = (f) => { const g = _g(f), m = g.m || [595, 1000], eyeY = Math.max((g.L || [0, 848])[1], (g.R || [0, 848])[1]), yb = m[1] - 10 + (f === 'k_sorpresa' ? 34 : 0), y = yb - 38, kY = f === 'k_sorpresa' ? .58 : Math.max(.5, Math.min(1, (yb - (eyeY + 40)) / 82)), x = m[0] + lookSh(), id = 'be' + (__acc87++);   // borde de abajo a media boca (la boca asoma debajo); si los ojos están cerca se aplasta en vez de pisarlos
   const W = 118;
   const sh = `M${x - W},${y + 26} C${x - W - 6},${y - 10} ${x - 86},${y - 46} ${x - 34},${y - 44} C${x - 16},${y - 42} ${x},${y - 32} ${x},${y - 32} C${x},${y - 32} ${x + 16},${y - 42} ${x + 34},${y - 44} C${x + 86},${y - 46} ${x + W + 6},${y - 10} ${x + W},${y + 26} C${x + 70},${y + 38} ${x - 70},${y + 38} ${x - W},${y + 26}Z`;
@@ -134,7 +154,24 @@ const monoculo87 = (f) => { const g = _g(f), R = g.R || [698, 848], x = R[0] + l
 // ---------- objetos de mano ----------
 if (window.ACT && ACT.PROP) {
   ACT.PROP.palanca = s => `<g transform="scale(${s}) rotate(-90)"><rect x="-14" y="-10" width="28" height="260" rx="10" fill="#2a2a2a" stroke="${TKc}" stroke-width="8"/><path d="M-90,-20 C-90,-70 90,-70 90,-20 L70,10 L-70,10Z" fill="#3a3632" stroke="${TKc}" stroke-width="9"/><circle cx="60" cy="-40" r="14" fill="#c8302a" stroke="${TKc}" stroke-width="5"/></g>`;
-  ACT.PROP.periodico = s => `<g transform="scale(${s}) rotate(-90)"><rect x="-150" y="-100" width="300" height="200" fill="#ece6d4" stroke="${TKc}" stroke-width="9"/><path d="M0,-100 L0,100" stroke="#b8b0a0" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<path d="M-130,${-60 + i * 34} l110,0 M20,${-60 + i * 34} l110,0" stroke="#8a847a" stroke-width="9"/>`).join('')}<rect x="-130" y="-86" width="260" height="22" fill="#2a2a2a"/></g>`;
+  // TAZA v2 (17-12-2026, el usuario: «la taza no parece una taza»): la vieja (models80) era un cuadrado con un círculo y además GIRABA con
+  // el ángulo del brazo. Ahora es una taza de porcelana DE LADO: cuerpo blanco con brillo, franja azul y filo dorado, café asomando arriba,
+  // asa redonda agarrada por la mano, platito debajo y vapor. Siempre DERECHA (drawArm de abajo la pinta sin girar) y hacia fuera del cuerpo.
+  ACT.PROP.taza87 = (s, sd = 1) => `<g transform="scale(${(s * sd).toFixed(3)},${s.toFixed(3)})">
+    <path d="M40,-150 C10,-185 70,-205 40,-240 M95,-145 C65,-185 125,-200 95,-245" stroke="#ffffff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="68" cy="58" rx="108" ry="20" fill="#f4f1ea" stroke="${TKc}" stroke-width="9"/>
+    <path d="M22,-12 C-28,-12 -30,44 20,44" stroke="${TKc}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M22,-12 C-28,-12 -30,44 20,44" stroke="#fbfaf6" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M6,-74 L130,-74 C130,0 112,50 68,50 C24,50 6,0 6,-74Z" fill="#fbfaf6" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M10,-48 L127,-48 L125,-30 L12,-30Z" fill="#3a6ab0"/><path d="M30,-62 C28,-10 40,26 56,40" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M108,-60 C108,-10 100,20 86,40" stroke="#c9c2b4" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="68" cy="-74" rx="62" ry="14" fill="#5a3418" stroke="${TKc}" stroke-width="9"/><ellipse cx="68" cy="-74" rx="62" ry="14" fill="none" stroke="#e4bc46" stroke-width="4"/></g>`;
+  // los objetos de KEEP87 no giran con el brazo y miran hacia fuera del cuerpo (la mano agarra el asa)
+  const KEEP87 = { taza: 'taza87' }, _drawArm = ACT.drawArm;
+  ACT.drawArm = (sh, A, o) => { if (!A || !KEEP87[A.prop]) return _drawArm(sh, A, o);
+    const sd = A.h[0] >= sh[0] ? 1 : -1, B =   /* mano por fuera del hombro: taza hacia fuera; mano cruzada hacia la cara: taza hacia la boca */ Object.assign({}, A, { prop: undefined }), g = _drawArm(sh, B, o);
+    const pr = `<g transform="translate(${A.h[0].toFixed(1)},${(A.h[1] + 6).toFixed(1)})">${ACT.PROP[KEEP87[A.prop]](A.ps || 1, sd)}</g>`;
+    return pr + g; };          // la taza va DEBAJO del brazo: la mano tapa el asa (el brazo viene del cuerpo, no cruza la taza)
+  ACT.PROP.periodico =s => `<g transform="scale(${s}) rotate(-90)"><rect x="-150" y="-100" width="300" height="200" fill="#ece6d4" stroke="${TKc}" stroke-width="9"/><path d="M0,-100 L0,100" stroke="#b8b0a0" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<path d="M-130,${-60 + i * 34} l110,0 M20,${-60 + i * 34} l110,0" stroke="#8a847a" stroke-width="9"/>`).join('')}<rect x="-130" y="-86" width="260" height="22" fill="#2a2a2a"/></g>`;
 }
 // ---------- REPARTO 87 ----------
 Object.assign(CAST82, {
@@ -143,7 +180,7 @@ Object.assign(CAST82, {
     hat: id => cascoCuero87(id) },
   // EL COPILOTO: bajito y redondo, casco de tela con auriculares, bigote de escoba pelirrojo, chaleco salvavidas amarillo
   cp: { tipo: 'gordo', equip: [], ropa: 'chaleco87', pal: 'CUERO2', H: 1.72, medidas: { pierna: 520 }, sleeve: '#6e5038',
-    hat: id => cascoTela87(id), faceTop: (id, f) => bigoteEscoba87(f) },
+    hat: id => cascoTela87(id), faceTop: (id, f) => bigoteEscoba87v3(f) },
   // EL CAPITÁN ENEMIGO: alto y con barriga, gorra de plato naval, monóculo, bigote de lápiz, levita azul con botones dorados
   ca7: { tipo: 'pera', equip: ['hombreras:#222b44:#e4bc46', 'medalla'], ropa: 'naval87', pal: 'NAVAL', H: 1.88, medidas: { wt: 220, wm: 360, wb: 330, h: 840, pierna: 640 }, sleeve: '#2a3450',
     hat: id => gorraNaval87(id), faceTop: (id, f) => bigoteLapiz87(f) + monoculo87(f) },

@@ -298,3 +298,5 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 
 ## 16-12-2026 · NO PREGUNTAR CADA PASO (el usuario: «no me preguntes, tú hazlo lo mejor que puedas»)
 - No pedir «¿vale o lo cambio?» tras cada boceto: enseñarlo y seguir con lo siguiente. Preguntar solo si algo choca con una regla (p. ej. cambiar planos ya vistos).
+
+- **17-12-2026 (vídeo 87):** «el bigote está descuadrado y la taza no parece una taza; todo eso date cuenta tú». El bigote iba centrado en la boca (en caras con la boca de lado se iba con ella) y tapaba la boca; la taza era un cuadradito que giraba con el brazo. **Regla:** antes de enseñar nada, mirar de cerca (recorte grande) cada detalle de la cara y cada objeto de mano en TODAS las caras y poses; los bigotes van al eje de la cara (medio de los ojos) y apoyados encima del labio; los objetos de mano se dibujan grandes, reconocibles de lado (asa, plato, vapor) y derechos, sin girar con el brazo.
