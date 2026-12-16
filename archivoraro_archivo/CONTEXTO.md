@@ -926,4 +926,4 @@ Datos de esta versión:
 ### 86 v19 (16-12-2026): voz sin mini pausas
 - Queja: «hay como mini pausas entre las palabras que no hacen el audio fluido». recortar86.py: pausas entre frases .08, tras puntuación .05, coma 0, suspense «negra…/brilla…» .14; además recorta cualquier silencio real medido > .08 s (la alineación metía silencios dentro de palabras, p. ej. «lucecita, despiértame»). Solo quedan los huecos de acción: disparo+ping .74 y vuelo de la gorra .63. Voz sola: audio/voz86_v19_sola.mp3.
 - Duración 63,17 s. Arreglos al cambiar el ritmo: paseo del sargento al escalón de 0,5 s (SALTO) → mínimo 1,8 s (T_SG_PRIS0); el telefonista se deslizaba 2 m en la burla → ahora va andando.
-- Comprobador comp26: solo el error A MANO de «entradas extravagantes» (pendiente de que el usuario lo dé por bueno o pida añadirlas). Portada: revisar segundo (antes 18,0; con el nuevo ritmo ≈17).
+- Comprobador comp26: solo el error A MANO de «entradas extravagantes» (pendiente de que el usuario lo dé por bueno o pida añadirlas). Portada: segundo 18,7 (cara del dormilón con la mira mostrando la plancha; antes 18,0).
