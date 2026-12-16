@@ -293,6 +293,95 @@ def piloto_s07():
         p.keyframe_insert('location', frame=f); an.keyframe_insert('location', frame=f)
     ventana([p, an], 'S07_veras')
 
+# ------------------------------------------------------------------ S07 · el lago de montaña: el montañero tira la piedra plana y rebota
+HIERBA = mat('hierba', (.14, .42, .08), .9); ARENA = mat('arena', (.3, .22, .13), .95); ROCA = mat('roca_lago', (.42, .42, .44), .85)
+NIEVE = mat('nieve', (1, 1, 1), .5, 0, .25); MONTE = mat('monte', (.2, .34, .22), .9); PINO = mat('pino_lago', (.1, .32, .14), .8); TRONCO = mat('tronco_lago', (.35, .22, .12), .9)
+PIEDRA = mat('piedra_plana', (.5, .5, .52), .5)
+def r_lago(a): return 46 + 5 * math.sin(3 * a + .4) + 3 * math.sin(5 * a + 1.3)
+def lago_s07():
+    objs = []; Lc = LAGO
+    # orilla: anillo de hierba con talud suave hasta el agua (la del lago es el mismo mar, rodeado de tierra y montañas)
+    bm = bmesh.new(); N = 120; rings = []
+    for k, (dr, z) in enumerate(((0, -.25), (1.2, .12), (3.5, .35), (60, .5), (420, .5))):
+        rings.append([bm.verts.new((Lc.x + (r_lago(2 * math.pi * i / N) + dr) * math.cos(2 * math.pi * i / N) * 1.25, Lc.y + (r_lago(2 * math.pi * i / N) + dr) * math.sin(2 * math.pi * i / N), z)) for i in range(N)])
+    for a_, b_ in zip(rings, rings[1:]):
+        for i in range(N): bm.faces.new((a_[i], a_[(i + 1) % N], b_[(i + 1) % N], b_[i]))
+    me = bpy.data.meshes.new('px_lago_orilla'); bm.to_mesh(me); bm.free(); objs.append(obj('lago_orilla', me, HIERBA))
+    # playa de guijarros donde está el montañero
+    H = LAGO_H
+    objs.append(prim('cyl', 'lago_playa', ARENA, (H.x, H.y + 1.6, .42), sc=(1, .5, 1), r=3.6, d=.2, seg=28))
+    for k in range(26):
+        a = k * 2.4; d = 1.5 + (k * 37 % 40) / 10
+        objs.append(prim('sph', 'lago_guijarro%d' % k, ROCA, (H.x + d * math.cos(a) * 1.3, H.y + 1.6 + d * math.sin(a) * .6, .55), sc=(1, .8, .4), r=.08 + (k % 4) * .04, seg=8))
+    for k, (x, y, s) in enumerate(((-3.2, 1.8, 1.1), (3.6, 2.6, .8), (-5.5, -1.0, 1.6), (6.0, -.5, 1.3), (-2.0, 4.6, .5))):
+        objs.append(prim('sph', 'lago_roca%d' % k, ROCA, (H.x + x, H.y + y, .3), (k, k * .7, 0), sc=(1.3 * s, s, .7 * s), r=.6, seg=10))
+    # montañas con nieve alrededor del lago (las del fondo, grandes; tapan el horizonte)
+    for k in range(16):
+        a = math.radians(-35 + 250 * k / 15) if k < 14 else math.radians(250 + 40 * (k - 14))
+        d = 72 + (k * 53 % 25); hgt = 38 + (k * 41 % 30); r = 26 + (k * 29 % 16)
+        p = (Lc.x + d * math.cos(a) * 1.2, Lc.y + d * math.sin(a), 0)
+        objs.append(prim('cyl', 'lago_monte%d' % k, MONTE, (p[0], p[1], hgt / 2), (0, 0, k), r=r, r2=r * .08, d=hgt, seg=12))
+        objs.append(prim('cyl', 'lago_nieve%d' % k, NIEVE, (p[0], p[1], hgt * .86), (0, 0, k), r=r * .22, r2=r * .07, d=hgt * .2, seg=9))
+    # pinos por la orilla (una malla compartida: barato)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=.25, radius2=.2, depth=1.6, matrix=Matrix.Translation((0, 0, .8)))
+    tr = bpy.data.meshes.new('px_lago_tronco'); bm.to_mesh(tr); bm.free(); tr.materials.append(TRONCO)
+    bm = bmesh.new()
+    for j, (r, z) in enumerate(((2.2, 2.6), (1.7, 4.2), (1.1, 5.6))): bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=r, radius2=0, depth=2.6, matrix=Matrix.Translation((0, 0, z)))
+    co = bpy.data.meshes.new('px_lago_copa'); bm.to_mesh(co); bm.free(); co.materials.append(PINO)
+    k = 0
+    for i in range(170):
+        a = 2 * math.pi * ((i * .618) % 1); dr = 6 + (i * 71 % 90) * (1 if i % 3 else .4)
+        x = Lc.x + (r_lago(a) + dr) * math.cos(a) * 1.25; y = Lc.y + (r_lago(a) + dr) * math.sin(a)
+        if (Vector((x, y, 0)) - H).length < 12: continue      # despejado alrededor del montañero
+        s = .8 + (i * 13 % 10) / 10
+        for m_, n_ in ((tr, 't'), (co, 'c')):
+            o = bpy.data.objects.new('px_lago_pino%s%d' % (n_, i), m_); C.objects.link(o); o.location = (x, y, .45); o.scale = (s, s, s); o.rotation_euler = (0, 0, i); objs.append(o)
+    # el montañero
+    cam = bpy.data.objects['cam87']
+    mo = sprite_seq('mo_lago', 'mo', 1.80, (H.x, H.y, H.z), cam=cam); objs.append(mo)
+    sb = sombra_contacto(mo, .6); objs.append(sb)
+    # la piedra plana: sale de la mano, cae rasante y rebota seis veces cada vez más corto, girando; luego se hunde
+    st = prim('sph', 'piedra', PIEDRA, (0, 0, 0), sc=(1, 1, .32), r=.28, seg=16); objs.append(st)
+    fl = bpy.data.objects.new('px_piedra_flecha', None); C.objects.link(fl); objs.append(fl)
+    arc = prim('tor', 'piedra_flecha_arco', AMAR, (0, 0, 0), R=.85, r=.08, seg=32, a0=.3, a1=2 * math.pi - .6, parent=fl)
+    aa = 2 * math.pi - .6
+    cono = prim('cyl', 'piedra_flecha_punta', AMAR, (.85 * math.cos(aa), .85 * math.sin(aa), 0), (math.pi / 2, 0, aa + math.pi), r=.2, r2=0, d=.4, parent=fl)
+    objs += [arc, cono]
+    t_rel = 26.25; toques = [(26.75, 9.5), (27.3, 15.0), (27.75, 19.3), (28.12, 22.5), (28.42, 24.9), (28.66, 26.6)]; t_fin = 28.9
+    p0 = H + Vector((.35, .4, 1.25))
+    def pos(t):
+        if t <= t_rel: return p0.copy()
+        pts = [(t_rel, 0.0, p0.z)] + [(tk, d, 0.0) for tk, d in toques]
+        for (ta, da, za), (tb, db, zb) in zip(pts, pts[1:]):
+            if ta <= t <= tb:
+                u = (t - ta) / (tb - ta); hgt = .25 if ta == t_rel else .7 * (db - da) / 8.0
+                return Vector((p0.x + .05 * (da + (db - da) * u), p0.y + da + (db - da) * u, za + (zb - za) * u + 4 * hgt * u * (1 - u)))
+        u = min(1, (t - toques[-1][0]) / (t_fin - toques[-1][0])); return Vector((p0.x + .05 * 27.5, p0.y + 26.6 + 1.2 * u, -.35 * u))
+    f0, f1 = PL['S07_veras']['f0'], PL['S07_veras']['f1']
+    for f in range(f0 - 3, f1 + 4):
+        t = (f - 1) / 24.0; p = pos(t)
+        st.location = p; st.rotation_euler = (0, 0, -t * 25); fl.location = p; fl.rotation_euler = (0, 0, -t * 9)
+        s = 0 if t < t_rel + .05 else min(1, (t - t_rel - .05) / .25) * (1 - min(1, max(0, (t - t_fin + .2) / .2)))
+        fl.scale = (max(s, .01),) * 3
+        for o in (st, fl): o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
+        fl.keyframe_insert('scale', frame=f)
+    key_hide(st, [(F(t_rel), F(t_fin))]); key_hide(st, [(F(t_rel), F(t_fin))], 'hide_viewport')
+    # en cada rebote: anillo de agua que se abre y gotas
+    for j, (tk, d) in enumerate(toques + [(t_fin - .1, 27.5)]):
+        c = Vector((p0.x + .05 * d, p0.y + d, .02))
+        an = prim('tor', 'lago_anillo%d' % j, ESPUMA, tuple(c), R=1.0, r=.05, seg=28); objs.append(an)
+        for k2 in range(0, 30, 2):
+            f = F(tk) + k2; s = .15 + 2.4 * (k2 / 30) ** .6; an.scale = (s, s * .9, 1); an.keyframe_insert('scale', frame=f)
+        key_hide(an, [(F(tk), F(tk) + 30)]); key_hide(an, [(F(tk), F(tk) + 30)], 'hide_viewport')
+        for g in range(6):
+            go = prim('sph', 'lago_gota%d_%d' % (j, g), ESPUMA, tuple(c), r=.05, seg=6); objs.append(go)
+            ang = g * 1.05 + j; vx, vy, vz = .9 * math.cos(ang), .9 * math.sin(ang) + .6, 2.2 + (g % 3) * .5
+            for k2 in range(0, 11):
+                tt = k2 / 24.0; go.location = (c.x + vx * tt, c.y + vy * tt, max(.02, vz * tt - 4.9 * tt * tt)); go.keyframe_insert('location', frame=F(tk) + k2)
+            key_hide(go, [(F(tk), F(tk) + 10)]); key_hide(go, [(F(tk), F(tk) + 10)], 'hide_viewport')
+    ventana([o for o in objs if not o.name.startswith(('px_lago_anillo', 'px_lago_gota')) and o is not st], 'S07_veras')
+
 def props():
-    red_s09(); bombas_s10(); bomba_s11(); taza_s11(); agua_s14(); flecha_s07(); piloto_s07(); barco_detalle()
+    red_s09(); bombas_s10(); bomba_s11(); taza_s11(); agua_s14(); lago_s07(); barco_detalle()   # 17-12: fuera la flecha y el piloto de pie junto a la bomba (el «Verás» es el lago)
     return 'props ok'

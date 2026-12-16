@@ -177,6 +177,13 @@ if (window.ACT && ACT.PROP) {
     return pr + g; };          // la taza va DEBAJO del brazo: la mano tapa el asa (el brazo viene del cuerpo, no cruza la taza)
   ACT.PROP.periodico =s => `<g transform="scale(${s}) rotate(-90)"><rect x="-150" y="-100" width="300" height="200" fill="#ece6d4" stroke="${TKc}" stroke-width="9"/><path d="M0,-100 L0,100" stroke="#b8b0a0" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<path d="M-130,${-60 + i * 34} l110,0 M20,${-60 + i * 34} l110,0" stroke="#8a847a" stroke-width="9"/>`).join('')}<rect x="-130" y="-86" width="260" height="22" fill="#2a2a2a"/></g>`;
 }
+// gorro de lana con borla (el montañero del «Verás»): casquete rojo con elásticos, vuelta blanca y borla gorda
+PAL82.MONTE = ['#3f7a4a', '#33663d', '#285030', '#14281a', '#5a9864', '#7cb486'];   // jersey de lana verde de montaña
+function gorroLana87(id) { const b = 560, P = _cap(b, 10, 14), d = _hx(b, 10);
+  let rib = ''; for (let k = -6; k <= 6; k++) rib += `<path d="M${590 + k * 52},${b - 300} Q${590 + k * 58},${b - 140} ${590 + k * 60},${b + 10}" stroke="#9a1c1c" stroke-width="10" fill="none" opacity=".7"/>`;
+  return _hg(id + "Gl", "#e0342c", "#c42a24", "#8e1c18") + `<path d="${P}" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'GlC', P, rib + `<path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70} L980,${b + 60} L200,${b + 60}Z" fill="#f2eee6"/><path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70}" stroke="${TKc}" stroke-width="9" fill="none"/>`)}
+  <circle cx="590" cy="${b - 215}" r="70" fill="#f2eee6" stroke="${TKc}" stroke-width="14"/><path d="M540,${b - 235} q50,-30 100,0" stroke="#c8c0b2" stroke-width="10" fill="none"/>`; }
 // ---------- REPARTO 87 ----------
 Object.assign(CAST82, {
   // EL PILOTO: normal y tranquilo, casco de cuero con gafas en la frente, cazadora de borrego y bufanda blanca de seda
@@ -190,5 +197,7 @@ Object.assign(CAST82, {
     hat: id => gorraNaval87(id), faceTop: (id, f) => bigoteLapiz87(f) + monoculo87(f) },
   // FONDO: camarero (le sirve el café) y marinero de cubierta
   cw: { tipo: 'flaco', equip: [], ropa: 'camarero87', pal: 'CAMARERO', H: 1.84, medidas: { pierna: 720 }, sleeve: '#f2eee6', hat: id => gorroCamarero87(id) },
+  // EL MONTAÑERO (solo en el «Verás»: tira la piedra plana al lago): gorro de lana rojo con borla, jersey verde y correas de la mochila
+  mo: { tipo: 'flaco', equip: ['tirantes:#8a5a2a'], ropa: 'jersey86', pal: 'MONTE', H: 1.80, medidas: { pierna: 680 }, sleeve: '#3f7a4a', hat: id => gorroLana87(id) },
   mr: { tipo: 'fuerte', equip: [], ropa: 'marinero87', pal: 'MARINERO', H: 1.80, medidas: { wt: 320, wm: 300, wb: 260, pierna: 620 }, sleeve: '#34405e', hat: id => gorroMarinero87(id) },
 });
