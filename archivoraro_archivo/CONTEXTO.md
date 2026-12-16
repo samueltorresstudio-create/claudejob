@@ -959,4 +959,4 @@ Datos de esta versión:
 
 - **87 (17-12):** bigote v3 del copiloto (eje de la cara, sobre el labio, sigue al habla) y taza v2 del capitán (porcelana de lado, asa, plato y vapor; mira a la boca al beber). Foto: `bocetos/arreglo_bigote_taza_v3.jpg`. Pilotos añadidos a S07 y S13 en timeline87.py. Secuencias regenerándose; siguiente: montaje en Blender (b87_montaje.py, hacer antes copia escena87_pre_montaje.blend).
 
-- **17-12-2026, el usuario: «respóndeme siempre en inglés»** (cambia la regla anterior de responder en español): desde ahora las respuestas al usuario van en INGLÉS (los textos del vídeo, guion y subtítulos siguen en español).
+- **17-12-2026, el usuario: «nunca en inglés»** (se le escapó «siempre en inglés» y lo corrigió): TODAS las respuestas en ESPAÑOL de España, también los mensajes cortos de estado. Nunca en inglés.
