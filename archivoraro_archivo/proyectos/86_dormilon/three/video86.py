@@ -156,7 +156,7 @@ FR = ["Este soldado ata su fusil a un poste… y se echa a dormir, con un franco
       "Y el agujerito tiene el cielo detrás: si el enemigo no mira, se ve una lucecita.",
       "Así que el sargento vigila la lucecita… brilla… brilla… y se apaga.",
       "No despierta al dormilón. Tira él de la cuerda… y la lucecita vuelve a brillar.",
-      "¡Zas! En toda la cabeza del dormilón, que se despierta de golpe: «¿Ya se ha apagado la lucecita?»"]   # v17: la gorra le golpea y rebota; se despierta en el mismo instante   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
+      "¡Zas! En toda la cabeza del dormilón, que se despierta de golpe: «¿Ya se ha apagado… la lucecita?»"]   # v17: la gorra le golpea y rebota; se despierta en el mismo instante   # v11: el final sin voz no se entendía (el usuario): la voz lo cuenta
 import re
 def letras(w): return len(re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñü]', '', w))
 GAP = {9: .7, 11: .25, 14: .65}   # v14: duración 61–71 s (YouTube); antes {9: 1.0, 11: .3, 14: .82}
@@ -184,6 +184,9 @@ def build_words():
         t += RATE[4]
     return W, T0
 WORDS, T0 = build_words()
+_WV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'words86.json')
+if os.path.exists(_WV) and not os.environ.get('SINVOZ'):   # v18: tiempos REALES de la voz de ElevenLabs (alinear86.py + recortar86.py)
+    WORDS = json.load(open(_WV)); T0 = [min(w[0] for w in WORDS if w[3] == li) for li in range(len(FR))]
 END = WORDS[-1][1]; TOT = round(END + 6.3, 2)
 def tw(li, w, n=0, fin=False):
     c = 0; key = re.sub(r'[^a-zñáéíóú]', '', w.lower())

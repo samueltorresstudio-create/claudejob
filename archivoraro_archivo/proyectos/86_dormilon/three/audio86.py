@@ -106,8 +106,19 @@ thud(V.T_RIEN + .15, .04); thud(V.T_RIEN + .5, .04)
 
 # ---------- mezcla ----------
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2))
-bed = m.bed / rms(m.bed) * .06; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6
-mix = (bed + fx)[:int(TOTAL * SR)]; fo = int(.4 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0
+VOZF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio', 'voz86_recortada.wav')
+if os.path.exists(VOZF) and not os.environ.get('SINVOZ'):   # v18: con la voz de ElevenLabs (como el 85: la música se agacha cuando habla)
+    import soundfile as sf
+    va, vsr = sf.read(VOZF); va = va if va.ndim == 1 else va.mean(1)
+    if vsr != SR: va = np.interp(np.arange(int(len(va) * SR / vsr)) / SR, np.arange(len(va)) / vsr, va)
+    nar = np.zeros(m.N); nar[:min(m.N, len(va))] = va[:m.N]
+    kk = int(.2 * SR); env = np.convolve(np.abs(nar), np.ones(kk) / kk, 'same'); env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1)
+    vr = np.sqrt(np.mean(nar[env > .3] ** 2))
+    bed = m.bed / rms(m.bed) * vr * .25; bed *= (1 - .3 * env)[:, None]; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6
+    mix = bed + fx; mix[:, 0] += nar * .95; mix[:, 1] += nar * .95; mix = mix[:int(TOTAL * SR)]
+else:
+    bed = m.bed / rms(m.bed) * .06; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .6; mix = (bed + fx)[:int(TOTAL * SR)]
+fo = int(.4 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0
 mix *= .9 / np.abs(mix).max()
 with wave.open(OUTF, 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
