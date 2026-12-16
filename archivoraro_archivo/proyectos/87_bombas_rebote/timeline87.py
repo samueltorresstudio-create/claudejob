@@ -112,6 +112,13 @@ ACT = {
                        (l(5)[1] + .2, dict(face='k_contento', look=[10, 0], head=[0, 0, 0])),
                        (T['suelta'] - .3, dict(face='k_esfuerzo', pose=dict(L={'d': [-10, 470]}, R={'d': [160, -60], 'hand': 'fist', 'prop': 'palanca', 'ps': 0.9, 'front': 1}))),
                        (T['suelta'] + .3, dict(face='k_chulo', pose=dict(L={'d': [-10, 470]}, R=PALANCA))),
+                       # «Verás» (17-12): DE PIE sobre el agua congelada junto a la bomba: la señala, imita el lanzamiento de la piedra plana y vuelve a señalar
+                       (25.0, dict(face='k_chulo', pose=dict(L={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1}, R={'d': [-10, 470]}), look=[15, -15], head=[0, 0, 5])),
+                       (26.6, dict(face='k_contento', pose=dict(L={'d': [-10, 470]}, R={'d': [120, -40], 'hand': 'fist', 'out': 'down', 'front': 1}), look=[-15, 5], lean=-8, head=[0, 0, -4])),
+                       (27.3, dict(face='k_esfuerzo', pose=dict(L={'d': [-10, 470]}, R={'d': [330, 60], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[25, 10], lean=10, head=[0, 0, 6])),
+                       (28.4, dict(face='k_contento', pose=dict(L={'d': [-10, 470]}, R={'d': [300, -80], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[25, -5], lean=0, head=[0, 0, 0])),
+                       (29.6, dict(face='k_chulo', pose=dict(L={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1}, R={'d': [-10, 470]}), look=[15, -15], head=[0, 0, 5])),
+                       (31.0, dict(face='k_chulo', pose=dict(L={'d': [-10, 470]}, R=PALANCA), look=[10, 0], lean=0, head=[0, 0, 0])),
                        (l(16)[0], dict(face='k_chulo', look=[-25, 0])),
                        (l(16)[1] + .1, dict(face='k_contento', look=[-15, 0]))],
                habla=[(l(2)[0] + .2, l(2)[1]), (l(5, .35)[0], l(5)[1])],

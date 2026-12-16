@@ -240,6 +240,59 @@ def barco_detalle():
         prim('cyl', 'botalon%d' % i, ACERO, (x, -25.5, 3.0), (math.pi / 2 - .12, 0, 0), r=.13, d=27.0, parent=B)
         prim('cyl', 'botalon_cabo%d' % i, CABO, (x, -38.8, 1.5), r=.03, d=3.0, parent=B)
 
+# ------------------------------------------------------------------ S11 · la bomba rebota tres veces y salta la red (vista desde la borda)
+def salpicadura(n, x, y, f1, s=1.0):
+    sp = prim('sph', n, ESPUMA, (x, y, 0), sc=(.01, .01, .01), seg=16); out = [sp]
+    for f, (sx, sz) in ((f1 - 1, (.01, .01)), (f1 + 3, (1.1 * s, 3.2 * s)), (f1 + 9, (1.3 * s, 5.0 * s)), (f1 + 16, (1.6 * s, 2.0 * s)), (f1 + 22, (.01, .01))):
+        sp.scale = (sx, sx, sz); sp.location = (x, y, sz * .5); sp.keyframe_insert('scale', frame=f); sp.keyframe_insert('location', frame=f)
+    for k in range(9):
+        a = k * 2 * math.pi / 9; g = prim('sph', n + '_g%d' % k, ESPUMA, (x, y, 0), sc=(.01, .01, .01), seg=10)
+        g.keyframe_insert('scale', frame=f1 - 1)
+        for j in range(0, 21, 2):
+            u = j / 24.0; r = (1.0 + 7.5 * u) * s; z = (8.5 * u - 10.8 * u * u) * s; q = .55 * s if 0 < j < 20 else .01
+            g.location = (x + r * math.cos(a), y + r * math.sin(a), max(0, z)); g.scale = (q, q, q * 1.3)
+            g.keyframe_insert('location', frame=f1 + j); g.keyframe_insert('scale', frame=f1 + j)
+        out.append(g)
+    an = prim('tor', n + '_an', ESPUMA, (x, y, .05), sc=(.01, .01, .3), R=1.0, r=.18, seg=30)
+    for f, q in ((f1, .01), (f1 + 4, 2.0 * s), (f1 + 24, 5.0 * s), (f1 + 30, .01)):
+        an.scale = (q, q, .3); an.keyframe_insert('scale', frame=f)
+    return out + [an]
+
+def bomba_s11():
+    piv = bpy.data.objects['bomba_rebote']; root = bpy.data.objects.new('px_b11', None); C.objects.link(root); objs = [root]
+    root.scale = (1.5, 1.5, 1.5)          # de dibujo: algo más grande para que se lea desde la borda
+    for src in piv.children:
+        if src.type != 'MESH' or src.get('_hr87'): continue
+        c = bpy.data.objects.new('px_b11_' + src.name, src.data); C.objects.link(c); c.parent = root; c.matrix_basis = src.matrix_local.copy(); objs.append(c)
+    X = 37.0
+    toques = [TT['rebote1'], TT['rebote2'], TT['rebote3'], 49.9]
+    arcos = [(40.0, toques[0], 6.0), (toques[0], toques[1], 4.0), (toques[1], toques[2], 3.0), (toques[2], toques[3], 4.8), (toques[3], 51.2, 1.2)]
+    def y_de(t):
+        if t <= 47.8: return -110 + (t - 40.0) * (67.0 / 7.8)
+        return -43 + (t - 47.8) * (28.0 / 3.0)
+    def z_de(t):
+        for a, b, h in arcos:
+            if a <= t <= b: u = (t - a) / (b - a); return .55 + h * 4 * u * (1 - u)
+        return .55
+    f0, f1 = PL['S11_rebotes']['f0'] - 3, PL['S11_rebotes']['f1'] + 3
+    for f in range(f0, f1 + 1, 1):
+        t = (f - 1) / 24.0; root.location = (X, y_de(t), z_de(t)); root.rotation_euler = ((t - 40) * 2 * math.pi * 3.0, 0, math.pi / 2 * 0)
+        root.keyframe_insert('location', frame=f); root.keyframe_insert('rotation_euler', frame=f)
+    for fc in [fc for a in acciones(root) for fc in fcurves(a)]:
+        for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    for i, t in enumerate(toques): objs += salpicadura('px_s11spl%d' % i, X, y_de(t), F(t), .75)
+    ventana(objs, 'S11_rebotes')
+
+# ------------------------------------------------------------------ S07 · el piloto de pie sobre el agua congelada, explicando
+def piloto_s07():
+    p = sprite_seq('pi_veras', 'pi', 1.82, (0, 0, 0), cam=bpy.data.objects['cam87'])
+    an = prim('tor', 'espuma_pies', ESPUMA, (0, 0, .03), sc=(1, .8, .25), R=.45, r=.07, seg=28)
+    for f in range(PL['S07_veras']['f0'] - 3, PL['S07_veras']['f1'] + 4, 2):
+        c = BPOS.get(f) or BPOS.setdefault(f, bomba_reb_pos(f))
+        p.location = (c.x + 1.1, c.y - .45, 0.0); an.location = (c.x + 1.1, c.y - .45, .03)   # debajo de la bomba, hacia el lado de la cámara: centrado en toda la órbita
+        p.keyframe_insert('location', frame=f); an.keyframe_insert('location', frame=f)
+    ventana([p, an], 'S07_veras')
+
 def props():
-    red_s09(); bombas_s10(); taza_s11(); agua_s14(); flecha_s07(); barco_detalle()
+    red_s09(); bombas_s10(); bomba_s11(); taza_s11(); agua_s14(); flecha_s07(); piloto_s07(); barco_detalle()
     return 'props ok'

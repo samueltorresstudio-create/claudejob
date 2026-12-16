@@ -312,13 +312,13 @@ def planos_camara():
     orb = []
     for i, u in enumerate((0, .25, .5, .75, 1)):
         a = math.radians(-70 + 95 * u); r = 8.5 - 1.5 * u
-        orb.append((u, (r * math.cos(a), r * math.sin(a), .8 + 1.2 * u), (0, 0, .2), 42))
+        orb.append((u, (r * math.cos(a), r * math.sin(a), -.9 + .8 * u), (0, 0, -1.7 - .5 * u), 44))   # mira algo por debajo de la bomba: entra el piloto de pie en el agua
     P['S07_veras'] = ('bomba', orb)      # 17-12: la órbita va PEGADA a la bomba (antes giraba sobre un punto fijo y la bomba se salía del cuadro)
     P['S08_capitan'] = ('abs', [(0, (55.4, -10.6, 12.9), (53.6, -3.0, 11.85), 30), (1, (54.4, -10.0, 12.7), (53.6, -2.8, 11.8), 30)])
     P['S09_redes'] = ('abs', [(0, (21.5, -50.5, 1.9), (13.8, -40.8, .9), 40), (.55, (21.0, -50.0, 1.8), (15.6, -41.6, 1.2), 40), (1, (20.6, -49.4, 1.7), (17.0, -42.2, 1.3), 38)])   # barre de la red al marinero   # 17-12: cerca de la red levantada y del marinero
     P['S10_bombas'] = ('abs', [(0, (46.6, -5.8, 13.1), (36.0, -40, 2.0), 42), (1, (45.8, -6.6, 12.7), (37.0, -40, 1.4), 42)])
     t0, t1 = PL['S11_rebotes']['t0'], PL['S11_rebotes']['t1']; L = t1 - t0
-    P['S11_rebotes'] = ('abs', [(0, (45.6, -6.8, 12.6), (38.0, -40, 1.0), 40), ((TT['rebote3'] - t0) / L, (45.2, -7.2, 12.4), (37.0, -40, .8), 40),
+    P['S11_rebotes'] = ('abs', [(0, (45.9, -6.3, 12.9), (35.8, -40, 1.2), 44), ((TT['rebote1'] - t0) / L, (45.8, -6.9, 12.7), (35.4, -40, .9), 40), ((TT['rebote3'] - t0) / L, (44.9, -7.6, 12.2), (38.6, -40, .8), 37),   # 17-12: antes casi quieta 6,8 s
                                 ((TT['taza'] - .6 - t0) / L, (45.0, -8.4, 11.9), (43.0, -16.0, 9.6), 38), (1, (44.9, -8.8, 11.6), (43.6, -13.5, 10.2), 36)])
     P['S12_clank'] = ('abs', [(0, (13.5, -25.5, 2.2), (6.6, -13.0, 2.6), 40), (1, (11.0, -21.5, 3.0), (6.9, -13.0, 3.2), 38)])
     cam_h = bpy.data.objects['Camera']; fw = cam_h.matrix_world.to_3x3() @ Vector((0, 0, -1))
@@ -378,9 +378,9 @@ def animar_camara():
 def render_cfg():
     SC.render.fps = FPS; SC.frame_start = 1; SC.frame_end = NF
     SC.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
-    SC.eevee.taa_render_samples = 24
+    SC.eevee.taa_render_samples = 12            # 17-12: 24 muestras + desenfoque = 27 s/fotograma (13 h); 12 sin desenfoque = 8,7 s y se ve igual
     SC.render.resolution_x, SC.render.resolution_y, SC.render.resolution_percentage = 1080, 1920, 100
-    SC.render.use_motion_blur = True; SC.render.motion_blur_shutter = .5
+    SC.render.use_motion_blur = False
     SC.render.image_settings.file_format = 'JPEG'; SC.render.image_settings.quality = 92
 
 def ocultar_viejos():
