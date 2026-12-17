@@ -419,6 +419,12 @@ def render_cfg():
     SC.eevee.taa_render_samples = 12            # 17-12: 24 muestras + desenfoque = 27 s/fotograma (13 h); 12 sin desenfoque = 8,7 s y se ve igual
     SC.render.resolution_x, SC.render.resolution_y, SC.render.resolution_percentage = 1080, 1920, 100
     SC.render.use_motion_blur = False
+    # 18-12: COLOR VIVO de dibujo en todo el vídeo (el usuario: «colores muy secos»; AgX apagaba lo muy iluminado)
+    SC.view_settings.view_transform = 'Standard'; SC.view_settings.look = 'Medium High Contrast'; SC.view_settings.exposure = -.5
+    ag = bpy.data.materials.get('agua87')
+    if ag:
+        for n in ag.node_tree.nodes:
+            if n.bl_idname == 'ShaderNodeBsdfPrincipled': n.inputs['Specular IOR Level'].default_value = .18; n.inputs['Roughness'].default_value = .12   # el mar ya no se quema de blanco
     SC.render.image_settings.file_format = 'JPEG'; SC.render.image_settings.quality = 92
 
 def ocultar_viejos():
