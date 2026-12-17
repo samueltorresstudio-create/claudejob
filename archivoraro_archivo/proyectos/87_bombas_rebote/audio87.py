@@ -57,10 +57,10 @@ m.whoosh(T['toque1'] + .3, .05, .5)
 # Verás: corte seco al lago de montaña; el montañero tira la piedra plana y rebota seis veces
 m.birds(25.0, 31.0, 6, .03); m.amb(m.bed_noise(400, 2500, .2, .1), 25.0, 31.0, .01)   # pájaros y brisa del lago
 m.whoosh(25.6, .03, .3); m.whoosh(26.2, .07, .35)                                       # coge impulso y lanza
-for k, d in enumerate((26.75, 27.3, 27.75, 28.12, 28.42, 28.66)):
+for k, d in enumerate((26.8, 27.45, 28.02, 28.5)):
     m.add(m.layer(m.tone(1300 + k * 160, .08, .001, .06), m.noise(.05, 2000, 7000, .001, .04)), d, .07 - k * .006)   # plic, plic, plic…
-m.add(m.layer(m.tone(520, .25, .002, .2), m.noise(.2, 300, 2000, .01, .15)), 28.85, .05)   # plop: se hunde
-laugh(28.9, .045, 392)                                                                  # el montañero lo celebra
+m.add(m.layer(m.tone(520, .25, .002, .2), m.noise(.2, 300, 2000, .01, .15)), 28.8, .06)   # plop: se hunde
+laugh(29.35, .045, 392)                                                                  # el montañero lo celebra
 # capitán desayunando
 porcelana(31.2); sorbo(31.95); porcelana(33.1, .05)
 # redes y marinero

@@ -298,7 +298,42 @@ def rel(t, p, l):
 BPOS = {}
 LAGO = Vector((600.0, 900.0, 0.0))       # 17-12: el lago de montaña del «Verás» (lejos del barco y de la costa)
 LAGO_H = LAGO + Vector((0.0, -54.5, .5))    # en tierra: la orilla está en y = -49,8   # donde está el montañero, en la orilla
-CORTES = {'S07_veras'}                  # planos con corte seco a la entrada y a la salida (los 2 cortes del vídeo)
+CORTES = {'S07_veras'}
+PIEDRA_T_REL = 26.25; PIEDRA_FIN = 28.85     # la piedra plana: sale de la mano, 6 rebotes cada vez más cortos, se hunde
+PIEDRA_TOQUES = [(26.8, 9.5), (27.45, 15.6), (28.02, 20.2), (28.5, 23.4)]   # 18-12: el usuario quiere 4 rebotes
+PIEDRA_P0 = LAGO_H + Vector((.35, .4, 1.25))
+def piedra_pos(t):
+    p0, t_rel, toques = PIEDRA_P0, PIEDRA_T_REL, PIEDRA_TOQUES
+    if t <= t_rel: return p0.copy()
+    pts = [(t_rel, 0.0, p0.z)] + [(tk, d, 0.0) for tk, d in toques]
+    for (ta, da, za), (tb, db, zb) in zip(pts, pts[1:]):
+        if ta <= t <= tb:
+            u = (t - ta) / (tb - ta); hgt = .25 if ta == t_rel else .7 * (db - da) / 8.0
+            return Vector((p0.x + .05 * (da + (db - da) * u), p0.y + da + (db - da) * u, za + (zb - za) * u + 4 * hgt * u * (1 - u)))
+    u = min(1, (t - toques[-1][0]) / (PIEDRA_FIN - toques[-1][0])); dl = toques[-1][1]
+    return Vector((p0.x + .05 * (dl + 1.2 * u), p0.y + dl + 1.2 * u, .02 - .4 * u))
+def cam_lago(t):
+    """«Verás»: plano medio del montañero → baja a ras de agua y viaja junto a la piedra en cada rebote → se gira al montañero que lo celebra."""
+    H = LAGO_H; v = lambda x, y, z: H + Vector((x, y, z))
+    def medio(tt):
+        w = max(0, min(1, (tt - 25.0) / 1.2)); return v(1.3, -5.6, 1.3).lerp(v(1.1, -5.8, 1.5), w), v(.2, .5, 2.3).lerp(v(.3, 2.0, 2.0), w), 47 + w   # 18-12: más cielo y montañas detrás
+    def junto(tt):
+        s = piedra_pos(min(tt, PIEDRA_FIN)); g = Vector((s.x, s.y, .22)); return g + Vector((3.0, -2.5, .7)), g + Vector((.15, -.25, .05)), 34
+    s_ = piedra_pos(PIEDRA_FIN); sk = Vector((s_.x + 1.0, s_.y + 1.2, 0))
+    def vuelta(tt):
+        k = max(0, min(1, (tt - 29.3) / 1.7)); return sk + Vector((1.6 + .5 * k, 2.4 + .7 * k, 2.3 + .3 * k)), v(.6, 0, 1.4), 11 - 1.2 * k
+    def q(pl): return pl[0], look(pl[0], pl[1]), pl[2]
+    def mez(a, b, w):
+        pa, qa, fa = q(a); pb, qb, fb = q(b)
+        if qa.dot(qb) < 0: qb = -qb
+        return pa.lerp(pb, w), qa.slerp(qb, w), fa + (fb - fa) * w
+    if t <= 26.2: return q(medio(t))
+    if t < 26.8:
+        w = ss((t - 26.2) / .6); p, qq, fv = mez(medio(26.2), junto(t), w); return p + Vector((0, 0, 1.2 * math.sin(math.pi * w))), qq, fv   # pasa por encima de la playa
+    if t <= 28.8: return q(junto(t))
+    if t < 29.3: return mez(junto(t), vuelta(29.3), ss((t - 28.8) / .5))
+    return q(vuelta(t))
+                  # planos con corte seco a la entrada y a la salida (los 2 cortes del vídeo)
 def bomba_reb_pos(f):
     SC.frame_set(f); return bpy.data.objects['bomba_rebote'].matrix_world.translation.copy()
 
@@ -313,8 +348,7 @@ def planos_camara():
     P['S06_bote'] = ('abs', [(0, (9.5, -99, 2.2), (-.5, -82, 3.4), 44), (1, (8.0, -95, 2.8), (-.5, -76, 4.2), 44)])
     H = LAGO_H; v = lambda x, y, z: tuple(H + Vector((x, y, z)))
     # «Verás» = el montañero tira la piedra plana al lago: plano medio → la cámara sube detrás de él y sigue los rebotes
-    P['S07_veras'] = ('abs', [(0, v(1.0, -4.1, 1.5), v(.2, .5, 1.0), 40), (.2, v(.9, -4.3, 1.75), v(.3, 2.0, .8), 41), (.42, v(.7, -4.6, 2.5), v(.4, 9.0, .1), 44),
-                              (.75, v(.7, -4.9, 2.8), v(.5, 14.0, 0), 45), (1, v(.8, -5.4, 3.1), v(.5, 16.0, 0), 46)])   # el montañero abajo a la izquierda; la piedra rebota por el centro
+    P['S07_veras'] = ('fn', cam_lago)   # 17-12: el usuario pidió un plano de CÓMO rebota la piedra: la cámara viaja junto a ella a ras de agua
     P['S08_capitan'] = ('abs', [(0, (55.4, -10.6, 12.9), (53.6, -3.0, 11.85), 30), (1, (54.4, -10.0, 12.7), (53.6, -2.8, 11.8), 30)])
     P['S09_redes'] = ('abs', [(0, (21.5, -50.5, 1.9), (13.8, -40.8, .9), 40), (.55, (21.0, -50.0, 1.8), (15.6, -41.6, 1.2), 40), (1, (20.6, -49.4, 1.7), (17.0, -42.2, 1.3), 38)])   # barre de la red al marinero   # 17-12: cerca de la red levantada y del marinero
     P['S10_bombas'] = ('abs', [(0, (46.6, -5.8, 13.1), (36.0, -40, 2.0), 42), (1, (45.8, -6.6, 12.7), (37.0, -40, 1.4), 42)])
@@ -330,7 +364,9 @@ def planos_camara():
     return P
 
 def pose_plano(P, n, f):
-    modo, ks = P[n]; p0 = PL[n]; u = (tF(f) - p0['t0']) / max(.01, p0['t1'] - p0['t0']); u = max(0.0, min(1.0, u))
+    modo, ks = P[n]
+    if modo == 'fn': p, q, fov = ks(tF(f)); return Vector(p), q, fov
+    p0 = PL[n]; u = (tF(f) - p0['t0']) / max(.01, p0['t1'] - p0['t0']); u = max(0.0, min(1.0, u))
     for (ua, pa, la, fa), (ub, pb, lb, fb) in zip(ks, ks[1:]):
         if ua <= u <= ub:
             w = ss((u - ua) / max(1e-6, ub - ua)) if len(ks) > 2 else u * .5 + ss(u) * .5   # 2 claves: casi lineal (nunca se para)

@@ -163,7 +163,7 @@ ACT = {
                        (28.8, dict(face='k_contento', pose=dict(L={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1}, R={'d': [250, -420], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[0, -10])),
                        (29.7, dict(face='k_chulo', pose=dict(L={'d': [-10, 470]}, R={'d': [280, -300], 'hand': 'fist', 'out': 'out', 'front': 1}), look=[15, -15], head=[0, 0, 5])),
                        (30.5, dict(face='k_contento', pose=dict(L={'d': [-10, 470]}, R={'d': [-10, 470]}), look=[0, 0], head=[0, 0, 0]))],
-               risa=[(28.8, 29.6)]),
+               risa=[(29.3, 30.6)]),
 }
 ESTADO_PIE = {'noShadow': True}
 

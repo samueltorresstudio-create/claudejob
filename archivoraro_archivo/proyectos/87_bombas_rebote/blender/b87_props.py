@@ -293,94 +293,296 @@ def piloto_s07():
         p.keyframe_insert('location', frame=f); an.keyframe_insert('location', frame=f)
     ventana([p, an], 'S07_veras')
 
-# ------------------------------------------------------------------ S07 · el lago de montaña: el montañero tira la piedra plana y rebota
-HIERBA = mat('hierba', (.14, .42, .08), .9); ARENA = mat('arena', (.3, .22, .13), .95); ROCA = mat('roca_lago', (.42, .42, .44), .85)
-NIEVE = mat('nieve', (1, 1, 1), .5, 0, .25); MONTE = mat('monte', (.2, .34, .22), .9); PINO = mat('pino_lago', (.1, .32, .14), .8); TRONCO = mat('tronco_lago', (.35, .22, .12), .9)
-PIEDRA = mat('piedra_plana', (.5, .5, .52), .5)
+# ------------------------------------------------------------------ S07 · el lago de montaña v2 (18-12: el usuario pidió MUCHO detalle, como las cuentas de referencia)
+#  terreno real (lago, playa, prado, montañas con bosque, roca y nieve por altura), cielo con nubes, ~1600 pinos de pisos,
+#  rocas con musgo, y la piedra plana que rebota 4 veces SIN flechas ni indicaciones: salpicadura, gotas y ondas en el agua.
+import random
+from mathutils import noise
+TRONCO = mat('tronco_lago', (.3, .19, .1), .9); MADERA = MADERA; ROCA = mat('roca_lago', (.42, .42, .44), .85)
 def r_lago(a): return 46 + 5 * math.sin(3 * a + .4) + 3 * math.sin(5 * a + 1.3)
+def s_lago(x, y):
+    lx, ly = x - LAGO.x, y - LAGO.y; a = math.atan2(ly, lx / 1.25); return math.hypot(lx / 1.25, ly) - r_lago(a)
+def alt_lago(x, y):
+    s = s_lago(x, y); v = Vector((x * .011, y * .011, 0))
+    if s < 0: return max(-2.5, s * .2)
+    if s < 4: return s * .125
+    hp = .5 + .12 * noise.noise(Vector((x * .15, y * .15, 0)))
+    dh = (Vector((x, y, 0)) - Vector((LAGO_H.x, LAGO_H.y, 0))).length
+    if dh < 14: hp = .5 + (hp - .5) * max(0.0, (dh - 8) / 6)
+    if s < 30: return hp
+    k = min(1.0, (s - 30) / 130.0)
+    base = (k ** 1.4) * 165 * (.6 + .5 * noise.fractal(v, .8, 2.0, 5))
+    ridge = (1 - abs(noise.noise(v * 2.3))) * 22 * min(1.0, (s - 30) / 50.0)
+    return hp + max(0.0, base + ridge)
+
+def _nodo(nt, tipo, **kw):
+    n = nt.nodes.new(tipo)
+    for k, v in kw.items(): setattr(n, k, v)
+    return n
+def _io(n, ident, out=False):
+    for s in (n.outputs if out else n.inputs):
+        if s.identifier == ident: return s
+    raise KeyError(ident)
+def _mat_nodos(nombre):
+    m = bpy.data.materials.get(nombre) or bpy.data.materials.new(nombre); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    out = _nodo(nt, 'ShaderNodeOutputMaterial'); return m, nt, out
+def _math(nt, op, a, b):
+    n = _nodo(nt, 'ShaderNodeMath', operation=op)
+    for k, x in enumerate((a, b)):
+        if isinstance(x, (int, float)): n.inputs[k].default_value = x
+        else: nt.links.new(x, n.inputs[k])
+    return n.outputs[0]
+def _rango(nt, x, a, b, c=0.0, d=1.0):
+    n = _nodo(nt, 'ShaderNodeMapRange'); nt.links.new(x, n.inputs['Value'])
+    n.inputs['From Min'].default_value, n.inputs['From Max'].default_value, n.inputs['To Min'].default_value, n.inputs['To Max'].default_value = a, b, c, d
+    return n.outputs['Result']
+def _rampa(nt, x, stops):
+    n = _nodo(nt, 'ShaderNodeValToRGB'); nt.links.new(x, n.inputs['Fac']); el = n.color_ramp.elements
+    while len(el) > 1: el.remove(el[-1])
+    el[0].position = stops[0][0]; el[0].color = (*stops[0][1], 1)
+    for p, c in stops[1:]:
+        e = el.new(p); e.color = (*c, 1)
+    return n.outputs['Color']
+def _mezcla(nt, fac, a, b, modo='MIX'):
+    n = _nodo(nt, 'ShaderNodeMix', data_type='RGBA', blend_type=modo)
+    for s, x in ((n.inputs[0], fac), (_io(n, 'A_Color'), a), (_io(n, 'B_Color'), b)):
+        if isinstance(x, (int, float)): s.default_value = x
+        elif isinstance(x, tuple): s.default_value = (*x, 1)
+        else: nt.links.new(x, s)
+    return _io(n, 'Result_Color', True)
+def _ruido(nt, vec, escala, detalle=6, rough=.55):
+    n = _nodo(nt, 'ShaderNodeTexNoise'); n.inputs['Scale'].default_value = escala; n.inputs['Detail'].default_value = detalle; n.inputs['Roughness'].default_value = rough
+    if vec is not None: nt.links.new(vec, n.inputs['Vector'])
+    return n.outputs['Fac']
+
+def mat_terreno():
+    m, nt, out = _mat_nodos('px_lago_terreno'); L = nt.links.new
+    bs = _nodo(nt, 'ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0]); bs.inputs['Roughness'].default_value = .92; bs.inputs['Specular IOR Level'].default_value = .05
+    geo = _nodo(nt, 'ShaderNodeNewGeometry'); sp = _nodo(nt, 'ShaderNodeSeparateXYZ'); L(geo.outputs['Position'], sp.inputs[0])
+    sn = _nodo(nt, 'ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], sn.inputs[0]); z = sp.outputs['Z']
+    f1 = _ruido(nt, geo.outputs['Position'], .03, 6)
+    amp = _rango(nt, z, 0, 25)                                   # el ruido de las franjas solo en la montaña
+    zz = _math(nt, 'ADD', z, _math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', _math(nt, 'SUBTRACT', f1, .5), amp), 34))
+    t_ = _rango(nt, zz, -.5, 170)
+    col = _rampa(nt, t_, [(0, (.5, .36, .18)), (.0036, (.58, .43, .22)), (.0047, (.04, .34, .01)), (.06, (.03, .3, .01)), (.13, (.03, .3, .03)),
+                          (.3, (.05, .28, .04)), (.37, (.28, .23, .19)), (.52, (.4, .35, .31)), (.6, (1, 1, 1))])
+    rocoso = _math(nt, 'MULTIPLY', _rango(nt, sn.outputs['Z'], .9, .66), _rango(nt, z, 6, 30))
+    col = _mezcla(nt, rocoso, col, (.28, .22, .17))
+    nieve = _math(nt, 'MULTIPLY', _rango(nt, sn.outputs['Z'], .6, .85), _rango(nt, zz, 95, 115))
+    col = _mezcla(nt, nieve, col, (.94, .96, 1.0))
+    f2 = _ruido(nt, geo.outputs['Position'], 1.8, 5)
+    col = _mezcla(nt, 1.0, col, _rampa(nt, f2, [(.3, (.82, .82, .78)), (.7, (1.15, 1.18, 1.05))]), 'MULTIPLY')
+    f3 = _ruido(nt, geo.outputs['Position'], .25, 4)
+    col = _mezcla(nt, _math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', _rango(nt, f3, .55, .7), _math(nt, 'SUBTRACT', 1, _rango(nt, z, 3, 12))), .5), col, (.12, .4, .02))   # manchas de hierba seca
+    L(col, bs.inputs['Base Color'])
+    bp = _nodo(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = .3; L(f2, bp.inputs['Height']); L(bp.outputs['Normal'], bs.inputs['Normal'])
+    return m
+
+def mat_cielo():
+    m, nt, out = _mat_nodos('px_lago_cielo'); L = nt.links.new
+    em = _nodo(nt, 'ShaderNodeEmission'); L(em.outputs[0], out.inputs[0]); em.inputs['Strength'].default_value = 1.25
+    tc = _nodo(nt, 'ShaderNodeTexCoord'); nv = _nodo(nt, 'ShaderNodeVectorMath', operation='NORMALIZE'); L(tc.outputs['Object'], nv.inputs[0])
+    sp = _nodo(nt, 'ShaderNodeSeparateXYZ'); L(nv.outputs[0], sp.inputs[0]); z = sp.outputs['Z']
+    cie = _rampa(nt, _rango(nt, z, 0, .5), [(0, (.55, .78, 1.0)), (.3, (.22, .55, 1.0)), (1, (.05, .28, .9))])
+    sc = _nodo(nt, 'ShaderNodeVectorMath', operation='MULTIPLY'); L(nv.outputs[0], sc.inputs[0]); sc.inputs[1].default_value = (1, 1, 3.2)
+    nu = _rampa(nt, _ruido(nt, sc.outputs[0], 2.4, 12, .6), [(.5, (0, 0, 0)), (.66, (1, 1, 1))])
+    sp2 = _nodo(nt, 'ShaderNodeSeparateRGB') if hasattr(bpy.types, 'ShaderNodeSeparateRGB') else _nodo(nt, 'ShaderNodeSeparateColor'); L(nu, sp2.inputs[0])
+    fac = _math(nt, 'MULTIPLY', _math(nt, 'MULTIPLY', sp2.outputs[0], _rango(nt, z, .02, .16)), .92)
+    col = _mezcla(nt, fac, cie, (1, 1, 1))
+    col = _mezcla(nt, _math(nt, 'MULTIPLY', fac, _rango(nt, _ruido(nt, sc.outputs[0], 6, 4), .4, .7)), col, (.82, .86, .95))   # sombra en la panza de las nubes
+    L(col, em.inputs['Color'])
+    return m
+
+def mat_pino():
+    m, nt, out = _mat_nodos('px_lago_pino'); L = nt.links.new
+    bs = _nodo(nt, 'ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0]); bs.inputs['Roughness'].default_value = .8; bs.inputs['Specular IOR Level'].default_value = .1
+    oi = _nodo(nt, 'ShaderNodeObjectInfo'); geo = _nodo(nt, 'ShaderNodeNewGeometry')
+    c = _rampa(nt, oi.outputs['Random'], [(0, (.01, .2, .03)), (.5, (.03, .32, .04)), (1, (.1, .45, .04))])
+    f = _ruido(nt, geo.outputs['Position'], 6, 3)
+    c = _mezcla(nt, 1.0, c, _rampa(nt, f, [(.35, (.86, .86, .86)), (.65, (1.1, 1.1, 1.08))]), 'MULTIPLY')
+    L(c, bs.inputs['Base Color']); return m
+
+def mat_roca():
+    m, nt, out = _mat_nodos('px_lago_roca'); L = nt.links.new
+    bs = _nodo(nt, 'ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0]); bs.inputs['Roughness'].default_value = .85
+    geo = _nodo(nt, 'ShaderNodeNewGeometry'); sn = _nodo(nt, 'ShaderNodeSeparateXYZ'); L(geo.outputs['Normal'], sn.inputs[0])
+    f = _ruido(nt, geo.outputs['Position'], 3.5, 8)
+    c = _rampa(nt, f, [(.3, (.25, .25, .26)), (.55, (.45, .44, .43)), (.75, (.58, .57, .55))])
+    c = _mezcla(nt, _math(nt, 'MULTIPLY', _rango(nt, sn.outputs['Z'], .55, .9), _rango(nt, _ruido(nt, geo.outputs['Position'], 1.2, 4), .4, .6)), c, (.18, .32, .09))
+    L(c, bs.inputs['Base Color'])
+    bp = _nodo(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = .5; L(f, bp.inputs['Height']); L(bp.outputs['Normal'], bs.inputs['Normal'])
+    return m
+
+def mat_onda():
+    m = mat('onda_agua', (.88, .94, 1.0), .15, 0, .12); b = m.node_tree.nodes.get('Principled BSDF'); b.inputs['Alpha'].default_value = .6
+    if hasattr(m, 'surface_render_method'): m.surface_render_method = 'BLENDED'
+    return m
+
+def malla_pino(n, pisos, R_, Ht, seed):
+    bm = bmesh.new(); rnd = random.Random(seed)
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=R_ * .09, radius2=R_ * .04, depth=Ht * .4, matrix=Matrix.Translation((0, 0, Ht * .2)))
+    nt_ = len(bm.faces); P = 9
+    for i in range(pisos):
+        u = i / pisos; z0 = Ht * .16 + u * Ht * .74; r = R_ * (1 - u) ** .95 + R_ * .07; th = Ht * .25 * (1 - u * .4); rot = rnd.random() * 6.28
+        ring = []
+        for k in range(2 * P):
+            a = rot + math.pi * k / P; rr = r * (1 if k % 2 == 0 else .5) * (1 + .22 * (rnd.random() - .5))
+            ring.append(bm.verts.new((rr * math.cos(a), rr * math.sin(a), z0 - (.34 * r if k % 2 == 0 else 0))))
+        top = bm.verts.new((0, 0, z0 + th)); bot = bm.verts.new((0, 0, z0 + th * .06))
+        for k in range(2 * P):
+            a_, b_ = ring[k], ring[(k + 1) % (2 * P)]; bm.faces.new((a_, b_, top)); bm.faces.new((b_, a_, bot))
+    bm.faces.ensure_lookup_table()
+    for k, f in enumerate(bm.faces): f.material_index = 0 if k < nt_ else 1
+    me = bpy.data.meshes.new('px_' + n); bm.to_mesh(me); bm.free(); me.materials.append(TRONCO); me.materials.append(mat_pino())
+    return me
+
+def malla_roca(n, seed):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0); off = Vector((seed * 3.1, seed * 1.7, seed * .7))
+    for v in bm.verts:
+        c = v.co.copy(); v.co = c * (1 + .32 * noise.noise(c * 1.3 + off) + .1 * noise.noise(c * 4.0 + off)); v.co.z *= .62
+    me = bpy.data.meshes.new('px_' + n); bm.to_mesh(me); bm.free(); me.materials.append(mat_roca())
+    for p in me.polygons: p.use_smooth = True
+    return me
+
+def mat_agua_lago():
+    m, nt, out = _mat_nodos('px_lago_agua'); L = nt.links.new
+    bs = _nodo(nt, 'ShaderNodeBsdfPrincipled'); L(bs.outputs[0], out.inputs[0])
+    bs.inputs['Roughness'].default_value = .3; bs.inputs['Specular IOR Level'].default_value = .06
+    geo = _nodo(nt, 'ShaderNodeNewGeometry'); lw = _nodo(nt, 'ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = .35
+    col = _mezcla(nt, lw.outputs['Facing'], (0.0, .26, .4), (.02, .46, .66))           # turquesa: más oscuro de frente, más claro a lo lejos
+    sc = _nodo(nt, 'ShaderNodeVectorMath', operation='MULTIPLY'); L(geo.outputs['Position'], sc.inputs[0]); sc.inputs[1].default_value = (1, 2.6, 1)
+    w = _ruido(nt, sc.outputs[0], .9, 3, .4)
+    linea = _rampa(nt, w, [(.47, (0, 0, 0)), (.5, (1, 1, 1)), (.53, (0, 0, 0))])         # olas dibujadas: líneas blancas finas
+    sp = _nodo(nt, 'ShaderNodeSeparateColor'); L(linea, sp.inputs[0])
+    col = _mezcla(nt, _math(nt, 'MULTIPLY', sp.outputs[0], .55), col, (.92, .98, 1.0))
+    L(col, bs.inputs['Base Color'])
+    bp = _nodo(nt, 'ShaderNodeBump'); bp.inputs['Strength'].default_value = .12; L(_ruido(nt, geo.outputs['Position'], 2.5, 3), bp.inputs['Height']); L(bp.outputs['Normal'], bs.inputs['Normal'])
+    return m
+
+def agua_lago():
+    bm = bmesh.new(); N = 160
+    ring = [bm.verts.new((LAGO.x + (r_lago(2 * math.pi * i / N) + 1.5) * math.cos(2 * math.pi * i / N) * 1.25, LAGO.y + (r_lago(2 * math.pi * i / N) + 1.5) * math.sin(2 * math.pi * i / N), -.02)) for i in range(N)]
+    bm.faces.new(ring); bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new('px_lago_agua'); bm.to_mesh(me); bm.free()
+    return obj('lago_agua', me, mat_agua_lago())
+
 def lago_s07():
-    objs = []; Lc = LAGO
-    # orilla: anillo de hierba con talud suave hasta el agua (la del lago es el mismo mar, rodeado de tierra y montañas)
-    bm = bmesh.new(); N = 120; rings = []
-    for k, (dr, z) in enumerate(((0, -.25), (1.2, .12), (3.5, .35), (60, .5), (420, .5))):
-        rings.append([bm.verts.new((Lc.x + (r_lago(2 * math.pi * i / N) + dr) * math.cos(2 * math.pi * i / N) * 1.25, Lc.y + (r_lago(2 * math.pi * i / N) + dr) * math.sin(2 * math.pi * i / N), z)) for i in range(N)])
-    for a_, b_ in zip(rings, rings[1:]):
-        for i in range(N): bm.faces.new((a_[i], a_[(i + 1) % N], b_[(i + 1) % N], b_[i]))
-    me = bpy.data.meshes.new('px_lago_orilla'); bm.to_mesh(me); bm.free(); objs.append(obj('lago_orilla', me, HIERBA))
-    # playa de guijarros donde está el montañero
-    H = LAGO_H
-    objs.append(prim('cyl', 'lago_playa', ARENA, (H.x, H.y + 1.6, .42), sc=(1, .5, 1), r=3.6, d=.2, seg=28))
-    for k in range(26):
-        a = k * 2.4; d = 1.5 + (k * 37 % 40) / 10
-        objs.append(prim('sph', 'lago_guijarro%d' % k, ROCA, (H.x + d * math.cos(a) * 1.3, H.y + 1.6 + d * math.sin(a) * .6, .55), sc=(1, .8, .4), r=.08 + (k % 4) * .04, seg=8))
-    for k, (x, y, s) in enumerate(((-3.2, 1.8, 1.1), (3.6, 2.6, .8), (-5.5, -1.0, 1.6), (6.0, -.5, 1.3), (-2.0, 4.6, .5))):
-        objs.append(prim('sph', 'lago_roca%d' % k, ROCA, (H.x + x, H.y + y, .3), (k, k * .7, 0), sc=(1.3 * s, s, .7 * s), r=.6, seg=10))
-    # montañas con nieve alrededor del lago (las del fondo, grandes; tapan el horizonte)
-    for k in range(16):
-        a = math.radians(-35 + 250 * k / 15) if k < 14 else math.radians(250 + 40 * (k - 14))
-        d = 72 + (k * 53 % 25); hgt = 38 + (k * 41 % 30); r = 26 + (k * 29 % 16)
-        p = (Lc.x + d * math.cos(a) * 1.2, Lc.y + d * math.sin(a), 0)
-        objs.append(prim('cyl', 'lago_monte%d' % k, MONTE, (p[0], p[1], hgt / 2), (0, 0, k), r=r, r2=r * .08, d=hgt, seg=12))
-        objs.append(prim('cyl', 'lago_nieve%d' % k, NIEVE, (p[0], p[1], hgt * .86), (0, 0, k), r=r * .22, r2=r * .07, d=hgt * .2, seg=9))
-    # pinos por la orilla (una malla compartida: barato)
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=.25, radius2=.2, depth=1.6, matrix=Matrix.Translation((0, 0, .8)))
-    tr = bpy.data.meshes.new('px_lago_tronco'); bm.to_mesh(tr); bm.free(); tr.materials.append(TRONCO)
-    bm = bmesh.new()
-    for j, (r, z) in enumerate(((2.2, 2.6), (1.7, 4.2), (1.1, 5.6))): bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=r, radius2=0, depth=2.6, matrix=Matrix.Translation((0, 0, z)))
-    co = bpy.data.meshes.new('px_lago_copa'); bm.to_mesh(co); bm.free(); co.materials.append(PINO)
-    k = 0
-    for i in range(170):
-        a = 2 * math.pi * ((i * .618) % 1); dr = 6 + (i * 71 % 90) * (1 if i % 3 else .4)
-        x = Lc.x + (r_lago(a) + dr) * math.cos(a) * 1.25; y = Lc.y + (r_lago(a) + dr) * math.sin(a)
-        if (Vector((x, y, 0)) - H).length < 12: continue      # despejado alrededor del montañero
-        s = .8 + (i * 13 % 10) / 10
-        for m_, n_ in ((tr, 't'), (co, 'c')):
-            o = bpy.data.objects.new('px_lago_pino%s%d' % (n_, i), m_); C.objects.link(o); o.location = (x, y, .45); o.scale = (s, s, s); o.rotation_euler = (0, 0, i); objs.append(o)
+    objs = []; H = LAGO_H; rnd = random.Random(87)
+    # terreno: rejilla más densa junto al montañero (0,6 m) y más abierta en las montañas (≈7 m)
+    N = 300; A = 430.0; xs = [A * u * abs(u) for u in [-1 + 2 * i / (N - 1) for i in range(N)]]
+    bm = bmesh.new(); vs = [[bm.verts.new((H.x + dx, H.y + dy, alt_lago(H.x + dx, H.y + dy))) for dx in xs] for dy in xs]
+    for jj in range(N - 1):
+        for ii in range(N - 1): bm.faces.new((vs[jj][ii], vs[jj][ii + 1], vs[jj + 1][ii + 1], vs[jj + 1][ii]))
+    me = bpy.data.meshes.new('px_lago_terreno'); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    objs.append(obj('lago_terreno', me, mat_terreno())); objs.append(agua_lago())
+    # cielo con nubes (cúpula; no hace sombra)
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=1150); me = bpy.data.meshes.new('px_lago_cielo'); bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    cu = obj('lago_cielo', me, mat_cielo(), (H.x, H.y + 60, 0)); cu.visible_shadow = False; objs.append(cu)
+    # pinos: 4 modelos de pisos, ~700 en la orilla y el prado, ~900 subiendo por las montañas
+    VAR = [malla_pino('lago_pinoA', 7, 2.3, 9, 1), malla_pino('lago_pinoB', 8, 2.0, 10.5, 2), malla_pino('lago_pinoC', 6, 2.7, 8, 3), malla_pino('lago_pinoD', 9, 1.8, 11.5, 4)]
+    n = 0; tries = 0
+    while n < 1600 and tries < 30000:
+        tries += 1; a = rnd.uniform(-math.pi, math.pi)
+        s = 6 + 70 * rnd.random() ** 1.3 if n < 700 else 60 + 150 * rnd.random()
+        x = LAGO.x + (r_lago(a) + s) * math.cos(a) * 1.25; y = LAGO.y + (r_lago(a) + s) * math.sin(a); z = alt_lago(x, y)
+        if z > 92 or (Vector((x, y, 0)) - Vector((H.x, H.y, 0))).length < 10: continue
+        if -7 < x - H.x < 12 and -9 < y - H.y < 14: continue           # despejado: el montañero, el embarcadero y el paso de la cámara
+        sc = rnd.uniform(.7, 1.35) * (1.0 if s < 60 else rnd.uniform(1.3, 2.0))
+        o = bpy.data.objects.new('px_lago_pino%d' % n, VAR[n % 4]); C.objects.link(o)
+        o.location = (x, y, z - .25); o.rotation_euler = (0, 0, rnd.random() * 6.28); o.scale = (sc, sc, sc * rnd.uniform(.9, 1.2)); objs.append(o); n += 1
+    # unos pinos grandes a los lados del montañero (enmarcan el plano medio)
+    for k, (x, y, sc) in enumerate(((-9.5, 2.5, 1.2), (-12.5, -1.5, 1.5), (13.5, 0.5, 1.3), (16.0, -4.0, 1.6), (-15.5, 6.5, 1.1), (-7.5, -8.0, 1.4))):
+        o = bpy.data.objects.new('px_lago_pinoG%d' % k, VAR[k % 4]); C.objects.link(o)
+        o.location = (H.x + x, H.y + y, alt_lago(H.x + x, H.y + y) - .2); o.scale = (sc,) * 3; o.rotation_euler = (0, 0, k * 1.3); objs.append(o)
+    # rocas con musgo en la orilla y el prado (algunas medio dentro del agua)
+    RM = [malla_roca('lago_rocaM%d' % k, k + 1) for k in range(5)]
+    for k in range(44):
+        a = math.radians(-90 + rnd.uniform(-28, 28)) if k < 30 else rnd.uniform(-math.pi, math.pi)
+        s = rnd.uniform(-1.5, 9) if k < 30 else rnd.uniform(-1, 25)
+        x = LAGO.x + (r_lago(a) + s) * math.cos(a) * 1.25; y = LAGO.y + (r_lago(a) + s) * math.sin(a)
+        if (Vector((x, y, 0)) - Vector((H.x, H.y, 0))).length < 2.2 or (-.5 < x - H.x < 6 and -6 < y - H.y < 9): continue
+        sc = rnd.uniform(.25, 1.0) * (1.6 if k % 7 == 0 else 1)
+        o = bpy.data.objects.new('px_lago_roca%d' % k, RM[k % 5]); C.objects.link(o)
+        o.location = (x, y, alt_lago(x, y) - .15 * sc); o.scale = (sc * rnd.uniform(.9, 1.5), sc, sc); o.rotation_euler = (0, 0, rnd.random() * 6.28); objs.append(o)
+    for k in range(30):                                                 # guijarros a sus pies
+        a = k * 2.4; d = 1.2 + (k * 37 % 40) / 10
+        objs.append(prim('sph', 'lago_guijarro%d' % k, ROCA, (H.x + d * math.cos(a) * 1.3, H.y + 1.6 + d * math.sin(a) * .6, alt_lago(H.x + d * math.cos(a) * 1.3, H.y + 1.6 + d * math.sin(a) * .6) + .03), sc=(1, .8, .4), r=.06 + (k % 4) * .03, seg=8))
     # el montañero
     cam = bpy.data.objects['cam87']
     mo = sprite_seq('mo_lago', 'mo', 1.80, (H.x, H.y, H.z), cam=cam); objs.append(mo)
-    sb = sombra_contacto(mo, .6); objs.append(sb)
-    # la piedra plana: sale de la mano, cae rasante y rebota seis veces cada vez más corto, girando; luego se hunde
-    st = prim('sph', 'piedra', PIEDRA, (0, 0, 0), sc=(1, 1, .32), r=.28, seg=16); objs.append(st)
-    fl = bpy.data.objects.new('px_piedra_flecha', None); C.objects.link(fl); objs.append(fl)
-    arc = prim('tor', 'piedra_flecha_arco', AMAR, (0, 0, 0), R=.85, r=.08, seg=32, a0=.3, a1=2 * math.pi - .6, parent=fl)
-    aa = 2 * math.pi - .6
-    cono = prim('cyl', 'piedra_flecha_punta', AMAR, (.85 * math.cos(aa), .85 * math.sin(aa), 0), (math.pi / 2, 0, aa + math.pi), r=.2, r2=0, d=.4, parent=fl)
-    objs += [arc, cono]
-    t_rel = 26.25; toques = [(26.75, 9.5), (27.3, 15.0), (27.75, 19.3), (28.12, 22.5), (28.42, 24.9), (28.66, 26.6)]; t_fin = 28.9
-    p0 = H + Vector((.35, .4, 1.25))
-    def pos(t):
-        if t <= t_rel: return p0.copy()
-        pts = [(t_rel, 0.0, p0.z)] + [(tk, d, 0.0) for tk, d in toques]
-        for (ta, da, za), (tb, db, zb) in zip(pts, pts[1:]):
-            if ta <= t <= tb:
-                u = (t - ta) / (tb - ta); hgt = .25 if ta == t_rel else .7 * (db - da) / 8.0
-                return Vector((p0.x + .05 * (da + (db - da) * u), p0.y + da + (db - da) * u, za + (zb - za) * u + 4 * hgt * u * (1 - u)))
-        u = min(1, (t - toques[-1][0]) / (t_fin - toques[-1][0])); return Vector((p0.x + .05 * 27.5, p0.y + 26.6 + 1.2 * u, -.35 * u))
+    objs.append(sombra_contacto(mo, .6))
+    # la piedra plana (oscura, gira sobre sí misma) — 4 rebotes, sin flechas
+    st = prim('sph', 'piedra', mat('piedra_plana', (.15, .12, .1), .4), (0, 0, 0), sc=(1, 1, .3), r=.2, seg=16); objs.append(st)
+    t_rel, toques, t_fin, pos = PIEDRA_T_REL, PIEDRA_TOQUES, PIEDRA_FIN, piedra_pos
     f0, f1 = PL['S07_veras']['f0'], PL['S07_veras']['f1']
     for f in range(f0 - 3, f1 + 4):
-        t = (f - 1) / 24.0; p = pos(t)
-        st.location = p; st.rotation_euler = (0, 0, -t * 25); fl.location = p; fl.rotation_euler = (0, 0, -t * 9)
-        s = 0 if t < t_rel + .05 else min(1, (t - t_rel - .05) / .25) * (1 - min(1, max(0, (t - t_fin + .2) / .2)))
-        fl.scale = (max(s, .01),) * 3
-        for o in (st, fl): o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
-        fl.keyframe_insert('scale', frame=f)
-    key_hide(st, [(F(t_rel), F(t_fin))]); key_hide(st, [(F(t_rel), F(t_fin))], 'hide_viewport')
-    # en cada rebote: anillo de agua que se abre y gotas
-    for j, (tk, d) in enumerate(toques + [(t_fin - .1, 27.5)]):
-        c = Vector((p0.x + .05 * d, p0.y + d, .02))
-        an = prim('tor', 'lago_anillo%d' % j, ESPUMA, tuple(c), R=1.0, r=.05, seg=28); objs.append(an)
-        for k2 in range(0, 30, 2):
-            f = F(tk) + k2; s = .15 + 2.4 * (k2 / 30) ** .6; an.scale = (s, s * .9, 1); an.keyframe_insert('scale', frame=f)
-        key_hide(an, [(F(tk), F(tk) + 30)]); key_hide(an, [(F(tk), F(tk) + 30)], 'hide_viewport')
-        for g in range(6):
-            go = prim('sph', 'lago_gota%d_%d' % (j, g), ESPUMA, tuple(c), r=.05, seg=6); objs.append(go)
-            ang = g * 1.05 + j; vx, vy, vz = .9 * math.cos(ang), .9 * math.sin(ang) + .6, 2.2 + (g % 3) * .5
-            for k2 in range(0, 11):
-                tt = k2 / 24.0; go.location = (c.x + vx * tt, c.y + vy * tt, max(.02, vz * tt - 4.9 * tt * tt)); go.keyframe_insert('location', frame=F(tk) + k2)
-            key_hide(go, [(F(tk), F(tk) + 10)]); key_hide(go, [(F(tk), F(tk) + 10)], 'hide_viewport')
-    ventana([o for o in objs if not o.name.startswith(('px_lago_anillo', 'px_lago_gota')) and o is not st], 'S07_veras')
+        tt = (f - 1) / 24.0; st.location = pos(tt); st.rotation_euler = (.12 * math.sin(tt * 9), 0, -tt * 30)
+        st.keyframe_insert('location', frame=f); st.keyframe_insert('rotation_euler', frame=f)
+    key_hide(st, [(F(t_rel), F(t_fin) + 1)]); key_hide(st, [(F(t_rel), F(t_fin) + 1)], 'hide_viewport')
+    ONDA = mat_onda(); GOTA = mat('gota_lago', (.9, .95, 1.0), .1, 0, .1); GOTA.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .75
+    if hasattr(GOTA, 'surface_render_method'): GOTA.surface_render_method = 'BLENDED'
+    for jj, (tk, d) in enumerate(toques + [(t_fin - .05, toques[-1][1] + 1.2)]):
+        p = pos(tk); c = Vector((p.x, p.y, .1)); fuerte = 1.0 - .15 * jj
+        for kk, (ret, rmax) in enumerate(((0, 2.2), (5, 1.4), (10, .8))):        # tres ondas que se abren
+            an = prim('tor', 'lago_onda%d_%d' % (jj, kk), ESPUMA, tuple(c), sc=(1, 1, .2), R=1.0, r=.05 - .01 * kk, seg=48); objs.append(an)
+            for k2 in range(0, 40, 2):
+                f = F(tk) + ret + k2; s = .05 + rmax * fuerte * (k2 / 40) ** .55; an.scale = (s, s * .9, .2); an.keyframe_insert('scale', frame=f)
+            key_hide(an, [(F(tk) + ret, F(tk) + ret + 40)]); key_hide(an, [(F(tk) + ret, F(tk) + ret + 40)], 'hide_viewport')
+        for g in range(24):                                                  # gotas que salen hacia delante, como la piedra
+            go = prim('sph', 'lago_gota%d_%d' % (jj, g), GOTA, tuple(c), r=.012 + (g % 4) * .006, seg=6); objs.append(go)
+            lado = 1 if g % 2 else -1; vx, vy, vz = lado * rnd.uniform(.5, 1.7) * fuerte, rnd.uniform(.2, 1.2), rnd.uniform(.6, 1.7) * fuerte   # dos abanicos de gotas a los lados
+            nfr = int(2 * vz / 9.8 * 24) + 1
+            for k2 in range(nfr + 1):
+                tt = k2 / 24.0; go.location = (c.x + vx * tt, c.y + vy * tt, max(.1, .1 + vz * tt - 4.9 * tt * tt)); go.keyframe_insert('location', frame=F(tk) + k2)
+            key_hide(go, [(F(tk), F(tk) + nfr)]); key_hide(go, [(F(tk), F(tk) + nfr)], 'hide_viewport')
+    ORILLA_EXTRA(objs, H)
+    ventana([o for o in objs if not o.name.startswith(('px_lago_onda', 'px_lago_gota')) and o is not st], 'S07_veras')
+
+LONA_R = mat('mochila', (.62, .14, .08), .8); JUNCO = mat('junco', (.3, .48, .12), .8); FLOR_A = mat('flor_amarilla', (1, .82, .1), .5); FLOR_B = mat('flor_blanca', (1, 1, 1), .5)
+PATO = mat('pato', (.95, .93, .86), .5); PICO = mat('pico', (1, .55, .05), .5); MUSGO = mat('musgo', (.2, .4, .12), .9)
+def ORILLA_EXTRA(objs, H):
+    a = lambda o: objs.append(o) or o
+    # mochila roja y bastón de montaña a sus pies
+    a(prim('cube', 'lago_mochila', LONA_R, (H.x - .9, H.y + .25, .78), (0, .12, .3), sc=(.5, .32, .6)))
+    a(prim('cube', 'lago_mochila_bolsillo', LONA_R, (H.x - .9, H.y + .06, .66), (0, .12, .3), sc=(.36, .1, .25)))
+    a(prim('cube', 'lago_saco', CABO, (H.x - .9, H.y + .25, 1.14), (0, 1.57, .3), sc=(.2, .2, .5)))
+    a(prim('cyl', 'lago_baston', ACERO, (H.x - 1.35, H.y + .5, 1.05), (.15, -.35, 0), r=.025, d=1.25))
+    # juncos en la orilla, a los lados del montañero
+    for k in range(34):
+        side = -1 if k % 2 else 1; x = H.x + (-(2.2 + (k * 7 % 23) / 3.0) if side < 0 else 4.4 + (k * 7 % 23) / 11.0);   # a la derecha poco: por ahí baja la cámara
+        y = H.y + 4.0 + (k * 5 % 9) / 6.0
+        for b in range(3):
+            a(prim('cyl', 'lago_junco%d_%d' % (k, b), JUNCO, (x + b * .07, y + (b - 1) * .05, alt_lago(x, y) + .45), ((b - 1) * .18, (k % 3 - 1) * .12, 0), r=.025, r2=.005, d=1.0 + .3 * (b % 2), seg=5))
+        if k % 4 == 0: a(prim('cyl', 'lago_espadana%d' % k, MADERA, (x + .07, y, alt_lago(x, y) + 1.0), r=.04, d=.22, seg=6))
+    # flores por la hierba
+    for k in range(40):
+        ang = k * 2.39; d = 2.0 + (k * 13 % 70) / 10
+        x = H.x + d * math.cos(ang) * 1.6; y = H.y - .5 + d * math.sin(ang) * .6
+        if y > H.y + 3.2: continue
+        a(prim('sph', 'lago_flor%d' % k, FLOR_A if k % 3 else FLOR_B, (x, y, .56), r=.06, seg=6))
+    # tronco caído con musgo y una piedra grande
+    a(prim('cyl', 'lago_tronco', TRONCO, (H.x + 3.6, H.y + 1.2, .7), (math.pi / 2, 0, .5), r=.25, d=2.6, seg=12))
+    a(prim('sph', 'lago_musgo', MUSGO, (H.x + 3.4, H.y + 1.1, .9), sc=(1.4, .5, .3), r=.3, seg=8))
+    # embarcadero de madera con una barca de remos amarrada (a la derecha, entrando en el agua)
+    jx, jy = H.x + 7.5, H.y + 3.0
+    for k in range(9):
+        a(prim('cube', 'lago_tabla%d' % k, MADERA, (jx, jy + k * .55, .62), sc=(1.4, .48, .08)))
+    for k in range(0, 9, 2):
+        for s in (-1, 1): a(prim('cyl', 'lago_poste%d_%d' % (k, s), TRONCO, (jx + s * .68, jy + k * .55, .2), r=.08, d=1.2, seg=8))
+    a(prim('sph', 'lago_barca', MADERA, (jx + 1.8, jy + 3.6, .05), (0, 0, .2), sc=(.75, 2.0, .45), r=1.0, seg=16))
+    a(prim('sph', 'lago_barca_dentro', mat('barca_dentro', (.3, .18, .09), .9), (jx + 1.8, jy + 3.6, .22), (0, 0, .2), sc=(.62, 1.8, .3), r=1.0, seg=16))
+    for s in (-1, 1): a(prim('cyl', 'lago_remo%d' % s, MADERA, (jx + 1.8 + s * .7, jy + 3.5, .4), (0, s * 1.2, .2), r=.035, d=1.9, seg=6))
+    a(prim('cyl', 'lago_amarra', CABO, (jx + 1.0, jy + 3.2, .45), (0, 1.3, .4), r=.025, d=1.3, seg=5))
+    # letrero de madera del sendero
+    a(prim('cyl', 'lago_letrero_palo', MADERA, (H.x - 4.2, H.y + .8, 1.1), r=.05, d=1.3, seg=6))
+    a(prim('cube', 'lago_letrero', MADERA, (H.x - 4.0, H.y + .8, 1.6), (0, 0, -.2), sc=(.9, .06, .28)))
+    # dos patos en el agua, lejos de la trayectoria de la piedra
+    for k, (x, y) in enumerate(((-6.0, 12.0), (-7.2, 13.4))):
+        a(prim('sph', 'lago_pato%d' % k, PATO, (H.x + x, H.y + y, .05), sc=(1, 1.4, .7), r=.25, seg=10))
+        a(prim('sph', 'lago_pato_cab%d' % k, PATO, (H.x + x, H.y + y - .3, .35), r=.14, seg=10))
+        a(prim('cyl', 'lago_pato_pico%d' % k, PICO, (H.x + x, H.y + y - .46, .33), (1.57, 0, 0), r=.05, r2=.01, d=.14, seg=6))
 
 def props():
     red_s09(); bombas_s10(); bomba_s11(); taza_s11(); agua_s14(); lago_s07(); barco_detalle()   # 17-12: fuera la flecha y el piloto de pie junto a la bomba (el «Verás» es el lago)
