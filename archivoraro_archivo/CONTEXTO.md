@@ -973,3 +973,10 @@ Datos de esta versión:
 - 17-12: guardó dos ideas más de inventos reales: el órgano de 25 fusiles (Requa) y la bala con balas dentro (shrapnel). Ya son
   seis guardadas en `textos/ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt`. Dijo que la mejor de una tanda era el proyector
   Livens (tubos enterrados que disparan a la vez). Detalle en `quejas_usuario.md`.
+
+## Sesión nueva (17-12-2026) · VÍDEO 88 · EL ARPISTA (órgano de 25 fusiles) (chat aparte; 85, 86 y 87 no se tocan)
+- Idea elegida por el usuario entre las 6 guardadas de inventos reales: el órgano de 25 fusiles (batería Billinghurst-Requa).
+- Guion v1: `textos/guion_88_organo.txt` (195 palabras ≈ 66 s, «Verás:» al 58 %, momento especial marcado: la onda de 25 fogonazos y la carga que cae como dominó). PENDIENTE de su «sí».
+- Pedido del usuario: hacerlo con Blender como el 87 (decorado + cámaras por plano) y con el mismo proceso que el 82 y el 86 (guion → bocetos → clip de prueba → clip del efecto → vídeo sin voz → MP3).
+- Siguiente: «sí» al guion → bocetos con decorado de Blender (`blender/organo88.py`, estilo `mar87.py`) y reparto nuevo; 3 fotos del efecto; preguntar si se renderiza en su PC o en la nube.
+- Antes de este vídeo, en este chat: 6 ideas de inventos reales guardadas (`textos/ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt`); el usuario rechazó las que eran trucos o curiosidades y quiere INVENTOS (objetos), obscuros, y con la forma del Livens (objeto simple, absurdo, final enorme).
