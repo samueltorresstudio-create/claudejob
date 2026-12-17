@@ -303,7 +303,7 @@ redo("04b_tuerce_clong", C(CAM_C, PL_C), [ar(pose=MARTILLO, cara="k_chulo", foot
 redo("05_mote", C(dict(p=[-2.6, 2.4, 1.75], l=[2.0, 1.7, .05], fov=48), PL_AR),
      [dict(who="bo", foot=[0.2, 0.1], face="k_contento", pose=RISA, lean=8, head=[0, 16, 8], look=[12, 10]), dict(who="gr", foot=[1.5, 0.55], face="k_contento", pose=RODILLAS, legIK=LEG_RODILLAS, lean=14, look=[12, 10]),
       ar(cara="k_chulo", pose=CRANK2, look=[-14, 6])])
-RECARGA = {"L": {"d": [300, -60], "hand": "fist", "front": 1}, "R": {"d": [140, 60], "hand": "fist", "prop": "fusil", "ps": .55, "front": 1}}
+RECARGA = {"L": {"d": [-80, -60], "hand": "fist", "front": 1}, "R": {"d": [-120, 160], "hand": "fist", "prop": "fusil", "ps": 1.3, "pr": 140, "front": 1}}   # v5: fusil visible (antes ps .55 no se veía)
 redo("07_recargan", dict(p=[0.9, 1.75, 2.1], l=[-2.6, .95, .3], fov=50),
      [dict(who="bo", foot=[-4.0, 0.3], face="k_esfuerzo", pose=RECARGA, legIK=AGACHA, lean=10, look=[12, 6]), dict(who="fg", foot=[-2.6, 0.35], face="k_rabia", pose=RECARGA, legIK=AGACHA, lean=12, look=[12, 4]),
       dict(who="gr", foot=[-1.2, 0.3], face="k_esfuerzo", pose=RECARGA, legIK=AGACHA, lean=8, look=[12, 8])],
