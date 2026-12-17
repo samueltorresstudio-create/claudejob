@@ -307,3 +307,10 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 
 - 18-12-2026 · 87, lago del «Verás»: «muy poco animadas, bastante malas, nada realistas… los árboles sin detalles, el fondo gris… el rebote tiene que ser realista, sin un círculo amarillo ni ninguna indicación, 4 rebotes… lo que falla son los colores: muy secos, no parece animado». → Escenarios con MUCHO detalle como RicksClips (terreno con relieve, montañas con nieve, cielo azul con nubes, cientos de árboles de pisos, rocas con musgo) y COLORES SATURADOS de dibujo: el AgX apaga lo que está muy iluminado; en exteriores luminosos usar Standard + «Medium High Contrast» (exposición -0,4) y materiales saturados con poco brillo especular. Nada de indicaciones dibujadas (flechas, círculos) en acciones que deben verse reales.
 - 18-12-2026 · 87: «¿qué es esa jaula con misiles?» (la red antitorpedos parecía una jaula) y «la mesa, el asiento y la sombrilla parecen formas geométricas puestas al azar». → Todo objeto del guion tiene que LEERSE a la primera (una red parece una red: malla, flotadores, cabos) y el atrezo se construye con sus piezas reales (patas, mantel, lona, varillas), nunca con cilindros y conos sueltos.
+
+## 17-12-2026 (tanda de inventos en trinchera o campo de guerra)
+- De 5 ideas (carro-fortaleza husita, papelera voladora del tanque, chaleco de algodón, cañón de cuero, proyector Livens) dijo:
+  «la única buena es la 5». Rechazó las otras cuatro. Lo que gustó de la 5: objeto simple y absurdo (tubos clavados como un huerto),
+  se entiende en una línea y final enorme con muchos disparos a la vez.
+- De las 10 siguientes guardó el órgano de 25 fusiles (Requa) y la bala con balas dentro (shrapnel).
+- Ya vistas por el usuario (no repetir): el potro de gimnasia (Stalag Luft III). Ya propuestas en otras tandas: túnel con escucha, la cuchara.
