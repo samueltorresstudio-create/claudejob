@@ -980,3 +980,4 @@ Datos de esta versión:
 - Pedido del usuario: hacerlo con Blender como el 87 (decorado + cámaras por plano) y con el mismo proceso que el 82 y el 86 (guion → bocetos → clip de prueba → clip del efecto → vídeo sin voz → MP3).
 - Siguiente: «sí» al guion → bocetos con decorado de Blender (`blender/organo88.py`, estilo `mar87.py`) y reparto nuevo; 3 fotos del efecto; preguntar si se renderiza en su PC o en la nube.
 - Antes de este vídeo, en este chat: 6 ideas de inventos reales guardadas (`textos/ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt`); el usuario rechazó las que eran trucos o curiosidades y quiere INVENTOS (objetos), obscuros, y con la forma del Livens (objeto simple, absurdo, final enorme).
+- 17-12 (88): el usuario APROBÓ el guion v3 del arpista («me gusta»). Siguiente: bocetos con Blender como el 87 (decorado, reparto nuevo, 3 fotos del efecto), sin preguntar cada paso; preguntar solo si se renderiza en su PC o en la nube.
