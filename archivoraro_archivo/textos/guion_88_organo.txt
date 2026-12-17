@@ -1,31 +1,42 @@
-88 · EL ARPISTA (órgano de 25 fusiles) — guion v1 (17-12-2026). Inventada. Base real: batería Billinghurst-Requa (25 cañones de fusil en fila, una manivela los dispara seguidos).
-Plantilla: 82 y 86. Blender como el 87 (decorado + cámaras por plano). Voz: ElevenLabs «Stickmans», estabilidad «Natural».
+88 · EL ARPISTA (órgano de 25 fusiles) — guion v2 (17-12-2026), el «guion perfecto» pedido por el usuario. Inventada. Base real: batería Billinghurst-Requa
+(25 cañones de fusil en fila, una manivela los dispara seguidos). Plantilla: 82 y 86. Blender como el 87 (decorado + cámaras por plano).
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». 195 palabras ≈ 66 s a 2,97 palabras/s. «Verás:» al 59 %.
 PENDIENTE DEL «SÍ» DEL USUARIO. Idea guardada en `ideas_2026-12-15_guerras_inventos_reales_GUARDADAS.txt` (nº 5).
 
-PARA ELEVENLABS (v1):
-Este soldado clava veinticinco cañones de fusil en una tabla, con el enemigo a punto de atacar.
-[angry] Su sargento golpea la tabla: «¡Nos van a atacar… y tú montando un arpa!»
+QUÉ CAMBIA DE LA v1 A LA v2 (autocrítica):
+ · El gancho ya dice que lleva MANIVELA (antes aparecía de golpe a mitad del vídeo) y el objeto se lee a la primera.
+ · «Recargamos» se planta en la queja del sargento (peligro + concepto), así el cálculo del capitán (20 s) y el «no necesita recargar» se entienden sin explicar nada.
+ · Nuevo detalle misterioso que se paga: cada cañón torcido un poquito (el abanico que barre la fila entera = «de punta a punta»), además de la piedra blanca.
+ · El «Verás» pasa a «un solo gesto, y suenan todos los dientes» (la manivela = un gesto) y dice la clave sin tecnicismos: «no necesita recargar».
+ · Remate arreglado: antes el sargento le «quitaba» la manivela y a la vez le pedía otra canción; ahora le suplica «toca otra» (cierra el chiste del arpa; remata el que se burlaba).
+ · Sin tecnicismos, sin fechas ni países, sin nombres; capitán enemigo visible con prismáticos y café.
+
+PARA ELEVENLABS (v2):
+Este soldado clava veinticinco cañones de fusil en una tabla… y le pone una manivela.
+[angry] Su sargento golpea la tabla: «¡Cada vez que recargamos nos caen encima… y tú montando un arpa!»
 Pero él ni levanta la vista. Solo dice: «Que vengan corriendo.»
-Y se pone más raro. Mete un cartucho en cada cañón… y clava una piedra blanca en el campo, a cien pasos.
+Y se pone más raro. Carga los veinticinco, tuerce cada cañón un poquito… y clava una piedra blanca a cien pasos.
 Desde ese día le llaman «el arpista». «Oye, arpista, ¿nos tocas algo?»
-Mientras, el capitán enemigo lo tiene calculado.
-Los fusiles de ahí tardan veinte segundos en recargar: en cuanto disparen, todos a correr.
+Mientras, el capitán enemigo, con su café, lo tiene calculado.
+Cada fusil de esa trinchera tarda veinte segundos en recargar: cuando disparen, a correr.
 Es el día más fácil de su guerra.
 Y esa cuenta es justo su error.
-Verás: es como pasar el dedo por un peine: todos los dientes suenan seguidos.
-Pues el arpista tiene veinticinco dientes… y una sola manivela.
-Los fusiles disparan, el enemigo corre… y el arpista espera, mano en la manivela.
+Verás: es como pasar el dedo por un peine: un solo gesto, y suenan todos los dientes.
+Y esta tabla no necesita recargar: veinticinco dientes, un solo giro.
+Los fusiles disparan, el enemigo corre… y el arpista espera.
 Espera… hasta que la primera fila pisa la piedra blanca.
 [tense] Gira la manivela… y la tabla ruge de punta a punta.
 La carga entera cae como fichas de dominó.
-[deadpan] El sargento, con la cara negra de humo, le quita la manivela: «Arpista… toca otra.»
+[deadpan] El sargento, con la cara negra de humo, le suplica: «Arpista… toca otra.»
+
+(Las frases entre comillas — sargento, soldado, burla y remate — se generan APARTE con otro tono, no como narración, y la pregunta «¿nos tocas algo?» sube al final.)
 
 RESUMEN (5 líneas):
-1. Gancho: un soldado clava 25 cañones de fusil en una tabla y le pone una manivela; el sargento le grita que los atacan.
-2. Él: «Que vengan corriendo». Pone un cartucho en cada cañón y una piedra blanca a cien pasos; todos le llaman «el arpista».
+1. Gancho: un soldado clava 25 cañones de fusil en una tabla y le pone una manivela; el sargento le grita que cada vez que recargan les caen encima.
+2. Él: «Que vengan corriendo». Carga los 25, tuerce cada cañón un poco y clava una piedra blanca a cien pasos; todos le llaman «el arpista».
 3. Enemigo: el capitán ha contado que los fusiles tardan 20 s en recargar: dispararán y entonces corren. Esa cuenta es su error.
-4. Verás: un peine (todos los dientes suenan seguidos) = 25 disparos con una sola manivela, sin hueco de recarga.
-5. La primera fila pisa la piedra blanca; gira la manivela, la carga cae como dominó y el sargento le pide «toca otra».
+4. Verás: un peine (un gesto y suenan todos los dientes) = 25 disparos con un giro, sin recargar.
+5. La primera fila pisa la piedra blanca; gira la manivela, el abanico barre la fila, la carga cae como dominó y el sargento le suplica «toca otra».
 
 MOMENTO ESPECIAL (2–4 s) · frases 14–15: «Gira la manivela… y la tabla ruge de punta a punta. La carga entera cae como fichas de dominó.»
  · «Gira»: aviso: agarra la manivela con las dos manos, los 25 cañones vibran, cae polvo del parapeto, el sonido se corta en seco; la cámara baja a ras de la tabla.
@@ -52,13 +63,37 @@ Sitios: UNA trinchera con parapeto de sacos y el campo delante (piedra blanca, l
 
 REVISIÓN DE LÓGICA
 - El enemigo corre justo cuando los fusiles normales recargan; el órgano no tiene ese hueco: 25 tiros con un solo giro. Es la ventaja del enemigo girada en su contra.
-- La piedra blanca está a cien pasos: distancia a la que los 25 cañones, abiertos en abanico, barren todo el ancho de la fila; se paga al final.
+- La piedra blanca está a cien pasos: distancia a la que los 25 cañones, torcidos un poco cada uno (abanico), barren todo el ancho de la fila: «de punta a punta». Se paga al final.
 - Real: la batería Requa existió y se usó en la Guerra de Secesión (Charleston). La historia es inventada. No se cuentan fechas, países ni muertos explícitos.
 
-PASADA POR quejas_usuario.md (A): 195 palabras ≈ 66 s; fórmula 80/82 completa (absurdo → burla con mote → enemigo → «Verás:» → remata el sargento);
- gancho en frase completa, sin resultado, sin fecha ni país; «Verás:» al ~58 %; sin bucle; cada frase se puede dibujar con personajes; idea de una línea
+PASADA POR quejas_usuario.md (A, con las reglas nuevas del 15–17-12): 195 palabras ≈ 66 s; fórmula 80/82 completa (absurdo → burla con mote → enemigo → «Verás:» → remata el sargento);
+ gancho en frase completa, sin resultado, sin fecha ni país; «Verás:» al 59 %; sin bucle; MOMENTO ESPECIAL con capas por palabra y ENTRADAS extravagantes marcados; cada frase se puede dibujar con personajes; idea de una línea
  (objetivo claro: parar la carga); no repite ninguna idea de otras tandas; el soldado, el sargento y el capitán enemigo salen en pantalla.
 
-PLAN TÉCNICO (cuando diga que sí al guion): bocetos con decorado de Blender como el 87 (`blender/organo88.py`: trinchera, tabla con 25 cañones y manivela, campo con
+PLAN TÉCNICO (cuando diga que sí al guion; sin preguntar cada paso, regla del 16-12): bocetos con decorado de Blender como el 87 (`blender/organo88.py`: trinchera, tabla con 25 cañones y manivela, campo con
  piedra blanca, loma con el capitán) + cámaras por plano como `b87_camaras.py`; reparto nuevo (soldado arpista, sargento, capitán enemigo, figurantes);
  3 fotos del efecto (aviso, pico, consecuencia). Después clip de prueba de 8–10 s, clip del efecto, vídeo sin voz. Preguntar si se renderiza en su PC o en la nube.
+
+LEGIBILIDAD (reglas nuevas del 17–18-12): la tabla se lee como un ARPA-ÓRGANO: marco de madera con 25 caños de hierro en abanico (como cuerdas), manivela GORDA de hierro
+ con bola de color (nunca varilla fina que parezca un dedo), sacos de arena como el 82; la piedra blanca grande y clara; cañones de fusil con culata cortada, bien detallados.
+ LOGO del canal: bandera negra en la trinchera, visible en los planos principales, y logo en los cascos de los nuestros. Caras y cascos enteros en las fotos (sin recortar por arriba).
+ Sonido: el estruendo de los 25 tiros suena como un glissando de arpa + disparos (ni pulsos regulares tipo «tuctuctuc»); voz sin pararse durante el efecto.
+
+==================== HISTORIAL ====================
+v1 (17-12-2026), sustituida por la v2:
+Este soldado clava veinticinco cañones de fusil en una tabla, con el enemigo a punto de atacar.
+[angry] Su sargento golpea la tabla: «¡Nos van a atacar… y tú montando un arpa!»
+Pero él ni levanta la vista. Solo dice: «Que vengan corriendo.»
+Y se pone más raro. Mete un cartucho en cada cañón… y clava una piedra blanca en el campo, a cien pasos.
+Desde ese día le llaman «el arpista». «Oye, arpista, ¿nos tocas algo?»
+Mientras, el capitán enemigo lo tiene calculado.
+Los fusiles de ahí tardan veinte segundos en recargar: en cuanto disparen, todos a correr.
+Es el día más fácil de su guerra.
+Y esa cuenta es justo su error.
+Verás: es como pasar el dedo por un peine: todos los dientes suenan seguidos.
+Pues el arpista tiene veinticinco dientes… y una sola manivela.
+Los fusiles disparan, el enemigo corre… y el arpista espera, mano en la manivela.
+Espera… hasta que la primera fila pisa la piedra blanca.
+[tense] Gira la manivela… y la tabla ruge de punta a punta.
+La carga entera cae como fichas de dominó.
+[deadpan] El sargento, con la cara negra de humo, le quita la manivela: «Arpista… toca otra.»
