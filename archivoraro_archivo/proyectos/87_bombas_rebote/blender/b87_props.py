@@ -80,31 +80,63 @@ def torpedo(n, loc, rot, s=1.0):
     return root
 
 def red_s09():
+    # 18-12 (el usuario: «esa jaula con misiles, ¿qué es?»): una RED DE VERDAD izada por la pluma de la balsa: paño de malla
+    # de cable que cuelga de un cabo con flotadores y forma una bolsa donde se han quedado enredados los torpedos.
     sp = Vector((13.6, -40.6, .55))
-    # bolsa de red: esfera achatada con malla de alambre (modificador WIREFRAME), la parte de abajo se esconde en el agua
-    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=14, radius=1)
+    W, Hh, NU, NV = 4.6, 3.3, 34, 22; top = 3.55
+    bm = bmesh.new(); vs = []
+    for jv in range(NV + 1):
+        v = jv / NV; row = []
+        for iu in range(NU + 1):
+            u = iu / NU; s = math.sin(math.pi * u)
+            x = sp.x + (u - .5) * W * (1 - .38 * v * v)                     # abajo se cierra: bolsa
+            y = sp.y - 1.15 * s * math.sin(math.pi * min(1, v * 1.15)) - .15 * v   # la bolsa se hincha hacia la cámara con el peso
+            z = top - v * Hh * (.55 + .45 * s) + .25 * (1 - s) * v             # cuelga más en el centro
+            row.append(bm.verts.new((x, y, z)))
+        vs.append(row)
+    for jv in range(NV):
+        for iu in range(NU): bm.faces.new((vs[jv][iu], vs[jv][iu + 1], vs[jv + 1][iu + 1], vs[jv + 1][iu]))
     me = bpy.data.meshes.new('px_red'); bm.to_mesh(me); bm.free()
-    red = obj('red', me, None, sp, (0, 0, .12), (2.9, 1.25, 1.7)); me.materials.append(ACERO)
-    wf = red.modifiers.new('wf', 'WIREFRAME'); wf.thickness = .035; wf.use_even_offset = True
-    # red que sigue bajo el agua hacia los lados (dos paños colgando de las boyas)
-    for i, dx in enumerate((-9.0, 9.0)):
-        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=26, y_segments=10, size=1)
-        me = bpy.data.meshes.new('px_pano%d' % i); bm.to_mesh(me); bm.free()
-        p = obj('pano%d' % i, me, None, (sp.x + dx, -40.4, -1.2), (math.pi / 2, 0, 0), (6.2, 1.6, 1)); me.materials.append(ACERO)
-        w = p.modifiers.new('wf', 'WIREFRAME'); w.thickness = .03
-    # pluma de la balsa: poste + brazo + cabo que sujeta la red
+    CABLE = mat('cable_red', (.1, .11, .12), .5, .6)
+    red = obj('red', me, CABLE); wf = red.modifiers.new('wf', 'WIREFRAME'); wf.thickness = .028; wf.use_even_offset = True
+    # cabo de arriba con flotadores de corcho, y los dos vientos que lo cuelgan de la punta de la pluma
+    prim('cyl', 'red_cabo_sup', CABO, (sp.x, sp.y, top + .02), (0, math.pi / 2, 0), r=.035, d=W + .3)
+    CORCHO = mat('corcho', (.95, .45, .08), .6)
+    for k in range(7):
+        prim('cyl', 'red_flot%d' % k, CORCHO, (sp.x - W / 2 + .3 + k * (W - .6) / 6, sp.y, top + .02), (0, math.pi / 2, 0), r=.12, d=.26, seg=14)
+    pt = Vector((14.25, -40.85, 5.1))
+    for k, dx in enumerate((-W / 2 + .1, W / 2 - .1)):
+        a = Vector((sp.x + dx, sp.y, top)); d = pt - a
+        prim('cyl', 'red_viento%d' % k, CABO, tuple((a + pt) / 2), Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler(), r=.025, d=d.length)
+    # el paño sigue bajo el agua a los dos lados (la barrera entera), con su línea de flotadores en superficie
+    for k, dx in enumerate((-8.5, 8.5)):
+        bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=40, y_segments=8, size=1)
+        me = bpy.data.meshes.new('px_pano%d' % k); bm.to_mesh(me); bm.free()
+        pn = obj('pano%d' % k, me, CABLE, (sp.x + dx, sp.y, -1.0), (math.pi / 2, 0, 0), (6.2, 1.1, 1)); w = pn.modifiers.new('wf', 'WIREFRAME'); w.thickness = .03
+        for f in range(9): prim('cyl', 'pano_flot%d_%d' % (k, f), CORCHO, (sp.x + dx - 5.6 + f * 1.4, sp.y, .06), (0, math.pi / 2, 0), r=.13, d=.3, seg=12)
+    # balsa y pluma: poste, brazo hasta encima de la red, polea y cabo de izar
     balsa = prim('cube', 'balsa', MADERA, (17.2, -42.0, .12), sc=(2.6, 2.0, .26))
     for k in range(5): prim('cyl', 'balsa_t%d' % k, MADERA, (17.2 - 1.05 + k * .52, -42.0, .02), (math.pi / 2, 0, 0), r=.2, d=2.1)
-    poste = prim('cyl', 'poste', MADERA, (16.4, -41.3, 2.2), r=.09, d=4.2)
-    brazo = prim('cyl', 'brazo', MADERA, (15.1, -41.0, 4.1), (0, math.pi / 2 - .18, .3), r=.07, d=2.8)
-    prim('cyl', 'cabo_red', CABO, (13.9, -40.7, 3.2), (0, 0, 0), r=.03, d=1.6)
-    torps = [torpedo('torp%d' % i, (sp.x + dx, sp.y + dy, sp.z + dz), r, .82) for i, (dx, dy, dz, r) in enumerate((
-        (-.9, .1, .35, (0, .25, .5)), (.6, -.2, .7, (0, -.4, -.3)), (.2, .25, -.15, (.3, .1, 2.6)), (1.4, .1, .05, (0, .7, 1.2)), (-1.6, -.15, -.1, (0, -.2, -.8))))]
-    grupo = [red, balsa, poste, brazo, bpy.data.objects['px_cabo_red']] + [bpy.data.objects['px_pano0'], bpy.data.objects['px_pano1']]
+    base = Vector((16.4, -41.3, .25)); prim('cyl', 'poste', MADERA, (base.x, base.y, 2.75), r=.1, d=5.0)
+    d = pt - Vector((base.x, base.y, 5.1)); prim('cyl', 'brazo', MADERA, tuple((pt + Vector((base.x, base.y, 5.1))) / 2), Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler(), r=.08, d=d.length + .3)
+    prim('tor', 'polea', ACERO, tuple(pt + Vector((0, 0, -.12))), (math.pi / 2, 0, .3), R=.12, r=.035, seg=16)
+    d = Vector((base.x + .1, base.y - .1, 1.0)) - pt; prim('cyl', 'cabo_red', CABO, tuple((pt + Vector((base.x + .1, base.y - .1, 1.0))) / 2), Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler(), r=.025, d=d.length)
+    # gotas que caen de la red al agua (en bucle durante el plano)
+    GOT = mat('gota_red', (.85, .93, 1.0), .1, 0, .2); f0, f1 = PL['S09_redes']['f0'], PL['S09_redes']['f1']
+    for k in range(14):
+        u = .1 + .8 * ((k * .37) % 1); x = sp.x + (u - .5) * W * .7; y = sp.y - 1.0 * math.sin(math.pi * u); z0 = top - Hh * (.55 + .45 * math.sin(math.pi * u)) + .2
+        g = prim('sph', 'red_gota%d' % k, GOT, (x, y, z0), r=.035, seg=6)
+        per = 14 + k % 5; off = (k * 5) % per
+        for f in range(f0 - 3, f1 + 4):
+            ph = ((f + off) % per) / per; g.location = (x, y, z0 - (z0 + .1) * ph * ph); g.keyframe_insert('location', frame=f)
+        ventana([g], 'S09_redes')
+    # torpedos enredados dentro de la bolsa (cruzados, como sardinas)
+    torps = [torpedo('torp%d' % i, (sp.x + dx, sp.y + dy, dz), r, .62) for i, (dx, dy, dz, r) in enumerate((
+        (-.45, -.85, 1.75, (0, .3, .35)), (.4, -1.0, 1.5, (0, -.4, -.25)), (.0, -.75, 1.15, (.2, .1, 1.6)), (.55, -.8, 2.2, (0, .6, .9)), (-.6, -.7, 2.35, (0, -.2, -.6))))]
+    grupo = [o for o in bpy.data.objects if o.name.startswith(('px_red', 'px_pano', 'px_balsa', 'px_poste', 'px_brazo', 'px_polea', 'px_cabo_red')) and not o.name.startswith('px_red_gota')]
     for t in torps: grupo += [t] + list(t.children)
-    for k in range(5): grupo.append(bpy.data.objects['px_balsa_t%d' % k])
     ventana(grupo, 'S09_redes')
-    wob(red, ['S09_redes'], (.03, .03, .08), 1.6, rot=(0, .03, .02))
+    wob(red, ['S09_redes'], (.02, .02, .05), 1.6, rot=(0, .015, .01))
     for i, t in enumerate(torps):           # coletean como sardinas en la red
         wob(t, ['S09_redes'], (.03, .03, .05), 2.4 + i * .3, rot=(.08, .06, .12))
     wob(balsa, ['S09_redes'], (0, 0, .04), 1.2, rot=(.02, .03, 0))
@@ -112,7 +144,7 @@ def red_s09():
     mr = sprite_seq('mr_balsa', 'mr', 1.8, (17.6, -42.4, .25), cam=bpy.data.objects['cam87'])
     ventana([mr], 'S09_redes'); s = sombra_contacto(mr, .45); ventana([s], 'S09_redes')
     # espuma alrededor de la red
-    anillo = prim('tor', 'espuma_red', ESPUMA, (sp.x, sp.y, .04), sc=(1.25, .55, .25), R=2.6, r=.18, seg=40)
+    anillo = prim('tor', 'espuma_red', ESPUMA, (sp.x, sp.y - .6, .04), sc=(1.1, .5, .2), R=2.2, r=.12, seg=40)
     ventana([anillo], 'S09_redes'); return grupo
 
 # ------------------------------------------------------------------ S10 · bombas que caen desde arriba
@@ -192,7 +224,7 @@ def flecha_s07():
     ventana([root, arc, cono], 'S07_veras')
 
 # ------------------------------------------------------------------ barco · más detalle en cubierta + botalones de la red
-DECK = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('bq_', 'bqd_')) and not o.hide_render]
+DECK = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith(('bq_', 'bqd_')) and not o.hide_render and o.name != 'bq_desayuno']
 def deck_z(x, y, z0=60.0):
     """altura real de la cubierta en (x, y): rayo hacia abajo contra las piezas del barco (obj.ray_cast, nunca scene.ray_cast)."""
     best = None
@@ -204,13 +236,84 @@ def deck_z(x, y, z0=60.0):
             if best is None or z > best: best = z
     return best if best is not None else 9.58 + (x - 44) * .115
 
+def desayuno87(B):
+    zc = 10.81; TX, TY = 54.0, -4.0
+    MAD = mat('madera_mueble', (.36, .17, .07), .45); MANTEL = mat('mantel', (.97, .96, .92), .7); AZUL = mat('azul_mantel', (.12, .3, .7), .5)
+    LONA_R = mat('lona_silla', (.75, .08, .06), .8); LONA_B = mat('lona_silla_b', (.95, .93, .88), .8); PLATA = mat('plata', (.85, .85, .87), .2, 1.0)
+    PORC = mat('porcelana', (.98, .98, .97), .15); ORO = mat('dorado', (.95, .7, .15), .3, 1.0); CRUA = mat('cruasan', (.85, .5, .15), .6); PAPEL = mat('papel', (.9, .88, .82), .9)
+    # mesa redonda de café: pie torneado, tres patas curvas, tablero y mantel con cenefa azul
+    prim('cyl', 'mesa_pie', MAD, (TX, TY, zc + .38), r=.04, d=.72, parent=B)
+    for zz, rr in ((zc + .1, .07), (zc + .4, .06), (zc + .68, .055)): prim('sph', 'mesa_bola%d' % int(zz * 100), MAD, (TX, TY, zz), sc=(1, 1, .7), r=rr, parent=B)
+    for k in range(3):
+        a = k * 2.094 + .3
+        prim('cube', 'mesa_pata%d' % k, MAD, (TX + .17 * math.cos(a), TY + .17 * math.sin(a), zc + .05), (0, .35, a), (.36, .05, .05), parent=B)
+    prim('cyl', 'mesa_tablero', MAD, (TX, TY, zc + .74), r=.5, d=.04, seg=40, parent=B)
+    prim('cyl', 'mantel', MANTEL, (TX, TY, zc + .67), r=.52, r2=.57, d=.16, seg=40, parent=B)          # cae por los lados
+    prim('cyl', 'mantel_top', MANTEL, (TX, TY, zc + .765), r=.53, d=.01, seg=40, parent=B)
+    prim('tor', 'mantel_cenefa', AZUL, (TX, TY, zc + .6), R=.565, r=.012, seg=48, parent=B)
+    zt = zc + .775
+    # taza con plato (azul y oro como la de la mano), cafetera de plata, cruasán, azucarero, periódico y un jarroncito
+    prim('cyl', 'plato', PORC, (TX - .15, TY + .15, zt + .005), r=.1, r2=.08, d=.015, seg=24, parent=B)
+    prim('cyl', 'taza', PORC, (TX - .15, TY + .15, zt + .05), r=.05, r2=.04, d=.08, seg=20, parent=B)
+    prim('tor', 'taza_asa', PORC, (TX - .2, TY + .15, zt + .05), (math.pi / 2, 0, 0), R=.025, r=.007, seg=12, parent=B)
+    prim('tor', 'taza_oro', ORO, (TX - .15, TY + .15, zt + .088), R=.05, r=.004, seg=20, parent=B)
+    prim('cyl', 'cafetera_cuerpo', PLATA, (TX + .2, TY + .1, zt + .1), r=.07, r2=.05, d=.2, seg=20, parent=B)
+    prim('sph', 'cafetera_tapa', PLATA, (TX + .2, TY + .1, zt + .21), sc=(1, 1, .5), r=.05, parent=B)
+    prim('sph', 'cafetera_pomo', ORO, (TX + .2, TY + .1, zt + .245), r=.015, parent=B)
+    prim('cyl', 'cafetera_pico', PLATA, (TX + .27, TY + .07, zt + .13), (0, .9, -.4), r=.018, r2=.008, d=.12, parent=B)
+    prim('tor', 'cafetera_asa', PLATA, (TX + .13, TY + .13, zt + .11), (math.pi / 2, 0, -.4), R=.045, r=.009, seg=14, parent=B)
+    prim('cyl', 'plato2', PORC, (TX + .12, TY - .2, zt + .005), r=.12, r2=.1, d=.015, seg=24, parent=B)
+    prim('tor', 'cruasan', CRUA, (TX + .12, TY - .2, zt + .035), (0, 0, .5), sc=(1, .7, 1), R=.055, r=.028, seg=16, a0=.4, a1=2 * math.pi - .4, parent=B)
+    prim('cyl', 'azucarero', PORC, (TX - .02, TY - .05, zt + .035), r=.035, d=.07, seg=16, parent=B)
+    prim('sph', 'azucarero_tapa', PORC, (TX - .02, TY - .05, zt + .075), sc=(1, 1, .5), r=.035, parent=B)
+    prim('cube', 'periodico', PAPEL, (TX - .22, TY - .22, zt + .01), (0, 0, .35), (.3, .22, .02), parent=B)
+    prim('cube', 'periodico_tit', mat('tinta', (.1, .1, .1), .9), (TX - .22, TY - .22, zt + .021), (0, 0, .35), (.22, .04, .002), parent=B)
+    prim('cyl', 'jarron', mat('jarron', (.2, .5, .75), .2), (TX + .02, TY + .3, zt + .06), r=.025, r2=.018, d=.12, seg=12, parent=B)
+    for k in range(3): prim('sph', 'flor%d' % k, mat('flor_r', (.95, .2, .3), .5), (TX + .02 + .02 * math.cos(k * 2.1), TY + .3 + .02 * math.sin(k * 2.1), zt + .16 + .01 * k), r=.022, parent=B)
+    # silla de cubierta (de director): armazón de madera, asiento y respaldo de lona a rayas rojas y blancas
+    SX, SY = 53.05, -4.1
+    for k, (dx, dy) in enumerate(((-.22, -.24), (.22, -.24), (-.22, .24), (.22, .24))):
+        prim('cyl', 'silla_pata%d' % k, MAD, (SX + dx, SY + dy, zc + .25), (dy * .5, -dx * .3, 0), r=.025, d=.52, parent=B)
+    for k, dy in enumerate((-.24, .24)):
+        prim('cube', 'silla_brazo%d' % k, MAD, (SX, SY + dy, zc + .66), sc=(.5, .05, .04), parent=B)
+        prim('cyl', 'silla_poste%d' % k, MAD, (SX - .22, SY + dy, zc + .75), (0, -.15, 0), r=.025, d=.6, parent=B)
+    for k in range(5):
+        prim('cube', 'silla_asiento%d' % k, LONA_R if k % 2 == 0 else LONA_B, (SX - .2 + k * .1, SY, zc + .5), sc=(.1, .48, .02), parent=B)
+        prim('cube', 'silla_respaldo%d' % k, LONA_R if k % 2 == 0 else LONA_B, (SX - .25, SY, zc + .78 + (k - 2) * .05), (0, -.15, 0), sc=(.02, .48, .05), parent=B)
+    # sombrilla: mástil blanco en su pie, ocho gajos rojos y blancos con caída, varillas, faldón festoneado y remate
+    PX, PY, PZ = 52.3, -2.2, 13.45
+    prim('cyl', 'somb_pie', mat('pie_somb', (.25, .25, .27), .4, .7), (PX, PY, zc + .06), r=.25, r2=.2, d=.12, seg=24, parent=B)
+    prim('cyl', 'somb_palo', BLANCO, (PX, PY, (zc + PZ) / 2), r=.03, d=PZ - zc + .2, parent=B)
+    bm = bmesh.new(); N = 8; R_ = 1.65; ap = bm.verts.new((0, 0, .5)); rim = []
+    for k in range(N * 4):
+        a = 2 * math.pi * k / (N * 4); ph = (k % 4) / 4.0; sag = math.sin(math.pi * ph)
+        rim.append(bm.verts.new(((R_ - .08 * sag) * math.cos(a), (R_ - .08 * sag) * math.sin(a), .04 * sag)))
+    mid = []
+    for k in range(N * 4):
+        a = 2 * math.pi * k / (N * 4); ph = (k % 4) / 4.0; sag = math.sin(math.pi * ph)
+        mid.append(bm.verts.new((.55 * R_ * math.cos(a), .55 * R_ * math.sin(a), .34 - .03 * sag)))
+    for k in range(N * 4):
+        k2 = (k + 1) % (N * 4); pan = (k // 4) % 2
+        f = bm.faces.new((ap, mid[k], mid[k2])); f.material_index = pan
+        f = bm.faces.new((mid[k], rim[k], rim[k2], mid[k2])); f.material_index = pan
+    val = [bm.verts.new((v.co.x * 1.0, v.co.y * 1.0, v.co.z - .14 - .05 * math.sin(math.pi * ((k % 2) / 2.0 + .5)))) for k, v in enumerate(rim)]
+    for k in range(N * 4):
+        k2 = (k + 1) % (N * 4); f = bm.faces.new((rim[k], val[k], val[k2], rim[k2])); f.material_index = (k // 4) % 2
+    me = bpy.data.meshes.new('px_somb_lona'); bm.to_mesh(me); bm.free(); me.materials.append(ROJO); me.materials.append(BLANCO)
+    for pg in me.polygons: pg.use_smooth = True
+    obj('somb_lona', me, None, (PX, PY, PZ), parent=B)
+    for k in range(N):
+        a = 2 * math.pi * k / N; tip = Vector((PX + R_ * .98 * math.cos(a), PY + R_ * .98 * math.sin(a), PZ - .02)); top_ = Vector((PX, PY, PZ + .46)); d = tip - top_
+        prim('cyl', 'somb_varilla%d' % k, BLANCO, tuple((tip + top_) / 2), Vector((0, 0, 1)).rotation_difference(d.normalized()).to_euler(), r=.012, d=d.length, parent=B)
+        prim('sph', 'somb_punta%d' % k, BLANCO, tuple(tip), r=.025, parent=B)
+    prim('sph', 'somb_remate', ORO, (PX, PY, PZ + .56), r=.06, parent=B)
+
 def barco_detalle():
     B = bpy.data.objects.get('BARCO')
-    # sombrilla del desayuno (S08) y bandeja con cafetera
-    prim('cyl', 'somb_palo', MADERA, (52.3, -2.2, 11.9), r=.035, d=2.6, parent=B)
-    for k in range(8):
-        prim('cyl', 'somb_gajo%d' % k, ROJO if k % 2 else BLANCO, (52.3, -2.2, 13.05), (0, 0, k * math.pi / 4), r=1.6, r2=.02, d=.42, seg=3, parent=B)
-    prim('cyl', 'cafetera', ACERO, (53.95, -3.85, 11.48), r=.07, r2=.05, d=.22, parent=B)
+    # 18-12 (el usuario: «la mesa, el asiento y la sombrilla parecen formas geométricas al azar»): desayuno de verdad.
+    od = bpy.data.objects.get('bq_desayuno')
+    if od: od.hide_render = od.hide_viewport = True
+    desayuno87(B)
     # cajas de munición, rollos de cabo y bote salvavidas a lo largo de la cubierta
     for i, (x, y) in enumerate(((47.5, -9.8), (48.2, -9.6), (47.8, -9.0), (40.5, -9.2), (41.2, -9.5))):
         z = deck_z(x, y)
