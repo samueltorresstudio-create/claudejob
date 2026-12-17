@@ -1037,3 +1037,13 @@ Datos de esta versión:
   COMPROBADOR: 0 errores automáticos (arreglados: temblor que daba fotograma «roto», prismáticos >2 s, destellos de pantalla entera que contaban como cortes, fundido del peine corto). Queda solo la revisión A MANO: falta que el usuario apruebe el clip del efecto.
   Cambios v2 tras revisar: enemigos del «blanco de los ojos» más lejos (cabezas cortadas), cara del sargento manchada de humo en 13b (skin = lista de 4 colores, no un color suelto), cámara que sube 0,5 m en los viajes cortos (no atraviesa caras).
   Pendiente si el usuario pide: el sargento despedido (11g) se lee poco; los enemigos del dominó se ven pequeños.
+
+### Vídeo 88 · v1 RECHAZADA (17-12-2026, usuario: «No me gusta nada… todo está muy mal»). Quejas y causa de cada una (para la v2):
+1. «Los enemigos andan como si se tambalearan; tienen que ser pasos realistas hacia delante» → `corren()` en video88.py alterna DOS posturas fijas de piernas (CORRE_A/B) sin pasos intermedios. Arreglo: ciclo de carrera continuo como `walk2()` del 86 (pie de apoyo clavado, el cuerpo avanza lo mismo que la zancada, brazos y fusil acompasados).
+2. «Los disparos no van coordinados con cuando caen los enemigos» → los 25 disparos (56,3–57,4 s) y el dominó (58–60 s) están en planos y tiempos distintos. Arreglo: cada enemigo cae cuando le llega la bala de SU cañón (disparo i + vuelo); trazadoras del cañón al enemigo; un plano donde se vean a la vez la tabla disparando y la fila cayendo.
+3. «Al principio la cámara se mueve y el de gafas se teletransporta» → 01a/01b ponen al arpista en el centro de la tabla (FCc) y 01c en la manivela (FA). Arreglo: un solo sitio, o que ande de uno a otro.
+4. «Clavar los cañones no se entiende, solo salen PNG de fusiles en el aire» → fx 2D `fusil`. Arreglo: cañones 3D que salen de la caja y entran en su hueco de la tabla uno a uno, martillo visible en su mano, golpe → el cañón queda clavado (la tabla se va llenando).
+5. «Muchísimas escenas quietas sin que pase nada» → planos de 3–4 s con solo un acercamiento (02b, 03, 05, 06a, 06b, 10a, 13b). Regla: algo nuevo cada 2 s como mucho.
+6. «La cámara se mueve mal» → viajes cortos con arco y desenfoque entre cada plano (tirones). Arreglo: menos planos y un camino de cámara continuo y suave (spline), sin barridos.
+7. «Los compañeros cuando se ríen se mueven muy raro» → `lean ± 6·sin(14t)` (temblequeo). Arreglo: risa de verdad: echarse atrás, sacudidas cortas de hombros, mano a la barriga, señalarle.
+8. «Cuando dice "gira la manivela" no se ve cómo la gira» → la manivela 3D está quieta. Arreglo: girar la manivela en three.js por fotograma y las manos del arpista siguiendo la bola en círculo.
