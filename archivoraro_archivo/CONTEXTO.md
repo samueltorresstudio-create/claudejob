@@ -1026,3 +1026,10 @@ Datos de esta versión:
 - Trinchera: plataformas de cajas (`cajas()`, `PL_AR` 2 cajas → pies a 0,91; `PL_SG` 1 caja), cámaras dentro de la trinchera (`CAM_LADO` = sargento delante, arpista detrás). Planos rehechos con `redo()` al final de `planos88.py`.
 - Comprobación automática de flotar: `FLOATCHK` en `comp88.html` + aviso «FLOTA?» en `boc88.js` (solo salen los kepis que vuelan, a propósito). Alturas medidas: suelo 0, pasarela 0,15 en z≈0, escalón 0,56 en z -0,9..-0,5 (debajo de la tabla).
 - Siguiente: clip de prueba 8–10 s con subtítulos.
+
+### Vídeo 88 · vídeo completo (17-12-2026, «termina tú todo; ponles fusiles o armas a los enemigos cuando van»)
+- Enemigos: cargan con FUSIL (posturas `ASALTO` cruzado, `BAYONETA` por delante, `ALTO` en alto; `ps 1.3`, `pr` gira el fusil respecto al antebrazo). Con `ps .55` el fusil no se veía (RECARGA de los nuestros también arreglado).
+- `three/alinear88.py`: tiempos por palabra (pausas de la voz original → voz recortada) → `audio/words88.json`. Voz 64,9 s, vídeo 66,0 s.
+- `three/video88.py`: línea de tiempo (SEG: plano, comienzo, viaje). Cámara viaja entre planos (arco si es lejos, desenfoque a mitad). 2 CORTES: 31,2 s (prismáticos → recarga) y 36,9 s («Verás»). Peine entra y sale con fundido. Animado: cañones volando, martillazos, golpe del sargento, clongs, risas, enemigos corriendo, dedo púa a púa, 25 disparos en 1,05 s (fogon por fotograma), sargento despedido, dominó con kepis, bocas con la voz.
+- `three/audio88.py` (música A del 82 + efectos; glissando de arpa + 25 tiros) y `three/montar88.sh` (subs85 blancos, tres archivos y clip del efecto).
+- Render: `python3 video88.py frames > WS/frames88.json; WS=$WS FR=frames88.json OUTD=frames node render88.js full 4` (≈30 min en la nube, 4 CPU); luego `bash montar88.sh $WS`.

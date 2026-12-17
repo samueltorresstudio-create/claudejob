@@ -330,3 +330,4 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - (88, 17-12) Revisar SIEMPRE, plano a plano y a tamaño real, que ningún personaje flote (pies en el suelo, en la caja o en el escalón; sombra de contacto) y que INTERACTÚEN con el escenario (se apoyan, agarran, empujan, saltan la alambrada, levantan polvo).
 - (88, 17-12) «Da yuyu ese dedo, da miedo»: partes del cuerpo sueltas y realistas (dedo largo, pálido, con arrugas y uña detallada) asustan. Manos de primer plano = estilo dibujo animado: regordetas, cortas, redondas, unidas a la manga y con el dueño visible.
 - (88, 17-12) Texturas de manchas (carey) en objetos dibujados parecen «desgastado»: color liso + degradado suave + brillos limpios.
+- 17-12-2026 (88): «ponles fusiles o armas a los enemigos cuando van». Los atacantes SIEMPRE con arma visible (fusil a `ps` ≥ 1.2; a `ps .55` no se ve).
