@@ -994,3 +994,12 @@ Datos de esta versión:
 - `boc/hoja88_v2.jpg` (38 planos en `boc/bocetos88_v2/`): tabla más pequeña y con menos fondo, enjambres de 30–36 atacantes (09a–d, 10b, 12a–c), capitán en el suelo de la colina con prismáticos (POV 06b), peine con el arpista detrás, momento especial en 11a–11g (aviso, barrido de 25 fogonazos en 3 instantes, anillos, sargento despedido) y 12a–c (dominó con kepis volando, cámara sube).
 - El COMPROBADOR (`comprobador.py`) es solo para vídeo MP4: se pasará al clip/vídeo. `chk88.py` (copiado del 86) NO se ha portado al reparto 88 (falla con 'bo'). Revisión hecha a ojo en hojas y recortes.
 - Pendiente: 11a el arpista sale algo bajo y sin la mano visible en la manivela; clip de prueba 8–10 s; recorte del audio a ≈67 s (pausas >0,3 s a 0,15 s); clip del efecto especial animado; vídeo completo + COMPROBADOR.
+
+### Vídeo 88 · correcciones del usuario a los bocetos v2 (17-12-2026, sesión nueva)
+1. A uno de los dos enemigos con bigote, cambiarle el bigote por una BARBA.
+2. Los cañones «se buguean y aparece algo gris» (fallo de render en la tabla): arreglarlo.
+3. El PEINE mucho más realista, y un DEDO bien hecho que pase por cada diente.
+4. Cuando caen los enemigos al dispararles, que NO caigan todos igual (nada robótico): caídas variadas.
+5. La animación de DISPARO mucho mejor, no tan básica.
+6. Revisar todo, más detalles, pulir lo que esté «normalito».
+- Audio subido de nuevo (72,36 s): `/root/.claude/uploads/.../7623c916-ElevenLabs_2026-12-17T15_52_26_Stickman_1__eleven_v4.mp3` (se pierde al cerrar la sesión).

@@ -318,3 +318,11 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 ## 17-12-2026 · 88 (guion del arpista): «Lo de la piedra, ¿para qué es?» → «Quítala y haz el guion bien»
 - Un detalle misterioso sembrado en el guion solo vale si se entiende al cobrarse. La piedra blanca a cien pasos servía de marca para disparar, pero el guion nunca lo decía.
   → Regla (A, guion): cada detalle sembrado se paga con una frase clara y dibujable; si el espectador no entiende para qué sirve, se quita. Mejor una señal que se oye y se ve («hasta verles el blanco de los ojos»).
+
+## 17-12-2026 · bocetos v2 del 88 (el arpista)
+- Enemigos distintos también por el pelo de la cara: si dos llevan bigote, uno pasa a llevar barba.
+- Revisar los primeros planos de objetos de Blender por fallos de render (cañones «buggeados» con manchas grises: z-fighting, caras solapadas, normales).
+- Objeto de comparación del «Verás» (el peine) REALISTA, y la acción de la comparación hecha de verdad: un dedo bien hecho pasando diente a diente.
+- Caídas de enemigos variadas (hacia atrás, de rodillas, girando, de bruces, en distintos tiempos): nunca todas iguales ni a la vez.
+- La animación de disparo nunca básica: fogonazo con forma, humo, chispas, casquillos, retroceso y onda.
+- «Pulir lo normalito»: antes de enseñar, buscar en cada plano lo que se ve soso y añadir detalle.
