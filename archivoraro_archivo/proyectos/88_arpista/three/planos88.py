@@ -142,12 +142,12 @@ ATREZO = [dict(k="casq", p=[CX - .2, CTOP + .009, CZ + .12], r=[0, 0, 1.57]), di
 LUZP = dict(flash=1.6, flashP=[CX + .35, 1.5, CZ + .7])          # luz cálida de relleno (el ensanche queda en sombra)
 S("08a_peine", dict(p=[CX + .3, 1.2, CZ - 2.0], l=[CX + .1, .95, CZ + .5], fov=56, obj3=[CAJA, peine(-5)] + ATREZO, **LUZP),
   [dict(who="ar", foot=[CX + .2, CZ + .95], face="k_chulo", pose=SENALA_ABAJO, lean=8, look=[-8, 10])])
-S("08b_peine_dedo_1", dict(p=[CX - .03, CTOP + .22, CZ + .45], l=[CX - .02, CTOP + .06, CZ], fov=34, obj3=[CAJA, peine(1.2), dedo(1.2)] + ATREZO, **LUZP),
-  fx=[dict(t="vibra", p=tooth_tip(0), r=26)])
-S("08c_peine_dedo_2", dict(p=[CX + .05, CTOP + .22, CZ + .45], l=[CX + .03, CTOP + .06, CZ], fov=34, obj3=[CAJA, peine(12.2), dedo(12.2)] + ATREZO, **LUZP),
-  fx=[dict(t="vibra", p=tooth_tip(i), r=26 - (11 - i) * 1.5) for i in range(5, 12)])
-S("08d_peine_ras", dict(p=[CX - .3, CTOP + .1, CZ + .22], l=[CX + .05, CTOP + .08, CZ - .02], fov=38, obj3=[CAJA, peine(21.2), dedo(21.2)] + ATREZO, **LUZP),
-  fx=[dict(t="vibra", p=tooth_tip(i), r=24 - (20 - i) * 1.2) for i in range(12, 21)])
+# v4 (usuario 17-12: «el dedo y el peine está fatal»): los primeros planos del peine son DIBUJO (fx 'peineD' en comp88.html) sobre el
+# fondo 3D de la caja desenfocado; k = púa por la que va el dedo, z = zoom. El peine 3D y el dedo 3D ya no se usan en ningún plano.
+FONDO_P = dict(p=[CX + .05, CTOP + .32, CZ + .9], l=[CX, CTOP + .1, CZ - .6], fov=40, obj3=[CAJA] + ATREZO, **LUZP)
+S("08b_peine_dedo_1", FONDO_P, fx=[dict(t="peineD", k=1.0)])
+S("08c_peine_dedo_2", FONDO_P, fx=[dict(t="peineD", k=12.0)])
+S("08d_peine_ras", FONDO_P, fx=[dict(t="peineD", k=20.0, z=1.45)])
 # ---------- ENJAMBRE de atacantes (muchos más corriendo) ----------
 def enjambre(n, z0, z1, x0=-24, x1=28, seed=1, caidos=None, pref="s", fase=0):
     rnd = random.Random(seed); out = []

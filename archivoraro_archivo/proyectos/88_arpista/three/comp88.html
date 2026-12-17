@@ -153,6 +153,77 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
    X.fillStyle='#8a4e26';X.beginPath();X.moveTo(-190,-6);X.lineTo(40,-14);X.lineTo(40,10);X.lineTo(-120,14);X.lineTo(-200,40);X.lineTo(-215,10);X.closePath();X.fill();X.stroke();
    X.fillStyle='#2e2c2c';X.fillRect(40,-10,190,12);X.strokeRect(40,-10,190,12);X.fillRect(-60,-36,110,18);X.strokeRect(-60,-36,110,18);}
   else if(f.t==='arco'){const [x,y]=P(f);const r=f.r||120;for(let i=0;i<3;i++){X.strokeStyle=`rgba(255,255,255,${.9-i*.25})`;X.lineWidth=10-i*2.5;X.lineCap='round';X.beginPath();X.arc(x,y,r+i*22,f.a0??-2.4,f.a1??-1.2,!!f.ccw);X.stroke();}}
+  else if(f.t==='peineD'){   // v4 (88, usuario: «el dedo y el peine está fatal»): primer plano DIBUJADO (vector + tinta, como los personajes)
+   // fondo 3D desenfocado (macro) + peine de carey sujeto por la mano izquierda + dedo índice de la derecha pasando púa a púa
+   const T=document.createElement('canvas');T.width=1080;T.height=1920;const tq=T.getContext('2d');tq.drawImage(C,0,0);
+   X.filter='blur(9px) saturate(1.05)';X.drawImage(T,0,0);X.filter='none';
+   let vg=X.createRadialGradient(540,1000,300,540,1000,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,10,4,.55)');X.fillStyle=vg;X.fillRect(0,0,1080,1920);
+   const k=f.k??-5,z=f.z||1,INK='#2a1a14',SK='#f6f1e6',SK2='#dcd2c0',SK3='#c9bca6';
+   const N=25,X0=150,X1=975,BY=1170,TL=300,P=(X1-X0)/(N-1),WB=11,WT=6.5;const tipX=i=>X0+P*i;
+   const bend=i=>{const d=k-i;if(d<-.5)return 0;if(d<.5)return 24*(1-Math.abs(d)*.4);const e=d-.5;return 9*Math.exp(-.3*e)*Math.cos(2.3*e);};
+   // zoom alrededor de la púa del dedo
+   if(z!==1){const fx=tipX(Math.max(0,Math.min(24,k))),fy=BY-TL*.6;X.translate(540,980);X.scale(z,z);X.translate(-fx,-fy);}
+   const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+   const tooth=(path,i,dx,first)=>{const x=tipX(i),wb=24,wt=13,M=14;const pts=[];
+     for(let j=0;j<=M;j++){const t=j/M,w=(wb+(wt-wb)*t)/2,cx=x+dx*t*t,cy=BY-TL*t;pts.push([cx-w,cy,cx+w]);}
+     const L=pts.map(p=>[p[0],p[1]]),R=pts.map(p=>[p[2],p[1]]).reverse();const tip=pts[M],cxT=(tip[0]+tip[2])/2,rT=(tip[2]-tip[0])/2;
+     if(first)path.moveTo(L[0][0]-8,BY+2);else path.quadraticCurveTo(L[0][0]-4,BY+2,L[0][0],BY-6);
+     L.forEach(p=>path.lineTo(p[0],p[1]));path.arc(cxT,tip[1],rT,Math.PI,0);R.forEach(p=>path.lineTo(p[0],p[1]));};
+   const combPath=()=>{const p=new Path2D();p.moveTo(70,BY+30);
+     for(let i=0;i<N;i++){const x=tipX(i),wb=WB;if(i===0)p.quadraticCurveTo(70,BY,X0-wb-14,BY);else{const xp=tipX(i-1)+WB;p.quadraticCurveTo((xp+x-WB)/2,BY+7,x-wb,BY-2);}
+      const dx=bend(i),wt=WT,M=14;for(let j=0;j<=M;j++){const t=j/M,w=WB+(wt-WB)*t;p.lineTo(x+dx*t*t-w,BY-TL*t);}
+      p.arc(x+dx,BY-TL,wt,Math.PI,0);for(let j=M;j>=0;j--){const t=j/M,w=WB+(wt-WB)*t;p.lineTo(x+dx*t*t+w,BY-TL*t);}}
+     p.quadraticCurveTo(1030,BY,1030,BY+30);p.lineTo(1030,BY+96);p.quadraticCurveTo(1030,BY+130,996,BY+130);p.lineTo(104,BY+130);p.quadraticCurveTo(70,BY+130,70,BY+96);p.closePath();return p;};
+   const cp=combPath();
+   X.save();X.translate(18,26);X.filter='blur(10px)';X.fillStyle='rgba(0,0,0,.28)';X.fill(cp);X.restore();X.filter='none';
+   X.save();X.clip(cp);let g=X.createLinearGradient(0,BY-TL,0,BY+130);g.addColorStop(0,'#b8642a');g.addColorStop(.55,'#8a4416');g.addColorStop(.78,'#6e3410');g.addColorStop(1,'#4a2008');X.fillStyle=g;X.fillRect(0,0,1080,1920);
+   for(let i=0;i<170;i++){const x=60+rnd()*960,y=BY-TL+rnd()*(TL+130),r=10+rnd()*46;X.globalAlpha=.28+rnd()*.35;X.fillStyle=['#2a1004','#3a1806','#d88a3a','#e8a050','#5a2608'][i%5];X.beginPath();X.ellipse(x,y,r*1.6,r*.55,(rnd()-.5)*.8,0,7);X.fill();}X.globalAlpha=1;
+   for(let i=0;i<N;i++){const x=tipX(i),dx=bend(i);X.strokeStyle='rgba(255,226,180,.6)';X.lineWidth=3.5;X.lineCap='round';X.beginPath();X.moveTo(x-4,BY-8);X.quadraticCurveTo(x-3+dx*.25,BY-TL*.5,x-2+dx*.9,BY-TL+10);X.stroke();}
+   X.fillStyle='rgba(255,232,196,.38)';X.fillRect(70,BY+14,940,12);X.fillStyle='rgba(30,10,0,.35)';X.fillRect(70,BY+96,940,34);
+   X.restore();X.strokeStyle=INK;X.lineWidth=6;X.lineJoin='round';X.stroke(cp);
+   X.strokeStyle='rgba(42,26,20,.55)';X.lineWidth=4;X.beginPath();X.moveTo(110,BY+62);X.lineTo(970,BY+62);X.stroke();
+   // rayitas de vibración en las púas que acaba de soltar
+   X.lineCap='round';for(let i=0;i<N;i++){const d=k-i;if(d>=.5&&d<9){const x=tipX(i),y=BY-TL+30,al=Math.max(.15,1-d/9);X.strokeStyle=`rgba(255,255,255,${al})`;X.lineWidth=5;
+     for(const sd of [-1,1]){X.beginPath();X.arc(x+sd*30,y,22,sd>0?-1:Math.PI-.5,sd>0?.5:Math.PI+1);X.stroke();}}}
+   // MANO IZQUIERDA sujetando el extremo del peine (puño con los dedos enroscados y el pulgar encima)
+   const fist=()=>{X.save();X.translate(96,BY+96);X.rotate(-.08);
+     X.fillStyle='#a89a62';X.strokeStyle=INK;X.lineWidth=9;X.beginPath();X.moveTo(-260,260);X.lineTo(-60,120);X.lineTo(30,250);X.lineTo(-170,420);X.closePath();X.fill();X.stroke();   // manga
+     X.fillStyle='#968852';X.beginPath();X.moveTo(-110,150);X.lineTo(-40,110);X.lineTo(20,200);X.lineTo(-50,245);X.closePath();X.fill();X.stroke();                                   // puño de la manga
+     X.fillStyle=SK;X.beginPath();X.ellipse(-20,60,110,130,-.3,0,7);X.fill();X.stroke();                                                                                           // dorso
+     for(let j=0;j<4;j++){const yy=-40+j*48;X.fillStyle=j%2?SK:'#f1ebdf';X.beginPath();X.ellipse(70,yy,62,30,.05,0,7);X.fill();X.stroke();X.strokeStyle='rgba(42,26,20,.5)';X.lineWidth=4;X.beginPath();X.arc(100,yy,12,-1.2,1.2);X.stroke();X.strokeStyle=INK;X.lineWidth=9;}
+     X.fillStyle=SK;X.beginPath();X.ellipse(30,-92,92,34,-.25,0,7);X.fill();X.stroke();X.fillStyle='#f3d9d0';X.beginPath();X.ellipse(98,-108,22,15,-.25,0,7);X.fill();X.lineWidth=5;X.stroke();X.restore();};
+   fist();
+   // DEDO ÍNDICE DERECHO: punta en el lado izquierdo de la púa que empuja, mano arriba a la derecha (fuera del encuadre)
+   if(k>-1&&k<25.5){const kc=Math.max(0,Math.min(24,Math.round(k))),tx=tipX(kc)+bend(kc),ty=BY-TL;const a=-1.02;
+    X.save();X.translate(tx-42,ty+20);X.rotate(a);
+    // sombra del dedo sobre el peine
+    // falanges: punta (0..150), media (150..290, girada .12), base (290..430, girada .22) y dorso de la mano
+    const seg=(u0,u1,r0,r1,ang,fill)=>{X.save();X.translate(u0,0);X.rotate(ang);const L=u1-u0;const p=new Path2D();p.moveTo(0,-r0);p.bezierCurveTo(L*.35,-r0-4,L*.7,-r1-2,L,-r1);p.lineTo(L+6,-r1);p.lineTo(L+6,r1);p.lineTo(L,r1);
+      p.bezierCurveTo(L*.7,r1+6,L*.35,r0+8,0,r0);p.closePath();X.fillStyle=fill;X.fill(p);X.restore();return p;};
+    let sg=X.createLinearGradient(0,-60,0,70);sg.addColorStop(0,'#fdfaf3');sg.addColorStop(.5,SK);sg.addColorStop(1,SK3);
+    const fpath=new Path2D();   // contorno único (sin costuras) del dedo
+    fpath.moveTo(48,-47);fpath.bezierCurveTo(95,-50,130,-51,158,-50);fpath.bezierCurveTo(172,-56,190,-57,205,-54);fpath.bezierCurveTo(240,-55,270,-58,300,-62);
+    fpath.bezierCurveTo(318,-70,338,-72,356,-68);fpath.bezierCurveTo(390,-72,420,-80,450,-92);fpath.bezierCurveTo(560,-140,700,-170,900,-190);fpath.lineTo(1900,-260);fpath.lineTo(1900,420);fpath.lineTo(900,300);fpath.bezierCurveTo(700,220,560,110,470,66);
+    fpath.bezierCurveTo(430,62,400,60,372,58);fpath.bezierCurveTo(350,66,320,66,300,58);fpath.bezierCurveTo(268,58,238,57,214,55);fpath.bezierCurveTo(196,62,176,62,160,54);
+    fpath.bezierCurveTo(130,58,100,58,72,52);fpath.bezierCurveTo(14,48,-6,24,-6,0);fpath.bezierCurveTo(-6,-28,16,-47,48,-47);fpath.closePath();
+    X.save();X.translate(14,30);X.filter='blur(9px)';X.fillStyle='rgba(0,0,0,.28)';X.fill(fpath);X.restore();X.filter='none';
+    X.fillStyle=sg;X.fill(fpath);
+    // sombra propia en el lado de la yema y luz en el lomo
+    X.save();X.clip(fpath);X.fillStyle='rgba(170,140,110,.28)';X.beginPath();X.ellipse(300,62,420,40,-.04,0,7);X.fill();X.fillStyle='rgba(255,255,255,.55)';X.beginPath();X.ellipse(250,-40,200,9,-.06,0,7);X.fill();
+    // nudillos del dorso (los otros dedos cerrados asoman como bultos)
+    X.fillStyle='rgba(200,184,160,.55)';for(let j=0;j<3;j++){X.beginPath();X.ellipse(560+j*70,40+j*28,64,38,.5,0,7);X.fill();}X.restore();
+    X.strokeStyle=INK;X.lineWidth=8;X.lineJoin='round';X.stroke(fpath);
+    X.fillStyle='#a89a62';X.beginPath();X.moveTo(1010,-330);X.lineTo(1900,-420);X.lineTo(1900,560);X.lineTo(1010,420);X.closePath();X.fill();X.stroke();X.fillStyle='#968852';X.beginPath();X.moveTo(1010,-330);X.lineTo(1100,-338);X.lineTo(1100,428);X.lineTo(1010,420);X.closePath();X.fill();X.stroke();
+    X.strokeStyle='rgba(42,26,20,.6)';X.lineWidth=5;for(let j=0;j<3;j++){X.beginPath();X.ellipse(560+j*70,40+j*28,64,38,.5,-2.4,-.4);X.stroke();}
+    // uña: lúnula, cuerpo rosado, borde blanco y brillo
+    const nl=new Path2D();nl.moveTo(20,-40);nl.bezierCurveTo(40,-56,100,-56,118,-48);nl.bezierCurveTo(128,-30,126,-6,114,4);nl.bezierCurveTo(90,8,44,6,24,-4);nl.bezierCurveTo(10,-14,10,-32,20,-40);nl.closePath();
+    X.fillStyle='#f4d4cc';X.fill(nl);X.fillStyle='#fbe9e4';X.beginPath();X.ellipse(108,-22,14,22,0,0,7);X.fill();X.fillStyle='#fffaf4';X.beginPath();X.moveTo(20,-40);X.bezierCurveTo(14,-28,14,-12,24,-4);X.lineTo(34,-6);X.bezierCurveTo(26,-16,26,-30,32,-40);X.closePath();X.fill();
+    X.strokeStyle=INK;X.lineWidth=6;X.stroke(nl);X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=6;X.lineCap='round';X.beginPath();X.moveTo(52,-38);X.lineTo(92,-40);X.stroke();
+    // pliegues de los nudillos (arriba) y de las yemas (abajo)
+    X.strokeStyle='rgba(42,26,20,.75)';X.lineWidth=4.5;for(const [u,n,yy] of [[182,3,-54],[330,4,-66]]){for(let j=0;j<n;j++){X.beginPath();X.arc(u+j*8-n*4,yy-14,14+j*3,.95,2.2);X.stroke();}}
+    X.strokeStyle='rgba(120,80,60,.6)';X.lineWidth=4;for(const u of [160,214,300,372]){X.beginPath();X.moveTo(u-6,50);X.quadraticCurveTo(u,36,u+6,52);X.stroke();}
+        X.restore();}
+   X.setTransform(1,0,0,1,0,0);}
   else if(f.t==='vibra'){const [x,y]=P(f);const r=f.r||24;X.lineCap='round';   // v3 (88): la púa que vibra (arquitos a los dos lados de la punta)
    for(const sd of [-1,1])for(let i=0;i<2;i++){X.strokeStyle=`rgba(255,255,255,${.95-i*.35})`;X.lineWidth=Math.max(3,r*.2-i*1.5);X.beginPath();X.arc(x+sd*r*(.55+i*.45),y+r*.4,r*(.5+i*.25),sd>0?-1.1:Math.PI-.35,sd>0?.35:Math.PI+1.1);X.stroke();}}
   else if(f.t==='temblor'){const [x,y]=P(f);const r=f.r||60;X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=7;X.lineCap='round';for(const sd of [-1,1])for(let i=0;i<3;i++){X.beginPath();X.moveTo(x+sd*(r+i*16),y-20+i*6);X.lineTo(x+sd*(r+18+i*16),y-34+i*6);X.stroke();}}
