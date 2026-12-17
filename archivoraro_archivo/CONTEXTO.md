@@ -1015,3 +1015,4 @@ Datos de esta versión:
 - Fallo resuelto por el camino: en objetos obj3 la tinta debe ir como HIJA de cada pieza (si no, mancha negra en el origen).
 - Audio: `audio/voz88_recortada.mp3` (64,8 s, pausas >0,3 s → 0,15 s; con 0,22 s saldría ≈67 s). Script `audio/recortar88.py`.
 - Siguiente: «sí» del usuario a la v3 → clip de prueba 8–10 s con subtítulos → clip del efecto animado → vídeo completo + COMPROBADOR.
+- 17-12 (88, v3): el usuario: «El dedo y el peine está fatal». El peine 3D de piezas (púas como palos) y el dedo de cápsulas (maniquí de madera) NO valen. Rehacer. Y: «revisar detalladamente: que los personajes no estén flotando y que interactúen con el escenario». Después, seguir con el clip de prueba.

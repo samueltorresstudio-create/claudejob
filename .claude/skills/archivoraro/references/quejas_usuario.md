@@ -326,3 +326,5 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - Caídas de enemigos variadas (hacia atrás, de rodillas, girando, de bruces, en distintos tiempos): nunca todas iguales ni a la vez.
 - La animación de disparo nunca básica: fogonazo con forma, humo, chispas, casquillos, retroceso y onda.
 - «Pulir lo normalito»: antes de enseñar, buscar en cada plano lo que se ve soso y añadir detalle.
+- (88, 17-12) «El dedo y el peine está fatal»: objetos de primer plano hechos con primitivas 3D (cápsulas, palos) quedan de maniquí. Para un primer plano de un objeto de casa + mano, dibujarlo bien (vector con tinta, como los personajes) o modelarlo de verdad; nunca enseñar primitivas.
+- (88, 17-12) Revisar SIEMPRE, plano a plano y a tamaño real, que ningún personaje flote (pies en el suelo, en la caja o en el escalón; sombra de contacto) y que INTERACTÚEN con el escenario (se apoyan, agarran, empujan, saltan la alambrada, levantan polvo).
