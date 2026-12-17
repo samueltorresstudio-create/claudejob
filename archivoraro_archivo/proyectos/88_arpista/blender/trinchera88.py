@@ -195,38 +195,38 @@ dm.box((POSTE_X - 1.2, .3, 2.12), (.62, .4, .38), M['crate'], ry=.05); dm.box((P
 dm.cyl((POSTE_X - .2, .15, 2.15), (POSTE_X - .2, .38, 2.15), .05, M['metal'], seg=10)
 dm.finish()
 
-# ---------------- 88 · LA TABLA-ARPA: 25 cañones de fusil en abanico sobre una tabla con marco de arpa y una manivela gorda con bola ----------------
+# ---------------- 88 · LA TABLA-ARPA (v2: más pequeña, menos fondo para no tapar a la gente) ----------------
 AX, AZ, AY = 2.0, -.78, G + .42
-NB = 25; AMAX = .55; SP = .105; BL = 1.5
+NB = 25; AMAX = .5; SP = .09; BL = 1.35
 ar = OB('arpa_tabla', .012)
-ar.box((AX, AY - .2, AZ + .3), (2.9, .09, 1.5), M['plank'])                                       # tabla base
-ar.box((AX, AY - .12, AZ + .98), (2.9, .09, .14), M['post'])                                      # travesaño trasero
-for sx in (-1.3, 1.3):
-    ar.cyl((AX + sx, AY - .2, AZ + .7), (AX + sx * 1.1, G - .15, AZ + 1.0), .06, M['post'], seg=8)  # patas abiertas
-    ar.box((AX + sx, AY + .25, AZ + .9), (.12, .85, .12), M['post'])                              # montantes del marco de arpa
-ar.box((AX, AY + .66, AZ + .9), (2.7, .11, .12), M['post'])                                       # travesaño alto
+ar.box((AX, AY - .2, AZ + .35), (2.6, .09, .9), M['plank'])                                       # tabla base
+ar.box((AX, AY - .12, AZ + .78), (2.6, .08, .12), M['post'])                                      # travesaño trasero
+for sx in (-1.2, 1.2):
+    ar.cyl((AX + sx, AY - .2, AZ + .55), (AX + sx * 1.04, G - .15, AZ + .8), .055, M['post'], seg=8)  # patas
+    ar.box((AX + sx, AY + .22, AZ + .7), (.11, .78, .11), M['post'])                              # montantes del marco de arpa
+ar.box((AX, AY + .6, AZ + .7), (2.5, .1, .11), M['post'])                                         # travesaño alto
 ar.finish()
 ca = OB('arpa_canones', 0)
 st = OB('arpa_cuerdas', 0)
 for i in range(NB):
     a = -AMAX + 2 * AMAX * i / (NB - 1)
     d = Vector((math.sin(a), 0, -math.cos(a)))
-    p0 = Vector((AX + (i - 12) * SP, AY, AZ + .62))
+    p0 = Vector((AX + (i - 12) * SP, AY, AZ + .4))
     p1 = p0 + d * BL
-    ca.cyl(tuple(p0 - d * .2), tuple(p1), .034, M['steel'], seg=10)                              # cañón
-    ca.cyl(tuple(p1 - d * .07), tuple(p1), .046, M['steel2'], seg=10)                            # boca clara
-    ca.cyl(tuple(p0 + d * .3), tuple(p0 + d * .38), .043, M['brass'], seg=10)                    # abrazadera dorada
-    ca.cyl(tuple(p0 - d * .2), tuple(p0 - d * .1), .045, M['brass'], seg=10)                     # culata dorada
-    st.cyl(tuple(p0 - d * .15 + Vector((0, .05, 0))), (AX + (i - 12) * SP, AY + .6, AZ + .9), .006, M['wire'], seg=3)   # «cuerda» del arpa
+    ca.cyl(tuple(p0 - d * .2), tuple(p1), .03, M['steel'], seg=10)
+    ca.cyl(tuple(p1 - d * .07), tuple(p1), .04, M['steel2'], seg=10)
+    ca.cyl(tuple(p0 + d * .3), tuple(p0 + d * .37), .038, M['brass'], seg=10)
+    ca.cyl(tuple(p0 - d * .2), tuple(p0 - d * .1), .04, M['brass'], seg=10)
+    st.cyl(tuple(p0 - d * .15 + Vector((0, .05, 0))), (AX + (i - 12) * SP, AY + .56, AZ + .7), .006, M['wire'], seg=3)
 ca.finish(); st.finish()
 cr_ = OB('arpa_manivela', .012)
-cr_.cyl((AX + 1.3, AY + .1, AZ + .85), (AX + 1.7, AY + .1, AZ + .85), .05, M['brass'], seg=8)     # eje
-cr_.cyl((AX + 1.7, AY + .1, AZ + .85), (AX + 1.7, AY - .32, AZ + 1.0), .05, M['brass'], seg=8)    # brazo
-cr_.sph((AX + 1.7, AY - .42, AZ + 1.03), .14, M['brass'], seg=12, rings=8)                         # bola gorda
-cr_.sph((AX + 1.7, AY + .1, AZ + .85), .08, M['brass'], seg=10, rings=6)
+cr_.cyl((AX + 1.2, AY + .1, AZ + .6), (AX + 1.6, AY + .1, AZ + .6), .05, M['brass'], seg=8)
+cr_.cyl((AX + 1.6, AY + .1, AZ + .6), (AX + 1.6, AY - .3, AZ + .75), .05, M['brass'], seg=8)
+cr_.sph((AX + 1.6, AY - .4, AZ + .78), .14, M['brass'], seg=12, rings=8)
+cr_.sph((AX + 1.6, AY + .1, AZ + .6), .08, M['brass'], seg=10, rings=6)
 cr_.finish()
 ARPA = [AX, AY, AZ]
-CRANKP = [AX + 1.7, AY - .42, AZ + 1.03]
+CRANKP = [AX + 1.6, AY - .4, AZ + .78]
 
 # ---------------- 88 · EL PEINE (comparación de casa del «Verás»): peine gigante de pie sobre una mesa, en x = -231 ----------------
 pe = OB('peine', .01)

@@ -988,3 +988,9 @@ Datos de esta versión:
 - El usuario dijo de la 1.ª versión de la tabla: «los fusiles no se ven bien, están muy juntos y buggeados» → arreglado (abanico ancho, cañones más gordos y separados).
 - FALLOS de la v1 (por arreglar): tabla demasiado grande frente a la gente; el arpista queda tapado por la tabla/parapeto; plano de la colina/capitán sale en el cielo (HGT falla); peine sin contexto; atacantes caídos muy pequeños; falta fogonazo escalonado de izquierda a derecha.
 - Audio ElevenLabs subido: 72,36 s (tope 71). Plan: acortar pausas largas (>0,3 s) a ~0,15 s para bajar a ≈67 s, sin atempo.
+
+### Vídeo 88 · bocetos v2 (17-12-2026)
+- Pedido del usuario: «Pon a muchos más enemigos corriendo a atacar, revisa todo bien con el comprobador, haz muy bien la animación especial y mejora todo lo que puedas».
+- `boc/hoja88_v2.jpg` (38 planos en `boc/bocetos88_v2/`): tabla más pequeña y con menos fondo, enjambres de 30–36 atacantes (09a–d, 10b, 12a–c), capitán en el suelo de la colina con prismáticos (POV 06b), peine con el arpista detrás, momento especial en 11a–11g (aviso, barrido de 25 fogonazos en 3 instantes, anillos, sargento despedido) y 12a–c (dominó con kepis volando, cámara sube).
+- El COMPROBADOR (`comprobador.py`) es solo para vídeo MP4: se pasará al clip/vídeo. `chk88.py` (copiado del 86) NO se ha portado al reparto 88 (falla con 'bo'). Revisión hecha a ojo en hojas y recortes.
+- Pendiente: 11a el arpista sale algo bajo y sin la mano visible en la manivela; clip de prueba 8–10 s; recorte del audio a ≈67 s (pausas >0,3 s a 0,15 s); clip del efecto especial animado; vídeo completo + COMPROBADOR.
