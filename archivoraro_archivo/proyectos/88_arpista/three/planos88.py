@@ -57,6 +57,7 @@ def ep(cs, yaw=-90, elev=6, fov=32, pies=1660, extra=(), m=1.3, **k):
               extra=extra, lados=(70, 1010), top=150, **k)
 # ---------- extras 88 ----------
 CRANK = {"L": {"d": [-10, 470]}, "R": {"d": [200, -540], "hand": "fist", "front": 1}}
+CRANK2 = {"L": {"d": [260, -300], "hand": "fist", "front": 1}, "R": {"d": [330, -380], "hand": "fist", "front": 1}}   # v3: las dos manos en la manivela (11a)
 CLAVA = {"L": {"d": [120, -300], "hand": "fist", "front": 1}, "R": {"d": [260, -380], "hand": "fist", "front": 1}}
 MARTILLO = {"L": {"d": [160, -120], "hand": "fist", "front": 1}, "R": {"d": [300, -460], "hand": "fist", "front": 1}}
 CAFE = {"L": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}, "R": {"d": [-90, -560], "hand": "fist", "prop": "prismaticos", "ps": .9, "front": 1}}
@@ -122,10 +123,31 @@ S("06b_capitan_prismaticos", dict(p=[1.0, CAPY + 1.6, -60.5], l=[AX + .5, 2.9, -
 S("07_recargan", ep([(-4.0, 0, 0.3, H['bo']), (-2.6, 0, 0.3, H['fg']), (-1.2, 0, 0.3, H['gr'])], yaw=-60, m=1.6, elev=10, fov=34),
   [dict(who="bo", foot=[-4.0, 0.3], face="k_esfuerzo", pose=TIRA_PREP, legIK=AGACHA, lean=10, look=[12, 6]), dict(who="fg", foot=[-2.6, 0.3], face="k_esfuerzo", pose=TIRA_PREP, legIK=AGACHA, lean=10, look=[12, 6]),
    dict(who="gr", foot=[-1.2, 0.3], face="k_esfuerzo", pose=TIRA_PREP, legIK=AGACHA, lean=10, look=[12, 6])])
-# 08 VERÁS: el peine (comparación de casa)
-S("08a_peine", dict(p=[-231.0, 2.0, 5.2], l=[-231.0, 1.4, 0], fov=36))
-S("08b_peine_dedo", dict(p=[-231.0, 2.0, 5.2], l=[-231.0, 1.4, 0], fov=36), [dict(who="ar", foot=[-230.2, -1.0], face="k_chulo", pose=SENALA, lean=-4, look=[-10, 4])],
-  fx=[dict(t="onda", p=[-231.0, 1.25, 0], r=120)])
+# 08 VERÁS: el peine (comparación de casa). v3 (usuario 17-12: «el peine mucho más realista y que pase un dedo bien hecho por cada diente»):
+# peine de carey de verdad (obj3 'peine3', 25 púas que se doblan y vibran) sobre una caja de munición en la trinchera, y el dedo del arpista
+# (obj3 'dedo3', con uña, nudillos y la manga oliva) pasando púa a púa de izquierda a derecha.
+CX, CZ = -2.6, 1.25                                 # caja de munición en el suelo de la trinchera (tramo recto, entre el sargento y el refugio)
+CTOP = .455                                         # tapa de la caja (caja3: H .42 + tapa)
+PEI = [CX, CTOP, CZ]
+def tooth_tip(i, L=.30):
+    W0 = L - .024; return [CX - W0 / 2 + W0 * i / 24, CTOP + .034 + .07, CZ]
+def dedo(k, sp=2.2):
+    t = tooth_tip(min(24, max(0, k)))
+    return dict(k="dedo3", p=[t[0] + .009, t[1] + .004, t[2] + .004], d=[.55, .78, -.12], spin=sp, s=1.0)
+def peine(k, amp=1): return dict(k="peine3", p=PEI, r=[0, 0, 0], dk=k, amp=amp)
+CAJA = dict(k="caja3", p=[CX, 0, CZ], r=[0, 0, 0])
+# atrezo encima de la caja: casquillos tumbados, una bala y el kepi... (detalles para que el primer plano no quede soso)
+ATREZO = [dict(k="casq", p=[CX - .2, CTOP + .009, CZ + .12], r=[0, 0, 1.57]), dict(k="casq", p=[CX - .16, CTOP + .009, CZ + .15], r=[0, .7, 1.57]),
+          dict(k="casq", p=[CX + .19, CTOP + .009, CZ + .13], r=[0, 2.1, 1.57]), dict(k="bala", p=[CX + .23, CTOP + .016, CZ + .09], r=[0, .4, 1.57])]
+LUZP = dict(flash=1.6, flashP=[CX + .35, 1.5, CZ + .7])          # luz cálida de relleno (el ensanche queda en sombra)
+S("08a_peine", dict(p=[CX + .3, 1.2, CZ - 2.0], l=[CX + .1, .95, CZ + .5], fov=56, obj3=[CAJA, peine(-5)] + ATREZO, **LUZP),
+  [dict(who="ar", foot=[CX + .2, CZ + .95], face="k_chulo", pose=SENALA_ABAJO, lean=8, look=[-8, 10])])
+S("08b_peine_dedo_1", dict(p=[CX - .03, CTOP + .22, CZ + .45], l=[CX - .02, CTOP + .06, CZ], fov=34, obj3=[CAJA, peine(1.2), dedo(1.2)] + ATREZO, **LUZP),
+  fx=[dict(t="vibra", p=tooth_tip(0), r=26)])
+S("08c_peine_dedo_2", dict(p=[CX + .05, CTOP + .22, CZ + .45], l=[CX + .03, CTOP + .06, CZ], fov=34, obj3=[CAJA, peine(12.2), dedo(12.2)] + ATREZO, **LUZP),
+  fx=[dict(t="vibra", p=tooth_tip(i), r=26 - (11 - i) * 1.5) for i in range(5, 12)])
+S("08d_peine_ras", dict(p=[CX - .3, CTOP + .1, CZ + .22], l=[CX + .05, CTOP + .08, CZ - .02], fov=38, obj3=[CAJA, peine(21.2), dedo(21.2)] + ATREZO, **LUZP),
+  fx=[dict(t="vibra", p=tooth_tip(i), r=24 - (20 - i) * 1.2) for i in range(12, 21)])
 # ---------- ENJAMBRE de atacantes (muchos más corriendo) ----------
 def enjambre(n, z0, z1, x0=-24, x1=28, seed=1, caidos=None, pref="s", fase=0):
     rnd = random.Random(seed); out = []
@@ -138,19 +160,34 @@ def enjambre(n, z0, z1, x0=-24, x1=28, seed=1, caidos=None, pref="s", fase=0):
         legs = [CORRE, dict(CORRE, L=[90, -40], R=[-100, 0], knee="R")][(k + fase) % 2]
         res.append(dict(who=who, id=f"{pref}{k}", foot=[round(x, 2), round(z, 2)], face=cara, pose=SALTA if k % 3 else UP, legIK=legs, lean=10 + k % 5, flip=bool(k % 2 and False), look=[-8, 0]))
     return res
+# v3 (usuario 17-12: «que no todos caigan de la misma manera tan robótica»): cada enemigo cae a su manera (hacia atrás, de bruces,
+# de rodillas, de culo, girando por el aire, lanzado hacia atrás) y el orden sigue la onda de izquierda a derecha pero con desorden.
+RODILLA = {"hip": [0, 330], "L": [-150, 0], "R": [130, 0], "kneeOut": .85}
+CAIDAS = [
+    dict(face="k_sorpresa", pose=VUELA, legIK=CAE, rot=-82, lean=-10),                                  # de espaldas
+    dict(face="k_rabia", pose=SALTA, legIK=CAE, rot=80, lean=12),                                       # de bruces
+    dict(face="k_sorpresa", pose=UP, legIK=RODILLA, rot=-8, lean=-6),                                   # de rodillas, brazos arriba
+    dict(face="k_sorpresa", pose=EQUILIBRIO, legIK=SENTADO, rot=-12, lean=-8),                          # de culo
+    dict(face="k_sorpresa", pose=VUELA, legIK=TROPIEZO, rot=-135, lean=-10, air=.55),                   # girando por el aire
+    dict(face="k_esfuerzo", pose=CUBRE, legIK=RODILLA, rot=18, lean=16),                                # encogido tapándose la cabeza
+    dict(face="k_sorpresa", pose=SALTA, legIK=TROPIEZO, rot=-55, lean=-20, air=.3),                     # lanzado hacia atrás
+]
+def orden(grupo, seed=21):
+    rnd = random.Random(seed); return sorted(grupo, key=lambda c: c["foot"][0] + rnd.uniform(-4, 4))
 def cae(grupo, hasta, cada=1):
-    """los primeros `hasta` (ordenados de izquierda a derecha) están ya en el suelo (dominó)"""
-    g = sorted(grupo, key=lambda c: c["foot"][0]); res = []
+    """los primeros `hasta` de la onda (izquierda → derecha, con desorden) ya han caído, cada uno a su manera; los 3 siguientes están cayendo"""
+    g = orden(grupo); res = []
     for i, c in enumerate(g):
-        c = dict(c)
+        c = dict(c); rnd = random.Random(sum(map(ord, c["id"])) * 31 + len(c["id"])); tipo = CAIDAS[(i * 3 + rnd.randrange(7)) % 7]
         if i < hasta:
-            c.update(face="k_sorpresa", pose=VUELA, legIK=CAE, rot=-84 + (i % 3) * 7, lean=-10)
+            c.update(tipo); c["rot"] = tipo["rot"] + rnd.uniform(-9, 9); c["air"] = tipo.get("air", 0) * rnd.uniform(.6, 1.2)
+            if abs(c["rot"]) > 100 and hasta - i > 6: c.update(CAIDAS[0])                                 # los del aire ya han aterrizado
         elif i < hasta + 3:
-            c.update(face="k_sorpresa", pose=VUELA, legIK=TROPIEZO, rot=-30 - (hasta + 3 - i) * 14, lean=-14)
+            u = (hasta + 3 - i) / 4; c.update(tipo); c["rot"] = tipo["rot"] * u; c["air"] = .15 + tipo.get("air", 0) * u; c["face"] = "k_sorpresa"
         res.append(c)
     return res
 def kepis(grupo, hasta):
-    g = sorted(grupo, key=lambda c: c["foot"][0]); hs = []
+    g = orden(grupo); hs = []
     for i, c in enumerate(g[:hasta]):
         if i % 2 == 0:
             hs.append(dict(hatOf=c["who"], id=f"h{i}", foot=[c["foot"][0] + .4, 2.2 + (i % 4) * .7, c["foot"][1]], rot=40 + i * 25, noCast=True))
@@ -168,25 +205,48 @@ S("10a_espera", ep([(AX + 2.4, 0, 0.35, H['ar'])], yaw=-30, fov=24, pies=1780, m
 S("10b_blanco_ojos", dict(p=[AX + 2.6, 3.2, -1.6], l=[AX + 1.5, 2.2, -18], fov=26), enjambre(14, -9.5, -17, x0=-2, x1=8, seed=9, pref="b"))
 # ================= MOMENTO ESPECIAL (en fotos, de principio a fin) =================
 # 1 AVISO: agarra la manivela; los cañones vibran; polvo en el parapeto; el sonido se corta
-S("11a_aviso_manivela", dict(p=[AX + 5.6, AY + 1.7, AZ + 3.4], l=[AX + 1.5, AY - .2, AZ + .4], fov=34), [ar(cara="k_chulo", pose=CRANK)],
+ARC = [AX + 1.75, STEP, 0.3]                                                   # v3: el arpista subido a una caja de munición en el escalón → llega a la manivela
+CAJA_AR = dict(k="caja3", p=ARC, r=[0, .2, 0])
+def arc(cara="k_esfuerzo", pose=None, **k): return ar(cara=cara, pose=pose or CRANK2, foot=[ARC[0], ARC[1] + .455, ARC[2]], look=[-10, -8], **k)
+S("11a_aviso_manivela", dict(p=[AX + 4.6, AY + 1.0, AZ + 3.4], l=[AX + 1.6, AY - .2, AZ + .5], fov=40, obj3=[CAJA_AR]), [arc()],
   fx=[dict(t="temblor", p=[AX + .2, AY, AZ + .2], r=70), dict(t="polvo", p=[AX - .8, AY - .1, AZ + .2], r=30, col="220,205,170"), dict(t="polvo", p=[AX + .8, AY - .1, AZ + .2], r=30, col="220,205,170")])
-S("11b_aviso_ras", dict(p=[AX + .2, AY + .12, AZ + 1.0], l=[AX + .2, AY, AZ - 3.0], fov=50), [],
+S("11b_aviso_ras", dict(p=[AX + .2, AY + .16, AZ + .55], l=[AX + .2, AY + .05, AZ - 3.0], fov=50, hide=["arpa_cuerdas"]), [],
   fx=[dict(t="temblor", p=[AX, AY, AZ - .3], r=80), dict(t="polvo", p=[AX - .3, AY - .1, AZ - .6], r=34, col="220,205,170")])
-# 2 GOLPE: la onda de fogonazos recorre la tabla de izquierda a derecha (tres instantes del barrido) y los anillos de humo
-CAMG = dict(p=[AX - .6, AY + 1.5, AZ + 3.0], l=[AX + .2, AY + .1, AZ - 2.0], fov=52)
+# 2 GOLPE (v3, usuario: «la animación de disparo tiene que ser mucho mejor, no tan básica»): cada cañón, según cuánto hace que disparó:
+#   0 → fogonazo 3D (núcleo blanco, cono, pétalos), destello, onda de choque y chispas; 1–3 → la llama se apaga y nace un ANILLO de humo 3D
+#   que avanza y crece; 4+ → humo que sube; casquillos saltando de la recámara; trazadoras; polvo del parapeto; la tabla retrocede.
 def fogon(hasta, desde=0):
-    f = []
-    for i, m in enumerate(MUZ):
-        if desde <= i <= hasta:
-            f.append(dict(t="disparo", p=m, p2=[m[0], m[1], m[2] - 3], r=70 + (i % 3) * 8 + (22 if i == hasta else 0)))
-    for i, m in enumerate(MUZ[::4]):
-        if i * 4 <= hasta: f.append(dict(t="humoD", p=[m[0], m[1], m[2] - .4], ang=-1.5, r=36, n=5, sp=.6, rise=.3))
-    return f
-S("11c_golpe_1", CAMG, [], fx=fogon(7))
-S("11d_golpe_2", CAMG, [], fx=fogon(15))
-S("11e_golpe_3", CAMG, [], fx=fogon(24))
-S("11f_golpe_anillos", dict(p=[AX + 3.5, AY + .2, AZ + .5], l=[AX - .5, AY, AZ - 2.2], fov=50), [ar(cara="k_chulo", pose=CRANK)],
-  fx=fogon(24) + [dict(t="onda", p=[AX, AY, AZ - 1.2], r=170), dict(t="onda", p=[AX, AY, AZ - 2.4], r=260)])
+    o3 = []; fx = []; rnd = random.Random(hasta)
+    for i in range(desde, min(hasta, 24) + 1):
+        a = hasta - i; an = -.5 + 1.0 * i / 24; d = [math.sin(an), 0, -math.cos(an)]; m = MUZ[i]
+        at = lambda k: [m[0] + d[0] * k, m[1] + d[1] * k + (.03 * k * k if k > .5 else 0), m[2] + d[2] * k]
+        br = [AX + (i - 12) * .09 - d[0] * .21, AY, AZ + .4 - d[2] * .21]
+        if a <= 3:
+            o3.append(dict(k="fogon3", p=at(.02), d=d, spin=i * 1.3, s=[1.3, .7, .38, .18][a]))
+        if a == 0:
+            fx += [dict(t="brillo", p=at(.15), r=58), dict(t="aro3", p=at(.32), n=d, r=.16, w=6), dict(t="aro3", p=at(.55), n=d, r=.26, w=4)]
+            o3 += [dict(k="chispa3", p=at(.25 + .12 * j), s=.07 + .03 * (j % 2), o=.9) for j in range(4)]
+            fx.append(dict(t="rastro", pts=[at(.3), at(2.0), at(5.0)], w=6, a=.9))
+        if 1 <= a <= 6:
+            o3.append(dict(k="anillo3", p=at(.25 + .2 * a), d=d, s=.5 + .22 * a, o=max(.2, .85 - .11 * a)))
+        if a >= 2:
+            for j in range(2):
+                o3.append(dict(k="humo3", p=[at(.3)[0] + rnd.uniform(-.1, .1), AY + .1 + .06 * a + .1 * j, at(.3)[2] + rnd.uniform(-.1, .1)], s=.25 + .05 * min(a, 10), o=max(.2, .75 - .04 * a)))
+        if 1 <= a <= 7:
+            t = a * .09; o3.append(dict(k="casq", p=[br[0] + .05 * a, br[1] + .1 + 1.6 * t - 4.9 * t * t, br[2] + .25 * a], r=[a * 1.1, i, a * .7]))
+        if a <= 2:
+            o3.append(dict(k="polvo3", p=[m[0] - d[0] * 1.2, AY - .25, m[2] - d[2] * 1.2 - .1], s=.3 + .1 * a, o=.6))
+    nm = MUZ[min(hasta, 24)]
+    return o3, fx, nm
+def golpe(name, cam, hasta, chars=(), extra=()):
+    o3, fx, nm = fogon(hasta); cam = dict(cam, obj3=o3, flash=4.0, flashP=nm, offs={"arpa": [0, 0, .035]}); S(name, cam, chars, fx=fx + list(extra))
+CAMG = dict(p=[AX - .6, AY + 1.5, AZ + 3.0], l=[AX + .2, AY + .1, AZ - 2.0], fov=52)
+CAML = dict(p=[AX + 2.4, AY + 1.25, AZ - 3.3], l=[AX - .7, AY + .05, AZ - .8], fov=50)      # de lado, por delante del parapeto: la onda viene hacia la cámara
+golpe("11c_golpe_1", CAML, 6)
+golpe("11d_golpe_2", CAML, 14)
+golpe("11e_golpe_3", dict(p=[AX + 1.5, AY + .6, AZ - 3.9], l=[AX + .9, AY + .3, AZ - .8], fov=64), 20)          # lo que ve el enemigo: 25 bocas escupiendo fuego
+o3f, fxf, _ = fogon(27)
+S("11f_golpe_anillos", dict(p=[AX + 4.4, AY + 1.3, AZ + 3.6], l=[AX + .3, AY + .2, AZ - 2.2], fov=52, obj3=o3f + [CAJA_AR]), [arc(cara="k_chulo")], fx=fxf)
 # retroceso: el sargento sale despedido hacia atrás
 S("11g_retroceso_sargento", ep([(AX + 2.4, 0, 0.35, H['ar']), (AX - 1.6, .2, 0.9, H['sg'])], yaw=-30, m=1.9, elev=8),
   [ar(cara="k_chulo", pose=CRANK), dict(who="sg", foot=[AX - 1.6, 0.9], face="k_sorpresa", pose=VUELA, legIK=TROPIEZO, lean=-26, head=[0, -22, -12], rot=-14, look=[0, -12])],

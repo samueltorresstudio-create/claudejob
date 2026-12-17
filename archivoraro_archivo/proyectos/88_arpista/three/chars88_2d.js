@@ -170,5 +170,5 @@ Object.assign(CAST82, {
   // LOS ATACANTES ENEMIGOS: gorros redondos y cascos con pincho, guerrera gris
   e1: { tipo: 'normal', equip: ['hombreras:#565c52:#c8302a', 'correaje'], ropa: 'feld86', pal: 'FELD', H: 1.80, medidas: { pierna: 650 }, sleeve: '#7e8478', hat: id => `<g transform="translate(0,-40)">${feldmutze86(id)}</g>` },
   e2: { tipo: 'fuerte', equip: ['hombreras:#565c52:#c8302a', 'correaje', 'cantimplora'], ropa: 'feld86', pal: 'FELD', H: 1.84, medidas: { wt: 320, wm: 300, wb: 260, pierna: 640 }, sleeve: '#7e8478', hat: id => `<g transform="translate(0,-50)">${pickel88(id)}</g>` },
-  e3: { tipo: 'flaco', equip: ['hombreras:#565c52:#c8302a', 'correaje'], ropa: 'feld86', pal: 'FELD', H: 1.86, medidas: { pierna: 700 }, sleeve: '#7e8478', hat: id => `<g transform="translate(0,-40)">${feldmutze86(id)}</g>`, faceTop: (id, f) => bigoteKaiser(f) },
+  e3: { tipo: 'flaco', equip: ['hombreras:#565c52:#c8302a', 'correaje'], ropa: 'feld86', pal: 'FELD', H: 1.86, medidas: { pierna: 700 }, sleeve: '#7e8478', hat: id => `<g transform="translate(0,-40)">${feldmutze86(id)}</g>`, faceTop: (id, f) => barbaPoblada(f) },   // v3 (usuario 17-12): barba en vez de bigote (el capitán se queda el bigote)
 });

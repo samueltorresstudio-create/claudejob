@@ -153,6 +153,8 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
    X.fillStyle='#8a4e26';X.beginPath();X.moveTo(-190,-6);X.lineTo(40,-14);X.lineTo(40,10);X.lineTo(-120,14);X.lineTo(-200,40);X.lineTo(-215,10);X.closePath();X.fill();X.stroke();
    X.fillStyle='#2e2c2c';X.fillRect(40,-10,190,12);X.strokeRect(40,-10,190,12);X.fillRect(-60,-36,110,18);X.strokeRect(-60,-36,110,18);}
   else if(f.t==='arco'){const [x,y]=P(f);const r=f.r||120;for(let i=0;i<3;i++){X.strokeStyle=`rgba(255,255,255,${.9-i*.25})`;X.lineWidth=10-i*2.5;X.lineCap='round';X.beginPath();X.arc(x,y,r+i*22,f.a0??-2.4,f.a1??-1.2,!!f.ccw);X.stroke();}}
+  else if(f.t==='vibra'){const [x,y]=P(f);const r=f.r||24;X.lineCap='round';   // v3 (88): la púa que vibra (arquitos a los dos lados de la punta)
+   for(const sd of [-1,1])for(let i=0;i<2;i++){X.strokeStyle=`rgba(255,255,255,${.95-i*.35})`;X.lineWidth=Math.max(3,r*.2-i*1.5);X.beginPath();X.arc(x+sd*r*(.55+i*.45),y+r*.4,r*(.5+i*.25),sd>0?-1.1:Math.PI-.35,sd>0?.35:Math.PI+1.1);X.stroke();}}
   else if(f.t==='temblor'){const [x,y]=P(f);const r=f.r||60;X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=7;X.lineCap='round';for(const sd of [-1,1])for(let i=0;i<3;i++){X.beginPath();X.moveTo(x+sd*(r+i*16),y-20+i*6);X.lineTo(x+sd*(r+18+i*16),y-34+i*6);X.stroke();}}
   else if(f.t==='gota'){const [x,y]=P(f);const r=f.r||22;X.fillStyle='#a8dcf4';X.strokeStyle='#2a1a14';X.lineWidth=5;X.beginPath();X.moveTo(x,y-r*1.6);X.quadraticCurveTo(x+r,y-r*.2,x+r*.9,y+r*.3);X.arc(x,y+r*.3,r*.9,0,Math.PI);X.quadraticCurveTo(x-r,y-r*.2,x,y-r*1.6);X.fill();X.stroke();X.fillStyle='#fff';X.beginPath();X.arc(x-r*.3,y+r*.1,r*.22,0,7);X.fill();}
   X.restore();}};

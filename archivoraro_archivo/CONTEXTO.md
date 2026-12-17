@@ -1003,3 +1003,15 @@ Datos de esta versión:
 5. La animación de DISPARO mucho mejor, no tan básica.
 6. Revisar todo, más detalles, pulir lo que esté «normalito».
 - Audio subido de nuevo (72,36 s): `/root/.claude/uploads/.../7623c916-ElevenLabs_2026-12-17T15_52_26_Stickman_1__eleven_v4.mp3` (se pierde al cerrar la sesión).
+
+### Vídeo 88 · bocetos v3 (17-12-2026) — correcciones aplicadas
+- `boc/hoja88_v3.jpg` (40 planos en `boc/bocetos88_v3/`). Hecho:
+  1. e3 lleva BARBA (`barbaPoblada`); el capitán conserva bigote káiser + monóculo.
+  2. Cañones «buggeados»: eran tapas de cilindros en el mismo plano (cañón/culata y boca). En `trinchera88.py` ya no coincide ninguna; además ánima negra, segunda abrazadera y botón de culata. Se regeneró el .glb.
+  3. Peine: fuera las cajas azules. Peine de carey de 30 cm en three.js (`obj3 'peine3'`, 25 púas, mitad gruesa y mitad fina, que se doblan y vibran según `dk`), sobre una caja de MUNICIÓN (`caja3`) en el ensanche del refugio (x=-2,6, z=1,25), con casquillos y una bala encima. Dedo del arpista en 3D (`dedo3`: falanges, uña con borde blanco, pliegues, mano cerrada y manga oliva). Planos 08a–08d (púa 1, 12 y 21) + fx 2D `vibra`.
+  4. Caídas variadas (`CAIDAS` en `planos88.py`): de espaldas, de bruces, de rodillas, de culo, girando por el aire, encogido, lanzado hacia atrás; orden de la onda con desorden.
+  5. Disparo nuevo en 3D (`fogon()`): fogonazo `fogon3` (núcleo, chorro, lenguas), anillos de humo `anillo3` que avanzan y crecen, humo, casquillos saltando, trazadora, destello y onda 2D, polvo, retroceso de la tabla y luz de destello (`flash`/`flashP`). 11c–11d de lado, 11e = POV del enemigo.
+  6. 11a: el arpista subido a una caja de munición en el escalón (`ARC`, pose `CRANK2`): ya llega a la manivela. 11f plano abierto por detrás.
+- Fallo resuelto por el camino: en objetos obj3 la tinta debe ir como HIJA de cada pieza (si no, mancha negra en el origen).
+- Audio: `audio/voz88_recortada.mp3` (64,8 s, pausas >0,3 s → 0,15 s; con 0,22 s saldría ≈67 s). Script `audio/recortar88.py`.
+- Siguiente: «sí» del usuario a la v3 → clip de prueba 8–10 s con subtítulos → clip del efecto animado → vídeo completo + COMPROBADOR.

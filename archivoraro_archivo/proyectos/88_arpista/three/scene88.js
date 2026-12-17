@@ -191,6 +191,75 @@ const O3MK={
  humo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xe8e0d0}));return sp;},
  polvo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xd8c39a}));return sp;},
  chispa3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc860}));return sp;}};
+// ---- v3 (88, correcciones del usuario 17-12): PEINE REALISTA con dientes que se doblan, DEDO bien hecho, CAJA de munición,
+// FOGONAZO 3D y ANILLO de humo 3D (el disparo de la v2 era un dibujo «muy básico»). userData.upd(e) recibe los datos de cada plano.
+const inkMid=inkM.clone();inkMid.uniforms={k:{value:.0011},col:inkM.uniforms.col};
+const ADD=(g,geo,mat,ink=inkMid)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;g.add(m);if(ink)m.add(new THREE.Mesh(geo,ink));return m;};   // la tinta va DENTRO de la pieza (si no, se quedaba en el origen: mancha negra)
+const carey=tex(512,256,(g,w,h)=>{g.fillStyle='#7a3e16';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){const x=Math.random()*w,y=Math.random()*h,r=6+Math.random()*34;
+ const c=['#3a1a08','#2a1206','#a85a20','#c87a2e','#5a2a0c'][i%5];g.fillStyle=c;g.globalAlpha=.35+Math.random()*.4;g.beginPath();g.ellipse(x,y,r*1.8,r*.7,Math.random()*.6-.3,0,7);g.fill();}g.globalAlpha=1;});
+const T88=(c,e)=>new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},e||{}));
+Object.assign(O3MK,{
+ // peine de carey de 30 cm, de pie sobre el lomo, púas hacia arriba (+y), a lo largo de x; 25 púas como los 25 cañones (mitad gruesa, mitad fina como un peine de verdad)
+ peine3:()=>{const g=new THREE.Group();const M=T88(0xffffff,{map:carey});const L=.30,Hs=.034,T=.009,NT=25;
+  const sh=new THREE.Shape();const r=.012;sh.moveTo(-L/2+r,0);sh.lineTo(L/2-r,0);sh.quadraticCurveTo(L/2,0,L/2,r);sh.lineTo(L/2,Hs-.004);sh.quadraticCurveTo(L/2,Hs,L/2-.006,Hs);
+  sh.lineTo(-L/2+.006,Hs);sh.quadraticCurveTo(-L/2,Hs,-L/2,Hs-.004);sh.lineTo(-L/2,r);sh.quadraticCurveTo(-L/2,0,-L/2+r,0);
+  const sg=new THREE.ExtrudeGeometry(sh,{depth:T,bevelEnabled:true,bevelThickness:.0025,bevelSize:.0022,bevelSegments:3,curveSegments:8});sg.translate(0,0,-T/2);ADD(g,sg,M);
+  const lab=new THREE.Mesh(new THREE.BoxGeometry(L*.86,.0025,T*1.02),T88(0x2a1206));lab.position.y=Hs*.35;g.add(lab);   // filete oscuro grabado en el lomo
+  const teeth=[];const W0=L-.024;
+  for(let i=0;i<NT;i++){const fine=i>=13;const tl=fine?.062:.07,wb=fine?.0062:.0078,wt=fine?.0034:.0046;
+   const pr=[];for(let k=0;k<=12;k++){const u=k/12;const w=(wb+(wt-wb)*u)/2;pr.push(new THREE.Vector2(w,u*tl));}
+   for(let k=1;k<=5;k++){const a=k/5*Math.PI/2;pr.push(new THREE.Vector2(wt/2*Math.cos(a),tl+wt/2*Math.sin(a)));}   // punta redondeada
+   const tg=new THREE.LatheGeometry(pr,10);tg.scale(1,1,T/wb*.9);
+   const pv=new THREE.Group();pv.position.set(-W0/2+W0*i/(NT-1),Hs-.002,0);ADD(pv,tg,M);g.add(pv);teeth.push(pv);}
+  g.userData.upd=e=>{const k=e.dk??-5,amp=e.amp??1;teeth.forEach((t,i)=>{let a=0;const d=k-i;
+    if(d<-.5)a=0;else if(d<.5)a=-(.2*amp)*(1-Math.abs(d)*.5);                       // la púa que empuja el dedo, doblada hacia donde va
+    else a=.085*amp*Math.exp(-d*.3)*Math.cos(d*2.4);                                  // las que ya soltó: vibran y se van calmando
+    t.rotation.z=a;});};return g;},
+ // dedo índice del arpista (de la punta, en el origen, hacia la mano, +y): tres falanges con nudillos, uña con borde blanco, pliegues,
+ // el resto de la mano cerrada y el puño de la manga oliva. Mano de verdad para el primer plano del «Verás».
+ dedo3:()=>{const g=new THREE.Group();const skin=T88(0xf2c6a0),skin2=T88(0xe7ac86),nail=T88(0xf7dcd2),nailT=T88(0xfff6ee),line=new THREE.MeshBasicMaterial({color:0x8a4a30});
+  const seg=(r,l,y0,parent)=>{const gg=new THREE.CapsuleGeometry(r,l,6,16);const m=ADD(parent,gg,skin);m.position.y=y0+l/2+r*.2;return m;};
+  const f1=new THREE.Group();g.add(f1);const f2=new THREE.Group();f2.position.y=.03;f1.add(f2);const f3=new THREE.Group();f3.position.y=.032;f2.add(f3);
+  seg(.0088,.022,-.004,f1);seg(.0094,.024,-.006,f2);seg(.0100,.036,-.006,f3);
+  f2.rotation.x=.16;f3.rotation.x=.12;   // dedo un poco curvado, relajado
+  const ng=new THREE.SphereGeometry(.0078,16,10,0,Math.PI*2,0,Math.PI/2);ng.scale(1,1.55,.42);ng.rotateX(-Math.PI/2);const nm=new THREE.Mesh(ng,nail);nm.position.set(0,.012,-.0072);nm.rotation.x=Math.PI/2;f1.add(nm);{const ni=new THREE.Mesh(ng,inkThin);ni.position.copy(nm.position);ni.rotation.copy(nm.rotation);f1.add(ni);}
+  const tip=new THREE.Mesh(new THREE.TorusGeometry(.0068,.0012,6,16,Math.PI),nailT);tip.position.set(0,.0005,-.0079);tip.rotation.set(Math.PI/2,0,Math.PI);f1.add(tip);
+  for(const [pp,y] of [[f2,.0],[f3,.0],[f3,.004]]){const cr=new THREE.Mesh(new THREE.TorusGeometry(.0088,.00055,4,14,Math.PI*.8),line);cr.position.set(0,y,-.0004);cr.rotation.set(Math.PI/2,0,Math.PI*.1);pp.add(cr);}   // pliegues de los nudillos
+  const hand=new THREE.Group();hand.position.y=.05;f3.add(hand);
+  const pg=new THREE.SphereGeometry(1,20,14);pg.scale(.034,.05,.022);const palm=ADD(hand,pg,skin);palm.position.set(.018,.035,.004);
+  for(let k=0;k<3;k++){const cg=new THREE.CapsuleGeometry(.0092,.02,5,12);const c=ADD(hand,cg,skin2);c.position.set(.02+k*.016,.0,.012);c.rotation.x=1.25;}   // los otros dedos, cerrados
+  const th=ADD(hand,new THREE.CapsuleGeometry(.0098,.028,5,12),skin);th.position.set(-.014,.025,.012);th.rotation.set(.5,0,.55);   // pulgar
+  const cuff=ADD(hand,new THREE.CylinderGeometry(.04,.044,.05,18),T88(0xa89a62));cuff.position.set(.018,.095,.004);   // puño de la guerrera oliva
+  const btn=ADD(hand,new THREE.SphereGeometry(.006,10,8),T88(0xc89a3a));btn.position.set(.05,.1,.004);
+  return g;},
+ // caja de munición de madera con letrero estarcido, asas de cuerda y bisagras
+ caja3:()=>{const g=new THREE.Group();const W=.62,H=.42,D=.38;const wood=tex(256,256,(q,w,h)=>{q.fillStyle='#a8743e';q.fillRect(0,0,w,h);for(let i=0;i<4;i++){q.fillStyle='#7a5028';q.fillRect(0,i*64,w,3);}
+   for(let i=0;i<60;i++){q.strokeStyle=['#8e5e2e','#bc8a50'][i%2];q.globalAlpha=.4;q.beginPath();const y=Math.random()*h;q.moveTo(0,y);q.bezierCurveTo(w*.3,y+6,w*.6,y-6,w,y+3);q.stroke();}q.globalAlpha=1;});
+  const front=tex(512,340,(q,w,h)=>{q.drawImage(wood.image,0,0,w,h);q.fillStyle='#2a1a10';q.textAlign='center';q.font='900 72px Arial Black, Impact, sans-serif';q.fillText('MUNICIÓN',w/2,h*.48);
+   q.font='900 46px Arial Black, sans-serif';q.fillText('× 1000 · FRÁGIL',w/2,h*.75);q.strokeStyle='#2a1a10';q.lineWidth=8;q.strokeRect(30,30,w-60,h-60);});
+  const mats=[T88(0xffffff,{map:wood}),T88(0xffffff,{map:wood}),T88(0xffffff,{map:wood}),T88(0xffffff,{map:wood}),T88(0xffffff,{map:front}),T88(0xffffff,{map:wood})];
+  const b=ADD(g,new THREE.BoxGeometry(W,H,D),mats,inkM);b.position.y=H/2;
+  const lid=ADD(g,new THREE.BoxGeometry(W+.03,.035,D+.03),T88(0x9a6634),inkM);lid.position.y=H+.017;
+  for(const sx of [-1,1]){const st=ADD(g,new THREE.BoxGeometry(.04,H+.01,D+.012),T88(0x6a4420),inkM);st.position.set(sx*(W/2-.06),H/2,0);
+   const rope=ADD(g,new THREE.TorusGeometry(.045,.008,6,14,Math.PI),T88(0xcdb48a),inkThin);rope.position.set(sx*(W/2+.012),H*.62,0);rope.rotation.set(0,Math.PI/2,0);}
+  for(const sx of [-.18,.18]){const hg=ADD(g,new THREE.BoxGeometry(.06,.012,.05),T88(0x4a4a48),inkThin);hg.position.set(sx,H+.036,-D/2+.03);}
+  g.userData.top=H+.035;return g;},
+ // fogonazo de boca: núcleo blanco, llamarada en cono, cuatro pétalos de fuego en cruz y lenguas laterales; +y = dirección del disparo
+ fogon3:()=>{const g=new THREE.Group();const A=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+  const pet=tex(256,256,(q,w,h)=>{const gr=q.createRadialGradient(w/2,h*.85,4,w/2,h*.6,h*.6);gr.addColorStop(0,'rgba(255,255,240,1)');gr.addColorStop(.35,'rgba(255,214,90,1)');gr.addColorStop(.75,'rgba(255,120,30,.7)');gr.addColorStop(1,'rgba(255,80,10,0)');
+   q.fillStyle=gr;q.beginPath();q.moveTo(w/2,h);q.bezierCurveTo(w*.05,h*.7,w*.32,h*.25,w/2,0);q.bezierCurveTo(w*.68,h*.25,w*.95,h*.7,w/2,h);q.fill();});
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.045,14,10),A(0xfffbe8,1));core.scale.set(1,1.6,1);core.position.y=.05;g.add(core);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.085,.62,16,1,true),A(0xff9a30,.8));cone.position.y=.33;cone.rotation.x=Math.PI;g.add(cone);       // chorro de fuego largo
+  const cone2=new THREE.Mesh(new THREE.ConeGeometry(.045,.42,12,1,true),A(0xfff2c0,1));cone2.position.y=.22;cone2.rotation.x=Math.PI;g.add(cone2);   // corazón blanco
+  const pm=new THREE.MeshBasicMaterial({map:pet,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+  for(let k=0;k<4;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.12,.24),pm);const a=k/4*Math.PI*2+Math.PI/4;
+   const piv=new THREE.Group();piv.rotation.y=a;p.rotation.x=-1.25;p.translateY(.12);piv.add(p);g.add(piv);}                                       // lenguas laterales en cruz
+  for(let k=0;k<2;k++){const p=new THREE.Mesh(new THREE.PlaneGeometry(.22,.8),pm);p.rotation.y=k*Math.PI/2;p.position.y=.4;g.add(p);}
+  return g;},
+ // anillo de humo que sale de la boca (vórtice): +y = eje del anillo
+ anillo3:()=>{const g=new THREE.Group();const geo=new THREE.TorusGeometry(.12,.026,10,32);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,T88(0xeee8dc,{transparent:true,opacity:.8,depthWrite:false}));g.add(m);g.userData.mat=m.material;
+  g.userData.upd=e=>{m.material.opacity=e.o??.92;};return g;}
+});
 const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
  for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]);const i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k]();o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
@@ -198,13 +267,14 @@ function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);
   if(o.isSprite){o.scale.set(sc,sc,1);o.material.opacity=e.o??.7;o.material.rotation=e.spin||0;continue;}
   o.scale.setScalar(sc);
   if(e.d){_d3.set(...e.d).normalize();_q3.setFromUnitVectors(_Y,_d3);_q4.setFromAxisAngle(_Y,e.spin||0);o.quaternion.copy(_q3).multiply(_q4);}
-  else if(e.r)o.rotation.set(...e.r);}}
+  else if(e.r)o.rotation.set(...e.r);
+  if(o.userData.upd)o.userData.upd(e);}}
 // nombre → objeto de nivel más alto con ese nombre (los del GLB están dentro de su grupo: antes «offs» solo miraba scene.children)
 function topNamed(k){const out=[];scene.traverse(o=>{if(o.name&&o.name.startsWith(k)&&!(o.parent&&o.parent.name&&o.parent.name.startsWith(k)))out.push(o);});return out;}
 // SHOT: {p, l, fov, mood, t}
 window.SHOT=s=>{mood(s.mood||'otono');scene.traverse(o=>{if(o.name&&/^(ojo_)/.test(o.name))o.visible=!!(s.show&&s.show.some(h=>o.name.startsWith(h)));});{const zf=Math.min(1.25,Math.tan((s.fov||40)*Math.PI/360)/Math.tan(16*Math.PI/180));inkM.uniforms.k.value=s.ink??.0024*zf;inkThin.uniforms.k.value=.0005*zf;}   // el contorno se escala con el zoom: con teleobjetivo salía gordísimo (plantas de la plancha)
 const HID=[];if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov>=20?.05:.05*Math.pow(20/cam.fov,2);/* teleobjetivo: más precisión de profundidad (motas en la plancha) */cam.updateProjectionMatrix();const t=s.t||0;const MOV=[];if(s.offs)for(const k in s.offs)if(k!=='ojo_canon')topNamed(k).forEach(o=>{o.position.x+=s.offs[k][0];o.position.y+=s.offs[k][1];o.position.z+=s.offs[k][2];MOV.push([o,s.offs[k]]);});obj3(s.obj3);
- flashL.intensity=s.flash||0;
+ flashL.intensity=s.flash||0;if(s.flashP)flashL.position.set(...s.flashP);
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}

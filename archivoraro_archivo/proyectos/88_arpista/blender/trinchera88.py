@@ -213,10 +213,14 @@ for i in range(NB):
     d = Vector((math.sin(a), 0, -math.cos(a)))
     p0 = Vector((AX + (i - 12) * SP, AY, AZ + .4))
     p1 = p0 + d * BL
-    ca.cyl(tuple(p0 - d * .2), tuple(p1), .03, M['steel'], seg=10)
-    ca.cyl(tuple(p1 - d * .07), tuple(p1), .04, M['steel2'], seg=10)
-    ca.cyl(tuple(p0 + d * .3), tuple(p0 + d * .37), .038, M['brass'], seg=10)
-    ca.cyl(tuple(p0 - d * .2), tuple(p0 - d * .1), .04, M['brass'], seg=10)
+    # v3: ninguna tapa coincide con otra (antes cañón y culata acababan en el mismo plano → manchas grises «buggeadas»)
+    ca.cyl(tuple(p0 - d * .12), tuple(p1 - d * .02), .03, M['steel'], seg=14)                      # cañón (empieza DENTRO de la culata)
+    ca.cyl(tuple(p1 - d * .075), tuple(p1 + d * .006), .041, M['steel2'], seg=14)                  # brocal de la boca (sobresale 6 mm)
+    ca.cyl(tuple(p1 - d * .03), tuple(p1 + d * .009), .019, M['dark'], seg=12)                     # ánima negra (se ve el agujero)
+    ca.cyl(tuple(p0 + d * .3), tuple(p0 + d * .37), .038, M['brass'], seg=14)                      # abrazadera
+    ca.cyl(tuple(p0 + d * .62), tuple(p0 + d * .66), .035, M['brass'], seg=14)                     # segunda abrazadera
+    ca.cyl(tuple(p0 - d * .21), tuple(p0 - d * .09), .042, M['brass'], seg=14)                     # recámara de latón
+    ca.sph(tuple(p0 - d * .215), .03, M['brass'], seg=12, rings=6)                                 # botón redondo de la culata
     st.cyl(tuple(p0 - d * .15 + Vector((0, .05, 0))), (AX + (i - 12) * SP, AY + .56, AZ + .7), .006, M['wire'], seg=3)
 ca.finish(); st.finish()
 cr_ = OB('arpa_manivela', .012)
@@ -232,8 +236,7 @@ CRANKP = [AX + 1.6, AY - .4, AZ + .78]
 pe = OB('peine', .01)
 pe.box((-231, .5, 0), (2.4, .08, 1.2), M['plank'])
 for sx in (-1.0, 1.0): pe.box((-231 + sx, .22, 0), (.1, .46, .1), M['post'])
-pe.box((-231, 1.0, 0), (1.9, .22, .22), M['comb'])
-for i in range(25): pe.box((-231 - .85 + i * .071, 1.43, 0), (.032, .66, .1), M['comb'])
+# v3: el peine de cajas se quita; el peine realista y el dedo van en three.js (scene88.js, obj3 'peine3' y 'dedo3')
 pe.finish()
 # ---------------- atrezo de la trinchera: refugio con estufa, teléfono, letrero, farolillos, abrigos, ollas ----------------
 rf = OB('refugio', .03)
