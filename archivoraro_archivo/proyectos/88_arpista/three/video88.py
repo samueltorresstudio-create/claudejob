@@ -38,7 +38,7 @@ SEG = [
     ("04b_tuerce_clong", tw(3, "tuerce") - .1, .3),
     ("05_mote", t0(4) - .05, .55),
     ("06a_capitan_cafe", t0(5) - .1, 1.0),         # vuela por encima del campo hasta la colina
-    ("06b_capitan_prismaticos", tw(6, "Cada") - .25, .6),
+    ("06b_capitan_prismaticos", tw(6, "esa") + .3, .6),   # v2: máximo 2 s de prismáticos (comprobador: media pantalla negra)
     ("07_recargan", tw(6, "cuando") - .15, 0),       # CORTE 1 (de los prismáticos a la trinchera)
     ("09d_espera_colina", t0(7) - .1, .9),           # vuela otra vez a la colina: la fila agachada esperando
     ("06a_capitan_error", t0(8) - .1, .5),
@@ -112,7 +112,7 @@ def drift(cam, u, push=.05, rise=0.0, side=0.0):
 
 # ================= CADA PLANO, ANIMADO =================
 G1 = Q.G1; G2 = Q.G2
-G09C = Q.enjambre(30, -34, -14, x0=-12, x1=16, seed=5, pref="f"); G10 = Q.enjambre(14, -9.5, -17, x0=-2, x1=8, seed=9, pref="b")
+G09C = Q.enjambre(30, -34, -14, x0=-12, x1=16, seed=5, pref="f"); G10 = Q.enjambre(14, -12.5, -20, x0=-2, x1=8, seed=9, pref="b")   # v2: más lejos (cabezas cortadas por arriba)
 G09D = [dict(c, legIK=Q.AGACHA, pose=Q.ASALTO if k % 2 else Q.BAYONETA, face="k_chulo" if k % 3 else "k_rabia", lean=14) for k, c in enumerate(Q.enjambre(30, -62, -42, x0=-20, x1=26, seed=7, pref="c"))]
 def fusil_vuela(t, i, tl):
     """los cañones salen volando de la caja y se clavan (entrada extravagante)"""
@@ -166,12 +166,14 @@ def frame(t):
     elif name in ("06a_capitan_cafe", "06a_capitan_error"):
         cam = drift(cam, u, .12 if name == "06a_capitan_cafe" else .28)
         if name == "06a_capitan_error": chars = [dict(c, face="k_contento") for c in chars]
-    elif name == "06b_capitan_prismaticos": cam = [cam[0], [cam[1][0] + .6 * math.sin(tl * .8), cam[1][1], cam[1][2]], cam[2] * (1 - .12 * u)]
+    elif name == "06b_capitan_prismaticos":
+        cam = [cam[0], [cam[1][0] - 1.2 + 2.4 * ss(0, 1, u), cam[1][1] + .3 * math.sin(tl * 2.2), cam[1][2]], cam[2] * (1 - .25 * u)]
+        fx = [dict(f, r=430) if f['t'] == 'prism' else f for f in fx]
     elif name in ("07_recargan", "07_disparan"):
         if name == "07_disparan":
             tf = [tw(11, "fusiles") + .05, tw(11, "disparan") + .1, tw(11, "disparan") + .3]
             for k, tt in enumerate(tf):
-                if 0 <= t - tt < .1: fx += [dict(t="flash", a=.25)]
+                if 0 <= t - tt < .1: fx += [dict(t="brillo", p=[-4.0 + 1.4 * j, 2.3, -0.1], r=60) for j in range(3)]   # v2: sin destello de pantalla entera (contaba como corte)
             chars = [dict(c, pose=Q.BAYONETA, face="k_rabia", legIK=None) for c in chars]
             fx += [dict(t="humoD", p=[-2.6 + k * 1.4, 2.4, -0.6], ang=-1.5, r=36, n=5, sp=.4, rise=.6) for k in range(-1, 2)]
         cam = drift(cam, u, .06)
@@ -184,7 +186,7 @@ def frame(t):
         fx = [dict(t="peineD", k=round(k, 2), z=1 + .12 * u, a=ss(ts, ts + .3, t))]
     elif name == "00c_la_tabla_lado":
         cam = drift(cam, u, .12)
-        if tl < .35: fx = [dict(t="peineD", k=25, z=1.12, a=1 - ss(0, .35, tl))]
+        if tl < .7: fx = [dict(t="peineD", k=25, z=1.12, a=1 - ss(0, .7, tl))]   # v2: fundido más largo (el de .35 s contaba como corte)
     elif name == "09a_ataque_campo":
         chars = corren(G1, t, ts - 1.0); cam = drift(cam, u, .05)
     elif name == "09c_ataque_de_frente":
@@ -193,7 +195,7 @@ def frame(t):
     elif name == "10a_espera":
         cam = drift(cam, u, .14); fx = [dict(t="gota", p=[Q.XA + .12, Q.FA[1] + 1.65 - .25 * ((tl * .9) % 1), Q.FA[2] + .1], r=18)]
     elif name == "10b_blanco_ojos":
-        chars = corren(G10, t, ts, v=.9, zmax=-6.5); cam = drift(cam, u, .12)
+        chars = corren(G10, t, ts, v=.9, zmax=-10.5); cam = drift(cam, u, .06)
     elif name == "11a_aviso_manivela":
         cam = drift(cam, u, .12); fx = [dict(f, r=f.get('r', 40) * (1 + .15 * math.sin(t * 40))) for f in fx]
     elif name == "11b_aviso_ras":
@@ -220,7 +222,8 @@ def frame(t):
         chars = Q.cae(G2, hi) + kepis_vuelan(t, ts, dur)
     elif name == "13a_silencio_campo":
         cam = drift(cam, u, .06, rise=.3); chars = Q.cae(G2, 36) + [kepi_gira(t)]
-    elif name == "13b_toca_otra": cam = drift(cam, u, .1)
+    elif name == "13b_toca_otra":
+        cam = drift(cam, u, .1); chars = [dict(c, skin=['#9a948a', '#8a8278', '#7a7268', '#625a50']) if c['who'] == 'sg' else c for c in chars]   # cara negra de humo
     s['p'], s['l'], s['fov'] = cam; s['chars'] = [life(c, t, k) for k, c in enumerate(chars)]; s['fx'] = fx; s['obj3'] = o3
     return i, s
 
@@ -242,7 +245,7 @@ def shake_cam(cam, t):
     for (tt, amp, fq) in SH:
         if 0 <= t - tt < .5: a += amp * math.exp(-(t - tt) * 7)
     if a:
-        dx = a * math.sin(t * 91); dy = a * math.cos(t * 77); p = [p[0] + dx, p[1] + dy, p[2]]; l = [l[0] + dx * .6, l[1] + dy * .6, l[2]]
+        a *= .7; dx = a * math.sin(t * 38 + 1); dy = a * math.cos(t * 29)   # v2: antes sin(t·91) a 30 fps daba saltos (fotograma «roto» en el comprobador); p = [p[0] + dx, p[1] + dy, p[2]]; l = [l[0] + dx * .6, l[1] + dy * .6, l[2]]
     return [p, l, f]
 SH = [(tw(1, "golpea") + .05, .05, 0), (T_GIRA, .02, 0), (T_RUGE - .2, .015, 0)] + [(T_G0 + k * .12, .045, 0) for k in range(9)] + [(T_G1 + .1, .05, 0), (tw(11, "tiembla") - .2, .035, 0), (tw(11, "tiembla") + .1, .035, 0)]
 def state(t):
@@ -250,7 +253,7 @@ def state(t):
     if i > 0 and isinstance(vj, (int, float)) and vj > 0 and t < ts + vj:
         v = (t - ts) / vj; e = v * v * (3 - 2 * v)
         _, sp = frame(ts - 1e-3); c0 = [sp['p'], sp['l'], sp['fov']]; c1 = [s['p'], s['l'], s['fov']]
-        d = dist(c0[0], c1[0]); lift = (min(d * .22, 9.0) if d > 8 else d * .06) * math.sin(math.pi * e)
+        d = dist(c0[0], c1[0]); lift = (min(d * .22, 9.0) if d > 8 else max(.5, d * .06)) * math.sin(math.pi * e)
         p = mix(c0[0], c1[0], e); p[1] += lift; l = mix(c0[1], c1[1], e); f = c0[2] + (c1[2] - c0[2]) * e
         if v < .5: _, s = frame(ts - 1e-3)      # primera mitad: lo que se veía; segunda: lo nuevo (oculto por el desenfoque)
         s = dict(s); s['p'], s['l'], s['fov'] = p, l, f
