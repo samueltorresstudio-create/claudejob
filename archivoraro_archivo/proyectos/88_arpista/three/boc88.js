@@ -16,7 +16,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const W = 
       r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0], r.hatchW[1] - (c.up ?? 1.0), r.hatchW[2]] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, i) => Object.assign({}, c, { foot: d.feet[i], id: c.id || ('p' + i) }));
     await q.evaluate(async ([img, cam, chars, depth, sun, fx]) => { await DRAW2(cam, chars, img, depth, sun); if (fx) FX(cam, fx); }, [d.img, d.cam, chars, d.depth, d.sun, s.fx || null]);
-    await q.screenshot({ path: `${out}/${s.name}.jpg`, type: 'jpeg', quality: 92 }); console.log(s.name, JSON.stringify(d.feet.map(f => f.map(v => +v.toFixed(2)))));
+    await q.screenshot({ path: `${out}/${s.name}.jpg`, type: 'jpeg', quality: 92 });
+    if (chars.length) { const fc = await q.evaluate(([cam, chars]) => window.FLOATCHK(cam, chars), [d.cam, chars]); const bad = fc.filter(r => !r.fuera && !r.air && r.dz > (process.env.FLT || .45)); if (bad.length) console.log('  FLOTA?', s.name, JSON.stringify(bad)); } console.log(s.name, JSON.stringify(d.feet.map(f => f.map(v => +v.toFixed(2)))));
   }
   await b.close();
 })();

@@ -70,6 +70,11 @@ window.HANDXY=(cam,who,near)=>{const ch=(window.__CH||[]).find(c=>c.who===who||(
  let H=document.getElementById('HID');if(!H){H=document.createElementNS('http://www.w3.org/2000/svg','svg');H.id='HID';H.setAttribute('width',1080);H.setAttribute('height',1920);H.setAttribute('style','position:absolute;left:0;top:0;visibility:hidden');document.body.appendChild(H);}
  H.innerHTML=G.g;const hs=[...H.querySelectorAll('[data-hand]')].map(e=>{const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];});if(!hs.length)return null;
  const n=near?proj(cam,near):hs[0];hs.sort((a,b)=>Math.hypot(a[0]-n[0],a[1]-n[1])-Math.hypot(b[0]-n[0],b[1]-n[1]));return hs[0];};
+// v4 (88): ¿FLOTA alguien? Para cada personaje mira la profundidad del escenario justo DEBAJO de sus pies en pantalla.
+// Si lo que hay debajo está mucho más lejos que los pies → los pies no tocan nada (flota o está al borde de algo). zg-zc en metros.
+window.FLOATCHK=(cam,chars)=>chars.map(c=>{const q=proj(cam,c.foot);const x=Math.round(q[0]),y=Math.round(q[1]);if(x<2||x>1077||y<0||y>1905||!window.__D)return {id:c.id,who:c.who,fuera:1};
+ const zc=-(cam.m[2]*c.foot[0]+cam.m[6]*c.foot[1]+cam.m[10]*c.foot[2]+cam.m[14]);let zg=1e9;for(let dy=3;dy<=14;dy++)for(let dx=-6;dx<=6;dx+=3){const v=window.__D[Math.min(1919,y+dy)*1080+Math.max(0,Math.min(1079,x+dx))];if(v<zg)zg=v;}
+ return {id:c.id,who:c.who,x,y,zc:+zc.toFixed(2),dz:+(zg-zc).toFixed(2),air:c.air||0};});
 window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d');const P=f=>f.px||proj(cam,f.p);
  const star=(x,y,r,n,c1,c2,rot=0)=>{X.save();X.translate(x,y);X.rotate(rot);X.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,rr=i%2?r*.42:r;X.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}X.closePath();X.fillStyle=c1;X.fill();X.lineWidth=Math.max(3,r*.06);X.strokeStyle='#2a1a14';X.stroke();
   X.beginPath();for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,rr=(i%2?r*.42:r)*.55;X.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}X.closePath();X.fillStyle=c2;X.fill();X.restore();};
@@ -156,7 +161,7 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
   else if(f.t==='peineD'){   // v4 (88, usuario: «el dedo y el peine está fatal»): primer plano DIBUJADO (vector + tinta, como los personajes)
    // fondo 3D desenfocado (macro) + peine de carey sujeto por la mano izquierda + dedo índice de la derecha pasando púa a púa
    const T=document.createElement('canvas');T.width=1080;T.height=1920;const tq=T.getContext('2d');tq.drawImage(C,0,0);
-   X.filter='blur(9px) saturate(1.05)';X.drawImage(T,0,0);X.filter='none';
+   X.filter='blur(22px) saturate(.9) brightness(1.08)';X.drawImage(T,-40,-40,1160,2000);X.filter='none';{const lg=X.createRadialGradient(760,520,60,760,520,900);lg.addColorStop(0,'rgba(255,236,200,.45)');lg.addColorStop(1,'rgba(255,236,200,0)');X.fillStyle=lg;X.fillRect(0,0,1080,1920);}
    let vg=X.createRadialGradient(540,1000,300,540,1000,1250);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,10,4,.55)');X.fillStyle=vg;X.fillRect(0,0,1080,1920);
    const k=f.k??-5,z=f.z||1,INK='#2a1a14',SK='#f6f1e6',SK2='#dcd2c0',SK3='#c9bca6';
    const N=25,X0=150,X1=975,BY=1170,TL=300,P=(X1-X0)/(N-1),WB=11,WT=6.5;const tipX=i=>X0+P*i;
@@ -176,22 +181,24 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
      p.quadraticCurveTo(1030,BY,1030,BY+30);p.lineTo(1030,BY+96);p.quadraticCurveTo(1030,BY+130,996,BY+130);p.lineTo(104,BY+130);p.quadraticCurveTo(70,BY+130,70,BY+96);p.closePath();return p;};
    const cp=combPath();
    X.save();X.translate(18,26);X.filter='blur(10px)';X.fillStyle='rgba(0,0,0,.28)';X.fill(cp);X.restore();X.filter='none';
-   X.save();X.clip(cp);let g=X.createLinearGradient(0,BY-TL,0,BY+130);g.addColorStop(0,'#b8642a');g.addColorStop(.55,'#8a4416');g.addColorStop(.78,'#6e3410');g.addColorStop(1,'#4a2008');X.fillStyle=g;X.fillRect(0,0,1080,1920);
-   for(let i=0;i<170;i++){const x=60+rnd()*960,y=BY-TL+rnd()*(TL+130),r=10+rnd()*46;X.globalAlpha=.28+rnd()*.35;X.fillStyle=['#2a1004','#3a1806','#d88a3a','#e8a050','#5a2608'][i%5];X.beginPath();X.ellipse(x,y,r*1.6,r*.55,(rnd()-.5)*.8,0,7);X.fill();}X.globalAlpha=1;
-   for(let i=0;i<N;i++){const x=tipX(i),dx=bend(i);X.strokeStyle='rgba(255,226,180,.6)';X.lineWidth=3.5;X.lineCap='round';X.beginPath();X.moveTo(x-4,BY-8);X.quadraticCurveTo(x-3+dx*.25,BY-TL*.5,x-2+dx*.9,BY-TL+10);X.stroke();}
-   X.fillStyle='rgba(255,232,196,.38)';X.fillRect(70,BY+14,940,12);X.fillStyle='rgba(30,10,0,.35)';X.fillRect(70,BY+96,940,34);
+   X.save();X.clip(cp);let g=X.createLinearGradient(0,BY-TL,0,BY+130);g.addColorStop(0,'#d07a34');g.addColorStop(.7,'#a85a20');g.addColorStop(.72,'#8e4818');g.addColorStop(1,'#6a3410');X.fillStyle=g;X.fillRect(0,0,1080,1920);
+   for(let i=0;i<N;i++){const x=tipX(i),dx=bend(i);X.lineCap='round';X.strokeStyle='rgba(255,236,205,.75)';X.lineWidth=3.5;X.beginPath();X.moveTo(x-4,BY-14);X.quadraticCurveTo(x-3+dx*.25,BY-TL*.5,x-2+dx*.9,BY-TL+12);X.stroke();
+    X.strokeStyle='rgba(90,40,10,.35)';X.lineWidth=3;X.beginPath();X.moveTo(x+6,BY-6);X.quadraticCurveTo(x+6+dx*.25,BY-TL*.5,x+5+dx*.9,BY-TL+14);X.stroke();}
+   X.fillStyle='rgba(255,240,215,.6)';X.beginPath();X.roundRect(96,BY+16,900,13,7);X.fill();X.fillStyle='rgba(255,240,215,.3)';X.beginPath();X.roundRect(140,BY+36,600,6,3);X.fill();X.fillStyle='rgba(40,14,0,.28)';X.fillRect(70,BY+100,980,30);
    X.restore();X.strokeStyle=INK;X.lineWidth=6;X.lineJoin='round';X.stroke(cp);
-   X.strokeStyle='rgba(42,26,20,.55)';X.lineWidth=4;X.beginPath();X.moveTo(110,BY+62);X.lineTo(970,BY+62);X.stroke();
+   
    // rayitas de vibración en las púas que acaba de soltar
    X.lineCap='round';for(let i=0;i<N;i++){const d=k-i;if(d>=.5&&d<9){const x=tipX(i),y=BY-TL+30,al=Math.max(.15,1-d/9);X.strokeStyle=`rgba(255,255,255,${al})`;X.lineWidth=5;
      for(const sd of [-1,1]){X.beginPath();X.arc(x+sd*30,y,22,sd>0?-1:Math.PI-.5,sd>0?.5:Math.PI+1);X.stroke();}}}
    // MANO IZQUIERDA sujetando el extremo del peine (puño con los dedos enroscados y el pulgar encima)
-   const fist=()=>{X.save();X.translate(96,BY+96);X.rotate(-.08);
-     X.fillStyle='#a89a62';X.strokeStyle=INK;X.lineWidth=9;X.beginPath();X.moveTo(-260,260);X.lineTo(-60,120);X.lineTo(30,250);X.lineTo(-170,420);X.closePath();X.fill();X.stroke();   // manga
-     X.fillStyle='#968852';X.beginPath();X.moveTo(-110,150);X.lineTo(-40,110);X.lineTo(20,200);X.lineTo(-50,245);X.closePath();X.fill();X.stroke();                                   // puño de la manga
-     X.fillStyle=SK;X.beginPath();X.ellipse(-20,60,110,130,-.3,0,7);X.fill();X.stroke();                                                                                           // dorso
-     for(let j=0;j<4;j++){const yy=-40+j*48;X.fillStyle=j%2?SK:'#f1ebdf';X.beginPath();X.ellipse(70,yy,62,30,.05,0,7);X.fill();X.stroke();X.strokeStyle='rgba(42,26,20,.5)';X.lineWidth=4;X.beginPath();X.arc(100,yy,12,-1.2,1.2);X.stroke();X.strokeStyle=INK;X.lineWidth=9;}
-     X.fillStyle=SK;X.beginPath();X.ellipse(30,-92,92,34,-.25,0,7);X.fill();X.stroke();X.fillStyle='#f3d9d0';X.beginPath();X.ellipse(98,-108,22,15,-.25,0,7);X.fill();X.lineWidth=5;X.stroke();X.restore();};
+   const fist=()=>{X.save();X.translate(104,BY+66);X.lineJoin='round';X.strokeStyle=INK;X.lineWidth=9;
+     const sh2=(cx,cy,rx,ry)=>{const g=X.createRadialGradient(cx-rx*.35,cy-ry*.45,4,cx,cy,Math.max(rx,ry)*1.15);g.addColorStop(0,'#fffdf8');g.addColorStop(.6,SK);g.addColorStop(1,SK2);return g;};
+     X.fillStyle='#a89a62';X.beginPath();X.moveTo(-250,330);X.lineTo(-90,150);X.lineTo(40,260);X.lineTo(-110,450);X.closePath();X.fill();X.stroke();                 // manga
+     X.fillStyle='#8e8150';X.beginPath();X.moveTo(-120,180);X.lineTo(-80,140);X.lineTo(34,236);X.lineTo(-4,280);X.closePath();X.fill();X.stroke();
+     X.fillStyle=sh2(-30,70,120,110);X.beginPath();X.ellipse(-30,70,120,112,-.4,0,7);X.fill();X.stroke();                                                       // palma/dorso
+     for(let j=0;j<4;j++){const cy=-6+j*42,cx=56-j*6;X.fillStyle=sh2(cx,cy,46,26);X.beginPath();X.ellipse(cx,cy,46,25,0,0,7);X.fill();X.stroke();}               // dedos enroscados por delante del lomo
+     X.fillStyle=sh2(10,-62,70,30);X.beginPath();X.ellipse(10,-60,74,30,-.15,0,7);X.fill();X.stroke();                                                          // pulgar sobre el lomo
+     X.restore();};
    fist();
    // MANO DERECHA de dibujo animado (v5, usuario: «da yuyu ese dedo, da miedo»): puño regordete con el índice corto y gordito, pulgar encima,
    // manga oliva pegada; sin arrugas ni uña realista. La punta del índice empuja la púa por la izquierda.
@@ -204,10 +211,10 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
     X.fillStyle='#8e8150';X.beginPath();X.moveTo(400,-150);X.lineTo(470,-156);X.lineTo(470,196);X.lineTo(400,190);X.closePath();X.fill();X.stroke();
     X.fillStyle='#c89a3a';X.beginPath();X.arc(436,140,14,0,7);X.fill();X.lineWidth=5;X.stroke();X.lineWidth=9;
     // índice gordito (lo tapa el puño en la base)
-    const fing=new Path2D();fing.moveTo(46,-44);fing.lineTo(200,-50);fing.lineTo(200,52);fing.lineTo(46,46);fing.arc(46,1,45,Math.PI/2,Math.PI*1.5);fing.closePath();
+    const fing=new Path2D();fing.moveTo(42,-40);fing.bezierCurveTo(110,-44,170,-50,230,-56);fing.lineTo(230,58);fing.bezierCurveTo(170,54,110,48,42,42);fing.arc(42,1,41,Math.PI/2,Math.PI*1.5);fing.closePath();
     X.fillStyle=shade(90,-10,120,50);X.fill(fing);X.stroke(fing);
-    X.fillStyle='#f7e2dc';X.beginPath();X.ellipse(30,-22,24,15,-.08,0,7);X.fill();X.strokeStyle='rgba(42,26,20,.75)';X.lineWidth=4;X.stroke();   // uña pequeña y sencilla
-    X.fillStyle='rgba(255,255,255,.9)';X.beginPath();X.ellipse(24,-26,8,4,-.1,0,7);X.fill();
+    X.fillStyle='#f7e2dc';X.beginPath();X.ellipse(28,-20,22,14,-.08,0,7);X.fill();X.strokeStyle='rgba(42,26,20,.75)';X.lineWidth=4;X.stroke();   // uña pequeña y sencilla
+    X.fillStyle='rgba(255,255,255,.9)';X.beginPath();X.ellipse(22,-24,8,4,-.1,0,7);X.fill();X.strokeStyle='rgba(42,26,20,.45)';X.lineWidth=4;X.beginPath();X.arc(128,-50,14,.9,2.2);X.stroke();X.strokeStyle=INK;X.lineWidth=9;
     // puño redondo
     X.strokeStyle=INK;X.lineWidth=9;X.fillStyle=shade(300,20,140,120);X.beginPath();X.ellipse(300,24,140,122,-.08,0,7);X.fill();X.stroke();
     // los otros tres dedos cerrados (bultos redondos por delante)

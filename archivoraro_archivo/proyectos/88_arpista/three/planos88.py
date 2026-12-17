@@ -75,7 +75,18 @@ def S(name, cam, chars=(), **k):
     cam = dict(cam); cam['hide'] = HIDE + cam.get('hide', []); shot(name, cam, chars, **k)
 ARP = lambda x=AX + 2.4: [x, STEP, -0.1, H['ar']]
 def ar(cara="k_chulo", pose=CRANK, foot=None, **k):
-    d = dict(who="ar", foot=foot or [AX + 2.4, 0.35], face=cara, pose=pose, lean=-4, look=[-8, -6]); d.update(k); return d
+    d = dict(who="ar", foot=foot or FA, face=cara, pose=pose, lean=-4, look=[-8, -6]); d.update(k); return d
+# v4 (revisión del usuario: nadie flotando, que interactúen): la trinchera mide 2,2 m y la tabla está sobre el parapeto; el escalón (z -0,9..-0,5,
+# y 0,56) queda DEBAJO de la tabla. Por eso el arpista trabaja subido a DOS cajas de munición apiladas detrás de la tabla (pies a 0,91 m: la
+# manivela le queda a la altura del hombro) y el sargento a UNA caja (pies a 0,455). Las cajas tocan el suelo (y=0, z=0,35).
+CJ = .455
+def cajas(x, n, z=.35, giro=0.):
+    return [dict(k="caja3", p=[x, CJ * j, z], r=[0, giro + .12 * j, 0]) for j in range(n)]
+XA, XS, XC = AX + 1.75, AX + .2, AX - .1             # arpista (manivela) · sargento · arpista en el centro de la tabla (gancho, martillo)
+PL_AR, PL_SG, PL_C = cajas(XA, 2), cajas(XS, 1, giro=-.2), cajas(XC, 2, giro=.1)
+FA, FS, FCc = [XA, 2 * CJ, .35], [XS, CJ, .35], [XC, 2 * CJ, .35]
+def C(cam, *pl):
+    cam = dict(cam); cam['obj3'] = cam.get('obj3', []) + [o for p in pl for o in p]; return cam
 FOND = [dict(who="bo", foot=[-5.5, 0.4], face="k_contento", pose=TAZA, look=[10, 0], lean=-4), dict(who="gr", foot=[-9.0, -0.5], face="k_chulo", pose=QUIETO, look=[8, 0])]
 # ================= ESCENARIO Y REPARTO =================
 S("00a_escenario", dict(p=[-8.5, 5.4, 7.5], l=[2.2, 1.8, -1.5], fov=44), FOND + [ar(foot=[AX + 2.4, 0.35]), dict(who="sg", foot=[-1.0, 0.3], face="k_rabia", pose=PUNOS, look=[12, 0])])
@@ -145,7 +156,7 @@ S("08a_peine", dict(p=[CX + .3, 1.2, CZ - 2.0], l=[CX + .1, .95, CZ + .5], fov=5
 # v4 (usuario 17-12: «el dedo y el peine está fatal»): los primeros planos del peine son DIBUJO (fx 'peineD' en comp88.html) sobre el
 # fondo 3D de la caja desenfocado; k = púa por la que va el dedo, z = zoom. El peine 3D y el dedo 3D ya no se usan en ningún plano.
 FONDO_P = dict(p=[CX + .05, CTOP + .32, CZ + .9], l=[CX, CTOP + .1, CZ - .6], fov=40, obj3=[CAJA] + ATREZO, **LUZP)
-FONDO_P = dict(p=[CX + .05, .9, CZ + 1.0], l=[CX, .8, CZ - .6], fov=50,   # vista subjetiva: las manos son «las tuyas»
+FONDO_P = dict(p=[CX + .05, 1.05, CZ + 1.0], l=[CX + .2, 2.2, CZ - 2.2], fov=50,   # vista subjetiva: las manos son «las tuyas»
   obj3=[CAJA] + ATREZO, **LUZP)
 AR_P = [dict(who="ar", foot=[CX - .12, CZ - 1.3], face="k_contento", pose=QUIETO, legIK={"hip": [0, 330], "L": [-150, 0], "R": [130, 0], "kneeOut": .85}, lean=8, look=[-4, 12])]   # el arpista detrás (desenfocado): se ve de quién es la mano
 S("08b_peine_dedo_1", FONDO_P, fx=[dict(t="peineD", k=1.0)])
@@ -265,4 +276,43 @@ S("13a_silencio_campo", dict(p=[AX + .2, AY + 1.6, AZ + 3.2], l=[AX, 1.6, -40], 
 S("13b_toca_otra", ep([(AX + 2.4, 0, 0.35, H['ar']), (AX - 0.2, STEP, -0.4, H['sg'])], yaw=-30, m=1.9, elev=8),
   [ar(cara="k_contento", pose=CRANK), dict(who="sg", foot=[AX - 0.2, -0.4], face="k_sorpresa", pose=GORRO, lean=6, head=[0, 10, 6], look=[12, 6], noHat=True, talk=1)],
   fx=[dict(t="humoD", p=[AX - .2, 2.4, -0.4], ang=-1.5, r=34, n=5, sp=.3, rise=.5)])
+# ================= v4 · PLANOS DE LA TRINCHERA REHECHOS (nadie escondido ni flotando; tocan la tabla) =================
+def redo(name, cam, chars=(), **k):
+    i = [j for j, d in enumerate(P) if d['name'] == name][0]; old = P.pop(i); n0 = len(P)
+    S(name, cam, chars, **k); P.insert(i, P.pop())
+SG = lambda **k: dict(dict(who="sg", foot=FS, face="k_rabia", pose=PUNOS, lean=6, look=[-12, 4]), **k)
+CAM_LADO = dict(p=[AX - .6, 3.1, 2.5], l=[AX + 1.3, 2.25, -.3], fov=56)          # de lado, dentro de la trinchera: tabla a la izquierda, ellos de cara
+CAM_C = dict(p=[AX + 2.9, 3.0, 2.3], l=[XC - .2, 2.35, -.35], fov=46)               # el arpista en el centro de la tabla
+redo("00a_escenario", C(dict(p=[-8.5, 5.4, 7.5], l=[2.2, 1.8, -1.5], fov=44), PL_AR, PL_SG), FOND + [ar(), SG()])
+redo("01a_gancho_canones_vuelan", C(CAM_C, PL_C), [ar(pose=CLAVA, cara="k_esfuerzo", foot=FCc, look=[-12, -6])],
+     fx=[dict(t="fusil", px=[190, 430], ang=-.9, s=.8), dict(t="fusil", px=[420, 330], ang=-.5, s=.8), dict(t="fusil", px=[690, 250], ang=.2, s=.8), dict(t="polvo", p=[AX - .4, AY, AZ + .4], r=40, col="230,215,180")])
+redo("01b_gancho_clavados", C(dict(p=[AX + 2.4, 3.0, 2.1], l=[XC - .35, 2.35, -.4], fov=46), PL_C), [ar(pose=CLAVA, cara="k_esfuerzo", foot=FCc, look=[-12, -8])],
+     fx=[dict(t="chispa", p=[AX - .5, AY + .1, AZ + .5], r=34), dict(t="polvo", p=[AX - .2, AY, AZ + .5], r=34, col="230,215,180")])
+redo("01c_gancho_manivela", C(dict(p=[AX + 4.0, 3.0, 2.4], l=[XA - .3, 2.3, -.05], fov=44), PL_AR), [ar(pose=CRANK2, cara="k_chulo", look=[-12, -6])],
+     fx=[dict(t="chispa", p=[AX + 1.6, AY - .3, AZ + .6], r=26)])
+redo("02a_sargento_golpe", C(CAM_LADO, PL_AR, PL_SG), [ar(cara="k_chulo", pose=CRANK2), SG(pose=SENALA_ABAJO, lean=10, head=[0, 14, 6], look=[-14, 8])],
+     fx=[dict(t="vapor", p=[XS, FS[1] + 2.05, .35], r=36), dict(t="polvo", p=[XS - .3, AY - .1, AZ + .5], r=34, col="200,185,150"), dict(t="chispa", p=[XS - .25, AY - .05, AZ + .55], r=30)])
+redo("02b_sargento_grita", C(CAM_LADO, PL_AR, PL_SG), [ar(cara="k_chulo", pose=CRANK2, look=[-14, -4]), SG(talk=1, head=[0, 14, 6], look=[10, 8])])
+redo("03_que_vengan", C(dict(p=[AX + 4.1, 2.9, 2.3], l=[XA - .1, 2.4, .15], fov=38), PL_AR), [ar(cara="k_chulo", pose=CRANK2, look=[-12, 6], talk=1)])
+redo("04a_tuerce_prep", C(CAM_C, PL_C), [ar(pose=MARTILLO, cara="k_esfuerzo", foot=FCc, look=[-12, -10])])
+redo("04b_tuerce_clong", C(CAM_C, PL_C), [ar(pose=MARTILLO, cara="k_chulo", foot=FCc, look=[-12, -10])], fx=[dict(t="chispa", p=[AX - .6, AY + .08, AZ - .1], r=44)])
+redo("05_mote", C(dict(p=[-2.6, 2.4, 1.75], l=[2.0, 1.7, .05], fov=48), PL_AR),
+     [dict(who="bo", foot=[0.2, 0.1], face="k_contento", pose=RISA, lean=8, head=[0, 16, 8], look=[12, 10]), dict(who="gr", foot=[1.5, 0.55], face="k_contento", pose=RODILLAS, legIK=LEG_RODILLAS, lean=14, look=[12, 10]),
+      ar(cara="k_chulo", pose=CRANK2, look=[-14, 6])])
+RECARGA = {"L": {"d": [300, -60], "hand": "fist", "front": 1}, "R": {"d": [140, 60], "hand": "fist", "prop": "fusil", "ps": .55, "front": 1}}
+redo("07_recargan", dict(p=[0.9, 1.75, 2.1], l=[-2.6, .95, .3], fov=50),
+     [dict(who="bo", foot=[-4.0, 0.3], face="k_esfuerzo", pose=RECARGA, legIK=AGACHA, lean=10, look=[12, 6]), dict(who="fg", foot=[-2.6, 0.35], face="k_rabia", pose=RECARGA, legIK=AGACHA, lean=12, look=[12, 4]),
+      dict(who="gr", foot=[-1.2, 0.3], face="k_esfuerzo", pose=RECARGA, legIK=AGACHA, lean=8, look=[12, 8])],
+     fx=[dict(t="humoD", p=[-2.6, 2.4, -0.6], ang=-1.5, r=36, n=5, sp=.4, rise=.6)])
+redo("10a_espera", C(dict(p=[AX + 4.1, 2.9, 2.35], l=[XA - .1, 2.4, .1], fov=36), PL_AR), [ar(cara="k_chulo", pose=CRANK2, look=[-12, 6])])
+redo("11a_aviso_manivela", C(dict(p=[AX + 4.6, 3.0, 2.6], l=[XA - .4, 2.25, -.1], fov=40), PL_AR), [ar(cara="k_esfuerzo", pose=CRANK2, look=[-12, -8])],
+     fx=[dict(t="temblor", p=[AX + .2, AY, AZ + .2], r=70), dict(t="polvo", p=[AX - .8, AY - .1, AZ + .2], r=30, col="220,205,170"), dict(t="polvo", p=[AX + .8, AY - .1, AZ + .2], r=30, col="220,205,170")])
+o3f, fxf, _ = fogon(27)
+redo("11f_golpe_anillos", C(dict(p=[AX + 4.4, 3.4, 2.6], l=[AX + .3, 2.4, -2.2], fov=52, obj3=o3f), PL_AR), [ar(cara="k_chulo", pose=CRANK2)], fx=fxf)
+redo("11g_retroceso_sargento", C(CAM_LADO, PL_AR, PL_SG), [ar(cara="k_chulo", pose=CRANK2),
+     dict(who="sg", foot=[XS + .08, .95, .3], face="k_sorpresa", pose=VUELA, legIK=TROPIEZO, lean=-12, head=[0, -22, -12], rot=16, look=[0, -12], air=.35)],
+     fx=[dict(t="humoD", p=[AX, AY, AZ - 1.2], ang=-1.5, r=50, n=6, sp=.7, rise=.3)])
+redo("13b_toca_otra", C(dict(p=[AX - .5, 3.05, 2.5], l=[AX + 1.3, 2.35, -.2], fov=54), PL_AR, PL_SG),
+     [ar(cara="k_contento", pose=CRANK2), SG(face="k_sorpresa", pose=GORRO, head=[0, 10, 6], look=[12, 6], noHat=True, talk=1)],
+     fx=[dict(t="humoD", p=[XS, FS[1] + 2.0, .35], ang=-1.5, r=34, n=5, sp=.3, rise=.5)])
 json.dump(P, open('planos88.json', 'w'), indent=0); print(len(P), 'planos')
