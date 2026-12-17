@@ -314,3 +314,7 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
   se entiende en una línea y final enorme con muchos disparos a la vez.
 - De las 10 siguientes guardó el órgano de 25 fusiles (Requa) y la bala con balas dentro (shrapnel).
 - Ya vistas por el usuario (no repetir): el potro de gimnasia (Stalag Luft III). Ya propuestas en otras tandas: túnel con escucha, la cuchara.
+
+## 17-12-2026 · 88 (guion del arpista): «Lo de la piedra, ¿para qué es?» → «Quítala y haz el guion bien»
+- Un detalle misterioso sembrado en el guion solo vale si se entiende al cobrarse. La piedra blanca a cien pasos servía de marca para disparar, pero el guion nunca lo decía.
+  → Regla (A, guion): cada detalle sembrado se paga con una frase clara y dibujable; si el espectador no entiende para qué sirve, se quita. Mejor una señal que se oye y se ve («hasta verles el blanco de los ojos»).
