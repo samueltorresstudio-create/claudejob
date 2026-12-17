@@ -2284,10 +2284,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -2323,17 +2326,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -2369,17 +2377,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -2422,10 +2435,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -2461,17 +2477,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -2507,17 +2528,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -2560,10 +2586,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -2599,17 +2628,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -2645,17 +2679,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -2698,10 +2737,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -2737,17 +2779,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -2783,17 +2830,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -2836,10 +2888,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -2875,17 +2930,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -2921,17 +2981,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -2974,10 +3039,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3013,17 +3081,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3059,17 +3132,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3112,10 +3190,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3151,17 +3232,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3197,17 +3283,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3250,10 +3341,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3289,17 +3383,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3335,17 +3434,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3388,10 +3492,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3427,17 +3534,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3473,17 +3585,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3526,10 +3643,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3565,17 +3685,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3611,17 +3736,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3664,10 +3794,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3703,17 +3836,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3749,17 +3887,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -3802,10 +3945,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3875,10 +4021,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -3914,17 +4063,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -3960,17 +4114,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4013,10 +4172,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4052,17 +4214,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4098,17 +4265,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4151,10 +4323,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4190,17 +4365,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4236,17 +4416,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4289,10 +4474,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4328,17 +4516,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4374,17 +4567,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4427,10 +4625,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4466,17 +4667,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4512,17 +4718,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4565,10 +4776,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4604,17 +4818,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4650,17 +4869,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4703,10 +4927,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4742,17 +4969,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4788,17 +5020,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4841,10 +5078,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -4880,17 +5120,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -4926,17 +5171,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -4979,10 +5229,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5018,17 +5271,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5064,17 +5322,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5117,10 +5380,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5156,17 +5422,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5202,17 +5473,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5255,10 +5531,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5294,17 +5573,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5340,17 +5624,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5393,10 +5682,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5466,10 +5758,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5505,17 +5800,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5551,17 +5851,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5604,10 +5909,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5643,17 +5951,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5689,17 +6002,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5742,10 +6060,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5781,17 +6102,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5827,17 +6153,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -5880,10 +6211,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -5919,17 +6253,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -5965,17 +6304,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6018,10 +6362,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6057,17 +6404,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6103,17 +6455,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6156,10 +6513,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6195,17 +6555,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6241,17 +6606,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6294,10 +6664,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6333,17 +6706,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6379,17 +6757,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6432,10 +6815,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6471,17 +6857,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6517,17 +6908,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6570,10 +6966,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6609,17 +7008,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6655,17 +7059,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6708,10 +7117,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6747,17 +7159,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6793,17 +7210,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -6879,10 +7301,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -6918,17 +7343,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -6964,17 +7394,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7017,10 +7452,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7056,17 +7494,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7102,17 +7545,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7155,10 +7603,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7194,17 +7645,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7240,17 +7696,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7293,10 +7754,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7332,17 +7796,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7378,17 +7847,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7431,10 +7905,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7470,17 +7947,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7516,17 +7998,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7569,10 +8056,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7608,17 +8098,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7654,17 +8149,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7707,10 +8207,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7746,17 +8249,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7792,17 +8300,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7845,10 +8358,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -7884,17 +8400,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -7930,17 +8451,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -7983,10 +8509,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8022,17 +8551,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8068,17 +8602,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8121,10 +8660,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8160,17 +8702,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8206,17 +8753,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8373,10 +8925,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8412,17 +8967,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8458,17 +9018,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8511,10 +9076,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8550,17 +9118,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8596,17 +9169,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8649,10 +9227,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8688,17 +9269,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8734,17 +9320,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8787,10 +9378,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8826,17 +9420,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -8872,17 +9471,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -8925,10 +9529,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -8964,17 +9571,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -12070,17 +12682,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -12117,17 +12734,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -12554,17 +13176,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -12601,17 +13228,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -12654,10 +13286,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12700,10 +13335,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12746,10 +13384,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12792,10 +13433,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12831,17 +13475,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -12884,10 +13533,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12930,10 +13582,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -12969,17 +13624,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13015,17 +13675,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13061,17 +13726,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13107,17 +13777,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13160,10 +13835,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -13206,10 +13884,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -13245,17 +13926,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13291,17 +13977,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -13337,17 +14028,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -13383,17 +14079,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13429,17 +14130,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13475,17 +14181,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -13528,10 +14239,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -13567,17 +14281,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -13620,10 +14339,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -13659,17 +14381,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -13712,10 +14439,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -13822,17 +14552,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -13869,17 +14604,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -14304,17 +15044,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -14832,17 +15577,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -14934,10 +15684,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -14980,10 +15733,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -15019,17 +15775,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -15065,17 +15826,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -15111,17 +15877,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -15157,17 +15928,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -15203,17 +15979,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -15249,17 +16030,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -15302,10 +16088,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -15341,17 +16130,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -15394,10 +16188,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -15433,17 +16230,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 180,
+"front": 1
 }
 },
 "legIK": {
@@ -15486,10 +16288,13 @@
 },
 "R": {
 "d": [
-300,
--470
+260,
+-300
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"front": 1
 }
 },
 "legIK": {
@@ -15662,17 +16467,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -15709,17 +16519,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -16144,17 +16959,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -16671,17 +17491,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -17005,17 +17830,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -17052,17 +17882,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -17194,17 +18029,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -17610,17 +18450,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -17657,17 +18502,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -18092,17 +18942,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -18619,17 +19474,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -18953,17 +19813,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -19000,17 +19865,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {
@@ -19142,17 +20012,22 @@
 "pose": {
 "L": {
 "d": [
-330,
--420
+-80,
+-60
 ],
-"hand": "fist"
+"hand": "fist",
+"front": 1
 },
 "R": {
 "d": [
-330,
--420
+-120,
+160
 ],
-"hand": "fist"
+"hand": "fist",
+"prop": "fusil",
+"ps": 1.3,
+"pr": 140,
+"front": 1
 }
 },
 "legIK": {

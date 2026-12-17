@@ -63,6 +63,10 @@ MARTILLO = {"L": {"d": [160, -120], "hand": "fist", "front": 1}, "R": {"d": [300
 CAFE = {"L": {"d": [-60, -330], "hand": "fist", "prop": "taza", "ps": .55, "front": 1}, "R": {"d": [-90, -560], "hand": "fist", "prop": "prismaticos", "ps": .9, "front": 1}}
 SALTA = {"L": {"d": [330, -420], "hand": "fist"}, "R": {"d": [330, -420], "hand": "fist"}}
 CORRE = {"hip": [0, 20], "L": [-90, -40], "R": [100, 0], "knee": "L"}
+# v5 (usuario 17-12: «ponles fusiles o armas a los enemigos cuando van»): cargan con el fusil por delante o en alto
+ASALTO = {"L": {"d": [-80, -60], "hand": "fist", "front": 1}, "R": {"d": [-120, 160], "hand": "fist", "prop": "fusil", "ps": 1.3, "pr": 140, "front": 1}}   # fusil cruzado, cañón arriba
+BAYONETA = {"L": {"d": [-80, -60], "hand": "fist", "front": 1}, "R": {"d": [-120, 160], "hand": "fist", "prop": "fusil", "ps": 1.3, "pr": 180, "front": 1}}  # fusil por delante, apuntando
+ALTO = {"L": {"d": [300, -470], "hand": "fist"}, "R": {"d": [260, -300], "hand": "fist", "prop": "fusil", "ps": 1.3, "front": 1}}                       # fusil en alto, gritando
 CAE = {"hip": [0, 0], "L": [0, 0], "R": [0, 0]}
 STEP = .55
 def muzzle(i):
@@ -172,14 +176,14 @@ def enjambre(n, z0, z1, x0=-24, x1=28, seed=1, caidos=None, pref="s", fase=0):
     for k, (x, z) in enumerate(out):
         who = ("e1", "e2", "e3")[k % 3]; cara = ("k_rabia", "k_esfuerzo", "k_rabia", "k_sorpresa")[k % 4]
         legs = [CORRE, dict(CORRE, L=[90, -40], R=[-100, 0], knee="R")][(k + fase) % 2]
-        res.append(dict(who=who, id=f"{pref}{k}", foot=[round(x, 2), round(z, 2)], face=cara, pose=SALTA if k % 3 else UP, legIK=legs, lean=10 + k % 5, flip=bool(k % 2 and False), look=[-8, 0]))
+        res.append(dict(who=who, id=f"{pref}{k}", foot=[round(x, 2), round(z, 2)], face=cara, pose=(ALTO, ASALTO, BAYONETA)[k % 3], legIK=legs, lean=10 + k % 5, flip=bool(k % 2 and False), look=[-8, 0]))
     return res
 # v3 (usuario 17-12: «que no todos caigan de la misma manera tan robótica»): cada enemigo cae a su manera (hacia atrás, de bruces,
 # de rodillas, de culo, girando por el aire, lanzado hacia atrás) y el orden sigue la onda de izquierda a derecha pero con desorden.
 RODILLA = {"hip": [0, 330], "L": [-150, 0], "R": [130, 0], "kneeOut": .85}
 CAIDAS = [
     dict(face="k_sorpresa", pose=VUELA, legIK=CAE, rot=-82, lean=-10),                                  # de espaldas
-    dict(face="k_rabia", pose=SALTA, legIK=CAE, rot=80, lean=12),                                       # de bruces
+    dict(face="k_rabia", pose=ASALTO, legIK=CAE, rot=80, lean=12),                                      # de bruces
     dict(face="k_sorpresa", pose=UP, legIK=RODILLA, rot=-8, lean=-6),                                   # de rodillas, brazos arriba
     dict(face="k_sorpresa", pose=EQUILIBRIO, legIK=SENTADO, rot=-12, lean=-8),                          # de culo
     dict(face="k_sorpresa", pose=VUELA, legIK=TROPIEZO, rot=-135, lean=-10, air=.55),                   # girando por el aire
