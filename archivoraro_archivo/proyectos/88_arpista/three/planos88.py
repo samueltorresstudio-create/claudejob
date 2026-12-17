@@ -145,6 +145,9 @@ S("08a_peine", dict(p=[CX + .3, 1.2, CZ - 2.0], l=[CX + .1, .95, CZ + .5], fov=5
 # v4 (usuario 17-12: «el dedo y el peine está fatal»): los primeros planos del peine son DIBUJO (fx 'peineD' en comp88.html) sobre el
 # fondo 3D de la caja desenfocado; k = púa por la que va el dedo, z = zoom. El peine 3D y el dedo 3D ya no se usan en ningún plano.
 FONDO_P = dict(p=[CX + .05, CTOP + .32, CZ + .9], l=[CX, CTOP + .1, CZ - .6], fov=40, obj3=[CAJA] + ATREZO, **LUZP)
+FONDO_P = dict(p=[CX + .05, .9, CZ + 1.0], l=[CX, .8, CZ - .6], fov=50,   # vista subjetiva: las manos son «las tuyas»
+  obj3=[CAJA] + ATREZO, **LUZP)
+AR_P = [dict(who="ar", foot=[CX - .12, CZ - 1.3], face="k_contento", pose=QUIETO, legIK={"hip": [0, 330], "L": [-150, 0], "R": [130, 0], "kneeOut": .85}, lean=8, look=[-4, 12])]   # el arpista detrás (desenfocado): se ve de quién es la mano
 S("08b_peine_dedo_1", FONDO_P, fx=[dict(t="peineD", k=1.0)])
 S("08c_peine_dedo_2", FONDO_P, fx=[dict(t="peineD", k=12.0)])
 S("08d_peine_ras", FONDO_P, fx=[dict(t="peineD", k=20.0, z=1.45)])

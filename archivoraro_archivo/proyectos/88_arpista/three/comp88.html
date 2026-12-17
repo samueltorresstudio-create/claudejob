@@ -193,36 +193,29 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
      for(let j=0;j<4;j++){const yy=-40+j*48;X.fillStyle=j%2?SK:'#f1ebdf';X.beginPath();X.ellipse(70,yy,62,30,.05,0,7);X.fill();X.stroke();X.strokeStyle='rgba(42,26,20,.5)';X.lineWidth=4;X.beginPath();X.arc(100,yy,12,-1.2,1.2);X.stroke();X.strokeStyle=INK;X.lineWidth=9;}
      X.fillStyle=SK;X.beginPath();X.ellipse(30,-92,92,34,-.25,0,7);X.fill();X.stroke();X.fillStyle='#f3d9d0';X.beginPath();X.ellipse(98,-108,22,15,-.25,0,7);X.fill();X.lineWidth=5;X.stroke();X.restore();};
    fist();
-   // DEDO ÍNDICE DERECHO: punta en el lado izquierdo de la púa que empuja, mano arriba a la derecha (fuera del encuadre)
-   if(k>-1&&k<25.5){const kc=Math.max(0,Math.min(24,Math.round(k))),tx=tipX(kc)+bend(kc),ty=BY-TL;const a=-1.02;
-    X.save();X.translate(tx-42,ty+20);X.rotate(a);
-    // sombra del dedo sobre el peine
-    // falanges: punta (0..150), media (150..290, girada .12), base (290..430, girada .22) y dorso de la mano
-    const seg=(u0,u1,r0,r1,ang,fill)=>{X.save();X.translate(u0,0);X.rotate(ang);const L=u1-u0;const p=new Path2D();p.moveTo(0,-r0);p.bezierCurveTo(L*.35,-r0-4,L*.7,-r1-2,L,-r1);p.lineTo(L+6,-r1);p.lineTo(L+6,r1);p.lineTo(L,r1);
-      p.bezierCurveTo(L*.7,r1+6,L*.35,r0+8,0,r0);p.closePath();X.fillStyle=fill;X.fill(p);X.restore();return p;};
-    let sg=X.createLinearGradient(0,-60,0,70);sg.addColorStop(0,'#fdfaf3');sg.addColorStop(.5,SK);sg.addColorStop(1,SK3);
-    const fpath=new Path2D();   // contorno único (sin costuras) del dedo
-    fpath.moveTo(48,-47);fpath.bezierCurveTo(95,-50,130,-51,158,-50);fpath.bezierCurveTo(172,-56,190,-57,205,-54);fpath.bezierCurveTo(240,-55,270,-58,300,-62);
-    fpath.bezierCurveTo(318,-70,338,-72,356,-68);fpath.bezierCurveTo(390,-72,420,-80,450,-92);fpath.bezierCurveTo(560,-140,700,-170,900,-190);fpath.lineTo(1900,-260);fpath.lineTo(1900,420);fpath.lineTo(900,300);fpath.bezierCurveTo(700,220,560,110,470,66);
-    fpath.bezierCurveTo(430,62,400,60,372,58);fpath.bezierCurveTo(350,66,320,66,300,58);fpath.bezierCurveTo(268,58,238,57,214,55);fpath.bezierCurveTo(196,62,176,62,160,54);
-    fpath.bezierCurveTo(130,58,100,58,72,52);fpath.bezierCurveTo(14,48,-6,24,-6,0);fpath.bezierCurveTo(-6,-28,16,-47,48,-47);fpath.closePath();
-    X.save();X.translate(14,30);X.filter='blur(9px)';X.fillStyle='rgba(0,0,0,.28)';X.fill(fpath);X.restore();X.filter='none';
-    X.fillStyle=sg;X.fill(fpath);
-    // sombra propia en el lado de la yema y luz en el lomo
-    X.save();X.clip(fpath);X.fillStyle='rgba(170,140,110,.28)';X.beginPath();X.ellipse(300,62,420,40,-.04,0,7);X.fill();X.fillStyle='rgba(255,255,255,.55)';X.beginPath();X.ellipse(250,-40,200,9,-.06,0,7);X.fill();
-    // nudillos del dorso (los otros dedos cerrados asoman como bultos)
-    X.fillStyle='rgba(200,184,160,.55)';for(let j=0;j<3;j++){X.beginPath();X.ellipse(560+j*70,40+j*28,64,38,.5,0,7);X.fill();}X.restore();
-    X.strokeStyle=INK;X.lineWidth=8;X.lineJoin='round';X.stroke(fpath);
-    X.fillStyle='#a89a62';X.beginPath();X.moveTo(1010,-330);X.lineTo(1900,-420);X.lineTo(1900,560);X.lineTo(1010,420);X.closePath();X.fill();X.stroke();X.fillStyle='#968852';X.beginPath();X.moveTo(1010,-330);X.lineTo(1100,-338);X.lineTo(1100,428);X.lineTo(1010,420);X.closePath();X.fill();X.stroke();
-    X.strokeStyle='rgba(42,26,20,.6)';X.lineWidth=5;for(let j=0;j<3;j++){X.beginPath();X.ellipse(560+j*70,40+j*28,64,38,.5,-2.4,-.4);X.stroke();}
-    // uña: lúnula, cuerpo rosado, borde blanco y brillo
-    const nl=new Path2D();nl.moveTo(20,-40);nl.bezierCurveTo(40,-56,100,-56,118,-48);nl.bezierCurveTo(128,-30,126,-6,114,4);nl.bezierCurveTo(90,8,44,6,24,-4);nl.bezierCurveTo(10,-14,10,-32,20,-40);nl.closePath();
-    X.fillStyle='#f4d4cc';X.fill(nl);X.fillStyle='#fbe9e4';X.beginPath();X.ellipse(108,-22,14,22,0,0,7);X.fill();X.fillStyle='#fffaf4';X.beginPath();X.moveTo(20,-40);X.bezierCurveTo(14,-28,14,-12,24,-4);X.lineTo(34,-6);X.bezierCurveTo(26,-16,26,-30,32,-40);X.closePath();X.fill();
-    X.strokeStyle=INK;X.lineWidth=6;X.stroke(nl);X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=6;X.lineCap='round';X.beginPath();X.moveTo(52,-38);X.lineTo(92,-40);X.stroke();
-    // pliegues de los nudillos (arriba) y de las yemas (abajo)
-    X.strokeStyle='rgba(42,26,20,.75)';X.lineWidth=4.5;for(const [u,n,yy] of [[182,3,-54],[330,4,-66]]){for(let j=0;j<n;j++){X.beginPath();X.arc(u+j*8-n*4,yy-14,14+j*3,.95,2.2);X.stroke();}}
-    X.strokeStyle='rgba(120,80,60,.6)';X.lineWidth=4;for(const u of [160,214,300,372]){X.beginPath();X.moveTo(u-6,50);X.quadraticCurveTo(u,36,u+6,52);X.stroke();}
-        X.restore();}
+   // MANO DERECHA de dibujo animado (v5, usuario: «da yuyu ese dedo, da miedo»): puño regordete con el índice corto y gordito, pulgar encima,
+   // manga oliva pegada; sin arrugas ni uña realista. La punta del índice empuja la púa por la izquierda.
+   if(k>-1&&k<25.5){const kc=Math.max(0,Math.min(24,Math.round(k))),tx=tipX(kc)+bend(kc),ty=BY-TL;const a=-.42;
+    X.save();X.translate(tx-38,ty+8);X.rotate(a);X.lineJoin='round';X.lineCap='round';
+    const shade=(cx,cy,rx,ry,r)=>{const g=X.createRadialGradient(cx-rx*.35,cy-ry*.45,4,cx,cy,Math.max(rx,ry)*1.15);g.addColorStop(0,'#fffdf8');g.addColorStop(.6,SK);g.addColorStop(1,SK2);return g;};
+    X.save();X.translate(16,34);X.filter='blur(10px)';X.fillStyle='rgba(0,0,0,.25)';X.beginPath();X.ellipse(240,30,300,120,0,0,7);X.fill();X.restore();X.filter='none';
+    // manga y puño de la guerrera
+    X.strokeStyle=INK;X.lineWidth=9;X.fillStyle='#a89a62';X.beginPath();X.moveTo(400,-150);X.lineTo(1500,-260);X.lineTo(1500,330);X.lineTo(400,190);X.closePath();X.fill();X.stroke();
+    X.fillStyle='#8e8150';X.beginPath();X.moveTo(400,-150);X.lineTo(470,-156);X.lineTo(470,196);X.lineTo(400,190);X.closePath();X.fill();X.stroke();
+    X.fillStyle='#c89a3a';X.beginPath();X.arc(436,140,14,0,7);X.fill();X.lineWidth=5;X.stroke();X.lineWidth=9;
+    // índice gordito (lo tapa el puño en la base)
+    const fing=new Path2D();fing.moveTo(46,-44);fing.lineTo(200,-50);fing.lineTo(200,52);fing.lineTo(46,46);fing.arc(46,1,45,Math.PI/2,Math.PI*1.5);fing.closePath();
+    X.fillStyle=shade(90,-10,120,50);X.fill(fing);X.stroke(fing);
+    X.fillStyle='#f7e2dc';X.beginPath();X.ellipse(30,-22,24,15,-.08,0,7);X.fill();X.strokeStyle='rgba(42,26,20,.75)';X.lineWidth=4;X.stroke();   // uña pequeña y sencilla
+    X.fillStyle='rgba(255,255,255,.9)';X.beginPath();X.ellipse(24,-26,8,4,-.1,0,7);X.fill();
+    // puño redondo
+    X.strokeStyle=INK;X.lineWidth=9;X.fillStyle=shade(300,20,140,120);X.beginPath();X.ellipse(300,24,140,122,-.08,0,7);X.fill();X.stroke();
+    // los otros tres dedos cerrados (bultos redondos por delante)
+    for(let j=0;j<3;j++){const cx=205+j*68,cy=112-j*6;X.fillStyle=shade(cx,cy,42,36);X.beginPath();X.ellipse(cx,cy,42,36,.1,0,7);X.fill();X.stroke();}
+    // pulgar encima, apoyado en el índice
+    const th=new Path2D();th.moveTo(330,-110);th.bezierCurveTo(270,-120,190,-96,170,-66);th.bezierCurveTo(158,-44,190,-30,222,-40);th.bezierCurveTo(260,-52,300,-62,340,-56);th.closePath();
+    X.fillStyle=shade(250,-70,90,40);X.fill(th);X.stroke(th);
+    X.restore();}
    X.setTransform(1,0,0,1,0,0);}
   else if(f.t==='vibra'){const [x,y]=P(f);const r=f.r||24;X.lineCap='round';   // v3 (88): la púa que vibra (arquitos a los dos lados de la punta)
    for(const sd of [-1,1])for(let i=0;i<2;i++){X.strokeStyle=`rgba(255,255,255,${.95-i*.35})`;X.lineWidth=Math.max(3,r*.2-i*1.5);X.beginPath();X.arc(x+sd*r*(.55+i*.45),y+r*.4,r*(.5+i*.25),sd>0?-1.1:Math.PI-.35,sd>0?.35:Math.PI+1.1);X.stroke();}}
