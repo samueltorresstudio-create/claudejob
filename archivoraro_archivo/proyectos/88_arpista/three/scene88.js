@@ -260,6 +260,31 @@ Object.assign(O3MK,{
  anillo3:()=>{const g=new THREE.Group();const geo=new THREE.TorusGeometry(.12,.026,10,32);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,T88(0xeee8dc,{transparent:true,opacity:.8,depthWrite:false}));g.add(m);g.userData.mat=m.material;
   g.userData.upd=e=>{m.material.opacity=e.o??.92;};return g;}
 });
+// ---- v2 del vídeo (usuario 17-12: «el clavado no se entiende», «la manivela tiene que girar»): CAÑÓN suelto 3D (origen = punto de la abrazadera de la tabla,
+// +y = hacia la boca), MANIVELA que gira (e.a = ángulo en radianes; eje hacia la trinchera, +z) y CAJÓN abierto de donde salen los cañones.
+Object.assign(O3MK,{
+ canon3:()=>{const g=new THREE.Group();const st=T88(0x6a7078),st2=T88(0xc8ccd0),br=T88(0xd8b048),dk=T88(0x141414);
+  const C=(y0,y1,r,m,seg=14)=>{const c=ADD(g,new THREE.CylinderGeometry(r,r,y1-y0,seg),m);c.position.y=(y0+y1)/2;return c;};
+  C(-.12,1.33,.03,st);C(1.275,1.356,.041,st2);C(1.33,1.359,.019,dk,12);C(.3,.37,.038,br);C(.62,.66,.035,br);C(-.21,-.09,.042,br);
+  const b=ADD(g,new THREE.SphereGeometry(.03,12,8),br);b.position.y=-.215;return g;},
+ manivela3:()=>{const g=new THREE.Group();const br=T88(0xd8b048),wd=T88(0x7a4a24),ir=T88(0x3a3a3c);
+  const hous=ADD(g,new THREE.BoxGeometry(.2,.26,.22),ir,inkM);hous.position.set(-.08,0,-.14);                        // caja de engranajes pegada a la tabla
+  const ax=ADD(g,new THREE.CylinderGeometry(.035,.035,.22,12),br);ax.rotation.x=Math.PI/2;ax.position.z=.0;
+  const rot=new THREE.Group();rot.position.z=.1;g.add(rot);
+  const gear=ADD(rot,new THREE.CylinderGeometry(.11,.11,.035,18),br);gear.rotation.x=Math.PI/2;
+  for(let k=0;k<12;k++){const t=ADD(rot,new THREE.BoxGeometry(.03,.03,.035),br,null);const a=k/12*Math.PI*2;t.position.set(Math.cos(a)*.12,Math.sin(a)*.12,0);t.rotation.z=a;}
+  const arm=ADD(rot,new THREE.BoxGeometry(.06,.34,.04),br);arm.position.set(0,-.17,.04);
+  const hd=ADD(rot,new THREE.CylinderGeometry(.03,.03,.18,10),wd);hd.rotation.x=Math.PI/2;hd.position.set(0,-.32,.13);
+  const ball=ADD(rot,new THREE.SphereGeometry(.075,14,10),T88(0xc0302a));ball.position.set(0,-.32,.23);              // bola roja: se ve dar vueltas
+  g.userData.upd=e=>{rot.rotation.z=e.a||0;};return g;},
+ cajon3:()=>{const g=new THREE.Group();const W=.5,H=.32,D=1.5;const wd=T88(0xa8743e),wd2=T88(0x7a5028),paja=T88(0xe0c070);
+  const bot=ADD(g,new THREE.BoxGeometry(W,.03,D),wd2,inkM);bot.position.y=.015;
+  for(const sx of [-1,1]){const s=ADD(g,new THREE.BoxGeometry(.03,H,D),wd,inkM);s.position.set(sx*(W/2-.015),H/2,0);}
+  for(const sz of [-1,1]){const s=ADD(g,new THREE.BoxGeometry(W,H,.03),wd,inkM);s.position.set(0,H/2,sz*(D/2-.015));}
+  const lid=ADD(g,new THREE.BoxGeometry(W+.04,.03,D),wd2,inkM);lid.position.set(-W/2-.03,H*.55,0);lid.rotation.z=1.5;     // tapa abierta, apoyada en el costado
+  for(let k=0;k<14;k++){const p=ADD(g,new THREE.CylinderGeometry(.004,.004,.14,4),paja,null);p.position.set((k%5-2)*.08,H-.04,(k*.37%1-.5)*D*.9);p.rotation.set(k*.7,0,1.2+k*.3);}
+  g.userData.top=H;return g;}
+});
 const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
  for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]);const i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k]();o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}

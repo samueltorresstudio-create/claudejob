@@ -26,7 +26,24 @@ const LOADIMG=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(i
 function charG(cam,ch){if(ch.hatOf&&!ch.svg){ch.svg=CAST82[ch.hatOf].hat(ch.id+'h');ch.pivot=ch.pivot||[590,420];ch.noCast=true;ch.H=ch.H||CAST82[ch.hatOf].H;}const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);
  const S=pxw*(ch.H||(CAST82[ch.who]&&CAST82[ch.who].H)||1.6)/1700;const pv=ch.pivot||[595,2100];
  return {f,pxw,S,g:'<g transform="translate('+f[0]+','+f[1]+') rotate('+(ch.rot||0)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g>'};}
-window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=cam;const C=document.getElementById('C'),X=C.getContext('2d');document.getElementById('L').innerHTML='';document.getElementById('bg').style.display='none';
+
+// ---- v2 del vídeo 88 (usuario: «tambalean», «la manivela no gira») ----
+// data-side en cada mano para saber cuál es la L y cuál la R
+if(window.ACT&&!ACT.__side){const _dA=ACT.drawArm;ACT.drawArm=(sh,A,ao)=>_dA(sh,A,ao).replace(/data-hand="1"/g,'data-hand="1" data-side="'+(sh[0]<600?'L':'R')+'"');ACT.__side=1;}
+// runW: {d:[dx,dz] dirección, L:[avance m, alto m], R:[…]}: los PIES se colocan en el MUNDO (el pie de apoyo queda clavado en el suelo)
+function prepRun(cam,ch){const r=ch.runW;if(!r)return;const air=ch.air||0,F=ch.foot,g=[F[0],F[1]-air,F[2]],f=proj(cam,F),u=proj(cam,[F[0],F[1]+1,F[2]]);
+ const S=Math.hypot(u[0]-f[0],u[1]-f[1])*(ch.H||(CAST82[ch.who]&&CAST82[ch.who].H)||1.6)/1700;const dl=Math.hypot(r.d[0],r.d[1])||1,dx=r.d[0]/dl,dz=r.d[1]/dl;
+ const IK=Object.assign({hip:[0,20],kneeOut:.5},ch.legIK||{});
+ for(const sd of ['L','R']){const v=r[sd];const q=proj(cam,[g[0]+dx*v[0],g[1]+v[1],g[2]+dz*v[0]]);IK[sd]=[(q[0]-f[0])/S*(ch.flip?-1:1),(q[1]-f[1])/S];}
+ ch.legIK=IK;}
+// reach: {L:[x,y,z], R:[x,y,z]}: la mano va a ese punto del mundo (se corrige la pose 4 veces midiendo dónde queda la mano dibujada)
+function handsXY(cam,ch){const G=charG(cam,Object.assign({},ch));let H=document.getElementById('HID');if(!H){H=document.createElementNS('http://www.w3.org/2000/svg','svg');H.id='HID';H.setAttribute('width',1080);H.setAttribute('height',1920);H.setAttribute('style','position:absolute;left:0;top:0;visibility:hidden');document.body.appendChild(H);}
+ H.innerHTML=G.g;const o={};H.querySelectorAll('[data-side]').forEach(e=>{const cs=e.querySelectorAll(':scope > circle');const b=cs.length?cs[cs.length-1]:e;const r=b.getBoundingClientRect();o[e.getAttribute('data-side')]=[r.x+r.width/2,r.y+r.height/2];});return [o,G.S];}
+function prepReach(cam,ch){const R=ch.reach;if(!R)return;ch.pose=JSON.parse(JSON.stringify(ch.pose||{L:{d:[-10,470]},R:{d:[-10,470]}}));
+ for(let it=0;it<5;it++){const [h,S]=handsXY(cam,ch);let ok=true;for(const sd of ['L','R']){if(!R[sd]||!h[sd]||!ch.pose[sd])continue;const t=proj(cam,R[sd]);const ex=(t[0]-h[sd][0])/S*(ch.flip?-1:1),ey=(t[1]-h[sd][1])/S;
+   if(Math.hypot(ex,ey)>3)ok=false;const d=ch.pose[sd].d;d[0]+=(sd==='L'?-ex:ex)*.95;d[1]+=ey*(d[1]>0?1.05:.95);}if(ok)break;}}
+window.PREP=(cam,chars)=>{for(const ch of chars){prepRun(cam,ch);prepReach(cam,ch);}};
+window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.PREP(cam,chars);window.__CH=chars;window.__CAM=cam;const C=document.getElementById('C'),X=C.getContext('2d');document.getElementById('L').innerHTML='';document.getElementById('bg').style.display='none';
  const bg=await LOADIMG(img);X.globalCompositeOperation='source-over';X.filter='none';X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);
  let D=null;if(depthSrc){const di=await LOADIMG(depthSrc);const dc=new OffscreenCanvas(1080,1920),dx=dc.getContext('2d');dx.drawImage(di,0,0);const a=dx.getImageData(0,0,1080,1920).data;D=new Float32Array(1080*1920);for(let i=0,j=0;i<D.length;i++,j+=4)D[i]=(a[j]*65536+a[j+1]*256+a[j+2])/16777215*400;}
  const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m[10]*p[2]+cam.m[14];window.__D=D;
@@ -55,8 +72,11 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
   // tono del sitio: un poco del color del suelo que le rebota
   ox.fillStyle=ch.tint||'rgba(170,140,80,.07)';ox.fillRect(0,0,1080,1920);ox.globalCompositeOperation='source-over';
   // --- lo que está delante lo tapa ---
-  if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
-   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/.12);q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
+  if(D){const fz=-zv(gF),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
+   // v2: el muñeco es un plano vertical: su profundidad cambia con la altura (si no, mirando desde arriba la tabla de detrás le tapa la cara)
+   const gH=[gF[0],gF[1]+1.6,gF[2]],fzH=-zv(gH),fyH=proj(cam,gH)[1],fyF=f[1],RZ=new Float32Array(1920);
+   for(let y=0;y<1920;y++){const u=(fyF-y)/((fyF-fyH)||1);RZ[y]=Math.max(.3,fz+(fzH-fz)*Math.max(-.3,Math.min(1.6,u)));}
+   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];const fz=RZ[(i/1080)|0];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/.12);q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
   X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)
 };
@@ -125,6 +145,10 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
    const b=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]];const pts=[];for(let i=0;i<=28;i++){const t=i/28*Math.PI*2,c=Math.cos(t)*f.r,s2=Math.sin(t)*f.r;pts.push(proj(cam,[f.p[0]+a[0]*c+b[0]*s2,f.p[1]+a[1]*c+b[1]*s2,f.p[2]+a[2]*c+b[2]*s2]));}
    X.lineJoin='round';X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=f.w||5;X.beginPath();pts.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.stroke();
    X.globalAlpha*=.45;X.lineWidth=(f.w||5)*2.6;X.strokeStyle='rgba(255,236,190,.6)';X.stroke();}
+  else if(f.t==='traz'){   // v2 del vídeo: trazadora del cañón al enemigo (a = cabeza de la bala, b = cola), dorada con halo
+   const a=proj(cam,f.a3),b=proj(cam,f.b3);X.lineCap='round';
+   for(const [w,col,bl] of [[(f.w||7)*3.2,'rgba(255,170,40,.35)',8],[(f.w||7)*1.4,'rgba(255,210,90,.85)',2],[(f.w||7)*.55,'rgba(255,252,225,1)',0]]){X.filter=bl?'blur('+bl+'px)':'none';const g=X.createLinearGradient(b[0],b[1],a[0],a[1]);g.addColorStop(0,'rgba(255,200,80,0)');g.addColorStop(1,col);X.strokeStyle=g;X.lineWidth=w;X.globalAlpha=f.al??1;X.beginPath();X.moveTo(b[0],b[1]);X.lineTo(a[0],a[1]);X.stroke();}
+   X.filter='none';X.globalAlpha=1;}
   else if(f.t==='rastro'){   // v15: estela de aire detrás de algo que vuela (puntos del mundo, se desvanece hacia atrás)
    const q=f.pts.map(p=>proj(cam,p));X.lineCap='round';
    for(const [wm,al,bl] of [[3.2,.35,10],[1.4,.5,3],[.35,.8,0]]){X.filter=bl?'blur('+bl+'px)':'none';for(let i=1;i<q.length;i++){X.globalAlpha=(f.a??1)*al*(i/q.length);X.strokeStyle='rgb(255,250,235)';X.lineWidth=(f.w||8)*wm*(.25+.75*i/q.length);X.beginPath();X.moveTo(q[i-1][0],q[i-1][1]);X.lineTo(q[i][0],q[i][1]);X.stroke();}}X.filter='none';X.globalAlpha=1;}
