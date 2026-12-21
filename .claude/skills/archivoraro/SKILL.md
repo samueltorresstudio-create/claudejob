@@ -145,5 +145,6 @@ Render con el kit del proyecto (en el PC con `GPU=1` o en la nube, según diga e
 - Personajes distinguibles por silueta, no solo por color (casco, gorra, boina, gafas, bigote).
 - **No cambiar planos ni cámara que el usuario ya vio sin preguntar** (foto antes/después).
 - Historias INVENTADAS permitidas (el usuario, 10-12-2026): no hace falta comprobar datos en la web; solo que la historia tenga lógica y se entienda.
+- ⛔ Si el usuario pide INVENTOS (21-12-2026): objeto FABRICADO con piezas y nombre (el arpa, el erizo, el fusil columpio), absurdo pero verosímil, en trinchera, 1 soldado + 1 objeto vs 1 enemigo; puede ser inventado. NO trucos, tácticas, obstáculos sin diseño ni objetos ya existentes (bate, tronco). Detalle en `references/quejas_usuario.md` (21-12-2026).
 - Con cada descripción, da también un comentario para fijar con una pregunta.
 - Si algo ya está publicado y tiene un fallo, no propongas resubirlo: corrígelo en la parte siguiente o con un comentario fijado.
