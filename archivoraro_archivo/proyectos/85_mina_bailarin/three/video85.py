@@ -230,7 +230,7 @@ def tank_x(T):
 # El usuario: «es muy soso, añade más animaciones, que no se repitan; en los vídeos que te pasé a cada rato pasa algo distinto».
 # Lista de momentos (2–4 por frase, ninguno igual): ver movimiento85.md · «v2 momentos».
 BL0, BL1, BL2, BL3 = MINES[0], MINES[1], MINES[2], MINES[3]
-SX = [-10.8, 4.8]; SK = [-10.6, 3.6]; GD = [-11.1, 2.4]
+SX = [-9.15, 4.35]; SK = [-5.25, -.25]; GD = [-5.62, .73]; LETRERO = [-6.47, 1.22]   # v16: el grupo cabe grande en el encuadre vertical (antes a 3–6 m unos de otros)
 HH = {"bl": 1.94, "sx": 1.84, "sk": 1.82, "gd": 1.74, "ce": 1.82, "ea": 1.86, "eb": 1.78, "co": 1.76, "ca": 1.78, "cb": 1.78, "cn": 1.8, "rd": 1.82}
 HATK = 1.19                                   # la gorra (pivote) está a 1,19·H sobre los pies
 FX = []                                       # efectos fijos [tipo, x, y|None, z, t0, escala, dir, dy]
@@ -309,7 +309,7 @@ def gorra(who, base, T, t0, dur, dx=0, dz=0, up=1.0, spin=540, fin=None, hatch_u
 def gorra_viva(T, t0, dur): return t0 <= T < t0 + dur
 
 # ===== frases 1–6: el bailarín, el sargento, el sij y el gordito =====
-R0 = T0[0]; SEQ0 = [(R0 + .15, .55, "normal", .45), (R0 + 1.25, .75, "estrella", .78), (R0 + 2.55, .62, "giro", .55)]   # v5: 3 saltos (antes 5: «repetitivo»)
+R0 = T0[0]; T_CAIDA = R0 + .42; SEQ0 = [(R0 + 1.25, .75, "estrella", .78), (R0 + 2.55, .62, "giro", .55)]   # v5: 3 saltos (antes 5: «repetitivo»)
 R1 = T0[1]; SEQ1 = []
 R5 = T0[5]; SEQ5 = []
 landings(SEQ0, BL0); landings(SEQ1, BL0); landings(SEQ5, BL3)
@@ -324,6 +324,10 @@ def ours(T):
     bl = dict(who="bl", id="bl", dy=MINA, foot=list(BL0), look=[-6, -4])
     if T < T0[1]:
         bl = salto_seq(bl, T, SEQ0); bl["face"] = faces(T, [(0, "k_contento"), (1.2, "k_sorpresa"), (2.1, "k_contento"), (2.5, "k_chulo")])
+        if T < T_CAIDA:   # v16 GANCHO: cae del cielo con los dos pies encima de la mina
+            u = (T - R0) / .42; f = math.sin(T * 40); bl.update(air=4.6 * (1 - u * u) if u < 1 else 0, squash=-.10, face="k_contento", legIK={"hip": [0, -20], "L": [-60, -90 * (1 - u)], "R": [60, -90 * (1 - u)], "kneeOut": .5, "fijo": 1}, pose=P2([300 + 40 * f, -470], [300 - 40 * f, -470]), fija=1)
+        elif T < T_CAIDA + .55:
+            x = (T - T_CAIDA) / .55; bl.update(squash=.20 * math.exp(-x * 4) * math.cos(x * 10), legIK={"hip": [0, 150 * (1 - x) ** 2], "L": [-60, 0], "R": [60, 0], "kneeOut": .8}, pose=P2([mix(440, 300, x), mix(60, -300, x)], [mix(440, 300, x), mix(60, -300, x)]), face="k_contento" if x > .3 else "k_sorpresa")
         if 3.3 < T - R0 <= 4.45: k = ss(3.3, 3.6, T - R0); bl.update(pose=JARRAS, face="k_chulo", lean=-6 * k, head=[0, -10 * k, -8 * k], look=[0, -6])   # se planta en jarras, chulo
         if T > R0 + 4.45: bl.update(pose=P2([240, 260], [240, 260]), face="k_chulo", look=[0, 14], head=[0, 12, 8], lean=6)   # «…con los dos pies»: se señala los pies
     elif T < T0[2]:
@@ -373,21 +377,22 @@ def ours(T):
     out.append(sx)
     h = gorra("sx", SX, T, T0[1] + 1.9, 1.05, dx=-.25, dz=.1, up=.9, spin=560)
     if h: out.append(h)
+    if T0[4] + 1.6 < T < T0[5] + 1.2 and False: pass
     # --- el sij y el gordito llegan andando y se burlan; el gordito se cae de la risa
     if T >= T0[3] - .2:
-        sk = walker(dict(who="sk", id="sk", face="k_contento", look=[14, 0]), [-13.4, 0.6], SK, 0, 1.8, tau3, 1.82)
-        gd = walker(dict(who="gd", id="gd", face="k_contento", look=[14, 0]), [-14.2, -.2], GD, .0, 1.15, tau3, 1.74)
+        sk = walker(dict(who="sk", id="sk", face="k_contento", look=[-14, 0]), [-3.9, -3.4], SK, .1, 1.5, tau3, 1.82); sk["flip"] = True
+        gd = walker(dict(who="gd", id="gd", face="k_contento", look=[-14, 0]), [-3.4, -2.6], GD, .0, 1.15, tau3, 1.74)
         if tau3 >= 1.8:
             if T < T0[4]: sk.update(pose=SENALA, risa=1, lean=-5, habla=1)
             elif T < T0[5]:
                 k = spring(tau4 / .5); sk.update(face="k_chulo", habla=1, lean=14 * k, head=[0, 18 * k, 10 * k], pose=P2([-10, 470], [mix(-10, 430, k), mix(470, 120, k)]))
-            else: sk.update(pose=P2([200, 120 + 60 * math.sin(T * 14)], [200, 120 - 60 * math.sin(T * 14)]), face="k_contento", look=[14, 0])   # aplaude
+            else: sk.update(pose=P2([200, 120 + 60 * math.sin(T * 14)], [200, 120 - 60 * math.sin(T * 14)]), face="k_contento", look=[-14, 0])   # aplaude
         if 1.15 <= tau3 and T < T0[4] + .6:   # pinta «EL BAILARÍN» en el letrero con la brocha
             b = math.sin(T * 13); gd.update(face="k_esfuerzo" if tau3 < 2.4 else "k_contento", look=[-14, -4], lean=-8, head=[0, 8, -10],
                                             pose=P2([380 + 50 * b, -430 + 50 * math.cos(T * 9)], [-10, 470], l={"prop": "pincel", "ps": .8}), fija=1)
         elif tau3 >= 2.1:
-            gd.update(pose=RISA, risa=1, lean=10 + 6 * abs(math.sin(T * 8)), head=[0, 22, 8], look=[-12, 0] if T < T0[4] else [14, 0])
-            gd = carcajada(gd, T, T0[4] + .8, T0[5] + 1.6)
+            gd.update(pose=RISA, risa=1, lean=10 + 6 * abs(math.sin(T * 8)), head=[0, 22, 8], look=[-14, 0])
+            gd = carcajada(gd, T, T0[4] + .8, T0[5] + 1.0)
         out += [sk, gd]
     return out
 
@@ -436,7 +441,7 @@ def enemigos_b4(T):
 
 # ===== frase 9: pisan una (nada, de puntillas y con los ojos como platos), pisan otra (nada), el otro lo celebra =====
 fx("arena", MINES[8][0], None, MINES[8][1], round(T0[8] + 1.2, 3), 1.0); fx("arena", MINES[7][0], None, MINES[7][1], round(T0[8] + 3.3, 3), 1.0)
-fx("polvo", 12.9, None, 2.1, round(T0[8] + 4.35, 3), .8)
+fx("polvo", 10.5, None, .35, round(T0[8] + 4.35, 3), .8)
 def soldados_b5(T):
     tau = T - T0[8]; out = []
     m1, m2 = MINES[8], MINES[7]
@@ -450,23 +455,26 @@ def soldados_b5(T):
         x = tau - 3.3; ea = dict(who="ea", id="ea", foot=list(m2), dy=MINA, face=faces(x, [(0, "k_sorpresa"), (.6, "k_contento")]), look=[0, 14] if x < .6 else [-12, 0],
                                  pose=P2([380, -60], [380, -60]) if x < .6 else P2([260, -380], [260, -380]), legIK={"hip": [0, 70 * (1 - ss(.5, .9, x))], "L": [-40, 0], "R": [40, 0], "kneeOut": .6})
         if x > .6: ea = baile(ea, T, 5); ea["face"] = "k_contento"
-    eb = walker(dict(who="eb", id="eb", face="k_sorpresa", look=[-10, 8]), [16.2, 2.4], [12.9, 2.1], .4, 3.0, tau, 1.78)
-    if tau > 3.0: eb.update(face="k_contento", pose=SENALA, look=[-12, 0])
+    eb = walker(dict(who="eb", id="eb", face="k_sorpresa", look=[-10, 8]), [16.2, 2.6], [10.5, .35], .6, 3.5, tau, 1.78)
+    if tau > 3.5: eb.update(face="k_contento", pose=SENALA, look=[-12, 0])
     if tau > 4.0: eb.update(air=.35 * math.sin(math.pi * min(1, (tau - 4.0) / .35)), pose=UP)   # bote de alegría
     out += [ea, eb]
-    out.append(dict(who="ce", id="ce", foot="hatch", up=1.0, face="k_chulo", pose=P2([120, 430], [470 + 60 * max(0, math.sin(tau * 5)), -160]), lean=5, look=[-14, 2], habla=1))
     return out
 
 # ===== frases 10–11: el motor ruge (humo negro, tirón), los suyos le vitorean al pasar; la arena tiembla sobre la mina =====
 fx("escape", X0_GO + 2.7, None, .55, round(T_GO - .25, 3), 1.3, 1, 1.4); fx("escape", X0_GO + 2.7, None, -.55, round(T_GO + .45, 3), 1.0, 1, 1.4)
 for _k in range(7): fx("arena", MINES[8][0], None, MINES[8][1], round(T0[10] + .1 + _k * .3, 3), .6 + _k * .12)
+T_SUBE = .95
 def avance(T):
     tau = T - T0[9]; out = []
     jab = max(0, math.sin(tau * 6)) ** 2
     out.append(dict(who="ce", id="ce", foot="hatch", up=1.0, face=faces(tau, [(0, "k_chulo"), (1.4, "k_contento"), (2.8, "k_chulo")]), pose=P2([120, 430], [470 + 60 * jab, -280 - 60 * jab]) if tau > .6 else P2([300, -460], [300, -460]), lean=6, look=[-14, 0], habla=1))
+    if tau < T_SUBE + .5:   # «se sube a su tanque»: cae del cielo de cabeza dentro de la escotilla
+        c = out[-1]; u = (tau - T_SUBE + .55) / .55; f = math.sin(T * 30); x = tau - T_SUBE
+        if u < 1: c.update(air=max(0, 7.5 * (1 - max(0, u) ** 2)), rot=-540 * (1 - max(0, u)), pivot=[595, 1250], pose=P2([330 + 60 * f, -440], [330 - 60 * f, -440]), face="k_contento", fija=1, noCast=True, habla=0)
+        else: c.update(up=1.0 + .75 * math.exp(-x * 7) * math.cos(x * 16), squash=.10 * math.exp(-x * 8), pose=P2([300, -460], [300, -460]))
     w = math.sin(T * 9)
-    out.append(dict(who="ea", id="ea", foot=[22.6, 3.3], face=faces(tau, [(0, "k_contento"), (1.8, "k_sorpresa"), (2.6, "k_contento")]), look=[12, -2], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]), lean=-6, head=[0, -10, -6]))
-    out.append(dict(who="eb", id="eb", foot=[25.0, 3.0], face="k_contento", look=[14, 0], pose=P2([300 + 60 * w, -460], [300 - 60 * w, -460]), air=.25 * abs(math.sin(T * 5)) if tau > 1.2 else 0))
+    out.append(dict(who="ea", id="ea", foot=[22.0, 3.35], face=faces(tau, [(0, "k_contento"), (1.8, "k_sorpresa"), (2.6, "k_contento")]), look=[12, -2], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]), lean=-6, head=[0, -10, -6]))
     return out
 
 # ===== frases 12–13: el baño (personajes a escala: el bailarín deja caer la pluma; el sargento suelta el coche) =====
@@ -475,12 +483,12 @@ SX_MANO = [360, 400]          # brazo del sargento hacia la báscula (la mano co
 def bano(T):
     i = 11 if T < T0[12] else 12; tau = T - T0[11]; out = []
     y = 23.04688
-    bl = dict(who="bl", id="bl", foot=[BO[0] - .12, y, BO[2] - 1.05], look=[8, 10])
+    bl = dict(who="bl", id="bl", foot=[BO[0] + .0, y, BO[2] - .92], look=[8, 10])
     if tau < .5: bl.update(face="k_chulo", pose=P2([-10, 470], [330, -40]), head=[0, 10, 4])
     elif tau < 3.2: bl.update(face=faces(tau, [(0, "k_contento"), (1.8, "k_chulo")]), pose=P2([-10, 470], [330, 40]), head=[0, 14, 4], look=[0, 14])
     else: bl.update(face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 2.2, "k_contento")]), pose=P2([-40, 280], [-40, 280], l={"out": "out"}, r={"out": "out"}) if tau < D[11] + .6 else UP, look=[4, 12])
     out.append(bl)
-    sx = dict(who="sx", id="sx", foot=[BO[0] + .62, y, BO[2] - 1.1], look=[-8, 10], face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 1.8, "k_contento")]),
+    sx = dict(who="sx", id="sx", foot=[BO[0] + .74, y, BO[2] - 1.0], look=[-8, 10], face=faces(tau, [(0, "k_chulo"), (D[11] + .6, "k_sorpresa"), (D[11] + 1.8, "k_contento")]),
               pose=P2([-10, 470], SX_MANO) if tau < D[11] + .75 else P2([300, -440], [300, -440]))
     if tau > 1.5: out.append(sx)
     h = gorra("bl", [bl["foot"][0], bl["foot"][2]], T, T0[11] + D[11] + .6, .9, dx=-.25, up=.5, spin=360)
@@ -571,30 +579,26 @@ fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + T_ASOMA + .62, 3), 1.6, -1); fx("t
 # ===== frase 16: el sargento llega, mira a los lados, tantea la mina con el pie, se sube y baila; todos se le unen; se le vuela el quepis =====
 R15 = T0[15]
 SEQ15 = [(R15 + 3.55, .55, "normal", .45), (R15 + 4.2, .6, "encogido", .55)]
-landings(SEQ15, BL0)
-fx("arena", BL0[0], None, BL0[1], round(R15 + 2.95, 3), 1.0); fx("arena", BL0[0], None, BL0[1], round(R15 + 3.25, 3), 1.0)
+S15 = [BL2[0], BL2[1]]; SA = [S15[0] - .15, S15[1] + .33]   # v16: «la mina de al lado» (BL2); SA = donde se para a tantearla
+landings(SEQ15, S15)
+fx("arena", S15[0], None, S15[1], round(R15 + 2.95, 3), 1.0); fx("arena", S15[0], None, S15[1], round(R15 + 3.25, 3), 1.0)
 def final(T):
     tau = T - R15; out = []
-    sx = walker(dict(who="sx", id="sx", face="k_chulo", look=[12, 0]), [-10.6, 4.2], list(BL0), .2, 2.2, tau, 1.84)
-    if 2.2 <= tau < 2.9:   # mira a un lado y a otro (que nadie le vea)
+    sx = walker(dict(who="sx", id="sx", face="k_chulo", look=[12, 0]), [-8.6, 6.3], SA, .15, 2.1, tau, 1.84)
+    if 2.1 <= tau < 2.9:   # mira a un lado y a otro (que nadie le vea)
         lk = -16 if tau < 2.55 else 16; sx.update(face="k_chulo", look=[lk, 0], head=[0, 0, lk * .6], lean=lk * .2, pose=P2([-10, 470], [-10, 470]))
     elif 2.9 <= tau < 3.55:   # tantea la mina con la punta del pie
-        tap = abs(math.sin((tau - 2.9) * 9.7)); sx.update(face="k_sorpresa", foot=[BL0[0] - .35 * ss(2.9, 3.08, tau), BL0[1]], legIK={"hip": [0, 30], "L": [-20, 0], "R": [160, -90 * tap], "kneeOut": .3}, pose=P2([300, -60], [300, -60]), lean=-8, look=[10, 14])
-    elif 3.55 <= tau < 4.85: sx = salto_seq(dict(sx, foot=[BL0[0] - .35 * (1 - ss(3.6, 4.0, tau)), BL0[1]], dy=MINA * ss(3.6, 4.0, tau)), T, SEQ15); sx["face"] = "k_sorpresa" if tau < 4.2 else "k_contento"
-    elif tau >= 4.85: sx = baile(dict(sx, foot=list(BL0), dy=MINA, face="k_contento"), T)
+        tap = abs(math.sin((tau - 2.9) * 9.7)); sx.update(face="k_sorpresa", foot=list(SA), legIK={"hip": [0, 30], "L": [-20, 0], "R": [160, -90 * tap], "kneeOut": .3}, pose=P2([300, -60], [300, -60]), lean=-8, look=[10, 14])
+    elif 3.55 <= tau < 4.85: sx = salto_seq(dict(sx, foot=mix(SA, S15, ss(3.6, 4.0, tau)), dy=MINA * ss(3.6, 4.0, tau)), T, SEQ15); sx["face"] = "k_sorpresa" if tau < 4.2 else "k_contento"
+    elif tau >= 4.85: sx = baile(dict(sx, foot=list(S15), dy=MINA, face="k_contento"), T)
     if tau > 5.9: sx["noHat"] = True
     out.append(sx)
-    h = gorra("sx", BL0, T, R15 + 5.9, 1.0, dx=-.6, dz=.5, up=1.2, spin=500, fin="suelo")
+    h = gorra("sx", S15, T, R15 + 5.9, 1.0, dx=.7, dz=.4, up=1.2, spin=500, fin="suelo")
     if h: out.append(h)
-    bl = dict(who="bl", id="bl", foot=list(BL1), dy=MINA, face=faces(tau, [(0, "k_sorpresa"), (2.6, "k_contento")]), look=[-14, 0], pose=REPOSO if tau < 2.6 else P2([260, -380], [260, -380]))
-    if tau > 4.0: bl = baile(dict(bl), T, 2)
+    bl = dict(who="bl", id="bl", foot=list(BL1), dy=MINA, face=faces(tau, [(0, "k_contento"), (1.2, "k_sorpresa"), (2.6, "k_contento")]), look=[14, 0], pose=REPOSO if tau < 2.6 else P2([260, -380], [260, -380]))
+    if tau < 1.2 or tau > 4.0: bl = baile(dict(bl), T, 2)
     if 5.6 < tau < 6.4: bl = piruleta(bl, T, R15 + 5.6, .8, 3); bl["face"] = "k_contento"
     out.append(bl)
-    sk = dict(who="sk", id="sk", foot=[-11.4, 1.0], face="k_contento", pose=RISA, risa=1, lean=-8, look=[14, 0])
-    gd = dict(who="gd", id="gd", foot=[-11.9, -.4], face=faces(tau, [(0, "k_sorpresa"), (2.4, "k_contento")]), pose=RISA, risa=1, lean=10, head=[0, 20, 8], look=[14, 0])
-    if 4.0 < tau < 5.4: sk.update(pose=P2([150, 160 + 70 * math.sin(T * 14)], [150, 160 - 70 * math.sin(T * 14)]), risa=0); gd.update(pose=P2([150, 160 - 70 * math.sin(T * 14)], [150, 160 + 70 * math.sin(T * 14)]))
-    if tau >= 5.4: sk = baile(sk, T, 4); gd = baile(gd, T, 6); gd["face"] = "k_contento"
-    out += [sk, gd]
     return out
 
 
@@ -602,7 +606,7 @@ def final(T):
 # riéndose sentados tan tranquilos»): 4 tanques avanzan y revientan uno a uno al fondo; en primer plano tres de los nuestros sentados
 # en cajas de munición bajo una sombrilla, DE ESPALDAS a los tanques (de cara a cámara), se ríen; el sargento y el bailarín bailan al fondo.
 R16 = T0[16]
-XT = [(-3.2, 19.5, .9, 2.6), (2.9, 22.5, 2.1, 2.4), (-.3, 27.0, 3.2, 2.7), (1.6, 32.5, 4.4, 2.5)]   # v7: más cerca (revientan a ~14 m de los sentados) y dentro del encuadre   # (z, x al empezar, BUM relativo, velocidad)
+XT = [(-3.5, 17.5, .9, 2.6), (3.3, 21.0, 2.1, 2.4), (-.5, 33.5, 3.2, 2.7), (-4.9, 36.0, 4.4, 2.5)]   # v7: más cerca (revientan a ~14 m de los sentados) y dentro del encuadre   # (z, x al empezar, BUM relativo, velocidad)
 if os.environ.get("BOOM2"):   # con voz: el primer tanque revienta en el «¡BUM!» de la frase 17 (los demás se corren igual)
     _d = float(os.environ["BOOM2"]) - R16 - XT[0][2]; XT = [(z, x0, tb + _d, v) for (z, x0, tb, v) in XT]
 def xt16(T):
@@ -612,14 +616,15 @@ def xt16(T):
         a = tau - tb; burn = 1 if a >= .05 else 0
         dy = .0; tilt = .006 * math.sin(T * 23 + j); turY = 0; roll = 0
         if a >= 0:
-            dy = max(0, 2.6 * a - 4.9 * a * a) if a < .53 else .12 * abs(math.sin((a - .53) * 9)) * math.exp(-(a - .53) * 4)
-            tilt = .16 * math.exp(-2.2 * a) * math.sin(min(a, 1.4) * 3.2) + .03
-            turY = max(0, 3.2 * a - 4.9 * a * a) if a < .65 else 0
+            dy = 4 * 1.7 * (a / .85) * (1 - a / .85) if a < .85 else .14 * abs(math.sin((a - .85) * 9)) * math.exp(-(a - .85) * 4)
+            tilt = -.34 * math.sin(math.pi * min(1, a / .85)) + .03
+            turY = 4 * 1.7 * (a / 1.1) * (1 - a / 1.1) if a < 1.1 else 0
             roll = .05 * (1 if j % 2 else -1) * min(1, a * 3)
         xt.append([round(x, 3), z, math.pi + (.06 if j % 2 else -.05), round(dy, 4), round(tilt, 4), burn, round(turY, 4), round(roll, 4), round(v * u, 3)])
-        if a >= -.05: booms.append([round(x0 - v * (tb + 1.5) - 2.4, 3), z + .9, round(R16 + tb, 3), 1.35])
+        if a >= -.05: booms.append([round(x0 - v * (tb + 1.5) - 2.4, 3), z + .9, round(R16 + tb, 3), 1.35, 1])
     return xt, booms
-SEAT = {"cn": (-.6, .0), "gd": (-1.6, -1.2), "sk": (-1.6, 1.25)}   # v7: abajo y abiertos a los lados, dejan ver los tanques   # en el campo, delante de la alambrada; cn detrás, entre los dos
+SEAT = {"cn": (-.5, .0), "gd": (-1.25, -.98), "sk": (-1.25, 1.02)}   # v7: abajo y abiertos a los lados, dejan ver los tanques   # en el campo, delante de la alambrada; cn detrás, entre los dos
+def cae16(x): return max(0, 6.5 * (1 - (x / .42) ** 2)) if x < .42 else .22 * abs(math.sin((x - .42) * 13)) * math.exp(-(x - .42) * 9)
 SIT = {"hip": [0, 255], "L": [-125, 0], "R": [125, 0], "kneeOut": 1.0}
 def sentados(T):
     tau = T - R16; out = []
@@ -642,6 +647,8 @@ def sentados(T):
         k = ss(D[16] - 1.3, D[16] - 1.0, tau); w = math.sin(T * 9)
         for c in (cn, sk, gd): c.update(face="k_contento", pose=P2([200 + 40 * w, -470], [200 - 40 * w, -470]), risa=1)
     out += [cn, gd, sk]
+    if tau < .6:   # v16: caen del cielo ya sentados en sus cajas (con ellas) y rebotan
+        for c in (cn, sk, gd): c.update(air=cae16(tau), face="k_contento", pose=P2([300, -440], [300, -440]), squash=.12 * math.exp(-max(0, tau - .42) * 12) * (tau > .42)); c.pop("sacude", None)
     # al fondo siguen bailando
     # v7: el sargento y el bailarín ya no salen aquí (tapaban los tanques)
     return out
@@ -664,7 +671,7 @@ def fondo_v2(T):
 
 # ---------------- cámara por frase (coordenadas del mundo) ----------------
 def C(t, p, l, f=42): return (t, p, l, f)
-def fit(pts, az, ch=1.9, fov=42, k=.78, top=2.3, look_h=1.15, extra=0):
+def fit(pts, az, ch=1.9, fov=42, k=.86, top=2.3, look_h=1.62, extra=0):
     """Cámara que encuadra a todos los pts [(x,z) o (x,z,alto)] mirando en la dirección az (grados, en el plano x-z):
     nadie cortado por los bordes (k = fracción del ancho útil), y la cabeza (top m) dentro por arriba."""
     a = math.radians(az); v = [math.cos(a), math.sin(a)]; r = [-v[1], v[0]]
@@ -681,40 +688,49 @@ def fit(pts, az, ch=1.9, fov=42, k=.78, top=2.3, look_h=1.15, extra=0):
     g = HG(*c)
     return [c[0] - v[0] * dist, g + ch, c[1] - v[1] * dist], [c[0], g + look_h, c[1]], fov
 def F(t, pts, az, **kw): p, l, f = fit(pts, az, **kw); return (t, p, l, f)
-def cam_seg(i, tau):
+def cam_seg(i, tau):   # v16: cámara más baja y cercana (menos arena vacía), y los viajes van hacia delante o hacia atrás, sin latigazos laterales
     d = D[i]
-    if i == 0: return path([F(0, [(-7.4, 3.4, 2.9)], -128, ch=1.3, fov=40, extra=2.2), F(d, [(-7.4, 3.4, 2.9)], -122, ch=1.45, fov=38, extra=.4)], tau)
-    if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), (-10.8, 4.8)], -150, ch=1.8), F(d, [(-7.4, 3.4, 2.8), (-10.8, 4.8)], -140, ch=1.9, fov=40)], tau)
-    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), (-10.8, 4.8), (-5.9, 2.7)], -150, ch=1.8, fov=42, k=.82), F(d, [(-4.6, 3.8, 2.8), (-10.8, 4.8), (-5.9, 2.7)], -158, ch=1.8, fov=42, k=.82)], tau)
-    if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-10.8, 4.8), (-12.4, 1.6), (-11.9, 3.0, 3.0)], -163, ch=2.0, fov=42, k=.85), F(d, [(-4.6, 3.8, 2.6), (-10.8, 4.8), (-10.6, 3.6), (-11.1, 2.4), (-11.9, 3.0, 3.0)], -168, ch=1.9, fov=42, k=.85)], tau)
-    if i == 4: return path([F(0, [(-4.6, 3.8, 2.6), (-10.6, 3.6), (-11.1, 2.4)], -172, ch=1.7, fov=40, k=.85), F(d, [(-4.6, 3.8, 2.6), (-10.6, 3.6), (-11.1, 2.4)], -176, ch=1.6, fov=38, k=.85)], tau)
-    if i == 5: return path([C(0, [-12.6, 2.3, 7.2], [-3.0, 1.3, 2.8], 44), C(d * .7, [-11.0, 3.0, 7.6], [-1, 1.2, 2.5], 44), C(d, [-9.0, 5.0, 7.0], [20, 1.5, 0], 46)], tau)
-    if i == 6: return path([C(0, [47.6, 4.0, 9.6], [56.2, 4.3, .8], 38), C(d, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37)], tau)
-    if i == 7: return path([C(0, [49.4, 3.8, 9.8], [56.8, 4.4, .6], 37), C(d, [50.6, 3.7, 9.6], [57.0, 4.3, .4], 36)], tau)
-    if i == 8: return path([F(0, [(14.5, 1.6), (16.2, 2.4)], -112, ch=1.6, fov=42), F(d * .45, [(11.5, 1.25), (14.5, 2.3)], -118, ch=1.5, fov=42), F(d, [(9.0, -1.25, 2.6), (12.9, 2.1, 2.6)], -125, ch=1.5, fov=42)], tau)
-    if i == 9: return path([C(0, [10.5, 1.1, 3.6], [30, 1.6, .9], 30), C(d, [11.0, .9, 3.0], [27, 1.5, 1.0], 28)], tau)
-    if i == 10: return path([C(0, [9.0, .45, 1.9], [13, .5, 1.25], 34), C(d, [9.8, .32, 1.6], [12.6, .25, 1.25], 32)], tau)
+    if i == 0: return path([F(0, [(-7.4, 3.4, 2.9)], -126, ch=.75, fov=46, extra=1.6, look_h=1.75), F(.55, [(-7.4, 3.4, 2.9)], -127, ch=.8, fov=46, extra=1.1, look_h=1.6), F(d, [(-7.4, 3.4, 2.9)], -131, ch=1.15, fov=40, extra=.3)], tau)
+    if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), SX], -140, ch=1.15), F(d, [(-7.4, 3.4, 2.8), SX], -134, ch=1.05, fov=39)], tau)
+    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.6, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
+    if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-5.62, .73), (-6.47, 1.22, 3.0)], -150, ch=1.2, fov=42), F(d, [(-4.6, 3.8, 2.6), GD, SK], -152, ch=1.15, fov=42, k=.8)], tau)
+    if i == 4: return path([F(0, [(-4.6, 3.8, 2.6), GD, SK], -151, ch=1.1, fov=41, k=.8), F(d, [(-4.6, 3.8, 2.7), (-5.0, 1.0)], -138, ch=1.0, fov=40)], tau)
+    if i == 5: return path([F(0, [(-4.6, 3.8, 2.7)], -122, ch=1.0, fov=42, extra=.9), F(1.0, [(-4.6, 3.8, 2.8)], -88, ch=1.05, fov=42, extra=1.1), F(1.75, [(-3.0, 2.8, 2.8)], -56, ch=1.15, fov=42, extra=1.1), F(2.5, [(-3.0, 2.8, 2.8)], -36, ch=1.4, fov=43, extra=1.0), C(d + .1, [-7.4, 2.9, 5.2], [16, 1.9, .5], 45)], tau)
+    if i == 6: return path([C(0, [48.2, 3.5, 9.0], [56.3, 4.75, .8], 38), C(d, [50.0, 3.4, 9.2], [56.7, 4.8, .6], 37)], tau)
+    if i == 7: return path([C(0, [50.0, 3.4, 9.2], [56.7, 4.8, .6], 37), C(d, [50.9, 3.3, 8.8], [56.8, 4.75, .4], 36)], tau)
+    if i == 8: return path([F(0, [(14.3, 1.6), (16.0, 2.5)], -55, ch=1.1, fov=42), F(1.1, [(11.7, 1.3), (14.6, 2.0)], -57, ch=1.05, fov=42), F(2.2, [(11.3, 1.1), (13.0, 1.35)], -57, ch=1.05, fov=41), F(3.3, [(9.0, -1.25, 2.6), (10.9, .5, 2.6)], -52, ch=1.05, fov=42, k=.8), F(d, [(9.0, -1.25, 2.6), (10.5, .35, 2.6)], -48, ch=1.05, fov=42, k=.82)], tau)
+    if i == 9: return path([C(0, [11.5, .85, 3.5], [30, 3.3, .9], 31), C(d, [12.2, .7, 3.0], [27, 2.7, 1.0], 31)], tau)
+    if i == 10: return path([C(0, [9.0, .45, 1.9], [13, .72, 1.25], 36), C(d, [9.8, .30, 1.62], [12.6, .42, 1.25], 34)], tau)
     if i in (11, 12):   # báscula del baño (decorado aparte, corte 1)
         O = [-300, BANO_Y, 300]; tt = tau + (D[11] if i == 12 else 0); dd = D[11] + D[12]
-        ks = [C(0, [-.3, 1.45, 1.44], [.08, 1.5, -.9], 72),   # v5: más abierto, el salacot ya no roza el borde
-               C(1.2, [-.3, 1.25, 1.3], [.05, .95, -.65], 62), C(2.6, [-.25, .8, .42], [0, .05, -.14], 42), C(D[11] - .2, [-.25, .82, .45], [0, .05, -.12], 42), C(D[11] + .3, [-.05, 1.38, 1.42], [.32, 1.2, -.75], 74), C(D[11] + .8, [-.15, 1.0, .9], [.15, .5, -.3], 50), C(D[11] + 1.35, [-.22, .8, .42], [0, .05, -.12], 42), C(D[11] + 2.5, [-.24, .84, .46], [0, .05, -.12], 42), C(dd, [-.22, 1.28, 1.42], [.25, 1.22, -.9], 62)]
+        ks = [C(0, [-.32, 1.15, 1.50], [.02, 1.44, -.9], 78), C(1.0, [-.32, 1.15, 1.48], [.02, 1.38, -.8], 78), C(2.5, [-.24, .86, .62], [0, .16, -.20], 46), C(D[11] - .3, [-.24, .84, .56], [0, .12, -.18], 44),
+              C(D[11] + .26, [-.12, 1.12, 1.50], [.30, 1.36, -.80], 79), C(D[11] + .78, [-.12, 1.12, 1.50], [.30, 1.30, -.75], 79), C(D[11] + 1.35, [-.24, .92, .70], [0, .12, -.16], 47), C(D[11] + 1.72, [-.25, .90, .66], [0, .12, -.15], 46), C(D[11] + 2.2, [-.14, 1.12, 1.50], [.30, 1.38, -.85], 78), C(dd, [-.12, 1.12, 1.48], [.31, 1.40, -.85], 77)]
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
     if i in (13, 14): return path(KBUM, (tau if i == 13 else tau + D[13]) - (T_BOOM - T0[13]))
-    if i == 15: return path([F(0, [(-10.6, 4.2), (-7.4, 3.4, 2.6)], -116, ch=1.8, fov=40, k=.82), F(2.4, [(-8.2, 3.6), (-7.4, 3.4, 2.6)], -118, ch=1.5, fov=38, k=.85), F(4.4, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.8)], -120, ch=1.6, fov=40, k=.82), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.72)], tau)   # v6: más cerca (antes plano general de 7 s)
-    if i == 16: return path([C(0, [-11.6, 4.7, .1], [14, -1.5, .1], 36), C(d * .6, [-11.2, 4.6, .1], [14, -1.4, .1], 35.5), C(d, [-10.9, 4.5, .1], [14, -1.3, .1], 35)], tau)   # v7: más alta: los sentados abajo, los tanques arriba
+    if i == 15: return path([F(0, [(-5.9, 2.7, 2.6), (-4.6, 3.8, 2.4)], -24, ch=1.15, fov=42, k=.8), F(2.4, [(-5.9, 2.7, 2.6), (-4.6, 3.8, 2.4)], -21, ch=1.0, fov=40, k=.84), F(4.3, [(-5.9, 2.7, 2.8), (-4.6, 3.8, 2.8)], -18, ch=1.0, fov=40, k=.86), F(d, [(-5.9, 2.7, 2.9), (-4.6, 3.8, 2.9)], -13, ch=1.35, fov=42, k=.8)], tau)
+    if i == 16: return path([C(0, [-9.0, 3.4, .2], [14, .6, .05], 40), C(d * .6, [-8.6, 3.3, .1], [14, .7, .05], 39), C(d, [-8.2, 3.2, .05], [14, .8, .05], 38)], tau)
 BANO_Y = 23.04688
 KBUM = [C(-1.75, [8.3, .75, 4.7], [12.9, 2.15, .4], 54), C(-1.15, [8.7, .60, 4.5], [13.0, 1.95, .5], 55), C(-.62, [9.85, .34, 2.95], [11.9, .50, 1.05], 44), C(-.05, [10.15, .30, 2.55], [11.75, .30, 1.15], 40),
         C(.12, [8.6, .75, 4.4], [12.2, 1.5, .5], 58), C(.45, [3.6, 1.5, 9.0], [12.6, 5.0, -.6], 62), C(.90, [1.2, 1.9, 11.2], [12.8, 6.6, -.9], 62), C(1.45, [1.7, 2.1, 11.0], [12.9, 5.9, -.6], 59),
         C(2.0, [4.9, 2.6, 8.4], [13.2, 3.7, .0], 50), C(2.6, [8.3, 3.2, 5.2], [13.55, 3.75, .1], 40), C(3.4, [9.2, 3.45, 4.2], [13.65, 3.85, .1], 37), C(D[13] + D[14] - (T_BOOM - T0[13]) + .05, [9.6, 3.6, 3.6], [13.7, 3.9, .1], 36)]
 FL = .9                       # vuelo de cámara entre frases (sin corte)
+FLJ = {6: 1.3, 8: 1.4, 9: 1.0, 15: 1.5, 16: 1.1}; ARC = {6: 3.6, 8: 1.6, 15: 1.2, 16: .8}   # v16: los viajes largos, más despacio
+def marcha(T):   # v16: los soldados enemigos que cruzan el campo en fila; los viajes de cámara pasan junto a ellos (nunca arena vacía)
+    out = []; q = T - T0[6] if T < T0[7] else T - T0[8]
+    for k, (x, z, w) in enumerate([(17.5, .6, "eb"), (22.5, -1.4, "ea"), (27.0, 1.0, "eb"), (34.5, .2, "ea"), (39.0, 1.7, "eb"), (43.5, -.4, "ea")]):
+        c = walker(dict(who=w, id="m%d" % k, face=("k_chulo", "k_sorpresa", "k_contento")[k % 3], look=[-12, 4]), [x + 6, z], [x - 6, z], 0, 8, 4 + q, HH[w]); c["pose"] = P2([170, 150 + 60 * math.sin(T * 9 + k)], [170, 150 - 60 * math.sin(T * 9 + k)]) if k % 2 else SENALA; out.append(c)
+    return out
 def seg_chars(i, T):
+    if (i in (5, 6) and abs(T - T0[6]) < FLJ[6] / 2 + .05) or (i in (7, 8) and abs(T - T0[8]) < FLJ[8] / 2 + .05): return seg_chars0(i, T) + marcha(T)
+    return seg_chars0(i, T)
+def seg_chars0(i, T):
     if i <= 5: return ours(T) + fondo_v2(T)
     if i <= 7: return enemigos_b4(T)
     if i == 8: return soldados_b5(T)
     if i <= 10: return avance(T)
     if i <= 12: return bano(T)
     if i <= 14: return bum(T)
-    if i == 15: return final(T) + fondo_v2(T)
+    if i == 15: return final(T)
     return sentados(T)
 def seg_of(T): return max(j for j in range(NL) if T0[j] <= T or j == 0)
 def raw(T):
@@ -722,11 +738,11 @@ def raw(T):
     for j in (i + 1, i):   # vuelo entre i-1 → i (o i → i+1) salvo cortes
         if j <= 0 or j >= NL or j in CUTS or j in (12, 14): continue   # el baño (11→12) es un solo recorrido de cámara
         tb = T0[j]
-        if abs(T - tb) >= FL / 2: continue
-        ta = tb - FL / 2; a = cam_seg(j - 1, ta - T0[j - 1]); a2 = cam_seg(j - 1, ta - T0[j - 1] - .3)
-        b = cam_seg(j, FL / 2); b2 = cam_seg(j, FL / 2 + .3); u = ease((T - ta) / FL)
-        far = math.dist(a[0], b[0]); arc = max(.0, min(3, .08 * far)) * math.sin(math.pi * u) if far > 4 else 0
-        p = cr(a2[0], a[0], b[0], b2[0], u); p[1] += arc; l = cr(a2[1], a[1], b[1], b2[1], u); l[1] += arc * 1.1; f = a[2] + (b[2] - a[2]) * u   # v7: la mirada sube con la cámara (antes en mitad del vuelo solo se veía arena)
+        if abs(T - tb) >= FLJ.get(j, FL) / 2: continue
+        ta = tb - FLJ.get(j, FL) / 2; a = cam_seg(j - 1, ta - T0[j - 1]); a2 = cam_seg(j - 1, ta - T0[j - 1] - .3)
+        b = cam_seg(j, FLJ.get(j, FL) / 2); b2 = cam_seg(j, FLJ.get(j, FL) / 2 + .3); u = ease((T - ta) / FLJ.get(j, FL))
+        far = math.dist(a[0], b[0]); arc = ARC.get(j, max(.0, min(3, .08 * far))) * math.sin(math.pi * u) if far > 4 else 0
+        p = cr(a2[0], a[0], b[0], b2[0], u); p[1] += arc; l = cr(a2[1], a[1], b[1], b2[1], u); l[1] += arc * (.35 if j in ARC else 1.1); f = a[2] + (b[2] - a[2]) * u   # v7: la mirada sube con la cámara (antes en mitad del vuelo solo se veía arena)
         break
     return i, tau, p, l, f, chars
 def world_t(i, tau, T):
@@ -821,16 +837,62 @@ def fx_vivo(T, cs, i):
             out.append(["arena", c["foot"][0], None, c["foot"][1], round(t0, 3), .8])
     for k in range(3):   # paladas de arena del que cava en el campamento
         t0 = (math.floor(T / 1.1) - k) * 1.1 + .35
-        if 0 <= T - t0 < .8 and i in (0, 1, 2, 3, 4, 5, 15): out.append(["arena", -12.6, None, -10.0, round(t0, 3), 2.2])
+        if 0 <= T - t0 < .8 and i in (0, 1, 2, 3, 4, 5): out.append(["arena", -12.6, None, -10.0, round(t0, 3), 2.2])
     return out
 
+GR0 = EF.grietas([BL0[0], 0, BL0[1]], HG, n=10, L=6, sd=8, paso=(.10, .26))
+POP = [(1, .10), (2, .22), (3, .34), (10, .30), (4, .52), (11, .46), (5, .62), (6, .72), (7, .82), (8, .92), (9, 1.0)]   # al caer él, las demás minas brotan de la arena una tras otra
+MX = MINES + [(3.0, -3.6), (7.8, 3.9)]
+T_LET = T0[3] + .12
+def columna(C, T, n=54, h=11, esc=1.0):   # humo que sigue saliendo del tanque reventado
+    o = []
+    for q in range(n):
+        f = (q / n + T * .10) % 1; a = q * 2.4 + f * 3; w = esc * (.25 + .9 * f); s = esc * (.38 + .95 * f) * min(1, f * 9) * (1 - ss(.72, 1, f))
+        if s > .03: o.append([round(x, 3) for x in (C[0] + math.cos(a) * w + 2.2 * f * f, C[1] + h * f, C[2] + math.sin(a) * w - 1.0 * f * f, s)] + [6 if q % 4 == 0 else 5])
+    return o
+def extra16(T, i, fr):
+    nub = fr.setdefault("nub", []); trz = fr.setdefault("trz", []); X = fr.setdefault("fx2", []); y = lambda x, z: [x, HG(x, z), z]; sh = fr.get("shake", 0)
+    if i == 0:
+        a = T - T_CAIDA
+        fr["minas"] = [[k, round(-.42 * (1 - spring((a - t0) / .38)) if a > t0 else -.42, 3)] for k, t0 in POP if a < t0 + .7]
+        for k, t0 in POP[:6]: nub += EF.polvo(y(*MX[k]), a - t0, .95, k, 14, .8); trz += EF.lluvia(y(*MX[k]), a - t0, HG, 5, k, (2.2, 4.2), .35, (3, 6, 3), clip=1) if 0 < a - t0 < 1.4 else []
+        nub += EF.polvo(y(*BL0), a, 1.9, 2, 34, 1.05)
+        if 0 < a < 2.6: trz += EF.lluvia(y(*BL0), a, HG, 34, 4, (3.5, 8.5), .55, (3, 6, 4, 3, 9))
+        if 0 <= a < .22: X.append(dict(t="aroX", p=[BL0[0], HG(*BL0) + .2, BL0[1]], r=round(160 + 3200 * a), w=round(26 * (1 - a / .24)) + 3, e=.32))
+        if 0 <= a < 1.6: X.append(dict(t="raja", L=GR0, u=round(min(1, a / .16), 3), w=16, osc=1))
+        if a >= 0: sh += 1.3 * math.exp(-a * 6)
+    if i == 1 and 1.0 < T - T0[1] < 4.4:   # el grito levanta la arena hacia el bailarín
+        for q in range(16):
+            u = (T * 1.5 + q / 16) % 1; c = [mix(SX[0], BL0[0], .18 + .72 * u), 0, mix(SX[1], BL0[1], .18 + .72 * u)]; c[1] = HG(c[0], c[2]) + .1 + .25 * u * (q % 3); nub.append([round(x, 3) for x in (c[0], c[1], c[2] + .25 * math.sin(q * 5), .11 * math.sin(math.pi * u) * (.6 + .5 * (q % 3) / 2))] + [q % 2])
+    if i in (2, 3, 4, 5):   # el letrero brota de la arena girando
+        x = T - T_LET
+        if x > 0: fr["let"] = [round(-3.0 * (1 - spring(x / .55)), 3), round(9.42 * (1 - min(1, x / .5)) ** 2, 3)]; nub += EF.polvo(y(*LETRERO), x, 2.0, 6, 22, .9); trz += EF.lluvia(y(*LETRERO), x, HG, 12, 9, (3, 6), .4, (3, 6)) if x < 1.8 else []
+    if i == 9:
+        x = T - T0[9] - T_SUBE; xt = tank_x(T); nub += EF.polvo([xt - .2, HG(xt, 0) + 2.55, .1], x, 1.5, 3, 18, .7); sh += .5 * math.exp(-x * 7) if x > 0 else 0
+    if i in (15, 16):
+        fr["tiz"] = 1
+        if i == 15 or T - T0[16] < 6.4: nub += columna([X_MINE + CONTACT + .3, HG(13.5, 0) + 2.1, -.2], T, **({} if i == 15 else dict(n=40, h=9, esc=.62)))
+    if i == 16:
+        tau = T - R16
+        for z, x0, tb, vv in XT:
+            a = tau - tb; xb = x0 - vv * (tb + 1.5)
+            if 0 <= a:
+                nub += EF.hongo(y(xb + .6, z), a, HG, .50, int(z * 9 + 50), 3.4, .55); trz += EF.lluvia(y(xb - 1.5, z), a, HG, 22, int(z * 7 + 40), (6, 13), .7) if a < 3 else []
+                if a < .30: X += [dict(t="estrella", p=[xb - 1.5, HG(xb, z) + 1.2, z], r=round((170 + 900 * a) * (1 if a < .12 else 0) + 1), n=12, c1="#e8843a", c2="#fff0c8"), dict(t="aroX", p=[xb, HG(xb, z) + 1.0, z], r=round(90 + 1500 * a), w=round(20 * (1 - a / .32)) + 3, e=.7)]
+                sh += .55 * math.exp(-a * 6); fr["nar"] = max(fr.get("nar", 0), round(.55 * math.exp(-a * 3.5), 3))
+        if tau < 1.6:
+            fr["silY"] = round(cae16(tau), 3)
+            for s_ in SEAT.values(): nub += EF.polvo(y(s_[0] + .1, s_[1]), tau - .42, 1.7, int(s_[1] * 5 + 9), 20, .9)
+            sh += .7 * math.exp(-(tau - .42) * 8) if tau > .42 else 0
+    fr["nub"] = [q for q in nub if math.dist(q[:3], fr["p"]) > max(1.6, 6.5 * q[3])]; fr["trz"] = [q for q in trz if math.dist(q[1:4], fr["p"]) > 1.8]   # nada tapa la cámara
+    if sh > .004: fr["shake"] = round(sh, 3)
 def frame(T, fps):
     i, tau, p, l, f, chars = raw(T); t = world_t(i, tau, T)
     _, _, p2, l2, _, _ = raw(min(TOT, T + 1 / fps))
     f1 = [a - b for a, b in zip(l, p)]; f2 = [a - b for a, b in zip(l2, p2)]
     cosang = sum(a * b for a, b in zip(f1, f2)) / (math.hypot(*f1) * math.hypot(*f2) + 1e-9)
     angv = math.degrees(math.acos(max(-1, min(1, cosang)))) * fps; mv = math.dist(p, p2) * fps
-    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) or (i in (13, 14) and T < T0[15] - FL / 2) else min(.3, .3 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope .3 (antes 1: segundos de papilla de arena)
+    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) or (i in (13, 14) and T < T0[15] - FLJ[15] / 2) else min(.2, .2 * (max(0, (angv - 60) / 160) + max(0, (mv - 25) / 90)))   # v6: tope .3 (antes 1: segundos de papilla de arena)
     sc = tank_anim(T, tank_sc(T)) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
     if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM, 1]]
@@ -840,7 +902,8 @@ def frame(T, fps):
         fr["humo"] = [T_BOOM + T_ASOMA + .95, 1.95 - .55]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
     if i == 16:
         fr["xt"], fr["boom"] = xt16(T); fr["sillas"] = 1
-    fr["letrero"] = round(ss(T0[3] + 1.25, T0[4] + .55, T), 3)
+    if i not in (11, 12): extra16(T, i, fr)
+    fr["letrero"] = round(ss(T0[3] + 1.0, T0[4] + .3, T), 3)
     cs = suave(T, i, cs_at(T, i, chars, t))
     if i not in (11, 12): fr["hatch"] = hatch_ang(T)
     fr["fx"] = fr["fx"] + fx_vivo(T, cs, i)

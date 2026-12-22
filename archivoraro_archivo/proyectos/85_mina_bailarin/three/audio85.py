@@ -76,6 +76,13 @@ for f in FR:
         k = c.get('id', c.get('who')); a = c.get('air', 0) or 0
         if prev.get(k, 0) > .05 and a <= .02 and not (B0 <= tt < B1): hop(tt, .07 if k in ('bl', 'sx') else .04)
         prev[k] = a
+# v16 gancho: cae del cielo encima de la mina y las demás brotan de la arena una tras otra
+m.whoosh(max(.02, V.T_CAIDA - .36), .12, .36); boom(V.T_CAIDA, .30); thud(V.T_CAIDA, .30); clank(V.T_CAIDA + .02, .12); debris(V.T_CAIDA, .05)
+for _k, _t in V.POP: hop(V.T_CAIDA + _t, .11); clank(V.T_CAIDA + _t + .03, .045)
+# el letrero brota de la arena y el comandante cae en su escotilla; las cajas del final caen con ellos
+m.whoosh(V.T_LET - .05, .07, .35); thud(V.T_LET + .30, .22); boing(V.T_LET + .32, .06)
+_s = T0[9] + V.T_SUBE; m.whoosh(_s - .5, .10, .5); thud(_s, .28); clank(_s + .02, .16); boing(_s + .05, .07)
+_q = T0[16] + .42; m.whoosh(_q - .42, .12, .42); thud(_q, .32); clank(_q + .03, .08); hop(_q + .24, .10)
 # frase 2: el sargento le pega un grito (y la gorra sale volando)
 slap(tw(1, 'pega', d=T0[1] + .6), .3); m.whoosh(tw(1, 'pega', d=T0[1] + .6) + .2, .05, .35)
 # frase 5: «¡Eh, bailarín!» — vítores y risas del campamento
@@ -113,7 +120,7 @@ m.add(m.noise(1.3, 2500, 8000, .15, .8), B_ + V.T_ASOMA + 1.0, .020)            
 engine(T0[16], T0[16] + 4.0, .02, 34)
 for z, x0, tb, v in V.XT:
     w_ = V.R16 + tb
-    if w_ < CUT - .3: boom(w_, .32); debris(w_, .04); laugh(w_ + .35, .035, 392 + 30 * rng.random())
+    if w_ < CUT - .3: boom(w_, .50); baja(w_, 90, 26, 1.8, .7, .32); debris(w_, .06); thud(w_ + .85, .22); clank(w_ + .87, .08); laugh(w_ + .35, .035, 392 + 30 * rng.random())
 # ---------- mezcla con la voz ----------
 a, sr = sf.read(VOZF); a = a if a.ndim == 1 else a.mean(1)
 if sr != SR: a = np.interp(np.arange(int(len(a) * SR / sr)) / SR, np.arange(len(a)) / sr, a)
