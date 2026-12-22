@@ -33,3 +33,10 @@
 - Blender se cerró solo con un `scene.ray_cast` global (sims/metabolas): usar `obj.ray_cast` sobre objetos sueltos.
 - Falta: personajes animados (secuencias PNG por plano: boca, parpadeo, gestos; ANALISIS_3videos §9), la bomba saltando en p06, la taza que
   cae, protagonismo en p03/p07/p08 (pilotos/marinero muy pequeños), unir los planos con la cámara viajera (máx. 2 cortes) y los tiempos con la voz.
+## v3 (21/22-12-2026) — REHECHO DESDE CERO EN THREE.JS · ES LA VERSIÓN VIGENTE
+- El usuario RECHAZÓ entero lo hecho en Blender: «no me gustó nada nada», «le dio poco protagonismo a los personajes», «estaba todo fatal». No reutilizar `blender/`, `escena87.blend` ni `mar87`. Se hace «como siempre»: three.js + muñecos 2D.
+- Todo en `v3/`: `scene87.js` y `scene87b.js` (escenario, avión, barco, red, lago, hongo), `comp87.html` (personajes con oclusión), `video87.py` (guion v4, tiempos, actores y cámara), `render87.js`, `audio87.py`, `montar87.sh`.
+- Uso, en una carpeta de trabajo con enlaces a `v3/*`: `python3 video87.py frames > full.json; node render87.js full.json CARPETA 4; bash montar87.sh WS CARPETA`. Todo el vídeo son unos 5 minutos de render.
+- La caché de `render87.js` NO mira el código de escena: si cambian `scene87*.js` o `comp87.html`, usar carpeta nueva o `VER=n`.
+- Al parar un render hay que parar también a sus hijos (siguen vivos y escriben fotogramas viejos en la misma carpeta).
+- FALTA LA VOZ: `audio/voz87.mp3` (Stickmans). Los tiempos son provisionales; al llegar, crear `audio/words87.json` ([t0,t1,palabra,línea]) y volver a renderizar: la línea de tiempo se recalcula sola.

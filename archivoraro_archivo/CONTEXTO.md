@@ -1056,3 +1056,6 @@ Datos de esta versión:
 - Atrezo: soltar el martillo cuando ya no se usa (a la manivela va con las manos).
 - Render: NUNCA dos renders a la vez (el kernel mata procesos por memoria y quedan fotogramas viejos). Antes de montar, comprobar que no quedan `render88.js` vivos y que los .jpg son nuevos; render88 a veces se queda en bucle «447/447» con un worker colgado: matar y seguir. Script de prueba rápida: /tmp/ws88/tst.sh "t1 t2…" hoja.jpg; candidatos de cámara: three/cand88.py + cand.sh.
 - Entregado: 88_arpista (completo, no se sube), _SUBIR, _VER y efecto especial (21-12). PENDIENTE: enemigos que aparecen de golpe ≈48 s; caídas descoordinadas; encuadres flojos 21, 28, 32, 44–46, 61–65 s; huecos >2 s en 19,8 y 29,1 s; COMPROBADOR; descripciones con el formato correcto (textos/publicar_88_arpista.txt NO vale).
+
+## 22-12-2026 · VÍDEO 87 v3: rehecho desde cero en three.js
+- Blender rechazado por el usuario para el 87 (poco protagonismo de los personajes). Versión vigente en `proyectos/87_bombas_rebote/v3/`; estado y uso en su `ESTADO.md`. Falta la voz.
