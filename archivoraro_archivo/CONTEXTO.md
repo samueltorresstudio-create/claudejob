@@ -1106,3 +1106,4 @@ Datos de esta versión:
 - 22-12 (89): el usuario: «No me gusta el mote. Ponle herrero o algo así. Cambia el guion un poco para que encaje» → el vídeo pasa a llamarse «EL HERRERO». Guion v3 en `textos/guion_89_pato.txt` (cambian 4 frases), PENDIENTE del «sí». Los clips v2 siguen pendientes del «sí»; el subtítulo «El herrero escucha…» ya está cambiado en el código y saldrá en el vídeo completo. Rehacer 04, 05, 15a y 15b. No usar «pato» ni «cuac» en título, portada ni descripciones.
 - 22-12 (89): «En vez de herraduras, espada» → la burla queda «Oye, herrero, ¿y la espada para cuándo?» (guion v3 corregido, sigue pendiente del «sí»).
 - 22-12 (89): guion v3 y clips v2 APROBADOS («Si»). En marcha: vídeo completo sin voz (`three/video89.py`), en la nube.
+- 22-12 (87): el usuario pidió el vídeo final y las descripciones → enviado `v4/87_v4_completo_SUBIR.mp4` y `textos/publicar_87_bomba_rebota.txt`. Falta solo la portada, si la pide.
