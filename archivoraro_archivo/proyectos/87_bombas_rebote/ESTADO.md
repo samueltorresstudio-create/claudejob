@@ -78,3 +78,9 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - Render: `python3 clip87o.py t6.json; VER=6 node render87c.js t6.json p6 4`; sonido `audio87o.py a6.wav`; montaje entero `montar87o.sh WS` (p1 p2n p3 p4 p5 p6 bl).
 - Comprobador: solo falta la revisión a mano, `--pistas` y `_SUBIR` (se hacen con la voz). El aviso de «subtítulo de color» en 64,2 s es el pez: ahí no hay subtítulos.
 - FALTA: visto bueno del final; `audio/voz87.mp3` → alinear → `words87.json` → volver a renderizar todo → tres archivos.
+
+## v4 · tramo 3 v2 (22-12-2026): LA PIEDRA, 24,8–31,0 s
+- Queja: «mejora bastante la escena de la piedra». Fallos de la v1: un solo bote, la piedra resbalaba casi parada 3 s y de canto (no se veía girar), el chico enano y quieto al fondo.
+- `v4/clip87r.py` (sustituye a `clip87l.py`, que se queda por sus funciones): lanza la piedra al aire y la recoge, coge impulso, la tira de lado paralela a la orilla (TIR), tres botes con ondas (B1, B2, B3), él corre detrás; cámara lenta rasante y girando; toca (TOC) y se levanta. La cámara va pegada a la piedra a ras de agua.
+- Nuevo en `mundo87.js`: `W.LAGOFX` (estado `ani` = ondas [x,z,radio,opacidad], `spi` = sombra de la piedra). La piedra queda por debajo de los subtítulos.
+- Render: `python3 clip87r.py t3.json; VER=3 node render87c.js t3.json p3b 4`; sonido en `audio87o.py`; `montar87o.sh` usa `p3b`.

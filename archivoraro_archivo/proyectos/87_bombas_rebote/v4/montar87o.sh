@@ -1,7 +1,7 @@
 #!/bin/bash
-# montar87o.sh WS — VÍDEO ENTERO: tramos 1-6 (WS/p1, p2n, p3, p4, p5, p6 + desenfoque WS/bl), subtítulos y WS/a6.wav → 87_v4_completo*.mp4 (cada vez en una carpeta nueva)
+# montar87o.sh WS — VÍDEO ENTERO: tramos 1-6 (WS/p1, p2n, p3b, p4, p5, p6 + desenfoque WS/bl), subtítulos y WS/a6.wav → 87_v4_completo*.mp4 (cada vez en una carpeta nueva)
 set -e; WS=${1:?WS}; H=$(cd "$(dirname "$(readlink -f "$0")")" && pwd); cd "$WS"; J=$(mktemp -d "$WS/junto_XXXX"); mkdir "$J/u"
-for d in p1 p2n p3 p4 p5 p6; do ln -s "$WS"/$d/*.jpg "$J/u/"; done
+for d in p1 p2n p3b p4 p5 p6; do ln -s "$WS"/$d/*.jpg "$J/u/"; done
 python3 - "$J" <<'P'
 import glob, os, re, json, sys
 import numpy as np
