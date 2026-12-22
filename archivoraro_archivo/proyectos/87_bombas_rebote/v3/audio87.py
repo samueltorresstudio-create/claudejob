@@ -56,6 +56,7 @@ for k in range(4): m.add(m.noise(.3, 500, 2500, .05, .2), V.T_CAI + .6 + k * .42
 m.add(m.sweep(1700, 800, .5, .45), V.T_TAZ2 - .5, .035); m.add(L(m.tone(1950, .5, .0005, .35, harm=(1, 2.4)), m.hit(600, 300, .05, .03)), V.T_TAZ2, .14); m.whoosh(V.T_COP - .6, .08, .9)
 for k in range(5): m.add(m.noise(.05, 500, 2600, .002, .04), tw(15, "peces") + k * .2, .05)
 laugh(t1(15) + .3, .06, 392); laugh(t1(15) + .75, .05, 330)
+GOLPES = getattr(V, 'GOLPES', [(B, .55)])
 # mezcla
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); vf = HERE + '/../audio/voz87.mp3'; nar = np.zeros(m.N)
 if os.path.exists(vf):
@@ -63,6 +64,11 @@ if os.path.exists(vf):
     kk = int(.2 * SR); env = np.convolve(np.abs(nar), np.ones(kk) / kk, 'same'); env = np.clip(env / (np.percentile(env[env > 1e-4], 90) + 1e-9), 0, 1); vr = np.sqrt(np.mean(nar[env > .3] ** 2)); bl, fl = .22, .6
 else: env = np.zeros(m.N); vr = .16; bl, fl = .55, .85
 bed = m.bed / rms(m.bed) * vr * bl; gap = np.ones(m.N); i0, i1 = int((B - .30) * SR), int(B * SR); gap[i0:i1] = .08; bed *= ((1 - .35 * env) * gap)[:, None]; fx = np.tanh(m.fx / (np.percentile(np.abs(m.fx), 99.9) + 1e-9) * .8) * fl; fx[i0:i1] *= .25
+if vr != .16 and env.any():      # con voz: los efectos se apartan de cada palabra (quedan a ~-5 dB de la voz); el golpe de la explosión sigue fuerte
+    kw = int(.06 * SR); fe = np.sqrt(np.convolve((fx ** 2).mean(1), np.ones(kw) / kw, 'same')); act = np.clip(np.convolve((np.abs(nar) > .02).astype(float), np.ones(int(.12 * SR)) / int(.12 * SR), 'same') * 3, 0, 1)
+    g = np.minimum(1, (vr * .52 / (fe + 1e-9)) ** .9); tt = np.arange(m.N) / SR; hit = np.zeros(m.N)
+    for t0_, d_ in GOLPES: hit = np.maximum(hit, np.clip((tt - t0_ + .04) / .03, 0, 1) * np.clip((t0_ + d_ - tt) / .25, 0, 1))
+    g = 1 - (1 - g) * act * (1 - .6 * hit); ks = int(.05 * SR); g = np.convolve(g, np.ones(ks) / ks, 'same'); fx *= g[:, None]
 mix = bed + fx; mix[:, 0] += nar * .95; mix[:, 1] += nar * .95; mix = mix[:int(TOTAL * SR)]; fo = int(.4 * SR); ci = int(CUT * SR); mix[ci - fo:ci] *= np.linspace(1, 0, fo)[:, None]; mix[ci:] = 0; mix *= .9 / np.abs(mix).max()
 with wave.open(OUTF, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('audio', TOTAL)

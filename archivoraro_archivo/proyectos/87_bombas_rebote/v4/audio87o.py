@@ -26,5 +26,5 @@ splash(%.3f, .16, .9); m.add(m.sweep(260, 900, .8, .7), %.3f, .045); thud(%.3f, 
 F = F.replace(fin, fin[:-3] + EX6 + "'''")
 a = "F = open(H + '/audio87f.py').read()"; assert F.count(a) == 1      # escena de la piedra v2: tiempos nuevos, tres botes y el último
 F = F.replace(a, a + ".replace('A.TIR, A.TB1, A.TOC', '%.3f, %.3f, %.3f').replace('((0, V.Q1), (2, V.Q3))', '((0, V.Q1), (1, %.3f), (3, %.3f), (2, V.Q3))').replace('m.whoosh(V.Q1 + .5, .04, 1.6)', 'm.whoosh(%.3f, .05, 1.8)')" % (RI.TIR, RI.B1, RI.TOC, RI.B2, RI.B3, RI.B3 + .1))
-V = O.V; V.T_TAZ2 = O.PEZ + .05
+V = O.V; V.T_TAZ2 = O.PEZ + .05; V.GOLPES = [(O.K5.B, .5), (O.K5.BO, .45)]
 sys.argv = ['x', _o]; exec(compile(F, H + '/audio87n.py', 'exec'), dict(__file__=H + '/audio87n.py', __name__='__main__'))
