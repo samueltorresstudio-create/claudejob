@@ -56,8 +56,8 @@ const torre=(L,x,y,z,dir,s=1)=>{L.cyl(3.4*s,3.4*s,1.6,G3,[x,y+.4,z]);const sp=ne
 // ---- el desayuno del capitán ----
 const DES=new THREE.Group();DES.name='desayuno';SH.add(DES);const MX=-5.95,MZ=12.0;
 {const L=new Lote();
- {const g=new THREE.CylinderGeometry(.86,.98,.44,64,4,true),a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i),k=(.22-y)/.44,an=Math.atan2(a.getZ(i),a.getX(i));const f=1+.07*k*Math.sin(an*12);a.setX(i,a.getX(i)*f);a.setZ(i,a.getZ(i)*f);}L.add(g,'#ffffff',[MX,DK+.62,MZ]);}
- L.cyl(.86,.86,.04,'#ffffff',[MX,DK+.84,MZ],[0,0,0],48);L.tor(.70,.022,'#3a8cf0',[MX,DK+.862,MZ],[PI/2,0,0],48).tor(.80,.014,'#3a8cf0',[MX,DK+.862,MZ],[PI/2,0,0],48);
+ {const g=new THREE.CylinderGeometry(.86,.98,.44,64,4,true),a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i),k=(.22-y)/.44,an=Math.atan2(a.getZ(i),a.getX(i));const f=1+.07*k*Math.sin(an*12);a.setX(i,a.getX(i)*f);a.setZ(i,a.getZ(i)*f);}L.add(g,'#c9dcf5',[MX,DK+.62,MZ]);}
+ L.cyl(.86,.86,.04,'#d2e3f8',[MX,DK+.84,MZ],[0,0,0],48);L.tor(.70,.022,'#3a8cf0',[MX,DK+.862,MZ],[PI/2,0,0],48).tor(.80,.014,'#3a8cf0',[MX,DK+.862,MZ],[PI/2,0,0],48);
  L.lathe([[.0,0],[.34,.0],[.36,.05],[.12,.12],[.07,.25],[.09,.55]],MAD,[MX,DK,MZ]);
  // cafetera de plata, cruasanes, huevo en huevera, mermelada, jarrón con flores
  L.lathe([[0,0],[.13,0],[.17,.1],[.15,.22],[.09,.32],[.10,.36],[0,.41]],'#cfe2f4',[MX+.10,DK+.86,MZ-.46]).sph(.03,'#ffc53a',[MX+.10,DK+1.29,MZ-.46]).tor(.11,.022,'#1c2a4a',[MX+.10,DK+1.05,MZ-.64],[0,PI/2,0],16).bar([MX+.10,DK+.98,MZ-.32],[MX+.10,DK+1.17,MZ-.18],.03,'#cfe2f4',8,.018);

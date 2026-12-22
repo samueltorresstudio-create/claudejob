@@ -182,8 +182,14 @@ def cam_A(t):
     p, l, f = catmull(KA, t); P = av_pos(t); P2 = [P[0], P[1] - .5 * (.10 * math.sin(t * 2.3)), P[2]]
     return add(P2, p), add(P2, l), f
 # tramo B: lago
+def mano_piedra(t):   # la lleva en la mano: la enseña, la echa atrás y la suelta en T_TIRA
+    w = T_TIRA; K = [(w - 1.3, -.36, 1.39), (w - .74, -.35, 1.41), (w - .56, -.34, 1.39), (w - .46, -.68, 1.78), (w - .26, -.82, 1.65), (w - .16, -.83, 1.61), (w, -.70, 1.62)]
+    if t <= K[0][0]: return [-.36, 1.39, .46]
+    for (a, x0, y0), (b, x1, y1) in zip(K, K[1:]):
+        if t <= b: u = (t - a) / (b - a); return [round(x0 + (x1 - x0) * u, 3), round(y0 + (y1 - y0) * u, 3), .46]
+    return [-.70, 1.62, .46]
 def piedra_p(t):
-    PT = [(T_TIRA, [-.55, 1.15, .1]), (Q1, [-.12, .05, -3.4]), (Q2, [-.02, .05, -6.4]), (Q3, [.03, .05, -9.2]), (Q4, [.32, .05, -12.0]), (QF, [.5, .05, -14.6])]
+    PT = [(T_TIRA, [-.70, 1.62, .46]), (Q1, [-.12, .05, -3.4]), (Q2, [-.02, .05, -6.4]), (Q3, [.03, .05, -9.2]), (Q4, [.32, .05, -12.0]), (QF, [.5, .05, -14.6])]
     HG = [0, .62, .85, 1.05, .5]
     for i in range(5):
         (a, A), (b, B) = PT[i], PT[i + 1]
@@ -290,7 +296,7 @@ def capi_vuela(t):   # sale despedido y cae al agua; luego busca la taza
     a, b = T_BOOM + .55, T_CAI; c = dict(who="ca7", id="ca7", noCast=True)
     if t < a: return None
     if t < b:
-        u = lin(a, b, t); p = mix([-14, 12, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 11 * (1 - u) ** .8, 3))
+        u = lin(a, b, t); p = mix([-14, -15, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 11 * (1 - u) ** .8, 3))
         w = 60 * math.sin(t * 22); c['pose'] = {"L": H(330, -200 + w), "R": H(330, -200 - w)}; c['legIK'] = {"L": [-120, -60 + w * .6], "R": [120, -60 - w * .6], "hip": [0, 0], "kneeOut": .5}; return c
     k = t - b; y = -1.12 - 1.1 * math.exp(-k * 4.5) * math.cos(k * 7) * (1 if k > .05 else 1) + .07 * math.sin(t * 2.1)
     c['foot'] = [CAG[0], round(y, 3), CAG[2]]; c['rot'] = round(4 * math.sin(t * 1.9), 2); d = tw(14, "buscando"); c.update(cara(t, [(0, "k_sorpresa"), (d - .3, "k_esfuerzo"), (T_TAZ2 + .1, "k_sorpresa"), (T_TAZ2 + .55, "k_rabia")]))
@@ -321,7 +327,7 @@ def state(t):
     elif t < CUT2:
         s['w'] = "lago"; ch = [montanero(t)]; pp, i, u = piedra_p(t); s['foco'] = [0, .5, -1]; s['somb'] = 13
         if t < T_TIRA: ch[0]['reach'] = None; del ch[0]['reach']; 
-        o3 = [dict(k="piedra", p=pp, r=[round(.28 * math.cos(math.pi * u) - .1, 3), round(t * 21, 3), 0], s=1.0)] if t >= T_TIRA else []
+        o3 = [dict(k="piedra", p=pp, r=[round(.28 * math.cos(math.pi * u) - .1, 3), round(t * 21, 3), 0], s=round(.85 - .42 * ss(T_TIRA, Q3, t), 3))] if t >= T_TIRA else [dict(k="piedra", p=mano_piedra(t), r=[-.5, .3, .1], s=.85)]
         s['piedra_mano'] = t < T_TIRA
         for q in (Q1, Q2, Q3, Q4): z = piedra_p(q)[0]; spl.append(dict(p=[z[0], 0, z[2] + .1], u=(t - q) * (.8 if q != Q3 else .55), s=.17 if q != Q3 else .23, T=.95, F=2.6, col=.55))
         if i and t < QF: got = [dict(p=add(pp, [.12 * math.sin(k * 4), -.10 - .07 * k + .05 * math.sin(k + t * 8), .18 + .14 * k]), v=[0, 1, -3], s=.016 + .008 * (k % 3)) for k in range(7)]

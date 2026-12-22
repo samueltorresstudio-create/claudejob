@@ -15,7 +15,7 @@ for i in range(round(V.TOT * 30)):
         H = c.get('H', 1.8); a = P(c['foot']); b = P([c['foot'][0], c['foot'][1] + H, c['foot'][2]])
         if not a or not b: continue
         w = .28 * abs(a[1] - b[1]) + 1; bb = [min(a[0], b[0]) - w, min(a[1], b[1]), max(a[0], b[0]) + w, max(a[1], b[1])]
-        vis = bb[2] > 0 and bb[0] < 1080 and bb[3] > 0 and bb[1] < 1920
+        vis = bb[2] > 0 and bb[0] < 1080 and bb[3] > 0 and bb[1] < 1920 and c['foot'][1] + H * 1.3 > .2   # por debajo del agua no se ve
         base = av if av and c['id'] in ('pi', 'cp') else None; volando = V.T_BOOM <= t <= V.T_CAI + .1 or (t > V.T_BOOM and c['id'] in ('pi', 'cp'))
         pie = None if volando else [round(c['foot'][0] - (base[0] if base else 0), 3), round(c['foot'][2] - (base[2] if base else 0), 3)]
         pose = json.dumps([c.get('pose'), c.get('face'), c.get('look'), c.get('talk'), c.get('lean'), c.get('rot'), c.get('foot'), c.get('blink')])
