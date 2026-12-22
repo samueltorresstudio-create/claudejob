@@ -5,7 +5,7 @@ import sys, json, math, os, random
 _A = sys.argv[1:]; sys.argv = [sys.argv[0]]; sys.path.insert(0, os.path.dirname(os.path.realpath(__file__))); import clip87n as K5, clip87d as E
 M, V, Q = K5.M, K5.V, K5.Q; ss, lin, cl, N, tw, mix, imp = K5.ss, K5.lin, K5.cl, K5.N, K5.tw, V.mix, E.imp; SZ, VOL = E.SZ, E.VOL
 I0 = K5.I1; T0 = I0 / 30; T1 = V.TOT; I1 = int(round(T1 * 30))
-SUB = tw(14, "acaba") + .10; GOR = tw(14, "agua") + .06; BUS = tw(14, "buscando"); PEZ = tw(14, "taza") - .22; AV = 60.46; OL = AV + .05; PLF = V.t1(15) + .22
+SUB = tw(14, "acaba") + .10; GOR = tw(14, "agua") + .06; BUS = tw(14, "buscando"); PEZ = tw(14, "taza") - .22; AV = V.t0(15) + .30; OL = AV + .05; PLF = V.t1(15) + .22
 CP = [-12.4, 0., 6.4]; FP = [-12.02, 0., 7.36]
 def ola(T):
     u = (T - (OL - .22)) / .50

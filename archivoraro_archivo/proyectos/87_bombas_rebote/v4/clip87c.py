@@ -5,7 +5,7 @@ import sys, json, math, os
 sys.argv, ARG = [sys.argv[0]], sys.argv[1:]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '../v3')); import video87 as V
 tw, ss, lin, cl, N = V.tw, V.ss, V.lin, V.cl, V.N
-A0 = tw(0, "tan") - .25; A1 = tw(2, "agua", fin=True) + .75; A0 = round(A0 * 30) / 30; D = A1 - A0; NF = int(D * 30)
+A0 = tw(0, "tan") - .25; A1 = min(tw(2, "agua", fin=True) + .75, tw(2, "de") - .13); A0 = round(A0 * 30) / 30; D = A1 - A0; NF = int(D * 30)
 q = lambda li, w, **k: tw(li, w, **k) - A0
 ESP = q(0, "espuma"); SUB = q(1, "Sube"); MAT = q(1, "matamos"); FIN1 = V.t1(1) - A0; PERO = q(2, "Pero"); APU = q(2, "apunta"); AGU = q(2, "agua"); GRI = q(1, "grita")
 def imp(t, a, k, w): return 0 if t < a else math.exp(-(t - a) * k) * math.sin((t - a) * w)      # golpe que se apaga

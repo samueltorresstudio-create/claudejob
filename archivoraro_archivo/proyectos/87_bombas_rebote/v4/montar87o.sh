@@ -12,7 +12,7 @@ for n, fs in G.items():
     o = J + '/u/f_%06d.jpg' % n
     if os.path.lexists(o) and len(fs) == 13: im = Image.fromarray((sum(np.asarray(Image.open(f).convert('RGB'), np.float32) for f in fs) / 13).round().astype(np.uint8)); im.save(o + '.b', 'JPEG', quality=93); os.replace(o + '.b', o)
 F = sorted(int(re.findall(r'(\d+)\.jpg', f)[0]) for f in glob.glob(J + '/u/f_*.jpg')); assert F == list(range(len(F))), 'faltan fotogramas'
-sys.path.insert(0, '.'); import video87 as V
+sys.path.insert(0, os.path.dirname(os.path.realpath('video87.py'))); import video87 as V
 json.dump([x for x in V.WORDS if x[1] <= len(F) / 30], open(J + '/w.json', 'w')); print(len(F), 'fotogramas'); open(J + '/dur', 'w').write('%.3f' % (len(F) / 30))
 P
 python3 "$H/../../85_mina_bailarin/three/subs85.py" "$J/w.json" "$J/u" "$J/us"

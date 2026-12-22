@@ -85,3 +85,7 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - Nuevo en `mundo87.js`: `W.LAGOFX` (estado `ani` = ondas [x,z,radio,opacidad], `spi` = sombra de la piedra). La piedra queda por debajo de los subtítulos.
 - Render: `python3 clip87r.py t3.json; VER=3 node render87c.js t3.json p3b 4`; sonido en `audio87o.py`; `montar87o.sh` usa `p3b`.
 - APROBADOS la piedra v2 y el final («está bien»). Solo falta la voz (`audio/voz87.mp3`).
+
+## v4 · VOZ REAL (22-12-2026)
+- `audio/voz87_original.mp3` (ElevenLabs, 66,5 s) → `reconocer87.py` (reconocedor de voz que SÍ funciona en la nube: modelo en releases de GitHub) → `asr87.json` → `python3 audio/alinear87.py '{"7":0.30,"8":0.42,"12":0.32,"13":0.38,"14":0.45,"15":0.34}'` = `voz87.mp3` (pausas recortadas, voz a su velocidad) + `words87.json`. Dicen exactamente el guion (203 palabras).
+- Taller `/tmp/ws87v`: estados t1–t6 regenerados con `words87.json`, `VER=v`, carpetas p1 p2n bl p3b p4 p5 p6; `audio87o.py a6.wav`; `montar87o.sh /tmp/ws87v`. Arreglos: `A1` (la bajada a la bomba no puede empezar tarde), `TIR/B2/B3` de la piedra con separación mínima.

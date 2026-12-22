@@ -5,7 +5,7 @@ import sys, json, math, os, random
 _A = sys.argv[1:]; sys.argv = [sys.argv[0]]; sys.path.insert(0, os.path.dirname(os.path.realpath(__file__))); import clip87l as Q
 C, V = Q.C, Q.V; ss, lin, cl, N, tw, imp, mix = C.ss, C.lin, C.cl, C.N, C.tw, C.imp, V.mix
 T0, T1 = V.CUT1, V.CUT2; I0, I1 = int(round(T0 * 30)), int(round(T1 * 30))
-TOS = T0 + .16; TIR = tw(7, "tirar") + .40; B1 = TIR + .34; B2 = tw(7, "plana") + .24; B3 = tw(7, "río") + .16; RAS = tw(7, "Rasante"); GIR = tw(7, "girando"); TOC = tw(7, "tocar") + .30; LEV = tw(7, "levanta")
+TOS = T0 + .16; TIR = max(tw(7, "tirar") + .40, TOS + 1.13); B1 = TIR + .34; B2 = max(tw(7, "plana") + .24, B1 + .32); B3 = max(tw(7, "río") + .16, B2 + .32); RAS = tw(7, "Rasante"); GIR = tw(7, "girando"); TOC = tw(7, "tocar") + .30; LEV = tw(7, "levanta")
 # ---- terreno (igual que en mundo87.js) ----
 n2 = lambda x, z: .5 * math.sin(x * 1.3 + z * .7) + .3 * math.sin(x * 2.9 - z * 1.9 + 1) + .2 * math.sin(x * 5.1 + z * 4.3 + 2)
 shore = lambda z: .55 + .34 * math.sin(z * .8 + .6) + .16 * math.sin(z * 2.3) + .05 * z * z * .10
