@@ -1061,3 +1061,5 @@ Datos de esta versión:
 - Blender rechazado por el usuario para el 87 (poco protagonismo de los personajes). Versión vigente en `proyectos/87_bombas_rebote/v3/`; estado y uso en su `ESTADO.md`. Falta la voz.
 
 - 22-12 (87): v3 RECHAZADA ENTERA por color, animación y diseño. Se rehace el aspecto en `proyectos/87_bombas_rebote/v4/`; primero un clip de prueba de 7 s, después el vídeo.
+
+- 22-12 (87, sesión nueva «sigue con el 87 v4»): hecho el TRAMO 2 (10–25 s) y unido al 1 → `v4/87_tramos_1_2.mp4` (y `_VER`). Falta su visto bueno. Siguiente: «Verás» (lago, corte 1) → capitán en cubierta (corte 2), redes, rebotes, choque, EXPLOSIÓN (efecto especial: clip aparte) y final; y el MP3 de la voz. Detalle en `proyectos/87_bombas_rebote/ESTADO.md`.

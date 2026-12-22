@@ -129,7 +129,7 @@ def estado(i):
     return s
 if __name__ == '__main__':
     fr = [int(round(float(x) * 30)) for x in _A[1].split(',')] if len(_A) > 1 else range(I0, I1); json.dump([estado(i) for i in fr], open(_A[0], 'w'))
-    if len(_A) == 1:      # latigazo de cámara: 4 sub-fotogramas para el desenfoque de movimiento
-        b0, b1 = int((TSAL + .30) * 30), int((TSAL + .86) * 30) + 1; json.dump([dict(estado(i + (j - 1.5) / 4 * .6), idx=i * 10 + j) for i in range(b0, b1) for j in range(4)], open('blur.json', 'w'))
+    if len(_A) == 1:      # latigazo de cámara: 13 sub-fotogramas para el desenfoque de movimiento
+        b0, b1 = int((TSAL + .30) * 30), int((TSAL + .86) * 30) + 1; json.dump([dict(estado(i + (j - 6) / 13 * .6), idx=i * 100 + j) for i in range(b0, b1) for j in range(13)], open('blur.json', 'w'))
     json.dump([x for x in V.WORDS if x[1] <= T1 + .1], open('words_2.json', 'w'))
     print('tramo %.2f–%.2f · %d fotogramas' % (T0, T1, I1 - I0), {k: round(v, 2) for k, v in dict(TSW=TSW, TGI=TGI, MAN=MAN, TPZ=TPZ, TPF=TPF, TPAL=TPAL, TREL=TREL, TTOC=TTOC, ABA=ABA, TSAL=TSAL, TR2=TR2).items()})
