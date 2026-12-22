@@ -1085,3 +1085,4 @@ Datos de esta versión:
 - 22-12 (87): pidió 20 más y un top → `textos/ideas_2026-12-22_guerras_inventos_tanda26_TOP25.txt` (1.º pistola en el casco, 2.º flecha con silbato, 3.º cañón en camello). Esperando elección.
 - 22-12 (87): GUARDÓ la pistola en el casco → `textos/ideas_2026-12-22_guerras_inventos_GUARDADAS.txt`. Pidió 10 más con mejor gancho → `textos/ideas_2026-12-22_guerras_inventos_tanda27.txt` (recomendada la Vespa con cañón). Esperando elección.
 - 22-12 (87): tanda 27 (Vespa con cañón, escalera de bomberos…) «Son malas. Más rebuscadas» → `textos/ideas_2026-12-22_guerras_inventos_tanda28_sabotaje.txt` (8; recomendada: dispara a su propia hélice). Esperando elección.
+- 22-12 (87): tanda 28 «No son inventos» → `textos/ideas_2026-12-22_guerras_inventos_tanda29_aparatos.txt` (7 aparatos; recomendada: el fusil traidor). Esperando elección.
