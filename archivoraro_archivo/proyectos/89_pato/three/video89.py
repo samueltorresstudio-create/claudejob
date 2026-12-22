@@ -158,7 +158,7 @@ K1 = V.KA + [(12.0, (.66, 1.9, 5.5), (.46, 1.16, .1), 50), (13.5, (.58, 1.92, 5.
 V.KA = K1; V.escA = lambda t: esc1(t) if t < 60 else esc_sg(t)
 V.pato_A = lambda t: pato1(t) if t < 60 else A_pato(t); V.topo_A = lambda t: tp1(t) + lg1(t); V.sargento_A = sg1
 def visibles(S):
-    p, l = S['p'], S['l']; v = [l[i] - p[i] for i in range(3)]; n = math.dist(l, p); r = []; fuera = ('pt',) if S['name'] == 'A' and 26.75 < S['t'] < 30.85 else ()          # con la cámara delante de él no puede asomar la pluma
+    p, l = S['p'], S['l']; v = [l[i] - p[i] for i in range(3)]; n = math.dist(l, p); r = []; fuera = ('pt',) if S['name'] == 'A' and 26.75 < S["t"] < 30.72 else ()          # con la cámara delante de él no puede asomar la pluma
     for c in S['chars']:
         f = c['foot']; q = [f[0] - p[0], .9 - p[1], f[-1] - p[2]]
         if c['who'] not in fuera and sum(a * b for a, b in zip(v, q)) / n > 1.1: r.append(c)
@@ -229,7 +229,7 @@ def banda(t):
         if m: a = b_ = [330 + 20 * math.sin(t * 19 + i), -420]; u = ss(H, H + .5, t); Z -= .55 * u; air = bota(t, H, .28, .3, .35) + .05 * abs(math.sin(y * 9 + i)); lean = (7 + 6 * math.sin(y * 11 + i)) * (1 if i > 1 else -1); hd = [0, -6, 8 * math.sin(y * 9 + i)]; lk = [6 * math.sin(y * 7 + i), -4]; X += (x0 * .16) * u
         c = C("b" + w[1], t, round(X, 3), round(Z, 3), cara([(0, "k_contento" if i % 2 else "k_chulo"), (38.4, "k_contento"), (h if b else 39.6, "k_sorpresa" if b else "k_chulo"), (41.6 if b else 40.4, "k_rabia" if b else "k_contento"), (H, "k_sorpresa")], t), P2(a, b_, ho, ho, 0 if m or (b and t > h) else 1, 0 if m or (b and t > h) else 1), lk, hd, lean, air=round(air, 3), squash=round(.10 * q + (.12 * math.exp(-y * 7) if m else 0), 3)); o.append(c)
     return o
-K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.03), 3.1, 8.2), (J(.08), .92, -1.0), 47), (40.2, (J(-.06), 3.0, 7.8), (J(.08), .85, -1.4), 47), (41.45, (J(.05), 2.6, 7.2), (J(.0), .9, -.2), 47), (42.2, (J(.72), 2.05, 4.35), (J(-.52), 1.20, 2.45), 48), (42.95, (J(.74), 2.0, 4.25), (J(-.52), 1.19, 2.45), 47), (43.5, (J(.12), 2.75, 7.4), (J(.06), .9, -1.0), 47), (CUT2 + .05, (J(-.03), 3.0, 7.9), (J(.08), .85, -1.6), 47)]
+K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.03), 3.1, 8.2), (J(.08), .92, -1.0), 47), (40.2, (J(-.06), 3.0, 7.8), (J(.08), .85, -1.4), 47), (41.45, (J(.05), 2.6, 7.2), (J(.0), .9, -.2), 47), (42.2, (J(.72), 2.05, 4.35), (J(-.52), 1.20, 2.45), 48), (42.95, (J(.74), 2.0, 4.25), (J(-.52), 1.19, 2.45), 47), (43.4, (J(-.02), 2.8, 7.7), (J(-.04), .9, -1.0), 48), (CUT2 + .05, (J(-.05), 3.0, 8.0), (J(.05), .85, -1.6), 47)]
 def st2(t):
     p, l, f = camara(K2, t); a = .03 * math.exp(-(t - T_ABAN) * 7) if t > T_ABAN else 0; S = dict(name="J", p=[p[0] + .012 * N(t * .6) + a * math.sin(t * 60), p[1] + .01 * N(t * .5, 1) + a * math.cos(t * 53), p[2]], l=l, fov=f, t=t, mood="jardin"); g, d = boq(t); o = [mang([round(v, 4) for v in g], t)]
     m = back(cl((t - T_DEDO) / .16), 2.2) if t > T_DEDO else 0; ap = round(m, 3); o.append(dict(k="punta3", p=[round(v, 4) for v in g], d=[round(v, 4) for v in d], m=ap)); B = add(g, d, .29); hit = [J(XB + .03), .95, BZ + .28]
