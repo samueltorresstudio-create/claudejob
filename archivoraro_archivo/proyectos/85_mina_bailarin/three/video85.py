@@ -568,7 +568,7 @@ def efecto_bum(T, fr):   # todo lo del efecto que no son personajes
         for t0, p, e in ((T_AIRE, [13.2, 0, 1.4], 3.6), (T_AIRE + .02, [13.6, 0, -1.4], 3.0), (T_AIRE + .1, [10.6, 0, .6], 2.2)): nub += EF.polvo(y(p), a - t0, e, int(p[0] * 7), 26, 1.1)   # el tanque cae a plomo
         nub += EF.polvo([17.1, HG(17.1, 4.8), 4.8], a - .68, 1.8, 4, 16, .9)
         trz += EF.lluvia(y(CM), a, HG, 85, 3, (6, 17)) + EF.flotan(y(CM), a, HG)
-        if a > 3.3: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, esc=round(max(.02, ss(3.3, 6.2, a)), 3))
+        if a > 4.55: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, esc=round(.5 + .5 * ss(4.55, 6.4, a), 3) if a > 4.55 else .02)
         fr["tiz"] = round(ss(.0, .25, a), 3); X.append(dict(t="raja", L=GR_BUM, u=1, w=26, osc=1)) if a > .9 else None
         if a < .06: X += [dict(t="flash", a=round(.75 * (1 - a / .06), 3)), dict(t="estrella", p=[CM[0], .7, CM[2]], r=round(420 + 3000 * a), n=13, c1="#e8843a", c2="#fff0c8")]
         if .05 < a < .34: X.append(dict(t="aroX", p=[CM[0], .9, CM[2]], r=round(200 + 3000 * a), w=round(34 * (1 - a / .36)) + 4, e=.8))
@@ -875,7 +875,7 @@ def extra16(T, i, fr):
         fr["tiz"] = 1
         a = T - T_BOOM; C15 = [CH_[0], HG(CH_[0], CH_[2]), CH_[2]]
         nub += EF.hongo(C15, a, HG, 1.0, 8, 6.0); trz += EF.lluvia(y(CM[0], CM[2]), a, HG, 85, 3, (6, 17))   # el hongo se deshace y los trozos se quedan en el suelo (sin cambio brusco entre frases)
-        if i == 15 or T - T0[16] < 6.4: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, **({'esc': round(max(.02, ss(3.3, 6.2, a)), 3)} if i == 15 else dict(n=40, h=9, esc=.62)))
+        if i == 15 or T - T0[16] < 6.4: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, **({'esc': round(.5 + .5 * ss(4.55, 6.4, a), 3) if a > 4.55 else .02} if i == 15 else dict(n=40, h=9, esc=.62)))
     if i == 16:
         tau = T - R16
         for z, x0, tb, vv in XT:
