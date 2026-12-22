@@ -85,7 +85,7 @@ def estado(i):
     for n in range(5):   # chorretes por la cara del copiloto
         u = (t - ESP - .3 - n * .22) / .8
         if 0 < u < 1: fx.append(dict(t='gota', p=[.1, .98 - .28 * u * u, -SZ + [-.2, .17, -.1, .22, -.24][n] + SC[i]['head'][0] * -.0006], r=round(15 * math.sin(math.pi * min(1, u * 1.4 + .15)) + 3, 1)))
-    s = dict(idx=i, t=round(t, 4), p=[round(x, 4) for x in p], l=[round(x, 4) for x in l], fov=round(f, 3), roll=round(-rl * .45, 4), tilt=[round(pt, 4), round(rl, 4)], sea=round(-1.75 + .25 * k_up(t) + .12 * ss(APU, D, t) - heave(t), 3), yk=[[round(a, 4), round(P, 4)]] * 2,
+    s = dict(idx=i, t=round(t, 4), p=[round(x, 4) for x in p], l=[round(x, 4) for x in l], fov=round(f, 3), roll=round(-rl * .45, 4), tilt=[round(pt, 4), round(rl, 4)], sea=round(-3.3 + .25 * k_up(t) + .12 * ss(APU, D, t) - heave(t), 3), yk=[[round(a, 4), round(P, 4)]] * 2,
              sw=[round(-1.6 * (pitch(t - .12)) - .4 * imp(t, ESP, 1.6, 6), 4), round(-1.5 * roll(t - .15), 4)], chars=ch, fx=fx)
     if G: s['fx'].insert(0, dict(t='agua', pts=G))
     if B: s['burst'] = [[round(x, 3) for x in b] for b in B]
@@ -94,11 +94,11 @@ def estado(i):
 E1 = A0 + ESP - .06; NE = int(round(E1 * 30))        # fotograma (tiempo del vídeo) en que la espuma tapa todo
 def eroll(t): return .085 * math.sin(t * 1.55 + .5) + .02 * N(t * 3)
 def epitch(t): return .030 * math.sin(t * 2.0 + 1) + .012 * N(t * 4)
-def esea(t): return -2.62 - .10 * math.sin(t * 2.0) + .03 * N(t * 5)
+def esea(t): return -5.6 - .10 * math.sin(t * 2.0) + .03 * N(t * 5)
 KPE = [(0, dict(lean=-3, h=[0, 0, -4], L=VOL, R=VOL, lk=[-6, 2], f='k_chulo')), (1.7, dict(lean=4, h=[8, 0, 6], lk=[12, 0])), (2.3, dict(L=[.05, 1.80, SZ + .30], h=[-4, -6, -7], lk=[4, 2], f='k_contento')), (2.75, dict(L=[.08, 1.92, SZ + .40])), (3.1, dict(L=[.05, 1.80, SZ + .30])), (3.4, dict(L=VOL, lean=0, h=[0, 0, -3], f='k_chulo'))]
 KCE = [(0, dict(lean=4, h=[10, 0, 8], L=VOL, R=VOL, lk=[14, 10], f='k_sorpresa')), (1.5, dict(lean=-5, h=[-10, 6, -8], lk=[-13, 0])), (2.2, dict(lean=5, h=[12, 18, 12], lk=[10, 14], R=VOL)), (2.9, dict(lean=-6, h=[-14, -6, -10], lk=[-14, 2])), (3.5, dict(lean=5, h=[8, 12, 9], lk=[10, 12], L=VOL, R=VOL))]
 def simulaE(ks, z, sd):
-    global roll, heave, pitch, NF; s0 = roll, heave, pitch, NF; roll, heave, pitch, NF = eroll, lambda t: -.5 * (esea(t) + 2.62), epitch, NE + 8
+    global roll, heave, pitch, NF; s0 = roll, heave, pitch, NF; roll, heave, pitch, NF = eroll, lambda t: -.5 * (esea(t) + 5.6), epitch, NE + 8
     try: return simula(ks, z, sd)
     finally: roll, heave, pitch, NF = s0
 KE = [(0, [-31, 5.4, 11.5], [-3.4, 1.0, .6], 58), (.9, [-23, 3.6, 19], [-4.6, .7, 0], 57), (1.9, [1.5, 1.5, 18.5], [-2.6, .5, .2], 56), (2.75, [11.5, 1.6, 6.8], [.2, .55, .1], 53), (3.6, [7.4, 1.75, 1.7], [.3, 1.05, .05], 46), (E1 + .4, [4.5, 1.6, .55], [.2, 1.22, .0], 46)]
