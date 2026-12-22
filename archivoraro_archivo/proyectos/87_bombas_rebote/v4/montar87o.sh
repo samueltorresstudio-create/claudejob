@@ -16,5 +16,5 @@ sys.path.insert(0, os.path.dirname(os.path.realpath('video87.py'))); import vide
 json.dump([x for x in V.WORDS if x[1] <= len(F) / 30], open(J + '/w.json', 'w')); print(len(F), 'fotogramas'); open(J + '/dur', 'w').write('%.3f' % (len(F) / 30))
 P
 python3 "$H/../../85_mina_bailarin/three/subs85.py" "$J/w.json" "$J/u" "$J/us"
-T=$(cat "$J/dur"); O=$H/87_v4_completo; ffmpeg -v error -y -framerate 30 -i "$J/us/f_%06d.jpg" -i a6.wav -map 0:v -map 1:a -t $T -af "afade=t=out:st=$(python3 -c "print($T-.3)"):d=0.28" -c:v libx264 -crf 20 -maxrate 8M -bufsize 16M -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $O.mp4
+T=$(cat "$J/dur"); O=$H/87_v4_completo; ffmpeg -v error -y -framerate 30 -i "$J/us/f_%06d.jpg" -i a6.wav -map 0:v -map 1:a -t $T -af "volume=3.3dB,alimiter=limit=0.87:attack=4:release=60:level=disabled,afade=t=out:st=$(python3 -c "print($T-.3)"):d=0.28" -c:v libx264 -crf 20 -maxrate 8M -bufsize 16M -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $O.mp4
 ffmpeg -v error -y -i $O.mp4 -vf scale=720:-2 -c:v libx264 -preset fast -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart ${O}_VER.mp4; ls -la $O*

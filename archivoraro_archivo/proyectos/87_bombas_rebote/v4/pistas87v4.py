@@ -18,8 +18,8 @@ for i, s in enumerate(S):
         f = c['foot']; a, b = proy(s['p'], s['l'], s['fov'], f), proy(s['p'], s['l'], s['fov'], [f[0], f[1] + 1.8, f[2]])
         if not a or not b: continue
         h = abs(a[1] - b[1]); w = .25 * h; bb = [round(min(a[0], b[0]) - w), round(min(a[1], b[1])), round(max(a[0], b[0]) + w), round(max(a[1], b[1]))]
-        vuela = c['id'] in ('ca7', 'cw', 'mr', 'vg') and T > O.K5.B       # la explosión los lanza: no es un salto de sitio
-        ch.append(dict(id=c['id'], pie=None if vuela else [round(f[0], 3), round(f[2], 3)], bb=bb, vis=bb[2] > 0 and bb[0] < 1080 and bb[3] > 0 and bb[1] < 1920, extra=c['id'] in ('cw', 'mr', 'vg'),
+        vuela = c['id'] in ('ca7', 'cw', 'mr', 'vg') and T > O.K5.B or s.get('w') == 'barco' and c['id'] in ('pi', 'cp')       # el avión cruza volando; la explosión los lanza: no es un salto de sitio
+        ch.append(dict(id=c['id'], pie=None if vuela else [round(f[0], 3), round(f[2], 3)], bb=bb, vis=not (c['id'] in ('pi', 'cp') and E.TREL + .9 < T < E.ABA) and bb[2] > 0 and bb[0] < 1080 and bb[3] > 0 and bb[1] < 1920, extra=c['id'] in ('cw', 'mr', 'vg'),
                        pose=json.dumps([c.get(k) for k in ('face', 'reach', 'pose', 'lean', 'head', 'look', 'air', 'talk', 'runW')])))
     out.append(dict(t=round(T, 4), ch=ch))
 print('cambios de sitio', lugar, 'cortes', V.CUT1, V.CUT2)
