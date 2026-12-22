@@ -36,9 +36,9 @@ KP = [(0, dict(lean=-3, h=[0, 0, -4], L=VOL, R=VOL, lk=[-6, 2], f='k_chulo')), (
       (SUB + .1, dict(lean=5, h=[6, -4, 4], lk=[14, 0])), (SUB + .75, dict(lean=-5, h=[-6, 6, -6], R=[.34, .98, SZ - .42])), (MAT + .2, dict(R=VOL, lk=[-2, 4])),
       (PERO, dict(lean=-7, h=[-8, -14, -6], lk=[0, 4])), (PERO + .3, dict(L=[.3, 1.25, SZ + .20], R=VOL)), (APU - .28, dict(L=VOL, lean=-2, h=[0, -30, 0])), (APU - .04, dict(lean=2, h=[0, 46, 2], lk=[2, 12], f='k_esfuerzo')), (AGU + .25, dict(h=[0, 26, -5], lean=-4, lk=[10, 6], f='k_contento'))]
 KC = [(0, dict(lean=4, h=[10, 0, 8], L=VOL, R=[.1, 1.13, -SZ - .50], lk=[14, 6], f='k_sorpresa')), (.7, dict(lean=-4, h=[-10, 6, -7], lk=[-13, 0])), (1.35, dict(lean=6, h=[14, -6, 10], lk=[14, 8])),
-      (ESP + .02, dict(lean=-13, h=[-34, 10, -17], f='k_esfuerzo', R=[.36, 1.10, -SZ - .30], L=[.36, 1.0, -SZ + .16])), (ESP + .5, dict(lean=-3, h=[0, 12, 6], R=[.42, 1.22, -SZ - .22])), (ESP + .72, dict(R=[.42, 1.20, -SZ + .08], h=[-10, 10, -10])), (ESP + .94, dict(R=[.42, 1.16, -SZ - .30], h=[8, 0, 9])),
+      (ESP + .02, dict(lean=-13, h=[-34, 10, -17], f='k_esfuerzo', R=[.36, 1.10, -SZ - .30], outL='down', outR='down', L=[.36, .82, -SZ + .20])), (ESP + .5, dict(lean=-3, h=[0, 12, 6], R=[.42, 1.22, -SZ - .22])), (ESP + .72, dict(R=[.42, 1.30, -SZ - .36], h=[-10, 10, -10])), (ESP + .94, dict(R=[.42, 1.10, -SZ - .40], h=[8, 0, 9])),
       (GRI + .1, dict(lean=-9, h=[-20, -16, -10], lk=[-14, 0], f='k_rabia', R=VOL, L=[.35, 1.10, -SZ + .60])), (SUB - .22, dict(lean=3, h=[8, -24, 6])), (SUB, dict(L=VOL, lean=-4, h=[-6, -10, -6])), (SUB + .42, dict(lean=5, h=[10, -10, 9])), (SUB + .75, dict(lean=-5, h=[-8, -4, -9])), (MAT, dict(lean=6, h=[8, -18, 8])), (MAT + .3, dict(lean=-4, h=[-8, -4, -8])),
-      (PERO + .1, dict(lean=2, h=[0, 0, 5], lk=[-14, 2], f='k_sorpresa')), (APU + .02, dict(lean=6, h=[6, 60, 9], lk=[0, 14], L=[.2, 1.36, -SZ + .46], R=[.2, 1.36, -SZ - .46])), (AGU, dict(lean=1, h=[0, -20, -5], L=[.2, 1.52, -SZ + .43], R=[.2, 1.52, -SZ - .43]))]
+      (PERO + .1, dict(lean=2, h=[0, 0, 5], lk=[-14, 2], f='k_sorpresa')), (APU + .02, dict(lean=6, h=[6, 60, 9], lk=[0, 14], outL='out', outR='out', L=[.2, 1.36, -SZ + .46], R=[.2, 1.36, -SZ - .46])), (AGU, dict(lean=1, h=[0, -20, -5], L=[.2, 1.52, -SZ + .43], R=[.2, 1.52, -SZ - .43]))]
 def simula(ks, z, sd):
     b, h, hl, hr, sq = Sp([0], 11, .42), Sp([0, 0, 0], 14, .38), None, None, Sp([0], 20, .35); out = []; S = 8; dt = 1 / 30 / S
     for i in range(-20 * S, NF * S):
@@ -54,7 +54,7 @@ SP, SC = simula(KP, SZ, 1.), simula(KC, -SZ, 4.)
 def actor(who, z, s, ks, t, i):
     fc = [(a, d['f']) for a, d in ks if 'f' in d]; k = s['k']; fy = -.42 if who == 'pi' else -.40
     c = dict(who=who, id=who, foot=[-.02, round(fy + .5 * heave(t), 4), z], sinP=1, noShadow=1, noCast=True, zBias=.16, lean=s['lean'], head=s['head'], squash=s['sq'], look=k['lk'], wt=round(t, 3), reach=dict(L=s['L'], R=s['R']),
-             pose=dict(L=dict(d=[60, -560] if s['L'][1] > 1.3 else [120, -120 if s['L'][1] > .95 else 160], hand='fist', front=1), R=dict(d=[60, -560] if s['R'][1] > 1.3 else [120, -120 if s['R'][1] > .95 else 160], hand='fist', front=1)))
+             pose=dict(L=dict(d=[60, -560] if s['L'][1] > 1.3 else [120, -120 if s['L'][1] > .95 else 160], hand='fist', front=1, **({'out': k['outL']} if 'outL' in k else {})), R=dict(d=[60, -560] if s['R'][1] > 1.3 else [120, -120 if s['R'][1] > .95 else 160], hand='fist', front=1, **({'out': k['outR']} if 'outR' in k else {}))))
     c.update(V.cara(t, fc)); b = (t + (0 if who == 'pi' else 1.1)) % 2.3
     if b < .11 and c['face'] in ('k_chulo', 'k_rabia'): c['blink'] = 1
     if who == 'cp': c.update(V.habla(t + A0, 1, "Sube"))
