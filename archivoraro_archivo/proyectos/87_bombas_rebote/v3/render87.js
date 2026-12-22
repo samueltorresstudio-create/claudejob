@@ -10,9 +10,9 @@ async function work(L) {
   for (const s of L) { if (ok(s)) continue; const d = await p.evaluate(s => window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) || !!(s.fx && s.fx.length) })), s);
     await q.evaluate(async ([d, chars, fx]) => { await DRAW2(d.cam, chars, d.img, d.depth, d.sun); if (fx && fx.length) FX(d.cam, fx); }, [d, s.chars || [], s.fx || null]);
     await q.screenshot({ path: fn(s) + '.tmp.jpg', type: 'jpeg', quality: 92 }); fs.renameSync(fn(s) + '.tmp.jpg', fn(s)); fs.writeFileSync(fn(s) + '.h', hs(s)); }
-  await b.close(); }
+  await Promise.race([b.close(), new Promise(r => setTimeout(r, 4000))]); }
 (async () => { fs.mkdirSync(OUT, { recursive: true });
-  if (PART !== undefined) { for (let a = 0; a < 3; a++) { try { await work(S.filter((s, i) => i % N === +PART)); break; } catch (e) { console.log('reintento', PART, e.message.slice(0, 200)); } } return; }
+  if (PART !== undefined) { for (let a = 0; a < 3; a++) { try { await work(S.filter((s, i) => i % N === +PART)); break; } catch (e) { console.log('reintento', PART, e.message.slice(0, 200)); } } process.exit(0); }
   const t0 = Date.now(); const T = setInterval(() => console.log(S.filter(s => fs.existsSync(fn(s))).length + '/' + S.length), 120000);
   await Promise.all([...Array(N).keys()].map(k => new Promise(r => spawn(process.execPath, [__filename, SF, OUT, NP, k], { stdio: 'inherit' }).on('exit', r)))); clearInterval(T);
   const f = S.filter(s => !ok(s)).length; console.log(f ? 'FALTAN ' + f : 'FULL_OK', ((Date.now() - t0) / 1000).toFixed(0) + ' s'); })();

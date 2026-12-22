@@ -40,3 +40,4 @@
 - La caché de `render87.js` NO mira el código de escena: si cambian `scene87*.js` o `comp87.html`, usar carpeta nueva o `VER=n`.
 - Al parar un render hay que parar también a sus hijos (siguen vivos y escriben fotogramas viejos en la misma carpeta).
 - FALTA LA VOZ: `audio/voz87.mp3` (Stickmans). Los tiempos son provisionales; al llegar, crear `audio/words87.json` ([t0,t1,palabra,línea]) y volver a renderizar: la línea de tiempo se recalcula sola.
+- No usar `sed -i` sobre los enlaces de la carpeta de trabajo: los convierte en copias sueltas. Editar siempre en `v3/`. Antes de entregar: `python3 pistas87.py pistas.json full.json` y pasarlo al comprobador con --pistas.

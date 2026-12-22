@@ -243,7 +243,11 @@ def capitan(t):
     c = dict(who="ca7", id="ca7", look=[0, 2], shOp=.4); TZ = lambda x, y: F1(x, y, prop="taza", ps=1.0)
     c.update(cara(t, [(0, "k_chulo"), (tw(8, "tranquilo"), "k_contento"), (T_DUP, "k_chulo"), (T_BMB[0], "k_contento"), (T_BMB[2], "k_chulo"), (t0(11), "k_sorpresa"), (tw(11, "ríe") - .2, "k_contento"), (tw(11, "llegar") + .2, "k_chulo"),
         (R1 + .15, "k_sorpresa"), (R2 + .1, "k_esfuerzo"), (R3 + .1, "k_sorpresa"), (tw(12, "nervioso"), "k_esfuerzo"), (T_TAZ - .1, "k_sorpresa"), (T_ROMP + .1, "k_rabia"), (T_CHO - .3, "k_sorpresa")]))
-    if t < T_BMB[0] - .5:   # desayuna detrás de la mesa
+    w0, w1 = T_SUB + 1.0, T_ENR + .9   # se levanta y rodea la mesa hasta la sombrilla (nada de saltos)
+    if w0 <= t < w1:
+        u = ss(w0, w1, t); PT = [(-4.75, 12.05), (-5.3, 13.5), (-7.0, 13.6), (-7.75, 12.55)]; q = [sum(k * p[i] for k, p in zip(((1 - u) ** 3, 3 * u * (1 - u) ** 2, 3 * u * u * (1 - u), u ** 3), PT)) for i in (0, 1)]
+        c['foot'] = [round(q[0], 3), round(6 + .06 * abs(math.sin(t * 9)), 3), round(q[1], 3)]; c['lean'] = round(3 * math.sin(t * 9), 2); c['pose'] = {"L": F1(150, 60 * math.sin(t * 9)), "R": TZ(230, -60)}; return vida(c, t)
+    if t < w0:   # desayuna detrás de la mesa
         c['foot'] = [-4.75, 6, 12.05]; b = tw(8, "desayuna"); c['pose'] = pose(t, [(0, H(60, 300), TZ(230, -60)), (CUT2 + .45, F1(120, 40), TZ(60, -245)), (b + .55, F1(230, -240), TZ(230, -60)), (T_DUP, H(200, 60), TZ(240, -120))])
         if CUT2 + .5 < t < b + .55: c['head'] = [0, -8, -7]
         return vida(c, t)
@@ -286,7 +290,7 @@ def capi_vuela(t):   # sale despedido y cae al agua; luego busca la taza
     a, b = T_BOOM + .55, T_CAI; c = dict(who="ca7", id="ca7", noCast=True)
     if t < a: return None
     if t < b:
-        u = lin(a, b, t); p = mix([-14, 12, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 2.4 * (1 - u), 3))
+        u = lin(a, b, t); p = mix([-14, 12, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 11 * (1 - u) ** .8, 3))
         w = 60 * math.sin(t * 22); c['pose'] = {"L": H(330, -200 + w), "R": H(330, -200 - w)}; c['legIK'] = {"L": [-120, -60 + w * .6], "R": [120, -60 - w * .6], "hip": [0, 0], "kneeOut": .5}; return c
     k = t - b; y = -1.12 - 1.1 * math.exp(-k * 4.5) * math.cos(k * 7) * (1 if k > .05 else 1) + .07 * math.sin(t * 2.1)
     c['foot'] = [CAG[0], round(y, 3), CAG[2]]; c['rot'] = round(4 * math.sin(t * 1.9), 2); d = tw(14, "buscando"); c.update(cara(t, [(0, "k_sorpresa"), (d - .3, "k_esfuerzo"), (T_TAZ2 + .1, "k_sorpresa"), (T_TAZ2 + .55, "k_rabia")]))
@@ -301,7 +305,7 @@ def pareja_fin(t):
     c = dict(who="cp", id="cp", foot=L2W(P, R, FC), noCast=True, sinP=1, look=[-3, 4]); c.update(cara(t, [(0, "k_sorpresa"), (tw(15, "copiloto"), "k_chulo"), (END + .55, "k_contento")])); c.update(habla(t, 15, "Bueno"))
     c['pose'] = {"L": F1(-20, 40), "R": F1(-20, 40)}; c['head'] = [0, 0, round(5 * bump(tw(15, "Bueno"), tw(15, "peces"), t), 2)]; out.append(vida(c, t)); return out
 def pez_fin(t):
-    P, R = av2(t); q = L2W(P, R, [FC[0] + .62, FC[1] + .80, FC[2]]); s = 1.25; b = .05 * abs(math.sin(t * 8))
+    P, R = av2(t); q = L2W(P, R, [FC[0] + 1.0, FC[1] + .92, FC[2]]); s = 1.25; b = .05 * abs(math.sin(t * 8))
     return [dict(k="pez", p=add(q, [-.12, .12 + b, .05]), r=[.15 * math.sin(t * 11), math.pi + .55, .16 * math.sin(t * 13)], s=s)]
 
 def state(t):
@@ -330,7 +334,7 @@ def state(t):
         for k, q in enumerate(T_BMB):
             X, Z = [(-13.6, 10.0), (-12.4, 14.6), (-14.4, 12.6), (-11.8, 10.4), (-12.6, 15.6)][k]; u = t - q
             if -.35 < u < .5: o3.append(dict(k="bombita", p=[X, .3 + 46 * (.5 - u), Z], r=[0, 0, .06 * math.sin(t * 20 + k)], s=1.5))
-            spl.append(dict(p=[X, 0, Z], u=u - .5, s=1.75, T=1.25, col=1.05))
+            spl.append(dict(p=[X, 0, Z], u=u - .5, s=1.05, T=1.1, col=.95))
         if T_BMB[0] - .5 < t < t0(11) + .15: v = ss(t0(11) - .15, t0(11) + .15, t); o3.append(dict(k="paraguas", p=[-8.0 - 5 * v, 8.35 + 2.5 * v, 12.15 + 2 * v], r=[.08 * math.sin(t * 5), t * 1.2, .06 + v], s=1.05))
         # la bomba viene botando
         if t > R00 - 1.: q, i, u = cb(t); s['bo'] = dict(p=[round(x, 3) for x in q], a=round(giro(t) if t < T_CHO else giro(T_CHO) + 13 * (t - T_CHO), 3))
@@ -355,7 +359,7 @@ def state(t):
         spl.append(dict(p=[CAG[0], 0, CAG[2]], u=t - T_CAI, s=.95, T=1.4))
         if t > T_CAI + .4: w = .07 * math.sin(t * 2.1); s['foam'].append([CAG[0], CAG[2], round(.75 + .1 * math.sin(t * 3), 3), .9]); o3.append(dict(k="mesita", p=[CAG[0] - 6.5, .12 + w, CAG[2] - 5.0], r=[.08 * math.sin(t * 1.6), t * .3, .1 * math.sin(t * 1.9)], s=1))
         if t > T_CAI + .3 and t < T_COP + 1.6:   # la taza cae del cielo y se le queda en la gorra
-            top = [CAG[0] - .25, c['foot'][1] + 2.32, CAG[2] + .1] if c else [0, 0, 0]
+            top = [CAG[0] - .25, c['foot'][1] + 2.50, CAG[2] + .22] if c else [0, 0, 0]
             if t < T_TAZ2: v = T_TAZ2 - t; o3.append(dict(k="taza", p=[top[0], top[1] + 9 * v + 3 * v * v, top[2]], r=[v * 9, 0, v * 7], s=1.5)) if v < 1.1 else None
             else: v = t - T_TAZ2; o3.append(dict(k="taza", p=add(top, [0, .22 * abs(math.sin(v * 9)) * math.exp(-v * 4), 0]), r=[0, .4, .12 * math.sin(t * 3)], s=1.5)); fx += [dict(t="chispa", p=top, r=round(46 * (1 - v / .25), 1))] if v < .25 else []
         if u < .42: fx.append(dict(t="flash", a=round(1 - ss(.10, .42, u), 3)))

@@ -1,7 +1,7 @@
 # audio87.py — sonido del 87 v3: música A del 82 + un efecto por acción (tiempos de video87) + voz si existe ../audio/voz87.mp3.  python3 audio87.py salida.wav
 import os, sys, wave, subprocess, json
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(HERE + '/../../../..'); sys.path[:0] = [HERE, R + '/.claude/skills/archivoraro/scripts', R + '/archivoraro_archivo/proyectos/82_cabezas_carton/video']
+HERE = os.path.dirname(os.path.realpath(__file__)); R = os.path.abspath(HERE + '/../../../..'); sys.path[:0] = [HERE, R + '/.claude/skills/archivoraro/scripts', R + '/archivoraro_archivo/proyectos/82_cabezas_carton/video']
 import video87 as V
 from audio_core import Mix, SR
 import musopts as MO
