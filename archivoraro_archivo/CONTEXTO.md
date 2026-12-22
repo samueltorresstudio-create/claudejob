@@ -1090,3 +1090,4 @@ Datos de esta versión:
 - 22-12 (87): quiere ideas DE TODO TIPO (no solo aparatos ni trucos físicos), como 80, 82, 86, 87 y 88 → `textos/ideas_2026-12-22_guerras_tanda31_variadas.txt` (8; recomendada: la diana en el pecho). Esperando elección.
 - 22-12 (87): tanda 31 «No me gustan nada». Analizadas las 12 guardadas: patrón = UN soldado + SU arma + UNA cosa rara que le hace al arma → `textos/ideas_2026-12-22_guerras_tanda32_un_arma.txt` (3; recomendada: la escopeta aplastada). Esperando respuesta.
 - 22-12 (87): GUARDÓ la escopeta aplastada («la única normal»). Pidió 3 muy rebuscadas y visuales → `textos/ideas_2026-12-22_guerras_tanda33_rebuscadas.txt` (recomendada: el arco de pies). Esperando elección.
+- 22-12 (87): tanda 33 rechazada («no es lo que busco»). Preguntado qué tipo quiere antes de pensar más.
