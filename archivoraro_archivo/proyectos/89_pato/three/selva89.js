@@ -20,7 +20,7 @@ function hoja({p=[0,0,0],yaw=0,el=1,cae=1.4,L=1,W=.3,n=8,pf=u=>Math.sin(Math.PI*
     V.push(row);const ds=L/n;x+=Math.cos(a)*Math.cos(yaw)*ds;y+=Math.sin(a)*ds;z+=Math.cos(a)*Math.sin(yaw)*ds;a-=cae/n;}
   const push=(P,v,u,dk)=>{pos.push(...P);const c=(Math.abs(v)<.1?Rb.clone():A.clone().lerp(B,(v>0?.75:.25)+.25*u));c.multiplyScalar(dk?.72:1);col.push(c.r,c.g,c.b);};
   for(let i=0;i<n;i++)for(let j=0;j<4;j++){const a0=V[i][j],b0=V[i][j+1],c2=V[i+1][j+1],d0=V[i+1][j];
-    for(const q of [a0,c2,b0,a0,d0,c2])push(q[0],q[2],q[3],0);for(const q of [a0,b0,c2,a0,c2,d0])push(q[1],q[2],q[3],1);}
+    for(const q of [a0,b0,c2,a0,c2,d0])push(q[0],q[2],q[3],0);for(const q of [a0,c2,b0,a0,d0,c2])push(q[1],q[2],q[3],1);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();return g;}
 // normales suaves para el contorno: por posición
 function soft(g){const h=g.clone();const p=h.attributes.position,n=h.attributes.normal,M=new Map();const key=i=>Math.round(p.getX(i)*900)+','+Math.round(p.getY(i)*900)+','+Math.round(p.getZ(i)*900);
@@ -62,7 +62,7 @@ export function build(scene,{GRAD,inkM,inkThin,tex,blot}){
   const enFila=(x,z)=>Math.abs(x)<4.6&&z<TZ1+.5&&z>-10.2; // hueco de los cinco y su telón
   const reparte=(n,x0,x1,z0,z1,ok,o)=>{const L=[];let t=0;while(L.length<n&&t++<n*30){const x=RR(x0,x1),z=RR(z0,z1);if(ok(x,z))L.push(at(x,z,o?o(x,z):{}));}return L;};
   // --- telón: 3 filas de penachos (caen) sobre tallos que se quedan ---
-  const TL=[],TK=[];for(let f=0;f<3;f++)for(let i=0;i<13;i++){const x=-5.4+i*.9+(f%2)*.45+RR(-.12,.12),z=TZ0+(TZ1-TZ0)*f/2+RR(-.12,.12);TK.push(at(x,z,{s:RR(.95,1.15)}));TL.push({p:[x,gy(x,z)+CORTE-.08,z],s:RR(.95,1.25),f,x,k:RR(.86,1.1)});}
+  const TL=[],TK=[];for(let f=0;f<3;f++)for(let i=0;i<13;i++){const x=-5.4+i*.9+(f%2)*.45+RR(-.12,.12),z=TZ0+(TZ1-TZ0)*f/2+RR(-.12,.12);TK.push(at(x,z,{s:RR(.95,1.15)}));TL.push({p:[x,gy(x,z)+CORTE-.08,z],s:RR(1.25,1.5),f,x,k:RR(.86,1.1)});}
   siembra('tocon',TK,{vari:3,name:'tallos'});siembra('penacho',TL,{vari:3,name:'telon',ink:inkM});
   const TELON=POOL.filter(o=>o.kind==='penacho');
   // --- la selva alrededor ---
@@ -89,9 +89,9 @@ export function build(scene,{GRAD,inkM,inkThin,tex,blot}){
   const corteza=tex(256,256,(g,w,h)=>{g.fillStyle='#7d6246';g.fillRect(0,0,w,h);for(let i=0;i<50;i++){g.strokeStyle=['#5f4830','#987a58'][i%2];g.globalAlpha=.55;g.lineWidth=3+R()*4;const x=R()*w;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+10,h*.3,x-10,h*.7,x+4,h);g.stroke();}g.globalAlpha=1;});
   const anillos=tex(256,256,(g,w,h)=>{g.fillStyle='#d9b47c';g.fillRect(0,0,w,h);for(let r=12;r<150;r+=11){g.strokeStyle='#b0854e';g.lineWidth=3;g.beginPath();g.ellipse(w/2+3,h/2,r,r*.95,0,0,7);g.stroke();}g.strokeStyle='#8a6236';g.lineWidth=4;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w*.93,h*.4);g.stroke();});
   // TOCÓN-YUNQUE donde aplasta la escopeta, con una placa de hierro encima
-  const [tx,,tz]=INFO89.yunque;{const g=new THREE.CylinderGeometry(.36,.45,.78,16);add(g,[T3(0xffffff,{map:corteza}),T3(0xffffff,{map:anillos}),T3(0x7d6246)],[tx,gy(tx,tz)+.36,tz]);
+  const [tx,,tz]=INFO89.yunque;{const g=new THREE.CylinderGeometry(.36,.45,.52,16);add(g,[T3(0xffffff,{map:corteza}),T3(0xffffff,{map:anillos}),T3(0x7d6246)],[tx,gy(tx,tz)+.22,tz]);
    for(let i=0;i<5;i++){const a=i*1.26+.3;add(new THREE.ConeGeometry(.12,.5,6),T3(0x755b41),[tx+Math.cos(a)*.42,.1,tz+Math.sin(a)*.42],[Math.sin(a)*.9,0,-Math.cos(a)*.9]);}
-   add(new THREE.BoxGeometry(.5,.05,.34),T3(0x6b7076),[tx,gy(tx,tz)+.775,tz],[0,.1,0]);}
+   add(new THREE.BoxGeometry(.5,.05,.34),T3(0x6b7076),[tx,gy(tx,tz)+.505,tz],[0,.1,0]);}
   // sacos terreros en arco delante (bajos, de cara a la selva)
   const sacoT=tex(256,256,(g,w,h)=>{g.fillStyle='#cdbb8c';g.fillRect(0,0,w,h);g.globalAlpha=.16;for(let y=0;y<h;y+=7){g.fillStyle='#94824f';g.fillRect(0,y,w,2);}g.globalAlpha=1;blot(g,w,h,16,['#b9a674','#dccb9e'],14,40,.35);});
   const sg=new THREE.SphereGeometry(1,16,10);{const p=sg.attributes.position;for(let i=0;i<p.count;i++){const f=v=>Math.sign(v)*Math.pow(Math.abs(v),.62);p.setXYZ(i,f(p.getX(i))*.34,f(p.getY(i))*.13,f(p.getZ(i))*.2);}sg.computeVertexNormals();}
@@ -145,10 +145,12 @@ export function build(scene,{GRAD,inkM,inkThin,tex,blot}){
   const mt=new THREE.Matrix4(),e2=new THREE.Euler(),q2=new THREE.Quaternion(),p2=new THREE.Vector3(),s2=new THREE.Vector3();
   // s.telon = segundos desde que la perdigonada llega al telón (null = entero). Cada penacho cae a su tiempo (del centro hacia los lados) y queda tumbado.
   // s.brisa = 0..1 fuerza del viento · s.tiembla = {x, a}: una mata que se mueve (la rama que cruje)
-  function anim(s){const t=s.t||0,b=s.brisa??1;let gi=0;for(const o of TELON){o.L.forEach((l,i)=>{const h0=l.h0??(l.h0=R()*6.28),wv=Math.sin(t*1.7+l.x*.8+l.f)*.035*b;let dy=0,rx=0,rz=wv,dz=0,dx=0;
+  function anim(s){const t=s.t||0,b=s.brisa??1;let gi=0;for(const o of TELON){o.L.forEach((l,i)=>{const h0=l.h0??(l.h0=R()*6.28),wv=Math.sin(t*1.7+l.x*.8+l.f)*.035*b;let dy=0,rx=0,rz=wv,dz=0,dx=0,sy=1;
+      if(s.abre){const k=s.abre*(1-ss(3.2,4.6,Math.abs(l.x)));dy=-k*(.62+.12*(2-l.f));sy=1-.45*k;}   // las hojas se apartan para ver a los cinco (la cámara se mete entre ellas)
+
       if(s.tiembla){const k=Math.exp(-Math.pow((l.x-s.tiembla.x)/.7,2));rz+=k*s.tiembla.a*Math.sin(t*31+l.f*2);}
-      if(s.telon!=null){const u=s.telon-Math.abs(l.x)*.035-l.f*.03;if(u>0){const hmax=l.p[1]-gy(l.x,l.p[2])-.06,f=Math.min(hmax,4.6*u*u+.2*u);dy=-f;const k=clamp(f/hmax);const lado=((i*7+l.f*3)%2?1:-1);rx=k*k*(1.25+.3*Math.sin(i*2.1));rz=wv*(1-k)+lado*k*k*.55*((i%3)/2);dz=k*k*(.25+.35*((i*13)%5)/5);dx=lado*k*.12;}}
-      p2.set(l.p[0]+dx,l.p[1]+dy,l.p[2]+dz);e2.set(rx,h0,rz,'XZY');q2.setFromEuler(e2);s2.setScalar(l.s*(s.telon!=null&&s.telon>.9?1:1));mt.compose(p2,q2,s2);o.m.setMatrixAt(i,mt);});o.m.instanceMatrix.needsUpdate=true;}
+      if(s.telon!=null){const u=s.telon-Math.abs(l.x)*.035-l.f*.03;if(u>0){const hmax=l.p[1]-gy(l.x,l.p[2])-.06,f=Math.min(hmax,4.6*u*u+.2*u);dy=-f;const k=clamp(f/hmax);const lado=((i*7+l.f*3)%2?1:-1),vu=Math.sin(Math.PI*k);sy=1-.88*k;rx=vu*.45;rz=wv*(1-k)+lado*vu*.35;dz=k*.35*(((i*13)%5)/5-.2);dx=lado*k*.12;}}
+      p2.set(l.p[0]+dx,l.p[1]+dy,l.p[2]+dz);e2.set(rx,h0,rz,'XZY');q2.setFromEuler(e2);s2.set(l.s,l.s*sy,l.s);mt.compose(p2,q2,s2);o.m.setMatrixAt(i,mt);});o.m.instanceMatrix.needsUpdate=true;}
     LL.forEach((m,i)=>{m.scale.set(1+.2*Math.sin(t*11+i*2),1+.35*Math.sin(t*13+i*1.7),1);});RAY.forEach((m,i)=>{m.material.opacity=(s.rayos??1)*(.26+.08*Math.sin(t*.7+i*1.9));});}
   return {anim,ESP,soft,leafM};
 }
