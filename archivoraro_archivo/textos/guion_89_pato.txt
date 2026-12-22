@@ -1,3 +1,26 @@
+89 · EL HERRERO (la escopeta aplastada; antes «El pato») — guion v3 (22-12-2026) · PENDIENTE del «sí» · 200 palabras
+El usuario: «No me gusta el mote. Ponle herrero o algo así. Cambia el guion un poco para que encaje». QUÉ CAMBIA respecto a la v2 (el resto, igual palabra por palabra):
+«como un pico de pato» → «como una espátula» · «Oye, pato… ¿hace cuac?» → «Oye, herrero, ¿y las herraduras para cuándo?» (se burla el sargento) · «El pato escucha» → «El herrero escucha» · final «Cuac» → «Herrero… la mía también».
+Dibujos que cambian: 04 (sin comparación con el pato), 05 (la burla de las herraduras), 15a (el sargento deja SU escopeta en el tocón) y 15b (el herrero levanta la maza). La carpeta y los archivos siguen llamándose 89_pato.
+
+PARA ELEVENLABS (v3):
+Este soldado le aplasta la punta a su escopeta a martillazos… con el enemigo cazándolos desde la selva.
+[angry] Su sargento le agarra el brazo: «¡No los vemos ni venir… y tú rompiendo la escopeta!»
+Pero él ni levanta la vista: «Todavía no está bien rota». Y le da otro martillazo.
+La punta queda plana, como una espátula.
+«Oye, herrero, ¿y las herraduras para cuándo?»
+Y se pone más raro. Se planta delante de la selva, sin apuntar a nada… y cierra los ojos.
+Mientras, tras las hojas, cinco enemigos en fila lo ven todo. De ellos, solo se ve verde.
+Si disparas y fallas, ya saben dónde estás… y contestan los cinco.
+Pero estar tan juntos es justo su error.
+Verás: es como la manguera del jardín.
+El chorro normal moja a uno. Si aplastas la punta con el dedo… los moja a todos.
+Y con la escopeta aplastada, los perdigones salen igual: a lo ancho.
+Silencio. El sargento ni respira. El herrero escucha… y cruje una rama.
+¡BUM! Un solo disparo barre la selva de lado a lado… y caen los cinco.
+[deadpan] El sargento pone su propia escopeta en el tocón… y dice, muy serio: «Herrero… la mía también».
+
+---------------------------------------------------------------- v2 (sustituida) ----------------------------------------------------------------
 89 · EL PATO (la escopeta aplastada) — guion v2 (22-12-2026) · APROBADO por el usuario («Si») · 199 palabras ≈ 67 s · «Verás» al 61 %
 El usuario sobre la v1: «Haz el guion bien». QUÉ CAMBIA: fuera el palo y la muesca (despistaban, como la piedra blanca del 88) y «Dime cuánto miden» (sin lógica);
 el enemigo ahora da miedo (si fallas, contestan los cinco); frase misteriosa nueva («Todavía no está bien rota»); cierra los ojos = se paga al escuchar la rama; espera tensa; el sargento acaba imitándole.

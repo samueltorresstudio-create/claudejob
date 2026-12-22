@@ -168,7 +168,7 @@ TB = 11.6
 T_RAMA, T_OJO, T_ALZA, T_BUM = 1.55, 2.0, 2.15, 3.35
 # v2: la revelación va POR ORDEN: cruzan los perdigones (cámara ya quieta) · medio segundo de nada · las hojas caen en ola → · cada uno se sorprende al quedar descubierto · se miran · dominó →
 T_LLEGA, T_OLA = 4.50, 5.05; VOLA, XOLA = .34, -1.7; T_BARRIGA, T_MIRAN, T_DOM = 7.06, 7.50, 7.96; SR = 1.96; T_CLAC = 8.5 + SR
-WB = palabras("El pato escucha…", .1, 1.0, 13) + palabras("y cruje una rama.", 1.15, 2.1, 13) + [[3.33, 3.9, "¡BUM!", 14]] + palabras("Un solo disparo", 4.45, 5.05, 14) + palabras("barre la selva", 5.10, 5.85, 14) + palabras("de lado a lado…", 5.9, 6.7, 14) \
+WB = palabras("El herrero escucha…", .1, 1.0, 13) + palabras("y cruje una rama.", 1.15, 2.1, 13) + [[3.33, 3.9, "¡BUM!", 14]] + palabras("Un solo disparo", 4.45, 5.05, 14) + palabras("barre la selva", 5.10, 5.85, 14) + palabras("de lado a lado…", 5.9, 6.7, 14) \
    + palabras("y caen los cinco.", T_DOM, T_DOM + .9, 14) + [[T_DOM + 1.02, T_DOM + 1.1, "…", 14]]                     # el «…» final apaga el subtítulo antes de que vuelva la cara del pato
 gR, dR = [.30, .70, -2.65], [.18, -.85, -.1]                                           # descansando, boca abajo
 gA, dA = [.34, .86, -2.50], [-.16, .03, -1]                                            # encarada
