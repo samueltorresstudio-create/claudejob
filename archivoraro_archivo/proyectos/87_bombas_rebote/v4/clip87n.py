@@ -110,9 +110,9 @@ def nubes(T):
     o = []; u = T - B
     for h, n in ((H1, 16), (H2, 9)):       # polvo de pintura del golpe
         w = T - h
-        if 0 < w < .42:
+        if 0 < w < .24:
             r = random.Random(int(h * 100)); k = 1 - math.exp(-w * 9)
-            for i in range(n): a = i / n * 6.283 + r.uniform(-.2, .2); d = (.55 + 1.05 * k) * r.uniform(.85, 1.15); o.append([xs(3.4) - .18 - .5 * k * r.random(), 3.42 + math.sin(a) * d, Z + math.cos(a) * d, .20 * (1 - w / .42) ** .6 * r.uniform(.7, 1.2), 7 if i % 3 else 0, 0])
+            for i in range(n * 2): a = i * 2.39996; d = (.45 + .55 * k) * r.uniform(.7, 1.15); o.append([xs(3.4) - .18 - .5 * k * r.random(), 3.42 + math.sin(a) * d, Z + math.cos(a) * d, (.34 if n > 10 else .27) * (1 - w / .24) ** .55 * r.uniform(.5, 1.2), 7 if i % 3 else 0, 0])
     if 0 < u < .52 and T < SAL + .03:       # bola de fuego bajo el agua, envuelta en espuma
         r = random.Random(8); R = 4.4 * (1 - math.exp(-u * 7.5))
         for i in range(300):
