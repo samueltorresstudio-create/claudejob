@@ -42,4 +42,9 @@ window.PEZ87 = (X, x, y, k, o) => {
   { const m = o.m || 0, ce = o.ce || 0, q = M(.012, .20), op = 7 + 25 * m, lab = (yy, s) => { const p = new Path2D(); p.ellipse(q[0] - 5 + 3 * m, q[1] + yy, 24 - 3 * m, 12.5, s, 0, 7); X.fillStyle = '#d98872'; X.fill(p); X.strokeStyle = INK; X.lineWidth = LW * .8; X.stroke(p); X.strokeStyle = 'rgba(255,224,206,.8)'; X.lineWidth = LW * .4; X.beginPath(); X.moveTo(q[0] - 15, q[1] + yy - 4); X.lineTo(q[0] - 3, q[1] + yy - 6); X.stroke(); };
     if (m > .08) { X.beginPath(); X.ellipse(q[0] - 2, q[1], 19, op + 4, 0, 0, 7); X.fillStyle = '#4a1f1c'; X.fill(); X.strokeStyle = INK; X.lineWidth = LW * .7; X.stroke(); } lab(-op + (ce > .3 ? 1 : 0), -.22 - .25 * m); lab(op, .20 + .25 * m);
     X.strokeStyle = INK; X.lineWidth = LW * .6; X.beginPath(); X.moveTo(q[0] + 19, q[1] - 2); X.quadraticCurveTo(q[0] + 30, q[1] + 2 + 12 * ce, q[0] + 32, q[1] - 4 + 20 * ce); X.stroke(); }
-  ojo(E1[0], E1[1], 37 + 5 * as, true); X.restore(); };
+  ojo(E1[0], E1[1], 37 + 5 * as, true);
+  if (o.taza) { const q = M(.17, -1.02);   // la taza rota del capitán, puesta de casco
+    X.save(); X.translate(q[0] + 8, q[1] - 16 + (o.tz || 0)); X.rotate(-.10 - (o.ang || 0) * .45 + (o.tr || 0)); X.scale(1.05, 1.05); const p = new Path2D('M-58,18 L-40,30 L-26,16 L-8,32 L10,18 L28,31 L42,17 L58,20 C58,-44 42,-84 0,-84 C-42,-84 -58,-44 -58,18Z');
+    const asa = new Path2D('M50,-14 C104,-18 100,-70 40,-62'); X.strokeStyle = INK; X.lineWidth = 31; X.stroke(asa); X.strokeStyle = '#ece3cf'; X.lineWidth = 14; X.stroke(asa); X.lineWidth = 10; X.fillStyle = '#ece3cf'; X.fill(p); X.save(); X.clip(p); X.fillStyle = '#5a6b82'; X.fillRect(-70, -18, 140, 19); X.fillStyle = 'rgba(90,60,40,.22)'; X.fillRect(18, -90, 60, 130); X.fillStyle = 'rgba(255,255,255,.85)'; X.fillRect(-42, -66, 11, 44); X.restore(); X.strokeStyle = INK; X.stroke(p);
+    X.lineWidth = 5; X.beginPath(); X.moveTo(-6, 28); X.lineTo(4, 4); X.lineTo(-8, -14); X.lineTo(6, -36); X.stroke(); X.beginPath(); X.ellipse(0, -84, 30, 9, 0, 0, 7); X.fillStyle = '#d8ccb2'; X.fill(); X.lineWidth = 8; X.stroke(); X.restore(); }
+  X.restore(); };

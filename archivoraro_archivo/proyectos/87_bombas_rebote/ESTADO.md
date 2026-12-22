@@ -71,3 +71,10 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - Sonido `audio87n.py` → `a5.wav`; montaje `montar87n.sh WS` → `87_efecto_explosion.mp4` y `_VER` (clip aparte para que lo apruebe).
 - FALTA: visto bueno del efecto; capitán en el agua buscando la taza (57,5 s) y remate del copiloto «los peces están a salvo»; MP3 de la voz.
 - Explosión v2 («yo creo que se puede mejorar»): el fuego se veía 1 fotograma y la espuma tapaba 12. Ahora `BO` = B + 0,44 es el reventón fuera del agua; estado nuevo `luz`/`luzp` (luz naranja), `glow` y `ring` (mar iluminado y onda), fx `resp` (resplandor), `ola` con `vert:1` (sube de abajo arriba). El capitán pasa pegado a la cámara (`VU`).
+
+## v4 · tramo 6 (22-12-2026): FINAL, 57,6–65,3 s
+- Explosión APROBADA («está bien»). `v4/clip87o.py`: el capitán sale a flote (SUB), le cae la gorra (GOR), busca la taza y sale el pez con ella rota de casco (PEZ); el avión pasa rasante dentro del mundo del barco (estado `avion`), su espuma (`ola`) nos lleva a la cabina sin corte; copiloto serio; ¡plaf! del pez con la taza (PLF).
+- Nuevo: `pez87.js` opción `taza`/`tz`/`tr`; `comp87c.html` fx `collar` (espuma en la línea de agua) y `pez` con `ras` (se corta a ras de agua); `scene87c.js` `AVION`.
+- Render: `python3 clip87o.py t6.json; VER=6 node render87c.js t6.json p6 4`; sonido `audio87o.py a6.wav`; montaje entero `montar87o.sh WS` (p1 p2n p3 p4 p5 p6 bl).
+- Comprobador: solo falta la revisión a mano, `--pistas` y `_SUBIR` (se hacen con la voz). El aviso de «subtítulo de color» en 64,2 s es el pez: ahí no hay subtítulos.
+- FALTA: visto bueno del final; `audio/voz87.mp3` → alinear → `words87.json` → volver a renderizar todo → tres archivos.

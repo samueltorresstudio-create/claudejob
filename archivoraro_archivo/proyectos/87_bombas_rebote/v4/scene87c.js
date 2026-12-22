@@ -223,12 +223,13 @@ const FIN=(s,sd)=>{let depth=null;if(s.depth){const V=[sky,...MU.RAY,...PUFF,...
 // ================= OTROS ESCENARIOS (mundo87.js) =================
 const MU=mundo({scene,add,tube,box,cyl,tex,blot,grain,planks,sheet,M,TM,m,T,E,inkM,inkS,rnd,INK,hullT,BOMB,shaftT,seaU,skyM,sky,hemi,sun,front});const SEAD={amp:1,esc:1,vel:26};
 const SHOTV=window.SHOT;const setSea=o=>{for(const k in SEAD)seaU[k].value=(o||{})[k]??SEAD[k];};
-window.SHOT=s=>{MU.LAGO.visible=s.w==='lago';if(MU.BARCO)MU.BARCO.visible=s.w==='barco';MU.fuera();if(!s.w){setSea();return SHOTV(s);}
+const AVION=(a,t)=>{for(const g of [EXT,CAB]){g.position.set(...(a?a.p:[0,0,0]));if(a)g.rotation.set(a.r[0],a.r[1],a.r[2],'YZX');else g.rotation.set(0,0,0);}if(a){EXT.visible=CAB.visible=true;CAB.children.forEach(c=>{if(c!==FRONT&&!c.isLight)c.visible=XK.includes(c);});FRONT.visible=false;BOMB.visible=false;ARC.forEach(([h])=>h.visible=false);PROP.forEach(([h,d,q])=>{h.rotation.x=t*q*31;});}};   // el avión dentro del mundo del barco (s.avion)
+window.SHOT=s=>{AVION(null);MU.LAGO.visible=s.w==='lago';if(MU.BARCO)MU.BARCO.visible=s.w==='barco';MU.fuera();if(!s.w){setSea();return SHOTV(s);}
  EXT.visible=CAB.visible=FISH.visible=SHIP.visible=false;for(const L of [PUFF,ESP,shipSmoke,BURST])L.forEach(o=>o.visible=false);for(let i=0;i<260;i++){_o.scale.setScalar(0);_o.updateMatrix();DR.setMatrixAt(i,_o.matrix);dropI.setMatrixAt(i,_o.matrix);}DR.instanceMatrix.needsUpdate=dropI.instanceMatrix.needsUpdate=true;
  const t=s.t||0;setSea(s.mar);seaU.t.value=t;seaU.est.value=0;seaU.sh.value=0;seaU.fo.value.forEach((v,i)=>{const f=(s.foam||[])[i];if(f)v.set(...f);else v.set(0,0,1,0);});sea.rotation.set(0,0,0);sky.rotation.set(0,0,0);sea.position.y=s.sea||0;WG.rotation.set(0,0,0);WG.position.y=s.sea||0;SPLS.forEach((o,i)=>crown(o,(s.spl||[])[i]));
  cam.position.set(...s.p);cam.up.set(0,1,0);cam.lookAt(new THREE.Vector3(...s.l));cam.rotateZ(s.roll||0);cam.fov=s.fov;cam.updateProjectionMatrix();cam.updateMatrixWorld();seaU.eye.value.copy(cam.position);inkM.uniforms.k.value=.0022*Math.tan(s.fov*PI/360)/Math.tan(23*PI/180);
  const sd=new THREE.Vector3(...(s.sol||[-.42,.62,.95])).normalize(),F=s.foco||[0,0,0],q=s.somb||9;Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q});sun.shadow.camera.updateProjectionMatrix();sun.target.position.set(...F);sun.position.copy(sun.target.position).addScaledVector(sd,20);sun.target.updateMatrixWorld();
  if(s.w==='lago'){const e=s.pi;MU.PIEDRA.visible=!!e;if(e){MU.PIEDRA.position.set(...e.p);MU.PIEDRA.rotation.set(e.tx||0,0,e.tz||0);MU.PIEDRA.scale.setScalar(e.s||1);MU.GIRA.rotation.y=e.g||0;MU.PARC.forEach(([h,o])=>{h.visible=(e.arc||0)>.02;h.rotation.y=h.userData.a0+(e.g||0);o.material.opacity=.85*(e.arc||0);});}}
- if(MU.SHOTB&&s.w==='barco')MU.SHOTB(s);
+ if(MU.SHOTB&&s.w==='barco')MU.SHOTB(s);if(s.avion)AVION(s.avion,t);
  const R=FIN(s,sd);CAB.visible=true;return R;};
 window.DONE=true;
