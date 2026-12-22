@@ -15,7 +15,7 @@ rnd = lambda i, k=0: (math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1
 TA = 10.7
 WA = palabras("Este soldado le aplasta la punta a su escopeta a martillazos…", .12, 3.45, 0) + palabras("con el enemigo cazándolos desde la selva.", 3.6, 5.55, 0) \
    + palabras("Su sargento le agarra el brazo:", 5.8, 7.35, 1) + palabras("«¡No los vemos ni venir…", 7.5, 8.75, 1) + palabras("y tú rompiendo la escopeta!»", 8.95, 10.35, 1)
-HIT = [.30, 1.10, 1.88, 2.62, 4.72]; MD = [0, .16, .34, .50, .64, .74]
+HIT = [.30, 1.10, 1.88, 2.62, 4.72]; MD = [0, .32, .52, .70, .80, .86]
 T_TIRO, T_DING, T_CAE, T_AG = 3.62, 5.02, 5.62, 6.42                 # le vuelan el casco al topo · bala en la maza · cae el sargento · le agarra
 T_MIRA0, T_MIRA1 = 3.0, 4.2                                         # con las balas silbando, levanta la escopeta y mira la punta tan tranquilo
 gi, gu = [.55, .80, .86], [.54, 1.18, .80]; AI, AU = 187., 80.
@@ -44,7 +44,7 @@ def escA(t):
     for z in (9.38, 9.82): y += bota(t, z, .035, .14); v += vib(t, z, -.022, 62, 7); p += vib(t, z, .04, 26, 7)
     y += bota(t, T_CAE, .07, .24); p += vib(t, T_CAE, .06, 24, 6)
     n = sum(t >= h for h in HIT); dn = [[.4, 1], [.4, 1], [1, .75], [1, 1], [1, .9], [1, 1]][n]
-    P, D, U = [G0[0], G0[1] + y, G0[2]], [1, p, 0], [0, 1, 0]
+    P, D, U = [G0[0], G0[1] + y + .015, G0[2]], [1, p, 0], [0, .86, .50]       # un poco girada hacia la cámara: se ve cómo se ensancha
     k = back(cl((t - T_MIRA0) / .38), 1.3) * (1 - ss(T_MIRA1 - .3, T_MIRA1, t)) if t > T_MIRA0 else 0
     if k:                                                                                                      # la gira para verla por los dos lados
         gi_ = .35 * math.sin((t - T_MIRA0 - .4) * 5.2) * ss(T_MIRA0 + .4, T_MIRA0 + .6, t); P = mix(P, [-.50, .84, 1.12], k); D = mix(D, [.80, .40, .30], k); U = mix(U, [-.15 + gi_, .42, .9], k)
@@ -64,7 +64,7 @@ def hojas(t, h, n, c, sd=0, dur=2.4, w=2.2):
             if y > .04: o.append(dict(k="hojita3", p=[c[0] + (rnd(i, sd + 1) - .5) * w + .18 * math.sin(x * 3.2 + i * 2), y, c[2] + (rnd(i, sd + 2) - .5) * 1.2], r=[x * 2.2 + i, x * 1.4 + i * 2, .8 * math.sin(x * 3.2 + i)], s=.95))
     return o
 KA = [(0, (.80, 1.95, 3.25), (.04, .90, .55), 55), (1.6, (.62, 1.98, 3.65), (.0, .94, .5), 53), (2.9, (.30, 1.90, 4.0), (-.14, 1.04, .5), 50), (3.6, (.0, 1.75, 4.15), (-.28, 1.12, .4), 49), (4.4, (-.05, 1.85, 5.0), (-.22, 1.1, .3), 47),
-      (5.2, (.15, 1.85, 5.95), (.0, 1.1, .2), 45), (6.3, (.62, 1.75, 6.0), (.42, 1.12, .25), 44), (7.7, (.80, 1.70, 5.5), (.52, 1.2, .28), 44), (8.6, (.86, 1.78, 4.95), (.56, 1.22, .3), 45), (9.5, (.78, 2.05, 4.5), (.44, 1.02, .5), 50), (TA, (.70, 2.0, 4.35), (.43, 1.04, .5), 50)]
+      (5.2, (.15, 1.85, 5.95), (.0, 1.1, .2), 45), (6.3, (.62, 1.75, 6.0), (.42, 1.12, .25), 44), (7.7, (.80, 1.70, 5.5), (.52, 1.2, .28), 44), (8.6, (.80, 1.78, 5.2), (.43, 1.2, .3), 45), (9.5, (.78, 2.05, 4.5), (.44, 1.02, .5), 50), (TA, (.70, 2.0, 4.35), (.43, 1.04, .5), 50)]
 def gait(dist, Ls, st, lift):
     q = dist / (2 * Ls); out = {}
     for sd, off in (("L", 0.), ("R", .5)):
@@ -129,7 +129,7 @@ def stateA(t):
         o += hojas(t, h + .1, 3, [-.1 + .5 * (i % 2), 2.6, -.4], sd=i * 7)
         if 0 <= x < .5: o += [dict(k="polvo3", p=[.1 + sg * (.45 + .5 * x), .12 + .15 * x, 1.25], s=round(.2 + .5 * x, 3), o=round(.55 * (1 - x / .5), 3)) for sg in (-1, 1)]
     # tiros desde la selva: fogonazo entre las hojas, trazadora y golpe
-    TIR = [(T_TIRO, [-1.05, 2.0, -6.0], [-1.28, 1.72, -1.4]), (4.02, [1.5, 1.5, -6.0], [1.9, 1.0, 3.0]), (T_DING, [.75, 1.75, -6.0], None), (5.3, [-1.7, 1.5, -6.0], [-2.3, .75, -1.6]), (7.18, [.32, 2.3, -6.0], [.35, 1.95, 2.5]), (8.2, [-2.2, 1.9, -6.0], [-1.3, 1.7, 2.5])]
+    TIR = [(T_TIRO, [-1.05, 2.0, -6.0], [-1.28, 1.72, -1.4]), (4.02, [1.5, 1.5, -6.0], [1.9, 1.0, 3.0]), (T_DING, [1.6, 1.9, -6.0], None), (5.3, [-1.7, 1.5, -6.0], [-2.3, .75, -1.6]), (7.18, [.05, 2.35, -6.0], [.35, 1.95, 2.5]), (8.2, [-2.2, 1.9, -6.0], [-1.3, 1.7, 2.5])]
     for i, (h, A, B) in enumerate(TIR):
         if B is None: G, D, _ = maza(h); B = add(G, D, .43)
         x = t - h
@@ -152,18 +152,18 @@ TB = 9.7
 WB = palabras("El pato escucha…", .1, 1.0, 13) + palabras("y cruje una rama.", 1.15, 2.1, 13) + [[3.33, 3.9, "¡BUM!", 14]] + palabras("Un solo disparo barre la selva de lado a lado…", 4.05, 6.15, 14) + palabras("y caen los cinco.", 6.35, 7.4, 14)
 T_RAMA, T_OJO, T_ALZA, T_BUM = 1.55, 2.0, 2.15, 3.35; T_LLEGA = 4.02; T_DOM = 6.35; T_CLAC = 8.5
 gR, dR = [.30, .70, -2.65], [.18, -.85, -.1]                                           # descansando, boca abajo
-gA, dA = [.16, .84, -2.55], [-.30, .02, -1]                                            # encarada
+gA, dA = [.34, .86, -2.50], [-.16, .03, -1]                                            # encarada
 def slow(t): return t if t < T_BUM else T_BUM + (t - T_BUM)                            # reloj del pato
 def pz(t):                                                                             # el retroceso lo lleva hacia atrás y lo sienta
-    u = cl((t - T_BUM - .03) / .52); return -2.35 + 1.1 * (1 - (1 - u) ** 2)
+    u = cl((t - T_BUM - .03) / .52); return -2.35 + .75 * (1 - (1 - u) ** 2)
 def sienta(t): return ss(T_BUM + .12, T_BUM + .55, t)
 def escB(t):
     k = back(cl((t - T_ALZA) / .3), 1.9) if t > T_ALZA else 0; p = mix(gR, gA, k); d = mix(dR, dA, k); p[1] += .12 * math.sin(math.pi * cl(k)); up = mix([0, .1, -1], [0, 1, 0], cl(k)) ; m = 1; q = 0; bk = 0; bo = 0
     if t < T_ALZA: d = add(d, [.01 * math.sin(t * 2), 0, 0])
     if T_OJO + .6 < t < T_BUM: p = add(p, [.004 * math.sin(t * 70), .003 * math.cos(t * 83), 0]); p[2] += .05 * ss(T_BUM - .4, T_BUM - .05, t)          # aprieta: tiembla y se recoge
     if t >= T_BUM:
-        x = t - T_BUM; q = math.exp(-x * 5.5) * min(1, x / .04); z = pz(t) + .30 - 0
-        S = sienta(t); F_ = t > 5.6; lap = [.20, .52, pz(t) + .30] if F_ else [.10, .62, pz(t) - .22]; LD = [-.80, .40, .28] if F_ else [-.62, .42, -.45];  p = mix(add(gA, [0, .10 * q, .30 * q + (pz(t) + 2.35)]), lap, S); d = mix([-.30, .02 + 1.15 * q, -1], LD, S); bk = math.exp(-x * 9) * min(1, x / .02) + .35 * max(0, math.sin(x * 40)) * math.exp(-x * 5)
+        x = t - T_BUM; q = math.exp(-x * 4.5) * ss(.02, .14, x); z = pz(t) + .30 - 0
+        S = sienta(t); F_ = t > 5.6; lap = [.20, .52, pz(t) + .30] if F_ else [.10, .56, pz(t) + .26]; LD = [-.80, .40, .28] if F_ else [.62, .62, -.34];  p = mix(add(gA, [0, .08 * q, .22 * q + (pz(t) + 2.35)]), lap, S); d = mix([-.16 + .25 * q, .03 + .75 * q, -1], LD, S); bk = math.exp(-x * 9) * min(1, x / .02) + .35 * max(0, math.sin(x * 40)) * math.exp(-x * 5)
         bo = kf([(0, 0), (T_CLAC, 1, .1, 'b'), (T_CLAC + .3, 0, .1, 'b')], t); d = add(d, [0, vib(t, T_CLAC, .10, 30, 9) + vib(t, T_CLAC + .3, -.08, 30, 9), 0]); up = mix([0, 1, 0], [.1, .5, .9], S)
     return dict(k="escopeta3", p=[round(v, 4) for v in p], d=[round(v, 4) for v in d], up=up, m=1, vib=round(vib(t, T_BUM, .05, 55, 5), 4), boca=round(bk, 3), bomba=round(bo, 3))
 def boca(e): return on(e['p'], e['d'], .92, .02)
@@ -182,7 +182,9 @@ def pato_B(t):
     return c
 def otros_B(t):
     x = t - T_BUM; q = math.exp(-x * 4) if x > 0 else 0; o = []; s_ = kf([(0, 0), (T_RAMA, .55, .15, 'b'), (T_BUM + .05, 1.0, .1, 'b')], t); w = lambda a, b: mix(list(a), list(b), s_)
+    if 3.0 < t < 5.6: return []                                                            # fuera de plano: que no asomen cortados por una esquina
     for i, (who, X, Z) in enumerate((("sg", -1.05, -.75), ("tp", .92, -.35))):
+        if who == 'tp' and 2.6 < t < 5.6: continue
         if who == 'tp' and t < 5.6: X, Z = .95, 1.3
         c = dict(who=who, id=who, foot=[X, Z], lean=vib(t, T_BUM + .05 + i * .05, (-1) ** i * 9, 12, 2.6) + 1.2 * N(t, i), head=[0, 0, 4 * N(t * .8, i * 3)], look=[-6 + 5 * math.sin(math.floor(t / 1.1) * 7 + i), 0], squash=round(.12 * q, 3), air=round(bota(t, T_BUM + .03 + .05 * i, .16, .3), 3))
         c['pose'] = P2(w((-120, -150), (320, -400)), w((-120, -150), (320, -400)), "open" if s_ > .6 else "fist", "open" if s_ > .6 else "fist", int(s_ < .8), int(s_ < .8)); kb = ss(8.05 + .5 * i, 8.4 + .5 * i, t)
@@ -191,13 +193,13 @@ def otros_B(t):
     return o
 CTX = [-.62, -.12, .46, .98, 1.55]
 def cinco_B(t):
-    if t < T_LLEGA - .3: return []
+    if t < T_LLEGA + .1: return []
     o = []; ap = T_LLEGA + .42
     for i, (w, x0) in enumerate(Q.FILA):
         tc = T_DOM + (4 - i) * .13; u = cl((t - tc) / .5); a = -86 * (1 - math.cos(u * math.pi / 2)) ** 1.0 if t > tc else 0; a += (vib(t, tc + .5, 7, 16, 6) if t > tc + .5 else 0)
         sw = vib(t, ap + .06 * i, 6, 13, 2.2) + 1.3 * N(t * 1.1, i) if t < tc else 0
         emp = ss(ap, ap + .15, t); mir = kf([(0, [0, 0]), (ap + .55, [(-1) ** i * 14, 2], .12), (ap + 1.15, [(-1) ** (i + 1) * 12, 2], .12), (ap + 1.7, [0, 12], .15)], t)
-        c = dict(who=w, id=w, foot=[round(x0 + (CTX[i] - x0) * (u * u), 3), round(Q.EZ + .02 * i, 3)], rot=round(a, 2), lean=sw if u == 0 else 0, air=round(bota(t, ap + .05 * i, .10, .22) * (t < tc), 3), look=mir, head=[0, 0, 5 * math.sin(math.floor((t - ap) / .55) * 5 + i) * emp * .6])
+        c = dict(who=w, id=w, foot=[round(x0 + (CTX[i] - x0) * (u * u), 3), round((-.4 if w == 'v3' else -.85) * (1 - back(cl((t - T_LLEGA - .12 - .03 * i) / .4), 1.4)), 3), round(Q.EZ + .02 * i, 3)], rot=round(a, 2), lean=sw if u == 0 else 0, air=round(bota(t, ap + .05 * i, .10, .22) * (t < tc), 3), look=mir, head=[0, 0, 5 * math.sin(math.floor((t - ap) / .55) * 5 + i) * emp * .6])
         up = [320, -400]; c['pose'] = P2(mix([-10, 470], up, back(emp) * (1 if i % 2 == 0 else .15)) if t < tc else mix([-10, 470], up, back(cl((t - tc) / .2))), mix([-10, 470], up, back(emp) * (1 if i % 2 == 0 else .15)) if t < tc else mix([-10, 470], up, back(cl((t - tc) / .2))), "open", "open", 0, 0)
         c.update(cara([(0, "k_chulo"), (ap, "k_sorpresa")], t)); hat = w in ("v1", "v3", "v5") and t > tc + .16
         if hat:
@@ -206,7 +208,7 @@ def cinco_B(t):
         o.append(c)
     return o
 KB = [(0, (-.25, 1.62, -7.0), (.0, 1.10, -2.35), 43), (1.3, (.35, 1.58, -6.5), (.0, 1.14, -2.35), 42), (2.0, (1.9, 1.75, -5.8), (.0, 1.12, -2.4), 43), (2.55, (3.75, 2.25, -3.5), (-.02, 1.05, -2.5), 46), (3.0, (3.75, 2.8, -.5), (-.08, 1.0, -2.75), 48),
-      (3.4, (2.85, 3.15, 1.75), (-.22, .92, -3.05), 50), (3.9, (2.25, 3.25, 2.2), (-.30, .92, -3.3), 51), (4.45, (1.1, 2.9, .7), (-.1, 1.05, -6.4), 51), (5.0, (.35, 2.45, -.8), (-.05, 1.14, -8.1), 49), (5.7, (.0, 2.25, -1.55), (-.05, 1.12, Q.EZ), 47), (6.35, (-.15, 2.25, -1.5), (-.22, 1.02, Q.EZ), 48), (7.2, (-.2, 2.8, .8), (-.4, .85, -7.4), 49),
+      (3.4, (2.65, 2.95, 1.45), (-.27, .84, -3.05), 53), (3.85, (2.2, 3.05, 1.8), (-.42, .66, -3.3), 54), (4.4, (1.15, 2.85, .8), (-.08, .92, -6.2), 52), (5.0, (.35, 2.45, -.8), (-.05, 1.14, -8.1), 49), (5.7, (.0, 2.25, -1.55), (-.05, 1.12, Q.EZ), 47), (6.35, (-.15, 2.25, -1.5), (-.22, 1.02, Q.EZ), 48), (7.2, (-.2, 2.8, .8), (-.4, .85, -7.4), 49),
       (8.15, (.15, 2.7, 4.9), (-.05, .9, -1.8), 48), (TB, (.3, 2.1, 4.75), (-.05, .88, -1.1), 47)]
 def stateB(t):
     p, l, f = camara(KB, t); x = t - T_BUM; a = (.11 * math.exp(-x * 5) if x >= 0 else 0) + (.03 * math.exp(-(t - T_LLEGA) * 5) if t > T_LLEGA else 0) + sum(.012 * math.exp(-(t - T_DOM - .5 - .13 * i) * 9) for i in range(5) if t > T_DOM + .5 + .13 * i) + sum(.015 * math.exp(-(t - z) * 10) for z in (T_CLAC, T_CLAC + .3) if t > z)
@@ -217,8 +219,8 @@ def stateB(t):
         y = t - .55
         if y > 0: o.append(dict(k="hojita3", p=[-.55 + .22 * math.sin(y * 3.1), max(.05, 2.15 - .62 * y), -3.0], r=[1.1 + y * 1.3, .3 + y, .7 * math.sin(y * 3.1)], s=.95))
     else:
-        bm = on(add(gA, [0, 0, .02]), dA, .92, .02); D = [-.12, 0, -1]
-        if x < .5: r = .7 + 2.3 * (1 - (1 - cl(x / .12)) ** 3); o.append(dict(k="abanico3", p=bm, d=D, r=round(r, 3), a=.82, o=round(1 - ss(.16, .46, x), 3), seed=int(x * 30) % 3)); S['flash'], S['flashP'] = round(4.6 * math.exp(-x * 8), 3), [bm[0], bm[1] + .8, bm[2] - .5]
+        bm = on(gA, dA, .92, .02); D = [-.10, 0, -1]; b0 = boca(e) if x < .12 else boca(escB(T_BUM + .12))                 # el fogonazo sale de la boca, no del aire
+        if x < .5: r = .7 + 1.9 * (1 - (1 - cl(x / .10)) ** 3); o.append(dict(k="abanico3", p=b0, d=D, r=round(r, 3), a=.80, o=round(1 - ss(.12, .30, x), 3), seed=int(x * 30) % 3)); S['flash'], S['flashP'] = round(4.6 * math.exp(-x * 8), 3), [bm[0], bm[1] + .8, bm[2] - .5]
         # perdigones a cámara lenta: salen rápidos, se ven volar en línea y siegan las hojas
         rr = .5 + 3.05 * lin(0, T_LLEGA - T_BUM, x) ** .8 + 3.6 * max(0, t - T_LLEGA)
         if x < T_LLEGA - T_BUM + .5: op = 1 - ss(T_LLEGA + .12, T_LLEGA + .45, t); o += [dict(k="perdigones3", p=bm, d=D, r=round(rr, 3), a=.80, tr=1.3, hot=.35 * op, ps=round(1.15 * max(.01, op), 3), o=op), dict(k="ondaP3", p=bm, d=D, r=round(rr + .25, 3), o=round(.9 * op, 3))]
