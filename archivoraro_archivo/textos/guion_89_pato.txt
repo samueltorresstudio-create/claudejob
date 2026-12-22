@@ -1,3 +1,42 @@
+89 · EL PATO (la escopeta aplastada) — guion v2 (22-12-2026) · PENDIENTE del «sí» del usuario · 199 palabras ≈ 67 s · «Verás» al 61 %
+El usuario sobre la v1: «Haz el guion bien». QUÉ CAMBIA: fuera el palo y la muesca (despistaban, como la piedra blanca del 88) y «Dime cuánto miden» (sin lógica);
+el enemigo ahora da miedo (si fallas, contestan los cinco); frase misteriosa nueva («Todavía no está bien rota»); cierra los ojos = se paga al escuchar la rama; espera tensa; el sargento acaba imitándole.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». 2 etiquetas.
+Base real: boca «pico de pato», escopeta Ithaca 37, comandos de la marina de EE. UU., Vietnam, 1968 (abría los perdigones a lo ancho; se rajaba). El resto, INVENTADO.
+
+PARA ELEVENLABS (v2):
+Este soldado le aplasta la punta a su escopeta a martillazos… con el enemigo cazándolos desde la selva.
+[angry] Su sargento le agarra el brazo: «¡No los vemos ni venir… y tú rompiendo la escopeta!»
+Pero él ni levanta la vista: «Todavía no está bien rota». Y le da otro martillazo.
+La punta queda plana, como un pico de pato.
+«Oye, pato, ¿eso dispara… o hace cuac?»
+Y se pone más raro. Se planta delante de la selva, sin apuntar a nada… y cierra los ojos.
+Mientras, tras las hojas, cinco enemigos en fila lo ven todo. De ellos, solo se ve verde.
+Si disparas y fallas, ya saben dónde estás… y contestan los cinco.
+Pero estar tan juntos es justo su error.
+Verás: es como la manguera del jardín.
+El chorro normal moja a uno. Si aplastas la punta con el dedo… los moja a todos.
+Y con la escopeta aplastada, los perdigones salen igual: a lo ancho.
+Silencio. El sargento ni respira. El pato escucha… y cruje una rama.
+¡BUM! Un solo disparo barre la selva de lado a lado… y caen los cinco.
+[deadpan] El sargento coge el martillo, aplasta su propia escopeta… y dice, muy serio: «Cuac».
+
+LÓGICA
+- No los ven: apuntar no sirve. Un fallo delata y contestan cinco: solo hay UN disparo. La punta plana abre los perdigones a lo ancho: basta con saber hacia dónde, y eso se oye (ojos cerrados → rama).
+- El enemigo se ve en la frase 1: un cañón entre las hojas y un disparo que le vuela el casco a un compañero.
+- La razón no se insinúa hasta el «Verás». Remata el que se burlaba, haciendo lo mismo que le parecía una locura.
+
+MOMENTO ESPECIAL («¡BUM! Un solo disparo barre la selva de lado a lado… y caen los cinco», 3-4 s, la voz no se para)
+- aviso («cruje una rama»): cae una hoja, abre los ojos de golpe, el sonido se corta
+- «¡BUM!»: fogonazo ancho y plano, como un abanico; el retroceso sienta al soldado de culo
+- «barre la selva»: a cámara lenta los perdigones se abren en línea y cortan las hojas; la cámara se aleja sin cortar y se ve el ancho entero
+- «de lado a lado»: todas las hojas de arriba caen a la vez, como un telón, y aparecen los cinco, de pie, con la boca abierta
+- «caen los cinco»: uno empuja al otro, como fichas de dominó; los cascos ruedan. Sin sangre.
+
+ENTRADAS EXTRAVAGANTES: el martillo cae girando a su mano; cada golpe suelta chispas y aplasta la punta un poco más; la manguera cruza el jardín como una serpiente.
+SITIOS (2 cortes): claro de la selva · jardín con manguera (el «Verás») · vuelta al claro.
+
+---------------------------------------------------------------- v1 (descartada) ----------------------------------------------------------------
 89 · EL PATO (la escopeta aplastada) — guion v1 (22-12-2026) · PENDIENTE del «sí» del usuario
 Idea guardada y elegida por el usuario («Haz la 4»). Voz: ElevenLabs «Stickmans», estabilidad «Natural». 2 etiquetas.
 Base real: boca «pico de pato» (duckbill), escopeta Ithaca 37, SEAL de la marina de EE. UU., Vietnam, 1968: abría los perdigones a lo ancho (4 a 1);
