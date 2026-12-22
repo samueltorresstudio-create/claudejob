@@ -1,7 +1,9 @@
 # 87 · ESTADO (22-12-2026)
 **La v3 está RECHAZADA ENTERA por el usuario** («No me gusta nada… colores muy saturados, muy malas animaciones, malísimos diseños»). No reutilizar su aspecto; sí el guion v4, los tiempos por palabras (`v3/video87.py`) y el sonido.
 **Vigente: `v4/`** (interior del bombardero al atardecer, con el lenguaje de los vídeos 82/86/88: texturas pintadas, contorno marrón, luz cálida lateral, colores de madera/chapa/cuero). `scene87c.js` decorado, `clip87c.py` actuación con muelles, `comp87c.html` composición, `render87c.js` render. Carpeta de trabajo: /tmp/ws87b.
-Hecho: solo un CLIP DE PRUEBA de 7 s. No hacer el resto hasta que el usuario diga que el aspecto le vale.
+El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que hacer un plano del avión al ras del agua» → hecho (`v4/87_prueba_exterior.mp4`, 10 s: exterior + espuma que tapa la cámara + cabina). Luego pidió «un poco más alto del agua, está demasiado cerca»: mar a -2,62 (antes -1,70).
+- Estados: `python3 clip87c.py todo t.json` (exterior hasta E1=4,63 s y cabina después); `node render87c.js t.json carpeta 4`. Exterior: `ext:1` en el estado; el barco se pone con `ship`/`shipz`.
+- Pendiente: que valide el exterior; brazo del copiloto que pasa delante de la boca al gritar (≈6,6 s); resto del vídeo con este estilo; voz.
 
 # Vídeo 87 · Bombas de rebote («Patitos») · estado
 

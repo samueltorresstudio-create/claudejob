@@ -25,7 +25,7 @@ window.DRAW=(cam,chars,extra='')=>{const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m
 const LOADIMG=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});
 function charG(cam,ch){if(ch.hatOf&&!ch.svg){ch.svg=CAST82[ch.hatOf].hat(ch.id+'h');ch.pivot=ch.pivot||[590,420];ch.noCast=true;ch.H=ch.H||CAST82[ch.hatOf].H;}const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=Math.hypot(u[0]-f[0],u[1]-f[1]);
  const S=pxw*(ch.H||(CAST82[ch.who]&&CAST82[ch.who].H)||1.6)/1700;const pv=ch.pivot||[595,2100];
- return {f,pxw,S,g:'<g transform="translate('+f[0]+','+f[1]+') rotate('+(ch.rot||0)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g>'};}
+ const AR=ch.autoRot?Math.atan2(u[0]-f[0],f[1]-u[1])*180/Math.PI:0;return {f,pxw,S,g:'<g transform="translate('+f[0]+','+f[1]+') rotate('+((ch.rot||0)+AR)+') scale('+(ch.flip?-S:S)+','+S+') translate('+(-pv[0])+','+(-pv[1])+')">'+s+'</g>'};}
 
 // ---- v2 del vídeo 88 (usuario: «tambalean», «la manivela no gira») ----
 // data-side en cada mano para saber cuál es la L y cuál la R
@@ -105,6 +105,13 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
    const Q=f.pts.map(p=>{const a=proj(cam,p),b=proj(cam,[p[0],p[1]+p[3],p[2]]),c=proj(cam,[p[0]-p[4]*.055,p[1]-p[5]*.055,p[2]-p[6]*.055]);return [a[0],a[1],Math.hypot(b[0]-a[0],b[1]-a[1]),c[0],c[1]];}).filter(q=>q[2]>1.2);
    const O=(k,g,c,dx,dy)=>{X.fillStyle=c;X.beginPath();Q.forEach(([x,y,r,tx,ty])=>{const R=k(r);if(R<=0)return;const an=Math.atan2(ty-y,tx-x),L=Math.max(R*1.05,Math.min(r*3.1,Math.hypot(tx-x,ty-y))*g),h=Math.acos(Math.min(1,R/L));x+=dx*r;y+=dy*r;X.moveTo(x+Math.cos(an)*L,y+Math.sin(an)*L);X.lineTo(x+Math.cos(an+h)*R,y+Math.sin(an+h)*R);X.arc(x,y,R,an+h,an-h+Math.PI*2);X.closePath();});X.fill();};
    O(r=>r+4.5,1.12,'#3a4a50',0,0);O(r=>r,1,'#9dbcc2',0,0);O(r=>r*.74,.9,'#c3d6d8',-.05,-.16);O(r=>r>13?r*.26:0,.62,'#eef3ee',-.1,-.42);}
+  else if(f.t==='ola'){   // 87 v4: la espuma de la hélice tapa la cámara y se va (de izquierda a derecha). a = frente, b = cola, en píxeles
+   const n=15,L=[];for(let i=0;i<=n;i++){const y=-80+i*2080/n,w=i*1.7;L.push([f.a+150*Math.sin(w*1.3)+90*Math.sin(w*2.9+f.k),y,95+55*Math.sin(w*2.1+1)]);L.push([f.b+150*Math.sin(w*1.1+2)+90*Math.sin(w*2.5+f.k),y+50,85+50*Math.sin(w*1.7)]);}
+   const band=(dx,dy)=>{X.beginPath();X.moveTo(L[0][0]+dx,L[0][1]+dy);for(let i=1;i<=n;i++)X.lineTo(L[i*2][0]+dx,L[i*2][1]+dy);for(let i=n;i>=0;i--)X.lineTo(L[i*2+1][0]+dx,L[i*2+1][1]+dy);X.closePath();};
+   const cap=(g,c,dx,dy)=>{X.fillStyle=c;band(dx,dy);X.fill();X.beginPath();L.forEach(([x,y,r])=>{const R=Math.max(1,r+g);X.moveTo(x+dx+R,y+dy);X.arc(x+dx,y+dy,R,0,7);});X.fill();};
+   cap(9,'#3a4a50',0,0);cap(0,'#b4c8cb',0,0);cap(-20,'#dde3dc',-10,-18);const H=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v);};
+   X.save();band(-14,-16);X.clip();for(let i=0;i<190;i++){const x=f.b+H(i,1)*(f.a-f.b),y=H(i,2)*1960-20,r=44+H(i,3)*92;X.fillStyle='#b4c8cb';X.beginPath();X.arc(x+10,y+18,r,0,7);X.fill();X.fillStyle='#f0f0e6';X.beginPath();X.arc(x,y,r,0,7);X.fill();}X.restore();
+   for(let i=0;i<30;i++){const y=H(i,5)*1920,d=30+H(i,6)*620,r=7+H(i,7)*20;for(const [q,cc] of [[r+4,'#3a4a50'],[r,'#c3d6d8']]){X.fillStyle=cc;X.beginPath();X.ellipse(f.a+110+d,y,q*2,q*.8,-.16,0,7);X.fill();}}}
   else if(f.t==='mira'){const cx=f.cx||540,cy=f.cy||900,r=f.r||470;X.fillStyle='#050505';X.beginPath();X.rect(0,0,1080,1920);X.moveTo(cx+r,cy);X.arc(cx,cy,r,0,Math.PI*2);X.fill('evenodd');
    const g=X.createRadialGradient(cx,cy,r*.7,cx,cy,r);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.75)');X.fillStyle=g;X.beginPath();X.arc(cx,cy,r,0,7);X.fill();
    X.strokeStyle='#0a0a0a';X.lineWidth=5;X.beginPath();X.moveTo(cx-r,cy);X.lineTo(cx-28,cy);X.moveTo(cx+28,cy);X.lineTo(cx+r,cy);X.moveTo(cx,cy-r);X.lineTo(cx,cy-28);X.moveTo(cx,cy+28);X.lineTo(cx,cy+r);X.stroke();

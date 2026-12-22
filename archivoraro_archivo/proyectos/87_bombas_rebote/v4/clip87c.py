@@ -90,6 +90,39 @@ def estado(i):
     if G: s['fx'].insert(0, dict(t='agua', pts=G))
     if B: s['burst'] = [[round(x, 3) for x in b] for b in B]
     return s
-if __name__ == '__main__':
+# ================= PLANO EXTERIOR: el avión al ras del agua (frase 1), la espuma tapa la cámara y entramos en la cabina =================
+E1 = A0 + ESP - .06; NE = int(round(E1 * 30))        # fotograma (tiempo del vídeo) en que la espuma tapa todo
+def eroll(t): return .085 * math.sin(t * 1.55 + .5) + .02 * N(t * 3)
+def epitch(t): return .030 * math.sin(t * 2.0 + 1) + .012 * N(t * 4)
+def esea(t): return -2.62 - .10 * math.sin(t * 2.0) + .03 * N(t * 5)
+KPE = [(0, dict(lean=-3, h=[0, 0, -4], L=VOL, R=VOL, lk=[-6, 2], f='k_chulo')), (1.7, dict(lean=4, h=[8, 0, 6], lk=[12, 0])), (2.3, dict(L=[.3, 1.50, SZ + .52], h=[-4, -6, -7], lk=[4, 2], f='k_contento')), (2.75, dict(L=[.3, 1.66, SZ + .64])), (3.1, dict(L=[.3, 1.52, SZ + .52])), (3.4, dict(L=VOL, lean=-5, h=[0, 0, -5], f='k_chulo'))]
+KCE = [(0, dict(lean=4, h=[10, 0, 8], L=VOL, R=VOL, lk=[14, 10], f='k_sorpresa')), (1.5, dict(lean=-5, h=[-10, 6, -8], lk=[-13, 0])), (2.2, dict(lean=5, h=[12, 18, 12], lk=[10, 14], R=[.2, 1.64, -SZ - .34])), (2.9, dict(lean=-6, h=[-14, -6, -10], lk=[-14, 2])), (3.5, dict(lean=5, h=[8, 12, 9], lk=[10, 12], L=VOL, R=VOL))]
+def simulaE(ks, z, sd):
+    global roll, heave, pitch, NF; s0 = roll, heave, pitch, NF; roll, heave, pitch, NF = eroll, lambda t: -.5 * (esea(t) + 2.62), epitch, NE + 8
+    try: return simula(ks, z, sd)
+    finally: roll, heave, pitch, NF = s0
+KE = [(0, [-19, 2.3, 6.8], [3, .15, -.5], 52), (.9, [-13.5, 1.2, 9.8], [1.8, .10, -.1], 56), (1.9, [1.5, -.55, 10.8], [-.2, .10, .2], 58), (2.75, [8.8, -1.15, 5.6], [.2, .10, .2], 56), (3.6, [7.4, .10, 1.9], [.2, .55, .05], 50), (E1 + .4, [5.0, .95, .75], [.2, .78, .0], 50)]
+def camE(t):
+    i = min(max([j for j in range(len(KE)) if KE[j][0] <= t]), len(KE) - 2); K = KE; a, b = K[i], K[i + 1]; p0, p3 = K[max(0, i - 1)], K[min(len(K) - 1, i + 2)]; h = b[0] - a[0]; u = (t - a[0]) / h
+    def f(g):
+        v = [g(q) for q in (p0, a, b, p3)]; m1 = (v[2] - v[0]) / (b[0] - (p0[0] if i else a[0])) * h; m2 = (v[3] - v[1]) / (p3[0] - a[0]) * h; return (2 * u ** 3 - 3 * u * u + 1) * v[1] + (u ** 3 - 2 * u * u + u) * m1 + (3 * u * u - 2 * u ** 3) * v[2] + (u ** 3 - u * u) * m2
+    return [f(lambda q: q[1][n]) + .03 * N(t * 4 + n, n) for n in range(3)], [f(lambda q: q[2][n]) + .03 * N(t * 3.4 + n, n + 4) for n in range(3)], f(lambda q: q[3])
+def ola(T):   # T = tiempo del vídeo; tapa todo alrededor de E1
+    u = (T - (E1 - .22)) / .50
+    return dict(t='ola', a=round(-420 + 4400 * u, 1), b=round(-420 + 4400 * u - 2250, 1), k=round(T * 9, 2)) if 0 <= u <= 1 else None
+def estadoE(i, SPE, SCE):
+    t = i / 30; p, l, f = camE(t); ch = [actor('pi', SZ, SPE[i], KPE, t, i), actor('cp', -SZ, SCE[i], KCE, t, i)]
+    for c in ch: c['autoRot'] = 1; c['foot'][1] = -.28 if c['who'] == 'pi' else -.24; c.pop('talk', 0)
+    o = ola(t); return dict(idx=i, t=round(t, 4), ext=1, p=[round(x, 4) for x in p], l=[round(x, 4) for x in l], fov=round(f, 3), tilt=[round(epitch(t), 4), round(eroll(t), 4)], sea=round(esea(t), 3), ship=round(250 - 26 * t * .8, 2), shipz=-62, yk=[[round(giro(t), 4), 0]] * 2, bomb=.1 * math.sin(t * 3), chars=ch, fx=[o] if o else [])
+def todo():   # vídeo de prueba: exterior + cabina
+    SPE, SCE = simulaE(KPE, SZ, 1.), simulaE(KCE, -SZ, 4.); k0 = int(round(A0 * 30)); out = [estadoE(i, SPE, SCE) for i in range(NE)]
+    for i in range(NE, k0 + NF):
+        s = estado(i - k0); s['idx'] = i; o = ola(i / 30)
+        if o: s['fx'] = s['fx'] + [o]
+        out.append(s)
+    return out
+if __name__ == '__main__' and ARG[0] == 'todo':
+    L = todo(); fr = [int(float(x) * 30) for x in ARG[2].split(',')] if len(ARG) > 2 else range(len(L)); json.dump([L[i] for i in fr], open(ARG[1], 'w')); json.dump([x for x in V.WORDS if x[1] <= A1 - .5], open('words_todo.json', 'w')); print('E1 %.2f · %d fotogramas exterior · %d total' % (E1, NE, len(L)))
+elif __name__ == '__main__':
     fr = [int(float(x) * 30) for x in ARG[1].split(',')] if len(ARG) > 1 else range(NF); json.dump([estado(i) for i in fr], open(ARG[0], 'w'))
     json.dump([[round(a - A0, 3), round(b - A0, 3), w, l] for a, b, w, l in V.WORDS if a >= A0 and b <= A1 - .5], open('words_clip.json', 'w')); print('dura %.2f s, %d fotogramas' % (D, NF), {k: round(v, 2) for k, v in dict(ESP=ESP, GRI=GRI, SUB=SUB, MAT=MAT, FIN1=FIN1, PERO=PERO, APU=APU, AGU=AGU).items()})
