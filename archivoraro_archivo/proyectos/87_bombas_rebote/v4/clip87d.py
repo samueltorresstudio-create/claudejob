@@ -61,12 +61,27 @@ def bomba(T):
     x = 4.7 + .5 * v + 30 * max(0, v - .24) ** 2; y = agua_y(T) + .25 + (HAP * (1 - (1 - v / VP) ** 2 if v < VP else 1 - ((v - VP) / (TAP - VP)) ** 2) if v < TAP else 2.6 * 4 * min(1, (v - TAP) / .8) * (1 - min(1, (v - TAP) / .8)))
     return [x, y, 1.0 - .6 * v]
 TAP = 1.14; HAP = 7.3; VP = .40; TR2 = TSAL + TAP
-def pez(T):
-    a = TPZ - .40; g = [1.24, .92, .02]; rz = .484
-    if a <= T < TPZ: u = lin(a, TPZ, T); p = V.mix([3.6, -4.6, 1.0], g, u); p[1] += 2.0 * math.sin(math.pi * u); return dict(p=p, r=[.9 * (1 - u) + 4 * (1 - u), 0, rz * u], s=1.1, c=.5 * math.sin(T * 40))
-    if TPZ <= T < TPF: u = T - TPZ; q = .10 * math.exp(-u * 5) * math.cos(u * 26); d = .04 * u; return dict(p=[g[0] + .012 + d * .4, g[1] - d + .02 * math.sin(T * 17), g[2]], r=[.16 * math.sin(T * 7.3) + q * 2, 0, rz], s=round(1.1 * (1 + q), 3), c=.75 * math.sin(T * 24) * (1 if (T * 1.3) % 1 < .62 else .2))
-    if TPF <= T < TPF + .5: u = (T - TPF) / .5; return dict(p=[1.21 - .9 * u - 9 * u ** 3, .84 + 1.75 * u + .9 * u * u, .02 + .5 * u * u], r=[6 * u * u, 0, rz + 2 * u], s=1.1, c=.8 * math.sin(T * 40))
-    return None
+GP = [1.24, .80, .0]; PZ0 = TPZ - .46; PZF = TPF + .62; PEC = tw(3, "peces"); WPZ = .80
+def pez(T):       # dibujado (pez87.js): salta del agua → plaf contra el cristal → escucha, mira al piloto con el ceño fruncido → se lo lleva el viento
+    if not PZ0 <= T < PZF: return None
+    f = dict(t='pez', w=WPZ, al=round(T * 15, 3)); u = T - TPZ
+    if u < 0:
+        k = lin(PZ0, TPZ, T); p = V.mix([2.75, -1.25, -.95], GP, k); p[1] += .95 * math.sin(math.pi * k) * (1 - .3 * k)
+        f.update(ang=round(1.15 - .80 * k, 4), b=round(.55 * math.sin(T * 34), 4), c=round(.6 * math.sin(T * 34 - 1), 4), m=.7, lk=[-.7, .1], **{'as': 1}, sx=1.08, sy=.93)
+    elif T < TPF:
+        q = math.exp(-u * 7.5) * math.cos(u * 30); d = .05 * ss(.5, 1.9, u); col = max(math.exp(-u * 3), math.exp(-((T - tw(3, "bombardear") - .15) / .16) ** 2), .22) ; ce = ss(PEC - .34, PEC - .16, T); al = [-.75, -.55] if T > PEC - .34 else V.mix([-.1, .35], [.75, -.75], ss(TPZ + .34, TPZ + .46, T)) if T > TPZ + .30 else [-.1, .1]
+        p = [GP[0] + .3 * d, GP[1] - d + .010 * math.sin(T * 13), GP[2]]; bl = max([1 - abs(T - z) / .075 for z in (TPZ + .36, PEC - .30, TPF - .16)] + [0]); g = .5 + .5 * math.sin(u * 13.)
+        f.update(ang=round(.35 + .16 * q + .045 * math.sin(T * 5.1), 4), b=round(.75 * col * math.sin(T * 25) + .12, 4), c=round((.35 + .6 * col) * math.sin(T * 25 - 1.1), 4), m=round(.9 * math.exp(-u * 5) + .55 * g * (1 - ce) * ss(.2, .5, u) + .12 * ce, 3), lk=[round(x, 3) for x in al], ce=round(ce, 3), pa=round(bl, 3), sx=round(1 - .20 * q, 4), sy=round(1 + .26 * q, 4), som=round(ss(-.02, .06, u), 2), **{'as': round(1 - ss(.30, .45, u), 3)})
+    else:
+        w = T - TPF; e = ss(0, .14, w); k = max(0, w - .12) / .5; p = [GP[0] + .02 - .6 * k - 11 * k ** 3, GP[1] - .05 - .04 * e + 1.35 * k + 1.55 * k * k, GP[2] - .45 * k * k]
+        f.update(ang=round(.35 + .10 * e + 1.2 * k + 5.2 * k * k, 4), b=round((.35 + .5 * min(1, k * 3)) * math.sin(T * 38), 4), c=round(.8 * math.sin(T * 38 - 1), 4), m=round(.2 + .8 * e, 3), lk=[-.3, .2], sx=round(1 + .12 * e, 3), sy=round(1 - .10 * e, 3), som=round(1 - ss(0, .16, w), 2), **{'as': round(e, 3)})
+    f['p'] = [round(x, 4) for x in p]; return f
+def gotas_pez(T):
+    P = []; r = random.Random(5)
+    for i in range(46):
+        t0 = TPZ + r.uniform(0, .07) if i < 30 else r.uniform(PZ0, TPZ); a, v, q = r.uniform(0, 6.28), r.uniform(.7, 2.3), r.uniform(.010, .024); u = T - t0; e = r.uniform(.75, 1.35); b = GP if i < 30 else (pez(t0) or dict(p=GP))['p']; L = .55 if i < 30 else .35
+        if 0 <= u < L: vz, vy = math.cos(a) * v * (1 if i < 30 else .3), math.sin(a) * v * (1 if i < 30 else .3) + .8; P.append([round(x, 3) for x in (b[0] + .10 + .5 * u, b[1] + math.sin(a) * .15 * e + vy * u - 4.2 * u * u, b[2] + math.cos(a) * .32 * e + vz * u, q * min(1, u * 14 + .1) * (1 - u / L) ** .6, .5, vy - 8.4 * u, vz)])
+    return P
 # ---- cámara (coordenadas del avión) ----
 K = [(T0 + .10, [4.6, -.6, 2.0], [-.4, -.5, 0], 52), (TSW + .02, [4.2, -1.5, 2.1], [-.55, -1.15, 0], 48), (TGI - .05, [2.7, -2.15, 2.5], [-.65, -1.15, 0], 44), (TGI + .75, [1.7, -2.4, 2.6], [-.70, -1.14, 0], 42), (TGI + 1.25, [2.8, -2.1, 3.4], [-.4, -.85, 0], 47), (12.45, [6.0, .4, 3.7], [.1, .5, 0], 50), (MAN - .05, [5.0, 1.75, .9], [.2, 1.20, 0], 46), (MAN + .7, [4.35, 1.72, .10], [.2, 1.24, -.01], 45), (TPZ + .1, [4.30, 1.66, -.22], [.2, 1.20, 0], 46), (tw(3, "peces"), [4.15, 1.72, -.24], [.2, 1.22, -.05], 45.5),
      (tw(4, "contesta"), [4.15, 1.74, .15], [.2, 1.25, .02], 45), (P2, [3.95, 1.62, .55], [.2, 1.20, .13], 45), (HU + .15, [4.0, 1.64, .60], [.2, 1.20, .12], 45), (TPAL - .05, [4.2, 1.60, .8], [.2, 1.0, .05], 46), (TREL - .02, [6.2, .1, 3.0], [-.2, -.7, 0], 52), (TREL + .65, [7.4, -1.7, 3.5], [-.2, -1.8, 0], 54), (TTOC, [6.9, -3.6, 3.0], [.2, -3.9, 0], 55), (TTOC + .42, [6.7, -3.3, 2.7], [.2, -3.7, 0], 55),
@@ -114,7 +129,7 @@ def estado(i):
                  yk=[[round(egiro(T), 4), 0]] * 2, bomb=round(ang(T), 4), bo=[round(x, 4) for x in b], arc=round(ss(TGI + .45, TGI + 1.1, T) * (1 if T < TREL else .9), 3), est=round(1 - ss(TREL, TREL + .9, T), 3), sh=round(1 - .5 * ss(TREL, TREL + .9, T), 3), chars=[], fx=[])
         if not un: s['chars'] = [actor('pi', SZ, SP[k], KP, T), actor('cp', -SZ, SC[k], KC, T)]
         z = pez(T)
-        if z: s['fish'] = dict(p=[round(x, 4) for x in z['p']], r=[round(x, 4) for x in z['r']], s=z['s'], c=round(z['c'], 3))
+        if z: s['fx'].append(z)
         spl, foam = [], []
         for e in EV:
             w = tau(T) - tau(e['T']); xx = round(e['x'] - (mar(T) - mar(e['T'])) * e['c'], 3)
@@ -122,7 +137,8 @@ def estado(i):
             if 0 < w < 2.2: foam.append([xx, e['z'], round(e['s'] * (1.0 + 2.6 * min(1, w) ** .6), 3), round((1 - w / 2.2) ** .7, 3)])
         if TTOC + .2 < T < TSAL: foam.append([round(b[0], 3), round(b[2], 3), round(.9 + .5 * lin(TTOC, TSAL, T), 3), round(.55 + .45 * lin(TSAL - .6, TSAL, T), 3)])
         s['spl'] = spl; s['foam'] = foam; G = gotas_giro(T) if T < TREL + .4 else gotas_spl(T, EV)
-        fw = [l[n] - p[n] for n in range(3)]; fn = math.hypot(*fw); G = [g for g in G if sum((g[n] - p[n]) * fw[n] for n in range(3)) / fn > 2.4]
+        if abs(T - TPZ) < 1: G = G + gotas_pez(T)
+        fw = [l[n] - p[n] for n in range(3)]; fn = math.hypot(*fw); G = [g for g in G if sum((g[n] - p[n]) * fw[n] for n in range(3)) / fn > (2.4 if abs(T - TPZ) > 1 else 1.6)]
         if G: s['fx'].append(dict(t='agua', pts=G))
     H = 2700; u = lin(TSW - .20, TSW + .20, T)
     if 0 < u < 1: s['fx'] = s['fx'] + [dict(t='suelo', y=round(1920 - (1920 + H) * u, 1), h=H)]

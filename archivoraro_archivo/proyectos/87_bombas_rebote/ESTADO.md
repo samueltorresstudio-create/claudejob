@@ -55,3 +55,12 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - FALTA LA VOZ: `audio/voz87.mp3` (Stickmans). Los tiempos son provisionales; al llegar, crear `audio/words87.json` ([t0,t1,palabra,línea]) y volver a renderizar: la línea de tiempo se recalcula sola.
 - No usar `sed -i` sobre los enlaces de la carpeta de trabajo: los convierte en copias sueltas. Editar siempre en `v3/`. Antes de entregar: `python3 pistas87.py pistas.json full.json` y pasarlo al comprobador con --pistas.
 - 22-12-2026: primera versión completa SIN VOZ montada (65,3 s) y enviada al usuario (_VER y clip del hongo). Comprobador con --pistas: 0 errores salvo la revisión a mano, que no se cierra hasta tener la voz y el visto bueno del clip. Siguiente: `audio/voz87.mp3` → alinear → `audio/words87.json` → render → montar87.sh → comprobador → tres archivos.
+
+## v4 · tramos 3 y 4 (22-12-2026): río y barco, 24,8–51,4 s
+- Visto bueno del usuario a los 25 s: «está bastante bien, pero mejora el pez». Pez NUEVO dibujado a tinta (`v4/pez87.js`, fx `pez`): dos ojos, labios, aletas y cola que se mueven, escucha y frunce el ceño al piloto en «peces».
+- `v4/mundo87.js`: escenarios nuevos (LAGO = río del «Verás»; BARCO = cubierta, costado, superestructura, red, torpedos, bombas que caen, taza y trozos). Lo carga `scene87c.js`; en el estado se elige con `w:'lago'` o `w:'barco'`.
+- `v4/clip87l.py` (río) y `v4/clip87m.py` (barco). Manos en coordenadas de cámara [derecha, altura, hacia la cámara]; los cuerpos dibujados miden más que su H: boca del capitán a 1,75 m, ojos del vigía a 1,70 m.
+- El usuario pidió «algunos personajes más en el barco para que no sea tan soso»: camarero `cw` (bandeja), marinero `mr` (fregona) y vigía nuevo `vg` (prismáticos, barba, gorro de punto). Reaccionan a las bombas, se ríen con el capitán y huyen.
+- La bomba llega en diagonal entre el capitán y el camarero, a cámara lenta desde el rebote 3 hasta que cae la taza. La espuma (`ola`) tapa la entrada y la salida del agua: no cuentan como cortes.
+- Montaje: `python3 audio87f.py a4.wav` y `bash montar87f.sh WS` (carpetas p1, p2n, p3, p4, bl) → `87_tramos_1_4.mp4` y `_VER`.
+- FALTA: choque contra el costado (51,4 s), giro pegado al casco, EXPLOSIÓN (clip aparte para aprobar), capitán en el agua, remate del copiloto; y el MP3 de la voz.

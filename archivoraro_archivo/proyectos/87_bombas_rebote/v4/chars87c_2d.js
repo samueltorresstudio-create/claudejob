@@ -5,9 +5,9 @@
 Object.assign(PAL82, {
   CUERO: ['#8a5634', '#784a2c', '#5e3820', '#2e1a0e', '#a86e46', '#c48c62'],     // cazadora de cuero de aviador (piloto)
   CUERO2: ['#6e5038', '#5e442e', '#483424', '#22180e', '#8a6a4e', '#a88a6c'],    // cazadora más oscura (copiloto)
-  NAVAL: ['#2a3450', '#222b44', '#1a2036', '#0a0e18', '#3e4a6a', '#56648a'],     // levita azul marino del capitán enemigo
-  CAMARERO: ['#f2eee6', '#e2ddd2', '#c8c2b4', '#6a6458', '#faf8f2', '#ffffff'],  // chaquetilla blanca del camarero
-  MARINERO: ['#34405e', '#2c3650', '#222a40', '#0e121e', '#48567a', '#62729a'],  // marinero enemigo
+  NAVAL: ['#3a4256', '#30374a', '#23293a', '#12141c', '#525c72', '#6e788c'],     // levita azul marino del capitán enemigo
+  CAMARERO: ['#e9dfca', '#d8ccb2', '#bcae92', '#6a6458', '#faf8f2', '#ffffff'],  // chaquetilla blanca del camarero
+  MARINERO: ['#4a566c', '#3e495c', '#2f3848', '#141820', '#61708a', '#8290a8'],  // marinero enemigo
 });
 // ---------- ROPA ----------
 // cazadora de aviador de cuero con cuello de borrego (lana color crema), cremallera cruzada, bolsillos de parche y cintura elástica
@@ -164,7 +164,7 @@ if (window.ACT && ACT.PROP) {
     <ellipse cx="68" cy="58" rx="108" ry="20" fill="#f4f1ea" stroke="${TKc}" stroke-width="9"/>
     <path d="M22,-12 C-28,-12 -30,44 20,44" stroke="${TKc}" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M22,-12 C-28,-12 -30,44 20,44" stroke="#fbfaf6" stroke-width="13" fill="none" stroke-linecap="round"/>
     <path d="M6,-74 L130,-74 C130,0 112,50 68,50 C24,50 6,0 6,-74Z" fill="#fbfaf6" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M10,-48 L127,-48 L125,-30 L12,-30Z" fill="#3a6ab0"/><path d="M30,-62 C28,-10 40,26 56,40" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M10,-48 L127,-48 L125,-30 L12,-30Z" fill="#5a6b82"/><path d="M30,-62 C28,-10 40,26 56,40" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
     <path d="M108,-60 C108,-10 100,20 86,40" stroke="#c9c2b4" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>
     <ellipse cx="68" cy="-74" rx="62" ry="14" fill="#5a3418" stroke="${TKc}" stroke-width="9"/><ellipse cx="68" cy="-74" rx="62" ry="14" fill="none" stroke="#e4bc46" stroke-width="4"/></g>`;
   // los objetos de KEEP87 no giran con el brazo y miran hacia fuera del cuerpo (la mano agarra el asa)
@@ -172,20 +172,32 @@ if (window.ACT && ACT.PROP) {
   // Ahora es la palanca de suelta de bombas: varilla gorda que BAJA desde el puño hasta una base con ranura, bola roja por encima del puño. Siempre derecha.
   ACT.PROP.palanca87 = (s) => `<g transform="scale(${s.toFixed(3)})"><rect x="-22" y="-6" width="44" height="700" rx="12" fill="#5a5e66" stroke="${TKc}" stroke-width="10"/><path d="M-8,10 L-8,690" stroke="#9aa0aa" stroke-width="8"/>
     <circle cx="0" cy="-60" r="46" fill="#d0342a" stroke="${TKc}" stroke-width="9"/><circle cx="-13" cy="-71" r="11" fill="#ff9a8a"/></g>`;
-  const KEEP87 = { taza: 'taza87', palanca: 'palanca87' }, _drawArm = ACT.drawArm;
+  const KEEP87 = { taza: 'taza87', palanca: 'palanca87', bandeja: 'bandeja87', fregona: 'fregona87', prism: 'prism87' }, _drawArm = ACT.drawArm;
   ACT.drawArm = (sh, A, o) => { if (!A || !KEEP87[A.prop]) return _drawArm(sh, A, o);
     const sd = A.h[0] >= sh[0] ? 1 : -1, B =   /* mano por fuera del hombro: taza hacia fuera; mano cruzada hacia la cara: taza hacia la boca */ Object.assign({}, A, { prop: undefined }), g = _drawArm(sh, B, o);
     const pr = `<g transform="translate(${A.h[0].toFixed(1)},${(A.h[1] + 6).toFixed(1)})">${ACT.PROP[KEEP87[A.prop]](A.ps || 1, sd)}</g>`;
-    return pr + g; };          // la taza va DEBAJO del brazo: la mano tapa el asa (el brazo viene del cuerpo, no cruza la taza)
+    return A.prop === 'prism' || A.prop === 'fregona' ? g + pr : pr + g; };          // la taza va DEBAJO del brazo: la mano tapa el asa (el brazo viene del cuerpo, no cruza la taza)
   ACT.PROP.periodico =s => `<g transform="scale(${s}) rotate(-90)"><rect x="-150" y="-100" width="300" height="200" fill="#ece6d4" stroke="${TKc}" stroke-width="9"/><path d="M0,-100 L0,100" stroke="#b8b0a0" stroke-width="6"/>${[0, 1, 2, 3, 4].map(i => `<path d="M-130,${-60 + i * 34} l110,0 M20,${-60 + i * 34} l110,0" stroke="#8a847a" stroke-width="9"/>`).join('')}<rect x="-130" y="-86" width="260" height="22" fill="#2a2a2a"/></g>`;
 }
 // gorro de lana con borla (el montañero del «Verás»): casquete rojo con elásticos, vuelta blanca y borla gorda
-PAL82.MONTE = ['#3f7a4a', '#33663d', '#285030', '#14281a', '#5a9864', '#7cb486'];   // jersey de lana verde de montaña
+PAL82.MONTE = ['#5d6f48', '#4e5f3d', '#3b4a30', '#1c2418', '#7a8a5c', '#98a478'];   // jersey de lana verde de montaña
 function gorroLana87(id) { const b = 560, P = _cap(b, 10, 14), d = _hx(b, 10);
-  let rib = ''; for (let k = -6; k <= 6; k++) rib += `<path d="M${590 + k * 52},${b - 300} Q${590 + k * 58},${b - 140} ${590 + k * 60},${b + 10}" stroke="#9a1c1c" stroke-width="10" fill="none" opacity=".7"/>`;
-  return _hg(id + "Gl", "#e0342c", "#c42a24", "#8e1c18") + `<path d="${P}" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16"/>
-  ${_clip(id + 'GlC', P, rib + `<path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70} L980,${b + 60} L200,${b + 60}Z" fill="#f2eee6"/><path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70}" stroke="${TKc}" stroke-width="9" fill="none"/>`)}
+  let rib = ''; for (let k = -6; k <= 6; k++) rib += `<path d="M${590 + k * 52},${b - 300} Q${590 + k * 58},${b - 140} ${590 + k * 60},${b + 10}" stroke="#7a2c22" stroke-width="10" fill="none" opacity=".7"/>`;
+  return _hg(id + "Gl", "#b9503c", "#a24232", "#6f2a20") + `<path d="${P}" fill="url(#${id}Gl)" stroke="${TKc}" stroke-width="16"/>
+  ${_clip(id + 'GlC', P, rib + `<path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70} L980,${b + 60} L200,${b + 60}Z" fill="#e6dcc6"/><path d="M200,${b - 70} Q590,${b - 20} 980,${b - 70}" stroke="${TKc}" stroke-width="9" fill="none"/>`)}
   <circle cx="590" cy="${b - 215}" r="70" fill="#f2eee6" stroke="${TKc}" stroke-width="14"/><path d="M540,${b - 235} q50,-30 100,0" stroke="#c8c0b2" stroke-width="10" fill="none"/>`; }
+// EL VIGÍA (22-12, el usuario pidió más gente en el barco): gorro de punto azul sin borla, barba corta y prismáticos
+PAL82.VIGIA = ['#6b6a52', '#5a5943', '#434232', '#1f1e16', '#86856a', '#a3a184'];
+function gorroPunto87(id) { const b = 545, P = _cap(b, 6, 14); let rib = ''; for (let k = -6; k <= 6; k++) rib += `<path d="M${590 + k * 50},${b - 300} Q${590 + k * 58},${b - 140} ${590 + k * 60},${b + 10}" stroke="#262e3c" stroke-width="10" fill="none" opacity=".7"/>`;
+  return _hg(id + "Gv", "#4d5a70", "#3e495c", "#2a3240") + `<path d="${P}" fill="url(#${id}Gv)" stroke="${TKc}" stroke-width="16"/>${_clip(id + 'GvC', P, rib + `<path d="M200,${b - 74} Q590,${b - 24} 980,${b - 74} L980,${b + 60} L200,${b + 60}Z" fill="#465268"/><path d="M200,${b - 74} Q590,${b - 24} 980,${b - 74}" stroke="${TKc}" stroke-width="9" fill="none"/>`)}`; }
+const barba87 = (f) => { const g = _g(f), m = g.m || [595, 1000], x = 590, y = m[1]; let st = ''; for (let k = 0; k < 40; k++) { const a = .16 + (Math.PI - .32) * k / 39, r = 330 + 16 * Math.sin(k * 5.1); st += `<path d="M${(x + Math.cos(a) * r).toFixed(1)},${(775 + Math.sin(a) * r).toFixed(1)} l${(Math.cos(a) * 26).toFixed(1)},${(Math.sin(a) * 26).toFixed(1)}" stroke="#4a3526" stroke-width="11" stroke-linecap="round" opacity=".75"/>`; }
+  const id = 'bv' + (__acc87++); return `<defs><clipPath id="${id}"><circle cx="590" cy="775" r="368"/></clipPath></defs><g clip-path="url(#${id})"><path d="M230,850 C250,960 330,${Math.max(y + 60, 1040)} ${x},${Math.max(y + 66, 1052)} C850,${Math.max(y + 60, 1040)} 930,960 950,850 L980,1200 L200,1200Z" fill="#7a5a40"/>${st}<path d="M230,850 C250,960 330,${Math.max(y + 60, 1040)} ${x},${Math.max(y + 66, 1052)} C850,${Math.max(y + 60, 1040)} 930,960 950,850" stroke="#3e2a1c" stroke-width="8" fill="none"/></g>`; };
+if (window.ACT && ACT.PROP) { const K = TKc;
+  // bandeja de plata con cafetera (siempre derecha)
+  ACT.PROP.bandeja87 = s => `<g transform="scale(${s})"><path d="M-40,-46 C-46,-120 -30,-150 -8,-160 L42,-160 C64,-150 80,-120 74,-46Z" fill="#b8955a" stroke="${K}" stroke-width="10"/><path d="M-10,-160 L-4,-184 L38,-184 L44,-160Z" fill="#8c6248" stroke="${K}" stroke-width="8"/><circle cx="17" cy="-194" r="12" fill="#8c6248" stroke="${K}" stroke-width="7"/><path d="M74,-126 C120,-130 118,-66 72,-70" stroke="${K}" stroke-width="22" fill="none"/><path d="M74,-126 C120,-130 118,-66 72,-70" stroke="#5a3820" stroke-width="9" fill="none"/><path d="M-42,-92 C-80,-100 -84,-140 -104,-146" stroke="${K}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-42,-92 C-80,-100 -84,-140 -104,-146" stroke="#b8955a" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M-24,-130 C-28,-100 -26,-80 -20,-62" stroke="#e8cf98" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M-170,-46 L170,-46 C168,-24 140,-18 120,-18 L-120,-18 C-140,-18 -168,-24 -170,-46Z" fill="#c9c6ba" stroke="${K}" stroke-width="10" stroke-linejoin="round"/><path d="M-140,-37 L110,-37" stroke="#f1eee2" stroke-width="7" stroke-linecap="round"/></g>`;
+  ACT.PROP.fregona87 = s => `<g transform="scale(${s})"><g transform="rotate(${(window.__FREG || 0).toFixed(2)})"><rect x="-13" y="-300" width="26" height="930" rx="10" fill="#8a6540" stroke="${K}" stroke-width="9"/><path d="M-5,-280 L-5,600" stroke="#b58c60" stroke-width="6"/><path d="M-60,620 L60,620 L52,668 L-52,668Z" fill="#6a6c66" stroke="${K}" stroke-width="9"/>${[-3, -2, -1, 0, 1, 2, 3].map(k => `<path d="M${k * 15},664 C${k * 22 - 6},710 ${k * 34 + 8},740 ${k * 36},${792 - Math.abs(k) * 10}" stroke="${K}" stroke-width="34" stroke-linecap="round" fill="none"/>`).join('')}${[-3, -2, -1, 0, 1, 2, 3].map(k => `<path d="M${k * 15},664 C${k * 22 - 6},710 ${k * 34 + 8},740 ${k * 36},${792 - Math.abs(k) * 10}" stroke="${k % 2 ? '#d9cfb8' : '#c4b99f'}" stroke-width="20" stroke-linecap="round" fill="none"/>`).join('')}</g></g>`;
+  ACT.PROP.prism87 = s => `<g transform="scale(${s})">${[-1, 1].map(d => `<g transform="translate(${d * 62},0)"><circle r="66" fill="#3a3630" stroke="${K}" stroke-width="11"/><circle r="50" fill="#7f9a98" stroke="${K}" stroke-width="7"/><path d="M-26,-14 L4,-36" stroke="#eef3e6" stroke-width="12" stroke-linecap="round"/><path d="M-22,10 L-10,2" stroke="#eef3e6" stroke-width="9" stroke-linecap="round"/></g>`).join('')}<rect x="-20" y="-30" width="40" height="44" rx="10" fill="#a98a4c" stroke="${K}" stroke-width="8"/></g>`; }
 // ---------- REPARTO 87 ----------
 Object.assign(CAST82, {
   // EL PILOTO: normal y tranquilo, casco de cuero con gafas en la frente, cazadora de borrego y bufanda blanca de seda
@@ -199,7 +211,8 @@ Object.assign(CAST82, {
     hat: id => gorraNaval87(id), faceTop: (id, f) => bigoteLapiz87(f) + monoculo87(f) },
   // FONDO: camarero (le sirve el café) y marinero de cubierta
   cw: { tipo: 'flaco', equip: [], ropa: 'camarero87', pal: 'CAMARERO', H: 1.84, medidas: { pierna: 720 }, sleeve: '#f2eee6', hat: id => gorroCamarero87(id) },
+  vg: { tipo: 'normal', equip: [], ropa: 'jersey86', pal: 'VIGIA', H: 1.76, medidas: { pierna: 640 }, sleeve: '#6b6a52', hat: id => gorroPunto87(id), faceTop: (id, f) => barba87(f) },
   // EL MONTAÑERO (solo en el «Verás»: tira la piedra plana al lago): gorro de lana rojo con borla, jersey verde y correas de la mochila
-  mo: { tipo: 'flaco', equip: ['tirantes:#8a5a2a'], ropa: 'jersey86', pal: 'MONTE', H: 1.80, medidas: { pierna: 680 }, sleeve: '#3f7a4a', hat: id => gorroLana87(id) },
-  mr: { tipo: 'fuerte', equip: [], ropa: 'marinero87', pal: 'MARINERO', H: 1.80, medidas: { wt: 320, wm: 300, wb: 260, pierna: 620 }, sleeve: '#34405e', hat: id => gorroMarinero87(id) },
+  mo: { tipo: 'flaco', equip: ['tirantes:#8a5a2a'], ropa: 'jersey86', pal: 'MONTE', H: 1.80, medidas: { pierna: 680 }, sleeve: '#5d6f48', hat: id => gorroLana87(id) },
+  mr: { tipo: 'fuerte', equip: [], ropa: 'marinero87', pal: 'MARINERO', H: 1.80, medidas: { wt: 320, wm: 300, wb: 260, pierna: 620 }, sleeve: '#4a566c', hat: id => gorroMarinero87(id) },
 });
