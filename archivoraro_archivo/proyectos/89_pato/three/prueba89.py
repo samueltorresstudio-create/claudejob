@@ -21,9 +21,9 @@ T_MIRA0, T_MIRA1 = 3.0, 4.2                                         # con las ba
 PX = -.32                                                           # el pato, un paso a la izquierda: la punta le queda al alcance de la maza
 # ---- LA MAZA (v2) ---- a dos manos, arco por encima de la cabeza. Las manos mandan y la cabeza de hierro va con retraso (pesa).
 ML = .56; IMP = [.13, .815, 1.0]; FI = .345                          # mango · centro de la cabeza en el golpe (la cara plana sobre la punta) · el mango va un poco hacia cámara
-T_BAJA, T_SUELO = 5.44, 5.90                                        # al caer el sargento, la maza baja al suelo y se queda apoyada
+T_BAJA, T_SUELO = 5.28, 5.68                                        # al caer el sargento, la maza baja al suelo y se queda apoyada
 def dirM(a): a = math.radians(a); c, s_ = math.cos(a), math.sin(a); cf, sf = math.cos(FI), math.sin(FI); return [c * cf, s_, c * sf], [-s_ * cf, c, -s_ * sf]
-A0, A1 = -2., 138.; H0 = add(IMP, dirM(A0)[0], -ML); H1 = [PX + .02, 1.97, .74]; HS, AS = [.50, .625, .70], -74.      # manos y ángulo: golpe · arriba · apoyada en el suelo
+A0, A1 = -2., 138.; H0 = add(IMP, dirM(A0)[0], -ML); H1 = [PX - .06, 1.98, .74]; HS, AS = [.50, .625, .70], -74.      # manos y ángulo: golpe · arriba · apoyada en el suelo
 def bez(k, cx): c = [cx, 1.34, .92]; return [(1 - k) ** 2 * p + 2 * k * (1 - k) * q + k * k * r for p, q, r in zip(H0, c, H1)]
 def maza(t):
     """→ manos (la de abajo), dirección, s = 0 golpe … 1 arriba, arriba-del-hierro, separación de la otra mano"""
@@ -93,7 +93,8 @@ def pato_A(t):
     c = dict(who="pt", id="pt", punos=1, zBias=.2, foot=[PX, .35], air=round(hop, 3), lean=lean, head=[0, (22 - 26 * cab) * ocu + 10 * b, (9 - 17 * cab) * ocu], look=[10 * ocu + 6 * (1 - ocu), 20 - 6 * s], squash=round(.11 * b - .05 * s, 3),
              legIK={"hip": [10 * (1 - cad) * ocu, (6 + 92 * (1 - cad)) * ocu + 30 * (1 - ocu) + 40 * b], "L": [-120, 0], "R": [120, 0], "kneeOut": .5}, pose=P2((60, 200), (200, -60)))
     lib = ss(.35, .75, sue); c['reach'] = dict(L=mix(add(g, d, .0), on(e['p'], e['d'], .15, .02), lib), R=mix(add(g, d, sep), add(g, d, .02), lib))       # izquierda en la punta del mango, derecha a media altura; al dejarla en el suelo, una sola
-    if maza(t)[2] > .45: c['pose']['L']['front'] = c['pose']['R']['front'] = 0            # con la maza arriba los brazos suben por detrás de la cara, no la cruzan
+    c['armW'] = 32; c['armK'] = round(1 + .30 * s, 3)                                                              # codo siempre doblado hacia fuera: con la maza arriba los brazos asoman a los lados de la cabeza
+    if s > .45: c['pose']['L']['front'] = c['pose']['R']['front'] = 0            # con la maza arriba los brazos suben por detrás de la cara, no la cruzan
     if T_MIRA0 < t < T_MIRA1: q = ss(T_MIRA0, T_MIRA0 + .3, t) * (1 - ss(T_MIRA1 - .25, T_MIRA1, t)); c['head'] = mix(c['head'], [6, 10, 9], q); c['look'] = mix(c['look'], [14, 12], q); c['lean'] = mix(lean, 3, q)
     c.update(cara([(0, "k_esfuerzo"), (.62, "k_chulo"), (.95, "k_esfuerzo"), (2.9, "k_chulo"), (3.75, "k_contento"), (4.4, "k_esfuerzo"), (4.95, "k_chulo"), (T_AG, "k_sorpresa"), (T_AG + .5, "k_chulo")], t))
     if t > T_AG: c['look'] = kf([(0, [6, 18]), (T_AG, [14, -4], .1), (T_AG + .7, [6, 20], .2), (8.5, [-10, 4], .15), (9.1, [6, 20], .15)], t); c['head'] = [0, 8, kf([(0, 0), (T_AG, 8, .2, 'b'), (T_AG + .7, 4, .25), (8.5, -5, .25, 'b'), (9.1, 5, .25, 'b')], t) + sum(vib(t - .05, z, -13, 20, 4.5) for z in ZR)]
@@ -163,11 +164,11 @@ def stateA(t):
     return S
 
 # ============================== B · EL DISPARO ==============================
-TB = 11.4
+TB = 11.6
 T_RAMA, T_OJO, T_ALZA, T_BUM = 1.55, 2.0, 2.15, 3.35
 # v2: la revelación va POR ORDEN: cruzan los perdigones (cámara ya quieta) · medio segundo de nada · las hojas caen en ola → · cada uno se sorprende al quedar descubierto · se miran · dominó →
-T_LLEGA, T_OLA = 4.50, 5.05; VOLA, XOLA = .34, -1.7; T_BARRIGA, T_MIRAN, T_DOM = 6.92, 7.34, 7.78; SR = 1.78; T_CLAC = 8.5 + SR
-WB = palabras("El pato escucha…", .1, 1.0, 13) + palabras("y cruje una rama.", 1.15, 2.1, 13) + [[3.33, 3.9, "¡BUM!", 14]] + palabras("Un solo disparo", 4.45, 5.05, 14) + palabras("barre la selva", 5.10, 5.85, 14) + palabras("de lado a lado…", 5.9, 6.65, 14) \
+T_LLEGA, T_OLA = 4.50, 5.05; VOLA, XOLA = .34, -1.7; T_BARRIGA, T_MIRAN, T_DOM = 7.06, 7.50, 7.96; SR = 1.96; T_CLAC = 8.5 + SR
+WB = palabras("El pato escucha…", .1, 1.0, 13) + palabras("y cruje una rama.", 1.15, 2.1, 13) + [[3.33, 3.9, "¡BUM!", 14]] + palabras("Un solo disparo", 4.45, 5.05, 14) + palabras("barre la selva", 5.10, 5.85, 14) + palabras("de lado a lado…", 5.9, 6.7, 14) \
    + palabras("y caen los cinco.", T_DOM, T_DOM + .9, 14) + [[T_DOM + 1.02, T_DOM + 1.1, "…", 14]]                     # el «…» final apaga el subtítulo antes de que vuelva la cara del pato
 gR, dR = [.30, .70, -2.65], [.18, -.85, -.1]                                           # descansando, boca abajo
 gA, dA = [.34, .86, -2.50], [-.16, .03, -1]                                            # encarada
@@ -218,8 +219,8 @@ def otros_B(t):
             c['lean'] = sg * (11 * (1 - ss(.55, .8, u))) - sg * 8 * math.exp(-(t - te - .8) * 5) * math.sin((t - te - .8) * 13) * (t > te + .8) + 1.2 * N(t, i)
         c.update(cara([(0, "k_sorpresa"), (8.2 + SR + .5 * i, "k_contento" if i else "k_chulo")], t)); o.append(c)
     return o
-CTX = [-1.62, -1.12, -.58, -.10, .32]
-DESC = [T_OLA + (x * .76 - XOLA) * VOLA + .27 for _, x in Q.FILA]                       # cuándo cae la mata que tapa a cada uno (vista desde la cámara)
+CTX = [-1.70, -1.38, -1.05, -.82, -.62]
+DESC = [T_OLA + (x * .76 - XOLA) * VOLA + .43 for _, x in Q.FILA]                       # cuándo cae la mata que tapa a cada uno (vista desde la cámara)
 REAC = [d if i != 2 else DESC[4] + .34 for i, d in enumerate(DESC)]                      # se sorprenden en el orden de la ola; el pequeño, el último
 def cinco_B(t):
     if t < 2.6: return []
@@ -228,21 +229,21 @@ def cinco_B(t):
         r_ = REAC[i]; tc = T_DOM + i * .13; u = cl((t - tc) / .46); a = 86 * (1 - math.cos(u * math.pi / 2)) if t > tc else 0; a -= (vib(t, tc + .46, 7, 16, 6) if t > tc + .46 else 0)
         su = cl((t - r_) / .20); emp = back(su, 2.2) if t > r_ else 0; baj = ss(T_BARRIGA + .03 * i, T_BARRIGA + .14 + .03 * i, t) * (1 - ss(T_MIRAN, T_MIRAN + .12, t)); vec = ss(T_MIRAN, T_MIRAN + .14, t) * (t < tc or 1)
         lado = [1, 1, 0, -1, -1][i]; ag = 1 - emp                                                # ag 1 = agachado y quieto tras las hojas
-        mir = add(mix([lado * 14, 0 if i != 2 else -12], [0, 0], 1 - vec), [0, 16 * baj]); tem = emp * (t < tc) * .8 * math.sin(t * 38 + i * 2) * math.exp(-(t - r_) * 2.5) if t > r_ else 0
-        cae_ = ss(tc, tc + .12, t); c = dict(who=w, id=w, foot=[round(x0 + (CTX[i] - x0) * (u * u), 3), 0, round(Q.EZ + .02 * i, 3)], rot=round(a, 2), lean=round((tem * 2 + lado * 4 * vec) * (u == 0), 2), air=round(bota(t, r_ + .02, .13, .24, .2) * (t < tc), 3), look=[round(q, 2) for q in mir],
-                 head=[0, round(6 * ag + 13 * baj, 2), round(lado * 7 * vec, 2)], squash=round(.10 * math.exp(-(t - r_ - .26) * 9) * (t > r_ + .26) + .05 * ag, 3), legIK={"hip": [0, round(20 + HAG[i] * max(0, ag), 1)], "L": [-60, 0], "R": [60, 0], "kneeOut": .7})
+        mir = add(mix([lado * 26, 6 if i != 2 else -20], [0, 0], 1 - vec), [0, 30 * baj]); tem = emp * (t < tc) * .8 * math.sin(t * 38 + i * 2) * math.exp(-(t - r_) * 2.5) if t > r_ else 0
+        cae_ = ss(tc, tc + .12, t); c = dict(who=w, id=w, foot=[round(x0 + (CTX[i] - x0) * u ** 1.6, 3), 0, round(Q.EZ + .02 * i, 3)], rot=round(a, 2), lean=round((tem * 2 + lado * 4 * vec) * (u == 0), 2), air=round(bota(t, r_ + .02, .13, .24, .2) * (t < tc), 3), look=[round(q, 2) for q in mir],
+                 head=[0, round(6 * ag + 24 * baj, 2), round(lado * 9 * vec, 2)], squash=round(.10 * math.exp(-(t - r_ - .26) * 9) * (t > r_ + .26) + .05 * ag, 3), legIK={"hip": [0, round(20 + HAG[i] * max(0, ag), 1)], "L": [-60, 0], "R": [60, 0], "kneeOut": .7})
         en = mix([-10, 330], [70, -120], emp); en = mix(en, [-150, 250], baj); en = mix(en, [-60, 330], vec * (1 - cae_)) if t < tc + .2 else en; en = mix(en, [320, -400], cae_)          # quieto · manos arriba del susto · a la barriga · cae con los brazos al aire
         c['pose'] = P2(en, en, "open" if emp > .4 else "fist", "open" if emp > .4 else "fist", 1 if baj > .3 or t < r_ else 0, 1 if baj > .3 or t < r_ else 0)
         c.update(cara([(0, "k_chulo"), (r_, "k_sorpresa")], t)); hat = w in ("v1", "v3", "v5") and t > tc + .16
         if hat:
-            c['noHat'] = 1; y = t - tc - .16; X = x0 + .5 + (.9 + .3 * (i % 3)) * y * (1 if y < .8 else .8 / y); Y = Q.HH[w] * .9 + 2.0 * y - 5.2 * y * y
-            gy = .16; Y = Y if Y > gy else gy + bota(t, tc + .16 + .85, .12, .25); o.append(dict(who=w, hatOf=w, id="h" + w, face="k_chulo", foot=[round(X, 3), round(max(gy, Y), 3), Q.EZ + .5 + .1 * i], rot=round(420 * min(y, 1.0), 1)))
+            c['noHat'] = 1; y = t - tc - .16; hd = -1 if i == 2 else 1; X = x0 + hd * (.5 + (.9 + .3 * (i % 3)) * y * (1 if y < .8 else .8 / y)); Y = Q.HH[w] * .9 + 2.0 * y - 5.2 * y * y
+            gy = .16; Y = Y if Y > gy else gy + bota(t, tc + .16 + .85, .12, .25); o.append(dict(who=w, hatOf=w, id="h" + w, face="k_chulo", foot=[round(X, 3), round(max(gy, Y), 3), Q.EZ + .5 + .1 * i], rot=round(hd * 420 * min(y, 1.0), 1)))
         o.append(c)
     return o
 HAG = [330, 340, 160, 320, 350]                                                          # cuánto se agacha cada uno para que no asome
 CQ = ((.0, 2.0, -1.95), (-.04, 1.02, Q.EZ), 52)                                          # cámara de la revelación: colocada antes de que lleguen los perdigones y QUIETA hasta que cae el último
 KB = [(0, (-.25, 1.62, -7.0), (.0, 1.10, -2.35), 43), (1.3, (.35, 1.58, -6.5), (.0, 1.14, -2.35), 42), (2.0, (1.9, 1.75, -5.8), (.0, 1.12, -2.4), 43), (2.55, (3.75, 2.25, -3.5), (-.02, 1.05, -2.5), 46), (3.0, (3.75, 2.8, -.5), (-.08, 1.0, -2.75), 48),
-      (3.4, (2.65, 2.95, 1.45), (-.27, .84, -3.05), 53), (3.72, (2.15, 2.95, 1.0), (-.36, .74, -3.9), 54), (4.1, (1.25, 2.6, -.7), (-.2, .95, -7.0), 53), (4.46, *CQ, 1), (T_DOM + .92, *CQ, 1), (7.2 + SR, (-.2, 2.8, .8), (-.4, .85, -7.4), 49),
+      (3.4, (2.65, 2.95, 1.45), (-.27, .84, -3.05), 53), (3.72, (2.15, 2.95, 1.0), (-.36, .74, -3.9), 54), (4.08, (1.62, 2.55, -1.25), (.25, .95, -7.4), 53), (4.46, *CQ, 1), (T_DOM + .92, *CQ, 1), (7.2 + SR, (-.2, 2.8, .8), (-.4, .85, -7.4), 49),
       (8.05 + SR, (.12, 2.25, 3.3), (-.04, .74, -1.8), 47), (8.5 + SR, (.16, 1.95, 2.75), (-.04, .80, -1.5), 47), (TB, (.24, 1.75, 2.5), (-.03, .84, -1.4), 47)]
 def stateB(t):
     p, l, f = camara(KB, t); x = t - T_BUM; a = (.11 * math.exp(-x * 5) if x >= 0 else 0) + 0 + sum(.012 * math.exp(-(t - T_DOM - .5 - .13 * i) * 9) for i in range(5) if t > T_DOM + .5 + .13 * i) + sum(.015 * math.exp(-(t - z) * 10) for z in (T_CLAC, T_CLAC + .3) if t > z)
