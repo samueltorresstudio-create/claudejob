@@ -1,0 +1,45 @@
+REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
+Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
+cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
+Si un punto falla, se arregla antes de entregar. Origen de cada punto entre paréntesis (detalle en quejas_usuario.md).
+
+GUION Y VOZ
+[x] Gancho: el protagonista haciendo lo absurdo en el fotograma 0; la idea se entiende en una línea (84, 86)
+[x] Lo que dice cada frase SE VE a la vez, y quien se nombra sale en ese momento (86 v7)
+[x] Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)  → medido: gritos y preguntas a ~255 Hz frente a ~130 del narrador, la pregunta sube al final (291); «yo no peso lo suficiente» va en tono tranquilo
+[x] El final se entiende: la última escena tiene voz y cierra la historia, sin bucle (86: «la última escena no la entiendo»)
+
+EFECTOS ESPECIALES (15-12-2026: «no quiero que mis vídeos sean normales»)
+[x] Hay un MOMENTO ESPECIAL de 2–4 s con una capa por palabra (aviso, carga, golpe, consecuencia), física creíble y reacción física (ref_efectos_ricksclips)
+[ ] El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hecho)  → PENDIENTE: el usuario lo vio y mandó la voz, pero no ha dicho nada expreso
+[x] Nada aparece ya puesto: los objetos clave entran de forma extravagante (semilla → árbol al instante) y hay efectos pequeños en todo el vídeo
+
+PERSONAJES
+[x] Accesorios bien puestos en TODOS los fotogramas: gorros, cascos, gafas, bigotes, barbas (85, 86: «el bigote está raro»)
+[x] Barbas: una sola pieza con la cabeza, con su propia boca dentro, sin bugs al hablar ni al cambiar de cara (85 v6–v14)
+[x] Caras permitidas, sin coloretes, sorpresa original; cara que encaja con lo que pasa (84, 85)
+[x] Manos = bolas sin dedos; objetos al tamaño real y sujetos con una mano que se ve (84, 85)
+[x] Botas altas negras en todos; pies en el suelo, ni flotando ni hundidos (85)
+[x] Poses naturales (risa, caída, tumbado): nada de muñeco rígido ni gesto robótico o repetido (84, 85, 86)
+
+ANIMACIÓN
+[x] Nadie atraviesa nada: cuerdas/cordones, paredes, trincheras, vehículos, otros personajes (86: «el cordón se traspasa», 85: tanque)
+[x] Nadie aparece de golpe ni atraviesa una pared al entrar: entra andando por un borde o desde detrás de algo (86 v13)
+[x] Extras y figurantes sin bugs en los momentos de acción (patadas, disparos, carreras) (86 v12)
+[x] Disparo con tiempo: fogonazo, retroceso, temblor; la bala se ve bien y se ve que da (84, 86: «la animación de la bala es mala»)
+[x] Nadie quieto más de 1 s; algo nuevo cada 2–3 s; nada de esperas sin acción (86: «quieto como 5 s»)
+[x] Andar natural: pie de apoyo clavado, sin patinar ni piernas en X (C)
+
+ESCENARIO Y CÁMARA
+[x] Cada escenario con detalles, techo/cielo y fondo cuidado; nada de campo, pared o suelo vacíos ni feos (86: «no tiene ni techo»)
+[x] Objetos clave modelados de verdad y alambradas realistas (86 bocetos)
+[x] Nada tapa a los personajes ni al objeto clave; nadie cortado por un borde; planos ni demasiado cerca ni diminutos (84, 86)
+[x] Máximo 2 cortes; la cámara no va a parones ni pasa por planos vacíos; vistas por mira/prismáticos cortas y claras (84, 86)
+[x] Personajes 2D con el tono de luz de la escena, metidos en ella (84)
+[x] Nada de iconos, círculos, X, ticks, rótulos flotantes, bocadillos ni animales de relleno (84)
+[x] Logo del canal presente (86 v6)
+
+SONIDO Y ENTREGA
+[x] Un efecto por acción, música, sin silencios, sin «tuctuctuc» ni sonidos molestos (85 v12)
+[x] No he cambiado nada que el usuario ya vio sin preguntarle (82)
+[ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)  → PARCIAL: los 2098 por detector de saltos y fotogramas rotos; a ojo, hojas de uno de cada 10 y los tramos cambiados más grandes
