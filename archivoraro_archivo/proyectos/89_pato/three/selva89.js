@@ -150,6 +150,10 @@ export function build(scene,{GRAD,inkM,inkThin,tex,blot}){
 
       if(s.tiembla){const k=Math.exp(-Math.pow((l.x-s.tiembla.x)/.7,2));rz+=k*s.tiembla.a*Math.sin(t*31+l.f*2);}
       if(s.telon!=null){const u=s.telon-Math.abs(l.x)*.035-l.f*.03;if(u>0){const hmax=l.p[1]-gy(l.x,l.p[2])-.06,f=Math.min(hmax,4.6*u*u+.2*u);dy=-f;const k=clamp(f/hmax);const lado=((i*7+l.f*3)%2?1:-1),vu=Math.sin(Math.PI*k);sy=1-.88*k;rx=vu*.45;rz=wv*(1-k)+lado*vu*.35;dz=k*.35*(((i*13)%5)/5-.2);dx=lado*k*.12;}}
+      // s.ola = {t: s desde que empieza, x0, v: s por metro}: las matas caen de izquierda a derecha, cada una a su tiempo, volcando hacia donde va la ola
+      if(s.ola){const u=s.ola.t-Math.max(0,l.x-s.ola.x0)*s.ola.v-l.f*.035;if(u>0){const hmax=l.p[1]-gy(l.x,l.p[2])-.06,f=Math.min(hmax,3.4*u*u+.12*u);dy=-f;const k=clamp(f/hmax),vu=Math.sin(Math.PI*k);sy=1-.88*k;rz=wv*(1-k)-vu*.55;rx=vu*.25;dx=.16*k;dz=k*.3*(((i*13)%5)/5-.2);}}
+      // s.corte = {x, a}: por donde ya ha pasado el corte la mata da un respingo y sigue en pie
+      if(s.corte&&l.x<s.corte.x){const c=s.corte.x-l.x;rz+=.10*Math.exp(-c*1.1)*Math.sin(c*5)*s.corte.a;dy-=.03;}
       p2.set(l.p[0]+dx,l.p[1]+dy,l.p[2]+dz);e2.set(rx,h0,rz,'XZY');q2.setFromEuler(e2);s2.set(l.s,l.s*sy,l.s);mt.compose(p2,q2,s2);o.m.setMatrixAt(i,mt);});o.m.instanceMatrix.needsUpdate=true;}
     LL.forEach((m,i)=>{m.scale.set(1+.2*Math.sin(t*11+i*2),1+.35*Math.sin(t*13+i*1.7),1);});RAY.forEach((m,i)=>{m.material.opacity=(s.rayos??1)*(.26+.08*Math.sin(t*.7+i*1.9));});}
   return {anim,ESP,soft,leafM};

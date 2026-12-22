@@ -24,6 +24,7 @@ if P == 'A':
     for k in range(7): m.add(m.layer(m.hit(140, 60, .08, .05), m.noise(.05, 300, 2500, .002, .04)), 5.2 + k * .13, .06, -.5)
     m.whoosh(V.T_CAE - .5, .07, .5); thud(V.T_CAE, .34); clac(V.T_CAE + .03, .08, 500); m.add(m.noise(.12, 600, 3000, .002, .07), V.T_AG, .16); thud(V.T_AG, .1)
     for z in (7.62, 8.02, 8.42, 9.15, 9.6): thud(z + .05, .08); clac(z + .06, .04, 700)
+    for z in (V.HIT[3] + .52, V.T_SUELO): thud(z, .13); clac(z + .02, .05, 420)                # la maza se posa en el suelo
     for z in (9.38, 9.82): clang(z, .09, 900); cimbreo(z, .03)
 else:
     MO.optA(m, 0, V.T_RAMA - .1, .55, mel=False)                                           # se calla del todo con el crujido
@@ -32,8 +33,10 @@ else:
     for k in (2.62, 2.95, 3.18): m.add(m.hit(58, 40, .13, .1), k, .16); m.add(m.hit(52, 36, .1, .08), k + .13, .1)
     B = V.T_BUM; m.boom(B, .7, 2.2); m.add(m.layer(m.hit(85, 26, .7, .45), m.noise(.6, 200, 7000, .001, .4)), B, .55); m.add(m.echo(m.noise(.7, 150, 1500, .01, .5)), B + .18, .16)
     x = np.arange(int(.9 * SR)) / SR; m.add(m.noise(.9, 1500, 9000, .1, .6) * (.5 + .5 * np.sin(2 * np.pi * 14 * x + 6 * x * x))[:int(.9 * SR)], B + .15, .07)            # la línea de perdigones pasa silbando
-    thud(B + .58, .3); m.add(m.noise(1.2, 1200, 9000, .05, .7), V.T_LLEGA, .16); m.add(m.layer(m.noise(.7, 200, 2500, .05, .4), m.hit(80, 40, .5, .3)), V.T_LLEGA + .75, .14)
-    MO.optA(m, V.T_LLEGA + 1.5, V.T_DOM, .5, mel=False)
+    thud(B + .58, .3); m.add(m.sweep(2800, 900, .26, .18), V.T_LLEGA, .09); m.add(m.noise(.22, 2500, 9000, .01, .12), V.T_LLEGA, .15)            # el corte cruza de lado a lado… y silencio
+    for k in range(9): x_ = -1.8 + k * .45; w_ = V.T_OLA + (x_ - V.XOLA) * V.VOLA; m.add(m.noise(.45, 900, 8000, .06, .25), max(V.T_OLA, w_), .085, x_ / 2.4); m.add(m.hit(90, 45, .2, .12), max(V.T_OLA, w_) + .36, .07, x_ / 2.4)      # la ola de hojas, de izquierda a derecha
+    for i, w_ in enumerate(V.REAC): m.add(m.sweep(420 + 70 * i, 820 + 90 * i, .12, .08), w_ + .02, .045, (i - 2) * .3)            # cada susto, su respingo
+    MO.optA(m, V.T_BARRIGA - .25, V.T_DOM, .5, mel=False)
     for i in range(5): thud(V.T_DOM + .13 * i + .46, .20 - .015 * i); m.whoosh(V.T_DOM + .13 * i + .1, .03, .3)
     for i in range(3): clac(V.T_DOM + 1.0 + .16 * i, .06, 420)
     clac(V.T_CLAC, .28, 800); clac(V.T_CLAC + .3, .30, 560); m.add(m.sweep(900, 1700, .4, .3), V.T_CLAC + .08, .02); clac(V.T_CLAC + .98, .06, 1500); clac(V.T_CLAC + 1.08, .035, 1700)

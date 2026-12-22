@@ -77,7 +77,9 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.PREP(cam,chars);window._
    const gH=[gF[0],gF[1]+1.6,gF[2]],fzH=-zv(gH),fyH=proj(cam,gH)[1],fyF=f[1],RZ=new Float32Array(1920);
    for(let y=0;y<1920;y++){const u=(fyF-y)/((fyF-fyH)||1);RZ[y]=Math.max(.3,fz+(fzH-fz)*Math.max(-.3,Math.min(1.6,u)));}
    for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];const fz=RZ[(i/1080)|0];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/.12);q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
-  X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
+  X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);
+  if(ch.punos){const hs='<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><style>*{visibility:hidden}[data-hand],[data-hand] *{visibility:visible}</style>'+G.g+'</svg>';X.drawImage(await LOADIMG('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(hs)),0,0);}   // los puños cierran POR DELANTE del mango (la maza es 3D y taparía la mano)
+  X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)
 };
 </script><script>

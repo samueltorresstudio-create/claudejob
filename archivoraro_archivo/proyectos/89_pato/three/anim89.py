@@ -24,11 +24,11 @@ def bota(t, t0, h, d=.2, r=.35):                                                
         x -= d; h *= r; d *= math.sqrt(r)
     return 0.
 def camara(K, t):
-    """Catmull-Rom sobre (t, p, l, fov): una sola curva, sin parones"""
+    """Catmull-Rom sobre (t, p, l, fov[, 1]): una sola curva, sin parones; con el 1 final la cámara se PARA en esa clave"""
     T = [k[0] for k in K]; V = [list(k[1]) + list(k[2]) + [k[3]] for k in K]; t = cl(t, T[0], T[-1]); i = min(max(bisect.bisect_right(T, t) - 1, 0), len(T) - 2)
     g = lambda j: V[max(0, min(len(V) - 1, j))]; tg = lambda j: T[max(0, min(len(T) - 1, j))]
     h = T[i + 1] - T[i]; u = (t - T[i]) / h; m = lambda j: [(x - y) / max(1e-6, tg(j + 1) - tg(j - 1)) for x, y in zip(g(j + 1), g(j - 1))]
-    a, b = m(i), m(i + 1); u2, u3 = u * u, u ** 3
+    a, b = [[0] * 7 if len(K[j]) > 4 else m(j) for j in (i, i + 1)]; u2, u3 = u * u, u ** 3
     r = [(2*u3-3*u2+1)*g(i)[q] + (u3-2*u2+u)*h*a[q] + (-2*u3+3*u2)*g(i+1)[q] + (u3-u2)*h*b[q] for q in range(7)]
     return r[:3], r[3:6], r[6]
 def cara(K, t):
