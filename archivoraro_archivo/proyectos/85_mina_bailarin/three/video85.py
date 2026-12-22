@@ -309,26 +309,42 @@ def gorra(who, base, T, t0, dur, dx=0, dz=0, up=1.0, spin=540, fin=None, hatch_u
 def gorra_viva(T, t0, dur): return t0 <= T < t0 + dur
 
 # ===== frases 1–6: el bailarín, el sargento, el sij y el gordito =====
-R0 = T0[0]; T_CAIDA = R0 + .32; SEQ0 = [(R0 + 1.25, .75, "estrella", .78), (R0 + 2.55, .62, "giro", .55)]   # v5: 3 saltos (antes 5: «repetitivo»)
+R0 = T0[0]; T_CAIDA = R0 + .32; SEQ0 = [(R0 + 1.20, .92, "giro", .60)]; T_CLIC = R0 + 2.12   # v17: 2 golpes: cae del cielo y salta otra vez MÁS fuerte; en «mina» la cámara está pegada a ella   # v5: 3 saltos (antes 5: «repetitivo»)
 R1 = T0[1]; SEQ1 = []
 R5 = T0[5]; SEQ5 = []
-landings(SEQ0, BL0); landings(SEQ1, BL0); landings(SEQ5, BL3)
+landings(SEQ1, BL0); landings(SEQ5, BL3)
 fx("polvo", BL1[0], None, BL1[1], round(T0[2] + 1.6, 3), 1.2); fx("polvo", BL2[0], None, BL2[1], round(T0[2] + 2.9, 3), 1.2); fx("polvo", BL3[0], None, BL3[1], round(T0[5] + 1.7, 3), 1.2)
 fx("vapor", SX[0], None, SX[1], round(T0[1] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25); fx("vapor", SX[0], None, SX[1], round(T0[1] + 3.5, 3), 3.8, 1, HH["sx"] * HATK + .25)
 fx("vapor", SX[0], None, SX[1], round(T0[3] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25)
 fx("polvo", SX[0], None, SX[1] - .1, round(T0[2] + 2.75, 3), .9)            # el sargento se cae de culo
 fx("brillo", 56.4, None, .2, round(min(T0[5] + 3.9, T0[6] - .75), 3), 5.0, 1, 3.9)            # destello de los prismáticos enemigos a lo lejos
+def PISA(T): return sum(math.exp(-(T - t) * 3) * abs(math.cos((T - t) * 16)) if T >= t else 0 for t in (T_CAIDA, T_CLIC))
+def huyen(T):   # v17: los dos compañeros gritan, se tiran atrás y salen corriendo: así se entiende el peligro
+    q = T - R0; o = []
+    for who, a, b, t0, t1, sd in (("gd", G0A, [-2.6, -3.2], .95, 2.5, 0), ("sk", S0A, [-3.4, -4.6], 1.15, 3.1, 2)):
+        c = dict(who=who, id=who, foot=list(a), face="k_sorpresa", look=[8 if who == "sk" else -8, 4], fija=1)
+        if q < .32: c.update(pose=P2([420, -200 - 200 * q / .32], [420, -200 - 200 * q / .32]), lean=(8 if who == "gd" else -8) * q / .32)
+        elif q < t0:   # del golpe saltan del susto
+            x = (q - .32) / .45; c.update(air=.42 * math.sin(math.pi * min(1, x)), pose=P2([330, -470 + 40 * math.sin(T * 26)], [330, -470 - 40 * math.sin(T * 26)]), lean=(9 if who == "gd" else -9), legIK={"hip": [0, 0], "L": [-70, -120 * math.sin(math.pi * min(1, x))], "R": [70, -120 * math.sin(math.pi * min(1, x))], "kneeOut": .8})
+        else:
+            c = walker(dict(who=who, id=who, face="k_sorpresa", look=[10, 0]), a, b, R0 + t0, R0 + t1, T, HH[who]); c.update(pose=P2([260, -470 + 70 * math.sin(T * 22 + sd)], [260, -470 - 70 * math.sin(T * 22 + sd)]), lean=8)
+        o.append(c)
+    return o
+G0A = [-7.12, 2.05]; S0A = [-8.75, 2.82]
 def ours(T):
-    out = []; tau1 = T - T0[1]; tau2 = T - T0[2]; tau3 = T - T0[3]; tau4 = T - T0[4]; tau5 = T - T0[5]
+    out = huyen(T) if T < T0[1] + .1 else []; tau1 = T - T0[1]; tau2 = T - T0[2]; tau3 = T - T0[3]; tau4 = T - T0[4]; tau5 = T - T0[5]
     # --- el bailarín
     bl = dict(who="bl", id="bl", dy=MINA, foot=list(BL0), look=[-6, -4])
     if T < T0[1]:
-        bl = salto_seq(bl, T, SEQ0); bl["face"] = faces(T, [(0, "k_contento"), (1.2, "k_sorpresa"), (2.1, "k_contento"), (2.5, "k_chulo")])
+        bl = salto_seq(bl, T, SEQ0); bl["face"] = faces(T, [(0, "k_contento"), (2.5, "k_chulo")])
         if T < T_CAIDA:   # v16 GANCHO: cae del cielo con los dos pies encima de la mina
-            u = (T - R0) / .32; f = math.sin(T * 40); bl.update(air=1.52 * (1 - u ** 1.7) if u < 1 else 0, squash=-.10, face="k_contento", legIK={"hip": [0, -20], "L": [-60, -90 * (1 - u)], "R": [60, -90 * (1 - u)], "kneeOut": .5, "fijo": 1}, pose=P2([300 + 40 * f, -470], [300 - 40 * f, -470]), fija=1)
+            u = (T - R0) / .32; f = math.sin(T * 40); bl.update(air=.50 * (1 - u ** 1.9) if u < 1 else 0, squash=-.10, face="k_contento", legIK={"hip": [0, -20], "L": [-26, -170 * (1 - u)], "R": [26, -170 * (1 - u)], "kneeOut": .75, "fijo": 1}, pose=P2([300 + 40 * f, -470], [300 - 40 * f, -470]), fija=1)
         elif T < T_CAIDA + .55:
-            x = (T - T_CAIDA) / .55; bl.update(squash=.20 * math.exp(-x * 4) * math.cos(x * 10), legIK={"hip": [0, 150 * (1 - x) ** 2], "L": [-60, 0], "R": [60, 0], "kneeOut": .8}, pose=P2([mix(440, 300, x), mix(60, -300, x)], [mix(440, 300, x), mix(60, -300, x)]), face="k_contento" if x > .3 else "k_sorpresa")
-        if 3.3 < T - R0 <= 4.45: k = ss(3.3, 3.6, T - R0); bl.update(pose=JARRAS, face="k_chulo", lean=-6 * k, head=[0, -10 * k, -8 * k], look=[0, -6])   # se planta en jarras, chulo
+            x = (T - T_CAIDA) / .55; bl.update(squash=.20 * math.exp(-x * 4) * math.cos(x * 10), legIK={"hip": [0, 190 * (1 - x) ** 2], "L": [-26, 0], "R": [26, 0], "kneeOut": .9}, pose=P2([mix(440, 300, x), mix(60, -300, x)], [mix(440, 300, x), mix(60, -300, x)]), face="k_contento" if x > .3 else "k_sorpresa")
+        if T >= R0 + 2.55: k = ss(2.55, 2.8, T - R0); bl.update(pose=JARRAS, face="k_chulo", lean=-6 * k, head=[0, -10 * k, -8 * k], look=[0, -6])
+        if "legIK" in bl: j = dict(bl["legIK"]); w = 34 * (1 - ss(2.6, 2.9, T - R0)); j["L"] = [j["L"][0] + w, j["L"][1]]; j["R"] = [j["R"][0] - w, j["R"][1]]; bl["legIK"] = j   # los dos pies juntos, encima de la tapa
+        bl["dy"] = MINA - .05 * PISA(T)   # la tapa de la mina se hunde con él encima
+        if False and 3.3 < T - R0 <= 4.45: k = ss(3.3, 3.6, T - R0); bl.update(pose=JARRAS, face="k_chulo", lean=-6 * k, head=[0, -10 * k, -8 * k], look=[0, -6])   # se planta en jarras, chulo
         if T > R0 + 4.45: bl.update(pose=P2([240, 260], [240, 260]), face="k_chulo", look=[0, 14], head=[0, 12, 8], lean=6)   # «…con los dos pies»: se señala los pies
     elif T < T0[2]:
         if tau1 < 1.0: bl.update(face="k_chulo", look=[16, -8], head=[0, -14, -12], lean=-6, pose=JARRAS)   # ni caso
@@ -692,7 +708,9 @@ def fit(pts, az, ch=1.9, fov=42, k=.86, top=2.3, look_h=1.62, extra=0):
 def F(t, pts, az, **kw): p, l, f = fit(pts, az, **kw); return (t, p, l, f)
 def cam_seg(i, tau):   # v16: cámara más baja y cercana (menos arena vacía), y los viajes van hacia delante o hacia atrás, sin latigazos laterales
     d = D[i]
-    if i == 0: return path([F(0, [(-7.4, 3.4, 2.9)], -126, ch=.75, fov=46, extra=1.6, look_h=1.75), F(.55, [(-7.4, 3.4, 2.9)], -127, ch=.8, fov=46, extra=1.1, look_h=1.6), F(d, [(-7.4, 3.4, 2.9)], -131, ch=1.15, fov=40, extra=.3)], tau)
+    if i == 0:   # v17: pegada al suelo con la mina enorme delante; en «mina» se mete hasta ella y luego sube a su cara de chulo
+        U = lambda k, h: [BL0[0] + .588 * k, h, BL0[1] + .809 * k]
+        return path([C(0, U(3.05, .42), [-7.4, .88, 3.4], 85), C(.5, U(2.92, .42), [-7.4, .78, 3.4], 85), C(1.25, U(3.05, .42), [-7.4, .88, 3.4], 85), C(1.74, U(3.2, .42), [-7.4, .98, 3.4], 86), C(2.12, U(1.42, .38), [-7.4, .14, 3.4], 60), C(2.6, U(1.28, .35), [-7.4, .10, 3.4], 56), F(3.0, [(-7.4, 3.4, 2.9)], -131, ch=.9, fov=46, extra=.35), F(d, [(-7.4, 3.4, 2.9)], -132, ch=1.0, fov=44, extra=.3)], tau)
     if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), SX], -140, ch=1.15), F(d, [(-7.4, 3.4, 2.8), SX], -134, ch=1.05, fov=39)], tau)
     if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.6, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
     if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-5.62, .73), (-6.47, 1.22, 3.0)], -150, ch=1.2, fov=42), F(d, [(-4.6, 3.8, 2.6), GD, SK], -152, ch=1.15, fov=42, k=.8)], tau)
@@ -858,11 +876,14 @@ def extra16(T, i, fr):
         a = T - T_CAIDA
         fr["minas"] = [[k, round(-.42 * (1 - spring((a - t0) / .38)) if a > t0 else -.42, 3)] for k, t0 in POP if a < t0 + .7]
         for k, t0 in POP[:6]: nub += EF.polvo(y(*MX[k]), a - t0, .95, k, 14, .8); trz += EF.lluvia(y(*MX[k]), a - t0, HG, 5, k, (2.2, 4.2), .35, (3, 6, 3), clip=1) if 0 < a - t0 < 1.4 else []
-        nub += EF.polvo(y(*BL0), a, 1.9, 2, 34, 1.05)
-        if 0 < a < 2.6: trz += EF.lluvia(y(*BL0), a, HG, 34, 4, (3.5, 8.5), .55, (3, 6, 4, 3, 9))
-        if 0 <= a < .22: X.append(dict(t="aroX", p=[BL0[0], HG(*BL0) + .2, BL0[1]], r=round(160 + 3200 * a), w=round(26 * (1 - a / .24)) + 3, e=.32))
-        if 0 <= a < 1.6: X.append(dict(t="raja", L=GR0, u=round(min(1, a / .16), 3), w=16, osc=1))
-        if a >= 0: sh += 1.3 * math.exp(-a * 6)
+        for q, tg in enumerate((T_CAIDA, T_CLIC)):   # v17: arena a ras de suelo hacia los lados (nada de bolas que tapen la mina)
+            a = T - tg
+            nub += EF.polvo(y(*BL0), a, 1.25, 2 + q, 22, .6, alto=.12)
+            if 0 < a < 2.2: trz += EF.lluvia(y(*BL0), a, HG, 26, 4 + q, (3.0, 6.5), .42, (3, 6, 3, 3, 6), tam=.35)
+            if 0 <= a < .22: X.append(dict(t="aroX", p=[BL0[0], HG(*BL0) + .12, BL0[1]], r=round(170 + 3000 * a), w=round(14 * (1 - a / .24)) + 2, e=.26))
+            if a >= 0: sh += (1.5 + .5 * q) * math.exp(-a * 6)
+        a = T - T_CAIDA
+        fr["minas"].append([0, round(-.05 * PISA(T), 3)])
     if i == 1 and 1.0 < T - T0[1] < 4.4:   # el grito levanta la arena hacia el bailarín
         for q in range(16):
             u = (T * 1.5 + q / 16) % 1; c = [mix(SX[0], BL0[0], .18 + .72 * u), 0, mix(SX[1], BL0[1], .18 + .72 * u)]; c[1] = HG(c[0], c[2]) + .1 + .25 * u * (q % 3); nub.append([round(x, 3) for x in (c[0], c[1], c[2] + .25 * math.sin(q * 5), .11 * math.sin(math.pi * u) * (.6 + .5 * (q % 3) / 2))] + [q % 2])

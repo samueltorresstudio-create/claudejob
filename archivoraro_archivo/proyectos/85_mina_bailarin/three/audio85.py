@@ -78,6 +78,10 @@ for f in FR:
         prev[k] = a
 # v16 gancho: cae del cielo encima de la mina y las demás brotan de la arena una tras otra
 m.whoosh(max(.02, V.T_CAIDA - .36), .12, .36); boom(V.T_CAIDA, .30); thud(V.T_CAIDA, .30); clank(V.T_CAIDA + .02, .12); debris(V.T_CAIDA, .05)
+# v17: segundo salto, más fuerte, con la cámara pegada a la mina: silbido, CLONC metálico hueco y tuercas que caen
+def clonc(w, g=.3): m.add(m.layer(m.tone(212, .9, .0008, .32), m.tone(347, .7, .0008, .22) * .6, m.tone(561, .4, .0008, .12) * .4, m.noise(.05, 900, 6000, .0005, .03) * .8), w, g)
+clonc(V.T_CAIDA, .20); m.whoosh(V.R0 + 1.24, .10, .30); m.whoosh(V.T_CLIC - .34, .13, .34); boom(V.T_CLIC, .34); thud(V.T_CLIC, .34); clonc(V.T_CLIC, .34); click(V.T_CLIC + .16, .10); debris(V.T_CLIC, .05)
+for _k in range(9): hop(V.R0 + .98 + _k * .19, .05); hop(V.R0 + 1.18 + _k * .2, .045)   # los compañeros salen corriendo
 for _k, _t in V.POP: hop(V.T_CAIDA + _t, .11); clank(V.T_CAIDA + _t + .03, .045)
 # el letrero brota de la arena y el comandante cae en su escotilla; las cajas del final caen con ellos
 m.whoosh(V.T_LET - .05, .07, .35); thud(V.T_LET + .30, .22); boing(V.T_LET + .32, .06)

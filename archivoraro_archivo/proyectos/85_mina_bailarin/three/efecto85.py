@@ -38,17 +38,17 @@ def hongo(C, u, HG, esc=1.0, sd=8, dur=6.0, n=1.0):
         if s > .05: o.append([x, HG(x, z) + s * .3 + esc * 1.0 * r.random() ** 2 * ss(.02, .25, u) * (1 - ss(.4, 1.2, u)), z, s, 1 if i % 3 == 0 else 0])
     return [R3(e[:4]) + [e[4]] for e in o]
 
-def polvo(C, u, esc=1.0, sd=1, n=16, dur=.9, col=(0, 1)):
+def polvo(C, u, esc=1.0, sd=1, n=16, dur=.9, col=(0, 1), alto=1.0):
     """golpe de polvo pequeño (pisadas, caídas, objetos que se plantan en el suelo)"""
     o = []
     if u <= 0 or u > dur: return o
     r = random.Random(sd); k = 1 - math.exp(-u * 6)
     for i in range(n):
-        a = i / n * 6.283 + r.uniform(-.2, .2); d = esc * (.12 + .75 * k) * r.uniform(.7, 1.15); s = esc * .22 * ss(0, .05, u) * (1 - u / dur) ** .8 * r.uniform(.5, 1.25)
-        if s > .012: o.append(R3([C[0] + math.cos(a) * d, C[1] + s * .5 + esc * .45 * k * r.random() ** 2, C[2] + math.sin(a) * d, s]) + [col[1] if i % 3 == 0 else col[0]])
+        a = i / n * 6.283 + r.uniform(-.2, .2); d = esc * (.12 + .75 * k) * r.uniform(.7, 1.15); s = esc * .22 * (.45 + .55 * alto) * ss(0, .05, u) * (1 - u / dur) ** .8 * r.uniform(.5, 1.25)
+        if s > .012: o.append(R3([C[0] + math.cos(a) * d, C[1] + s * .5 + alto * esc * .45 * k * r.random() ** 2, C[2] + math.sin(a) * d, s]) + [col[1] if i % 3 == 0 else col[0]])
     return o
 
-def lluvia(C, u, HG, n=60, sd=3, v0=(5, 15), esc=1.0, tipos=(0, 1, 1, 2, 3, 3, 9, 6, 2), g=11., clip=None):
+def lluvia(C, u, HG, n=60, sd=3, v0=(5, 15), esc=1.0, tipos=(0, 1, 1, 2, 3, 3, 9, 6, 2), g=11., clip=None, tam=1.0):
     """trozos que salen disparados, giran, caen, botan una vez y se quedan en el suelo"""
     o = []
     if u <= 0: return o
@@ -60,7 +60,7 @@ def lluvia(C, u, HG, n=60, sd=3, v0=(5, 15), esc=1.0, tipos=(0, 1, 1, 2, 3, 3, 9
         else:
             q = u - tl; vb = vy * .26; tb = 2 * vb / g; m = min(q, tb); d = vh * tl + vh * .35 * m; x = z = d; y = max(0, vb * m - g / 2 * m * m); rr = tl + .4 * m
         px, pz = C[0] + x0 * x, C[2] + z0 * z
-        o.append([k] + R3([px, max(HG(px, pz) + .04, C[1] + .15 + y) if u < tl else HG(px, pz) + .05 + y, pz, w[0] * rr + i, w[1] * rr, w[2] * rr, s]))
+        o.append([k] + R3([px, max(HG(px, pz) + .04, C[1] + .15 + y) if u < tl else HG(px, pz) + .05 + y, pz, w[0] * rr + i, w[1] * rr, w[2] * rr, s * tam]))
     return o
 
 def flotan(C, a, HG, n=34, sd=5, t0=-1.15):

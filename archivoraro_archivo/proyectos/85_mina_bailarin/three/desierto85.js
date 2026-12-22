@@ -340,7 +340,7 @@ export function buildDesert(C){
    const casco=(x,z,ry)=>{const y=hgt(x,z);add(new THREE.SphereGeometry(.2,16,8,0,6.283,0,1.5),STD({color:0x8a7c54,roughness:.8}),x,y-.02,z,ry,true);add(new THREE.CylinderGeometry(.29,.31,.025,18),STD({color:0x7a6d48,roughness:.8}),x,y+.01,z,0,true);};
    const cas=(x,z,n)=>{for(let i=0;i<n;i++){const a=hash(i*3.3+x)*6.28,r=.06+.38*hash(i*7.1+z),px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r;const m=add(new THREE.CylinderGeometry(.018,.022,.13,8).rotateZ(Math.PI/2),STD({color:0xc9983a,roughness:.35,metalness:.7}),px,hgt(px,pz)+.02,pz,a*2.7,true);}};
    const pala=(x,z,ry)=>{const y=hgt(x,z);const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(.18,ry,.25);G.add(g);add(new THREE.CylinderGeometry(.018,.02,.85,8),M.madera,0,.62,0,0,true,g);add(new THREE.BoxGeometry(.2,.26,.02),M.hierro,0,.12,0,0,true,g);add(new THREE.BoxGeometry(.14,.03,.03),M.madera,0,1.05,0,0,true,g);};
-   caja(-7.5,6.25,.5);bidon(-6.95,6.6,-.4,.06);cas(-6.5,5.2,14);casco(-6.0,5.7,.3);caja(-3.7,6.15,1.3,.05);casco(-2.0,4.5,0);cas(-2.6,4.5,12);pala(-3.1,6.4,.6);bidon(-10.7,6.5,.9,-1.35);cas(-4.3,5.0,8);
+   caja(-7.5,6.25,.5);bidon(-6.95,6.6,-.4,.06);caja(-3.7,6.15,1.3,.05);casco(-2.0,4.5,0);cas(-2.6,4.5,12);pala(-3.1,6.4,.6);bidon(-10.7,6.5,.9,-1.35);cas(-4.3,5.0,8);
    bidon(7.6,5.6,.3,.05);caja(10.6,4.3,-.5);cas(9.0,3.0,12);casco(12.4,3.8,.5);caja(18.0,3.9,.4);bidon(16.6,1.6,-.4,-1.4);cas(15.5,2.4,14);
    casco(-3.3,.95,.2);cas(-3.4,-.7,14);bidon(-2.7,-1.35,.5,.05);caja(-10.3,6.0,-.3);cas(-7.0,4.6,8);}
   // =================== LETRERO «EL BAILARÍN» (v5): el gordito lo pinta con brocha en la frase 4 (s.letrero de 0 a 1 descubre las letras) ===================
