@@ -2,7 +2,7 @@
 # montar18.sh carpeta_fotogramas: subtítulos + voz + música → render/v18/85_bailarin_v18{,_VER,_SUBIR}.mp4
 set -e
 P=/home/user/claudejob/archivoraro_archivo/proyectos/85_mina_bailarin; W=/tmp/claude-0/s/076612206983/scratchpad/ws85; . $W/env17.sh; F=$1; cd $P/three
-n=$(ls $F/*.jpg | wc -l); [ $n = 2086 ] || { echo "faltan fotogramas: $n"; exit 1; }
+n=$(ls $F/*.jpg | wc -l); [ $n = 2098 ] || { echo "faltan fotogramas: $n"; exit 1; }
 rm -rf $W/sub18; python3 -I subs85.py ../audio/words85.json $F $W/sub18 30
 python3 -B audio85.py ../audio/voz85.wav ../audio/words85.json $W/full17v.json ../audio/audio85.wav
 A=$P/audio/audio85.wav; O=$P/render/v18; mkdir -p $O; N=$O/85_bailarin_v18

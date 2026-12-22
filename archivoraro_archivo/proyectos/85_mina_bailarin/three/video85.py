@@ -313,7 +313,7 @@ R0 = T0[0]; T_CAIDA = R0 + .32; SEQ0 = [(R0 + 1.62, .92, "giro", .60)]; T_CLIC =
 R1 = T0[1]; SEQ1 = []
 R5 = T0[5]; SEQ5 = []
 # v18 (el usuario: «la respuesta de que pesa poco se da muy al principio»): ahora dice «Tranquilo, sargento… a mí no me hace nada»
-T_TRQ = T0[2] + 2.43; T_NAD = T0[2] + 3.69; T_SIG = T0[2] + 4.80; T_CULO = T_SIG + .15   # «tranquilo» · «a mí» · salto en «y salta» · el sargento se cae de culo
+T_TRQ = T0[2] + 2.43; T_NAD = T0[2] + 4.10; T_SIG = T0[2] + 5.22; T_CULO = T_SIG + .15   # «tranquilo» · «a mí» · salto en «y salta» · el sargento se cae de culo
 PISOT = [T_NAD + k * .34 for k in range(3)]                     # tres pisotones seguidos encima de la mina, aposta
 for _t in PISOT: fx("polvo", MINES[1][0], None, MINES[1][1], round(_t + .27, 3), .8)
 landings(SEQ1, BL0); landings(SEQ5, BL3)
@@ -727,7 +727,7 @@ def cam_seg(i, tau):   # v16: cámara más baja y cercana (menos arena vacía), 
         U = lambda k, h: [BL0[0] + .588 * k, h, BL0[1] + .809 * k]
         return path([C(0, U(3.05, .42), [-7.4, .88, 3.4], 85), C(.5, U(2.92, .42), [-7.4, .78, 3.4], 85), C(1.62, U(3.05, .42), [-7.4, .88, 3.4], 85), C(2.16, U(3.2, .42), [-7.4, .98, 3.4], 86), C(2.54, U(1.42, .38), [-7.4, .14, 3.4], 60), C(3.0, U(1.28, .35), [-7.4, .10, 3.4], 56), F(3.4, [(-7.4, 3.4, 2.9)], -131, ch=.9, fov=46, extra=.35), F(d, [(-7.4, 3.4, 2.9)], -132, ch=1.0, fov=44, extra=.3)], tau)
     if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), SX], -140, ch=1.15), F(d, [(-7.4, 3.4, 2.8), SX], -134, ch=1.05, fov=39)], tau)
-    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.12, fov=41), F(3.3, [(-5.7, 2.7, 2.8), SX], -142.5, ch=1.1, fov=40), BAJA(F(3.95, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -143, ch=1.05, fov=41), .42), BAJA(F(4.7, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -144, ch=1.05, fov=40), .42), F(5.5, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
+    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.12, fov=41), F(3.68, [(-5.7, 2.7, 2.8), SX], -142.5, ch=1.1, fov=40), BAJA(F(4.36, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -143, ch=1.05, fov=41), .42), BAJA(F(5.12, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -144, ch=1.05, fov=40), .42), F(5.92, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
     if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-5.62, .73), (-6.47, 1.22, 3.0)], -150, ch=1.2, fov=42), F(d, [(-4.6, 3.8, 2.6), GD, SK], -152, ch=1.15, fov=42, k=.8)], tau)
     if i == 4: return path([F(0, [(-4.6, 3.8, 2.6), GD, SK], -151, ch=1.1, fov=41, k=.8), F(d, [(-4.6, 3.8, 2.7), (-5.0, 1.0)], -138, ch=1.0, fov=40)], tau)
     if i == 5: return path([F(0, [(-4.6, 3.8, 2.7)], -122, ch=1.0, fov=42, extra=.9), F(1.0, [(-4.6, 3.8, 2.8)], -88, ch=1.05, fov=42, extra=1.1), F(1.75, [(-3.0, 2.8, 2.8)], -56, ch=1.15, fov=42, extra=1.1), F(2.5, [(-3.0, 2.8, 2.8)], -36, ch=1.4, fov=43, extra=1.0), C(d + .1, [-7.4, 2.9, 5.2], [16, 1.9, .5], 45)], tau)
