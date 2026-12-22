@@ -163,8 +163,8 @@ def escB(t):
     if T_OJO + .6 < t < T_BUM: p = add(p, [.004 * math.sin(t * 70), .003 * math.cos(t * 83), 0]); p[2] += .05 * ss(T_BUM - .4, T_BUM - .05, t)          # aprieta: tiembla y se recoge
     if t >= T_BUM:
         x = t - T_BUM; q = math.exp(-x * 4.5) * ss(.02, .14, x); z = pz(t) + .30 - 0
-        S = sienta(t); F_ = t > 5.6; lap = [.20, .52, pz(t) + .30] if F_ else [.10, .56, pz(t) + .26]; LD = [-.80, .40, .28] if F_ else [.62, .62, -.34];  p = mix(add(gA, [0, .08 * q, .22 * q + (pz(t) + 2.35)]), lap, S); d = mix([-.16 + .25 * q, .03 + .75 * q, -1], LD, S); bk = math.exp(-x * 9) * min(1, x / .02) + .35 * max(0, math.sin(x * 40)) * math.exp(-x * 5)
-        bo = kf([(0, 0), (T_CLAC, 1, .1, 'b'), (T_CLAC + .3, 0, .1, 'b')], t); d = add(d, [0, vib(t, T_CLAC, .10, 30, 9) + vib(t, T_CLAC + .3, -.08, 30, 9), 0]); up = mix([0, 1, 0], [.1, .5, .9], S)
+        S = sienta(t); F_ = t > 5.6; lap = [.18, .56, pz(t) + .50] if F_ else [.10, .56, pz(t) + .26]; LD = [-.84, .40, .06] if F_ else [.62, .62, -.34];  p = mix(add(gA, [0, .08 * q, .22 * q + (pz(t) + 2.35)]), lap, S); d = mix([-.16 + .25 * q, .03 + .75 * q, -1], LD, S); bk = math.exp(-x * 9) * min(1, x / .02) + .35 * max(0, math.sin(x * 40)) * math.exp(-x * 5)
+        bo = kf([(0, 0), (T_CLAC, 1, .1, 'b'), (T_CLAC + .3, 0, .1, 'b')], t); d = add(d, [0, vib(t, T_CLAC, .10, 30, 9) + vib(t, T_CLAC + .3, -.08, 30, 9), 0]); up = mix([0, 1, 0], [.1, .74, .67] if F_ else [.1, .5, .9], S)
     return dict(k="escopeta3", p=[round(v, 4) for v in p], d=[round(v, 4) for v in d], up=up, m=1, vib=round(vib(t, T_BUM, .05, 55, 5), 4), boca=round(bk, 3), bomba=round(bo, 3))
 def boca(e): return on(e['p'], e['d'], .92, .02)
 def pato_B(t):
@@ -177,18 +177,27 @@ def pato_B(t):
     lo = mix([20, -420], [120, 100], al); c['pose'] = P2((40, 300), lo, "fist", "open" if al < .3 else "fist", 1, 1)
     h = Q.coge(e['p'], e['d']); hb = on(e['p'], e['d'], .42 - .13 * e['bomba'], -.05)
     c['reach'] = dict(L=[e['p'][0], e['p'][1] - .04, e['p'][2]]) if t < T_ALZA else dict(L=h['R'], R=hb) if False else dict(R=h['R'], L=hb)
+    if t > 5.6: c['reach'] = dict(R=on(e['p'], e['d'], -.02, -.10), L=on(e['p'], e['d'], .42 - .15 * e['bomba'], -.13))      # los puños asoman por debajo: uno en la empuñadura y otro tirando de la corredera
     if t < T_ALZA: c['reach'] = dict(L=[e['p'][0], e['p'][1] - .04, e['p'][2]])
     c.update(cara([(0, "k_contento"), (T_OJO, "k_sorpresa"), (T_ALZA + .1, "k_rabia"), (T_BUM, "k_esfuerzo"), (T_BUM + .55, "k_sorpresa"), (7.7, "k_chulo"), (T_CLAC + .45, "k_contento")], t)); c['look'] = kf([(0, [0, 0]), (T_OJO, [-14, 0], .1), (T_ALZA, [-4, 2], .15), (T_BUM + .6, [0, -8], .2), (7.8, [-8, 14], .2), (8.95, [4, 0], .15)], t)
     return c
 def otros_B(t):
     x = t - T_BUM; q = math.exp(-x * 4) if x > 0 else 0; o = []; s_ = kf([(0, 0), (T_RAMA, .55, .15, 'b'), (T_BUM + .05, 1.0, .1, 'b')], t); w = lambda a, b: mix(list(a), list(b), s_)
-    if 3.0 < t < 5.6: return []                                                            # fuera de plano: que no asomen cortados por una esquina
+    if 3.0 < t < 7.001: return []                                                            # fuera de plano: que no asomen cortados por una esquina
     for i, (who, X, Z) in enumerate((("sg", -1.05, -.75), ("tp", .92, -.35))):
         if who == 'tp' and 2.6 < t < 5.6: continue
         if who == 'tp' and t < 5.6: X, Z = .95, 1.3
+        if t >= 5.6: X, Z = (-.86, -2.15) if who == 'sg' else (.84, -2.05)                 # al final, un paso por detrás: la escopeta queda delante y grande
         c = dict(who=who, id=who, foot=[X, Z], lean=vib(t, T_BUM + .05 + i * .05, (-1) ** i * 9, 12, 2.6) + 1.2 * N(t, i), head=[0, 0, 4 * N(t * .8, i * 3)], look=[-6 + 5 * math.sin(math.floor(t / 1.1) * 7 + i), 0], squash=round(.12 * q, 3), air=round(bota(t, T_BUM + .03 + .05 * i, .16, .3), 3))
         c['pose'] = P2(w((-120, -150), (320, -400)), w((-120, -150), (320, -400)), "open" if s_ > .6 else "fist", "open" if s_ > .6 else "fist", int(s_ < .8), int(s_ < .8)); kb = ss(8.05 + .5 * i, 8.4 + .5 * i, t)
         if kb: c['pose'] = P2(mix([320, -400], [-10, 470], kb), mix([320, -400], [-10, 470], kb), "open", "open", 0, 0)
+        if t > 7.0:                                                                          # entran corriendo desde los lados y frenan junto al pato (el pie de apoyo, clavado)
+            sg = 1 if i == 0 else -1; te = 7.0 + .12 * i; u = cl((t - te) / .85); L_ = 2.3; ds = L_ * (1 - (1 - u) ** 1.8); X0 = X; c['foot'] = [round(X0 - sg * (L_ - ds), 3), Z]
+            if u < 1:
+                ft, ph = gait(ds, .5, .36, .24); w_ = math.sin(ph * 2 * math.pi); f_ = 1 - ss(.7, 1, u); g_ = lambda v: [round(v[0] * f_ + (0 if f_ else 0), 3), round(v[1] * f_, 3)]
+                c.update(runW=dict(d=[sg, 0], L=ft['L'], R=ft['R']) if u < .86 else None, legIK={"hip": [0, (30 + 22 * abs(w_)) * f_], "kneeOut": .45} if u < .86 else {"hip": [0, 40 * (1 - u) / .14], "L": [-60, 0], "R": [60, 0], "kneeOut": .45}, air=round(.05 * abs(math.cos(ph * 2 * math.pi)) * f_, 3))
+                if not c['runW']: c.pop('runW')
+            c['lean'] = sg * (11 * (1 - ss(.55, .8, u))) - sg * 8 * math.exp(-(t - te - .8) * 5) * math.sin((t - te - .8) * 13) * (t > te + .8) + 1.2 * N(t, i)
         c.update(cara([(0, "k_sorpresa"), (8.2 + .5 * i, "k_contento" if i else "k_chulo")], t)); o.append(c)
     return o
 CTX = [-.62, -.12, .46, .98, 1.55]
@@ -209,7 +218,7 @@ def cinco_B(t):
     return o
 KB = [(0, (-.25, 1.62, -7.0), (.0, 1.10, -2.35), 43), (1.3, (.35, 1.58, -6.5), (.0, 1.14, -2.35), 42), (2.0, (1.9, 1.75, -5.8), (.0, 1.12, -2.4), 43), (2.55, (3.75, 2.25, -3.5), (-.02, 1.05, -2.5), 46), (3.0, (3.75, 2.8, -.5), (-.08, 1.0, -2.75), 48),
       (3.4, (2.65, 2.95, 1.45), (-.27, .84, -3.05), 53), (3.85, (2.2, 3.05, 1.8), (-.42, .66, -3.3), 54), (4.4, (1.15, 2.85, .8), (-.08, .92, -6.2), 52), (5.0, (.35, 2.45, -.8), (-.05, 1.14, -8.1), 49), (5.7, (.0, 2.25, -1.55), (-.05, 1.12, Q.EZ), 47), (6.35, (-.15, 2.25, -1.5), (-.22, 1.02, Q.EZ), 48), (7.2, (-.2, 2.8, .8), (-.4, .85, -7.4), 49),
-      (8.15, (.15, 2.7, 4.9), (-.05, .9, -1.8), 48), (TB, (.3, 2.1, 4.75), (-.05, .88, -1.1), 47)]
+      (8.05, (.12, 2.25, 3.3), (-.04, .74, -1.8), 47), (8.5, (.16, 1.95, 2.75), (-.04, .80, -1.5), 47), (TB, (.24, 1.75, 2.5), (-.03, .84, -1.4), 47)]
 def stateB(t):
     p, l, f = camara(KB, t); x = t - T_BUM; a = (.11 * math.exp(-x * 5) if x >= 0 else 0) + (.03 * math.exp(-(t - T_LLEGA) * 5) if t > T_LLEGA else 0) + sum(.012 * math.exp(-(t - T_DOM - .5 - .13 * i) * 9) for i in range(5) if t > T_DOM + .5 + .13 * i) + sum(.015 * math.exp(-(t - z) * 10) for z in (T_CLAC, T_CLAC + .3) if t > z)
     p = [p[0] + .012 * N(t * .6, 5) + a * math.sin(t * 67), p[1] + .01 * N(t * .5, 6) + a * math.cos(t * 59), p[2]]; l = [l[0] + a * .6 * math.sin(t * 67), l[1] + a * .6 * math.cos(t * 59), l[2]]

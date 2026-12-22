@@ -39,6 +39,6 @@ else:
     clac(V.T_CLAC, .28, 800); clac(V.T_CLAC + .3, .30, 560); m.add(m.sweep(900, 1700, .4, .3), V.T_CLAC + .08, .02); clac(V.T_CLAC + .98, .06, 1500); clac(V.T_CLAC + 1.08, .035, 1700)
     MO.optA(m, V.T_CLAC + .45, T - .05, .9)
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); bed = m.bed / rms(m.bed) * .045; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .85
-mix = np.tanh((bed + fx)[:int(T * SR)] * 1.5); fo = int(.25 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]; mix *= .9 / np.abs(mix).max()
+mix = np.tanh((bed + fx)[:int(T * SR)] * 1.5); fo = int(.25 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]; mix *= .84 / np.abs(mix).max()
 with wave.open(OUT, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print('audio', P, round(len(mix) / SR, 2), 's')
