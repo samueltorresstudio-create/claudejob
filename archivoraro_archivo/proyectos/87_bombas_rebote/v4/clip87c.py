@@ -95,13 +95,13 @@ E1 = A0 + ESP - .06; NE = int(round(E1 * 30))        # fotograma (tiempo del ví
 def eroll(t): return .085 * math.sin(t * 1.55 + .5) + .02 * N(t * 3)
 def epitch(t): return .030 * math.sin(t * 2.0 + 1) + .012 * N(t * 4)
 def esea(t): return -2.62 - .10 * math.sin(t * 2.0) + .03 * N(t * 5)
-KPE = [(0, dict(lean=-3, h=[0, 0, -4], L=VOL, R=VOL, lk=[-6, 2], f='k_chulo')), (1.7, dict(lean=4, h=[8, 0, 6], lk=[12, 0])), (2.3, dict(L=[.3, 1.50, SZ + .52], h=[-4, -6, -7], lk=[4, 2], f='k_contento')), (2.75, dict(L=[.3, 1.66, SZ + .64])), (3.1, dict(L=[.3, 1.52, SZ + .52])), (3.4, dict(L=VOL, lean=-5, h=[0, 0, -5], f='k_chulo'))]
-KCE = [(0, dict(lean=4, h=[10, 0, 8], L=VOL, R=VOL, lk=[14, 10], f='k_sorpresa')), (1.5, dict(lean=-5, h=[-10, 6, -8], lk=[-13, 0])), (2.2, dict(lean=5, h=[12, 18, 12], lk=[10, 14], R=[.2, 1.64, -SZ - .34])), (2.9, dict(lean=-6, h=[-14, -6, -10], lk=[-14, 2])), (3.5, dict(lean=5, h=[8, 12, 9], lk=[10, 12], L=VOL, R=VOL))]
+KPE = [(0, dict(lean=-3, h=[0, 0, -4], L=VOL, R=VOL, lk=[-6, 2], f='k_chulo')), (1.7, dict(lean=4, h=[8, 0, 6], lk=[12, 0])), (2.3, dict(L=[.05, 1.80, SZ + .30], h=[-4, -6, -7], lk=[4, 2], f='k_contento')), (2.75, dict(L=[.08, 1.92, SZ + .40])), (3.1, dict(L=[.05, 1.80, SZ + .30])), (3.4, dict(L=VOL, lean=0, h=[0, 0, -3], f='k_chulo'))]
+KCE = [(0, dict(lean=4, h=[10, 0, 8], L=VOL, R=VOL, lk=[14, 10], f='k_sorpresa')), (1.5, dict(lean=-5, h=[-10, 6, -8], lk=[-13, 0])), (2.2, dict(lean=5, h=[12, 18, 12], lk=[10, 14], R=VOL)), (2.9, dict(lean=-6, h=[-14, -6, -10], lk=[-14, 2])), (3.5, dict(lean=5, h=[8, 12, 9], lk=[10, 12], L=VOL, R=VOL))]
 def simulaE(ks, z, sd):
     global roll, heave, pitch, NF; s0 = roll, heave, pitch, NF; roll, heave, pitch, NF = eroll, lambda t: -.5 * (esea(t) + 2.62), epitch, NE + 8
     try: return simula(ks, z, sd)
     finally: roll, heave, pitch, NF = s0
-KE = [(0, [-19, 2.3, 6.8], [3, .15, -.5], 52), (.9, [-13.5, 1.2, 9.8], [1.8, .10, -.1], 56), (1.9, [1.5, -.55, 10.8], [-.2, .10, .2], 58), (2.75, [8.8, -1.15, 5.6], [.2, .10, .2], 56), (3.6, [7.4, .10, 1.9], [.2, .55, .05], 50), (E1 + .4, [5.0, .95, .75], [.2, .78, .0], 50)]
+KE = [(0, [-31, 5.4, 11.5], [-3.4, 1.0, .6], 58), (.9, [-23, 3.6, 19], [-4.6, .7, 0], 57), (1.9, [1.5, 1.5, 18.5], [-2.6, .5, .2], 56), (2.75, [11.5, 1.6, 6.8], [.2, .55, .1], 53), (3.6, [7.4, 1.75, 1.7], [.3, 1.05, .05], 46), (E1 + .4, [4.5, 1.6, .55], [.2, 1.22, .0], 46)]
 def camE(t):
     i = min(max([j for j in range(len(KE)) if KE[j][0] <= t]), len(KE) - 2); K = KE; a, b = K[i], K[i + 1]; p0, p3 = K[max(0, i - 1)], K[min(len(K) - 1, i + 2)]; h = b[0] - a[0]; u = (t - a[0]) / h
     def f(g):
