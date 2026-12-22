@@ -1096,3 +1096,4 @@ Datos de esta versión:
 - 22-12 (87): tanda 35 (araña, sexta bala, mina con correa) «Nah. Es que no». Pidió la lista de guardadas: 12 sin hacer.
 - 22-12: el usuario eligió la ESCOPETA APLASTADA («Haz la 4») → vídeo 89 «el pato», guion v1 en `textos/guion_89_pato.txt` (pendiente del sí). Después: bocetos → clip de prueba. Del 87 siguen pendientes portada y descripciones.
 - 22-12 (89): sobre el guion v1, «Haz el guion bien» → v2 en `textos/guion_89_pato.txt` (sin palo ni muesca, con los ojos cerrados y un solo disparo). Pendiente del sí.
+- 22-12 (89): guion v2 APROBADO («Si»). Bocetos en marcha: `proyectos/89_pato/` (selva y jardín en three.js, `selva89.js` + `hacer_scene89.py`; montar con `preparar_89.sh`). Reparto: TODO nuevo, el usuario pidió no copiar personajes.

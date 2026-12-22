@@ -1,4 +1,4 @@
-89 · EL PATO (la escopeta aplastada) — guion v2 (22-12-2026) · PENDIENTE del «sí» del usuario · 199 palabras ≈ 67 s · «Verás» al 61 %
+89 · EL PATO (la escopeta aplastada) — guion v2 (22-12-2026) · APROBADO por el usuario («Si») · 199 palabras ≈ 67 s · «Verás» al 61 %
 El usuario sobre la v1: «Haz el guion bien». QUÉ CAMBIA: fuera el palo y la muesca (despistaban, como la piedra blanca del 88) y «Dime cuánto miden» (sin lógica);
 el enemigo ahora da miedo (si fallas, contestan los cinco); frase misteriosa nueva («Todavía no está bien rota»); cierra los ojos = se paga al escuchar la rama; espera tensa; el sargento acaba imitándole.
 Voz: ElevenLabs «Stickmans», estabilidad «Natural». 2 etiquetas.
