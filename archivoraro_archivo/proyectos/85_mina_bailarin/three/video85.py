@@ -325,7 +325,7 @@ def ours(T):
     if T < T0[1]:
         bl = salto_seq(bl, T, SEQ0); bl["face"] = faces(T, [(0, "k_contento"), (1.2, "k_sorpresa"), (2.1, "k_contento"), (2.5, "k_chulo")])
         if T < T_CAIDA:   # v16 GANCHO: cae del cielo con los dos pies encima de la mina
-            u = (T - R0) / .32; f = math.sin(T * 40); bl.update(air=1.75 * (1 - u ** 1.7) if u < 1 else 0, squash=-.10, face="k_contento", legIK={"hip": [0, -20], "L": [-60, -90 * (1 - u)], "R": [60, -90 * (1 - u)], "kneeOut": .5, "fijo": 1}, pose=P2([300 + 40 * f, -470], [300 - 40 * f, -470]), fija=1)
+            u = (T - R0) / .32; f = math.sin(T * 40); bl.update(air=1.52 * (1 - u ** 1.7) if u < 1 else 0, squash=-.10, face="k_contento", legIK={"hip": [0, -20], "L": [-60, -90 * (1 - u)], "R": [60, -90 * (1 - u)], "kneeOut": .5, "fijo": 1}, pose=P2([300 + 40 * f, -470], [300 - 40 * f, -470]), fija=1)
         elif T < T_CAIDA + .55:
             x = (T - T_CAIDA) / .55; bl.update(squash=.20 * math.exp(-x * 4) * math.cos(x * 10), legIK={"hip": [0, 150 * (1 - x) ** 2], "L": [-60, 0], "R": [60, 0], "kneeOut": .8}, pose=P2([mix(440, 300, x), mix(60, -300, x)], [mix(440, 300, x), mix(60, -300, x)]), face="k_contento" if x > .3 else "k_sorpresa")
         if 3.3 < T - R0 <= 4.45: k = ss(3.3, 3.6, T - R0); bl.update(pose=JARRAS, face="k_chulo", lean=-6 * k, head=[0, -10 * k, -8 * k], look=[0, -6])   # se planta en jarras, chulo
