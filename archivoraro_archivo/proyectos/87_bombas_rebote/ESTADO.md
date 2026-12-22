@@ -1,3 +1,8 @@
+# 87 · ESTADO (22-12-2026)
+**La v3 está RECHAZADA ENTERA por el usuario** («No me gusta nada… colores muy saturados, muy malas animaciones, malísimos diseños»). No reutilizar su aspecto; sí el guion v4, los tiempos por palabras (`v3/video87.py`) y el sonido.
+**Vigente: `v4/`** (interior del bombardero al atardecer, con el lenguaje de los vídeos 82/86/88: texturas pintadas, contorno marrón, luz cálida lateral, colores de madera/chapa/cuero). `scene87c.js` decorado, `clip87c.py` actuación con muelles, `comp87c.html` composición, `render87c.js` render. Carpeta de trabajo: /tmp/ws87b.
+Hecho: solo un CLIP DE PRUEBA de 7 s. No hacer el resto hasta que el usuario diga que el aspecto le vale.
+
 # Vídeo 87 · Bombas de rebote («Patitos») · estado
 
 - 15-12-2026: idea del usuario: bombas de rebote (rasante + giro hacia atrás, salta sobre el agua como una piedra plana,

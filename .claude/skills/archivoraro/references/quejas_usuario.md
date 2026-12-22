@@ -20,7 +20,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 - [ ] Lo que dice cada frase SE VE a la vez (sobre todo el truco y el giro).
 - [ ] Geografía con lógica: quién ve a quién, dónde está cada cosa, cámara del lado de los personajes (nada de alambradas delante).
 - [ ] Nadie cortado por el borde, cabezas y manos dentro, caras sin tapar (> 30 %), subtítulo sin tapar caras.
-- [ ] Colores atractivos y saturados en lo protagonista; noche oscura pero legible.
+- [ ] Colores naturales y apagados, como 82/86/88 (madera, chapa, cuero, caqui); NADA muy saturado (22-12, 87 v3 rechazado por eso). Lo protagonista destaca por luz y contraste; noche oscura pero legible.
 - [ ] Ningún rótulo flotante, ni HUD, ni nube de pensamiento, ni bocadillos.
 
 ## B2 · PERSONAJES
@@ -352,3 +352,4 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - 21-12-2026: de 5 (rosario de granadas, cardo, escopetón, sol de trinchera, parapeto pincho) GUARDÓ el cardo. Del resto: «son malas y no son impactantes ni ilógicas». Lo que tienen en común las dos guardadas (fusil columpio, cardo): UN arma de siempre + UNA cosa absurda añadida que nadie entiende al verla (muelles de somier, anzuelos) y que resuelve justo lo que hace el enemigo.
 - 21-12-2026: «Inventos reales y realistas pero que parezcan ilógicos» (ej.: 25 cañones en una tabla = Requa; erizo checo). De 5 reales (ballesta Sauterelle, lanzallamas gigante Livens, bomba pegajosa nº 74, tanque alfombra Bobbin, tanques de goma Ghost Army) GUARDÓ la bomba pegajosa y pidió «más absurdas». Las inventadas con granadas (granadas de madera, barquito, paracaídas, curling) y las trampas lógicas (árbol de Navidad, bola de espino, cráter...) no gustaron («vaya mierdones»).
 - 21-12-2026 (87): «Todo eso lo hizo blender y no me gustó nada nada. Lo harás como siempre. Le dio poco protagonismo a los personajes. Estaba todo fatal.» → vídeos con three.js + muñecos 2D, no Blender; personajes en pantalla y grandes casi todo el tiempo (planos sin nadie, 1–2 s como mucho).
+- 22-12-2026 (87 v3, three.js con contorno y colores planos): «No me gusta nada nada. Los colores son muy saturados. Muy malas animaciones. Malísimos diseños. Todo fatal.» → versión RECHAZADA entera. No inventar un estilo nuevo: partir del aspecto de los vídeos aprobados y enseñar UN plano de prueba antes de hacer el vídeo entero.

@@ -1059,3 +1059,5 @@ Datos de esta versión:
 
 ## 22-12-2026 · VÍDEO 87 v3: rehecho desde cero en three.js
 - Blender rechazado por el usuario para el 87 (poco protagonismo de los personajes). Versión vigente en `proyectos/87_bombas_rebote/v3/`; estado y uso en su `ESTADO.md`. Falta la voz.
+
+- 22-12 (87): v3 RECHAZADA ENTERA por color, animación y diseño. Se rehace el aspecto en `proyectos/87_bombas_rebote/v4/`; primero un clip de prueba de 7 s, después el vídeo.
