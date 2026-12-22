@@ -1,0 +1,17 @@
+COMPROBADOR · 87_tramos_1_4.mp4 · 51.37 s · 1080x1920 · 30 fps · 59 MB · ligera: 87_tramos_1_4_VER.mp4
+2 ERRORES · 2 AVISOS
+
+ERRORES (no se entrega así):
+    0.00         s  [A MANO] falta la revisión a mano de las quejas (29 puntos): rellena /home/user/claudejob/archivoraro_archivo/proyectos/87_bombas_rebote/v4/comprobador/revision_a_mano.txt marcando [x] y pásala con --revision
+    0.00         s  [ENTREGA] dura 51.37 s: SIEMPRE entre 61 y 71 s (regla de YouTube del usuario)
+
+AVISOS (míralos uno a uno):
+    0.00         s  [ENTREGA] falta el _SUBIR.mp4 (regla: entregar _VER, _SUBIR y el completo)
+    0.00         s  [PISTAS] sin --pistas: no se ha comprobado si alguien aparece de golpe, se teletransporta o atraviesa paredes
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas
+  · en cada hoja mira el SUELO y el CIELO: formas fantasma, cosas que se transparentan o flotan, agujeros, dibujos sueltos
