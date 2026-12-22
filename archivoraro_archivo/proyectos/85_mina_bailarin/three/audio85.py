@@ -80,7 +80,7 @@ for f in FR:
 m.whoosh(max(.02, V.T_CAIDA - .36), .12, .36); boom(V.T_CAIDA, .30); thud(V.T_CAIDA, .30); clank(V.T_CAIDA + .02, .12); debris(V.T_CAIDA, .05)
 # v17: segundo salto, más fuerte, con la cámara pegada a la mina: silbido, CLONC metálico hueco y tuercas que caen
 def clonc(w, g=.3): m.add(m.layer(m.tone(212, .9, .0008, .32), m.tone(347, .7, .0008, .22) * .6, m.tone(561, .4, .0008, .12) * .4, m.noise(.05, 900, 6000, .0005, .03) * .8), w, g)
-clonc(V.T_CAIDA, .20); m.whoosh(V.R0 + 1.24, .10, .30); m.whoosh(V.T_CLIC - .34, .13, .34); boom(V.T_CLIC, .34); thud(V.T_CLIC, .34); clonc(V.T_CLIC, .34); click(V.T_CLIC + .16, .10); debris(V.T_CLIC, .05)
+clonc(V.T_CAIDA, .20); m.whoosh(V.SEQ0[0][0] + .04, .10, .30); m.whoosh(V.T_CLIC - .34, .13, .34); boom(V.T_CLIC, .34); thud(V.T_CLIC, .34); clonc(V.T_CLIC, .34); click(V.T_CLIC + .16, .10); debris(V.T_CLIC, .05)
 for _k in range(9): hop(V.R0 + .98 + _k * .19, .05); hop(V.R0 + 1.18 + _k * .2, .045)   # los compañeros salen corriendo
 for _k, _t in V.POP: hop(V.T_CAIDA + _t, .11); clank(V.T_CAIDA + _t + .03, .045)
 # el letrero brota de la arena y el comandante cae en su escotilla; las cajas del final caen con ellos
@@ -104,8 +104,9 @@ engine(T0[9] - .3, T0[11], .05); m.add(m.noise(.6, 60, 900, .05, .4), V.T_GO - .
 m.sting(T0[10] + .05, .05)
 # frases 12–13: el baño — la pluma cae, el mini tanque de cuerda, la aguja y el cristal
 m.whoosh(B0 + .02, .05, .5); m.add(m.noise(1.2, 2000, 7000, .3, .8), B0 + .5, .012)
-ratchet(T0[12] - .3, 10, .035)
-TQ = tw(12, 'tanque', d=T0[12] + 2.2); thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
+ratchet(T0[12] + V.BT - .3, 10, .035)
+TQ = T0[12] + 1.2 + V.BT;   # v17: pegado al golpe que se ve
+ thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
 # frases 14–15 · v16: EFECTO ESPECIAL por capas (todo pegado a los instantes de video85.py)
 B_ = V.T_BOOM
 def crece(a, b, lo, hi, g, k=2.2): n = int((b - a) * SR); x = np.arange(n) / n; m.add(m.band(rng.standard_normal(n), lo, hi) * x ** k * np.clip((1 - x) * 60, 0, 1), a, g)
