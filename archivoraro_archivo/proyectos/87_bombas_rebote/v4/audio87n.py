@@ -15,6 +15,6 @@ for k in range(9): m.add(L(m.hit(900 - 40 * k, 240, .06, .03), m.noise(.05, 1200
 for k in range(12): plic(K.ING + .1 + k * .05, .03)
 for k in range(16): m.add(L(m.tone(300 + 90 * (k * 7 % 5), .35, .0005, .2, harm=(1, 2.7, 4.6)), m.noise(.05, 1500, 7000, .0005, .03)), K.B + 1.25 + k * .085, .035, rng.uniform(-.7, .7))
 for k in range(26): plic(K.B + .9 + k * .06, .035)
-m.add(m.noise(1.6, 300, 3800, .15, 1.2), K.B + .35, .16); m.whoosh(K.B + 1.9, .07, .8)
+m.add(L(m.hit(95, 20, 2.6, 1.7), m.noise(.6, 300, 8000, .001, .4), m.noise(2.4, 60, 700, .01, 1.7) * 1.2), K.BO + .03, .85); splash(K.BO + .06, .45, 2.2); m.add(m.sweep(420, 60, .42, .4), K.BO - .36, .12); m.add(m.noise(1.6, 300, 3800, .15, 1.2), K.BO, .16); m.whoosh(K.B + 1.9, .07, .8)
 '''
 sys.argv = ['x', _o]; exec(compile(F, H + '/audio87f.py', 'exec'), dict(__file__=os.path.realpath(__file__), __name__='__main__', K=K, EX5=EX5, P=P))
