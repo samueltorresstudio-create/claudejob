@@ -368,7 +368,7 @@ function trozos16(L){const n=TROZ.map(()=>0);(L||[]).forEach(e=>{const o=TROZ[e[
 function fxTinta(s,t){const L=(s.nub||[]).slice();const p=(x,y,z,r,c)=>{if(r>.008)L.push([x,y,z,r,c]);};
  for(const f of s.fx||[]){const k=f[0],x=f[1],z=f[3],a=t-f[4],sc=f[5]||1,dr=f[6]||1,y=f[2]==null?hgt(x,z)+.04+(f[7]||0):f[2];if(a<0)continue;
   if(k==='polvo'&&a<.95){const e=1-Math.exp(-a*6);for(let j=0;j<16;j++){const an=j/16*6.283+hash(j+f[4]*7)*.5,d=(.16+.66*e)*sc*(.75+hash(j*5)*.5),q=.17*sc*Math.min(1,a*18)*Math.pow(1-a/.95,.8)*(.55+hash(j*3)*.8);p(x+Math.cos(an)*d,y+q*.5+.30*e*sc*hash(j*3+f[4])**2,z+Math.sin(an)*d,q,j%3?0:1);}}
-  if(k==='vapor'&&a<1.1)for(let j=0;j<22;j++){const b=a-Math.floor(j/2)*.045;if(b<0||b>.6)continue;const sd=j%2?1:-1;p(x+sd*(.05+b*.36)*sc,y+b*.42*sc+.03*Math.sin(j*3),z,.030*sc*Math.sin(Math.PI*Math.min(1,b/.6))*(.7+.6*hash(j)),8);}
+  if(k==='vapor'&&a<1.1)for(let j=0;j<44;j++){const b=a-Math.floor(j/2)*.032;if(b<0||b>.5)continue;const sd=j%2?1:-1,e=b/.5;p(x+sd*(.06+e*.30)*sc*(.85+.3*hash(j*7)),y-.10*sc+(.02+e*e*.16)*sc+(hash(j*3)-.5)*.07*sc*e,z+(hash(j*5)-.5)*.05*sc,(.012+.028*e)*sc*(1-e*e)*(.7+.6*hash(j)),j%4?8:7);}
   if(k==='escape'&&a<2.2)for(let j=0;j<16;j++){const b=a-j*.055;if(b<0||b>1.3)continue;p(x+b*.9*dr+(hash(j)-.5)*.3,y+b*1.5+b*b*.3,z+(hash(j+3)-.5)*.35,(.10+b*.42)*sc*(1-b/1.3)**.7,j%4?5:6);}
   if(k==='tos'&&a<.8)for(let j=0;j<7;j++){const b=a-j*.04;if(b<0||b>.6)continue;p(x+b*1.1*dr*(.6+hash(j)*.7),y+b*.35+(hash(j*2)-.5)*.2*b,z+(hash(j*5)-.5)*.4*b,.10*sc*Math.sin(Math.PI*Math.min(1,.15+b/.7))*(.6+.6*hash(j)),j%3?5:6);}
   if(k==='arena'&&a<.45)for(let j=0;j<5;j++){const b=a/.45;p(x+(hash(j+f[4])-.5)*.5*sc*(.3+b),y+Math.sin(b*Math.PI)*.16*sc*hash(j+1),z+(hash(j*2+f[4])-.5)*.5*sc*(.3+b),.045*sc*(1-b),j%2);}}
