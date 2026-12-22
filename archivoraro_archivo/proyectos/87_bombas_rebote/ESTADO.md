@@ -63,4 +63,10 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - El usuario pidió «algunos personajes más en el barco para que no sea tan soso»: camarero `cw` (bandeja), marinero `mr` (fregona) y vigía nuevo `vg` (prismáticos, barba, gorro de punto). Reaccionan a las bombas, se ríen con el capitán y huyen.
 - La bomba llega en diagonal entre el capitán y el camarero, a cámara lenta desde el rebote 3 hasta que cae la taza. La espuma (`ola`) tapa la entrada y la salida del agua: no cuentan como cortes.
 - Montaje: `python3 audio87f.py a4.wav` y `bash montar87f.sh WS` (carpetas p1, p2n, p3, p4, bl) → `87_tramos_1_4.mp4` y `_VER`.
-- FALTA: choque contra el costado (51,4 s), giro pegado al casco, EXPLOSIÓN (clip aparte para aprobar), capitán en el agua, remate del copiloto; y el MP3 de la voz.
+- Pez, río y barco con tripulación APROBADOS por el usuario («está bastante bien»).
+
+## v4 · tramo 5 (22-12-2026): EFECTO ESPECIAL, 51,4–57,6 s
+- `v4/clip87n.py`: golpe contra el costado (H1), rebote, segundo golpe (H2), el giro la pega al casco y baja rodando con chispas y surco al rojo; capitán y camarero lo miran por la borda y sonríen al verla hundirse; bajo el agua pasa el cinturón de blindaje, la chapa fina se raja y EXPLOTA (B = 54,82). Fuera: chorros de 25 m, el barco salta y se escora enseñando el boquete con fuego, y el capitán sale volando sin gorra.
+- `mundo87.js`: `W.EXPL` (estado: `nave` [subida, escora, cabeceo], `hoyo`, `dent`, `surc`, `cha` trozos, `vuela` mesa/sombrilla, `nub` nubes de tinta 3D, `ojo`, `sinred`). `scene87c.js`: `crown` admite `H` y `ke`. `comp87c.html`: fx `raja`, `aroX`; `estrella` con colores; personaje con `vol:1` (sin sombra de pies).
+- Sonido `audio87n.py` → `a5.wav`; montaje `montar87n.sh WS` → `87_efecto_explosion.mp4` y `_VER` (clip aparte para que lo apruebe).
+- FALTA: visto bueno del efecto; capitán en el agua buscando la taza (57,5 s) y remate del copiloto «los peces están a salvo»; MP3 de la voz.
