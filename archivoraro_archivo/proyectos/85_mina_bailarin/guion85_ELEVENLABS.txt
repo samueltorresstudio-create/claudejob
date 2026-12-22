@@ -5,10 +5,12 @@ Gancho en plena acción absurda → sargento enfadado con frase-chiste → «Per
 → «Verás:» al 65 % con comparación de casa → ¡BUM! → remate [deadpan]: el que se burlaba acaba saltando con él → bucle de los tanques.
 17 frases (una por plano), 213 palabras ≈ 64–66 s al ritmo del 80/82. Voz: Eleven v3, «Edoardo – Dark Measured Natural», estabilidad «Natural».
 
+CAMBIO v18 (22-12, el usuario: «la respuesta de que pesa demasiado poco se da muy al principio»): la frase 3 ya no da la respuesta; se paga en «Verás:» + la báscula.
+
 PARA ELEVENLABS:
 Este soldado salta con los dos pies encima de una mina antitanque.
 [angry] Su sargento le pega un grito: «¿Tú sabes lo que tienes debajo de las botas?»
-Pero él ni le mira. Solo dice: «Yo no peso lo suficiente»… y salta a la siguiente.
+Pero él ni le mira. Solo dice: «Tranquilo, sargento… a mí no me hace nada»… y salta a la siguiente.
 Desde ese día, la compañía entera le llama «el bailarín».
 «¡Eh, bailarín! ¿Hoy toca bachata o flamenco?»
 Y cada mañana salta por el campo de minas… delante del enemigo.

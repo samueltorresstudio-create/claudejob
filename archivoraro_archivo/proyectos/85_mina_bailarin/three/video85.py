@@ -312,11 +312,15 @@ def gorra_viva(T, t0, dur): return t0 <= T < t0 + dur
 R0 = T0[0]; T_CAIDA = R0 + .32; SEQ0 = [(R0 + 1.62, .92, "giro", .60)]; T_CLIC = R0 + 2.54   # v17: 2 golpes: cae del cielo y salta otra vez MÁS fuerte; en «mina» la cámara está pegada a ella   # v5: 3 saltos (antes 5: «repetitivo»)
 R1 = T0[1]; SEQ1 = []
 R5 = T0[5]; SEQ5 = []
+# v18 (el usuario: «la respuesta de que pesa poco se da muy al principio»): ahora dice «Tranquilo, sargento… a mí no me hace nada»
+T_TRQ = T0[2] + 2.43; T_NAD = T0[2] + 3.69; T_SIG = T0[2] + 4.80; T_CULO = T_SIG + .15   # «tranquilo» · «a mí» · salto en «y salta» · el sargento se cae de culo
+PISOT = [T_NAD + k * .34 for k in range(3)]                     # tres pisotones seguidos encima de la mina, aposta
+for _t in PISOT: fx("polvo", MINES[1][0], None, MINES[1][1], round(_t + .27, 3), .8)
 landings(SEQ1, BL0); landings(SEQ5, BL3)
-fx("polvo", BL1[0], None, BL1[1], round(T0[2] + 1.6, 3), 1.2); fx("polvo", BL2[0], None, BL2[1], round(T0[2] + 2.9, 3), 1.2); fx("polvo", BL3[0], None, BL3[1], round(T0[5] + 1.7, 3), 1.2)
+fx("polvo", BL1[0], None, BL1[1], round(T0[2] + 1.6, 3), 1.2); fx("polvo", BL2[0], None, BL2[1], round(T_SIG + .6, 3), 1.2); fx("polvo", BL3[0], None, BL3[1], round(T0[5] + 1.7, 3), 1.2)
 fx("vapor", SX[0], None, SX[1], round(T0[1] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25); fx("vapor", SX[0], None, SX[1], round(T0[1] + 3.5, 3), 3.8, 1, HH["sx"] * HATK + .25)
 fx("vapor", SX[0], None, SX[1], round(T0[3] + 1.6, 3), 3.5, 1, HH["sx"] * HATK + .25)
-fx("polvo", SX[0], None, SX[1] - .1, round(T0[2] + 2.75, 3), .9)            # el sargento se cae de culo
+fx("polvo", SX[0], None, SX[1] - .1, round(T_CULO + .3, 3), .9)            # el sargento se cae de culo
 fx("brillo", 56.4, None, .2, round(min(T0[5] + 3.9, T0[6] - .75), 3), 5.0, 1, 3.9)            # destello de los prismáticos enemigos a lo lejos
 def PISA(T): return sum(math.exp(-(T - t) * 3) * abs(math.cos((T - t) * 16)) if T >= t else 0 for t in (T_CAIDA, T_CLIC))
 def huyen(T):   # v17: los dos compañeros gritan, se tiran atrás y salen corriendo: así se entiende el peligro
@@ -355,9 +359,15 @@ def ours(T):
     elif T < T0[3]:
         if tau2 < 1.0: k = 1 - ss(.0, .55, tau2); bl.update(face="k_chulo", look=[16, -8], head=[0, -14, -12], lean=-6, pose=P2([-40, 280], [-40, 280], l={"out": "out"}, r={"out": "out"}), legIK={"hip": [0, 330 * k], "L": [-130 * k, 0], "R": [130 * k, 0], "kneeOut": 1.0})   # se levanta despacio, en jarras, ni le mira
         elif tau2 < 1.6: bl = salto_a(dict(bl, face="k_contento"), BL0, BL1, T0[2] + 1.0, .6, T, .6); bl["legIK"] = {"hip": [0, -10], "L": [-280 * math.sin(math.pi * (tau2 - 1) / .6), -140], "R": [280 * math.sin(math.pi * (tau2 - 1) / .6), -140], "kneeOut": .05}
-        elif tau2 < 2.3: bl = dict(bl, foot=list(BL1), face="k_chulo", pose=P2([440, -300], [440, -300]), lean=-8, legIK={"hip": [0, 30], "L": [-60, 0], "R": [60, 0], "kneeOut": .4})   # ¡tachán!
-        elif tau2 < 2.9: bl = salto_a(dict(bl, face="k_contento"), BL1, BL2, T0[2] + 2.3, .6, T, .5); bl["legIK"] = {"hip": [0, -20], "L": [-30, -240], "R": [30, -240], "kneeOut": .9}
-        elif tau2 < 3.7: bl = puntillas(dict(bl, foot=list(BL2)), T, T0[2] + 2.9, .85); bl["face"] = "k_chulo"
+        elif T < T_TRQ: bl = dict(bl, foot=list(BL1), face="k_chulo", pose=P2([440, -300], [440, -300]), lean=-8, legIK={"hip": [0, 30], "L": [-60, 0], "R": [60, 0], "kneeOut": .4})   # ¡tachán!
+        elif T < T_NAD:   # «Tranquilo, sargento»: le calma con la mano, abajo y arriba
+            k = ss(0, .22, T - T_TRQ); w = math.sin((T - T_TRQ) * 9); bl = dict(bl, foot=list(BL1), face="k_chulo", habla=1, pose=P2([mix(440, 470, k), mix(-300, -120 + 110 * w, k)], [mix(440, -40, k), mix(-300, 280, k)], r={"out": "out"}), lean=mix(-8, -5, k), head=[-6 * k, 5 * w * k, -6 * k], look=[-14, 6], legIK={"hip": [0, 30 * (1 - k)], "L": [-60, 0], "R": [60, 0], "kneeOut": .4})
+        elif T < PISOT[-1] + .34:   # «a mí no me hace nada»: pisotea la mina aposta
+            x = ((T - T_NAD) % .34) / .34; u = min(1, x / .8); air = .34 * math.sin(math.pi * u); q = max(0, (x - .8) / .2)
+            bl = dict(bl, foot=list(BL1), face="k_contento", habla=1, air=air, squash=-.05 * math.sin(math.pi * u) + .10 * math.sin(math.pi * q), legIK={"hip": [0, 40 * math.sin(math.pi * q)], "L": [-30, -150 * math.sin(math.pi * u)], "R": [30, -150 * math.sin(math.pi * u)], "kneeOut": .8}, pose=P2([330, mix(-160, -400, math.sin(math.pi * u))], [330, mix(-160, -400, math.sin(math.pi * u))]), look=[-8, 10], dy=MINA - .05 * math.sin(math.pi * q))
+        elif T < T_SIG: bl = dict(bl, foot=list(BL1), face="k_chulo", look=[14, 0], pose=JARRAS, lean=5, legIK={"hip": [0, 60 * ss(-.12, 0, T - T_SIG)], "L": [-40, 0], "R": [40, 0], "kneeOut": .5})
+        elif T < T_SIG + .6: bl = salto_a(dict(bl, face="k_contento"), BL1, BL2, T_SIG, .6, T, .5); x = (T - T_SIG) / .6; bl["legIK"] = {"hip": [0, -20], "L": [-30, -240 * math.sin(math.pi * x)], "R": [30, -240 * math.sin(math.pi * x)], "kneeOut": .9}
+        elif T < T_SIG + 1.4: bl = puntillas(dict(bl, foot=list(BL2)), T, T_SIG + .6, .8); bl["face"] = "k_chulo"
         else: bl = baile(dict(bl, foot=list(BL2), face="k_contento"), T)
     elif T < T0[5] + 1.0:
         bl = baile(dict(bl, foot=list(BL2), face=faces(T, [(0, "k_contento"), (T0[3] + 1.2, "k_chulo"), (T0[4], "k_contento")])), T)
@@ -386,10 +396,13 @@ def ours(T):
         k = spring(tau2 / .4)
         if tau2 < 1.6: sx.update(face="k_sorpresa", lean=-10 * k, legIK={"hip": [0, 90 * k], "L": [-40, 0], "R": [40, 0], "kneeOut": .7}, pose=P2([300, -440], [300, -440]), head=[0, -16 * k, -8])
         elif tau2 < 2.4: sx.update(face="k_sorpresa", air=.3 * math.sin(math.pi * min(1, (tau2 - 1.6) / .45)), pose=P2([420, -380], [420, -380]))   # bote del susto
-        else: sx = tumbado(dict(sx, face="k_sorpresa"), T, T0[2] + 2.45, T0[3] + .7)
+        elif T < T_NAD: sx.update(face="k_sorpresa", lean=-6, head=[0, -8, -6], pose=P2([300, -440 + 30 * math.sin(T * 9)], [300, -440 - 30 * math.sin(T * 9)]), legIK={"hip": [0, 60], "L": [-40, 0], "R": [40, 0], "kneeOut": .7})   # manos a la cabeza
+        elif T < T_CULO:   # a cada pisotón, bote del susto
+            x = ((T - T_NAD - .27) % .34) / .34 if T > T_NAD + .27 and T < PISOT[-1] + .6 else 0; sx.update(face="k_sorpresa", air=.13 * math.sin(math.pi * x), lean=-9, head=[0, -12, -8], pose=P2([420, -380], [420, -380]), legIK={"hip": [0, 70 * (1 - math.sin(math.pi * x))], "L": [-40, 0], "R": [40, 0], "kneeOut": .7})
+        else: sx = tumbado(dict(sx, face="k_sorpresa"), T, T_CULO, T0[3] + .7)
     else:
         sx.update(face=faces(T, [(0, "k_rabia"), (T0[4] + .8, "k_sorpresa"), (T0[5], "k_rabia")]), pose=JARRAS, lean=-3, look=[16, 2])
-        sx = tumbado(sx, T, T0[2] + 2.45, T0[3] + .7)
+        sx = tumbado(sx, T, T_CULO, T0[3] + .7)
         if T0[4] - .3 < T < T0[4] + 1.4: sx.update(face="k_sorpresa", lean=-8, head=[0, -10, -10])
     out.append(sx)
     h = gorra("sx", SX, T, T0[1] + 1.9, 1.05, dx=-.25, dz=.1, up=.9, spin=560)
@@ -707,13 +720,14 @@ def fit(pts, az, ch=1.9, fov=42, k=.86, top=2.3, look_h=1.62, extra=0):
     g = HG(*c)
     return [c[0] - v[0] * dist, g + ch, c[1] - v[1] * dist], [c[0], g + look_h, c[1]], fov
 def F(t, pts, az, **kw): p, l, f = fit(pts, az, **kw); return (t, p, l, f)
+def BAJA(k, dy): return (k[0], k[1], [k[2][0], k[2][1] - dy, k[2][2]], k[3])   # mira un poco más abajo: lo del suelo sube y no lo tapa el subtítulo
 def cam_seg(i, tau):   # v16: cámara más baja y cercana (menos arena vacía), y los viajes van hacia delante o hacia atrás, sin latigazos laterales
     d = D[i]
     if i == 0:   # v17: pegada al suelo con la mina enorme delante; en «mina» se mete hasta ella y luego sube a su cara de chulo
         U = lambda k, h: [BL0[0] + .588 * k, h, BL0[1] + .809 * k]
         return path([C(0, U(3.05, .42), [-7.4, .88, 3.4], 85), C(.5, U(2.92, .42), [-7.4, .78, 3.4], 85), C(1.62, U(3.05, .42), [-7.4, .88, 3.4], 85), C(2.16, U(3.2, .42), [-7.4, .98, 3.4], 86), C(2.54, U(1.42, .38), [-7.4, .14, 3.4], 60), C(3.0, U(1.28, .35), [-7.4, .10, 3.4], 56), F(3.4, [(-7.4, 3.4, 2.9)], -131, ch=.9, fov=46, extra=.35), F(d, [(-7.4, 3.4, 2.9)], -132, ch=1.0, fov=44, extra=.3)], tau)
     if i == 1: return path([F(0, [(-7.4, 3.4, 2.8), SX], -140, ch=1.15), F(d, [(-7.4, 3.4, 2.8), SX], -134, ch=1.05, fov=39)], tau)
-    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.6, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
+    if i == 2: return path([F(0, [(-7.4, 3.4, 2.8), SX], -138, ch=1.1, fov=41), F(1.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.15, fov=42), F(2.5, [(-5.7, 2.7, 2.9), SX], -142, ch=1.12, fov=41), F(3.3, [(-5.7, 2.7, 2.8), SX], -142.5, ch=1.1, fov=40), BAJA(F(3.95, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -143, ch=1.05, fov=41), .42), BAJA(F(4.7, [(-5.1, 2.7, 2.5), (-7.5, 3.6, 1.9)], -144, ch=1.05, fov=40), .42), F(5.5, [(-4.4, 3.8, 2.9), (-8.9, 4.3)], -147, ch=1.1, fov=42), F(d, [(-4.5, 3.8, 2.8), (-8.3, 4.2)], -149, ch=1.1, fov=42)], tau)
     if i == 3: return path([F(0, [(-4.6, 3.8, 2.6), (-5.62, .73), (-6.47, 1.22, 3.0)], -150, ch=1.2, fov=42), F(d, [(-4.6, 3.8, 2.6), GD, SK], -152, ch=1.15, fov=42, k=.8)], tau)
     if i == 4: return path([F(0, [(-4.6, 3.8, 2.6), GD, SK], -151, ch=1.1, fov=41, k=.8), F(d, [(-4.6, 3.8, 2.7), (-5.0, 1.0)], -138, ch=1.0, fov=40)], tau)
     if i == 5: return path([F(0, [(-4.6, 3.8, 2.7)], -122, ch=1.0, fov=42, extra=.9), F(1.0, [(-4.6, 3.8, 2.8)], -88, ch=1.05, fov=42, extra=1.1), F(1.75, [(-3.0, 2.8, 2.8)], -56, ch=1.15, fov=42, extra=1.1), F(2.5, [(-3.0, 2.8, 2.8)], -36, ch=1.4, fov=43, extra=1.0), C(d + .1, [-7.4, 2.9, 5.2], [16, 1.9, .5], 45)], tau)
