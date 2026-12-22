@@ -1087,3 +1087,4 @@ Datos de esta versión:
 - 22-12 (87): tanda 27 (Vespa con cañón, escalera de bomberos…) «Son malas. Más rebuscadas» → `textos/ideas_2026-12-22_guerras_inventos_tanda28_sabotaje.txt` (8; recomendada: dispara a su propia hélice). Esperando elección.
 - 22-12 (87): tanda 28 «No son inventos» → `textos/ideas_2026-12-22_guerras_inventos_tanda29_aparatos.txt` (7 aparatos; recomendada: el fusil traidor). Esperando elección.
 - 22-12 (87): GUARDÓ el fusil traidor y el guante pistola (en `ideas_2026-12-22_guerras_inventos_GUARDADAS.txt`). Para él un INVENTO es «lo de la bomba que gira» (87). Pidió 5 así → `textos/ideas_2026-12-22_guerras_inventos_tanda30_truco_fisico.txt` (recomendada: el avión con anillo). Esperando elección.
+- 22-12 (87): quiere ideas DE TODO TIPO (no solo aparatos ni trucos físicos), como 80, 82, 86, 87 y 88 → `textos/ideas_2026-12-22_guerras_tanda31_variadas.txt` (8; recomendada: la diana en el pecho). Esperando elección.
