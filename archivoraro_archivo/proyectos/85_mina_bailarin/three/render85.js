@@ -17,9 +17,9 @@ async function worker(list, out) {
   const r = await b.newPage({ viewport: { width: 64, height: 64 } });
   for (const [i, s] of list) {
     const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`); if (fs.existsSync(f)) continue;
-    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0] + ((c.off && c.off[0]) || 0), r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2] + ((c.off && c.off[1]) || 0)] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
+    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) || !!(s.fx2 && s.fx2.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0] + ((c.off && c.off[0]) || 0), r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2] + ((c.off && c.off[1]) || 0)] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], id: c.id || ('p' + k) }));
-    await q.evaluate(async ([img, cam, chars, depth, sun]) => { await DRAW2(cam, chars, img, depth, sun); }, [d.img, d.cam, chars, d.depth, d.sun]);
+    await q.evaluate(async ([img, cam, chars, depth, sun, fx]) => { await DRAW2(cam, chars, img, depth, sun); if (fx && fx.length) FX(cam, fx); }, [d.img, d.cam, chars, d.depth, d.sun, s.fx2 || null]);
     if (s.dust > 0 || s.blur > 0) {   // transiciones sin corte: polvo que tapa la cámara y barrido con desenfoque de movimiento
       const b64 = (await q.screenshot({ type: 'jpeg', quality: 95 })).toString('base64');
       const o = await r.evaluate(async ([b64, dust, blur, i]) => {
@@ -40,6 +40,7 @@ async function worker(list, out) {
 }
 (async () => {
   const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames85.json'), 'utf8')).map((s, i) => [i, s]);
+  if (process.env.SEL) { const z = new Set(process.env.SEL.split(',').map(Number)); S.splice(0, S.length, ...S.filter(([i]) => z.has(i))); }
   if (mode === 'prueba') {
     fs.mkdirSync(path.join(D, 'prueba'), { recursive: true }); const t0 = Date.now();
     const pick = [S[0], S[Math.floor(S.length / 3)], S[S.length - 1]];
@@ -54,7 +55,7 @@ async function worker(list, out) {
     console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
   } else if (mode === 'part') {
     const N = +process.argv[3], k = +process.argv[4];
-    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k && i % (+process.env.STEP || 1) === 0), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
+    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i], j) => j % N === k && i % (+process.env.STEP || 1) === 0), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
   } else if (mode === 'montar') {
     execSync(`ffmpeg -loglevel error -y -framerate ${process.env.FPS || 30} -i ${process.env.OUTD || 'frames'}/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 85_bailarin_SIN_VOZ.mp4`, { cwd: D, stdio: 'inherit' });
     execSync(`ffmpeg -loglevel error -y -i 85_bailarin_SIN_VOZ.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 85_bailarin_SIN_VOZ_VER.mp4`, { cwd: D, stdio: 'inherit' });

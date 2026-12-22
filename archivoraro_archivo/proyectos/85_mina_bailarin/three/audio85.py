@@ -64,8 +64,8 @@ def tracks(a, b, every=.18, g=.03):
 # ---------- música y ambiente ----------
 E0, E1 = T0[6], T0[10]                                  # el enemigo: música sin melodía, más tensa
 B0, B1 = T0[11], T0[13]                                 # baño
-MO.optA(m, 0, E0, .9); MO.optA(m, E0, E1, .65, mel=False); MO.optA(m, E1, V.T_BOOM - .25, .8, mel=False)
-MO.optA(m, V.T_BOOM + 1.6, CUT, .9)
+MO.optA(m, 0, E0, .9); MO.optA(m, E0, E1, .65, mel=False); MO.optA(m, E1, V.T_BOOM - .95, .8, mel=False)
+MO.optA(m, V.T_BOOM + V.T_ASOMA + 1.2, CUT, .9)
 m.amb(m.bed_noise(120, 1300, .5, .2), 0, B0, .014); m.amb(m.bed_noise(120, 1300, .5, .2), B1, CUT, .014)   # viento del desierto
 m.amb(m.bed_noise(200, 900, .2, .1), B0, B1, .006)                                                            # el baño (silencio de casa)
 # saltos: cada vez que alguien aterriza (air > .05 → 0) en los fotogramas del render
@@ -88,17 +88,27 @@ for w_ in ('una', 'otra'):
 for n_ in (0, 1):
     x = tw(8, 'nada', n_, d=T0[8] + 2.2 + n_); m.ding(x + .05, .025, 1568 if n_ == 0 else 1760)
 # frase 10: el tanque arranca y avanza
-engine(T0[9] - .3, V.T_BOOM, .05); m.add(m.noise(.6, 60, 900, .05, .4), V.T_GO - .7, .08); tracks(V.T_GO, V.T_BOOM - .05)
+engine(T0[9] - .3, T0[11], .05); m.add(m.noise(.6, 60, 900, .05, .4), V.T_GO - .7, .08); tracks(V.T_GO, T0[11]); tracks(T0[13], V.T_BOOM - .05)
 # frase 11: «Verás:»
 m.sting(T0[10] + .05, .05)
 # frases 12–13: el baño — la pluma cae, el mini tanque de cuerda, la aguja y el cristal
 m.whoosh(B0 + .02, .05, .5); m.add(m.noise(1.2, 2000, 7000, .3, .8), B0 + .5, .012)
 ratchet(T0[12] - .3, 10, .035)
 TQ = tw(12, 'tanque', d=T0[12] + 2.2); thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
-# frase 14: ¡BUM!
-boom(V.T_BOOM, .55); debris(V.T_BOOM, .06); m.add(m.echo(m.noise(.6, 150, 1500, .002, .5)), V.T_BOOM + .05, .1)
-# frase 15: tose
-cough(tw(14, 'tosiendo', d=T0[14] + 1.2), .07)
+# frases 14–15 · v16: EFECTO ESPECIAL por capas (todo pegado a los instantes de video85.py)
+B_ = V.T_BOOM
+def crece(a, b, lo, hi, g, k=2.2): n = int((b - a) * SR); x = np.arange(n) / n; m.add(m.band(rng.standard_normal(n), lo, hi) * x ** k * np.clip((1 - x) * 60, 0, 1), a, g)
+def baja(w, f0, f1, d, dec, g): x = t(d); f = f1 + (f0 - f1) * np.exp(-x * 6); m.add(np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-x / dec), w, g)
+engine(T0[13], B_, .045); crece(B_ - 1.3, B_ - .05, 30, 140, .30); crece(B_ - .65, B_ - .04, 900, 5200, .05, 3)       # el suelo tiembla y la tierra se raja
+for k in range(14): m.add(m.noise(.03, 1800, 6500, .0005, .02), B_ - 1.15 + 1.0 * (k / 14) ** .8, .015 + .002 * k, rng.uniform(-.5, .5))   # piedrecitas que saltan
+click(B_ - .12, .16); m.add(m.tone(2637, .22, .001, .2), B_ - .30, .03)                                                        # clic de la mina
+baja(B_, 95, 24, 2.6, 1.0, .75); boom(B_, .75); m.add(m.noise(2.6, 25, 260, .002, 1.5), B_ + .02, .40); m.add(m.echo(m.noise(.7, 120, 2200, .001, .45)), B_ + .03, .22); m.add(m.noise(.12, 1500, 9000, .0005, .08), B_, .28)
+for k in range(26): m.add(m.layer(m.hit(rng.uniform(280, 900), 200, .09, .05), m.noise(.05, 1200, 6500, .001, .04)), B_ + .5 + 2.0 * (k / 26) ** 1.2 + rng.uniform(0, .05), .028 * (1 - k / 34), rng.uniform(-.7, .7))   # chapas que caen
+m.whoosh(B_ + .62, .16, .5); m.whoosh(B_ + 1.35, .06, .5)                                                                      # el soldado pasa pegado a la cámara; el comandante cae
+thud(B_ + V.T_AIRE, .60); boom(B_ + V.T_AIRE, .30); clank(B_ + V.T_AIRE + .03, .22); clank(B_ + V.T_AIRE + .14, .12); clank(B_ + 1.32, .14)   # el tanque cae a plomo
+thud(B_ + V.T_CAE, .20); boing(B_ + V.T_CAE + .03, .10); clank(B_ + V.T_CAE + .10, .10)                                        # cae dentro de la escotilla
+cough(B_ + V.T_ASOMA + .60, .13); cough(B_ + V.T_ASOMA + 1.35, .13); hop(B_ + V.T_ASOMA + .95, .16); boing(B_ + V.T_ASOMA + .96, .05)
+m.add(m.noise(1.3, 2500, 8000, .15, .8), B_ + V.T_ASOMA + 1.0, .020)                                                            # siseo de la gorra
 # frase 17: los tanques revientan uno a uno; los nuestros se ríen
 engine(T0[16], T0[16] + 4.0, .02, 34)
 for z, x0, tb, v in V.XT:

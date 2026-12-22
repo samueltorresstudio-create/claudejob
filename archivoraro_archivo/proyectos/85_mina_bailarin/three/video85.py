@@ -6,6 +6,8 @@ Tiempos PROVISIONALES (3,3 palabras/s) hasta el MP3: con DURS="d1,…,d16" se re
   python3 video85.py plan              → tiempos
   python3 video85.py full 30 > f.json  → todos los fotogramas      python3 video85.py key > k.json → 1 cada 0,5 s (revisión)"""
 import json, math, sys, os
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import efecto85 as EF
 
 # ---------------- utilidades ----------------
 def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t)
@@ -174,8 +176,12 @@ def tank_sc(T):
     if T < T0[8]: return {"x0": 56, "v": 0, "dir": -1}
     if T < T_GO: return {"x0": X0_GO, "v": 0, "dir": -1, "dy": .015 * abs(math.sin(T * 41)) * ss(T_GO - .7, T_GO - .2, T), "tilt": .01 * math.sin(T * 37) * ss(T_GO - .7, T_GO - .2, T)}
     if T < T_BOOM: return {"x0": X0_GO, "v": V, "t0": T_GO, "acc": ACC, "dir": -1}
-    a = T - T_BOOM; xb = X_MINE + CONTACT
-    return {"x0": xb, "v": 0, "dir": -1, "dy": .45 * math.exp(-3.5 * a) * abs(math.sin(min(a, .9) * 3.5)), "tilt": -.09 * math.exp(-2 * a) * math.sin(min(a, 1.2) * 4) - .03}
+    a = T - T_BOOM; xb = X_MINE + CONTACT      # v16: el tanque entero salta 2,6 m con el morro arriba, cae de golpe, rebota y se queda torcido
+    u = min(1, a / T_AIRE); dy = 2.6 * 4 * u * (1 - u) ** 1.0 if a < T_AIRE else .22 * math.exp(-5 * (a - T_AIRE)) * abs(math.sin((a - T_AIRE) * 11))
+    k = math.sin(math.pi * min(1, u * 1.02)); post = max(0, a - T_AIRE)
+    return {"x0": xb, "v": 0, "dir": -1, "dy": dy, "tilt": -.42 * k * (a < T_AIRE) - .035 * ss(T_AIRE - .1, T_AIRE, a) + .07 * math.exp(-4 * post) * math.sin(post * 15) * (post > 0),
+            "roll": -.20 * k * (a < T_AIRE) + .03 * ss(T_AIRE - .1, T_AIRE, a)}
+T_AIRE = 1.18
 # --- v4 (13-12-2026, el usuario: «el tanque grande hazlo mejor, más animado, mira los vídeos»): como en la referencia @segmentzero,
 # la torreta vigila y luego apunta al bailarín, el cañón cabecea con inercia, faros encendidos, el tanque se mece con la risa y los
 # golpes del comandante, acelerón con humo negro y morro levantado, arena de las cadenas, y en el BUM la torreta salta y el cañón cae.
@@ -210,8 +216,8 @@ def tank_anim(T, s):
         s["sand"] = min(1, u / 1.0)
     else:
         a = T - T_BOOM
-        j = max(0, 1.4 * a - 2.2 * a * a) if a < .64 else 0                                   # la torreta salta y cae torcida
-        s["turY"] = j * .9; tur = .35 * ss(0, .5, a); gun = -.16 * ss(.1, .6, a) + .05 * math.exp(-2.5 * a) * math.sin(a * 18)
+        j = 4 * 1.5 * (a / 1.30) * (1 - a / 1.30) if a < 1.30 else .10 * math.exp(-5 * (a - 1.3)) * abs(math.sin((a - 1.3) * 12))   # la torreta se despega y cae torcida
+        s["turY"] = j; tur = .75 * math.sin(math.pi * min(1, a / 1.3)) + .30 * ss(0, 1.3, a); gun = -.16 * ss(1.1, 1.35, a) + .30 * math.sin(math.pi * min(1, a / 1.3)) + .06 * math.exp(-2.5 * max(0, a - 1.3)) * math.sin(a * 18)
         s["faro"] = max(0, 1 - a * 3) + (.6 if 1.2 < a < 1.3 or 1.5 < a < 1.55 else 0)          # los faros se apagan… y parpadean
         s["exk"] = .0
     s["tur"] = round(tur, 4); s["gun"] = round(gun, 4); s["dy"] = round(dy, 4); s["tilt"] = round(tilt, 4)
@@ -481,36 +487,86 @@ def bano(T):
     if h: h["foot"] = [h["foot"][0], y + h.pop("dy"), h["foot"][1]]; out.append(h); bl["noHat"] = True
     return out
 
-# ===== frases 14–15: ¡BUM! el comandante sale disparado dando vueltas, la gorra aún más alto; rueda que sale rodando; tiznado y tosiendo =====
-fx("polvo", 7.6, None, -3.6, round(T_BOOM + .1, 3), 1.6); fx("polvo", 10.2, None, -4.4, round(T_BOOM + .35, 3), 1.2)
+# ===== frases 14–15 · v16 EFECTO ESPECIAL (ver efecto85.py): aviso → carga → golpe → hongo → remate =====
+CM = [MINES[8][0], 0, MINES[8][1]]            # la mina pisada
+CH_ = [X_MINE + 3.4, 0, -2.6]                 # el hongo nace justo detrás del tanque (así el tanque se ve saltar delante del fuego)
+T_CAE = 1.95                                  # el comandante cae de cabeza en su escotilla
+T_ASOMA = 2.10
+_CX = X_MINE + CONTACT + .52
 def bum(T):
-    out = []; a = T - T_BOOM
+    out = []; a = T - T_BOOM; nar = nar_bum(T)
     ce = dict(who="ce", id="ce", foot="hatch")
-    if a < 0: ce.update(up=1.0, face=faces(a, [(-9, "k_chulo"), (-1.4, "k_contento")]), pose=SENALA, lean=6, look=[-14, 0], habla=1)
-    elif a < 1.25:   # sale disparado dando una vuelta y vuelve a caer dentro
-        u = a / 1.25; ce.update(up=1.0, pivot=[595, 1250], air=.91 * (1 - ss(.8, 1.0, u)) + 1.7 * math.sin(math.pi * u) ** .8, rot=-360 * ease(u), face="k_sorpresa", pose=P2([330 + 80 * math.sin(a * 20), -420], [330 - 80 * math.sin(a * 20), -420]), noHat=True, fija=1, zBias=2.0, noCast=True)
-        if u > .85: ce["up"] = 1.0 + 1.2 * (u - .85) / .15
-    else:   # dentro; asoma poco a poco, tiznado, con la gorra humeando
-        x = a - 1.25; ce.update(up=2.2 - 1.45 * ss(.2, 1.6, x), face=faces(x, [(0, "k_sorpresa"), (2.6, "k_rabia")]), pose=P2([200, 120], [200, 120]) if x < 2.4 else P2([120, 430], [470 + 60 * max(0, math.sin(x * 9)), -260]),
-                                             lean=-4, head=[8 * math.sin(a * 5), -10, 12 * math.sin(a * 3.3)], sacude=[T_BOOM + 1.25, 1.0], fija=1)
-        if a < 1.95: ce["noHat"] = True
-    if a > .12: ce["tint"] = "rgba(28,22,18,.5)"
+    if a < 0:   # confiado, señala adelante; al notar el temblor mira abajo
+        x = a + 1.75; k = ss(1.0, 1.25, x)
+        ce.update(up=1.0, face=faces(a, [(-9, "k_contento"), (-.62, "k_sorpresa")]), pose=P2(mix([120, 430], [380, 120], k), mix([470, -200], [380, 120], k)), lean=6 - 10 * k, head=[0, -8 + 26 * k, 4], look=[-14, 14 * k], habla=a < -.62)
+    elif a < T_CAE:   # sale disparado a 9 m dando vueltas, sin gorra, y cae otra vez dentro
+        u = a / T_CAE; f = math.sin(a * 21)
+        ce.update(up=1.0, pivot=[595, 1250], air=.91 * (1 - ss(.85, 1.0, u)) + 7.6 * (4 * u * (1 - u)), off=[-2.3 * math.sin(math.pi * u) ** 1.2, 1.7 * math.sin(math.pi * u) ** 1.2], rot=-900 * (u * .85 + .15 * ease(u)) + 0, face="k_sorpresa",
+                  pose=P2([330 + 90 * f, -420 + 60 * f], [330 - 90 * f, -420 - 60 * f]), legIK={"hip": [0, 10], "L": [-130 - 60 * f, -70 - 50 * f], "R": [130 - 60 * f, -70 + 50 * f], "kneeOut": .5, "fijo": 1}, noHat=True, fija=1, zBias=4.0, noCast=True)
+        if u > .9: ce["up"] = 1.0 + 1.3 * (u - .9) / .1
+    else:   # asoma tiznado, tose doblándose; la gorra le cae encima echando humo
+        x = a - T_ASOMA; tos = max(0, math.sin((x - .55) * 8.2)) ** 2 * (1 - ss(1.75, 2.0, x)) if x > .55 else 0
+        gol = math.exp(-max(0, x - .95) * 7) * (x > .95)
+        ce.update(up=2.3 - 1.20 * ss(.0, .55, x) + .10 * gol, face=faces(x, [(-9, "k_sorpresa"), (.5, "k_esfuerzo"), (1.0, "k_sorpresa"), (1.35, "k_esfuerzo"), (1.95, "k_rabia")]),
+                  pose=P2([200, 120], mix([330, 60], [150, -150], ss(.4, .7, x))) if x < 1.9 else P2([200, 120], [430, -330 + 60 * math.sin(x * 11)]), lean=-4 + 15 * tos, head=[4 * math.sin(a * 5), -10 + 34 * tos + 18 * gol, 6 * math.sin(a * 3.3)], squash=.07 * gol + .03 * tos, look=[-8, 8 - 16 * (x > 1.0) * (x < 1.4)], fija=1, habla=x > 1.95)
+        if x < .95: ce["noHat"] = True
+    if a > .08: ce["tint"] = "rgba(30,23,18,.52)"
     out.append(ce)
-    if 0 <= a < 1.95:   # la gorra vuela más alto y le cae justo en la cabeza
-        u = a / 1.95; hu = 2.2 - 1.45 * ss(.2, 1.6, max(0, a - 1.25)) if a > 1.25 else 1.0
-        out.append(dict(who="ce", id="ce_gorra", hatOf="ce", foot="hatch", up=hu - (HH["ce"] * HATK + 4 * 3.2 * u * (1 - u)), off=[.35 * math.sin(math.pi * u), .2 * math.sin(math.pi * u)], rot=720 * u, noCast=True, zBias=2.0, tint="rgba(28,22,18,.45)"))
-    for k, (w, p) in enumerate((("ea", [7.6, -3.6]), ("eb", [10.2, -4.4]))):
-        c = dict(who=w, id=w, foot=p, face="k_contento" if a < 0 else "k_sorpresa", look=[12, -2], sacude=[T_BOOM, 1.2])
-        if a < 0: c.update(pose=P2([200, -470 + 60 * math.sin(T * 8 + k)], [380, -300]) if k == 0 else P2([300, -460], [300, -460]), lean=-6)
-        elif w == "ea": c.update(pose=P2([260, -400], [260, -400]), lean=-14, head=[0, -12, 6], legIK={"hip": [0, 120 * ss(0, .3, a)], "L": [-60, 0], "R": [60, 0], "kneeOut": .7})
+    tg = T_ASOMA + .95
+    if 0 <= a < tg:   # la gorra vuela aún más alto y le cae justo en la cabeza
+        u = a / tg; out.append(dict(who="ce", id="ce_gorra", hatOf="ce", foot="hatch", up=(1.0 + (2.3 - 1.20 - 1.0) * ss(.5, .9, u)) - (HH["ce"] * HATK + 4 * 9.6 * u * (1 - u)), off=[-1.2 * math.sin(math.pi * u), 1.1 * math.sin(math.pi * u)], rot=1080 * u, noCast=True, zBias=4.0, tint="rgba(30,23,18,.5)"))
+    # los dos soldados que vitoreaban al paso: a uno la onda lo lanza hacia la cámara (pasa pegado), el otro rueda por la arena
+    p = [9.3, -3.3]; w = math.sin(T * 9)
+    if a < .05: out.append(dict(who="eb", id="eb", foot=p, face="k_contento" if a < -.6 else "k_sorpresa", look=[12, 4], pose=P2([300 + 60 * w, -460], [300 - 60 * w, -460]) if a < -.6 else P2([380, -60], [380, -60]), air=.22 * abs(math.sin(T * 7)) if a < -.6 else 0))
+    elif a < 1.25:
+        u = (a - .05) / 1.2; K = [[9.3, 1.0, -3.3], [7.6, 5.6, .4], [4.4, 5.9, 5.2], [2.9, 3.0, 8.5], [1.3, .8, 12.6]]; q = u * 4; j = min(3, int(q)); P = [K[max(0, j - 1)], K[j], K[j + 1], K[min(4, j + 2)]]; f = math.sin(a * 19)
+        out.append(dict(who="eb", id="eb", foot=[round(v, 3) for v in cr(*P, q - j)], pivot=[595, 1300], rot=round(620 * u - 60, 1), face="k_sorpresa", noHat=True, noCast=True, fija=1, zBias=6, pose=P2([330 + 80 * f, -400], [330 - 80 * f, -400]), legIK={"hip": [0, 10], "L": [-150 - 50 * f, -60], "R": [150 - 50 * f, -60], "kneeOut": .5, "fijo": 1}, talk=.9))
+        u2 = a - .05; out.append(dict(who="eb", id="eb_gorra", hatOf="eb", foot=[round(9.3 - 3.2 * u2, 3), round(2.4 + 13 * u2 - 6.2 * u2 * u2, 3), round(-3.3 + 2.4 * u2, 3)], rot=700 * u2, noCast=True, zBias=6))
+    pe = [15.6, 3.7]
+    if a < .06: out.append(dict(who="ea", id="ea", foot=pe, face="k_contento" if a < -.5 else "k_sorpresa", look=[-10, 4], pose=P2([200, -470 + 60 * w], [380, -300 - 60 * w]) if a < -.5 else P2([360, -40], [360, -40]), lean=-6))
+    else:
+        u = min(1, (a - .06) / .62); q = [pe[0] + 1.5 * u, pe[1] + 1.1 * u]
+        c = dict(who="ea", id="ea", foot=q, dy=1.5 * 4 * u * (1 - u), face="k_sorpresa", noHat=True, look=[-12, -4])
+        if u < 1: c.update(rot=-330 * u, pivot=[595, 1400], pose=P2([380, -300], [380, -300]), fija=1, noCast=True, zBias=1.5)
         else:
-            c = tumbado(c, T, T_BOOM + .05, T_BOOM + 4.6, lado=1); c["noHat"] = True; c["face"] = "k_sorpresa"
-            h = gorra("eb", p, T, T_BOOM + .05, 1.1, dx=1.2, dz=.6, up=1.8, spin=600, fin="suelo")
-            if h: out.append(h)
-        out.append(c)
+            k = 1 - .55 * ss(1.9, 2.5, a); c.update(legIK={"hip": [0, 300], "L": [-230, 0], "R": [230, 0], "kneeOut": .8, "fijo": 1}, lean=-8 * math.sin(a * 2.4), head=[5 * math.sin(a * 6), -8, 9 * math.sin(a * 5)], pose=P2([260, -330], [260, -330]) if a < 2.4 else P2([200, 330], [430, -150]))   # sentado de culo, se agarra la cabeza
+        c["tint"] = "rgba(60,44,30,.30)"; out.append(c)
+        h = gorra("ea", pe, T, T_BOOM + .06, 1.3, dx=-1.6, dz=.9, up=4.5, spin=900, fin="suelo")
+        if h: out.append(h)
+    if nar > .03:
+        for c in out:
+            if a < 1.0: c["tint"] = f"rgba(255,140,60,{round(.42 * nar, 3)})"
     return out
-_CX = X_MINE + CONTACT + .52   # cúpula del tanque parado tras el BUM (tanque girado: x + .52)
-fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + 3.2, 3), 1.0, -1); fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + 3.9, 3), 1.2, -1)
+def nar_bum(T):   # cuánto baña de naranja la explosión a todo
+    a = T - T_BOOM
+    if a < 0: return 0
+    return (.9 + .1 * math.sin(T * 60)) * math.exp(-max(0, a - .25) * 1.5) * (1 - ss(1.6, 2.4, a))
+GR_BUM = EF.grietas([CM[0], 0, CM[2]], HG, n=9, L=7, sd=3, paso=(.14, .36))
+def efecto_bum(T, fr):   # todo lo del efecto que no son personajes
+    a = T - T_BOOM; X = []; nub = []; trz = []
+    y = lambda q: [q[0], HG(q[0], q[2]), q[2]]
+    if a < 0:   # aviso y carga
+        trz += EF.flotan(y(CM), a, HG); k = ss(-.55, -.02, a); fr["hunde"] = [8, round(.085 * k + .004 * k * math.sin(a * 90), 4)]
+        for q in range(6):   # la oruga escupe arena al avanzar
+            t0 = -1.7 + q * .3; nub += EF.polvo([13.0 - .3 * q * .25, HG(13, 1.2), 1.45], a - t0, .8, q + 5, 9, .6)
+        if a > -.62: X.append(dict(t="raja", L=GR_BUM, u=round(ss(-.62, .0, a), 3), w=30))
+        if a > -.40: q = .5 + .5 * math.sin(a * 46); X += [dict(t="resp", p=[CM[0], .25, CM[2]], r=round(260 + 900 * ss(-.4, 0, a)), k=round(.75 * ss(-.4, 0, a), 3)), dict(t="brillo", p=[CM[0], .16, CM[2] + .30], r=round((22 + 46 * q) * (1 + 1.6 * ss(-.4, 0, a))))]
+        fr["shake"] = round(.25 * ss(-1.2, 0, a) ** 2, 3); fr["nar"] = round(.35 * ss(-.3, 0, a), 3); fr["luz"] = round(16 * ss(-.4, 0, a), 2); fr["luzp"] = [CM[0] - .4, .45, CM[2] + .3]
+    else:
+        n = nar_bum(T); fr["nar"] = round(n, 3); fr["luz"] = round((420 + 700 * ss(.25, .6, a)) * n * math.exp(-a * .8), 1); fr["luzp"] = [round(CH_[0] - 3.5, 2), round(2.5 + 5 * min(1, a * 1.5), 2), round(CH_[2] + 4.2, 2)]
+        k = ss(0, .30, a); C = [mix(CM[0], CH_[0], k), 0, mix(CM[2], CH_[2], k)]
+        nub += EF.hongo(y(C), a, HG, 1.0, 8, 6.0)
+        for t0, p, e in ((T_AIRE, [13.2, 0, 1.4], 3.6), (T_AIRE + .02, [13.6, 0, -1.4], 3.0), (T_AIRE + .1, [10.6, 0, .6], 2.2)): nub += EF.polvo(y(p), a - t0, e, int(p[0] * 7), 26, 1.1)   # el tanque cae a plomo
+        nub += EF.polvo([17.1, HG(17.1, 4.8), 4.8], a - .68, 1.8, 4, 16, .9)
+        trz += EF.lluvia(y(CM), a, HG, 85, 3, (6, 17)) + EF.flotan(y(CM), a, HG)
+        fr["tiz"] = round(ss(.0, .25, a), 3); X.append(dict(t="raja", L=GR_BUM, u=1, w=26, osc=1)) if a > .9 else None
+        if a < .06: X += [dict(t="flash", a=round(.75 * (1 - a / .06), 3)), dict(t="estrella", p=[CM[0], .7, CM[2]], r=round(420 + 3000 * a), n=13, c1="#e8843a", c2="#fff0c8")]
+        if .05 < a < .34: X.append(dict(t="aroX", p=[CM[0], .9, CM[2]], r=round(200 + 3000 * a), w=round(34 * (1 - a / .36)) + 4, e=.8))
+        if n > .04: X.append(dict(t="resp", p=[C[0], 2 + 6 * min(1, a * 1.6), C[2]], r=1500, k=round(.52 * n, 3)))
+        fr["shake"] = round(1.9 * math.exp(-a * 3.2) + (1.1 * math.exp(-(a - T_AIRE) * 5) if a > T_AIRE else 0), 3)
+    trz = [q for q in trz if math.dist(q[1:4], fr["p"]) > (2.6 if a > 0 else 1.0)]   # nada tapa la cámara
+    fr["nub"] = nub; fr["trz"] = trz; fr["fx2"] = [x for x in X if x]; fr["mb"] = [[8, T_BOOM, 1]]
+fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + T_ASOMA + .62, 3), 1.6, -1); fx("tos", _CX - .4, 3.3, -.35, round(T_BOOM + T_ASOMA + 1.4, 3), 1.8, -1)
 
 # ===== frase 16: el sargento llega, mira a los lados, tantea la mina con el pie, se sube y baila; todos se le unen; se le vuela el quepis =====
 R15 = T0[15]
@@ -643,11 +699,13 @@ def cam_seg(i, tau):
         ks = [C(0, [-.3, 1.45, 1.44], [.08, 1.5, -.9], 72),   # v5: más abierto, el salacot ya no roza el borde
                C(1.2, [-.3, 1.25, 1.3], [.05, .95, -.65], 62), C(2.6, [-.25, .8, .42], [0, .05, -.14], 42), C(D[11] - .2, [-.25, .82, .45], [0, .05, -.12], 42), C(D[11] + .3, [-.05, 1.38, 1.42], [.32, 1.2, -.75], 74), C(D[11] + .8, [-.15, 1.0, .9], [.15, .5, -.3], 50), C(D[11] + 1.35, [-.22, .8, .42], [0, .05, -.12], 42), C(D[11] + 2.5, [-.24, .84, .46], [0, .05, -.12], 42), C(dd, [-.22, 1.28, 1.42], [.25, 1.22, -.9], 62)]
         p, l, f = path(ks, tt); return [O[0] + p[0], O[1] + p[1], O[2] + p[2]], [O[0] + l[0], O[1] + l[1], O[2] + l[2]], f
-    if i == 13: return path([C(0, [7.8, .9, 5.6], [12.8, 1.2, 1.0], 44), C(d, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46)], tau)
-    if i == 14: return path([C(0, [7.4, 1.1, 6.2], [12.6, 1.6, .6], 46), C(d, [9.0, 2.0, 6.4], [13.2, 2.6, .2], 40)], tau)
+    if i in (13, 14): return path(KBUM, (tau if i == 13 else tau + D[13]) - (T_BOOM - T0[13]))
     if i == 15: return path([F(0, [(-10.6, 4.2), (-7.4, 3.4, 2.6)], -116, ch=1.8, fov=40, k=.82), F(2.4, [(-8.2, 3.6), (-7.4, 3.4, 2.6)], -118, ch=1.5, fov=38, k=.85), F(4.4, [(-7.4, 3.4, 2.8), (-5.9, 2.7, 2.8)], -120, ch=1.6, fov=40, k=.82), F(d, [(-7.4, 3.4, 2.9), (-5.9, 2.7, 2.9), (-11.4, 1.0)], -124, ch=1.8, fov=40, k=.72)], tau)   # v6: más cerca (antes plano general de 7 s)
     if i == 16: return path([C(0, [-11.6, 4.7, .1], [14, -1.5, .1], 36), C(d * .6, [-11.2, 4.6, .1], [14, -1.4, .1], 35.5), C(d, [-10.9, 4.5, .1], [14, -1.3, .1], 35)], tau)   # v7: más alta: los sentados abajo, los tanques arriba
 BANO_Y = 23.04688
+KBUM = [C(-1.75, [8.3, .75, 4.7], [12.9, 2.15, .4], 54), C(-1.15, [8.7, .60, 4.5], [13.0, 1.95, .5], 55), C(-.62, [9.85, .34, 2.95], [11.9, .50, 1.05], 44), C(-.05, [10.15, .30, 2.55], [11.75, .30, 1.15], 40),
+        C(.12, [8.6, .75, 4.4], [12.2, 1.5, .5], 58), C(.45, [3.6, 1.5, 9.0], [12.6, 5.0, -.6], 62), C(.90, [1.2, 1.9, 11.2], [12.8, 6.6, -.9], 62), C(1.45, [1.7, 2.1, 11.0], [12.9, 5.9, -.6], 59),
+        C(2.0, [4.9, 2.6, 8.4], [13.2, 3.7, .0], 50), C(2.6, [8.3, 3.2, 5.2], [13.55, 3.75, .1], 40), C(3.4, [9.2, 3.45, 4.2], [13.65, 3.85, .1], 37), C(D[13] + D[14] - (T_BOOM - T0[13]) + .05, [9.6, 3.6, 3.6], [13.7, 3.9, .1], 36)]
 FL = .9                       # vuelo de cámara entre frases (sin corte)
 def seg_chars(i, T):
     if i <= 5: return ours(T) + fondo_v2(T)
@@ -662,7 +720,7 @@ def seg_of(T): return max(j for j in range(NL) if T0[j] <= T or j == 0)
 def raw(T):
     i = seg_of(T); tau = T - T0[i]; p, l, f = cam_seg(i, tau); chars = seg_chars(i, T)
     for j in (i + 1, i):   # vuelo entre i-1 → i (o i → i+1) salvo cortes
-        if j <= 0 or j >= NL or j in CUTS or j == 12: continue   # el baño (11→12) es un solo recorrido de cámara
+        if j <= 0 or j >= NL or j in CUTS or j in (12, 14): continue   # el baño (11→12) es un solo recorrido de cámara
         tb = T0[j]
         if abs(T - tb) >= FL / 2: continue
         ta = tb - FL / 2; a = cam_seg(j - 1, ta - T0[j - 1]); a2 = cam_seg(j - 1, ta - T0[j - 1] - .3)
@@ -772,14 +830,14 @@ def frame(T, fps):
     f1 = [a - b for a, b in zip(l, p)]; f2 = [a - b for a, b in zip(l2, p2)]
     cosang = sum(a * b for a, b in zip(f1, f2)) / (math.hypot(*f1) * math.hypot(*f2) + 1e-9)
     angv = math.degrees(math.acos(max(-1, min(1, cosang)))) * fps; mv = math.dist(p, p2) * fps
-    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) else min(.3, .3 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope .3 (antes 1: segundos de papilla de arena)
+    j = seg_of(min(TOT, T + 1 / fps)); blur = 0 if (j != i and j in CUTS) or (i in (13, 14) and T < T0[15] - FL / 2) else min(.3, .3 * (max(0, (angv - 40) / 160) + max(0, (mv - 12) / 60)))   # v6: tope .3 (antes 1: segundos de papilla de arena)
     sc = tank_anim(T, tank_sc(T)) if i not in (11, 12) else {"x0": 70, "v": 0, "dir": -1}
     fr = {"name": f"V_{round(T * fps):06d}", "t": t, "sc": sc, "sun": [.35, .45, .82], "fov": f, "p": p, "l": l, "hand": .02, "blur": round(blur, 3), "hatch": None}
-    if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM]]
-    if i in (13, 14): fr["rueda"] = [T_BOOM + .05]
+    if i not in (11, 12) and T >= T_BOOM - 2: fr["mb"] = [[8, T_BOOM, 1]]
+    if i in (13, 14): fr["rueda"] = [T_BOOM + .05]; efecto_bum(T, fr)
     fr["fx"] = [f for f in FX if f[4] - .05 <= t <= f[4] + 2.5] if i not in (11, 12) else []
-    if i in (13, 14) and T > T_BOOM + 1.95:   # la gorra humea: humo desde la cabeza del comandante (cúpula + altura)
-        fr["humo"] = [T_BOOM + 1.95, 1.95 - .25]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
+    if i in (13, 14) and T > T_BOOM + T_ASOMA + .95:   # la gorra humea: humo desde la cabeza del comandante (cúpula + altura)
+        fr["humo"] = [T_BOOM + T_ASOMA + .95, 1.95 - .55]          # [t0, altura de la gorra sobre la cúpula] (scene85 pone el humo con INFO.cupola)
     if i == 16:
         fr["xt"], fr["boom"] = xt16(T); fr["sillas"] = 1
     fr["letrero"] = round(ss(T0[3] + 1.25, T0[4] + .55, T), 3)
