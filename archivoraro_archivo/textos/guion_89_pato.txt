@@ -1,0 +1,38 @@
+89 · EL PATO (la escopeta aplastada) — guion v1 (22-12-2026) · PENDIENTE del «sí» del usuario
+Idea guardada y elegida por el usuario («Haz la 4»). Voz: ElevenLabs «Stickmans», estabilidad «Natural». 2 etiquetas.
+Base real: boca «pico de pato» (duckbill), escopeta Ithaca 37, SEAL de la marina de EE. UU., Vietnam, 1968: abría los perdigones a lo ancho (4 a 1);
+se rajaba y se dejó de usar. INVENTADO: los martillazos (la pieza iba soldada), el palo con la muesca, los cinco en fila, los diálogos y «el pato».
+
+PARA ELEVENLABS:
+Este soldado aplasta su escopeta a martillazos… con el enemigo escondido en la selva, cazándolos.
+[angry] Su sargento le quita el martillo: «¡No sabemos ni dónde están… y tú rompiendo tu arma!»
+Pero él ni se inmuta. Solo dice: «No me digas dónde están. Dime cuánto miden».
+Y se pone más raro. Con un palo, le mide el pecho al sargento… y hace una muesca.
+Clava el palo frente a la selva… y apoya encima la escopeta, plana como un pico de pato.
+«Oye, pato, ¿eso dispara… o hace cuac?»
+Mientras, tras las hojas, cinco enemigos esperan tranquilos, en fila, hombro con hombro.
+Les disparan una bala, y otra… y solo caen hojas.
+Pero esa fila es justo su error.
+Verás: es como la manguera del jardín.
+Con el chorro normal, mojas a uno. Si aplastas la punta con el dedo… los mojas a todos.
+Y una escopeta aplastada ya no dispara una bola… dispara una línea.
+Cruje una rama. Se mueven las hojas… y el pato aprieta el gatillo.
+¡BUM! La selva se corta por la mitad… y aparecen los cinco, con la boca abierta.
+[deadpan] El sargento le devuelve el martillo… le da su propia escopeta… y dice: «Cuac».
+
+RESUMEN
+1. Aplasta su escopeta a martillazos con el enemigo cazándolos; el sargento se pone furioso. 2. «Dime cuánto miden»: mide el pecho del sargento y hace una muesca.
+3. Los cinco enemigos, en fila y tranquilos tras las hojas; las balas solo tiran hojas. 4. Manguera: aplastar la punta abre el chorro a lo ancho; la escopeta dispara una línea.
+5. ¡BUM!: la selva se corta por la mitad y aparecen los cinco. El sargento le da su escopeta: «Cuac».
+
+LÓGICA: detalle sembrado = muesca a la altura del pecho → se paga cuando la línea corta la selva justo a esa altura. «No me digas dónde están» → no hace falta apuntar: la línea los pilla a todos.
+El motivo no se dice hasta el «Verás» (61 %). Remata el que se burlaba. Enemigo visto en la frase 1: ojos y cañón entre las hojas, un disparo que arranca hojas al lado del sargento.
+
+MOMENTO ESPECIAL («¡BUM! La selva se corta por la mitad…», 3-4 s)
+- aviso: silencio, una hoja cae, se oye la rama · carga: el dedo aprieta, la boca plana se ilumina
+- golpe: fogonazo ancho y plano como un abanico; los perdigones salen a cámara lenta abriéndose en una línea
+- consecuencia: la línea cruza la selva a la altura de la muesca; las hojas de arriba se deslizan y caen todas a la vez como un telón
+- remate: detrás, los cinco de pie, helados, con la boca abierta; caen los cinco cascos uno tras otro como fichas de dominó. (Sin sangre.)
+
+ENTRADAS EXTRAVAGANTES: la escopeta cae al yunque girando; el martillo rebota y deja la punta plana en tres golpes; el palo sale de la bota y se clava solo vibrando; la manguera cruza el jardín como una serpiente.
+SITIOS (2 cortes): claro de la selva (casi todo) + jardín con manguera (el «Verás») y vuelta.
