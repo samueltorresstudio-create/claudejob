@@ -18,6 +18,7 @@ WA = palabras("Este soldado le aplasta la punta a su escopeta a martillazos…",
 HIT = [.30, 1.10, 1.88, 2.62, 4.72]; MD = [0, .32, .52, .70, .80, .86]
 T_TIRO, T_DING, T_CAE, T_AG = 3.62, 5.02, 5.62, 6.42                 # le vuelan el casco al topo · bala en la maza · cae el sargento · le agarra
 T_MIRA0, T_MIRA1 = 3.0, 4.2                                         # con las balas silbando, levanta la escopeta y mira la punta tan tranquilo
+LIFT, POSA, MIRA2 = {}, set(), []                                     # vídeo entero (video89.py): golpe n → cuándo la levanta del suelo · golpes tras los que se queda apoyada · otras veces que levanta la escopeta para mirarla
 PX = -.32                                                           # el pato, un paso a la izquierda: la punta le queda al alcance de la maza
 # ---- LA MAZA (v2) ---- a dos manos, arco por encima de la cabeza. Las manos mandan y la cabeza de hierro va con retraso (pesa).
 ML = .56; IMP = [.13, .815, 1.0]; FI = .345                          # mango · centro de la cabeza en el golpe (la cara plana sobre la punta) · el mango va un poco hacia cámara
@@ -27,19 +28,21 @@ A0, A1 = -2., 138.; H0 = add(IMP, dirM(A0)[0], -ML); H1 = [PX - .06, 1.98, .74];
 def bez(k, cx): c = [cx, 1.34, .92]; return [(1 - k) ** 2 * p + 2 * k * (1 - k) * q + k * k * r for p, q, r in zip(H0, c, H1)]
 def maza(t):
     """→ manos (la de abajo), dirección, s = 0 golpe … 1 arriba, arriba-del-hierro, separación de la otra mano"""
-    nx = next((h for h in HIT if h > t), None); pv = max([h for h in HIT if h <= t], default=None); C = .15; cx = .82; k = 0; km = 0
+    nx = next((h for h in HIT if h > t), None); pv = max([h for h in HIT if h <= t], default=None); C = .15; cx = .82; k = 0; km = 0; ip = HIT.index(pv) if pv is not None else -1; tl = LIFT.get(ip)
+    if ip >= 4 and (tl is None or t < tl): nx = None                                             # sigue apoyada en el suelo hasta que la vuelve a levantar
     if nx is not None and t > nx - C: w = (t - nx + C) / C; hs = 1 - w ** 1.7; as_ = 1.06 - 1.06 * w ** 2.5; cx = .72                         # cae: tiran las manos, la cabeza sale tarde y llega a tope
     elif pv is None: hs, as_ = 1, 1.06 - .04 * math.cos(t * 9)
     else:
         x = t - pv; reb = math.sin(math.pi * cl(x / .15)) if x < .15 else 0; tar = nx - C - .07 if nx else 9
         if pv == HIT[3]: a, b = T_MIRA1 - .02, tar                                                              # mientras mira la punta está apoyada en el suelo
-        elif nx: a, b = pv + .15, tar
+        elif nx: a, b = (tl or pv + .15), tar
         else: a, b = pv + .15, pv + .70
         d_ = b - a; hs = ss(a, a + .78 * d_, t); as_ = ss(a + .10 * d_, b - .04, t) + (.06 * ss(b - .05, nx - C, t) if nx else 0)      # sube despacio: primero las manos, la cabeza cuelga
         if not nx: hs *= .22; as_ *= .24                                                                         # el quinto golpe ya no lo remata: se queda a medias
         hs += .05 * reb; as_ += .11 * reb
         if pv == HIT[3]: k = ss(pv + .22, pv + .52, t) * (1 - ss(T_MIRA1 - .10, T_MIRA1 + .14, t))
-        if not nx: k = ss(T_BAJA, T_SUELO, t) ** 1.25
+        if not nx: k = ss(T_BAJA, T_SUELO, t) ** 1.25 if ip < 5 else ss(pv + .22, pv + .58, t)
+        elif tl: k = 1 - ss(tl, tl + .34, t)
     g = bez(max(0, hs), cx); an = A0 + (A1 - A0) * as_
     if k: ar = 4 * k * (1 - k); g = add(mix(g, HS, k), [.06 * ar, .24 * ar, .10 * ar]); an = an + (AS - an) * k ** 1.5      # baja al suelo rodeando el tocón
     if t > T_DING: an += vib(t, T_DING, 9, 34, 6)
@@ -53,11 +56,11 @@ def escA(t):
         if t >= h: x = cl((t - h) / .07); m = MD[i] + (MD[i + 1] - MD[i]) * back(x, 3.2); y += bota(t, h + .02, .05); v += vib(t, h, -.035, 62, 7); p += vib(t, h + .02, .05, 26, 7)
     for z in (9.38, 9.82): y += bota(t, z, .035, .14); v += vib(t, z, -.022, 62, 7); p += vib(t, z, .04, 26, 7)
     y += bota(t, T_CAE, .07, .24); p += vib(t, T_CAE, .06, 24, 6)
-    n = sum(t >= h for h in HIT); dn = [[.4, 1], [.4, 1], [1, .75], [1, 1], [1, .9], [1, 1]][n]
+    n = sum(t >= h for h in HIT); dn = [[.4, 1], [.4, 1], [1, .75], [1, 1], [1, .9], [1, 1], [1, 1], [1, 1]][n]
     P, D, U = [G0[0], G0[1] + y + .015, G0[2]], [1, p, 0], [0, .86, .50]       # un poco girada hacia la cámara: se ve cómo se ensancha
-    k = back(cl((t - T_MIRA0) / .38), 1.3) * (1 - ss(T_MIRA1 - .3, T_MIRA1, t)) if t > T_MIRA0 else 0
+    m0, m1 = next(((a, b) for a, b in MIRA2 if a < t < b + .1), (T_MIRA0, T_MIRA1)); k = back(cl((t - m0) / .38), 1.3) * (1 - ss(m1 - .3, m1, t)) if t > m0 else 0
     if k:                                                                                                      # la gira para verla por los dos lados
-        gi_ = .35 * math.sin((t - T_MIRA0 - .4) * 5.2) * ss(T_MIRA0 + .4, T_MIRA0 + .6, t); P = mix(P, [PX - .45, .84, 1.12], k); D = mix(D, [.80, .40, .30], k); U = mix(U, [-.15 + gi_, .42, .9], k)
+        gi_ = .35 * math.sin((t - m0 - .4) * 5.2) * ss(m0 + .4, m0 + .6, t); P = mix(P, [PX - .45, .84, 1.12], k); D = mix(D, [.80, .40, .30], k); U = mix(U, [-.15 + gi_, .42, .9], k)
     return dict(k="escopeta3", p=[round(q, 4) for q in P], d=[round(q, 4) for q in D], m=round(m, 4), vib=round(v, 4), dent=dn, up=U)
 def chispas(t, h, n, c=(.12, .70, 1.1), v=2.2, s=.07, sd=0):
     x = t - h; o = []
@@ -85,7 +88,7 @@ def gait(dist, Ls, st, lift):
     return out, q
 def pato_A(t):
     g, d, s, U, sep, sue = maza(t); e = escA(t); b = sum(math.exp(-(t - h) * 7) for h in HIT if t >= h); S_ = lambda dt: maza(max(0, t + dt))[2]
-    agarrado = ss(T_AG, T_AG + .15, t); ocu = 1 - sue                                                # ocu: 1 = las dos manos en la maza
+    lv = min(LIFT.values(), default=99); agarrado = ss(T_AG, T_AG + .15, t) * (1 - ss(lv - .1, lv + .2, t)); ocu = 1 - sue                                                # ocu: 1 = las dos manos en la maza
     cad, tor, cab = S_(.06), S_(.03), S_(-.03)                                                       # el cuerpo tira en orden: cadera, torso, (maza), cabeza
     lean = (-11 * tor + 15 * (1 - tor)) * ocu + 3 * b * ocu + (1 - ocu) * 3; lean = lean * (1 - agarrado) + (-1 * agarrado + vib(t, T_AG, 7, 18, 4))
     for z in ZR: lean += vib(t, z, 12, 21, 5)
@@ -97,7 +100,7 @@ def pato_A(t):
     if s > .45: c['pose']['L']['front'] = c['pose']['R']['front'] = 0            # con la maza arriba los brazos suben por detrás de la cara, no la cruzan
     if T_MIRA0 < t < T_MIRA1: q = ss(T_MIRA0, T_MIRA0 + .3, t) * (1 - ss(T_MIRA1 - .25, T_MIRA1, t)); c['head'] = mix(c['head'], [6, 10, 9], q); c['look'] = mix(c['look'], [14, 12], q); c['lean'] = mix(lean, 3, q)
     c.update(cara([(0, "k_esfuerzo"), (.62, "k_chulo"), (.95, "k_esfuerzo"), (2.9, "k_chulo"), (3.75, "k_contento"), (4.4, "k_esfuerzo"), (4.95, "k_chulo"), (T_AG, "k_sorpresa"), (T_AG + .5, "k_chulo")], t))
-    if t > T_AG: c['look'] = kf([(0, [6, 18]), (T_AG, [14, -4], .1), (T_AG + .7, [6, 20], .2), (8.5, [-10, 4], .15), (9.1, [6, 20], .15)], t); c['head'] = [0, 8, kf([(0, 0), (T_AG, 8, .2, 'b'), (T_AG + .7, 4, .25), (8.5, -5, .25, 'b'), (9.1, 5, .25, 'b')], t) + sum(vib(t - .05, z, -13, 20, 4.5) for z in ZR)]
+    if T_AG < t < lv: c['look'] = kf([(0, [6, 18]), (T_AG, [14, -4], .1), (T_AG + .7, [6, 20], .2), (8.5, [-10, 4], .15), (9.1, [6, 20], .15)], t); c['head'] = [0, 8, kf([(0, 0), (T_AG, 8, .2, 'b'), (T_AG + .7, 4, .25), (8.5, -5, .25, 'b'), (9.1, 5, .25, 'b')], t) + sum(vib(t - .05, z, -13, 20, 4.5) for z in ZR)]
     if any(a < t < a + .12 for a in (3.2, 5.3, 7.3, 9.0, 10.2)): c['blink'] = 1
     return c
 def topo_A(t):
@@ -135,7 +138,7 @@ def stateA(t):
     p, l, f = camara(KA, t); a = sum(k * math.exp(-(t - h) * 9) for h, k in [(h, .022) for h in HIT] + [(T_CAE, .04), (T_TIRO, .02), (T_DING, .015)] if t >= h)
     p = [p[0] + .014 * N(t * .6) + a * math.sin(t * 71), p[1] + .012 * N(t * .5, 1) + a * math.cos(t * 63), p[2]]; l = [l[0] + a * .5 * math.sin(t * 71), l[1] + a * .5 * math.cos(t * 63), l[2]]
     g, d, s, U, _, _ = maza(t); o = [escA(t), dict(k="maza3", p=[round(q, 4) for q in g], d=[round(q, 4) for q in d], up=[round(q, 4) for q in U], L=ML)]; fx = []; S = dict(name="A", p=p, l=l, fov=f, t=t, mood="selva")
-    for i, h in enumerate(HIT):
+    for i, h in enumerate(HIT[:6]):
         x = t - h; o += chispas(t, h, 16, sd=i * 5)
         if 0 <= x < .10: fx.append(dict(t="chispa", p=[.12, .67, 1.16], r=[34, 62, 44, 24][min(3, int(x * 30 + .01))]))
         if 0 <= x < .16: S['flash'], S['flashP'] = round(1.3 * (1 - x / .16), 3), [.15, 1.0, 1.7]
