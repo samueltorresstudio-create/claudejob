@@ -41,3 +41,4 @@
 - Al parar un render hay que parar también a sus hijos (siguen vivos y escriben fotogramas viejos en la misma carpeta).
 - FALTA LA VOZ: `audio/voz87.mp3` (Stickmans). Los tiempos son provisionales; al llegar, crear `audio/words87.json` ([t0,t1,palabra,línea]) y volver a renderizar: la línea de tiempo se recalcula sola.
 - No usar `sed -i` sobre los enlaces de la carpeta de trabajo: los convierte en copias sueltas. Editar siempre en `v3/`. Antes de entregar: `python3 pistas87.py pistas.json full.json` y pasarlo al comprobador con --pistas.
+- 22-12-2026: primera versión completa SIN VOZ montada (65,3 s) y enviada al usuario (_VER y clip del hongo). Comprobador con --pistas: 0 errores salvo la revisión a mano, que no se cierra hasta tener la voz y el visto bueno del clip. Siguiente: `audio/voz87.mp3` → alinear → `audio/words87.json` → render → montar87.sh → comprobador → tres archivos.

@@ -132,7 +132,7 @@ def copiloto(t, P, R):
     ks = [(0, "k_sorpresa"), (tw(0, "enemigo"), "k_rabia"), (tw(0, "hélices") - .1, "k_sorpresa"), (gr0 + .25, "k_rabia"), (gr1 + .1, "k_sorpresa"), (tw(2, "agua") + .4, "k_rabia"), (t0(3), "k_sorpresa"),
           (tw(3, "Vas") - .1, "k_rabia"), (t1(3) + .15, "k_esfuerzo"), (t1(4), "k_sorpresa"), (T_SUE + .2, "k_rabia"), (T_TOC - .1, "k_sorpresa")]
     c.update(cara(t, ks)); c.update(habla(t, 1, "Sube")); c.update(habla(t, 3, "Vas"))
-    B = F1(150, -60); CB = F1(120, -480); AR = H(250, -470); AB = H(330, 60)
+    B = F1(150, -60); CB = F1(35, -650); AR = H(250, -470); AB = H(330, 60)
     k = [(0, F1(190, -180), F1(190, -180)), (tw(0, "enemigo"), AR, AB), (tw(0, "hélices") - .1, F1(120, -300), F1(120, -300)), (gr0 + .15, AR, AR)]
     w = gr0 + .5
     while w < gr1 + .2: k += [(w, H(330, -200), AR), (w + .3, AR, H(330, -200))]; w += .6
@@ -276,6 +276,10 @@ def capitan(t):
     c['foot'][1] = round(c['foot'][1], 3); c['air'] = round(c['foot'][1] - 6, 3)
     return vida(c, t)
 MANO = [-7.6, 7.05, 11.85]
+def _bxz(k):   # dónde cae cada bomba: cruza el plano a un lado del capitán, entre la cámara y el costado del barco
+    p, l, f = catmull(KC, T_BMB[k] + .22); d = [l[0] - p[0], l[2] - p[2]]; n = math.hypot(*d); d = [d[0] / n, d[1] / n]; r = [-d[1], d[0]]
+    a = [-.62, .66, -.66, .70, -.70][k] * math.tan(math.radians(f / 2)) * 1080 / 1920; X = [-12.2, -11.6, -11.3, -10.9, -10.7][k]; D = (X - p[0]) / (d[0] + r[0] * a); return round(X, 2), round(p[2] + D * (d[1] + r[1] * a), 2)
+BXZ = [_bxz(k) for k in range(5)]
 def camarero(t):
     if t > T_BOOM: return None
     c = dict(who="cw", id="cw", look=[-8, 6], shOp=.4)
@@ -296,7 +300,7 @@ def capi_vuela(t):   # sale despedido y cae al agua; luego busca la taza
     a, b = T_BOOM + .55, T_CAI; c = dict(who="ca7", id="ca7", noCast=True)
     if t < a: return None
     if t < b:
-        u = lin(a, b, t); p = mix([-14, -15, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 11 * (1 - u) ** .8, 3))
+        u = lin(a, b, t); p = mix([-14, -20, 14], CAG, u); p[1] += 4 * 30 * u * (1 - u) + 1.2 * (1 - u); c.update(face="k_sorpresa", foot=[round(x, 3) for x in p], rot=round(-760 * (1 - u) ** 1.2 + 20 * 0, 1), look=[0, 0], talk=round(.6 + .4 * abs(math.sin(t * 16)), 2), H=round(1.88 + 11 * (1 - u) ** .8, 3))
         w = 60 * math.sin(t * 22); c['pose'] = {"L": H(330, -200 + w), "R": H(330, -200 - w)}; c['legIK'] = {"L": [-120, -60 + w * .6], "R": [120, -60 - w * .6], "hip": [0, 0], "kneeOut": .5}; return c
     k = t - b; y = -1.12 - 1.1 * math.exp(-k * 4.5) * math.cos(k * 7) * (1 if k > .05 else 1) + .07 * math.sin(t * 2.1)
     c['foot'] = [CAG[0], round(y, 3), CAG[2]]; c['rot'] = round(4 * math.sin(t * 1.9), 2); d = tw(14, "buscando"); c.update(cara(t, [(0, "k_sorpresa"), (d - .3, "k_esfuerzo"), (T_TAZ2 + .1, "k_sorpresa"), (T_TAZ2 + .55, "k_rabia")]))
@@ -338,8 +342,8 @@ def state(t):
         for k in range(9): a = t * 1.1 + k * .7; o3.append(dict(k="sardina", p=[-25.2 + .9 * math.sin(a * .7 + k), -1.6 - .32 * (k % 5) + .15 * math.sin(a * 2), 6.0 + (a * 1.6) % 9], r=[0, -math.pi / 2 + .3 * math.sin(a * 3), 0], s=1.15)) if T_DUP < t < T_BMB[2] else None
         # bombas desde arriba
         for k, q in enumerate(T_BMB):
-            X, Z = [(-13.6, 10.0), (-12.4, 14.6), (-14.4, 12.6), (-11.8, 10.4), (-12.6, 15.6)][k]; u = t - q
-            if -.35 < u < .5: o3.append(dict(k="bombita", p=[X, .3 + 46 * (.5 - u), Z], r=[0, 0, .06 * math.sin(t * 20 + k)], s=1.5))
+            X, Z = BXZ[k]; u = t - q
+            if -.45 < u < .5: o3.append(dict(k="bombita", p=[X, .3 + 22 * (.5 - u), Z], r=[0, 0, .06 * math.sin(t * 20 + k)], s=1.5))
             spl.append(dict(p=[X, 0, Z], u=u - .5, s=1.05, T=1.1, col=.95))
         if T_BMB[0] - .5 < t < t0(11) + .15: v = ss(t0(11) - .15, t0(11) + .15, t); o3.append(dict(k="paraguas", p=[-8.0 - 5 * v, 8.35 + 2.5 * v, 12.15 + 2 * v], r=[.08 * math.sin(t * 5), t * 1.2, .06 + v], s=1.05))
         # la bomba viene botando
