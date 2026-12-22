@@ -1092,3 +1092,4 @@ Datos de esta versión:
 - 22-12 (87): GUARDÓ la escopeta aplastada («la única normal»). Pidió 3 muy rebuscadas y visuales → `textos/ideas_2026-12-22_guerras_tanda33_rebuscadas.txt` (recomendada: el arco de pies). Esperando elección.
 - 22-12 (87): tanda 33 rechazada («no es lo que busco»). Preguntado qué tipo quiere antes de pensar más.
 - 22-12 (87): respondió: quiere historias como el TITIRITERO o el DORMILÓN, con intriga por saber qué pasa después → `textos/ideas_2026-12-22_guerras_tanda34_historias.txt` (3: el payaso, el descalzo, el de los cascos; recomendada: el payaso). Esperando elección.
+- 22-12 (87): tanda 34 «eso no son inventos» → `textos/ideas_2026-12-22_guerras_tanda35_inventos_con_historia.txt` (3 inventos contados como historia; recomendada: la araña). Esperando elección.
