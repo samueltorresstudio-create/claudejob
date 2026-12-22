@@ -84,3 +84,4 @@ El usuario, de la prueba de cabina: «Esto me gusta más. Pero se tendría que h
 - `v4/clip87r.py` (sustituye a `clip87l.py`, que se queda por sus funciones): lanza la piedra al aire y la recoge, coge impulso, la tira de lado paralela a la orilla (TIR), tres botes con ondas (B1, B2, B3), él corre detrás; cámara lenta rasante y girando; toca (TOC) y se levanta. La cámara va pegada a la piedra a ras de agua.
 - Nuevo en `mundo87.js`: `W.LAGOFX` (estado `ani` = ondas [x,z,radio,opacidad], `spi` = sombra de la piedra). La piedra queda por debajo de los subtítulos.
 - Render: `python3 clip87r.py t3.json; VER=3 node render87c.js t3.json p3b 4`; sonido en `audio87o.py`; `montar87o.sh` usa `p3b`.
+- APROBADOS la piedra v2 y el final («está bien»). Solo falta la voz (`audio/voz87.mp3`).
