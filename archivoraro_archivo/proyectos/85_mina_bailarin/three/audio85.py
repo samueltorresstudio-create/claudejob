@@ -106,7 +106,7 @@ m.sting(T0[10] + .05, .05)
 m.whoosh(B0 + .02, .05, .5); m.add(m.noise(1.2, 2000, 7000, .3, .8), B0 + .5, .012)
 ratchet(T0[12] + V.BT - .3, 10, .035)
 TQ = T0[12] + 1.2 + V.BT;   # v17: pegado al golpe que se ve
- thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
+thud(TQ + .1, .2); clank(TQ + .12, .1); boing(TQ + .18, .07); glass(TQ + .3, .06)
 # frases 14–15 · v16: EFECTO ESPECIAL por capas (todo pegado a los instantes de video85.py)
 B_ = V.T_BOOM
 def crece(a, b, lo, hi, g, k=2.2): n = int((b - a) * SR); x = np.arange(n) / n; m.add(m.band(rng.standard_normal(n), lo, hi) * x ** k * np.clip((1 - x) * 60, 0, 1), a, g)
