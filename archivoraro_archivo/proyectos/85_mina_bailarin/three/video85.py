@@ -568,6 +568,7 @@ def efecto_bum(T, fr):   # todo lo del efecto que no son personajes
         for t0, p, e in ((T_AIRE, [13.2, 0, 1.4], 3.6), (T_AIRE + .02, [13.6, 0, -1.4], 3.0), (T_AIRE + .1, [10.6, 0, .6], 2.2)): nub += EF.polvo(y(p), a - t0, e, int(p[0] * 7), 26, 1.1)   # el tanque cae a plomo
         nub += EF.polvo([17.1, HG(17.1, 4.8), 4.8], a - .68, 1.8, 4, 16, .9)
         trz += EF.lluvia(y(CM), a, HG, 85, 3, (6, 17)) + EF.flotan(y(CM), a, HG)
+        if a > 3.3: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, esc=round(max(.02, ss(3.3, 6.2, a)), 3))
         fr["tiz"] = round(ss(.0, .25, a), 3); X.append(dict(t="raja", L=GR_BUM, u=1, w=26, osc=1)) if a > .9 else None
         if a < .06: X += [dict(t="flash", a=round(.75 * (1 - a / .06), 3)), dict(t="estrella", p=[CM[0], .7, CM[2]], r=round(420 + 3000 * a), n=13, c1="#e8843a", c2="#fff0c8")]
         if .05 < a < .34: X.append(dict(t="aroX", p=[CM[0], .9, CM[2]], r=round(200 + 3000 * a), w=round(34 * (1 - a / .36)) + 4, e=.8))
@@ -731,8 +732,8 @@ def seg_chars0(i, T):
     if i <= 10: return avance(T)
     if i <= 12: return bano(T)
     if i <= 14: return bum(T)
-    if i == 15: return final(T)
-    return sentados(T)
+    if i == 15: return final(T) + [c for c in bum(T) if c['id'] == 'ce']   # el comandante sigue al fondo, asomado y furioso
+    return sentados(T) + [c for c in bum(T) if c['id'] == 'ce']
 def seg_of(T): return max(j for j in range(NL) if T0[j] <= T or j == 0)
 def raw(T):
     i = seg_of(T); tau = T - T0[i]; p, l, f = cam_seg(i, tau); chars = seg_chars(i, T)
@@ -872,7 +873,9 @@ def extra16(T, i, fr):
         x = T - T0[9] - T_SUBE; xt = tank_x(T); nub += EF.polvo([xt - .2, HG(xt, 0) + 2.55, .1], x, 1.5, 3, 18, .7); sh += .5 * math.exp(-x * 7) if x > 0 else 0
     if i in (15, 16):
         fr["tiz"] = 1
-        if i == 15 or T - T0[16] < 6.4: nub += columna([X_MINE + CONTACT + .3, HG(13.5, 0) + 2.1, -.2], T, **({} if i == 15 else dict(n=40, h=9, esc=.62)))
+        a = T - T_BOOM; C15 = [CH_[0], HG(CH_[0], CH_[2]), CH_[2]]
+        nub += EF.hongo(C15, a, HG, 1.0, 8, 6.0); trz += EF.lluvia(y(CM[0], CM[2]), a, HG, 85, 3, (6, 17))   # el hongo se deshace y los trozos se quedan en el suelo (sin cambio brusco entre frases)
+        if i == 15 or T - T0[16] < 6.4: nub += columna([X_MINE + CONTACT + 1.7, HG(13.5, 0) + 1.6, -.5], T, **({'esc': round(max(.02, ss(3.3, 6.2, a)), 3)} if i == 15 else dict(n=40, h=9, esc=.62)))
     if i == 16:
         tau = T - R16
         for z, x0, tb, vv in XT:
@@ -921,6 +924,7 @@ def frame(T, fps):
         a = abs(ff); sg_ = 1 if ff >= 0 else -1
         lg = dict(lg); lg["L"] = [lg["L"][0] * ff, lg["L"][1] * (1 + .35 * (1 - a))]; lg["R"] = [lg["R"][0] * ff, lg["R"][1] * (1 + .35 * (1 - a))]
         lg["rotL"] = lg.get("rotL", 0) * sg_ * a; lg["rotR"] = lg.get("rotR", 0) * sg_ * a; lg["kneeOut"] = max(lg.get("kneeOut", .35), .35 + .45 * (1 - a)); c["legIK"] = lg
+    fd = math.hypot(*f1); cs = [c for c in cs if not (c.get("hatOf") and isinstance(c.get("foot"), list) and len(c["foot"]) == 3 and sum((a - b) * q for a, b, q in zip(c["foot"], p, f1)) / fd < .75)]   # una gorra a la altura de la cámara se dibujaba gigante (fotogramas en blanco del baño)
     fr["chars"] = cs
     return fr
 
