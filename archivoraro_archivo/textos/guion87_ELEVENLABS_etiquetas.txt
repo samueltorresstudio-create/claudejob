@@ -1,16 +1,16 @@
-[excited] Este piloto vuela hacia el barco más grande del enemigo tan bajo que las hélices levantan espuma.
-El copiloto grita: [shouting] «¡Sube, que nos matamos!»
-[mischievously] Pero él apunta al agua. Y la bomba de debajo empieza a girar hacia atrás.
-El copiloto se lleva las manos a la cabeza: [shouting] «¿Vas a bombardear a los peces?»
-Él solo contesta: [calm] «Una piedra plana no se hunde.»
-[excited] Y suelta la bomba a cien metros.
+Este piloto vuela hacia el barco más grande del enemigo tan bajo que las hélices levantan espuma.
+[angry] El copiloto grita: «¡Sube, que nos matamos!»
+Pero él apunta al agua. Y la bomba de debajo empieza a girar hacia atrás.
+El copiloto se lleva las manos a la cabeza: «¿Vas a bombardear a los peces?»
+Él solo contesta: «Una piedra plana no se hunde.»
+Y suelta la bomba a cien metros.
 Toca el agua… y en vez de hundirse, sale disparada.
-[curious] Verás: es como tirar una piedra plana al río. Rasante y girando hacia atrás, al tocar el agua se levanta.
-[calm] Mientras, el capitán enemigo desayuna tranquilo.
+Verás: es como tirar una piedra plana al río. Rasante y girando hacia atrás, al tocar el agua se levanta.
+Mientras, el capitán enemigo desayuna tranquilo.
 Tiene redes de acero bajo el agua: los torpedos se quedan enredados como sardinas.
 Y las bombas desde arriba caen al mar.
-Ve la bomba saltando y se ríe: [laughs] «Se hundirá antes de llegar.»
-[excited] Pero rebota una, dos, tres veces… por encima de las redes. [nervous] El capitán se pone tan nervioso que hasta se le cae la taza.
-[excited] Choca contra el costado, el giro la pega al casco… y explota bajo el agua, donde no hay blindaje.
-[mischievously] El capitán acaba en el agua, buscando su taza.
-Y el copiloto, muy serio: [deadpan] «Bueno… los peces están a salvo.»
+Ve la bomba saltando y se ríe: «Se hundirá antes de llegar.»
+Pero rebota una, dos, tres veces… por encima de las redes. El capitán se pone tan nervioso que hasta se le cae la taza.
+Choca contra el costado, el giro la pega al casco… y explota bajo el agua, donde no hay blindaje.
+El capitán acaba en el agua, buscando su taza.
+[deadpan] Y el copiloto, muy serio: «Bueno… los peces están a salvo.»
