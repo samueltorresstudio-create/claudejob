@@ -1091,3 +1091,4 @@ Datos de esta versión:
 - 22-12 (87): tanda 31 «No me gustan nada». Analizadas las 12 guardadas: patrón = UN soldado + SU arma + UNA cosa rara que le hace al arma → `textos/ideas_2026-12-22_guerras_tanda32_un_arma.txt` (3; recomendada: la escopeta aplastada). Esperando respuesta.
 - 22-12 (87): GUARDÓ la escopeta aplastada («la única normal»). Pidió 3 muy rebuscadas y visuales → `textos/ideas_2026-12-22_guerras_tanda33_rebuscadas.txt` (recomendada: el arco de pies). Esperando elección.
 - 22-12 (87): tanda 33 rechazada («no es lo que busco»). Preguntado qué tipo quiere antes de pensar más.
+- 22-12 (87): respondió: quiere historias como el TITIRITERO o el DORMILÓN, con intriga por saber qué pasa después → `textos/ideas_2026-12-22_guerras_tanda34_historias.txt` (3: el payaso, el descalzo, el de los cascos; recomendada: el payaso). Esperando elección.
