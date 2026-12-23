@@ -249,9 +249,9 @@ def esc3(b):
     if b > -.2: 
         e = B_esc(b)
         if b < 11.5: return e
-        x = b - 12.02; k = ss(11.5, 11.95, b); F = pie3(b); e['p'] = mix(e['p'], [F[0] + .10, .86, F[1] + .42], k); e['d'] = mix(e['d'], [.70, .45, .2], k)
+        x = b - 12.02; k = ss(11.5, 11.95, b); F = pie3(b); e['p'] = mix(e['p'], [F[0] + .10, .86, F[1] + .42], k); e['d'] = add(mix(e['d'], [.70, .45, .2], k), [0, -1.15 * math.sin(math.pi * k), 0])      # la punta pasa por abajo, no por la cara
         if x > 0:                                                                                 # se la lanza al topo: vuelta en el aire
-            u = cl(x / .42); T_ = tpG(b); P = [.10, .86, -1.18]; e['p'] = add(mix(P, T_[0], u), [0, 4 * .75 * u * (1 - u), 0]); an = math.atan2(.45, .70) + 2 * math.pi * u; e['d'] = mix([.73 * math.cos(an), .84 * math.sin(an), .2], T_[1], ss(.7, 1, u)); e['up'] = [.1, .74, .67]
+            u = cl(x / .42); T_ = tpG(b); P = [.10, .86, -1.18]; e['p'] = add(mix(P, T_[0], u), [0, 4 * .75 * u * (1 - u), 0]); an = math.atan2(.45, .70) - 2 * math.pi * u; e['d'] = mix([.73 * math.cos(an), .84 * math.sin(an), .2], T_[1], ss(.7, 1, u)); e['up'] = [.1, .74, .67]
         e['p'] = [round(v, 4) for v in e['p']]; e['d'] = [round(v, 4) for v in e['d']]; e['vib'] = round(vib(b, 12.44, .02, 40, 6), 4); return e
     e = B_esc(0); k = back(cl((b + 2.33) / .42), 1.4); r = math.exp(-(b - bS) * 6) * ss(bS, bS + .04, b); q = math.exp(-(b - bR - .36) * 10) if b > bR + .36 else 0
     p = add(mix(g12, V.gR, k), [0, .02 * r - .02 * q, .10 * r - .05 * q]); d = add(mix(d12, V.dR, k), [0, .12 * r, 0]); e.update(p=[round(v, 4) for v in p], d=[round(v, 4) for v in d], up=mix([0, 1, 0], [0, .1, -1], cl(k)), boca=round(r, 3)); return e
@@ -281,7 +281,7 @@ def pato3(b):
 SG0, SG1 = (-.86, -2.15), (-1.30, .30); S0, S1, T_PON = 11.05, 12.12, 12.38
 def esc_sg(t):
     b = t - B0; c = anda(dict(foot=[0, 0], head=[0, 0, 0]), b, [(S0, S1, SG0, SG1)])['foot']; bk = dict(k="escopeta3", up=[0, .86, .50], m=0, vib=0, dent=[.6, 1], boca=0, bomba=0)
-    r = [c[0] + .02, .55, c[1] - .16]; hld = [c[0] - .10, .80, c[1] + .42]; u = cl((b - 10.55) / .46); P = add(mix(r, hld, u), [.25 * math.sin(math.pi * u), 4 * .95 * u * (1 - u), 0]); an = math.pi / 2 - (2 * math.pi + math.pi / 2 - .45) * u; D = [math.cos(an), math.sin(an), .15]
+    r = [c[0] + .02, .55, c[1] - .16]; hld = [c[0] - .10, .80, c[1] + .42]; u = cl((b - 10.55) / .46); P = add(mix(r, hld, u), [.25 * math.sin(math.pi * u), 4 * .30 * u * (1 - u), 0]); an = math.pi / 2 - (2 * math.pi + math.pi / 2 - .45) * u; D = [math.cos(an), math.sin(an), .15]
     if b < 10.55: return None
     k = cl((b - 12.14) / (T_PON - 12.14)); G = list(V.G0); G[1] += .015
     if k: P = add(mix(hld, G, k * k), [0, .55 * math.sin(math.pi * k) * (1 - k * .5), 0]); D = mix([math.cos(.45), math.sin(.45), .15], [1, 0, 0], k)
@@ -315,7 +315,7 @@ def lg3(b):
 V.escB, V.pato_B = esc3, pato3; V.otros_B = lambda b: sg3(b) + tp3(b) + lg3(b)[0]
 KB = V.KB
 V.KB = [(CUT2 - B0 - .05, (.35, 3.15, -7.7), (.0, .82, -2.6), 47), (-4.8, (-.05, 3.35, -8.0), (.0, .70, -3.0), 47), (-2.75, (-.35, 2.85, -7.5), (-.02, .88, -2.6), 46), (-1.75, (-1.15, 1.8, -4.9), (-.98, 1.18, -.9), 44), (-.75, (-1.22, 1.62, -4.35), (-1.05, 1.22, -.8), 42), (.22, KB[0][1], KB[0][2], KB[0][3])] + KB[1:-1] \
-     + [(11.25, (.24, 1.80, 2.65), (-.05, .86, -1.35), 47), (11.9, (-.12, 2.05, 5.0), (-.46, 1.0, -.5), 49), (12.6, (-.36, 2.0, 6.2), (-.42, 1.10, .2), 48), (14.2, (-.30, 1.95, 6.4), (-.28, 1.14, .25), 48), (15.3, (-.24, 1.92, 6.1), (-.27, 1.16, .3), 48), (17.2, (-.22, 1.98, 5.8), (-.26, 1.17, .35), 50)]
+     + [(11.25, (.14, 1.84, 3.15), (-.12, .86, -1.35), 47), (11.9, (-.12, 2.05, 5.0), (-.46, 1.0, -.5), 49), (12.6, (-.36, 2.0, 6.2), (-.42, 1.10, .2), 48), (14.2, (-.30, 1.95, 6.4), (-.28, 1.14, .25), 48), (15.3, (-.24, 1.92, 6.1), (-.27, 1.16, .3), 48), (17.2, (-.22, 1.98, 6.15), (-.24, 1.17, .35), 50)]
 def st3(t):
     b = t - B0; S = V.stateB(b); o, fx = S['obj3'], S['fx']
     if b < 3.6 or b > 8.6: g, d, s, U, _, _ = V.maza(t); o.append(dict(k="maza3", p=[round(q, 4) for q in g], d=[round(q, 4) for q in d], up=[round(q, 4) for q in U], L=V.ML))
