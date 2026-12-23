@@ -42,7 +42,7 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
    ox.lineCap='round';for(let i=0;i<13;i++){const y=G.f[1]-G.pxw*(.35+i*.135),u=((ch.gph*.42+i*.37)%1),x=cx-w*.62+u*w*1.24;ox.globalAlpha=ch.giro*(.75-Math.abs(u-.5));ox.strokeStyle=i%3==0?'rgba(70,35,15,.7)':'rgba(255,250,235,.9)';ox.lineWidth=G.pxw*(.012+.014*(i%3));ox.beginPath();ox.moveTo(x-w*.24,y-w*.03);ox.quadraticCurveTo(x,y+w*.07,x+w*.24,y-w*.03);ox.stroke();}
    ox.globalAlpha=1;
    // contorno de tinta limpio alrededor de la silueta que gira
-   const K=new OffscreenCanvas(1080,1920),kx=K.getContext('2d'),e=G.S*15;kx.drawImage(S0,0,0);kx.globalCompositeOperation='source-in';kx.fillStyle='#0e0c10';kx.fillRect(0,0,1080,1920);const K2=new OffscreenCanvas(1080,1920),k2=K2.getContext('2d');for(let i=0;i<16;i++)k2.drawImage(K,Math.cos(i*.3927)*e,Math.sin(i*.3927)*e);
+   const K=new OffscreenCanvas(1080,1920),kx=K.getContext('2d'),e=G.S*15;kx.drawImage(S0,0,0);kx.globalCompositeOperation='source-in';kx.fillStyle='#0e0c10';kx.fillRect(0,0,1080,1920);const K2=new OffscreenCanvas(1080,1920),k2=K2.getContext('2d');k2.beginPath();k2.rect(0,0,1080,G.f[1]-G.pxw*.33);k2.clip();for(let i=0;i<16;i++)k2.drawImage(K,Math.cos(i*.3927)*e,Math.sin(i*.3927)*e);
    ox.globalCompositeOperation='destination-over';ox.globalAlpha=Math.min(1,ch.giro*1.5);ox.drawImage(K2,0,0);ox.globalAlpha=1;ox.globalCompositeOperation='source-over';}
   if(ch.corte!=null){const yc=proj(cam,[ch.foot[0],ch.corte,ch.foot[2]])[1];ox.clearRect(0,yc,1080,Math.max(0,1920-yc)+5);}
   const air=ch.air||0,fA=G.f,gF=[ch.foot[0],ch.foot[1]-air,ch.foot[2]],f=air?proj(cam,gF):G.f,P=v=>proj(cam,[gF[0]+v[0],gF[1]+v[1],gF[2]+v[2]]);

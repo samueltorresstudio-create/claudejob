@@ -1147,6 +1147,7 @@ Datos de esta versión:
 ## Vídeo 91 (guerras): «EL BARBERO» — GUION v1 y CLIP ANIME HECHOS (23-12-2026)
 
 **Estado 91 (23-12, tarde): CLIP DEL MOMENTO ANIME HECHO** → `proyectos/91_barbero/clip/91_clip_anime.mp4` (14,4 s, con sonido y subtítulos, sin voz). Falta la opinión del usuario; después, el vídeo entero sin voz con el mismo decorado.
+- **Clip anime v2 (23-12):** el v1 NO gustó («cuando mueve la cabeza está muy bug»). Rehecho: cabeza siempre entera (frente o espaldas), la bala llega de frente desde el molino, cuello que se dobla con el cuerpo, giro de peonza (`ch.giro`), poste centrado. Enviado; falta su opinión antes de hacer el vídeo entero sin voz.
 - Todo en `proyectos/91_barbero/three/`: `escenario91.js` (barbería, campo y molino, sin Blender) · `scene91.js` · `chars91_2d.js` (barbero, sargento de patillas, francotirador; espuma en 3 estados; `nu` = giro de cabeza continuo cara↔nuca) · `fx91.js` (alas de fuego, onda, masa/espuma, líneas manga, destello, espejo con reflejo real, fotograma de impacto) · `anim91.py` (tiempos, cámara y estados del clip) · `audio_clip91.py`.
 - Cómo: `bash sync.sh TALLER`; fotos sueltas `bash ver.sh TALLER "1.2,3.4" hoja.jpg`; render `python3 anim91.py frames > fc.json; WS=$PWD FR=fc.json OUTD=fC node render91.js full 4`; montar `bash montar_clip91.sh TALLER`.
 - OJO: `render91.js` ya no usa capturas de pantalla (se colgaban y dejaban el render parado); lee el lienzo directamente y corta si un fotograma tarda más de 90 s.

@@ -75,7 +75,7 @@ def camara(T):
         return p, l, f
     if T < T_POLE - .16: return camL(T)
     if T < T_BACK + .18:   # latigazos: de su cara al poste y vuelta
-        p, l, f = camL(T_POLE - .16); yaw = math.pi * (ss(T_POLE - .16, T_POLE - .02, T) - ss(T_BACK, T_BACK + .18, T)); d = sub(l, p); r = math.hypot(d[0], d[2]); a = math.atan2(d[0], d[2]) + yaw
+        p, l, f = camL(T_POLE - .16); d = sub(l, p); r = math.hypot(d[0], d[2]); a = math.atan2(d[0], d[2]); at = math.atan2(.36 - p[0], 4.15 - p[2]); at += 2 * math.pi * round((a + math.pi - at) / (2 * math.pi)); a += (at - a) * (ss(T_POLE - .16, T_POLE - .02, T) - ss(T_BACK, T_BACK + .18, T))
         q = ss(T_POLE - .16, T_POLE, T) - ss(T_BACK, T_BACK + .18, T); r2 = r; l = [p[0] + r2 * math.sin(a), p[1] + d[1] - .33 * q, p[2] + r2 * math.cos(a)]
         p = mix(p, [-.05, 1.76, 2.25], ss(T_BACK, T_BACK + .18, T)); return p, l, f + 8 * q
     if T < T_GO:
@@ -119,9 +119,9 @@ def barbero(T, p):
     if det: a, b = 205, 560
     else: a = 560; b = 980 - 420 * pela(T)
     ch = dict(who="bb", id="bb", foot=[.12 * math.sin(ph), .24, .12 * math.cos(ph)], face=face, rampa=.03, legIK=SEN, zBias=.2 if SL0 - .4 < T < T_POLE else .3, pose={"L": L, "R": R}, head=[round(v, 2) for v in hd], lean=round(lean, 2), look=[round(look[0], 1), look[1]], squash=round(sq, 3), noCast=False)
-    if b - a > 6 and pela(T) < .995 and T < 7: ch["esp"] = dict(a=round(a), b=round(b))
+    if b - a > 75 and T < 7: ch["esp"] = dict(a=round(a), b=round(b))
     if det: ch["nu"] = dict(c=-1, s=1); ch["nuca"] = 1; ch["look"] = [0, 0]
-    if ph and T < T_CLAC + .02: ch["giro"] = round(ss(T_B + .07, T_B + .2, T) * (1 - .75 * ss(T_CLAC - .22, T_CLAC, T)), 3); ch["gph"] = round(ph, 3); ch["look"] = [0, 0]
+    if ph and T < T_CLAC + .02: ch["giro"] = round(ss(T_B + .07, T_B + .2, T) * (1 - .75 * ss(T_CLAC - .22, T_CLAC, T)), 3); ch["gph"] = round(ph, 3); ch["zBias"] = 3; ch["look"] = [0, 0]
     if (T * 1.0) % 2.7 < .1 and not lento: ch["blink"] = 1
     return ch
 def sargento(T):
