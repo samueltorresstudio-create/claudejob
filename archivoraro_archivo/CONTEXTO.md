@@ -1182,3 +1182,4 @@ Datos de esta versión:
 - **92 v2: el usuario dice «Está bien así» (23-12).** Aprobado el vídeo sin voz; solo falta el MP3 de ElevenLabs para montar la versión final.
 - **85 (la mina del bailarín, la que revienta el tanque): PUBLICADO por el usuario (23-12-2026, «He publicado el de las minas tanque»).** No volver a proponerlo como idea. Falta apuntar las visitas cuando las diga.
 - 23-12: la idea 2 de la tanda 48, «La muralla y la manguera» (Suez 1973): «Vaya mierda de idea». RECHAZADA, no volver a proponerla. No dijo por qué. Le propongo en su lugar la 3, «El charco del francotirador». Esperando respuesta.
+- 23-12: «Piensa uno como el de el lavandero en esa época» → UNA idea: «El pescador de la muralla» (`textos/ideas_2026-12-23_guerras_tanda49_pescador_muralla.txt`): pesca el ariete enemigo con un ancla. Esperando respuesta. Señal: el tipo «lavandero» (tarea de casa absurda en pleno asedio) le gusta.
