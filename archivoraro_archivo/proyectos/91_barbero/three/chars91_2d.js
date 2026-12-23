@@ -16,7 +16,8 @@ ROPA.camisa91 = (P, y0, y1) => { const c = PAL82.CAMISA, by = y0 + P.h * .72, X 
    <rect x="${X - 44}" y="${(y0 + by) / 2 - 72}" width="88" height="78" rx="10" fill="none" stroke="${TKc}" stroke-width="24"/><rect x="${X - 44}" y="${(y0 + by) / 2 - 72}" width="88" height="78" rx="10" fill="none" stroke="#c9a24a" stroke-width="13"/>`;
   const toalla = `<path d="M${X - P.wt * .8},${y0 - 40} C${X - 140},${y0 + 60} ${X + 140},${y0 + 60} ${X + P.wt * .8},${y0 - 40} L${X + P.wt * .75},${y0 + 60} C${X + 130},${y0 + 150} ${X - 130},${y0 + 150} ${X - P.wt * .75},${y0 + 60}Z" fill="#f2eee4" stroke="${TKc}" stroke-width="11"/>
    <path d="M${X - 96},${y0 + 90} l-26,190 l118,8 l6,-176Z" fill="#f2eee4" stroke="${TKc}" stroke-width="11"/><path d="M${X - 116},${y0 + 232} l112,8 M${X - 113},${y0 + 254} l112,8" stroke="#7d9cb8" stroke-width="11"/>`;
-  return base + `<path d="M${X},${y0 + 60} L${X},${by}" stroke="${TKc}" stroke-width="6" opacity=".6"/>` + tir + boton + correa + toalla + _vol(P, y0, y1, c); };
+  const axila = `<g data-ax="1"><circle cx="${X - P.wm * 1.0}" cy="${y0 + 300}" r="5" fill="none"/></g>`;
+  return base + axila + `<path d="M${X},${y0 + 60} L${X},${by}" stroke="${TKc}" stroke-width="6" opacity=".6"/>` + tir + boton + correa + toalla + _vol(P, y0, y1, c); };
 // guerrera del sargento: mangas y cuello, galones y silbato
 ROPA.sarg91 = (P, y0, y1) => { const c = PAL82.SARG91; return _guer86(P, y0, y1, c, '') + `<path d="M470,${y0 + 60} C500,${y0 + 190} 560,${y0 + 210} 640,${y0 + 190}" stroke="#d9c08a" stroke-width="12" fill="none"/><ellipse cx="652" cy="${y0 + 190}" rx="28" ry="18" fill="#c9ced2" stroke="${TKc}" stroke-width="7"/>`; };
 // ---- pelo castaño con tupé, peinado con raya (de cara y de espaldas) ----
@@ -61,3 +62,20 @@ Object.assign(CAST82, {
   fr: { tipo: 'pera', equip: ['hombreras:#535b5f:#c8a03a', 'correaje'], ropa: 'feld86', pal: 'FELD', H: 1.86, medidas: { wt: 210, wm: 270, wb: 250, h: 820, pierna: 700 }, sleeve: '#7e8478', brow: '#1c1a1a', hat: id => `<g transform="translate(0,-30)">${gorraEn91(id)}</g>`, faceTop: (id, f) => bigotillo91(f) },
 });
 if (window.ACT && ACT.PROP) ACT.PROP.navaja = s => `<g transform="scale(${s}) rotate(${window.__NAV ?? -90})"><path d="M-30,-16 L200,-34 C224,-30 224,26 200,30 L-30,20Z" fill="#dfe5ea" stroke="${TKc}" stroke-width="10" stroke-linejoin="round"/><path d="M-10,8 L200,14" stroke="#ffffff" stroke-width="9"/><path d="M-20,2 L-60,190" stroke="${TKc}" stroke-width="44" stroke-linecap="round"/><path d="M-20,2 L-60,190" stroke="#4a2a18" stroke-width="28" stroke-linecap="round"/><circle cx="-22" cy="4" r="11" fill="#c9a24a"/></g>`;
+
+// FUSIL del francotirador apuntando hacia nosotros (origen en la empuñadura; la culata queda en el hombro y la boca crece por la perspectiva).
+// Va como objeto de la mano izquierda del dibujo, y la otra mano agarra el guardamanos: siempre pegado a las manos (ch.arma en PJ82).
+if (window.ACT && ACT.PROP) ACT.PROP.vr = () => { const A = window.__ARMA || { r: 34 }, K = TKc;
+  return `<g transform="rotate(${A.r}) translate(${-(A.rec || 0)},0)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-250,-44 C-262,0 -258,52 -236,92 L-150,62 C-110,46 -70,40 -34,46 L-22,86 C-14,104 18,104 26,84 L30,40 L250,52 L250,-30 L20,-34 C-40,-36 -120,-52 -250,-44Z" fill="#8a4e26" stroke="${K}" stroke-width="15"/>
+  <path d="M-250,-44 C-262,0 -258,52 -236,92 L-212,83 C-230,46 -232,4 -222,-46Z" fill="#3a2a22" stroke="${K}" stroke-width="9"/>
+  <path d="M-196,-26 C-120,-32 -60,-16 0,-14 L236,-10" stroke="#c07c46" stroke-width="13" fill="none" opacity=".85"/><path d="M-190,52 C-130,34 -90,24 -40,30 M60,34 L236,38" stroke="#5c3016" stroke-width="10" fill="none" opacity=".8"/>
+  <path d="M28,44 C30,92 96,92 100,48" stroke="${K}" stroke-width="22" fill="none"/><path d="M28,44 C30,92 96,92 100,48" stroke="#4a4c50" stroke-width="9" fill="none"/><path d="M62,46 q-10,18 2,30" stroke="${K}" stroke-width="10" fill="none"/>
+  <path d="M250,-26 L430,-36 L430,42 L250,46Z" fill="#3c3f44" stroke="${K}" stroke-width="15"/><path d="M256,-10 L428,-16" stroke="#8d949b" stroke-width="12"/>
+  <path d="M222,-36 L262,-38 L262,58 L222,56Z" fill="#6d747b" stroke="${K}" stroke-width="11"/>
+  <path d="M40,-34 l0,-34 l34,0 l0,34 M176,-34 l0,-38 l38,0 l0,38" fill="#4a4c50" stroke="${K}" stroke-width="11"/>
+  <path d="M-20,-116 L70,-112 L100,-120 L190,-124 L250,-140 L250,-52 L190,-64 L100,-66 L70,-70 L-20,-66Z" fill="#34373c" stroke="${K}" stroke-width="14"/><path d="M-10,-102 L74,-98 L104,-106 L240,-122" stroke="#8d949b" stroke-width="10" fill="none"/>
+  <ellipse cx="252" cy="-96" rx="24" ry="47" fill="#22262b" stroke="${K}" stroke-width="12"/><ellipse cx="256" cy="-96" rx="14" ry="33" fill="#8fc6dc"/><path d="M250,-112 q8,-12 14,-4" stroke="#fff" stroke-width="7" fill="none"/>
+  <path d="M96,-20 L112,-20 L124,26" stroke="${K}" stroke-width="22" fill="none"/><path d="M96,-20 L112,-20 L124,24" stroke="#9aa1a8" stroke-width="10" fill="none"/><circle cx="126" cy="32" r="16" fill="#9aa1a8" stroke="${K}" stroke-width="9"/>
+  <path d="M396,-40 l18,-26 l12,24Z" fill="#3c3f44" stroke="${K}" stroke-width="9"/>
+  <ellipse cx="432" cy="3" rx="27" ry="44" fill="#5a6067" stroke="${K}" stroke-width="14"/><ellipse cx="437" cy="3" rx="13" ry="24" fill="#0c0a0c"/><g data-boca="1"><circle cx="445" cy="3" r="5" fill="none"/></g><g data-lente="1"><circle cx="258" cy="-96" r="5" fill="none"/></g></g>`; };

@@ -43,23 +43,23 @@ for w in (4.8, 5.3, 5.8): latido(w, .5)
 nz = m.noise(1.0, 700, 5200, .3, .5); A(nz * (.6 + .4 * np.sin(np.arange(len(nz)) / SR * 2 * np.pi * 21)), 5.72, .20)   # la espuma se levanta (rasss)
 cristal(5.6, .03, 2093)
 fiu(V.SL1, .24, 400, 3400, .34)
-# corta el poste: golpe y medio segundo de silencio
-A(m.layer(m.hit(900, 300, .12, .06), m.metal(640, .5, .16), m.noise(.1, 1500, 9000, .0005, .05)), V.T_POLE, .5)
-A(m.noise(.4, 500, 2600, .15, .2), V.T_POLE + .06, .05); fiu(V.T_BACK, .2, 600, 1800, .14)
-plof(7.18, .22); plof(7.30, .12); A(m.layer(m.hit(300, 140, .1, .07), m.noise(.06, 700, 3000, .001, .04)), 7.42, .16); A(m.layer(m.hit(260, 130, .1, .07), m.noise(.06, 700, 3000, .001, .04)), 7.64, .10)
-cristal(7.55, .07)
+# la bala nos pasa por encima: silbido y silencio
+A(m.noise(.35, 700, 6000, .02, .14), V.T_POLE - .03, .30); plof(6.86, .20); plof(6.98, .11)
+cristal(7.18, .07)
 # sonrisa: sube la tensión
-cuerdas(8.45, 2.0, (110, 164.8, 220, 261.6, 329.6), .060); m.riser(8.9, V.T_B, .20)
-for q in np.arange(8.45, V.T_PULL, b): tambor(q, .22 + .12 * (q - 8.45))
-for q in np.arange(V.T_PULL, V.T_B - .06, b / 4): tambor(q, .22 + .3 * (q - V.T_PULL))
-nz = m.noise(.55, 250, 1500, .4, .2); A(nz * np.linspace(.3, 1, len(nz)), V.T_PULL - .05, .10); A(m.creak(.5), V.T_PULL, .10)
+cuerdas(8.05, 2.35, (110, 164.8, 220, 261.6, 329.6), .060); m.riser(9.0, V.T_B, .20)
+for q in np.arange(V.T_ENR, V.T_PULL - .12, .15): A(m.noise(.12, 500, 2600, .04, .06), q, .11); A(m.creak(.12), q + .03, .04)      # la cuerda se enrolla en el puño
+A(m.layer(m.hit(420, 150, .16, .08), m.tone(147, .7, .001, .3, harm=(1, 2, 3, 5, 7)), m.noise(.07, 900, 7000, .0005, .04)), V.T_PULL, .52)      # ¡TAC! se tensa
+fiu(V.T_GAT - .04, .22, 700, 3000, .26)
+A(m.layer(m.hit(1500, 700, .05, .03), m.metal(1900, .25, .07), m.noise(.03, 3000, 12000, .0003, .015)), V.T_CLIC, .55)      # clic del gatillo
+for q in np.arange(8.05, V.T_PULL, b): tambor(q, .20 + .12 * (q - 8.05))
+for q in np.arange(V.T_PULL + .2, V.T_GAT, b / 4): tambor(q, .22 + .3 * (q - V.T_PULL))
+nz = m.noise(.75, 250, 1500, .4, .2); A(nz * np.linspace(.3, 1, len(nz)), V.T_PULL + .1, .12); A(m.creak(.7), V.T_PULL + .12, .20)
 A(m.tone(196, .5, .002, .35, harm=(1, 2, 3, 5)), V.T_B - .03, .14)
 # ¡BUUM!
 disparo(V.T_B, 1.0); grave(V.T_B, 34, 2.4, .85); choque(V.T_B, .30, 2.2); A(m.noise(1.5, 90, 1300, .01, .6), V.T_B + .02, .42); A(m.echo(m.noise(.7, 120, 900, .01, .5)), V.T_B + .2, .16)
 cuerdas(V.T_B, 1.4, (110, 220, 277.2, 329.6, 440), .075, False)
-for j in range(12):
-    q = V.T_B + .1 + 2.55 * (j / 12) ** 1.35
-    if not V.T_GO < q < V.T_RET - .1: fiu(q, .15, 500, 900, .06)
+for q, d, g in ((V.T_B + .1, .5, .22), (V.T_RET - .1, .5, .24)): A(m.layer(m.noise(d, 900, 4200, .03, d * .5), m.sweep(1500, 820, d, d * .6) * .35), q, g)      # el sillón patina
 fiu(V.T_GO, V.T_HIT - V.T_GO, 500, 3800, .32); A(m.noise(.4, 400, 6000, .3, .1), V.T_GO - .02, .22)
 A(m.layer(m.metal(420, 1.0, .3), m.hit(150, 50, .4, .25), m.noise(.12, 1500, 9000, .0005, .06)), V.T_HIT, .62); choque(V.T_HIT, .12); tambor(V.T_HIT, .6)
 q, per = V.T_HOOK, .20

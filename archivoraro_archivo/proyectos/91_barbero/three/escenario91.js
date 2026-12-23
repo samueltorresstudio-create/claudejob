@@ -10,7 +10,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   baldA:{color:0xd9cdb2},baldB:{color:0x6d5a4c},yeso:{map:MAT.wall.map,color:0xd8d2bc},papel:{color:0x9fb0a0},papel2:{color:0x8a9c8e},ladr:{map:tex(256,256,(g,w,h)=>{g.fillStyle='#c9b8a0';g.fillRect(0,0,w,h);for(let y=0;y<8;y++)for(let x=-1;x<4;x++){g.fillStyle=['#a5583c','#b4664a','#97503a','#ad6040'][(x*3+y*5+8)%4];g.fillRect(x*64+(y%2)*32+2,y*32+2,60,28);}},1.1)},
   madera:{map:MAT.post.map,color:0xf0dcc0},maderaO:{color:0x5c3b26},cuero:{color:0x9a3528},cueroO:{color:0x74261d},cromo:{color:0xc9ced2},cromoO:{color:0x8c9298},blanco:{color:0xe9e4d8},rojo:{color:0xb03a2c},azul:{color:0x35588c},
   frA:{color:0x7fae98,transparent:true,opacity:.92},frB:{color:0xc98a3a},frC:{color:0x7d9cb8},frD:{color:0xb4614e},toalla:{color:0xe6e0d2},toalla2:{color:0xb9c6cc},espejoF:{color:0xb58b42},vidrio:{color:0xb9cfd6,emissive:0x5a7078,emissiveIntensity:.35},
-  muroM:{color:0xe3d8c0},tejaM:{color:0xa85a3c},aspa:{color:0x7a5a3c},tela:{color:0xd9ccb0},quem:{color:0x453930},escom:{color:0xb3a48c},cobre:{color:0xb87b4a},papelC:{color:0xe8dcbc},colina:{color:0x8f9560},colina2:{color:0xa9a673},esp:{color:0xf6f4ee}});
+  muroM:{color:0xe3d8c0},tejaM:{color:0xa85a3c},aspa:{color:0x7a5a3c},tela:{color:0xd9ccb0},quem:{color:0x453930},escom:{color:0xb3a48c},cobre:{color:0xb87b4a},cuerdaN:{color:0xd9bc82},papelC:{color:0xe8dcbc},colina:{color:0x8f9560},colina2:{color:0xa9a673},esp:{color:0xf6f4ee}});
  function OBJ(name,ink=1,o={}){const by={};const put=(g,m)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);(by[m]=by[m]||[]).push(g);};
   const M=(c,r=[0,0,0])=>new THREE.Matrix4().compose(V(...c),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),V(1,1,1));
   const A={
@@ -76,7 +76,9 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
  {const f=OBJ('fusilE');const y=1.38,a=Math.atan((hf(0,-46)+4.35-1.38)/42.7);G.ang=a;const up=z=>y+(-z-.2)*Math.tan(a);const L=(z0,z1,r,m,r1)=>f.cyl([.1,up(z0),z0],[.1,up(z1),z1],r,m,r1);
   f.box([.1,up(-.02),-.02],[.055,.13,.34],'riflew',[a,0,0],.02);L(-.12,-.86,.034,'riflew',.027);L(-.3,-1.28,.0165,'rifle');L(-.34,-.62,.03,'rifle');f.cyl([.1,up(-.34)+.075,-.3],[.1,up(-.62)+.075,-.62],.026,'steel').cyl([.1,up(-.4)+.03,-.4],[.1,up(-.4)+.07,-.4],.012,'steel').cyl([.1,up(-.55)+.03,-.55],[.1,up(-.55)+.07,-.55],.012,'steel');
   f.cyl([.1,up(-.4),-.4],[.19,up(-.4)+.03,-.4],.012,'steel').ell([.2,up(-.4)+.03,-.4],[.02,.02,.02],'steel');f.tor([.1,up(-.3)-.055,-.3],.035,.007,'rifle',[0,Math.PI/2,0]);L(-1.22,-1.25,.024,'rifle');
-  for(const z of [-.72,-.84])L(z,z-.02,.036,'steel');f.fin();}
+  for(const z of [-.72,-.84])L(z,z-.02,.036,'steel');f.fin();
+  // gatillo aparte (gira al tirar) con la cuerda anudada: solo se enseña en el primer plano del «clic»
+  const g=OBJ('gatillo',2);g.tor([0,-.034,.002],.062,.0065,'rifle',[0,Math.PI/2,0]);g.fin(scene,[.1,up(-.3)-.022,-.3]);}   // guardamonte grande, solo en el primer plano; el gatillo y el nudo se dibujan en fx91 (gatillo2)
  // ESPEJO en su pie, delante del soldado (a su derecha en pantalla)
  {const o=OBJ('espejo');o.cyl([0,0,0],[0,.05,0],.2,'cromoO').cyl([0,.05,0],[0,1.42,0],.022,'cromo');const e=OBJ('espejo_m');void e;
   o.tor([0,1.8,0],.34,.038,'espejoF').cyl([0,1.8,.0],[0,1.8,.02],.335,'maderaO',.335,28);const g=o.fin(scene,[-.85,0,1.25]);g.rotation.y=Math.atan2(.35,-2.0);}
