@@ -145,7 +145,10 @@ def cinco1(t):
             lean += -9 * q - 2 * jn * (i - 2); a = b = kf([(0, [-10, 330]), (35.2 + .08 * i, [160, -40] if i % 2 else [-150, 240], .2, 'b'), (36.3, [-150, 250], .25, 'b')], t); lk = kf([(0, [0, 4]), (35.5, [-12, 0] if i > 2 else [12, 0], .1), (36.35, [0, 0], .12)], t)
             if i == 2: air = .24 * back(cl((t - 36.12) / .16), 2.2) * (t > 36.12); a = b = kf([(0, [-10, 330]), (36.1, [260, -200], .15, 'b')], t); ho = "open"                                  # al pequeño lo estrujan y sale para arriba
         F = {0: [(0, "k_chulo"), (28.6, "k_contento"), (35, "k_contento"), (36.3, "k_chulo")], 1: [(0, "k_chulo"), (27.35, "k_contento"), (35, "k_chulo"), (35.9, "k_contento")], 2: [(0, "k_chulo"), (27.7, "k_contento"), (35, "k_rabia"), (36.12, "k_sorpresa")], 3: [(0, "k_chulo"), (27.6, "k_contento"), (28.4, "k_chulo"), (36, "k_contento")], 4: [(0, "k_contento"), (27.6, "k_chulo"), (35, "k_contento"), (36.2, "k_chulo")]}[i]
-        c = C(w, t, round(x, 3), round(EZ + .02 * i, 3), cara(F, t), P2(a, b, ho, ho, fr, fr), lk, hd, lean, air=round(air, 3), squash=round(.05 * max(0, ag) + (.10 * math.exp(-(t - emp[0]) * 7) if L9 and t > emp[0] else 0), 3), legIK={"hip": [0, round(16 + V.HAG[i] * max(0, ag) + (14 if air > .01 else 0), 1)], "L": [-55, 0], "R": [55, 0], "kneeOut": .7}); o.append(c)
+        c = C(w, t, round(x, 3), round(EZ + .02 * i, 3), cara(F, t), P2(a, b, ho, ho, fr, fr), lk, hd, lean, air=round(air, 3), squash=round(.05 * max(0, ag) + (.10 * math.exp(-(t - emp[0]) * 7) if L9 and t > emp[0] else 0), 3), legIK={"hip": [0, round(16 + V.HAG[i] * max(0, ag) + (14 if air > .01 else 0), 1)], "L": [-55, 0], "R": [55, 0], "kneeOut": .7})
+        hun = ss(29.28 + .04 * i, 29.62 + .02 * i, t) if not L9 else 1 - ss(34.62, 34.9 + .03 * i, t)          # se agachan del todo antes de irse: ninguna punta de gorro desaparece a la vista
+        if hun > 0: f_ = c['foot']; c['foot'] = [f_[0], round((f_[1] if len(f_) == 3 else 0) - .75 * hun, 4), f_[-1]]
+        o.append(c)
     return o
 T_CAN = [32.30 + .17 * i for i in range(5)]; T_FUEGO = [33.50 + .11 * i for i in range(5)] + [34.0 + .10 * i for i in range(5)]
 def canon(i, t):                                                                                  # un cañón de fusil que asoma entre las hojas y apunta al largo
@@ -336,7 +339,14 @@ def st3(t):
         if x < .16: S['flash'], S['flashP'] = round(1.4 * (1 - x / .16), 3), [.15, 1.0, 1.7]
         if x < .7: o += [dict(k="polvo3", p=[.1 + math.cos(k) * (.5 + 1.3 * x), .1 + .2 * x, 1.0 + math.sin(k) * (.5 + 1.3 * x)], s=round(.25 + .8 * x, 3), o=round(.6 * (1 - x / .7), 3)) for k in (0, 1.05, 2.1, 3.14, 4.2, 5.2)]
     return visibles(S)
-def ST(t): return st1(t) if t < CUT1 else st2(t) if t < CUT2 else st3(t)
+RESP = (('tp', .06, 1.15), ('tp', 2.3, 3.65), ('pt', 51.35, 52.6))                                 # respiran: nadie congelado más de 1 s
+def ST(t):
+    S = st1(t) if t < CUT1 else st2(t) if t < CUT2 else st3(t)
+    for q, a, b in RESP:
+        if a < t < b:
+            for c in S['chars']:
+                if c['id'] == q: c['lean'] = round((c.get('lean') or 0) + 1.6 * math.sin(math.pi * (t - a) / (b - a)) * math.sin((t - a) * 5.2), 3)
+    return S
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'plan'
     if m == 'words': json.dump(WORDS, sys.stdout, ensure_ascii=False)
