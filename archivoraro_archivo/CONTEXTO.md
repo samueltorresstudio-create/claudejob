@@ -1144,7 +1144,7 @@ Datos de esta versión:
 - 23-12: «Ya no se me ocurre qué decirte para que me des ideas que me llamen la atención y no tan aburridas» → `textos/ideas_2026-12-23_guerras_tanda46_encerrados.txt` (la pared, el puente, el ala; recomendada: la pared). Esperando elección.
 - 23-12: visitas nuevas → tanda 47 (`textos/ideas_2026-12-23_guerras_tanda47_francotirador.txt`): el barbero, el feriante, el topo; recomendada: el barbero. Esperando elección.
 
-## Vídeo 91 (guerras): «EL BARBERO» — GUION v1 HECHO (23-12-2026), sin empezar la imagen
+## Vídeo 91 (guerras): «EL BARBERO» — GUION v1 y CLIP ANIME HECHOS (23-12-2026)
 
 **Estado 91 (23-12, tarde): CLIP DEL MOMENTO ANIME HECHO** → `proyectos/91_barbero/clip/91_clip_anime.mp4` (14,4 s, con sonido y subtítulos, sin voz). Falta la opinión del usuario; después, el vídeo entero sin voz con el mismo decorado.
 - Todo en `proyectos/91_barbero/three/`: `escenario91.js` (barbería, campo y molino, sin Blender) · `scene91.js` · `chars91_2d.js` (barbero, sargento de patillas, francotirador; espuma en 3 estados; `nu` = giro de cabeza continuo cara↔nuca) · `fx91.js` (alas de fuego, onda, masa/espuma, líneas manga, destello, espejo con reflejo real, fotograma de impacto) · `anim91.py` (tiempos, cámara y estados del clip) · `audio_clip91.py`.

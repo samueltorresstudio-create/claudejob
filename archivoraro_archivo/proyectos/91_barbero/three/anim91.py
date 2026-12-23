@@ -107,7 +107,7 @@ def barbero(T, p):
     hd = [-150 * k * c + 5 * N(q * .9, 1), 34 * k + 4 * math.sin(q * 2), -27 * k * c + 2 * N(q, 4)]; lean = -5 * k * c + 1.5 * N(q * .6, 2)
     R = {"d": [190, 60 + 14 * math.sin(q * 2)], "hand": "fist"}; L = NAV(60 + 10 * math.sin(q * 3), -330 + 16 * math.sin(q * 3.6)); face = "k_chulo"; look = [-26 * sn, 0]; sq = 0
     if T < T_ASOMA + .9: L = NAV(40 + 26 * math.sin(T * 5), -330 + 46 * math.sin(T * 5))         # se afeita tan tranquilo
-    if 4.6 < T < 6.3: L = NAV(300 + 150 * k, -190 + 170 * k)
+    if 4.6 < T <= T_BACK: L = NAV(300 + 150 * k, -190 + 170 * k)
     if T_BACK < T < 8.4: hd[2] += 5 * math.sin((T - 7) * 5) * math.exp(-(T - 7) * 1.5); L = NAV(300, -120 + 12 * math.sin(T * 3)); R = {"d": [120, -300 + 50 * ss(8.1, 8.4, T)], "hand": "fist", "front": 1} if T > 7.5 else R
     if T >= 8.4: L = NAV(310, -60); look = [-26 * sn + 4, 0]
     if T_SMILE <= T < T_B: face = "k_contento"; R = {"d": [210 + 40 * ss(8.6, 9.4, T), 40 - 60 * ss(8.6, 9.3, T)], "hand": "fist", "front": 1}; hd = add(hd, [0, -8 * ss(8.5, 8.9, T), 5 * ss(8.5, 9, T)])
@@ -195,6 +195,8 @@ def frame(i):
     s["chars"] = []
     if not M and not lejos: s["chars"] += ([] if A else [sargento(T)]) + [barbero(T, p)]
     if M or T_OUT <= T < 4.0 or lejos: s["chars"] += [enemigo(T)]
+    if 8.9 < T < T_GO + .2:   # con la cámara baja y el sol de frente, la sombra proyectada salía en el cielo
+        for c in s["chars"]: c["shOp"] = round(.42 * (1 - ss(8.9, 9.25, T)), 3)
     # cuerda gatillo → muñeca
     if not (M or lejos or (T_OUT <= T < 4.2)):
         c, sn = math.cos(ph), math.sin(ph); g = [.1, 1.42, -.3]; g = [g[0] * c + g[2] * sn, g[1], -g[0] * sn + g[2] * c]; dv = nor([l[0] - p[0], 0, l[2] - p[2]]); near = [round(-.6 * dv[2], 3), 1.35, round(.12 + .6 * dv[0], 3)]
@@ -244,7 +246,7 @@ def frame(i):
         fx.append(dict(t="brasas", b=[[round(v, 3) for v in add(bp(T), D1, -.03 * j)] + [.013] for j in range(5)], a=.4)); fx.append(dict(t="flare", p=[round(v, 3) for v in add(bp(T), D1, .19)], r=round(40 + 12 * math.sin(T * 30), 1), rot=round(T * 2, 2), l=8))
     E = espuma(T, p)
     if E and not M and not lejos: fx.append(dict(t="masa", b=E, occ=0 if L_ else 1))
-    Pv = polvo(T)
+    Pv = [b for b in polvo(T) if math.dist(b[:3], p) > 1.3]
     if Pv: (bg if T < T_B else fx if 0 else bg).append(dict(t="masa", b=Pv, col="#d8c39a", som="#b89c70", ink=.6, ic="#7a6240", a=.92, occ=1))
     # --- 4 · corta el poste ---
     if T >= T_POLE and T < T_BACK + .2:
