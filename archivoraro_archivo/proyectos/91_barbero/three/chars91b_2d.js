@@ -14,7 +14,8 @@ function melena91(id, u = 1, corte = 0) { const C = [], R = (i) => { const x = M
   ${C.map(([x, y, r], i) => `<path d="M${x - r * .5},${y + r * .1} a${r * .5},${r * .5} 0 1 1 ${r * .7},${r * .42}" stroke="${i % 2 ? '#8a5220' : '#f0c484'}" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>
   ${corte ? `<path d="M222,385 L960,361" stroke="${TKc}" stroke-width="18" stroke-linecap="round"/><path d="M250,400 L940,378" stroke="#f3cf92" stroke-width="16"/>` : ''}`; }
 // gorro de punto con borla
-function gorroBorla91(id) { return `<defs><linearGradient id="${id}Gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f8a"/><stop offset="1" stop-color="#486460"/></linearGradient></defs><circle cx="620" cy="262" r="84" fill="#e6dcc2" stroke="${TKc}" stroke-width="15"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M620,262 l${Math.cos(i * 1.05) * 70},${Math.sin(i * 1.05) * 70}" stroke="#b9ab88" stroke-width="10"/>`).join('')}
+const borla91 = () => `<circle cx="620" cy="262" r="84" fill="#e6dcc2" stroke="${TKc}" stroke-width="15"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M620,262 l${Math.cos(i * 1.05) * 70},${Math.sin(i * 1.05) * 70}" stroke="#b9ab88" stroke-width="10"/>`).join('')}`;
+function gorroBorla91(id, sin) { return `<defs><linearGradient id="${id}Gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8f8a"/><stop offset="1" stop-color="#486460"/></linearGradient></defs>${sin ? '' : borla91()}
   <path d="M224,610 C200,430 380,320 600,320 C820,320 980,430 956,610Z" fill="url(#${id}Gb)" stroke="${TKc}" stroke-width="16"/>${[...Array(9)].map((_, i) => `<path d="M${300 + i * 74},560 C${320 + i * 68},470 ${400 + i * 48},380 ${470 + i * 30},335" stroke="#35504c" stroke-width="10" fill="none" opacity=".55"/>`).join('')}
   <rect x="206" y="540" width="768" height="104" rx="44" fill="#86a6a0" stroke="${TKc}" stroke-width="15"/>${[...Array(13)].map((_, i) => `<path d="M${250 + i * 57},556 l0,72" stroke="#486460" stroke-width="10" opacity=".6"/>`).join('')}`; }
 // casco con ramas metidas en la red (el del palo)
@@ -33,6 +34,7 @@ Object.assign(CAST82, {
   e1: { tipo: 'pera', equip: ['hombreras', 'correaje'], ropa: 'guer86', pal: 'CAQUI91', H: 1.82, medidas: { pierna: 640 }, sleeve: '#a39a70', brow: '#2a2018', hat: id => window.__SINCASCO ? barbaPelo91(id) : cascoRamas91(id), faceTop: (id, f) => barbaDias86(f) },
   e2: { tipo: 'normal', equip: ['tirantes:#6b4426'], ropa: 'jersey86', pal: 'CAQUI91', H: 1.80, medidas: { pierna: 660 }, sleeve: '#a39a70', brow: '#3a2a1e', hat: id => panuelo91(id), faceTop: (id, f) => cejijunto91(f) },
 });
+CAST82.blS = Object.assign({}, CAST82.bl, { hat: id => gorroBorla91(id, 1) });   // sin la borla: se la vuela una bala
 function barbaPelo91(id) { return `<path d="M236,640 C220,480 380,370 600,368 C820,370 966,480 944,640 C860,520 760,500 590,500 C430,500 320,530 236,640Z" fill="#4a3828" stroke="${TKc}" stroke-width="15"/>`; }
 // ---- toalla en la cara (window.__TOA = 0 recién lanzada … 1 fuera) ----
 function toallaCara91() { const k = window.__TOA; if (k == null || k >= 1) return ''; const y = 760 * k * k, r = 26 * k, w = window.__TOW || 0;
@@ -50,5 +52,6 @@ if (window.ACT && ACT.PROP) {
 window.SVGX = {
   toalla: o => { const w = Math.sin(o.u * 9), v = Math.cos(o.u * 9); return `<g stroke-linejoin="round"><path d="M-300,${-170 + 40 * w} C-150,${-230 - 40 * v} 120,${-90 + 50 * w} 300,${-190 - 30 * v} C340,${-60} 280,60 320,${180 + 30 * w} C140,${110 - 60 * v} -120,${260 + 40 * v} -310,${170 - 40 * w} C-350,40 -260,-60 -300,${-170 + 40 * w}Z" fill="#f2eee4" stroke="${TKc}" stroke-width="17"/><path d="M-240,${-150 + 30 * w} C-200,-40 -300,60 -250,${150 - 30 * w} M240,${-160 - 20 * v} C280,-40 220,60 262,${150 + 20 * w}" stroke="#7d9cb8" stroke-width="22" fill="none"/><path d="M-120,${-90} C0,-140 40,20 150,-60 M-130,90 C-20,30 60,150 160,60" stroke="#cfc6b2" stroke-width="16" fill="none" stroke-linecap="round"/></g>`; },
   casco: o => `<g transform="translate(-590,-440)">${cascoRamas91('cs' + (window.__EID = (window.__EID || 0) + 1))}</g>`,
+  borla: o => `<g transform="translate(-620,-262)">${borla91()}</g>`,
   mechon: o => `<g transform="translate(-590,-180)"><g clip-path="none">${melena91('mc' + (window.__EID = (window.__EID || 0) + 1), 1).replace(/<circle cx="[^"]*" cy="([^"]*)"/g, (m, y) => +y > 400 ? '<circle cx="-9999" cy="0"' : m).replace(/<path d="M(-?[\d.]+),(-?[\d.]+) a/g, (m, x, y) => +y > 400 ? '<path d="M-9999,0 a' : m)}</g></g>`,
 };

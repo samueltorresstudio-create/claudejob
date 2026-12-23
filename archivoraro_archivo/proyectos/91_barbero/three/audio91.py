@@ -61,6 +61,7 @@ A(m.layer(m.hit(420, 150, .16, .08), m.tone(147, .5, .001, .25, harm=(1, 2, 3, 5
 for a in V.RAS: ras(a, .32, .20); cristal(a + .28, .03, 3520); plof(a + .62, .08)
 # ---- 6 ----
 for a, f in ((V.T_BU, 330), (V.T_BU + .08, 440)): boing(a - .05, .09, f * .7, f * 2, .25); risa(a + .4, f); risa(a + 1.15, f * 1.12)
+disparo(V.T_BORLA - .13, .34); plof(V.T_BORLA, .34); fiu(V.T_BORLA + .02, .5, 700, 1700, .12); fiu(V.T_BALA3 + .02, .24, 3400, 1300, .24)
 boing(V.T_OYE - .1, .16, 180, 900, .45)
 for a in np.arange(V.T_OYE + .3, V.T_CORTA - .4, .35): A(m.noise(.2, 2000, 7000, .04, .1), a, .06)
 fiu(V.T_CORTA - .14, .16, 900, 4200, .26); A(m.layer(m.metal(3100, .35, .1), m.noise(.08, 3000, 12000, .0005, .05)), V.T_CORTA, .34)

@@ -62,7 +62,7 @@ T_ESPEJO = tw(3, "mueve") - .30; T_MM = [tw(3, "espejito,"), tw(3, "milímetro")
 T_V4 = T0[4] - .10                                    # volvemos delante
 T_NUDO = tw(4, "muñeca"); T_NUDO2 = tw(4, "cuerda…") + .25
 RAS = [tw(4, "se", 1) - .05, tw(4, "solo") - .05, tw(4, "cara.") - .05]      # tres pasadas de navaja
-T_BU = T0[5] - .05; T_OYE = tw(5, "«Oye,"); T_CORTA = ult(5) - .12
+T_BU = T0[5] - .05; T_OYE = tw(5, "«Oye,"); T_CORTA = ult(5) - .12; T_BORLA = tw(5, "barbero».") - .10; T_BALA3 = tw(5, "¿me") + .05   # la bala que le vuela la borla al alto · otra que pasa silbando
 T_VUELO = T0[6] - .12; T_MOL = T_VUELO + 1.15
 T_G = [T_MOL + .25, T_MOL + 1.15, T_MOL + 2.15]           # veces que se asoma
 T_NUCA = tw(7, "nuca.") - .30; T_ERR = tw(8, "error.") - .10
@@ -184,7 +184,7 @@ def cam_b(t):   # por encima de su hombro, hacia el espejo (acaba donde empieza 
 def cam_c(t):   # frases 5 y 6, delante
     if t < T_GATI: k = lin(T_V4, T_GATI, t); return [-.60 + .05 * k, 1.42 - .03 * k, -.52 + .07 * k], [.1, 1.350, -.27], 27 - 3.5 * k
     o = lambda az, r, y, lx, ly, lz, f: orb(az, r, y) + [lx, ly, lz, f]
-    K = [(T_GATI - .1, o(-26, 2.5, 1.36, .12, 1.26, .1, 48)), (T_NUDO, o(-16, 2.05, 1.40, .16, 1.32, .15, 46)), (T_NUDO2 + .1, o(-10, 2.35, 1.46, .10, 1.36, .1, 47)), (RAS[0] + .1, o(-3, 2.45, 1.60, -.14, 1.46, .1, 45)), (RAS[2] + .3, o(5, 2.35, 1.62, -.12, 1.48, .1, 45)), (T_BU + .35, o(3, 3.35, 1.66, -.06, 1.42, -.1, 50)), (T_OYE, o(-3, 3.4, 1.62, -.30, 1.50, -.1, 49)), (T_CORTA - .1, o(-5, 3.25, 1.62, -.44, 1.62, -.1, 49)), (T_VUELO + .1, o(-3, 3.4, 1.70, -.36, 1.62, -.1, 50))]
+    K = [(T_GATI - .1, o(-26, 2.5, 1.36, .12, 1.26, .1, 48)), (T_NUDO, o(-16, 2.05, 1.40, .16, 1.32, .15, 46)), (T_NUDO2 + .1, o(-10, 2.35, 1.46, .10, 1.36, .1, 47)), (RAS[0] + .1, o(-3, 2.45, 1.60, -.14, 1.46, .1, 45)), (RAS[2] + .3, o(5, 2.35, 1.62, -.12, 1.48, .1, 45)), (T_BU + .35, o(3, 3.35, 1.66, -.06, 1.42, -.1, 50)), (T_BORLA - .15, o(5, 3.5, 1.70, .36, 1.66, -.1, 51)), (T_BORLA + .42, o(4, 3.45, 1.70, .38, 1.68, -.1, 51)), (T_OYE + .35, o(-7, 2.60, 1.66, -.50, 1.66, -.1, 47)), (T_CORTA - .25, o(-9, 2.75, 1.64, -.50, 1.68, -.1, 48)), (T_VUELO + .1, o(-3, 3.4, 1.70, -.36, 1.62, -.1, 50))]
     v = keys(K, t); return v[:3], v[3:6], v[6]
 def cam_d(t):   # vuela por el campo hasta el molino; allí se hace la distraída
     if t < T_MOL:
@@ -343,7 +343,16 @@ def frame(i):
             d = PH("buC" if cut else "bu" if q > .02 else "buK", F0, "k_sorpresa" if cut and x > .1 else "k_contento", F(150 - 45 * q, -120 - 560 * q + 60 * q * math.sin(t * 9), prop="peine", ps=.95, front=1), F(200, 60 + 40 * ja), pei=round(-50 + 128 * q + 7 * math.sin(t * 9), 1), mel=round(mel, 3), look=[14, 0], head=[8 * q, 8 * ja * of, 7 * q + 4 * math.sin(t * 7) * of], lean=round(5 * q, 2), squash=round(.03 * ja * of, 3), id="bu", zBias=.3, talk=habla(t, T_OYE, T_CORTA))
             if cut: d["pose"] = dict(L=F(320, -330 + 20 * math.sin(t * 30)), R=F(300, -300 + 20 * math.sin(t * 28))); d["look"] = [0, -16]
             ch.append(d)
-            ch.append(PH("bl", [.98, -.90 + 1.0 * eo((t - T_BU - .06) / .28, 3) + .04 * ja, -.50], "k_contento", F(60, 60 + 50 * ja, front=1), F(260, -60 - 80 * ja), look=[-14, 0], head=[-6, 14 * ja, 6 * math.sin(t * 9)], squash=round(.04 * ja, 3), lean=round(-4 + 3 * math.sin(t * 5), 2), id="bl", zBias=.3))
+            y = t - T_BORLA; su = y > .02; ag = ss(.02, .14, y) * (1 - .45 * ss(.9, 1.4, y)); tb = .05 * math.sin(t * 34) * (1 - ss(.5, 1.4, y)) if su else 0
+            if su: ch.append(PH("blS", [.98 + .3 * tb, round(.10 - .34 * ag, 3), -.50], "k_sorpresa", F(150, -420 + 30 * math.sin(t * 26)), F(150, -420 + 30 * math.sin(t * 24)), look=[0, -16], head=[-2, 10 * ag, 40 * tb], squash=round(.10 * golpe(t, T_BORLA, 6, 18), 3), lean=4, id="bl", zBias=.3))
+            else: ch.append(PH("bl", [.98, -.90 + 1.0 * eo((t - T_BU - .06) / .28, 3) + .04 * ja, -.50], "k_contento", F(60, 60 + 50 * ja, front=1), F(260, -60 - 80 * ja), look=[-14, 0], head=[-6, 14 * ja, 6 * math.sin(t * 9)], squash=round(.04 * ja, 3), lean=round(-4 + 3 * math.sin(t * 5), 2), id="bl", zBias=.3))
+            BP = [.90, 2.68, -.45]; bala_fx(fx, bg, t, T_BORLA - .12, [0, MY + 4.4, -43], BP, .12, 22); bala_fx(fx, bg, t, T_BORLA, BP, [1.25, 1.75, 3.0], .10, 20)
+            bala_fx(fx, bg, t, T_BALA3, [0, MY + 4.4, -43], [-.22, 1.95, 3.0], .16, 22)
+            if 0 <= y < 1.0:
+                ch.append(dict(svgx=dict(k="borla"), who="bl", id="bo", foot=r3([.90 - .75 * y, 2.68 + 1.7 * y - 3.4 * y * y, -.45 + 1.1 * y]), pivot=[0, 0], H=1.92, rot=round(260 * y, 1), noCast=True, zBias=.6))
+                if y < .55: fx.append(dict(t="masa", b=[[round(.92 + (H(j, 360) - .5) * 1.7 * y, 3), round(2.68 + (H(j, 361) - .35) * 1.3 * y - .5 * y * y, 3), round(-.35 + .3 * y, 3), round((.02 + .03 * H(j, 362)) * (1 - y / .6), 4)] for j in range(16)], col="#efe6cf", som="#c9bc98"))
+                if y < .16: fx += [dict(t="flare", p=BP, r=round(190 * (1 - y / .16), 1), l=8), dict(t="conc", p=BP, r0=560, sd=n2, a=round(.9 - 4 * y, 2))]
+                if y < .3: fx += [dict(t="aro", p=BP, r=round(.06 + 2.2 * y, 2), w=round(16 * (1 - y / .3), 1), a=round(1 - y / .3, 2)), dict(t="sacude", dx=round(20 * math.exp(-y * 9) * math.sin(i * 2.6), 1), dy=round(14 * math.exp(-y * 9) * math.sin(i * 3.7), 1))]
             if 0 <= t - T_BU + .1 < .4: x9 = t - T_BU + .1; bg.append(dict(t="masa", b=polvareda([-.9, .9, -.4], x9 * 1.3, 14, .12, 330) + polvareda([.9, .9, -.5], x9 * 1.3, 14, .12, 340), col="#d8c39a", som="#b89c70", ink=.6, ic="#7a6240"))
             if cut:
                 fx += [dict(t="masa", b=[[round(-.86 + (H(j, 350) - .5) * (.7 + 1.6 * x), 3), round(max(.02, 2.0 + .25 * H(j, 351) + 1.4 * H(j, 352) * x - 2.4 * x * x), 3), round(-.2 + .5 * x, 3), round((.018 + .035 * H(j, 353)), 4)] for j in range(34)], col="#d2964a", som="#8a5220")]
