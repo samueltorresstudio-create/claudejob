@@ -77,9 +77,9 @@ enjambre(V.T_TODO + .35, 1.0, .20); cristal(V.T_ERR, .10, 2093); tambor(V.T_ERR 
 # ---- patio ----
 fiu(V.C1 - .10, .22, 600, 2300, .2)
 for k in range(4): A(m.sweep(3400 + 300 * (k % 2), 2700, .09, .06), V.C1 + .25 + k * .17, .035)      # pájaros
-[pelota(q, .32) for q in V.T_J]; pelota(V.T_J[-1] + .62, .2); boing(V.T_SEN, .06, 400, 700, .18); pelota(V.T_PEG, .5); fiu(V.T_PEG + .05, .5, 500, 1300, .10)
-pelota(V.T_PAR, .55); A(m.hit(110, 50, .2, .1), V.T_PAR, .3); fiu(V.T_PAR + .03, .45, 1300, 500, .12); pelota(V.T_PAR + .55, .22); pelota(V.T_K2, .5); fiu(V.T_K2 + .04, V.T_SAB - V.T_K2, 500, 1500, .11)
-tela(V.T_SAB, .50, .55); A(m.sweep(420, 120, .55, .4), V.T_SAB + .02, .14); q = V.T_SAB + .32 + ((1.32 - .15) / 3.4) ** .5; pelota(q, .20); pelota(q + .38, .10); cristal(V.T_CAE + .2, .06, 3136); risa(V.T_CAE + .3, 494, .04)
+[pelota(q, .32) for q in V.T_J]; pelota(V.T_J[-1] + .72, .2); boing(V.T_SEN, .06, 400, 700, .18); pelota(V.T_PEG, .5); fiu(V.T_PEG + .03, .25, 500, 1500, .14)
+pelota(V.T_PAR, .55); A(m.hit(110, 50, .2, .1), V.T_PAR, .3); fiu(V.T_PAR + .08, .3, 1300, 600, .10); pelota(V.T_CAB, .5); boing(V.T_CAB + .02, .16, 300, 620, .3); pelota(V.T_K2, .5); fiu(V.T_K2 + .04, V.T_SAB - V.T_K2, 500, 1500, .11)
+tela(V.T_SAB, .50, .55); A(m.sweep(420, 120, .55, .4), V.T_SAB + .02, .14); tela(V.T_SUELTA - .1, .18, .4); q = V.T_CAE; pelota(q, .30); pelota(q + .31, .12); cristal(V.T_CAE + .2, .06, 3136); risa(V.T_CAE + .3, 494, .04)
 # ---- 13: la nube ----
 fiu(V.C2 - .1, .25, 2300, 500, .2); enjambre(V.C2 + .05, V.T_IMP - V.C2 + .1, .42)
 x = tt(V.T_IMP - V.C2); A(np.sin(2 * np.pi * (48 * x + 9 * x * x)) * (x / x[-1]) ** 1.5, V.C2, .24)

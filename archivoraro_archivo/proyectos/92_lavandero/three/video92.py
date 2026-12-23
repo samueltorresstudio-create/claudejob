@@ -94,7 +94,7 @@ T_BU = T0[6] - .25; T_OYE = tw(6, "«Oye,"); T_PLOF = ult(6) + .02
 T_SALE = T0[7] - .10; T_FU = T_SALE + .62              # la cámara atraviesa la ropa y sale fuera · se gira hacia el castillo
 T_GN = T_FU + 1.80; T_GIRA = tw(7, "parte") - .10
 T_DISP = tw(8, "¡Disparad…"); T_TODO = tw(8, "todo!»"); T_ERR = tw(9, "error.") - .08
-C1 = T0[10] - .05; T_PAR = tw(11, "rebota.") - .10; T_PEG = T_PAR - .52; T_K1 = T_PEG - .30; T_J = [tw(10, "chutar") - .05, tw(10, "chutar") + .55, tw(10, "chutar") + 1.15]; T_SEN = tw(10, "ropa") - .10; T_K2 = tw(11, "Contra", 1) + .10; T_SAB = tw(11, "suelta…") - .12; T_CAE = tw(11, "cae.") + .05
+C1 = T0[10] - .05; T_PAR = tw(11, "rebota.") - .10; T_PEG = T_PAR - .27; T_K1 = T_PEG - .40; T_CAB = T_PAR + .36; T_J = [tw(10, "chutar") - .05, tw(10, "chutar") + .55, tw(10, "chutar") + 1.15]; T_SEN = tw(10, "ropa") - .10; T_SAB = tw(11, "suelta…") - .10; T_K2 = T_SAB - .30; T_CAE = tw(11, "cae.") + .02
 C2 = T0[12] - .08; T_SOL = tw(12, "tapan"); T_IMP = T0[13] - .12
 T_FUE = T0[14] - .15; T_FI = tw(14, "fuego…") - .25; T_FIN_F = tw(14, "apaga.") - .10
 T_TELE = T0[15] - .28; T_MANO = tw(15, "mano"); T_VAC = tw(15, "vacío.")
@@ -329,35 +329,61 @@ def general_huye(t):
     return PH("gn", [x, hf(x, z) + .04 + .16 * b, z], "k_sorpresa", F(330, -420 + 60 * s), F(330, -420 - 60 * s), nuca=1, legIK=dict(hip=[0, 20], L=[-40, -230 * max(0, s)], R=[40, -230 * max(0, -s)], kneeOut=.6), head=[0, 14 * b, 9 * s], lean=round(6 * s, 1))
 # ================= patio =================
 PX = 200.0
+PARED = [PX - 1.80 + .15, 1.35, .25]; TC = [PX + 1.40, 1.27, 0.0]; TN = [-.867, .498]      # golpe en la pared · centro de la sábana y hacia dónde mira
+LEN = 3.0; T_SUELTA = T_CAE - .47                                                        # la sábana se hincha despacio y suelta el balón
+def bolsa(t):   # cuánto se hunde la tela (igual que en extra92.js)
+    q = (t - T_SAB) / LEN
+    if q < 0: return 0
+    g = q / .07 if q < .07 else math.exp(-(q - .07) * 3.3) * math.cos((q - .07) * 7.5)
+    return 1.05 * math.tanh(1.40 * g / 1.05)
+def arco(a, b, u, h): p = mix(a, b, u); p[1] += 4 * h * u * (1 - u); return p
 def balon(t):
-    P0 = [PX - .42, .15, .70]
-    if t < T_PEG:   # toques con el pie: sube y baja, y se queda en el suelo
-        J = [C1 - .25] + T_J + [T_J[-1] + .62]
-        for a, b in zip(J, J[1:]):
-            if a <= t < b: u = lin(a, b, t); y0 = .42; y1 = .42 if b != J[-1] else .15; return [P0[0] + .05 * math.sin(a * 9), y0 + (y1 - y0) * u + 1.15 * 4 * u * (1 - u) * .8, .78], 5 * t
-        w = t - J[-1]; return [P0[0], .15 + .16 * abs(math.sin(w * 11)) * math.exp(-w * 7), .72], 5 * J[-1]
-    W1 = [PX - 1.15, 1.38, -3.08]; R1 = [PX + .30, .15, .95]; T2 = T_K2; S1 = [PX + 1.22, 1.32, -1.42]
-    if t < T_PAR: u = lin(T_PEG, T_PAR, t); p = mix(P0, W1, u); p[1] += .55 * math.sin(pi * u); return p, 14 * (t - T_PEG)
-    b1 = T_PAR + .55
-    if t < b1: u = lin(T_PAR, b1, t); p = mix(W1, [PX - .25, .15, .6], u); p[1] = W1[1] + (.15 - W1[1]) * u + 1.0 * math.sin(pi * u); return p, -12 * (t - T_PAR)
-    if t < T2: u = lin(b1, T2 - .12, t); p = mix([PX - .25, .15, .6], R1, eo(u, 2)); p[1] += .32 * abs(math.sin(pi * u * 2)) * (1 - u); return p, -6 * (t - T_PAR)
-    if t < T_SAB: u = lin(T2, T_SAB, t); p = mix(R1, S1, u); p[1] += .30 * math.sin(pi * u); return p, 15 * (t - T2)
-    w = t - T_SAB; e = eo(w / .32, 3); p = [S1[0] + .02 * w, S1[1], S1[2] - .62 * e]
-    if t > T_SAB + .32: q = t - T_SAB - .32; p[2] = S1[2] - .62 + .50 * eo(q / .5, 2); y = S1[1] - 3.4 * q * q; q2 = math.sqrt((S1[1] - .15) / 3.4); p[1] = y if q < q2 else .15 + .16 * abs(math.sin((q - q2) * 8)) * math.exp(-(q - q2) * 4); p[2] += .55 * eo(max(0, q - q2) / 1.2, 2)
-    return p, 3 * w
+    J = [(C1 - .35, [PX - .44, .50, .80]), (T_J[0], [PX - .40, .50, .80]), (T_J[1], [PX + .26, .66, .78]), (T_J[2], [PX + .02, 1.44, .84]), (T_J[2] + .72, [PX - .26, .15, .80])]
+    P0 = [PX - .26, .15, .80]; CAB = [PX - .16, 1.34, .66]; VOL = [PX + .52, .62, .72]
+    if t < J[-1][0]:
+        for (a, p), (b, q) in zip(J, J[1:]):
+            if a <= t < b: return arco(p, q, lin(a, b, t), {T_J[0]: .62, T_J[1]: .95, T_J[2]: .52}.get(b, .22)), 6 * t
+    if t < T_PEG: w = t - J[-1][0]; return [P0[0], .15 + .12 * abs(math.sin(w * 13)) * math.exp(-w * 9), .80], 6 * J[-1][0]
+    if t < T_PAR: return arco(P0, PARED, lin(T_PEG, T_PAR, t), .10), 0 if t > T_PAR - .04 else 24 * (t - T_PEG)
+    if t < T_PAR + .10: k = math.sin(pi * lin(T_PAR, T_PAR + .10, t)); return [PARED[0] - .07 * k, PARED[1], PARED[2]], 0
+    if t < T_CAB: return arco(PARED, CAB, lin(T_PAR + .10, T_CAB, t), .10), -16 * (t - T_PAR)
+    if t < T_K2: return arco(CAB, VOL, lin(T_CAB, T_K2, t), .42), 7 * (t - T_CAB)
+    b = bolsa(t); r = .17; S0 = [TC[0] + TN[0] * r, TC[1], TC[2] + TN[1] * r]
+    if t < T_SAB: return arco(VOL, S0, lin(T_K2, T_SAB, t), .06), 26 * (t - T_K2)
+    p = [S0[0] - TN[0] * b, S0[1] + .06 * b, S0[2] - TN[1] * b]
+    if t < T_SUELTA: return p, 26 * (T_SAB - T_K2) + 5 * eo(lin(T_SAB, T_SAB + .5, t), 2)
+    q = t - T_SUELTA; T_ = T_CAE - T_SUELTA; b0 = bolsa(T_SUELTA); y0 = S0[1] + .06 * b0; g0 = 26 * (T_SAB - T_K2) + 5
+    x = lambda o: [S0[0] + TN[0] * (o - b0), S0[2] + TN[1] * (o - b0)]
+    if q < T_: u = q / T_; a = x(.30 * u); return [a[0], y0 - (y0 - .15) * u * u, a[1]], g0 - 2 * q
+    e = q - T_; a = x(.30 + .28 * eo(min(1, e / .6), 2)); return [a[0], .15 + .17 * abs(math.sin(e * 10)) * math.exp(-e * 5.5), a[1]], g0 - 2 * T_ - 2.2 * eo(min(1, e / .6), 2)
+def aplasta(t):
+    for a, d, k in ((T_PAR, .10, .50), (T_CAB, .08, .30)):
+        if a <= t < a + d: u = math.sin(pi * lin(a, a + d, t)); return [round(1 - k * u, 3), round(1 + .5 * k * u, 3), round(1 + .5 * k * u, 3)]
+    if T_CAE <= t < T_CAE + .09: u = math.sin(pi * lin(T_CAE, T_CAE + .09, t)); return [round(1 + .1 * u, 3), round(1 - .2 * u, 3), round(1 + .1 * u, 3)]
+    return None
 def nino(t):
-    x = keys([(C1, [PX + .12]), (T_K1, [PX + .14]), (T_PEG + .3, [PX + .12]), (T_PAR + .5, [PX - .10]), (T_K2 - .1, [PX - .06]), (T_SAB, [PX + .10]), (T_CAE + 1, [PX + .02])], t)[0]; z = keys([(C1, [1.3]), (T_K1, [1.15]), (T_PEG + .3, [1.0]), (T_PAR + .5, [1.35]), (T_K2 - .1, [1.32]), (T_SAB, [1.2]), (T_CAE + 1, [1.25])], t)[0]; f = [x, 0, z]
-    T_GI = T_SAB + 1.0; gi = lin(T_GI, T_GI + .18, t); nuc = gi < .5; sx = abs(math.cos(pi * gi)) * .92 + .08; k = {}; lg, br = anda((2.0 - z) * 1.4 + abs(x - PX) * .6, 1, 1.18); v = 1 if T_PAR + .2 < t < T_K2 - .15 else 0; k["legIK"] = lg if v else None; L = F(120, 100 + 60 * br * v); R = F(120, 100 - 60 * br * v); hd = [3 * math.sin(t * 4), 4 * math.sin(t * 5), 4 * math.sin(t * 3)]; lean = 0; f[1] = .02 * abs(br) * v
-    for a in T_J + [C1 - .25]:   # cada toque: levanta el pie izquierdo
-        if a - .22 < t < a + .22: c = math.sin(pi * lin(a - .22, a + .22, t)); k["legIK"] = dict(hip=[0, 6], L=[-70 * c, -190 * c], R=[0, 0], rotL=-20 * c, kneeOut=.5); L = F(120 + 90 * c, 100 - 120 * c); R = F(120 + 90 * c, 100 - 150 * c); hd = [-6 * c, 8 * c, -6 * c]; lean = 5 * c
-    if T_SEN - .2 < t < T_K1 - .1: u = math.sin(pi * lin(T_SEN - .2, T_K1 - .1, t)) ** .6; R = F(120 + 200 * u, 100 - 330 * u + 20 * math.sin(t * 14) * u, front=1); hd = [9 * u, -4 * u, 6 * u]; lean = 4 * u      # señala la ropa tendida
-    for a in (T_PEG, T_K2):
-        if a - .28 < t < a + .35: c = ss(a - .28, a - .06, t); s = eo((t - a + .06) / .12, 3) if t > a - .06 else 0; q = 1 - ss(a + .1, a + .35, t); pie = [(120 * c - 60 * s) * q, (-170 * c - 130 * s) * q]; k["legIK"] = dict(hip=[0, 10], L=[0, 0], R=pie, rotR=30 * c * q, kneeOut=.5) if a == T_K2 else dict(hip=[0, 10], R=[0, 0], L=[-pie[0], pie[1]], rotL=-30 * c * q, kneeOut=.5); L = F(120 + 150 * c * q, 100 - 230 * c * q); R = F(120 + 150 * c * q, 100 - 200 * c * q); lean = (-8 * c + 12 * s) * q; hd = [0, -8 * s * q, 6 * s * q]
-    if T_PAR <= t < T_PAR + .5: u = math.sin(pi * lin(T_PAR, T_PAR + .5, t)); L = F(260 * u + 100, -330 * u); R = F(260 * u + 100, -330 * u); hd = [0, 26 * u, 0]; k["squash"] = round(.10 * u, 3)      # se agacha: el balón vuelve
-    face = "k_sorpresa" if t < T_GI + .75 else "k_contento"
-    if T_SAB < t < T_GI: u = ss(T_SAB, T_SAB + .3, t); f[1] = .13 * abs(math.sin(pi * lin(T_SAB + .08, T_SAB + .42, t))); lean = 6 * math.sin((t - T_SAB) * 7); L = F(120 + 100 * u, 100 - 330 * u + 20 * math.sin(t * 9)); R = F(120 + 100 * u, 100 - 330 * u - 20 * math.sin(t * 9)); hd = [4 * math.sin(t * 6), -8, 5 * math.sin(t * 5)]
-    if not nuc: b = abs(math.sin(t * 8)); L = F(230, -120 - 40 * b); R = F(230, -120 - 40 * b); hd = [0, 6 * b, 6 * math.sin(t * 6)]; f[1] = .03 * b
-    return PH("ni", f, face, L, R, nuca=1 if nuc else None, sx=round(sx, 3), head=[round(q, 1) for q in hd], lean=round(lean, 1), **k)
+    x, z = keys([(C1, [PX, .50]), (T_SEN, [PX, .50]), (T_K1, [PX + .06, .48]), (T_PEG, [PX - .02, .48]), (T_PAR, [PX + .02, .46]), (T_CAB, [PX - .06, .46]), (T_CAB + .30, [PX + .14, .44]), (T_K2, [PX + .16, .44]), (T_SAB + .35, [PX + .40, .44]), (T_CAE, [PX + .42, .44]), (C2, [PX + .44, .44])], t); f = [x, 0, z]; k = {}
+    b = math.sin(t * 9); L = F(150 + 20 * b, 60 - 20 * b); R = F(150 - 20 * b, 60 + 20 * b); hd = [3 * math.sin(t * 5), 3 * math.sin(t * 6), 3 * math.sin(t * 4)]; lean = 2 * math.sin(t * 4.5); face = "k_chulo" if t < T_J[1] - .1 else "k_contento"
+    def pata(c, s, lado, sube=300, abre=300):   # c: carga hacia atrás, s: patada hacia fuera (lado -1 izquierda, 1 derecha)
+        P = [lado * (abre * s - 150 * c), -sube * s - 150 * c]; o = dict(hip=[-lado * 16 * s, 8], L=[0, 0], R=[0, 0], kneeOut=.5)
+        if lado < 0: o["L"] = P; o["rotL"] = 40 * s - 20 * c
+        else: o["R"] = P; o["rotR"] = -40 * s + 20 * c
+        return o
+    for n, a in enumerate([C1 - .35] + T_J):   # toques: pie, pie, rodilla, cabeza
+        if a - .2 < t < a + .2:
+            c = math.sin(pi * lin(a - .2, a + .2, t))
+            if n < 3: k["legIK"] = pata(0, c, -1 if n < 2 else 1, 230 if n < 2 else 330, 130 if n < 2 else 80); hd = [(-5 if n < 2 else 5) * c, 10 * c, -5 * c]; lean = (4 if n < 2 else -4) * c; L = F(150 + 130 * c, 60 - 180 * c); R = F(150 + 130 * c, 60 - 180 * c)
+            else: f[1] = .10 * c; hd = [0, -14 * c, 0]; L = F(150 + 120 * c, 60 + 60 * c); R = F(150 + 120 * c, 60 + 60 * c); k["squash"] = round(-.05 * c, 3)
+    if T_SEN + .1 < t < T_K1: u = ss(T_SEN + .1, T_SEN + .35, t) * (1 - ss(T_K1 - .22, T_K1, t)); R = F(150 + 190 * u, 60 - 270 * u + 26 * math.sin(t * 13) * u, front=1); L = F(150 + 60 * u, 60 + 50 * u); hd = [8 * u, -5 * u, 7 * u]; lean = 5 * u; f[1] = .035 * abs(math.sin(t * 9)) * u      # señala la ropa tendida
+    if T_K1 <= t < T_PAR + .04:   # chut a la izquierda, a la pared
+        c = ss(T_K1, T_PEG - .06, t) * (1 - ss(T_PEG - .06, T_PEG + .02, t)); s_ = eo(lin(T_PEG - .06, T_PEG + .04, t), 3) * (1 - ss(T_PEG + .12, T_PAR + .04, t)); k["legIK"] = pata(c, s_, -1); lean = 13 * c - 15 * s_; hd = [-8 * s_, -6 * c, -6 * s_]; L = F(170 + 130 * c + 60 * s_, 60 - 230 * c - 60 * s_); R = F(170 + 130 * c + 120 * s_, 60 - 160 * c - 260 * s_); face = "k_esfuerzo" if t < T_PEG + .1 else "k_contento"
+    if T_PAR + .04 <= t < T_CAB: u = ss(T_PAR + .04, T_CAB, t); face = "k_sorpresa"; hd = [-5 * u, -5 * u, -4 * u]; L = F(150 + 120 * u, 60 - 300 * u); R = F(150 + 120 * u, 60 - 300 * u); lean = 3 * u; k["squash"] = round(-.04 * u, 3)      # ¡que vuelve!
+    if T_CAB <= t < T_CAB + .42: y = t - T_CAB; e = math.exp(-y * 6); q = 1 - ss(T_CAB + .25, T_CAB + .42, t); face = "k_esfuerzo" if y < .20 else "k_rabia"; hd = [14 * e * q, 22 * e * q, 15 * e * math.cos(y * 16) * q]; lean = 13 * e * q; L = F(270, -240 + 200 * ss(0, .3, y)); R = F(270, -240 + 200 * ss(0, .3, y)); k["squash"] = round(.17 * e * math.cos(y * 20) * q, 3); f[1] = .07 * math.sin(pi * lin(0, .26, y))      # ¡clonc! en la cabeza
+    if T_CAB + .42 <= t < T_SAB + .06:   # volea con rabia a la derecha
+        c = ss(T_CAB + .28, T_K2 - .06, t) * (1 - ss(T_K2 - .06, T_K2 + .02, t)); s_ = eo(lin(T_K2 - .06, T_K2 + .04, t), 3) * (1 - ss(T_K2 + .16, T_SAB + .06, t)); k["legIK"] = pata(c, s_, 1, 400, 340); lean = -14 * c + 17 * s_; hd = [9 * s_, -6 * c, 7 * s_]; L = F(170 + 130 * c + 130 * s_, 60 - 180 * c - 280 * s_); R = F(170 + 130 * c + 60 * s_, 60 - 240 * c - 60 * s_); f[1] = .12 * s_; face = "k_rabia"
+    if t >= T_SAB + .06:   # se queda mirando y luego lo celebra
+        u = ss(T_SAB + .06, T_SAB + .34, t); v = ss(T_CAE + .02, T_CAE + .16, t); w = math.sin(t * 12); face = "k_sorpresa" if t < T_CAE + .06 else "k_contento"; hd = [8 * u, -6 * u + 5 * math.sin(t * 7), 5 * math.sin(t * 5)]; lean = 6 * u * (1 - v) + 4 * w * v; L = F(150 + 110 * u, 60 - 180 * u - 190 * v + 24 * w); R = F(150 + 110 * u, 60 - 180 * u - 190 * v - 24 * w); f[1] = .10 * abs(math.sin((t - T_CAE) * 10)) * v + .015 * abs(w) * u; k["squash"] = round(.03 * w * u, 3)
+    return PH("ni", f, face, L, R, head=[round(q, 1) for q in hd], lean=round(lean, 1), **k)
 # ================= cámara =================
 def sway(p, T, k=1): return [p[0] + .018 * k * N(T * 1.3, 1), p[1] + .013 * k * N(T * 1.1, 2), p[2] + .012 * k * N(T * .9, 3)]
 K1 = [(0, [.52, 1.92, 3.20, .04, 1.18, -1, 46]), (1.2, [.36, 1.84, 3.00, -.02, 1.22, -1, 46]), (T_ZO, [.34, 1.92, 2.65, .06, 1.22, -2, 45]),
@@ -376,7 +402,7 @@ def cam_fuera(t):   # sale por entre la ropa, se gira hacia el castillo y retroc
     if t > T_FU + .55: lk = mix(lk, [.40, -3.55, -14], ss(T_FU + 1.0, T_GN, t)); lk = mix(lk, [GX + .02, GY + 1.42, GZ], ss(T0[9] - .3, T_ERR, t))
     f = 47 + 8 * math.sin(pi * q) - 5 * ss(T_FU, T_GN, t) - 1 * ss(T_GN, T_GIRA, t) - 5 * ss(T0[9] - .2, T_ERR + .1, t); return sway(P, t, .8), lk, f
 def cam_patio(t):
-    v = keys([(C1, [PX + .30, 1.35, 4.7, PX + .10, .95, -1, 46]), (T_SEN, [PX + .30, 1.32, 4.45, PX + .16, .98, -1.5, 46]), (T_PEG, [PX + .12, 1.32, 4.45, PX - .16, 1.00, -2, 46]), (T_PAR, [PX + .08, 1.32, 4.35, PX - .22, 1.02, -2, 46]), (T_K2, [PX + .55, 1.32, 4.5, PX + .22, .98, -1, 46]), (T_SAB, [PX + .66, 1.30, 4.6, PX + .48, 1.00, -1.3, 46]), (T_SAB + .4, [PX + .70, 1.26, 4.35, PX + .50, 1.02, -1.4, 46]), (T_CAE, [PX + .62, 1.20, 4.3, PX + .40, .92, -.8, 45]), (C2, [PX + .52, 1.18, 4.1, PX + .34, .92, -.5, 44])], t); return sway(v[:3], t, .8), v[3:6], v[6]
+    v = keys([(C1, [PX + .02, 1.02, 3.95, PX + .02, .92, 0, 46]), (T_J[1], [PX + .10, 1.05, 4.05, PX + .10, 1.00, 0, 46]), (T_SEN + .55, [PX + .26, 1.12, 4.45, PX + .40, 1.02, 0, 46]), (T_K1, [PX + .15, 1.12, 4.35, PX + .10, 1.00, 0, 46]), (T_PEG, [PX - .08, 1.15, 4.30, PX - .38, 1.02, 0, 46]), (T_PAR, [PX - .30, 1.22, 4.00, PX - 1.28, 1.16, .1, 46]), (T_PAR + .14, [PX - .30, 1.22, 3.95, PX - 1.22, 1.16, .1, 46]), (T_CAB + .04, [PX - .10, 1.18, 4.05, PX - .46, 1.08, .1, 46]), (T_K2, [PX + .22, 1.12, 4.15, PX + .38, 1.02, 0, 46]), (T_SAB, [PX + .36, 1.12, 4.35, PX + .96, 1.04, 0, 46]), (T_SAB + .40, [PX + .36, 1.16, 4.30, PX + 1.20, 1.10, -.1, 46]), (T_CAE, [PX + .40, 1.02, 4.20, PX + .86, .58, 0, 46]), (C2, [PX + .42, .98, 4.15, PX + .82, .56, 0, 46])], t); return sway(v[:3], t, .8), v[3:6], v[6]
 K2 = [(C2, [-.10, .95, 3.9, .02, 1.85, -1, 52]), (T_SOL + .3, [-.05, .92, 3.95, .04, 2.05, -1, 53]), (T_IMP - .1, [.0, 1.10, 3.95, .05, 1.55, -1, 50]), (T_IMP + .35, [-.05, 1.42, 3.80, .05, 1.20, -.5, 47]), (T_IMP + 1.15, [1.35, 1.42, 2.95, 1.50, 1.24, -.7, 47]), (T_IMP + 2.15, [2.30, 1.40, 2.85, 2.42, 1.26, -.7, 47]), (T_IMP + 2.9, [1.45, 1.44, 3.7, 1.32, 1.22, -.7, 48]), (T_FI - .15, [.42, 1.48, 4.55, .40, 1.20, -.7, 50]), (T_FI + .8, [.34, 1.47, 4.30, .38, 1.24, -.7, 50]), (T_FIN_F, [.36, 1.50, 4.05, .38, 1.24, -.7, 50]),
       (T_TELE, [.20, 1.90, 2.9, .10, 1.50, -1, 46]), (T_TELE + .38, [.42, 2.95, .85, GX + .1, GY + 1.25, GZ, 11.5]), (T_VAC, [.45, 2.95, .80, GX, GY + 1.30, GZ, 9.6]), (T_REC, [.45, 2.95, .82, GX, GY + 1.30, GZ, 9.2]), (T_REC + .42, [.18, 1.65, 3.65, .14, 1.20, -.4, 47]), (T_COGE + .4, [.12, 1.55, 3.95, .18, 1.16, -.3, 47]), (T_YA + .2, [.18, 1.54, 3.95, .22, 1.16, -.3, 47]), (T_TR3, [.28, 1.54, 3.80, .28, 1.18, -.3, 47]), (T_MIL - .15, [.24, 1.58, 3.65, .20, 1.16, -.3, 47]), (T_MIL + .35, [.12, 1.95, 4.55, .12, 1.00, -.3, 48]), (T_DEV, [.10, 1.85, 4.05, .10, 1.10, -.6, 48]),
       (T_SUE - .05, [.10, 1.95, 3.75, .10, 1.30, -2, 47]), (T_SUE + .22, [.12, 2.6, 2.3, .15, 1.0, -9, 42]), (T_LLEGA, [.25, 3.10, .6, .2, -3.2, -27, 27]), (T_VU - .12, [.25, 3.10, .5, .1, -2.7, -31, 27]), (T_VU + .30, [.10, 1.56, 4.30, .10, 1.20, -.3, 46]), (T_LEV + .4, [.06, 1.54, 4.20, .08, 1.20, -.3, 46]), (T_LEV + 1.3, [-.04, 1.54, 4.55, -.03, 1.18, -.3, 46]), (T_Y + .4, [-.06, 1.54, 4.40, -.05, 1.20, -.3, 46]), (TOT, [-.04, 1.55, 4.05, -.04, 1.22, -.3, 46])]
@@ -411,15 +437,20 @@ def frame(i):
     te = dict(T=round(t, 3), w=round(viento(t), 3), items=telas(t), luz=.42)
     if patio:
         p, l, f = cam_patio(t); s["mood"] = "patio"; b, g = balon(t); pos["balon"] = r3(b); rot["balon"] = [round(-g, 3), round(g * .3, 3), 0]; ch = [nino(t)]
-        te["items"] = dict(P1=dict(drop=1, hits=[[round((b[0] - 200.35) / 1.75, 3) if t > T_SAB else .5, .5, T_SAB - .02, .95, .42], [.5, .55, T_SAB + .16, .55, .5]] if t > T_SAB - .05 else []), P2=dict(drop=1)); te["w"] = .55; te["luz"] = .30; hide += ["bandera"]
-        y = t - T_PEG
-        for a in (T_PEG, T_K2):
-            y = t - a
-            if 0 <= y < .4: bg.append(dict(t="masa", b=polvareda([balon(a)[0][0], .02, balon(a)[0][2] + .1], y, 9, .06, 30, .5), col="#8fb45c", som="#7a9a50", ink=0, ic="#4e6a34"))
-        y = t - T_PAR
-        if 0 <= y < .30: fx += [dict(t="aro", p=[PX - 1.15, 1.38, -3.1], r=round(.12 + 1.6 * y, 2), w=round(16 * (1 - y / .3), 1), a=round(1 - y / .3, 2))]; bg.append(dict(t="masa", b=polvareda([PX - 1.15, 1.32, -3.1], y, 10, .07, 33, .6), col="#f2ead8", som="#cfc2a4", ink=.5, ic="#8a7a5a"))
-        sacude(fx, t, T_PAR, 14, 18, i, .3)
-        if T_SAB <= t < T_SAB + .25: y = t - T_SAB; fx.append(dict(t="aro", p=[PX + 1.22, 1.3, -1.5], r=round(.2 + 1.2 * y, 2), w=round(9 * (1 - y / .25), 1), a=round(.7 * (1 - y / .25), 2)))
+        te["items"] = dict(P1=dict(drop=1, wi=.45, cap=1.05, hits=[[.5, .5, T_SAB, 1.40, .50, LEN]] if t >= T_SAB else []), P2=dict(drop=1), P3=dict(drop=1), P4=dict(drop=1), P5=dict(drop=1)); te["w"] = .55; te["luz"] = .30; hide += ["bandera"] + ([] if t >= T_PAR + .03 else ["grieta"])
+        e = aplasta(t)
+        if e: s["esc"] = e
+        if T_PEG < t < T_PAR + .06 or T_K2 < t < T_SAB + .06 or T_PAR + .1 < t < T_CAB + .03:   # estela del balón
+            a0 = T_PEG if t < T_PAR + .08 else T_PAR + .1 if t < T_CAB + .05 else T_K2; fx.append(dict(t="rastro", pts=[r3(balon(max(a0, t - .15 + .15 * n / 7))[0]) for n in range(8)], w=26 if a0 != T_PAR + .1 else 16, a=.75))
+        for a in (T_PEG, T_K2):   # golpe del pie
+            y = t - a; q = balon(a)[0]
+            if 0 <= y < .4: bg.append(dict(t="masa", b=polvareda([q[0], .02, q[2] - .1], y, 9, .06, 30, .5), col="#8fb45c", som="#7a9a50", ink=0, ic="#4e6a34"))
+        y = t - T_PAR; q = [PX - 1.78, 1.35, .25]
+        if .03 <= y < .42: bg.append(dict(t="masa", b=[[round(q[0] + .12 + 1.5 * eo(y / .5, 2) * (.3 + H(n, 41)) * .7, 3), round(q[1] + (H(n, 42) - .35) * 1.3 * eo(y / .5, 2) - 1.6 * y * y, 3), round(q[2] + (H(n, 43) - .3) * .8 * y, 3), round((.03 + .06 * H(n, 44)) * (1 - y / .42), 4)] for n in range(24)], col="#f2ead8", som="#cfc2a4", ink=.6, ic="#8a7a5a"))
+        if 0 <= y < .16: fx.append(dict(t="conc", x=440, y=800, r0=round(330 + 900 * y), sd=n2, a=round(.8 * (1 - y / .16), 2), col="rgba(255,252,240,.9)"))
+        sacude(fx, t, T_PAR, 22, 26, i, .5); sacude(fx, t, T_CAB, 10, 16, i, .3)
+        y = t - T_SAB
+        if 0 <= y < .25: fx.append(dict(t="conc", x=620, y=860, r0=round(420 + 700 * y), sd=n2, a=round(.5 * (1 - y / .25), 2), col="rgba(255,252,240,.8)"))
         if t < C1 + .14: fx.append(dict(t="barrido", dx=round(500 * (1 - (t - C1) / .14))))
         if t > C2 - .10: fx.append(dict(t="barrido", dx=round(600 * ss(C2 - .10, C2, t))))
     elif fuera and t >= T_SALE + .34:
