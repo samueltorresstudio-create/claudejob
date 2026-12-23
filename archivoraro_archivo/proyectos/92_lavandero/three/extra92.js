@@ -51,7 +51,7 @@ export function extra({THREE,scene,MAT,GRAD,inkM,inkThin,tex,blot,grain,G,cam,rn
   y+=.045*vv*Math.abs(Math.sin(ph*.5))*wi;let b=0;for(const H of it.hits||[]){const q=T-H[2];if(q<0||q>2.2)continue;const du=(u-H[0])*w,dv=(vv-H[1])*h,r=H[4]||.30,g=q<.07?q/.07:Math.exp(-(q-.07)*3.3)*Math.cos((q-.07)*7.5);b+=H[3]*g*Math.exp(-(du*du+dv*dv)/(r*r));}
   const cap=.85;b=cap*Math.tanh(b/cap);z+=b*(S.sg??1)*(D[0]>100?-1:1);y+=Math.abs(b)*.22*vv;
   if(dr<1){const q=Math.max(0,v-.86)/.14;z+=.07*Math.sin(q*7);y+=.02*Math.cos(q*7);}
-  if(it.lado)z=zc+(z-zc)*it.lado;return [x,y,z];}
+  if(it.lado){const zr=top?top[2]:zc;z=zr+(z-zr)*it.lado;}return [x,y,z];}
  const PINZ=new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(.026,.12,.03).translate(-.012,0,.016),new THREE.BoxGeometry(.026,.12,.03).translate(-.012,0,-.016)]),new THREE.MeshToonMaterial({color:0xc98b4a,gradientMap:GRAD}),60);PINZ.name='pinzas';PINZ.frustumCulled=false;PINZ.castShadow=true;scene.add(PINZ);
  const PINK=new THREE.InstancedMesh(PINZ.geometry,inkM,60);PINK.name='pinzas';PINK.frustumCulled=false;scene.add(PINK);
  // ================= FLECHAS =================
@@ -59,7 +59,7 @@ export function extra({THREE,scene,MAT,GRAD,inkM,inkThin,tex,blot,grain,G,cam,rn
   const c=g=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);return g;};const todo=mergeGeometries([c(sh),c(pn),...pl.map(c)]);
   for(const [k,g,m] of [['s',sh,new THREE.MeshToonMaterial({color:0xb98a56,gradientMap:GRAD})],['p',pn,new THREE.MeshToonMaterial({color:0x8e979c,gradientMap:GRAD})],['f',mergeGeometries(pl.map(c)),new THREE.MeshToonMaterial({color:0xc23a30,gradientMap:GRAD})],['i',todo,inkM]]){const I=new THREE.InstancedMesh(g,m,NF);I.name='flechas_'+k;I.frustumCulled=false;I.castShadow=k!=='i';scene.add(I);FG[k]=I;}}
  const llamaT=tex(96,192,(g,w,h)=>{const L=(k,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(w/2,h*(1-.96*k));g.bezierCurveTo(w*(.5+.55*k),h*.62,w*(.5+.46*k),h*.97,w/2,h*.98);g.bezierCurveTo(w*(.5-.46*k),h*.97,w*(.5-.55*k),h*.62,w/2,h*(1-.96*k));g.fill();};L(1,'rgba(226,84,20,.92)');L(.74,'rgba(250,150,36,.97)');L(.45,'rgba(255,238,170,1)');});
- const haloT=tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,2,64,64,62);q.addColorStop(0,'rgba(255,190,90,.9)');q.addColorStop(.4,'rgba(255,130,40,.35)');q.addColorStop(1,'rgba(255,100,20,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
+ const haloT=tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,2,64,64,62);q.addColorStop(0,'rgba(255,170,70,.55)');q.addColorStop(.4,'rgba(255,120,30,.18)');q.addColorStop(1,'rgba(255,100,20,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
  const LL=[...Array(90)].map(()=>{const a=new THREE.Sprite(new THREE.SpriteMaterial({map:llamaT,transparent:true,depthWrite:false})),b=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));a.name=b.name='fx3_llama';a.center.set(.5,.1);scene.add(a,b);return [a,b];});
  const Y=V(0,1,0),_d=V(0,0,0),_p=V(0,0,0),_q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_s=V(1,1,1);let nf=0,nl=0;
  const flecha=(p,d,k=1)=>{if(nf>=NF)return;_d.set(...d).normalize();_q.setFromUnitVectors(Y,_d);_p.set(...p);_s.setScalar(k);_m.compose(_p,_q,_s);for(const a in FG)FG[a].setMatrixAt(nf,_m);nf++;};
