@@ -9,7 +9,7 @@ const C=c=>new THREE.Color(c),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,
 const nz=(x,z)=>Math.sin(x*.41+1.3)*Math.sin(z*.53-.7)+.6*Math.sin(x*.97+z*.61)+.4*Math.sin(x*1.9-z*1.3);
 export function gy(x,z){
   if(x<-150)return 0;
-  if(x>150){const u=x-VX;return .12*nz(u*.5,z*.5)*ss(6,16,Math.hypot(u,z))+1.6*ss(26,60,Math.hypot(u,z))*(1+.4*nz(u*.12,z*.12))+(z>22?ss(22,34,z)*2.2:0);}
+  if(x>150){const u=x-VX;return .12*nz(u*.5,z*.5)*ss(6,16,Math.hypot(u,z))*(1-ss(13,18,z))+1.6*ss(26,60,Math.hypot(u,z))*(1+.4*nz(u*.12,z*.12))*(1-ss(6,18,z))+2.03*ss(8,18,z)+7.0*ss(35,64,z)*(1+.16*nz(u*.2,2)*ss(38,50,z))-9*ss(66,88,z);}
   const d=Math.hypot(x*.7,z);let y=.05*nz(x*.9,z*.9)*ss(4,9,d);
   y+=-7.2*ss(-9,-26,z)+(7.2+HY)*ss(-38,-56,z)-3.5*ss(-70,-92,z);          // valle y colina del cazador
   y+=.9*nz(x*.16,z*.16)*ss(-14,-24,z)*(1-ss(-46,-55,z));
@@ -100,7 +100,7 @@ export function build(scene,{GRAD,inkM,inkMid,inkThin,tex,blot}){
   siembra(K,'seto',[[-3.6,HZ+1.6,.9],[3.8,HZ+1.8,.9],[-4.4,HZ-2.4,1],[4.6,HZ-2.0,1]].map(([x,z,s])=>at(x,z,{s})),{vari:2});
   // ================= VALLE DEL RECUERDO =================
   const VA=Z.valle;const vx=(x,z,o={})=>at(VX+x,z,o);
-  suelo(VA,VX,-80,80,-80,60,150,130,(x,z,q)=>{const u=x-VX;q.copy(C('#a7a65c')).lerp(C('#c2b36c'),cl(.5+.35*nz(u*.6,z*.6)));q.lerp(C('#a1845a'),.75*(1-ss(.3,2.6,Math.abs(((u+60+.9*nz(z*.3,2))%9)-4.5)))*(1-ss(14,26,Math.abs(u))));if(z>20)q.lerp(C('#8a7650'),.5);});
+  suelo(VA,VX,-80,80,-80,90,150,158,(x,z,q)=>{const u=x-VX;q.copy(C('#a7a65c')).lerp(C('#c2b36c'),cl(.5+.35*nz(u*.6,z*.6)));q.lerp(C('#a1845a'),.75*(1-ss(.3,2.6,Math.abs(((u+60+.9*nz(z*.3,2))%9)-4.5)))*(1-ss(14,26,Math.abs(u))));if(z>14){q.lerp(C('#a39a58'),.55*ss(14,20,z));q.lerp(C('#8a7048'),.6*(1-ss(3.2,6.5,Math.hypot(u*.8,(z-27)*.62))));if(z>33)q.lerp(C(Math.sin(z*.55+u*.05)>0?'#b7a85c':'#98a05a'),.6*ss(33,38,z));}});
   siembra(VA,'roble',[[-20,-14,1.1],[21,-18,1.2],[-26,-30,1.3],[27,-34,1.3],[-14,-42,1.3],[12,-46,1.3],[-34,-8,1.2],[35,-6,1.2],[2,-54,1.4],[-19,6,1.1],[20,8,1.15],[-27,18,1.2],[28,20,1.2]].map(([x,z,s])=>vx(x,z,{s})),{vari:3});
   siembra(VA,'chopo',[[-9,-50,1.1],[-7,-51,1.2],[18,-52,1.1],[-32,-44,1.2],[33,-46,1.1]].map(([x,z,s])=>vx(x,z,{s})),{vari:2});
   siembra(VA,'trigo',Array.from({length:520},()=>[RR(-26,26),RR(-34,17)]).filter(([x,z])=>Math.abs(((x+60+.9*nz(z*.3,2))%9)-4.5)>2.4).map(([x,z])=>vx(x,z,{s:RR(.9,1.4)})),{vari:3,ink:inkThin,shadow:false});
@@ -126,26 +126,40 @@ export function build(scene,{GRAD,inkM,inkMid,inkThin,tex,blot}){
   // ================= FONDO DETRÁS DEL CAMPAMENTO (+z) · el usuario: «cuando sale el tanque el fondo es entero blanco y es raro» =================
   // capas de colinas con bruma, árboles, pueblo y un banco de nubes blancas. Se escala entero según lo lejos que esté la cámara (anim) para que,
   // con los prismáticos, las colinas queden por debajo del cañón y detrás de la mitad blanca solo haya nube.
-  const FO=new THREE.Group();FO.name='fondoZ';FO.position.set(0,1.38,0);Z.camp.add(FO);const NU=new THREE.Group();NU.position.copy(FO.position);Z.camp.add(NU);const NUB=[];
+  function paisaje(par,px,py,pz,P){const FO=new THREE.Group();FO.name='fondoZ';FO.position.set(px,py,pz);par.add(FO);const NU=new THREE.Group();NU.position.copy(FO.position);par.add(NU);const NUB=[];
   {const capa=(z,hf,c0,c1,yb,x0=-330,x1=330,n=260)=>{const v=[],co=[],id=[],A=C(c0),B=C(c1);for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,h=hf(x);v.push(x,h,0,x,yb,0,x,-70,0);for(const q of [A,B,B])co.push(q.r,q.g,q.b);if(i<n){const k=i*3;id.push(k,k+1,k+3,k+1,k+4,k+3,k+1,k+2,k+4,k+2,k+5,k+4);}}
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('color',new THREE.Float32BufferAttribute(co,3));g.setIndex(id);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,fog:false,side:THREE.DoubleSide}));m.position.z=z;m.name='fondo';FO.add(m);return m;};
    const on=(a,b,s)=>x=>a+b*(.6*Math.sin(x*.021+s)+.3*Math.sin(x*.047+s*2.1)+.12*Math.sin(x*.11+s*3.3));
    const h1=on(20,8,.4),h2=on(14,6,2.2),h3=on(8.5,5,4.1),h4=on(2.6,2.6,1.2);
-   capa(262,h1,'#a9c3cb','#dbe6e2',4);capa(222,h2,'#a3bda6','#d6e2d0',2);capa(178,h3,'#93ae7f','#c9d6b0',-3);capa(132,h4,'#8aa463','#aebd80',-8);
+   capa(262,h1,P[0],P[1],4);capa(222,h2,P[2],P[3],2);capa(178,h3,P[4],P[5],-3);capa(132,h4,P[6],P[7],-8);
    // nubes: óvalos juntos con la base plana, sombra azulada por debajo
    const nube=(x,y,z,w,h,s,c,cs,vel)=>{const g=new THREE.Group();g.position.set(x,y,z);const n=7,mk=(col,dy,k,dz)=>{const a=[];for(let i=0;i<n;i++){const u=i/(n-1)*2-1,r=h*(.42+.58*Math.sqrt(1-u*u*.92))*(.86+.2*Math.sin(i*2.3+s));const q=new THREE.CircleGeometry(1,34);q.scale(w/n*1.55*k,r*k,1);q.translate(u*w*.8,r*.42+dy,dz);a.push(q);}const m=new THREE.Mesh(MG(a),new THREE.MeshBasicMaterial({color:col,fog:false,side:THREE.DoubleSide}));m.name='nubeF';g.add(m);};mk(cs,-h*.10,1,0);mk(c,h*.05,.96,-.5);g.userData={x,vel};NU.add(g);NUB.push(g);};
    // banco de nubes: montones de bolas REDONDAS en tres filas (la de atrás más alta y sombreada; la de delante, blanca y maciza, es la que se come el cañón)
    const banco=(z,base,alt,r0,paso,c,cs,s,vel)=>{const g=new THREE.Group();g.userData={x:0,vel};const A=[],B=[];let i=0;for(let x=-360;x<360;x+=paso*(.8+.4*Math.abs(Math.sin(i*1.9+s)))){i++;const m=.5+.5*Math.sin(x*.030+s)*Math.sin(x*.011+s*1.7),r=r0*(.62+.55*m)*(.9+.2*Math.sin(i*2.7+s)),y=base+alt*m-r;for(const [L,dy,k,dz] of [[B,0,1.0,.4],[A,-r*.13,.965,0]]){const q=new THREE.CircleGeometry(r*k,36);q.translate(x+(L===A?-r*.05:0),y+dy,dz+i*.002);L.push(q);const t=new THREE.PlaneGeometry(r*2.1,130);t.translate(x,y-65+dy,dz+i*.002);L.push(t);}}
      for(const [L,col] of [[B,cs],[A,c]]){const m=new THREE.Mesh(MG(L),new THREE.MeshBasicMaterial({color:col,fog:false,side:THREE.DoubleSide}));m.name='nubeF';g.add(m);}g.position.z=z;NU.add(g);NUB.push(g);};
-   banco(312,38,30,21,17,'#eef0ea','#fdfaf0',.7,.5);banco(306,30,22,18,15,'#f5f3e9','#fffcf3',2.9,.35);banco(300,27,12,15,13,'#faf6ea','#fffdf6',4.6,.2);
-   for(const [x,y,w,h,s] of [[-120,128,38,13,1.7],[25,146,46,15,2.9],[150,120,36,12,4.4],[-230,150,40,13,.6]])nube(x,y,320,w,h,s,'#fdf9ee','#d9e4e8',.9);
+   banco(312,38,30,21,17,P[8],P[9],.7,.5);banco(306,30,22,18,15,P[10],P[11],2.9,.35);banco(300,27,12,15,13,P[12],P[13],4.6,.2);
+   for(const [x,y,w,h,s] of [[-120,128,38,13,1.7],[25,146,46,15,2.9],[150,120,36,12,4.4],[-230,150,40,13,.6]])nube(x,y,320,w,h,s,P[14],P[15],.9);
    // árboles y pueblo sobre las dos colinas de delante, bañados en bruma
-   const bru=(m,k)=>{m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=false;const f=q=>{const b=q.clone();b.fog=false;if(b.color)b.color.lerp(C('#dfe8dc'),k);if(b.emissive){b.emissive=C('#dfe8dc');b.emissiveIntensity=.30*k*2;}return b;};if(o.material&&!o.material.isShaderMaterial)o.material=f(o.material);});};
+   const bru=(m,k)=>{m.traverse(o=>{if(!o.isMesh)return;o.castShadow=o.receiveShadow=false;const f=q=>{const b=q.clone();b.fog=false;if(b.color)b.color.lerp(C(P[16]),k);if(b.emissive){b.emissive=C(P[16]);b.emissiveIntensity=.30*k*2;}return b;};if(o.material&&!o.material.isShaderMaterial)o.material=f(o.material);});};
    const arb=(z,hf,n,k,s0,sd)=>{const L=[[],[]];for(let i=0;i<n;i++){const x=-170+340*(i+.5*R())/n;L[i%4===0?1:0].push({p:[x,hf(x)-.5,z-2-2*R()],s:s0*RR(.8,1.35)});}const g=new THREE.Group();FO.add(g);siembra(g,'roble',L[0],{vari:2,ink:inkThin,shadow:false,name:'fondo'});siembra(g,'chopo',L[1],{vari:1,ink:inkThin,shadow:false,name:'fondo'});bru(g,k);};
    arb(178,h3,34,.55,1.5);arb(132,h4,30,.30,1.25);
    const g=new THREE.Group();FO.add(g);for(const [x,w,k] of [[-34,7,0],[-25,6,1],[-15,7.5,2],[-44,6.5,1],[52,7,0],[61,6,2]])casa(g,x,h3(x)-1.2,174,w,3.8,4.4,['#e3d3ae','#d9c49a','#eadfc4'][k],['#a8644a','#8f5a44','#b0704f'][k],Math.PI+.2*Math.sin(x));
    {const x=-20,t=casa(g,x,h3(x)-1,176,9,5,5,'#e6dabb','#8a5a48',Math.PI);add(t,new THREE.BoxGeometry(3,11,3),T3(0xe0d2ae),[5,5.5,0],[0,0,0],inkThin);add(t,new THREE.ConeGeometry(2.4,5.4,4),T3(0x6d6a72),[5,13.7,0],[0,Math.PI/4,0],inkThin);}bru(g,.45);
   }
-  function anim(s){const t=s.t||0,x=s.p[0];{const d=ss(-14,-56,s.p[2]),k=1-.84*d,q=1-.66*d;FO.visible=NU.visible=s.p[2]<40;FO.scale.set(k,k,1);NU.scale.set(q,q,1);NUB.forEach(g=>{g.position.x=g.userData.x+t*g.userData.vel;});}Z.camp.visible=x>-150&&x<150;Z.valle.visible=x>=150;Z.coc.visible=x<=-150;Z.farolpie.visible=!!s.farolOn;Z.cajasP.position.set(s.cajasFuera?4.6:0,0,s.cajasFuera?3.4:0);LL.forEach((m,i)=>{m.scale.set(1+.2*Math.sin(t*11+i*2),1+.35*Math.sin(t*13+i*1.7),1);});MO.rotation.z=t*.35;ROPAS.forEach((m,i)=>{m.rotation.x=.16*Math.sin(t*2.3+i*1.1)+.08;});}
+  return {FO,NU,NUB};}
+  const PC=paisaje(Z.camp,0,1.38,0,['#a9c3cb','#dbe6e2','#a3bda6','#d6e2d0','#93ae7f','#c9d6b0','#8aa463','#aebd80','#eef0ea','#fdfaf0','#f5f3e9','#fffcf3','#faf6ea','#fffdf6','#fdf9ee','#d9e4e8','#dfe8dc']);
+  // detrás del cazador, en el recuerdo (segundos 9–12; el usuario: «el fondo está super soso y es como que levita»)
+  const PV=paisaje(VA,VX+18,17,40,['#a9b8b4','#e3dcc0','#a5ad82','#dcd3a6','#a3a567','#cfc48c','#98a058','#b9b070','#f1e3cc','#fff3dc','#f8ead2','#fff7e4','#fdf0da','#fffaee','#fff6e6','#e6d9cc','#ece0c0']);
+  siembra(VA,'roble',[[-11.5,52,1.25],[-17,45,1.2],[12.5,55,1.3],[17,47,1.2],[-24,56,1.3],[25,58,1.35],[-6.5,65,1.3],[5,66,1.35],[-31,48,1.2],[32,50,1.2]].map(([x,z,s])=>vx(x,z,{s})),{vari:3,name:'lad'});
+  siembra(VA,'chopo',[[8.6,60,1.15],[10.2,61,1.3],[-14.5,60,1.2],[-13,61.5,1.05],[21,63,1.2]].map(([x,z,s])=>vx(x,z,{s})),{vari:2,name:'lad'});
+  siembra(VA,'seto',Array.from({length:34},(_,i)=>vx(-34+i*2.1,40.5+.8*Math.sin(i*.9),{s:RR(.9,1.3),ry:RR(-.2,.2)})).filter(o=>Math.abs(o.p[0]-VX+8)>2.6),{vari:3,name:'lad'});
+  siembra(VA,'trigo',Array.from({length:260},()=>[RR(-22,22),RR(43,58)]).map(([x,z])=>vx(x,z,{s:RR(1.1,1.7)})),{vari:3,ink:inkThin,shadow:false,name:'lad'});
+  siembra(VA,'mata',Array.from({length:90},()=>[RR(-9,9),RR(15,38)]).filter(([x,z])=>Math.abs(x)>2.3||z<20||z>33).map(([x,z])=>vx(x,z,{s:RR(.9,1.7)})),{vari:3,ink:inkThin,shadow:false,name:'lad'});
+  siembra(VA,'amapola',Array.from({length:46},()=>[RR(-9,9),RR(17,36)]).filter(([x])=>Math.abs(x)>2.6).map(([x,z])=>vx(x,z,{s:RR(1.1,1.7)})),{vari:3,ink:inkThin,shadow:false,name:'lad'});
+  // tierra aplastada y amontonada bajo las orugas del cazador (que se note que pesa)
+  {const A=[];for(const q of [-1,1])for(let i=0;i<15;i++){const u=i/14,z=24.75+u*.55+.18*Math.sin(i*2.1),x=VX+q*1.27+(i%5-2)*.17,r=.13+.09*Math.abs(Math.sin(i*1.7+q));A.push(bola(x,2.0,z,r,'#7c5f3c','#a78658',.7,i+q*3,1));}for(const q of [-1,1])for(let i=0;i<16;i++)A.push(bola(VX+q*(1.62+.06*Math.sin(i*2.3)),1.98,25.2+i*.31,.10+.05*Math.abs(Math.sin(i*1.3)),'#7c5f3c','#a08052',.6,i,1));
+   const g=MG(A),m=new THREE.Mesh(g,leafM);m.receiveShadow=true;m.castShadow=true;m.name='tierra';m.add(new THREE.Mesh(softI(g),inkThin));VA.add(m);}
+  siembra(VA,'piedra',Array.from({length:26},()=>[RR(-8,8),RR(17,37)]).filter(([x])=>Math.abs(x)>2.4).map(([x,z])=>vx(x,z,{s:RR(.6,1.5)})),{vari:2,ink:inkMid,name:'lad'});
+  function anim(s){const t=s.t||0,x=s.p[0];{const d=ss(-14,-56,s.p[2]),k=1-.84*d,q=1-.66*d;PC.FO.visible=PC.NU.visible=s.p[2]<40;PC.FO.scale.set(k,k,1);PC.NU.scale.set(q,q,1);[...PC.NUB,...PV.NUB].forEach(g=>{g.position.x=g.userData.x+t*g.userData.vel;});}Z.camp.visible=x>-150&&x<150;Z.valle.visible=x>=150;Z.coc.visible=x<=-150;Z.farolpie.visible=!!s.farolOn;Z.cajasP.position.set(s.cajasFuera?4.6:0,0,s.cajasFuera?3.4:0);LL.forEach((m,i)=>{m.scale.set(1+.2*Math.sin(t*11+i*2),1+.35*Math.sin(t*13+i*1.7),1);});MO.rotation.z=t*.35;ROPAS.forEach((m,i)=>{m.rotation.x=.16*Math.sin(t*2.3+i*1.1)+.08;});}
   return {anim,Z};
 }
