@@ -176,7 +176,7 @@ def B_valle(t):
     ay = dict(who='ay', id='ay', foot=[302.6, 24.4], pose=poses([(0, P2((-60, -260), (-60, -260))), (TT - .25, P2((-90, -330), (-90, -330))), (tc + .1, P2((220, -420), (220, -420)))], t)); ay.update(cara([(0, 'k_chulo'), (TT - .2, 'k_sorpresa'), (TT + .8, 'k_contento')], t)); ca.append(vivo(ay, t, 7))
     return dict(p=p, l=l, fov=fov, mood='valle90', tanks=T, obj3=o, chars=ca, fx=fx, flash=60 * (1 - x / .12) if 0 < x < .12 else 0, flashP=[300, YH + 2, 22], tb=x)
 # ================= C · EL VECINO SE PARTE · «Que se ría de él» =================
-KC = [(SW[1] - .1, (3.6, 2.2, 8.2), (3.6, 1.85, .3), 47), (A['c2'] - .1, (3.4, 1.9, 7.3), (3.5, 1.75, .6), 46), (Z['c2'] - .3, (3.5, 1.95, 7.0), (3.65, 1.9, .5), 46), (A['d1'] + .25, (4.1, 2.4, 4.7), (4.3, 2.3, 0), 45), (A['d2'] + .35, (4.8, 2.5, 4.0), (4.6, 2.5, 0), 43), (Z['d2'], (4.5, 2.6, 4.1), (4.4, 2.5, 0), 44), (A['e1'] + .5, (3.8, 2.7, 4.3), (3.75, 2.4, 0), 46), (A['e2'] + .8, (3.65, 2.75, 3.9), (3.65, 2.35, -.1), 45), (Z['e2'] - .1, (4.1, 3.2, 3.4), (4.1, 2.25, -.4), 47), (A['e3'] + .45, (4.9, 3.6, .8), (5.1, 1.0, -7), 52), (Z['e3'] - .1, (5.1, 3.0, -4.7), (5.25, 1.55, -10.3), 47), (A['e4'] + .35, (5.2, 2.15, -7.3), (5.25, 1.72, -10.3), 44), (Z['e4'] + .02, (5.2, 2.15, -7.4), (5.25, 1.72, -10.3), 43), (Z['e4'] + .50, (5.1, 3.0, -2.6), (5.2, 1.6, -8.4), 48), (Z['e4'] + .95, (4.9, 3.5, 2.6), (4.95, 1.9, -2), 50), (Z['e5'], (4.7, 2.8, 4.7), (4.5, 2.35, -.1), 47), (A['e6'] + .5, (4.1, 2.7, 5.8), (3.8, 2.15, -.1), 47), (Z['e6'], (3.1, 2.6, 7.3), (3.0, 2.1, -1), 47), (A['f1'] + .3, (2.6, 3.0, 6.6), (2.3, 2.6, -6), 46), (A['f2'] + .05, (2.4, 4.0, 2.4), (1.6, 1.6, -20), 48), (A['f2'] + .75, (2.4, 2.8, -34), (.6, .3, -62), 44), (A['f2'] + 1.35, (2.2, .5, -53.6), (.1, .7, -62), 42), (A['f3'] + .2, (1.5, .8, -54.6), (0, 1.1, -62), 40), (A['f3'] + 1.0, (.5, 1.25, -57.4), (0, 1.35, -62), 38), (A['f3'] + 1.45, (.05, 1.38, -60.0), (0, 1.38, -62), 34)]
+KC = [(SW[1] - .1, (3.6, 2.2, 8.2), (3.6, 1.85, .3), 47), (A['c2'] - .1, (3.4, 1.9, 7.3), (3.5, 1.75, .6), 46), (Z['c2'] - .3, (3.5, 1.95, 7.0), (3.65, 1.9, .5), 46), (A['d1'] + .25, (4.1, 2.4, 4.7), (4.3, 2.3, 0), 45), (A['d2'] + .35, (4.8, 2.5, 4.0), (4.6, 2.5, 0), 43), (Z['d2'], (4.5, 2.6, 4.1), (4.4, 2.5, 0), 44), (A['e1'] + .5, (3.8, 2.7, 4.3), (3.75, 2.4, 0), 46), (A['e2'] + .8, (3.65, 2.75, 3.9), (3.65, 2.35, -.1), 45), (Z['e2'] - .1, (4.1, 3.2, 3.4), (4.1, 2.25, -.4), 47), (A['e3'] + .45, (4.9, 3.6, .8), (5.1, 1.0, -7), 52), (Z['e3'] - .1, (5.1, 3.0, -3.5), (5.25, 1.55, -9.1), 47), (A['e4'] + .35, (5.2, 2.15, -6.1), (5.25, 1.72, -9.1), 44), (Z['e4'] + .02, (5.2, 2.15, -6.2), (5.25, 1.72, -9.1), 43), (Z['e4'] + .50, (5.1, 3.0, -2.6), (5.2, 1.6, -8.4), 48), (Z['e4'] + .95, (4.9, 3.5, 2.6), (4.95, 1.9, -2), 50), (Z['e5'], (4.7, 2.8, 4.7), (4.5, 2.35, -.1), 47), (A['e6'] + .5, (4.1, 2.7, 5.8), (3.8, 2.15, -.1), 47), (Z['e6'], (3.1, 2.6, 7.3), (3.0, 2.1, -1), 47), (A['f1'] + .3, (2.6, 3.0, 6.6), (2.3, 2.6, -6), 46), (A['f2'] + .05, (2.4, 4.0, 2.4), (1.6, 1.6, -20), 48), (A['f2'] + .75, (2.4, 2.8, -34), (.6, .3, -62), 44), (A['f2'] + 1.35, (2.2, .5, -53.6), (.1, .7, -62), 42), (A['f3'] + .2, (1.5, .8, -54.6), (0, 1.1, -62), 40), (A['f3'] + 1.0, (.5, 1.25, -57.4), (0, 1.35, -62), 38), (A['f3'] + 1.45, (.05, 1.38, -60.0), (0, 1.38, -62), 34)]
 TV1 = A['f3'] + 1.45                                                                  # entra en los prismáticos
 def uC(t): return kf([(0, .62), (A['e5'] + .6, .66, .2), (Z['e5'] - .1, .78, .5), (A['e6'] + .15, .88, .5), (A['e6'] + .75, 1., .5)], t)
 TL = pal('e2', 2) - .02                                                               # la lata encaja en «lata»
@@ -193,7 +193,7 @@ SOP = 250                                                                       
 def C_camp(t):
     p, l, fov = camara(KC, t); o = []; ca = []; fx = []; u = uC(t); tl = lataC(t); cb = vib(t, TL, .035, 26, 6)
     # ---- pintor
-    t1 = A['e3'] - .05; t2 = Z['e3'] - .05; t3 = Z['e4'] + .12; t4 = t3 + .92; Zp = -10.3; tz = lambda u: (lambda q: (q * q / .26 if q < .13 else .065 + q - .13 if q < .87 else .87 - (1 - q) ** 2 / .26) / .87)(cl(u)); Yp = lambda z: None
+    t1 = A['e3'] - .05; t2 = Z['e3'] - .05; t3 = Z['e4'] + .12; t4 = t3 + .92; Zp = -9.1; tz = lambda u: (lambda q: (q * q / .26 if q < .13 else .065 + q - .13 if q < .87 else .87 - (1 - q) ** 2 / .26) / .87)(cl(u)); Yp = lambda z: None
     if t < A['e1'] + .1:
         c = pintor_caja(t, MIT + 1.05, MIT + 1.62, 1.8, 2); c.update(cara([(0, 'k_chulo')], t)); ds = A['d2']
         q = back(cl((t - ds + .12) / .3), 1.4) * (1 - ss(Z['d2'] + .1, Z['d2'] + .35, t))                         # «Que se ría de él»: señala el cañón con el pulgar, sin girarse
@@ -253,13 +253,14 @@ def C_camp(t):
         if t < A['e3'] + .2: m = dict(who='me', id='me', foot=[1.65 if t < A['d2'] else .1, 2.0], pose=P2((-150, 260 + 20 * r), (-150, 250 - 20 * r)), lean=-6 + 12 * math.sin(t * 5.1), head=[0, 8 * r, 8 * math.sin(t * 4.3)], squash=.04 * r); m.update(cara([(0, 'k_contento'), (TL + .15, 'k_sorpresa'), (TL + 1.0, 'k_contento')], t)); ca.append(vivo(m, t, 6))
     # ---- el cazador sube a la colina
     T = [F_(u, tl, cb=round(cb, 4)), S_()]
-    if t > A['f2'] - .4:
-        k = ss(A['f2'] - .2, A['f2'] + 1.15, t); z = -74 + 12 * k; T.append(dict(id='H', p=[0, None, round(z, 3)], ry=-PI / 2, tur=kf([(0, .25), (A['f2'] + 1.1, -.1, .5, 'b')], t), dist=12 * k, el=.02, rz=round(.09 * math.sin(PI * ss(.55, 1, k)) * (k < 1) + vib(t, A['f2'] + 1.15, .035, 16, 5), 4), osc=.16 * math.exp(-max(0, t - A['f2'] - 1.15) * 1.6)))
-        if t < A['f2'] + 1.8: o += [dict(k='nubeT', p=[s * 1.4, None, z - 2.5 - 2 * f], s=.6 + 1.6 * f, o=.6 * (1 - f), h=.3 + f) for s in (-1, 1) for f in ((t * 1.3 + i / 4) % 1 for i in range(4))]
+    if t > A['f1'] - .1:                                                               # asoma subiendo por detrás de la loma
+        sk = 5.2 * (1 - ss(A['f2'] - .75, A['f2'] - .02, t))
+        k = ss(A['f2'] - .2, A['f2'] + 1.15, t); z = -71 + 9 * k; T.append(dict(id='H', p=[0, None if sk <= 0 else round(gy(0, z) - sk, 3), round(z, 3)], ry=-PI / 2, tur=kf([(0, .25), (A['f2'] + 1.1, -.1, .5, 'b')], t), dist=9 * k, el=.02, rz=round(-.16 * sk / 5.2 + .09 * math.sin(PI * ss(.55, 1, k)) * (k < 1) + vib(t, A['f2'] + 1.15, .035, 16, 5), 4), osc=.16 * math.exp(-max(0, t - A['f2'] - 1.15) * 1.6)))
+        if A['f2'] - .1 < t < A['f2'] + 1.8: o += [dict(k='nubeT', p=[s * 1.4, None, z - 2.5 - 2 * f], s=.6 + 1.6 * f, o=.6 * (1 - f), h=.3 + f) for s in (-1, 1) for f in ((t * 1.3 + i / 4) % 1 for i in range(4))]
         tp = A['f2'] + .95; up = back(cl((t - tp) / .3), 2.2)
         if t < tp: ca.append(dict(who='hz', id='hz', foot=dict(tq='H', en='torre', p=[-.62, .1, 0]), zBias=.2, face='k_rabia', noCast=True, pose=P2((60, 100), (60, 100))))
         if t > tp: tb = pal('f3', 2) - .1; q = back(cl((t - tb) / .3), 1.3); c = dict(who='hz', id='hz', foot=dict(tq='H', en='torre', p=[-.62, round(.1 + 1.52 * up, 3), 0]), zBias=.5, squash=round(-.06 * math.sin(PI * cl((t - tp) / .3)), 3)); c['pose'] = poses([(0, P2((60, 100), (60, 100))), (tp + .1, P2((220, 160), (220, 160))), (tb - .15, P2((-40, 330), (-40, 330)), .15), (tb, P2((-70, -262), (-70, -262)), .28)], t); c['bino'] = [0, round(560 * (1 - q), 1), 0] if t > tb - .02 else None; c.update(cara([(0, 'k_rabia'), (tb + .3, 'k_chulo')], t)); ca.append(vivo(c, t, 2, .7))
-        a = dict(who='ay', id='ay', foot=[-2.5, HZ + 2.6 - 6 * (1 - k)], pose=P2((40, 300), (260, -200), hr='point'), face='k_contento'); a.update(face='k_contento'); ca.append(vivo(a, t, 7))
+        za = HZ + 2.6 - 4.5 * (1 - k); a = dict(who='ay', id='ay', foot=[-2.5, za] if sk <= 0 else [-2.5, round(gy(-2.5, za) - sk, 3), za], pose=P2((40, 300), (260, -200), hr='point'), face='k_contento'); a.update(face='k_contento'); ca.append(vivo(a, t, 7))
     k = cl((t - TV1 + .22) / .22)
     if k > 0: fx += [dict(t='foco', b=round(26 * k * k, 2)), dict(t='prism', r=round(1500 - (1500 - RP) * ss(0, 1, k), 1), cy=880)]
     return dict(p=p, l=l, fov=fov, mood=noche(t), tanks=T, obj3=o, chars=ca, fx=fx, farol=ss(A['e5'] + .3, Z['e5'], t) * (1 - ss(A['f1'] - .3, A['f1'] + .3, t)), farolOn=t > A['e4'], cajasFuera=t > A['f2'] + 1.0)
@@ -320,7 +321,7 @@ def pul(t): return [.018 * N(t * 1.5, 1), .014 * N(t * 1.3, 4), 0]
 def F_prism(t):
     p, l, fov = camara(KF, t); s = fov / 13; l = add(l, [.55 * s * N(t * 1.7, 2), .38 * s * N(t * 1.5, 7), 0]); k = borF(t); fx = []
     c = dict(who='pi', id='pi', foot=dict(tq='F', en='torre', p=[-.35, 1.80, 0]), zBias=.5, pose=P2((-250, 190), (-250, 170))); c.update(cara([(0, 'k_chulo'), (pal('i2', 0), 'k_contento'), (pal('i3', 0), 'k_chulo')], t)); c['look'] = [-10, 0]
-    b = 22 * (1 - ss(CUT2 + .05, CUT2 + .55, t)) + 6 * math.sin(PI * cl((t - A['i1'] - .5) / .35)) + 4 * math.sin(PI * cl((t - Z['i1'] - .02) / .3))
+    b = 22 * (1 - ss(CUT2 + .05, CUT2 + .55, t)) + 6 * math.sin(PI * cl((t - A['i1'] - .5) / .35))
     fx += [dict(t='foco', b=round(b, 2)), dict(t='prism', r=round(RP + 40 * (1 - back(cl((t - CUT2) / .3))) + (RG - RP) * ss(CUT2 + .40, CUT2 + 1.15, t) + 14 * N(t * .9, 5) * (t > CUT2 + 1.15), 1), cy=880)]
     v = dict(who='vb', id='vb', foot=[-6.1, -2.3], face='k_sorpresa', pose=P2((-110, -300), (-110, -300)), lean=4 * math.sin(t * 5)); m = dict(who='me', id='me', foot=[-7.4, -2.5], face='k_sorpresa', pose=P2((200, -300), (200, -300)), lean=5 * math.sin(t * 4))
     return dict(p=list(OJ), l=l, fov=fov, mood='alba90', tanks=[F_(1, 1, el=round(EL + .022 * math.sin(t * 2.1) + .012 * math.sin(t * 3.7), 4), k=k), S_(tur=.0)], obj3=[], chars=[vivo(c, t, 1), vivo(v, t, 4), vivo(m, t, 6)], fx=fx)
@@ -414,7 +415,7 @@ def gorra(t):
     k = cl((t - TL0) / (TGO - TL0)); osc = (1 - k) ** .6; x = GF[0] + 1.15 * osc * math.sin(k * 11); yh = GF[1] + 6.0 * (1 - k) ** 1.5 + .25 * osc * abs(math.cos(k * 11)); r = 24 * osc * math.cos(k * 11)
     if k >= 1: r = vib(t, TGO, 13, 17, 5); yh = GF[1] + bota(t, TGO, .10, .16)
     return dict(who='hz', hatOf='hz', id='gor', face='k_chulo', foot=[round(x, 3), round(yh, 3), GF[2]], rot=round(r, 2), pivot=[590, 640], zBias=.6)
-KL = [(TL0, (2.0, 1.0, -48.6), (.2, .9, -60), 44), (TL0 + .7, (1.5, .1, -50.4), (.25, .1, -58), 42), (TGO, (1.0, -1.05, -52.6), (.30, -1.55, -57), 40), (Z['l2'] + .3, (.8, -1.35, -53.0), (.32, -1.62, -57), 38), (SW[2] + .2, (.8, -1.38, -53.1), (.32, -1.62, -57), 38)]
+KL = [(TL0, (2.0, 1.0, -48.6), (.2, .9, -60), 44), (TL0 + .7, (1.5, .1, -50.4), (.25, .1, -58), 42), (TGO, (1.0, -1.05, -52.6), (.30, -1.95, -57), 40), (Z['l2'] + .3, (.8, -1.35, -53.0), (.32, -2.05, -57), 38), (SW[2] + .2, (.8, -1.38, -53.1), (.32, -2.05, -57), 38)]
 _FH = []
 def FINH():
     if not _FH: s = H_bum(TL0 - .001); _FH.append((s['p'], s['l'], s['fov']))
