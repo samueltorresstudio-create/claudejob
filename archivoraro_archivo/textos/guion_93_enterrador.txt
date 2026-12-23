@@ -1,0 +1,61 @@
+VÍDEO 93 · EL ENTERRADOR · trincheras · 23-12-2026 · guion v1 · 209 palabras, unos 70 s; «Verás» al 58 %
+INVENTADO, verosímil. Base real: Messines, junio de 1917: túneles bajo las posiciones enemigas y 19 minas voladas a la vez (comprobado: Imperial War Museum, Australian War Memorial).
+Lo de tapar la tierra del túnel con tumbas falsas es INVENTADO (buscado: no hay ninguna fuente). No decir nunca que pasó de verdad.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este soldado cava una tumba nueva cada noche, delante del enemigo… y no se ha muerto nadie.
+[angry] Su capitán lee la cruz: «¡Aquí pone mi nombre!»
+[deadpan] Él sigue cavando: «Es que mañana le toca, capitán.»
+En la colina, un general los machaca con cien cañones.
+Y se pone más raro. Cada mañana hacen un entierro… y el muerto toca la trompeta.
+[sarcastic] Los demás ya le llaman «el enterrador». «Oye… ¿a mí me pones flores?»
+El general cuenta las cruces. Cinco. Doce. Dieciocho.
+[excited] «¡Se están muriendo solos!» Y manda a sus cañones… a dormir.
+[tense] La última noche cava la suya… se mete dentro, y se tapa con la tierra.
+Amanece. No queda nadie. El general brinda: «¡Hemos ganado!»
+[serious] Y ese es su error.
+Verás: si haces un hoyo en la playa, el montón de arena te delata.
+Pero nadie sospecha de un montón de tierra… si tiene una cruz encima.
+No eran tumbas. Era la tierra de un túnel.
+Y en los ataúdes no iban muertos… iba la pólvora.
+[tense] La taza del general empieza a temblar…
+[excited] y la colina entera salta por los aires.
+[deadpan] El general cae sentado, delante de una tumba con su nombre.
+Sale una mano de la tierra… y le da la pala: «Esta… la cava usted.»
+===== FIN DEL TEXTO PARA GRABAR =====
+
+RESUMEN
+1. Un soldado cava una tumba cada noche, a la vista del enemigo, y no ha muerto nadie.
+2. Pone en las cruces los nombres de sus compañeros vivos; cada mañana hay entierro y el propio muerto toca la trompeta.
+3. El general, desde su colina, cuenta cruces, cree que se están muriendo solos y manda descansar a los cañones.
+4. Verás: el hoyo de la playa. Las cruces tapaban la tierra de un túnel, y los ataúdes llevaban la pólvora hasta debajo de su silla.
+5. La colina vuela, el general cae sentado ante su tumba y el enterrador le pasa la pala.
+
+LÓGICA (repasada)
+- ¿Por qué delante del enemigo? Porque quiere que las cuente. El montón está a la vista y nadie pregunta.
+- ¿Por qué se entierra el último? La tumba 19 es la boca del túnel: baja por ella. Los demás ya están abajo.
+- ¿Por qué cada noche una? Cada noche sale tierra nueva. ¿Por qué hacen falta los cañones callados? Para que nadie vigile y puedan llegar.
+- Pistas que se ven y NO se dicen antes: el ataúd pesa tanto que seis hombres no pueden con él y se les hunden los pies; la tierra de las tumbas es azulada, distinta a la
+  del suelo; el enterrador sale cada mañana con la cara manchada y por OTRO agujero; del ataúd cae un chorrito negro que el enterrador tapa con el pie.
+- Comedia: sin muertos, sin sangre, sin caras de cadáver. Nadie cae herido en la explosión: el general sale volando en su silla y los demás en sus camas, con gorro de dormir.
+
+SITIO (decorado nuevo): trinchera delante de un prado con el cementerio, que crece durante el vídeo; detrás, la colina del general con sus cañones y una sombrilla. Todo en línea
+recta y cerca, para viajar sin cortar. Vista en CORTE de la tierra (trinchera, tumbas, túnel y colina en un solo dibujo) para el momento especial. Paisaje en todos los lados.
+REPARTO NUEVO: enterrador (alto, tranquilo, pala siempre en la mano, farol en el cinto), capitán bajito y gritón, trompetista «muerto», 2 burlones, general enorme con prismáticos, 4 extras.
+CORTES (máx. 2): a la playa y vuelta. Lo demás, la cámara viaja.
+
+PLANOS (cada 1–1,5 s algo nuevo)
+1 Fotograma 0: noche con luna; él, de frente y entero, metido en el hoyo hasta la cintura, lanza una palada enorme; detrás, una fila de cruces y la colina con el general. Una bala parte la cruz que iba a clavar y la clava igual. Sus compañeros se asoman, vivos.
+2 El capitán lee, se señala, mira la cruz, se toca el pulso. 3 Le mide con la pala sin mirarle. 4 La cámara sube la colina siguiendo un proyectil al revés; fila de cañones escupiendo; el general marca el ritmo con una copa.
+5 Entierro: seis hombres hundiéndose bajo el ataúd; un llorón con una cebolla; el muerto, con la corona al cuello, desafina. 6 Uno se tumba en su hoyo para probarlo, como un colchón; el otro le tira una margarita.
+7 Por los prismáticos (≤1,2 s) y fuera: a cada número el cementerio crece de golpe, las cruces brotan del suelo en fila; el sol y la luna pasan volando. 8 Ríe; los artilleros se ponen el gorro de dormir y tapan el cañón con una manta.
+9 La cruz 19 con su nombre; saluda con el casco, salta dentro y la tierra le cae encima; queda la pala clavada. 10 Amanecer: trinchera vacía, un casco rodando. El general brinda. 11 La taza hace un anillo en el café.
+12 PLAYA (corte): niño cavando, su montón cada vez más grande, el socorrista le mira. 13 Le clava una crucecita: el socorrista se quita la gorra. 14 VUELTA: la cámara cae dentro de la tumba y se ve la tierra en CORTE. 15 Los ataúdes en fila; se abren: barriles.
+16–17 MOMENTO ESPECIAL. 18 La silla cae del cielo con él sentado, la copa llena. 19 Mano, pala, cara del general.
+
+MOMENTO ESPECIAL · frases 14–18 · unos 9 s · una capa por palabra
+- «túnel»: la cámara baja por la tumba y corre por la galería a ras de suelo: vigas, faroles que se encienden solos a su paso, los compañeros vivos saludando a toda velocidad.
+- «pólvora»: tapas que saltan una tras otra como fichas; cerilla; la mecha sale disparada y la cámara la persigue por las curvas, con chispas y sombras.
+- «temblor»: arriba, silencio total; anillos en la taza, los cañones tiemblan, la sombrilla se cierra sola, un artillero dormido bota en la cama.
+- «colina entera»: medio segundo hacia dentro (la hierba se hunde, el aire se chupa) y ¡BUM!: la colina se levanta ENTERA, de una pieza, con el general encima; columna de tierra y fuego, onda que tumba la hierba hasta la cámara, cañones girando por el cielo.
+- «salta por los aires»: la cámara se aleja de golpe para ver el tamaño; arriba del todo, a cámara lenta, el general sentado, flotando, intentando no derramar la copa. Lluvia de tierra, una cruz cae y se clava recta.
