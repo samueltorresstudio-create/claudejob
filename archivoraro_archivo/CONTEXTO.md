@@ -1181,3 +1181,4 @@ Datos de esta versión:
 - **92 v2 ENTREGADA (23-12):** mismos nombres de archivo en `video/`, más `92_clip_balon.mp4` (37,0–44,8 s). Comprobador igual que la v1 (solo los 3 puntos a mano pendientes). Falta su opinión de la v2 y el MP3. Si el render se queda en «worker reintenta: Target crashed», parar ese proceso y relanzar: solo pinta lo que falta.
 - **92 v2: el usuario dice «Está bien así» (23-12).** Aprobado el vídeo sin voz; solo falta el MP3 de ElevenLabs para montar la versión final.
 - **85 (la mina del bailarín, la que revienta el tanque): PUBLICADO por el usuario (23-12-2026, «He publicado el de las minas tanque»).** No volver a proponerlo como idea. Falta apuntar las visitas cuando las diga.
+- 23-12: la idea 2 de la tanda 48, «La muralla y la manguera» (Suez 1973): «Vaya mierda de idea». RECHAZADA, no volver a proponerla. No dijo por qué. Le propongo en su lugar la 3, «El charco del francotirador». Esperando respuesta.
