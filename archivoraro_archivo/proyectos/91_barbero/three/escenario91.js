@@ -63,7 +63,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
  {const o=OBJ('cuadros');o.box([-3.66,2.3,2.4],[.06,1.0,.8],'espejoF',[0,0,0],.03).box([-3.62,2.3,2.4],[.03,.84,.64],'vidrio');o.box([3.66,2.25,2.5],[.05,.95,.75],'maderaO').box([3.62,2.25,2.5],[.03,.85,.65],'papelC');
   o.box([3.64,1.5,3.6],[.06,.08,1.2],'maderaO');for(let k=0;k<4;k++)o.cyl([3.6,1.5,3.15+k*.3],[3.48,1.54,3.15+k*.3],.016,'espejoF');o.box([3.45,1.2,3.45],[.1,.6,.3],'canvas',[0,.1,.08],.05);o.fin();}
  // POSTE DE BARBERO (rayas): se corta y cae → dos grupos
- {const POS=[1.72,0,-1.35];const b=OBJ('poste_b');b.cyl([0,0,0],[0,.1,0],.2,'cromoO').cyl([0,.1,0],[0,.55,0],.055,'cromo').ell([0,.62,0],[.15,.1,.15],'espejoF');b.fin(scene,POS);
+ {const POS=[.3,0,4.15];const b=OBJ('poste_b');b.cyl([0,0,0],[0,.1,0],.2,'cromoO').cyl([0,.1,0],[0,.55,0],.055,'cromo').ell([0,.62,0],[.15,.1,.15],'espejoF');b.fin(scene,POS);
   const t=OBJ('poste_t');t.ell([0,1.36,0],[.15,.1,.15],'espejoF').ell([0,1.5,0],[.09,.09,.09],'espejoF');const gr=t.fin(scene,[POS[0],.62,POS[2]]);gr.children.forEach(c=>c.position.y=-.62+.0);
   const tx=tex(256,256,(g,w,h)=>{g.fillStyle='#ece6d8';g.fillRect(0,0,w,h);g.lineWidth=34;for(let i=-3;i<6;i++){g.strokeStyle=i%2?'#b03a2c':'#35588c';g.beginPath();g.moveTo(-10,i*64+138);g.lineTo(w+10,i*64-10);g.stroke();}});
   const c=new THREE.Mesh(new THREE.CylinderGeometry(.115,.115,.68,20),new THREE.MeshToonMaterial({map:tx,gradientMap:GRAD}));c.position.y=.36;c.name='poste_t';c.castShadow=true;gr.add(c);const ck=new THREE.Mesh(c.geometry,inkM);ck.position.copy(c.position);gr.add(ck);}
@@ -73,13 +73,13 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   for(const k of [-1,1])s.box([k*.37,.86,0],[.1,.07,.46],'cueroO',[0,0,0],.03).cyl([k*.37,.6,.16],[k*.37,.84,.16],.022,'cromo').cyl([k*.37,.6,-.16],[k*.37,.84,-.16],.022,'cromo').cyl([k*.2,.5,.26],[k*.2,.2,.5],.02,'cromo');
   s.box([0,.2,.52],[.5,.045,.24],'cromo',[.15,0,0],.015);for(let k=0;k<4;k++)s.ell([-.2+k*.133,.95,-.232],[.017,.017,.01],'cueroO');s.fin();}
  // FUSIL atado a la espalda (gira con el sillón). Origen en el sillón; cañón hacia -z, un poco hacia arriba
- {const f=OBJ('fusilE');const y=1.38,a=.18,up=z=>y+(-z-.2)*Math.tan(a);const L=(z0,z1,r,m,r1)=>f.cyl([.1,up(z0),z0],[.1,up(z1),z1],r,m,r1);
+ {const f=OBJ('fusilE');const y=1.38,a=Math.atan((hf(0,-46)+4.35-1.38)/42.7);G.ang=a;const up=z=>y+(-z-.2)*Math.tan(a);const L=(z0,z1,r,m,r1)=>f.cyl([.1,up(z0),z0],[.1,up(z1),z1],r,m,r1);
   f.box([.1,up(-.02),-.02],[.055,.13,.34],'riflew',[a,0,0],.02);L(-.12,-.86,.034,'riflew',.027);L(-.3,-1.28,.0165,'rifle');L(-.34,-.62,.03,'rifle');f.cyl([.1,up(-.34)+.075,-.3],[.1,up(-.62)+.075,-.62],.026,'steel').cyl([.1,up(-.4)+.03,-.4],[.1,up(-.4)+.07,-.4],.012,'steel').cyl([.1,up(-.55)+.03,-.55],[.1,up(-.55)+.07,-.55],.012,'steel');
   f.cyl([.1,up(-.4),-.4],[.19,up(-.4)+.03,-.4],.012,'steel').ell([.2,up(-.4)+.03,-.4],[.02,.02,.02],'steel');f.tor([.1,up(-.3)-.055,-.3],.035,.007,'rifle',[0,Math.PI/2,0]);L(-1.22,-1.25,.024,'rifle');
   for(const z of [-.72,-.84])L(z,z-.02,.036,'steel');f.fin();}
  // ESPEJO en su pie, delante del soldado (a su derecha en pantalla)
  {const o=OBJ('espejo');o.cyl([0,0,0],[0,.05,0],.2,'cromoO').cyl([0,.05,0],[0,1.42,0],.022,'cromo');const e=OBJ('espejo_m');void e;
-  o.tor([0,1.8,0],.34,.038,'espejoF').cyl([0,1.8,.0],[0,1.8,.02],.335,'maderaO',.335,28);o.fin(scene,[0,0,0]);}
+  o.tor([0,1.8,0],.34,.038,'espejoF').cyl([0,1.8,.0],[0,1.8,.02],.335,'maderaO',.335,28);const g=o.fin(scene,[-.85,0,1.25]);g.rotation.y=Math.atan2(.35,-2.0);}
  // alambrada, estacas, árboles quemados, ruedas, cascos, cráteres con barro
  {const o=OBJ('campo_det',2);for(let r=0;r<3;r++){const z=-5.6-r*5.5;for(let x=-14;x<14;x+=2.1){const X=x+rnd()*.5,Z=z+(rnd()-.5)*.8,h=hf(X,Z);if(Math.abs(X)<.8)continue;o.cyl([X,h-.1,Z],[X+(rnd()-.5)*.25,h+.95,Z],.045,'stake',.035,7);if(x<11.5&&!(X<.8&&X+2.1>-.8))for(const y of [.35,.65,.9]){const X2=x+2.3,Z2=z,h2=hf(X2,Z2);o.cyl([X,h+y,Z],[X2,h2+y-.06,Z2],.011,'barb',.011,4);}}}
   for(let i=0;i<70;i++){const x=(rnd()-.5)*46,z=-4-rnd()*36;if(Math.abs(x)<1)continue;o.rock([x,hf(x,z)+.03,z],[.1+rnd()*.2,.07+rnd()*.12,.1+rnd()*.2],rnd()<.5?'stone':'mudwall',[rnd()*3,rnd()*3,0]);}

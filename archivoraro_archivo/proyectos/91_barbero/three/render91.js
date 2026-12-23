@@ -1,4 +1,4 @@
-// render86.js — render del 86 (copia de render85.js: scene86 + comp86 + efectos FX por fotograma) a 30 fps con varios navegadores en paralelo.
+// render91.js — render del 91 (copia de render86.js: scene91 + comp91 + efectos FX por fotograma) a 30 fps con varios navegadores en paralelo.
 //   node render83.js prueba            → 3 fotogramas en prueba/ y el tiempo por fotograma
 //   node render83.js full [workers]    → todos los fotogramas en frames/ (si se corta, se relanza y sigue donde iba)
 //   node render83.js montar            → 91_clip.mp4 (60 fps) + _VER.mp4 (ligera)
@@ -20,9 +20,7 @@ async function worker(list, out) {
     // viejos de otro render y la mira «parpadeaba»: 2 de cada 4 fotogramas eran de la versión anterior)
     const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`), hf = f.replace(/\.jpg$/, '.h'), h = require('crypto').createHash('md5').update(JSON.stringify(s)).digest('hex');
     if (fs.existsSync(f) && fs.existsSync(hf) && fs.readFileSync(hf, 'utf8') === h) continue;
-    const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { chars: [], depth: !!(s.chars && s.chars.length) || !!(s.fx && s.fx.length) })); r.feet = (s.chars || []).map(c => c.foot === 'hatch' ? [r.hatchW[0] + ((c.off && c.off[0]) || 0), r.hatchW[1] - (c.up ?? 1.0) + (c.air || 0), r.hatchW[2] + ((c.off && c.off[1]) || 0)] : c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
-    const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], shY: undefined, id: c.id || ('p' + k) }));
-    await q.evaluate(async ([img, cam, chars, depth, sun, fx, bg]) => { window.__BGFX = bg; await DRAW2(cam, chars, img, depth, sun); if (fx && fx.length) FX(cam, fx); }, [d.img, d.cam, chars, d.depth, d.sun, s.fx || null, s.bgfx || null]);
+    await require('./pinta91.js')(p, q, s);
     if (s.dust > 0 || s.blur > 0) {   // transiciones sin corte: polvo que tapa la cámara y barrido con desenfoque de movimiento
       const b64 = (await q.screenshot({ type: 'jpeg', quality: 95 })).toString('base64');
       const o = await r.evaluate(async ([b64, dust, blur, i]) => {
