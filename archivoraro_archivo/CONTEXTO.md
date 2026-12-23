@@ -1158,3 +1158,4 @@ Datos de esta versión:
 - Motor y método: como el 86 (Blender → GLB → three.js + personajes 2D). Carpeta por crear: `proyectos/91_barbero/`.
 - SIGUIENTE: bocetos (con 3 del momento anime) → clip del momento anime con sonido y subtítulos, que lo vea el usuario → vídeo entero sin voz → MP3 → final. Render en la nube.
 - 23-12 (85): el usuario pidió el vídeo y las descripciones («el vídeo de las minas») → enviados la v18 (`render/v18/85_bailarin_v18_SUBIR.mp4`) y `textos/publicar_85_mina_bailarin.txt`. Falta solo la portada, si la pide.
+- 23-12 (85): portada = fotograma del segundo 0,2 de la v18 (él saltando, los dos asustados, la mina a la vista); PNG con y sin subtítulo en `render/v18/`.
