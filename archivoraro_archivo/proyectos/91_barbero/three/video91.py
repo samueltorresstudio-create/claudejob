@@ -380,7 +380,7 @@ def frame(i):
     elif t < T_COCHE:
         p, l, f = cam_e(t); x = t - T_NUCA; b = barbero(max(t, T_CORTA + 5), p); b["head"] = [3 * math.sin(t * 1.7), 0, 5 * math.sin(t * 2.1)]; b["esp"] = dict(a=205, b=560); b["pose"] = dict(L=F(190, 60 + 10 * math.sin(t * 2)), R=NAV(70 + 26 * math.sin(t * 5), -300 + 50 * math.sin(t * 5))); ch = [b]; hide += ["fusilE", "vigas"]; cm = barbero(max(t, T_CORTA + 5), [0, 0, 5]); cm["head"] = [0, 0, 0]; cm["face"] = "k_chulo"; s["mir"] = vista_espejo(t, 0, 13, [cm], [0, 1.52, .1]); s["mir"]["rot"] = rot; bg.append(dict(t="espejo", c=r3(add(MIR, [0, 0, -.045])), r=[-.315, 0, 0], u=[0, .315, 0], br=round(.2 * math.sin(t), 3)))
         q = ss(T_ERR - .30, T_ERR + .10, t); pos["espejo"] = [-.85, 0, 1.25]
-        g = max(0, math.sin((t - T_NUCA) * 2.3)) ** 6 * .5 + ss(T_ERR - .2, T_ERR + .2, t); fx.append(dict(t="flare", p=[-.72, 1.86, 1.2], r=round(20 + 110 * g * (1 - .5 * ss(T_ERR, T_ERR + .3, t)), 1), rot=round(t * .8, 2), l=6)); fx.append(dict(t="mira", cx=540, cy=880, r=round(480 + 30 * math.sin(t * 1.4))))
+        g = max(0, math.sin((t - T_NUCA) * 2.3)) ** 6 * .5 + ss(T_ERR - .2, T_ERR + .2, t); fx.append(dict(t="flare", p=[-.72, 1.86, 1.2], r=round(20 + 110 * g * (1 - .5 * ss(T_ERR, T_ERR + .3, t)), 1), rot=round(t * .8, 2), l=6)); fx.append(dict(t="mira", cx=540, cy=880, r=round(480 + 30 * math.sin(t * 1.4) + 840 * eo((x - 1.35) / .55, 3) * (x > 1.35))))   # a los 1,4 s nos metemos por la mira: nada de pantalla en negro
         if x < .22: fx += [dict(t="flash", a=round(.7 * (1 - x / .22), 2)), dict(t="zoomb", k=round(.4 * (1 - x / .22), 3), x=540, y=880)]
         fx.append(dict(t="latido", a=round(.30 * max(0, math.sin(t * (6 + 1.5 * x))) ** 3, 3)))
         if t > T_COCHE - .10: fx.append(dict(t="flash", a=round(ss(T_COCHE - .10, T_COCHE, t), 2)))
@@ -447,6 +447,7 @@ def final(i, t):
         if y < .3: fx += [dict(t="aro", p=ZP, r=round(.06 + 2.2 * y, 2), w=round(16 * (1 - y / .3), 1), a=round(1 - y / .3, 2)), dict(t="sacude", dx=round(18 * math.exp(-y * 9) * math.sin(i * 2.6), 1), dy=round(12 * math.exp(-y * 9) * math.sin(i * 3.7), 1))]
     y = t - TP - .1
     if y > 0: fx.append(dict(t="masa", b=[[round((H(j, 410) - .5) * 1.9, 3), round(max(.02, 2.75 - ((H(j, 411) + y * .33) % 1) * 2.8), 3), round(zs - .8 + 1.6 * H(j, 412), 3), round((.014 + .022 * H(j, 413)) * ss(0, .3, y), 4)] for j in range(30)]))      # nieva espuma
+    if t < TE + .30: fx = [q for q in s["fx"] if q["t"] == "soga"] + fx   # la cuerda sigue atada hasta el culetazo
     s["chars"] = ch; s["fx"] = fx; s["bgfx"] = [q for q in s["bgfx"] if q["t"] == "brasas"] + bg; s["pos"].update(sillon=[0, 0, round(zs, 4)], sillon_base=[0, 0, round(zs, 4)], fusilE=[0, 0, round(zs, 4)]); k = golpe(t, TS, 5, 17) + .7 * golpe(t, TE + .28, 5, 17)
     s["rot"]["sillon"] = [round(.07 * k, 4), 0, 0]; s["rot"]["fusilE"] = [0, 0, 0]
     if t > TE + .3: s["hide"] = ["gatillo", "espejo", "fusilE", "frascoG", "poste"]

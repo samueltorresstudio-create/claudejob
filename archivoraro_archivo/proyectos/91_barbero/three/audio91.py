@@ -74,7 +74,7 @@ A(m.riser(V.T_NUCA - 1.0, V.T_NUCA, .10) if False else m.noise(.02, 200, 400, .0
 # ---- 8 y 9 ----
 clic(V.T_NUCA, .35); tambor(V.T_NUCA, .4); a, e = V.T_NUCA + .35, .72
 while a < V.T_ERR - .25: latido(a, .42); a += e; e = max(.42, e * .92)
-cristal(V.T_ERR, .10, 2093); tambor(V.T_ERR + .02, .55); x = tt(.9); A(np.sin(2 * np.pi * 46 * x) * np.exp(-x * 2.4), V.T_ERR, .3)
+fiu(V.T_NUCA + 1.3, .5, 400, 2200, .24); cristal(V.T_ERR, .10, 2093); tambor(V.T_ERR + .02, .55); x = tt(.9); A(np.sin(2 * np.pi * 46 * x) * np.exp(-x * 2.4), V.T_ERR, .3)
 # ---- coche ----
 fiu(V.T_COCHE - .1, .3, 600, 2200, .2); d = V.T_VUELTA - V.T_COCHE; x = tt(d); mo = (np.sin(2 * np.pi * 58 * x) + .6 * np.sin(2 * np.pi * 87 * x) + .4 * np.sin(2 * np.pi * 29 * x)) * (.7 + .3 * np.sin(2 * np.pi * 14.5 * x)); A(mo * np.clip(x / .2, 0, 1), V.T_COCHE, .07)
 A(m.noise(d, 200, 1400, .3, .2), V.T_COCHE, .05)
