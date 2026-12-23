@@ -1,0 +1,23 @@
+90 · EL CAÑÓN A MEDIO PINTAR («el pintor») · guion v1 (23-12-2026)
+Base real: tanques con la mitad delantera del cañón pintada de claro y una boca falsa a media altura (1944-45). Duelo, mote y frases, inventados. Sin bandos.
+
+TEXTO PARA ELEVENLABS (voz Stickmans, Natural)
+Este tanquista pinta de blanco medio cañón… el día antes de enfrentarse al mejor cazador de tanques.
+Siempre dispara primero al del cañón largo: el único que puede atravesarlo. Y ya lleva doce.
+Su vecino se parte: [laughing] «Pintor, ¿se te ha acabado el bote?»
+Él ni se gira: [deadpan] «Que se ría de él».
+Y se pone más raro: suelda una lata a mitad del cañón, se aleja cien pasos, cierra un ojo… y vuelve a pintar. Así toda la noche.
+Amanece. Y en la colina aparece el cazador. Saca los prismáticos y busca el cañón largo…
+Al vecino se le corta la risa: [shouting] «¡Escóndelo!» Y él… lo levanta todavía más.
+Verás: pon un vaso de leche delante de una pared blanca. De lejos, desaparece.
+Con los prismáticos, el blanco se borra contra el cielo… la lata parece la punta… y el cañón se queda a la mitad.
+El cazador se ríe: [amused] «Ese no me hace ni cosquillas»… y apunta al vecino.
+Entonces, el cañón «corto» gira despacio… ¡BUM!
+Del mejor cazador de tanques… solo queda la gorra.
+Y el vecino viene corriendo: [pleading] «Pintor… ¿me dejas el bote?»
+
+MOMENTOS ESPECIALES
+A · Los prismáticos: la mitad blanca se borra delante de tus ojos (palabra a palabra: enfoca → «se borra» → «la lata» → «a la mitad»).
+B · El disparo: el cañón gira hacia la cámara → al disparar, la pintura blanca salta en un anillo de polvo y el cañón vuelve a ser largo → el proyectil viene hacia nosotros, la cámara gira con él → revienta el tanque del cazador, los doce trofeos vuelan → la gorra baja despacio.
+Transición propia: un brochazo de pintura blanca tapa la pantalla y al escurrirse estamos en otro sitio (no es corte).
+CORTES: 2 (entrar y salir de la cocina del vaso de leche).
