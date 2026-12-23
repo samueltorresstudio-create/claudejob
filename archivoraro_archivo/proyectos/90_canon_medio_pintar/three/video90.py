@@ -364,7 +364,7 @@ def H_bum(t):
     else:                                                                                # viaja con el proyectil: de delante a detrás, y al final se para y ve el impacto
         u = cl((t - TJ) / (TX - TJ)); a = kf([(TJ, .35), (TJ + .01, 2.86, .78, 's')], t); r = 1.9 + .3 * math.sin(PI * u); q = [pr[0] + r * math.sin(a) * .85, pr[1] + .30 + .35 * u, pr[2] - r * math.cos(a) * 1.15]; k0 = ss(TJ, TJ + .32, t); p = mix(KH[-1][1], q, k0); l = mix(KH[-1][2], add(pr, [.10 * u, -.02, -.2 - 1.3 * u]), k0); fov = mix(49, 46, k0)
         ps = [2.6, 1.9, -47.5]; ls = [0, .6, -61]
-        if t > TX - .30: k1 = ss(TX - .30, TX + .12, t); p = mix(p, ps, k1); l = mix(l, ls, k1)
+        if t > TX - .30: k1 = ss(TX - .30, TX + .12, t); kx = ss(TX - .10, TX + .16, t); p = [mix(p[0], ps[0], kx), mix(p[1], ps[1], k1), mix(p[2], ps[2], k1)]; l = mix(l, mix(pr, ls, ss(TX - .12, TX + .10, t)), k1); p[2] = max(p[2], pr[2] + 2.3) if t < TX else p[2]   # el proyectil no se pierde: la cámara va detrás y lo ve dar
         if t > TX: y = t - TX; p = add(p, [vib(t, TX, .12, 43, 5) + .5 * y, vib(t, TX, .16, 37, 5) + .15 * y, -.9 * y]); l = add(l, [0, 1.5 * ss(.1, .7, y) - 1.9 * ss(1.1, 1.75, y), 0])
     # la pintura salta: la funda blanca desaparece y el cañón vuelve a ser largo y verde
     if 0 <= x:

@@ -1114,10 +1114,15 @@ Datos de esta versión:
 - 23-12: GUARDÓ también el tanque con motores de avión (mismo archivo GUARDADAS de tanques). Preguntó cuál es la mejor de todas para hacer ahora: recomendado EL CAÑÓN A MEDIO PINTAR («el pintor»). Esperando su sí para el guion.
 
 
-## Vídeo 90 (guerras): «EL CAÑÓN A MEDIO PINTAR» — EN CURSO (23-12-2026)
+## Vídeo 90 (guerras): «EL CAÑÓN A MEDIO PINTAR» — ENTREGADO SIN VOZ, FALTA EL MP3 (23-12-2026)
 - **Encargo:** tanquista que pinta de blanco medio cañón; el cazador de tanques dispara primero al del cañón largo. Pidió «hazlo entero, no preguntes». La voz de ElevenLabs la pasa él después: se entrega primero SIN VOZ (tiempos estimados) y al llegar el MP3 se resincroniza.
-- **Guion:** `textos/guion_90_canon_medio_pintar.txt` (187 palabras, 70 s).
+- **Guion:** `textos/guion_90_canon_medio_pintar.txt` (187 palabras, 68,6 s).
 - **Proyecto:** `proyectos/90_canon_medio_pintar/` · `blender/tanques90.py` (tanques; F = pintor, S/V = cañón corto, H = cazador) · `three/video90.py` (línea de tiempo entera, todo cuelga de las frases FR) · `three/fx90.js` (brochazo de pintura = transición) · `three/audio90.py` · `three/montar90.sh TALLER` · `three/pistas90.py` (para el comprobador).
 - **Rehacer el render:** `bash three/sync90.sh TALLER` (hace falta `TALLER/node_modules/three` y `page_q.html`), `python3 video90.py frames > frV.json`, `WS=TALLER FR=frV.json OUTD=fV node render90.js 4`, `bash montar90.sh TALLER`. El render va por tandas de 120 (si no, se come la memoria). Para pararlo: matar también a los hijos (`kill -9`), porque si no se reintentan solos y compiten.
 - **Para meter la voz:** crear `three/words90.json` = {clave de frase: [[ini, fin, palabra], …]} con los tiempos reales; el vídeo y el sonido se recolocan solos.
-- **Reglas del encargo:** explicación al 54 %; momento estrella = vista de prismáticos (cielo claro detrás del blanco); fuera de los prismáticos el cañón se ve largo; nadie atraviesa el tanque; no decir bandos (se quitó la estrella que traía el tanque del 83); motor sin ruido molesto; 2 cortes (entrar y salir de la cocina).
+- **Reglas del encargo:** explicación al 55 %; momento estrella = vista de prismáticos (cielo claro detrás del blanco); fuera de los prismáticos el cañón se ve largo; nadie atraviesa el tanque; no decir bandos (se quitó la estrella que traía el tanque del 83); motor sin ruido molesto; 2 cortes (entrar y salir de la cocina).
+- **ESTADO (23-12-2026):** entregada la versión sin voz (`video/90_canon_medio_pintar_sinvoz_{VER,SUBIR}.mp4`; el completo de 84 MB no está en GitHub, se rehace) + clips `video/90_efecto_BUM.mp4` y `video/90_efecto_prismaticos.mp4`. Textos para publicar: `textos/publicar_90_canon_medio_pintar.txt`. Aún SIN opinión del usuario.
+- **Comprobador:** 0 errores técnicos; quedan 6 puntos a mano pendientes (voz, escuchar el sonido, visto bueno del efecto): `revision_90_sinvoz.txt`.
+- **TODO DE UNA VEZ:** `bash three/entrega90.sh TALLER revision_90_sinvoz.txt` (render de lo cambiado + montaje + pistas + comprobador + hojas). Render entero desde cero ≈ 15 min en la nube; los fotogramas se pierden al cerrar la sesión.
+- **Siguiente paso:** cuando llegue el MP3 → sacar tiempos por palabra → `three/words90.json`, mezclar la voz en `audio90.py` (ahora solo música y efectos), `entrega90.sh`, y repasar los 6 puntos. Falta también la portada.
+- **Arreglos hechos por el comprobador (sirven para otros):** en prismáticos, abrir el círculo hasta casi llenar la pantalla (r 830) para no tener media pantalla negra; el enemigo asoma por detrás de la loma en vez de aparecer; la cámara sigue al proyectil hasta que se ve dar; nada importante debajo del subtítulo (y ≈ 1460).
