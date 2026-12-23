@@ -2,6 +2,7 @@
 // Ejes: el sillón en (0,0,0); el enemigo hacia -z; la calle hacia +z. Se inserta dentro de scene91.js (usa THREE, MAT, GRAD, inkM, inkThin, boxUV, tex...).
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {construirB} from './escenario91b.js';
 export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
  const G={};
@@ -108,4 +109,5 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   // fachada de la barbería (hacia la calle): marco, escaparate roto y rótulo
   const f=OBJ('fachada');f.box([-2.6,1.6,4.75],[2.3,3.2,.25],'yeso').box([2.9,1.5,4.75],[1.7,3.0,.25],'yeso').box([-1.35,1.35,4.75],[.16,2.7,.3],'madera').box([-.2,1.35,4.75],[.16,2.7,.3],'madera').box([2.05,1.35,4.75],[.16,2.7,.3],'madera').box([.9,.35,4.75],[2.1,.7,.26],'madera').box([.4,2.78,4.75],[3.6,.2,.34],'maderaO');f.fin();
   const l=OBJ('vigas');l.cyl([-3.7,3.1,3.6],[3.7,3.3,3.5],.09,'maderaO').cyl([-3.7,3.2,2.3],[.6,2.95,2.35],.08,'maderaO',.07);l.fin();}
+ construirB({OBJ,THREE,scene,G,MAT,GRAD,tex,inkM});
  G.hf=hf;G.MY=MY;return G;}

@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}#L{position:absolute;left:0;top:0;width:1080px;height:1920px}</style><script src="/home/user/claudejob/.claude/skills/archivoraro/engine_3d/pjT/mov.js"></script></head><body>
 <img id=bg><svg id=L width=1080 height=1920 viewBox="0 0 1080 1920"></svg><canvas id=C width=1080 height=1920 style="position:absolute;left:0;top:0"></canvas>
 <script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/tendero2d.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/pjt.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/models.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/acting.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/models80.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/pirata_boceto/pirata2d.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/caras_ref.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/caras_calco.js"></script><script src="/home/user/claudejob/.claude/skills/archivoraro/engine_3d/pj99/caras_nuevas.js"></script><script src="/home/user/claudejob/archivoraro_archivo/proyectos/80_canon_curvo/video/cuerpos.js"></script>
-<script src="caras82.js"></script><script src="chars82.js"></script><script src="chars83_2d.js"></script><script src="chars85_2d.js"></script><script src="chars86_2d.js"></script><script src="chars91_2d.js"></script>
+<script src="caras82.js"></script><script src="chars82.js"></script><script src="chars83_2d.js"></script><script src="chars85_2d.js"></script><script src="chars86_2d.js"></script><script src="chars91_2d.js"></script><script src="chars91b_2d.js"></script>
 <script>
 const SKIN=['#fdf6e8','#f8eedb','#efe0c6','#dcc8a8'];
 function proj(c,p){const m=c.m,P=c.pr;const v=[p[0],p[1],p[2],1];const e=[0,0,0,0];for(let i=0;i<4;i++)e[i]=m[i]*v[0]+m[4+i]*v[1]+m[8+i]*v[2]+m[12+i];const n=[0,0,0,0];for(let i=0;i<4;i++)n[i]=P[i]*e[0]+P[4+i]*e[1]+P[8+i]*e[2]+P[12+i]*e[3];return [(n[0]/n[3]*.5+.5)*1080,(1-(n[1]/n[3]*.5+.5))*1920];}
@@ -59,7 +59,7 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
   const w=Math.abs(G.pxw)*(ch.H||1.6)*.55+40,x0=f[0]-w,x1=f[0]+w;const gr=ox.createLinearGradient(lit>0?x1:x0,0,lit>0?x0:x1,0);
   gr.addColorStop(0,'rgba(255,214,150,.20)');gr.addColorStop(.45,'rgba(255,214,150,0)');gr.addColorStop(.6,'rgba(30,45,90,0)');gr.addColorStop(1,'rgba(30,45,90,.32)');
   ox.globalCompositeOperation='source-atop';ox.fillStyle=gr;ox.fillRect(0,0,1080,1920);
-  const hpx=Math.abs(G.pxw)*(ch.H||1.6);const gv=ox.createLinearGradient(0,f[1],0,f[1]-hpx*.45);gv.addColorStop(0,'rgba(40,30,18,.38)');gv.addColorStop(1,'rgba(40,30,18,0)');ox.fillStyle=gv;ox.fillRect(0,0,1080,1920);
+  const hpx=Math.abs(G.pxw)*(ch.H||1.6);const gv=ox.createLinearGradient(0,f[1],0,f[1]-hpx*.45);gv.addColorStop(0,'rgba(40,30,18,.38)');gv.addColorStop(1,'rgba(40,30,18,0)');ox.fillStyle=gv;if(!ch.svgx)ox.fillRect(0,0,1080,1920);
   // tono del sitio: un poco del color del suelo que le rebota
   ox.fillStyle=ch.tint||'rgba(170,140,80,.07)';ox.fillRect(0,0,1080,1920);ox.globalCompositeOperation='source-over';
   // --- lo que está delante lo tapa ---
@@ -166,4 +166,4 @@ window.FX=(cam,list)=>{const C=document.getElementById('C'),X=C.getContext('2d')
   else if(f.t==='temblor'){const [x,y]=P(f);const r=f.r||60;X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=7;X.lineCap='round';for(const sd of [-1,1])for(let i=0;i<3;i++){X.beginPath();X.moveTo(x+sd*(r+i*16),y-20+i*6);X.lineTo(x+sd*(r+18+i*16),y-34+i*6);X.stroke();}}
   else if(f.t==='gota'){const [x,y]=P(f);const r=f.r||22;X.fillStyle='#a8dcf4';X.strokeStyle='#2a1a14';X.lineWidth=5;X.beginPath();X.moveTo(x,y-r*1.6);X.quadraticCurveTo(x+r,y-r*.2,x+r*.9,y+r*.3);X.arc(x,y+r*.3,r*.9,0,Math.PI);X.quadraticCurveTo(x-r,y-r*.2,x,y-r*1.6);X.fill();X.stroke();X.fillStyle='#fff';X.beginPath();X.arc(x-r*.3,y+r*.1,r*.22,0,7);X.fill();}
   X.restore();}};
-</script><script src="fx91.js"></script></body></html>
+</script><script src="fx91.js"></script><script src="fx91b.js"></script></body></html>
