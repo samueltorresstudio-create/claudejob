@@ -56,7 +56,7 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
   ox.fillStyle=ch.tint||'rgba(170,140,80,.07)';ox.fillRect(0,0,1080,1920);ox.globalCompositeOperation='source-over';
   // --- lo que está delante lo tapa ---
   if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
-   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/.12);q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
+   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/(ch.rampa||.12));q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
   X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)
 };

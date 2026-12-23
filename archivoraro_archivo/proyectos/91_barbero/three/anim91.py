@@ -34,7 +34,7 @@ T_RET, T_CLAC = 12.80, 13.12      # se queda enganchado al aspa · vuelta · el 
 W = [(0.15, 'Y', 13), (0.32, 'en', 13), (0.45, 'el', 13), (0.58, 'espejo,', 13), (1.12, 'entre', 13), (1.36, 'la', 13), (1.48, 'espuma…', 13), (2.0, 'asoma', 13), (2.3, 'una', 13), (2.45, 'cabeza.', 13),
      (3.12, '¡Fogonazo!', 14), (4.05, 'El', 14), (4.17, 'barbero', 14), (4.55, 'inclina', 14), (4.95, 'el', 14), (5.05, 'cuello…', 14), (5.5, 'y', 14), (5.6, 'la', 14), (5.72, 'bala', 14), (5.95, 'le', 14), (6.05, 'pasa', 14), (6.25, 'rozando.', 14),
      (7.12, 'Tan', 15), (7.28, 'cerca…', 15), (7.72, 'que', 15), (7.85, 'le', 15), (7.95, 'afeita', 15), (8.3, 'la', 15), (8.4, 'otra', 15), (8.58, 'mitad.', 15),
-     (9.0, 'Él', 16), (9.12, 'sonríe,', 16), (9.6, 'tira', 16), (9.8, 'de', 16), (9.9, 'la', 16), (10.0, 'cuerda…', 16), (10.62, 'y', 16), (10.7, 'su', 16), (10.82, 'espalda', 16), (11.15, 'ruge.', 16)]
+     (9.0, 'Él', 16), (9.12, 'sonríe,', 16), (9.5, 'tira', 16), (9.66, 'de', 16), (9.74, 'la', 16), (9.84, 'cuerda…', 16), (10.3, 'y', 16), (10.38, 'su', 16), (10.46, 'espalda', 16), (10.84, 'ruge.', 16)]
 WORDS = [[a, min(W[i + 1][0], a + .45) if i + 1 < len(W) else a + .5, w, l] for i, (a, w, l) in enumerate(W)]
 
 # ---- la bala del francotirador ----
@@ -81,7 +81,8 @@ def camara(T):
         q = ss(T_POLE - .16, T_POLE, T) - ss(T_BACK, T_BACK + .18, T); r2 = r; l = [p[0] + r2 * math.sin(a), p[1] + d[1] - .33 * q, p[2] + r2 * math.cos(a)]
         p = mix(p, [-.05, 1.76, 2.1], ss(T_BACK, T_BACK + .18, T)); return p, l, f + 8 * q
     if T < T_GO:
-        K = [(T_BACK + .18, [-.05, 1.76, 2.15, -.09, 1.60, .1, 47]), (8.2, [.24, 1.72, 1.9, -.07, 1.60, .1, 46]), (9.0, [-.05, 1.62, 2.1, .02, 1.52, .1, 46]), (9.7, [.42, 1.36, 2.35, .08, 1.45, .05, 48]), (T_B - .02, [.12, 1.02, 2.4, 0, 1.62, 0, 48])]
+        o = lambda az, r, y, lx, ly, lz, f: orb(az, r, y) + [lx, ly, lz, f]
+        K = [(T_BACK + .18, [-.05, 1.76, 2.15, -.09, 1.60, .1, 47]), (7.9, o(-14, 1.95, 1.74, -.08, 1.62, .1, 45)), (8.6, o(4, 2.05, 1.64, 0, 1.56, .1, 46)), (9.2, o(38, 2.35, 1.62, .05, 1.48, -.1, 47)), (9.7, o(56, 2.45, 1.5, .08, 1.46, -.2, 47)), (10.1, o(36, 2.4, 1.22, .05, 1.5, -.1, 48)), (T_B - .02, [.12, 1.02, 2.4, 0, 1.62, 0, 48])]
         if T < T_B: v = keys(K, T); return sway(v[:3], T, .8), v[3:6], v[6]
         u = eo((T - T_B) / .42, 4); return mix([.12, 1.02, 2.4], [.06, 1.16, 3.45], u), mix([0, 1.62, 0], [0, 1.72, 0], u), 48 + 16 * u
     if T < T_RET:
@@ -106,7 +107,7 @@ def barbero(T, p):
     hd = [-150 * k * c + 5 * N(q * .9, 1), 34 * k + 4 * math.sin(q * 2), -27 * k * c + 2 * N(q, 4)]; lean = -5 * k * c + 1.5 * N(q * .6, 2)
     R = {"d": [190, 60 + 14 * math.sin(q * 2)], "hand": "fist"}; L = NAV(60 + 10 * math.sin(q * 3), -330 + 16 * math.sin(q * 3.6)); face = "k_chulo"; look = [-26 * sn, 0]; sq = 0
     if T < T_ASOMA + .9: L = NAV(40 + 26 * math.sin(T * 5), -330 + 46 * math.sin(T * 5))         # se afeita tan tranquilo
-    if 4.6 < T < 6.3: L = NAV(200 + 60 * k, -250 - 60 * k)
+    if 4.6 < T < 6.3: L = NAV(300 + 150 * k, -190 + 170 * k)
     if T_BACK < T < 8.4: hd[2] += 5 * math.sin((T - 7) * 5) * math.exp(-(T - 7) * 1.5); L = NAV(300, -120 + 12 * math.sin(T * 3)); R = {"d": [120, -300 + 50 * ss(8.1, 8.4, T)], "hand": "fist", "front": 1} if T > 7.5 else R
     if T >= 8.4: L = NAV(310, -60); look = [-26 * sn + 4, 0]
     if T_SMILE <= T < T_B: face = "k_contento"; R = {"d": [210 + 40 * ss(8.6, 9.4, T), 40 - 60 * ss(8.6, 9.3, T)], "hand": "fist", "front": 1}; hd = add(hd, [0, -8 * ss(8.5, 8.9, T), 5 * ss(8.5, 9, T)])
@@ -114,7 +115,7 @@ def barbero(T, p):
     if T >= T_B: g = math.exp(-(T - T_B) * 5); face = "k_contento" if T < T_CLAC else "k_chulo"; L = NAV(420, -330); R = {"d": [430, -300], "hand": "fist"}; hd = [30 * g * math.sin(T * 40), -40 * g, 9 * math.sin(T * 17) * (1 - ss(12.8, T_CLAC, T))]; sq = -.06 * g
     if T >= T_CLAC: x = T - T_CLAC; g = math.exp(-6 * x); hd = [34 * g * math.cos(24 * x), 8 * g + 3 * math.sin(T * 2.2), 12 * g * math.cos(24 * x) - 5 * ss(13.4, 13.8, T)]; R = {"d": [150, 40 + 10 * math.sin(T * 2)], "hand": "fist"}; L = NAV(260 - 60 * ss(13.3, 13.7, T), -90 - 200 * ss(13.3, 13.7, T)); look = [-26 * sn + 6 * ss(13.9, 14.1, T), 0]
     a = 560 - 355 * sn if abs(th) < math.pi / 2 else 205; b = 980 if sn < .2 else 590 + 374 * c + 14; b = max(a, b); b = b - (b - a) * pela(T)
-    ch = dict(who="bb", id="bb", foot=[.12 * math.sin(ph), .24, .12 * math.cos(ph)], face=face, legIK=SEN, zBias=.2 if SL0 - .4 < T < T_POLE else .3, pose={"L": L, "R": R}, head=[round(v, 2) for v in hd], lean=round(lean, 2), look=[round(look[0], 1), look[1]], squash=round(sq, 3), noCast=False)
+    ch = dict(who="bb", id="bb", foot=[.12 * math.sin(ph), .24, .12 * math.cos(ph)], face=face, rampa=.03, legIK=SEN, zBias=.2 if SL0 - .4 < T < T_POLE else .3, pose={"L": L, "R": R}, head=[round(v, 2) for v in hd], lean=round(lean, 2), look=[round(look[0], 1), look[1]], squash=round(sq, 3), noCast=False)
     if b - a > 6 and pela(T) < .995 and T < 7: ch["esp"] = dict(a=round(a), b=round(b))
     if abs(th) > .25: ch["nu"] = dict(c=round(c, 4), s=1 if sn >= 0 else -1)
     if abs(th) > 1.75: ch["nuca"] = 1
@@ -221,12 +222,12 @@ def frame(i):
         else: fx += [dict(t="disparo", p=mz, r=430, ang=1.57), dict(t="flare", p=mz, r=330, l=9), dict(t="flash", a=round(.25 + .75 * lin(T_F + .02, T_OUT, T), 2))]
     # --- 3 · la bala ---
     if T_OUT <= T < T_POLE + .02:
-        b = bp(T); esc = 2.6 - .6 * ss(4.2, 4.9, T); o3.append(dict(k="bala", p=[round(v, 4) for v in b], d=D1, spin=round(T * (9 if L_ else 34), 2), s=round(esc, 2)))
+        b = bp(T); esc = 2.6 + .5 * ss(4.4, 4.9, T); o3.append(dict(k="bala", p=[round(v, 4) for v in b], d=D1, spin=round(T * (9 if L_ else 34), 2), s=round(esc, 2)))
         tl = [add(b, D1, -k * (.10 if L_ else .22)) for k in range(12, 0, -1) if b1(T) > k * (.10 if L_ else .22)]
-        if len(tl) > 2: (fx if not L_ else bg).append(dict(t="rastro", pts=[[round(v, 3) for v in q] for q in tl], w=13 if L_ else 20, a=.8))
+        if len(tl) > 2: (fx if not L_ or T < 5.8 else bg).append(dict(t="rastro", pts=[[round(v, 3) for v in q] for q in tl], w=13 if L_ else 20, a=.8))
         for k in range(1, 7):
             st = (.34 if L_ else .75); sN = math.floor(b1(T) / st) * st - (k - 1) * st; dd = b1(T) - sN
-            if sN > .1 and dd > .06: q = add(S, D1, sN); (bg if L_ and q[2] < .1 else fx).append(dict(t="aro3", p=[round(v, 3) for v in q], n=D1, r=round((.05 + .11 * dd / st * .55) * (1.0 if L_ else 1.35), 3), w=round(8 / (1 + dd), 1), a=round(max(0, .95 - dd / (6 * st)), 2)))
+            if sN > .1 and dd > .06: q = add(S, D1, sN); (bg if L_ and T > 5.8 else fx).append(dict(t="aro3", p=[round(v, 3) for v in q], n=D1, r=round((.05 + .11 * dd / st * .55) * (1.0 if L_ else 1.35), 3), w=round(8 / (1 + dd), 1), a=round(max(0, .95 - dd / (6 * st)), 2)))
         if V: fx.append(dict(t="cono", p=[round(v, 3) for v in add(b, D1, .063 * esc)], d=D1, r=.24, l=.95, sd=n2, w=5, a=round(.65 - .35 * ss(3.7, 3.95, T), 2)))
     if T_OUT <= T < T_OUT + .16: fx.append(dict(t="flash", a=round(1 - (T - T_OUT) / .16, 2)))
     if T_OUT <= T < 3.95: mz = [0, S[1], -42.85]; bg.append(dict(t="disparo", p=mz, r=round(190 * math.exp(-(T - T_OUT) * 5), 1), ang=1.2)); 
@@ -240,7 +241,7 @@ def frame(i):
     if L_:   # todo se apaga menos ellos
         k = ss(SL0, SL0 + .3, T) * (1 - ss(6.2, SL1, T)); g = round(255 - 90 * k); bg.append(dict(t="tinte", col=f"rgb({g - 14},{g - 4},{min(255, g + 22)})")); fx.append(dict(t="latido", a=round(.28 * max(0, math.sin((T - SL0) * 5)) ** 3, 3)))
         if 5.45 < T < 6.35: fx.append(dict(t="conc", p=[.2, 1.68, .1], r0=640, sd=i // 3, n=46, g=.8, a=round(.55 * math.sin(lin(5.45, 6.35, T) * math.pi), 2)))
-        if 5.5 < T < 6.3: fx.append(dict(t="flare", p=[round(v, 3) for v in add(bp(T), D1, .05)], r=round(34 + 14 * math.sin(T * 30), 1), rot=round(T * 2, 2), l=8))
+        fx.append(dict(t="brasas", b=[[round(v, 3) for v in add(bp(T), D1, -.03 * j)] + [.013] for j in range(5)], a=.4)); fx.append(dict(t="flare", p=[round(v, 3) for v in add(bp(T), D1, .19)], r=round(40 + 12 * math.sin(T * 30), 1), rot=round(T * 2, 2), l=8))
     E = espuma(T, p)
     if E and not M and not lejos: fx.append(dict(t="masa", b=E, occ=0 if L_ else 1))
     Pv = polvo(T)
@@ -305,7 +306,7 @@ def frame(i):
         if T < T_CLAC: fx.append(dict(t="arco", p=[0, 1.7, .1], r=330, a0=-2.6 + T * 9, a1=-1.2 + T * 9, a=.8)); fx.append(dict(t="arco", p=[0, 1.2, .1], r=290, a0=.6 + T * 9, a1=2.0 + T * 9, a=.7))
         x = T - T_CLAC
         if 0 <= x < .35: fx.append(dict(t="conc", p=[0, 1.7, .1], r0=560, sd=n2, a=round(.9 - x * 2.5, 2))); fx.append(dict(t="sacude", dx=round(16 * math.exp(-x * 9) * math.sin(i * 2.6), 1), dy=0))
-        if 13.62 < T < 14.25: fx.append(dict(t="flare", p=[.18, 1.60, .3], r=round(105 * math.sin((T - 13.62) / .63 * math.pi), 1), rot=round(T, 2), l=4))
+        if 13.62 < T < 14.25: fx.append(dict(t="flare", p=[.23, 1.50, .3], r=round(62 * math.sin((T - 13.62) / .63 * math.pi), 1), rot=round(T, 2), l=4))
         bg.append(dict(t="brasas", b=[[round(3 * (H(j, 60) - .5), 3), round(3.0 - ((H(j, 61) + (T - 12) * .25) % 1) * 2.8, 3), round(-1.2 + 2 * H(j, 62), 3), round(.008 + .008 * H(j, 63), 4)] for j in range(26)], a=.8))
     if T >= T_B: s.setdefault("pos", {})["espejo"] = [-2.6, 0, 1.6]
     s["rot"] = rot; s["fx"] = fx; s["bgfx"] = bg

@@ -41,7 +41,7 @@ window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ct
     else if (f.t === 'golpe') { const q = copia(); X.filter = `grayscale(1) contrast(${f.c || 5}) brightness(${f.b || 1.1})${f.inv ? ' invert(1)' : ''}`; X.drawImage(q, 0, 0); }
     // zoom con arrastre desde (x,y)
     else if (f.t === 'zoomb') { const q = copia(), n = 11, x = f.x ?? 540, y = f.y ?? 900; for (let i = 0; i < n; i++) { const s = 1 + f.k * i / (n - 1); X.globalAlpha = 1 / (i + 1); X.drawImage(q, x - x * s, y - y * s, 1080 * s, 1920 * s); } }
-    else if (f.t === 'barrido') { const q = copia(), n = 14; for (let i = 0; i < n; i++) { X.globalAlpha = 1 / (i + 1); const dx = (i / (n - 1) - .5) * (f.dx || 0), dy = (i / (n - 1) - .5) * (f.dy || 0), m = 1 + Math.abs(f.dx || 0) / 1080 + Math.abs(f.dy || 0) / 1920; X.drawImage(q, dx - 540 * (m - 1), dy - 960 * (m - 1), 1080 * m, 1920 * m); } }
+    else if (f.t === 'barrido') { const q = copia(), n = 30; for (let i = 0; i < n; i++) { X.globalAlpha = 1 / (i + 1); const dx = (i / (n - 1) - .5) * (f.dx || 0), dy = (i / (n - 1) - .5) * (f.dy || 0), m = 1 + Math.abs(f.dx || 0) / 1080 + Math.abs(f.dy || 0) / 1920; X.drawImage(q, dx - 540 * (m - 1), dy - 960 * (m - 1), 1080 * m, 1920 * m); } }
     // sacudida de cámara y giro (desplaza el fotograma ya pintado, un poco ampliado para no enseñar bordes)
     else if (f.t === 'sacude') { const q = copia(), m = 1.05 + Math.abs(f.r || 0) * .02; X.translate(540 + (f.dx || 0), 960 + (f.dy || 0)); X.rotate((f.r || 0) * Math.PI / 180); X.scale(m, m); X.drawImage(q, -540, -960); }
     // brasas y motas de luz: b = [[x,y,z,r]…]

@@ -10,6 +10,7 @@ const ARGS = process.env.GPU === '1' ? ['--ignore-gpu-blocklist', '--enable-gpu'
 const url = f => 'file:///' + path.join(D, f).replace(/\\/g, '/').replace(/^\/+/, '');
 async function worker(list, out) {
   const b = await chromium.launch({ args: ARGS });
+  try {
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('PAGE ERROR bg', e.message));
   await p.goto(url('page_q.html') + '?s=scene91'); await p.waitForFunction(() => window.DONE, null, { timeout: 900000 });
   const q = await b.newPage({ viewport: { width: 1080, height: 1920 } }); q.on('pageerror', e => console.log('PAGE ERROR comp', e.message));
@@ -20,7 +21,7 @@ async function worker(list, out) {
     // viejos de otro render y la mira «parpadeaba»: 2 de cada 4 fotogramas eran de la versión anterior)
     const f = path.join(out, `f_${String(i).padStart(6, '0')}.jpg`), hf = f.replace(/\.jpg$/, '.h'), h = require('crypto').createHash('md5').update(JSON.stringify(s)).digest('hex');
     if (fs.existsSync(f) && fs.existsSync(hf) && fs.readFileSync(hf, 'utf8') === h) continue;
-    await require('./pinta91.js')(p, q, s);
+    await Promise.race([require('./pinta91.js')(p, q, s), new Promise((_, ko) => setTimeout(() => ko(new Error('fotograma ' + i + ' colgado')), 90000).unref())]);
     if (s.dust > 0 || s.blur > 0) {   // transiciones sin corte: polvo que tapa la cámara y barrido con desenfoque de movimiento
       const b64 = (await q.screenshot({ type: 'jpeg', quality: 95 })).toString('base64');
       const o = await r.evaluate(async ([b64, dust, blur, i]) => {
@@ -35,10 +36,10 @@ async function worker(list, out) {
         return c.toDataURL('image/jpeg', .92).split(',')[1];
       }, [b64, s.dust || 0, s.blur || 0, i]);
       fs.writeFileSync(f, Buffer.from(o, 'base64'));
-    } else { await q.screenshot({ path: f + '.tmp.jpg', type: 'jpeg', quality: 92 }); fs.renameSync(f + '.tmp.jpg', f); }
+    } else { /* sin captura de pantalla: se colgaba */ fs.writeFileSync(f + '.tmp.jpg', Buffer.from(await q.evaluate(() => document.getElementById('C').toDataURL('image/jpeg', .93).split(',')[1]), 'base64')); fs.renameSync(f + '.tmp.jpg', f); }
     fs.writeFileSync(hf, h);
   }
-  await b.close();
+  } finally { await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); }
 }
 (async () => {
   const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames86c.json'), 'utf8')).map((s, i) => [s.idx ?? i, s]);   // v9: la pasada de la mira lleva su nº de fotograma (idx)
@@ -57,7 +58,7 @@ async function worker(list, out) {
     console.log(n === S.length ? 'FULL_OK' : `FALTAN ${S.length - n} (vuelve a lanzar: node render83.js full ${N})`);
   } else if (mode === 'part') {
     const N = +process.argv[3], k = +process.argv[4];
-    for (let a = 0; a < 3; a++) { try { await worker(S.filter(([i]) => i % N === k && i % (+process.env.STEP || 1) === 0), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
+    for (let a = 0; a < 3; a++) { try { await worker(S.filter((x, j) => j % N === k), path.join(D, process.env.OUTD || 'frames')); break; } catch (e) { console.log(`worker ${k} reintenta: ${e.message}`); } }
   } else if (mode === 'montar') {
     execSync(`ffmpeg -loglevel error -y -framerate ${process.env.FPS || 30} -i ${process.env.OUTD || 'frames'}/f_%06d.jpg -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow 91_clip.mp4`, { cwd: D, stdio: 'inherit' });
     execSync(`ffmpeg -loglevel error -y -i 91_clip.mp4 -vf scale=540:-2 -c:v libx264 -crf 28 91_clip_VER.mp4`, { cwd: D, stdio: 'inherit' });

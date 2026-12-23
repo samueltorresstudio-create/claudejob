@@ -5,5 +5,5 @@ const {chromium}=require('playwright');const fs=require('fs');const [,,f,out,onl
  const q=await b.newPage({viewport:{width:1080,height:1920}});q.on('pageerror',e=>console.log('COMP',e.message));q.on('console',m=>/error/i.test(m.type())&&console.log('comp:',m.text().slice(0,300)));await q.goto('file://'+D+'/comp91.html');console.log('carga',(Date.now()-t0)/1000,JSON.stringify(await p.evaluate(()=>window.INFO91)));
  let n=0;for(const s of JSON.parse(fs.readFileSync(f,'utf8'))){if((n++)%K!==I)continue;if(only&&!only.split(',').includes(s.name))continue;t0=Date.now();
   await require('./pinta91.js')(p,q,s);
-  await q.screenshot({path:out+'/'+s.name+'.jpg',type:'jpeg',quality:88});console.log(s.name,(Date.now()-t0)/1000);}
+  fs.writeFileSync(out+'/'+s.name+'.jpg',Buffer.from(await q.evaluate(()=>document.getElementById('C').toDataURL('image/jpeg',.9).split(',')[1]),'base64'));console.log(s.name,(Date.now()-t0)/1000);}
  await b.close();})();

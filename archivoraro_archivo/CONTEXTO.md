@@ -1145,6 +1145,12 @@ Datos de esta versión:
 - 23-12: visitas nuevas → tanda 47 (`textos/ideas_2026-12-23_guerras_tanda47_francotirador.txt`): el barbero, el feriante, el topo; recomendada: el barbero. Esperando elección.
 
 ## Vídeo 91 (guerras): «EL BARBERO» — GUION v1 HECHO (23-12-2026), sin empezar la imagen
+
+**Estado 91 (23-12, tarde): CLIP DEL MOMENTO ANIME HECHO** → `proyectos/91_barbero/clip/91_clip_anime.mp4` (14,4 s, con sonido y subtítulos, sin voz). Falta la opinión del usuario; después, el vídeo entero sin voz con el mismo decorado.
+- Todo en `proyectos/91_barbero/three/`: `escenario91.js` (barbería, campo y molino, sin Blender) · `scene91.js` · `chars91_2d.js` (barbero, sargento de patillas, francotirador; espuma en 3 estados; `nu` = giro de cabeza continuo cara↔nuca) · `fx91.js` (alas de fuego, onda, masa/espuma, líneas manga, destello, espejo con reflejo real, fotograma de impacto) · `anim91.py` (tiempos, cámara y estados del clip) · `audio_clip91.py`.
+- Cómo: `bash sync.sh TALLER`; fotos sueltas `bash ver.sh TALLER "1.2,3.4" hoja.jpg`; render `python3 anim91.py frames > fc.json; WS=$PWD FR=fc.json OUTD=fC node render91.js full 4`; montar `bash montar_clip91.sh TALLER`.
+- OJO: `render91.js` ya no usa capturas de pantalla (se colgaban y dejaban el render parado); lee el lienzo directamente y corta si un fotograma tarda más de 90 s.
+
 - Elegido por el usuario: «Bueno, hazlo, va. Hazlo muy animado, con una animación especial que parezca de anime; cuando digo anime me refiero a una acción súper emocionante. Muchos efectos especiales».
 - Todo en `textos/guion_91_barbero.txt`: guion para ElevenLabs, sitio nuevo (barbería en ruinas con sillón que gira), reparto nuevo, planos y el MOMENTO ANIME capa a capa (la bala enemiga le afeita la otra media cara; el disparo hace girar el sillón; la cámara va con la bala hasta el molino).
 - Motor y método: como el 86 (Blender → GLB → three.js + personajes 2D). Carpeta por crear: `proyectos/91_barbero/`.
