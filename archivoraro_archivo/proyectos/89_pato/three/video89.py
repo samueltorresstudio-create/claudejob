@@ -186,7 +186,7 @@ def st1(t):
     if 29.75 < t < 30.9: S['tiembla'] = dict(x=.4, a=round(.16 * math.sin(math.pi * cl((t - 29.75) / 1.1)), 3))
     if t > 30.5 and t < 34.6:
         p, d = fus1(t); s = t - 33.62
-        if s > 0: p = [.96 + .5 * s, 1.0 + 2.6 * s - 4.6 * s * s, -.95]; d = [math.cos(9 * s + 2), math.sin(9 * s + 2), .2]
+        if s > 0: p = [.96 + 1.5 * s, 1.0 + 2.6 * s - 4.6 * s * s, -.95]; d = [math.cos(9 * s + 3.6), math.sin(9 * s + 3.6), .2]      # gira por abajo y hacia fuera: no pasa por la cara del herrero
         if p[1] > .05: o.append(dict(k="fusil3", p=[round(q, 4) for q in p], d=[round(q, 4) for q in d]))
         for i, h in enumerate(LT):                                                                # dispara y falla: solo saltan hojas
             x = t - h; p, d = fus1(h - .001); A = add(p, d, .92); B = [-1.0 + .75 * i, 1.7 - .4 * i, -6.0]
@@ -229,7 +229,7 @@ def banda(t):
         if m: a = b_ = [330 + 20 * math.sin(t * 19 + i), -420]; u = ss(H, H + .5, t); Z -= .55 * u; air = bota(t, H, .28, .3, .35) + .05 * abs(math.sin(y * 9 + i)); lean = (7 + 6 * math.sin(y * 11 + i)) * (1 if i > 1 else -1); hd = [0, -6, 8 * math.sin(y * 9 + i)]; lk = [6 * math.sin(y * 7 + i), -4]; X += (x0 * .16) * u
         c = C("b" + w[1], t, round(X, 3), round(Z, 3), cara([(0, "k_contento" if i % 2 else "k_chulo"), (38.4, "k_contento"), (h if b else 39.6, "k_sorpresa" if b else "k_chulo"), (41.6 if b else 40.4, "k_rabia" if b else "k_contento"), (H, "k_sorpresa")], t), P2(a, b_, ho, ho, 0 if m or (b and t > h) else 1, 0 if m or (b and t > h) else 1), lk, hd, lean, air=round(air, 3), squash=round(.10 * q + (.12 * math.exp(-y * 7) if m else 0), 3)); o.append(c)
     return o
-K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.03), 3.1, 8.2), (J(.08), .92, -1.0), 47), (40.2, (J(-.06), 3.0, 7.8), (J(.08), .85, -1.4), 47), (41.45, (J(.05), 2.6, 7.2), (J(.0), .9, -.2), 47), (42.2, (J(.72), 2.05, 4.35), (J(-.52), 1.20, 2.45), 48), (42.95, (J(.74), 2.0, 4.25), (J(-.52), 1.19, 2.45), 47), (43.4, (J(-.02), 2.8, 7.7), (J(-.04), .9, -1.0), 48), (CUT2 + .05, (J(-.05), 3.0, 8.0), (J(.05), .85, -1.6), 47)]
+K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.03), 3.1, 8.2), (J(.08), .92, -1.0), 47), (40.2, (J(-.06), 3.0, 7.8), (J(.08), .85, -1.4), 47), (41.45, (J(.05), 2.6, 7.2), (J(.0), .9, -.2), 47), (42.2, (J(.66), 2.05, 4.75), (J(-.38), 1.20, 2.35), 48), (42.95, (J(.62), 2.0, 4.7), (J(-.43), 1.19, 2.35), 47), (43.4, (J(-.02), 2.8, 7.7), (J(-.04), .9, -1.0), 48), (CUT2 + .05, (J(-.05), 3.0, 8.0), (J(.05), .85, -1.6), 47)]
 def st2(t):
     p, l, f = camara(K2, t); a = .03 * math.exp(-(t - T_ABAN) * 7) if t > T_ABAN else 0; S = dict(name="J", p=[p[0] + .012 * N(t * .6) + a * math.sin(t * 60), p[1] + .01 * N(t * .5, 1) + a * math.cos(t * 53), p[2]], l=l, fov=f, t=t, mood="jardin"); g, d = boq(t); o = [mang([round(v, 4) for v in g], t)]
     m = back(cl((t - T_DEDO) / .16), 2.2) if t > T_DEDO else 0; ap = round(m, 3); o.append(dict(k="punta3", p=[round(v, 4) for v in g], d=[round(v, 4) for v in d], m=ap)); B = add(g, d, .29); hit = [J(XB + .03), .95, BZ + .28]
