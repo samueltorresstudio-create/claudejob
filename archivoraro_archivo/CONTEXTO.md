@@ -241,6 +241,8 @@ El usuario dio por bueno el 79 v2, pero no quiere tener que corregir más: «lo 
 - Fórmula común: un soldado hace algo absurdo → se ríen de él (burla con chiste, mote) → punto de vista del enemigo → «Verás:» + explicación con comparación de casa → el truco funciona y el que se burlaba remata. Gancho en plena acción, sin fecha ni país. Trinchera/guerra, ESTILO 3D con soldados pjT.
 - Seguir con esta serie: siguiente idea de soldados con el patrón «latas» (artilugio casero visible + engaño lógico + final grande). Ver textos/ideas_2026-12-08_soldados_absurdos.txt (tanda 8).
 
+- **ACTUALIZADO por el usuario (23-12-2026): 86 dormilón 3,4 M (el mejor) · 82 titiritero 3,1 M · 80 fusil doblado 2,1 M · 88 arpista 600 mil · 84 heladero 40 mil.** Los tres mejores: tirador escondido que los caza + objeto trucado con las manos que se entiende sin voz + parece que desperdicia lo único que tienen. Análisis en `textos/ideas_2026-12-23_guerras_tanda47_francotirador.txt`.
+
 ## NICHO DEL CANAL (decisión del usuario, 09-12-2026)
 - A partir de ahora el canal es de GUERRAS y cosas de ese estilo (soldados, trincheras, espías, prisioneros, batallas, trucos militares).
 - Todas las ideas nuevas deben ser de este nicho y seguir la fórmula del 80/82 (absurdo → burla → enemigo → «Verás:» → funciona).
@@ -1140,3 +1142,4 @@ Datos de esta versión:
 - 23-12: preguntó si no me gustaban 7 de la lista (rayas, periscopio, barcos trampa, fuego griego, murciélagos, cerdos, cañones de madera) → me quedo con el barco trampa: `textos/ideas_2026-12-23_guerras_barco_trampa.txt`. Compite con los calzoncillos (tanda 45). Esperando elección.
 - 23-12: «¿La de las bicis?» → `textos/ideas_2026-12-23_guerras_bicicletas.txt` (cien bicis sin goma que suenan a tanques; recomendada por delante de la abuela y los calzoncillos). Esperando elección.
 - 23-12: «Ya no se me ocurre qué decirte para que me des ideas que me llamen la atención y no tan aburridas» → `textos/ideas_2026-12-23_guerras_tanda46_encerrados.txt` (la pared, el puente, el ala; recomendada: la pared). Esperando elección.
+- 23-12: visitas nuevas → tanda 47 (`textos/ideas_2026-12-23_guerras_tanda47_francotirador.txt`): el barbero, el feriante, el topo; recomendada: el barbero. Esperando elección.
