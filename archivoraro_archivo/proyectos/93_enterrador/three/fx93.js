@@ -1,0 +1,24 @@
+// fx93.js — (copia de fx92.js) añadidos: objetos en las manos por personaje, agua, vapor, resplandor de sol, tela que tapa la cámara.
+{ const _pj = PJ82; PJ82 = function (ch) { window.__OL = ch.oL || null; window.__OR = ch.oR || null; const r = _pj(ch); window.__OL = window.__OR = null; return r; };
+  const P2 = ch => { const p = ch.pose; if (!p) return ch; const q = Object.assign({}, p); if (ch.oL && q.L) q.L = Object.assign({ front: 1 }, q.L, { prop: 'vr' }); if (ch.oR && q.R) q.R = Object.assign({ front: 1 }, q.R, { prop: 'bills' }); return Object.assign({}, ch, { pose: q }); };
+  const _p2 = PJ82; PJ82 = ch => _p2(P2(ch)); }
+window.__fx91b = window.FX;
+window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ctx || C.getContext('2d'), P = p => proj(cam, p), zv = p => -(cam.m[2] * p[0] + cam.m[6] * p[1] + cam.m[10] * p[2] + cam.m[14]), esc = p => { const z = zv(p); return z > .05 ? cam.pr[5] * 960 / z : 0; };
+  for (const f of list || []) {
+    // agua: gotas alargadas con brillo. b = [[x,y,z,r,vx,vy]…] (v en pantalla aprox., estira la gota)
+    if (f.t === 'agua') { X.save(); X.globalAlpha = f.a ?? 1; const L = f.b.map(b => { const z = zv(b); if (z < .15) return null; const a = P(b), k = esc(b); return [a[0], a[1], b[3] * k, Math.atan2(-(b[5] || -1), b[4] || .001), Math.min(2.6, 1 + Math.hypot(b[4] || 0, b[5] || 0) * .28)]; }).filter(b => b && b[2] > .7 && b[2] < 400);
+      const d = (b, m, c) => { X.fillStyle = c; X.save(); X.translate(b[0], b[1]); X.rotate(b[3]); X.beginPath(); X.ellipse(0, 0, b[2] * b[4] + m, b[2] + m, 0, 0, 7); X.fill(); X.restore(); };
+      for (const b of L) d(b, Math.min(7, 2 + b[2] * .14), '#2f5566'); for (const b of L) d(b, 0, f.col || '#a9dcec'); X.fillStyle = '#ffffff'; for (const b of L) if (b[2] > 4) { X.beginPath(); X.arc(b[0] - b[2] * .3, b[1] - b[2] * .35, b[2] * .3, 0, 7); X.fill(); } X.restore(); continue; }
+    // vapor: nubes blandas sin contorno. b = [[x,y,z,r,a]…]
+    if (f.t === 'vapor92') { X.save(); for (const b of f.b) { const z = zv(b); if (z < .2) continue; const a = P(b), r = b[3] * esc(b); if (r < 1 || r > 900) continue; const g = X.createRadialGradient(a[0] - r * .2, a[1] - r * .25, r * .05, a[0], a[1], r); g.addColorStop(0, `rgba(${f.col || '255,255,255'},${b[4]})`); g.addColorStop(.6, `rgba(${f.col2 || '236,238,240'},${b[4] * .7})`); g.addColorStop(1, `rgba(${f.col2 || '236,238,240'},0)`); X.fillStyle = g; X.beginPath(); X.arc(a[0], a[1], r, 0, 7); X.fill(); } X.restore(); continue; }
+    // sombra que barre la imagen: a intensidad, y0..y1 en px (frente blando)
+    if (f.t === 'sombra') { X.save(); const g = X.createLinearGradient(0, f.y - 260, 0, f.y + 260); const c = f.col || '40,34,60'; if (f.inv) { g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(1, `rgba(${c},${f.a})`); } else { g.addColorStop(0, `rgba(${c},${f.a})`); g.addColorStop(1, `rgba(${c},0)`); } X.fillStyle = g; X.fillRect(0, 0, 1080, 1920); X.restore(); continue; }
+    // rayos de luz que atraviesan agujeros: o = origen en pantalla (sol), h = [[x,y,r]…] px
+    if (f.t === 'rayos') { X.save(); X.globalCompositeOperation = 'lighter'; for (const [p, r] of f.h) { const a = Array.isArray(p) && p.length === 3 ? P(p) : p, dx = a[0] - f.o[0], dy = a[1] - f.o[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, M = f.l || 620; const g = X.createLinearGradient(a[0], a[1], a[0] + ux * M, a[1] + uy * M); g.addColorStop(0, `rgba(255,232,170,${.62 * (f.a ?? 1)})`); g.addColorStop(1, 'rgba(255,220,140,0)'); X.fillStyle = g; X.beginPath(); X.moveTo(a[0] - uy * r, a[1] + ux * r); X.lineTo(a[0] + uy * r, a[1] - ux * r); X.lineTo(a[0] + ux * M + uy * r * 3.2, a[1] + uy * M - ux * r * 3.2); X.lineTo(a[0] + ux * M - uy * r * 3.2, a[1] + uy * M + ux * r * 3.2); X.closePath(); X.fill(); } X.restore(); continue; }
+    // tela que pasa por delante de la cámara: u 0..1 (entra por abajo-izquierda, tapa y sale)
+    if (f.t === 'paño') { X.save(); const u = f.u, W = 1080, x = -1500 + u * 3100; X.beginPath(); X.moveTo(x, -50); for (let y = -50; y <= 1970; y += 60) X.lineTo(x + 1450 + 90 * Math.sin(y * .006 + u * 9), y); for (let y = 1970; y >= -50; y -= 60) X.lineTo(x + 70 * Math.sin(y * .007 + u * 7 + 1), y); X.closePath(); const g = X.createLinearGradient(x, 0, x + 1450, 0); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, i % 2 ? '#f6f1e4' : '#d9cfb8'); X.fillStyle = g; X.fill(); X.lineWidth = 14; X.strokeStyle = '#2a1a14'; X.stroke(); X.restore(); continue; }
+    window.__fx91b(cam, [f], ctx); } };
+// objetos sueltos dibujados (ropa que vuela) y rayos de sol por los agujeros del calzoncillo
+if (typeof SVGX === 'undefined') window.SVGX = {}; SVGX.obj = q => `<g transform="scale(${q.o.s || 1}) rotate(${q.o.r || 0})">${OBJ92[q.o.k](q.o)}</g>`;
+
+{ const _p = PJ82; PJ82 = ch => { window.__VELA93 = ch.velaOff ? 0 : 1; window.__VT93 = ch.vt || 0; return _p(ch); }; }
