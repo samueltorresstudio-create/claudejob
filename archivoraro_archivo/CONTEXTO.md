@@ -1143,3 +1143,9 @@ Datos de esta versión:
 - 23-12: «¿La de las bicis?» → `textos/ideas_2026-12-23_guerras_bicicletas.txt` (cien bicis sin goma que suenan a tanques; recomendada por delante de la abuela y los calzoncillos). Esperando elección.
 - 23-12: «Ya no se me ocurre qué decirte para que me des ideas que me llamen la atención y no tan aburridas» → `textos/ideas_2026-12-23_guerras_tanda46_encerrados.txt` (la pared, el puente, el ala; recomendada: la pared). Esperando elección.
 - 23-12: visitas nuevas → tanda 47 (`textos/ideas_2026-12-23_guerras_tanda47_francotirador.txt`): el barbero, el feriante, el topo; recomendada: el barbero. Esperando elección.
+
+## Vídeo 91 (guerras): «EL BARBERO» — GUION v1 HECHO (23-12-2026), sin empezar la imagen
+- Elegido por el usuario: «Bueno, hazlo, va. Hazlo muy animado, con una animación especial que parezca de anime; cuando digo anime me refiero a una acción súper emocionante. Muchos efectos especiales».
+- Todo en `textos/guion_91_barbero.txt`: guion para ElevenLabs, sitio nuevo (barbería en ruinas con sillón que gira), reparto nuevo, planos y el MOMENTO ANIME capa a capa (la bala enemiga le afeita la otra media cara; el disparo hace girar el sillón; la cámara va con la bala hasta el molino).
+- Motor y método: como el 86 (Blender → GLB → three.js + personajes 2D). Carpeta por crear: `proyectos/91_barbero/`.
+- SIGUIENTE: bocetos (con 3 del momento anime) → clip del momento anime con sonido y subtítulos, que lo vea el usuario → vídeo entero sin voz → MP3 → final. Render en la nube.
