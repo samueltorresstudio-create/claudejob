@@ -51,8 +51,8 @@ def PH(who, foot, face, L, R, **k):
 def golpe(t, t0, k=8, w=22): return math.exp(-(t - t0) * k) * math.sin((t - t0) * w) if t >= t0 else 0
 
 # ================= momentos =================
-T_LAZO = [-.25, .42, .98]; T_NUDO0 = tw(0, "espalda,") - .02     # tres vueltas de soga · el tirón final que aprieta
-T_TIRON = [a + .16 for a in T_LAZO[1:]] + [T_NUDO0]
+T_LAZO = [.02, .50, .74]; T_NUDO0 = tw(0, "espalda,") - .02     # tres vueltas de soga · el tirón final que aprieta
+T_TIRON = [.42, T_NUDO0]
 T_ESP0 = tw(0, "pone") - .22; T_ESP1 = T_ESP0 + .85; T_NAVA = tw(0, "afeitarse,") + .28     # se echa la espuma
 T_D1 = tw(0, "francotirador") + .02; T_PIF = T_D1 + .16               # fogonazo en el molino · revienta el frasco
 T_LANZA = tw(1, "tira") + .05; T_PLAF = tw(1, "cara:") - .02          # vuela la toalla · en la cara
@@ -72,7 +72,7 @@ T_CAN = tw(0, "apuntando") + .02; T_CAN2 = tw(0, "y") - .28      # la cámara re
 T_DESV = tw(2, "reír,") + .12                          # desvía una bala con la navaja, sin mirar
 T_GATI = T_V4 + 1.05                                   # hasta aquí, primer plano del nudo en el gatillo
 T_B0 = 1.28                                            # una bala revienta los frascos del estante
-FY, FZ, FS, FR = 1.40, -.70, 1.06, .14
+FY, FZ, FS, FR = 1.47, -.70, 1.26, .14
 ZR = .10                                               # el fusil que lleva atado, de pie
 
 # ================= escenario por momento =================
@@ -95,7 +95,7 @@ def barbero(t, p):
     esp = None
     if t < T_CAN2 + .05:   # de espaldas: pasa la soga, tira con los dos brazos… y tirón final
         g = max(math.exp(-((t - a) / (.10 if t < a else .17)) ** 2) for a in T_TIRON); fin = math.exp(-((t - T_NUDO0) / (.12 if t < T_NUDO0 else .30)) ** 2); a = t * 9
-        L = F(70 + 210 * g + 40 * math.sin(a) * (1 - g), 210 - 170 * g + 50 * math.cos(a) * (1 - g), front=1, hs=1.15); R = F(70 + 210 * g - 40 * math.sin(a) * (1 - g), 210 - 170 * g - 50 * math.cos(a) * (1 - g), front=1, hs=1.15); face = "k_esfuerzo"; sq = .05 * g + .05 * fin; lean = 5 * math.sin(t * 6) * (1 - g); hd = [0, 14 * g, 7 * math.sin(t * 6) * (1 - g)]
+        L = R = F(-120, -430); face = "k_esfuerzo"; sq = .03 * g + .06 * fin; lean = 0; hd = [0, 10 * g + 9 * math.sin((t - 1.0) * 17) * (1.0 < t < T_NUDO0 - .1), 5 * math.sin(t * 6) * (1 - g)]   # los brazos los pinta atar()
     elif t < T_LANZA + .1:   # de frente: espuma en un visto y no visto… y ¡chas!, la navaja
         u = lin(T_ESP0, T_ESP1, t); a = t * 17; go = 1 - ss(T_ESP1 - .05, T_ESP1 + .2, t); esp = dict(a=205, b=round(205 + 775 * u)); nv = ss(T_NAVA - .10, T_NAVA + .12, t); m = golpe(t, T_NAVA + .1, 6, 20)
         R = F(-40 - 330 * (1 - u) * go + 80 * math.cos(a) * go + 90 * (1 - go), -250 + 70 * math.sin(a) * go + 260 * (1 - go), prop="brocha", ps=.95, front=1); k["bro"] = -120 + 14 * math.sin(a); face = "k_contento"; hd = [6 * math.cos(a) * go, 4 * math.sin(a) * go, 5 * math.sin(a * .5) * go]
@@ -140,7 +140,7 @@ def barbero(t, p):
     if esp and esp["b"] - esp["a"] > 60: d["esp"] = esp
     th = math.atan2(p[0], p[2] - .12)
     if abs(th) > pi / 2:
-        if t < T_CAN2 + .05: d.update(zBias=-.15)
+        if t < T_CAN2 + .05: d.update(zBias=-.15, sinbrazos=1)
         d.update(nu=dict(c=-1, s=1), nuca=1, look=[0, 0]); e = d.get("esp")
         d.pop("toa", 0)
         if t > RAS[2]: d["esp"] = dict(a=205, b=560)
@@ -149,23 +149,34 @@ def barbero(t, p):
     return d
 def fusil(t):   # atado a la espalda (de pie, algo más grande); da un respingo con cada tirón
     g = sum(golpe(t, a, 7, 24) for a in T_TIRON) + .5 * golpe(t, T_PLAF, 7, 20); u = ss(T_SILLA, T_CAE, t)
-    if t < T_CAN2 + .05: return dict(k="fusil3", p=r3([.02, FY + .03 * g, FZ]), r=[round(FR + .05 * g, 3), 0, round(.10 * g, 3)], s=FS)
+    if t < T_CAN2 + .05: return dict(k="fusil3", p=r3([.21, FY + .03 * g, -.50]), r=[round(FR + .05 * g, 3), 0, round(.10 * g, 3)], s=FS)
     s = 1.42 - .42 * u
     return dict(k="fusil3", p=r3(mix([.16, 1.42 + .03 * g, -1.16], [.1, 1.5, -.55], u)), r=[round(.05 * g + .10 * (1 - u), 3), round(-.10 * (1 - u), 3), 0], s=round(s, 3))
 def lado(p, dx, y, dz=0, c=(0, .12)):   # punto pegado al dibujo del barbero (dx a la derecha de la pantalla)
     f = nor([c[0] - p[0], 0, c[1] - p[2]]); return r3([c[0] - f[2] * dx - f[0] * dz, y, c[1] + f[0] * dx - f[2] * dz])
-YL = [1.03, 1.16, 1.29]
-def sogas(fx, t, p):   # la soga da tres vueltas al cuerpo y al fusil, una a una
-    ref = lado(p, 0, .8); n = 0
-    for q, (a, y) in enumerate(zip(T_LAZO, YL)):
-        u = eo((t - a) / .20, 3) if t > a else 0
-        if u <= 0: continue
-        n = q + 1; x0, x1 = (-.17, .17) if q % 2 == 0 else (.17, -.17); g = golpe(t, a + .16, 8, 40) + golpe(t, T_NUDO0, 8, 40)
-        fx.append(dict(t="soga", ref=ref, w=.052, vib=round(.5 * abs(g), 3), time=round(t, 3), g=round(.8 * math.exp(-((t - a - .16) / .10) ** 2) + .5 * math.exp(-((t - T_NUDO0) / .14) ** 2), 2), pts=[lado(p, x0, y - .03, .05), lado(p, x0 + (x1 - x0) * u, y + .03, .05)], sag=round(.10 * (1 if q % 2 == 0 else -1) * (1 - .5 * ss(T_NUDO0 - .1, T_NUDO0, t)), 3)))
-    if n:   # los dos cabos van a los puños: se tensan con cada tirón
-        te = max(math.exp(-((t - a) / (.10 if t < a else .17)) ** 2) for a in T_TIRON)
-        for sd in (-1, 1): fx.append(dict(t="soga", ref=ref, w=.046, vib=round(.6 * te, 3), time=round(t, 3), g=round(.5 * te, 2), pts=[lado(p, .16 * sd, YL[n - 1] if sd == (1 if n % 2 else -1) else YL[0], .05), dict(h=lado(p, .55 * sd, 1.2))], sag=round(sd * .30 * (1 - te), 3), n=2))
-    return n
+KN = [590, 905]                                          # sitio del nudo en el dibujo (unidades del personaje)
+T_E1, T_E2 = .50, .74                                     # salen las dos orejas de la lazada
+def atar(t):   # 1) pasa la soga alrededor del cuerpo y del fusil 2) hace una lazada enorme 3) tira de las dos orejas y ¡zas!
+    kx, ky = KN; w = 62; ap = ss(T_NUDO0 - .10, T_NUDO0 + .02, t); g = golpe(t, T_NUDO0, 6, 22); L = []; hs = []
+    def band(y, sg, u=1, x0=394, x1=786): xs = [x0 + (x1 - x0) * u * k / 4 for k in range(5)]; return [[round(x, 1), round(ky + y * (1 - .35 * ap * math.exp(-((x - kx) / 120) ** 2)) + sg * (1 - ((x - kx) / 196) ** 2), 1)] for x in xs]
+    L.append(dict(p=band(-62, 34 * (1 - ap)), w=w))
+    u = 1 - (1 - lin(.02, .40, t)) ** 2; mano = lambda sd, p, r=52: hs.append(dict(s=[590 + 190 * sd, 650], c=[round((590 + 200 * sd + p[0]) / 2 + 150 * sd, 1), round((650 + p[1]) / 2 + 60, 1)], p=[round(p[0], 1), round(p[1], 1)], r=r))
+    if t < T_E1:   # la mano derecha lleva el cabo de lado a lado, por encima del fusil
+        x = 1090 - 930 * u; y = ky + 40 - 190 * math.sin(pi * u) * .5 + 20 * u; tz = math.sin(t * 40) * 6
+        L.append(dict(p=[[400, ky - 60], [250, ky - 40 + tz], [120, ky - 120 + tz]], w=w)); mano(-1, [120, ky - 120 + tz])
+        L.append(dict(p=[[786, ky + 62], [(786 + x) / 2, (ky + 62 + y) / 2 + 40], [x, y]], w=w)); s = 60 * math.sin(t * 16); L.append(dict(p=[[x, y], [x + 50, y + 110], [x + 20 + s, y + 220]], w=w, f=1)); mano(1, [x, y])
+    else:
+        L.append(dict(p=band(62, 34 * (1 - ap)), w=w))
+        for sd in (-1, 1):   # cabos sueltos que cuelgan
+            z = 36 * math.sin(t * 11 + sd) + 120 * g * sd; L.append(dict(p=[[kx, ky], [kx + 70 * sd, ky + 120], [kx + 95 * sd + z, ky + 250], [kx + 120 * sd + 1.3 * z, ky + 370]], w=w, f=1))
+        for sd, a in ((-1, T_E1), (1, T_E2)):
+            e = eo((t - a) / .26, 3) if t > a else 0; tir = .5 + .5 * math.sin((t - 1.0) * 17); te = 60 * tir * (1.0 < t < T_NUDO0 - .1); q = math.exp(-max(0, t - T_NUDO0 - .06) * 7) if t > T_NUDO0 else ap
+            R = 60 + 300 * e + te + 130 * q - 30 * (t > T_NUDO0 + .06) * (1 - q); h = R * (1 - .55 * q); d = 26 * g
+            if e > 0: L.append(dict(p=[[round(kx + sd * a1 * R, 1), round(ky + b1 * h + d * a1, 1)] for a1, b1 in ((0, 0), (.42, -.50), (.86, -.52), (1.0, -.16), (.80, .16), (.38, .14), (0, 0))], w=w))
+            su = ss(T_NUDO0 + .12, T_NUDO0 + .34, t); P = [kx + sd * R, ky - .16 * h] if e > 0 else [kx + sd * 60, ky - 20]; mano(sd, mix(P + [0], [kx + sd * 420, ky - 330 + 20 * math.sin(t * 14), 0], su)[:2] if t > T_NUDO0 else mix([120 if sd < 0 else 160, ky - 120 if sd < 0 else ky + 60, 0], P + [0], ss(T_E1 - .02, T_E1 + .14, t))[:2], 56)
+        n = 1 + .5 * (1 - ap) + .25 * abs(g); L.append(dict(p=[[kx - 34 * n, ky - 40 * n], [kx, ky + 2], [kx + 30 * n, ky + 40 * n]], w=round(w * 1.25, 1))); L.append(dict(p=[[kx + 30 * n, ky - 42 * n], [kx, ky], [kx - 32 * n, ky + 42 * n]], w=round(w * 1.25, 1)))
+    for c in L: c["p"] = [[round(v, 1) for v in q] for q in c["p"]]
+    return dict(t="atar", L=L, H=hs)
 
 # ---- sargento (frases 1–3) ----
 def sargento(t):
@@ -199,7 +210,7 @@ def molino_chars(t):
 def cam_a(t):   # frases 1–3 y el sillón
     o = lambda az, r, y, lx, ly, lz, f: orb(az, r, y) + [lx, ly, lz, f]
     A = tw(0, "atrás…")
-    if t < T_CAN: v = keys([(-.4, o(AZ, 4.0, 1.66, .0, 1.26, -.58, 50)), (T_LAZO[1], o(AZ - 1, 3.75, 1.62, .0, 1.25, -.60, 49)), (T_NUDO0 - .25, o(AZ - 3, 3.3, 1.58, .0, 1.27, -.44, 48)), (T_NUDO0 + .12, o(AZ - 4, 2.95, 1.54, .0, 1.29, -.24, 48)), (T_CAN + .1, o(AZ - 2, 3.2, 1.60, .0, 1.32, -.40, 49))], t); return v[:3], v[3:6], v[6]
+    if t < T_CAN: v = keys([(-.4, o(AZ, 3.2, 1.60, .0, 1.32, -.14, 50)), (.45, o(AZ - 1, 2.85, 1.58, .03, 1.34, -.06, 49)), (1.15, o(AZ - 3, 2.6, 1.56, .04, 1.37, .0, 49)), (T_NUDO0 - .10, o(AZ - 4, 2.45, 1.54, .05, 1.38, .02, 49)), (T_NUDO0 + .14, o(AZ - 5, 2.25, 1.53, .06, 1.38, .04, 49)), (T_CAN + .1, o(AZ - 2, 3.0, 1.60, .0, 1.34, -.20, 49))], t); return v[:3], v[3:6], v[6]
     K = [(T_CAN, [.80, 1.75, .10, .16, 1.42, -1.6, 56]), (T_CAN + .42, [.80, 1.98, .42, .24, 1.62, -1.6, 52]), (T_CAN2 - .55, [.66, 1.98, -.05, .34, 1.92, -3.2, 44]), (T_CAN2 - .1, [.60, 2.02, -.20, .42, 2.14, -4.6, 38]), (T_CAN2 + .25, o(31, 2.65, 1.66, .04, 1.34, -.10, 49)), (T_ESP1, o(28, 2.5, 1.62, .0, 1.38, .0, 48)), (T_NAVA + .3, o(26, 2.45, 1.60, -.10, 1.40, .0, 47)), (T_D1 - .05, o(22, 2.8, 1.62, -.16, 1.36, .0, 48)), (T_PIF + .5, o(19, 2.9, 1.6, -.18, 1.34, .1, 48)),
          (T0[1] + .15, o(8, 3.9, 1.66, -.56, 1.44, .1, 50)), (T_LANZA - .1, o(4, 3.9, 1.62, -.68, 1.58, .1, 50)), (T_PLAF - .06, o(6, 2.9, 1.60, -.22, 1.44, .1, 48)), (T_PLAF + .12, o(8, 2.25, 1.58, -.04, 1.46, .1, 47)), (T_GRITA - .12, o(8, 2.35, 1.58, -.06, 1.45, .1, 47)), (T_GRITA + .2, o(-4, 3.65, 1.64, -.50, 1.42, .1, 49)), (T_TU, o(-7, 3.6, 1.62, -.50, 1.44, .1, 49)), (ult(1), o(0, 3.4, 1.60, -.48, 1.42, .1, 49)), (T_DEDO + .5, o(-2, 2.35, 1.58, -.04, 1.34, .1, 46)), (T_BOCA + .5, o(5, 2.45, 1.60, -.14, 1.42, .1, 45)), (T_DESV, o(4, 2.75, 1.60, -.24, 1.46, .1, 47)), (ult(2), o(7, 2.95, 1.60, -.16, 1.42, .1, 47)),
          (T_SILLA, o(9, 3.3, 1.62, .10, 1.22, .0, 48)), (T_CAE + .5, o(4, 3.35, 1.72, .0, 1.32, .0, 48)), (tw(3, "Se") + .1, o(2, 3.3, 1.8, .0, 1.40, -.1, 49)), (tw(3, "enemigo…") - .15, [.55, 2.85, 2.55, .12, 1.95, -3, 57]), (T_ESPEJO, [.42, 2.80, 2.15, .08, 2.12, -3.4, 52]), (T_ESPEJO + .5, [.40, 2.80, 2.1, .08, 2.12, -3.4, 52])]
@@ -265,7 +276,7 @@ def frame(i):
         elif seat: g = golpe(t, T_CAE, 5, 17); rot["sillon"] = [round(.07 * g, 4), 0, 0]; rot["fusilE"] = [round(.07 * g, 4), 0, 0]
         ep = espejo_p(t); pos["espejo"] = r3(ep)
         if t < T_ESPEJO - .35 or t >= T_V4: hide.append("espejo")
-        if t < T_HOMBRO and not T_CAN2 < t < T0[1] - .45: ch.append(sargento(t))
+        if t < T_HOMBRO and t > T0[1] - .45: ch.append(sargento(t))
         if T_SILLA < t < T_HOMBRO: hide.append("vigas")   # la grúa pasa por debajo: que no tape el molino
         if delante:
             cas = t < T_CAZ - .02
@@ -276,15 +287,13 @@ def frame(i):
             hide = [h for h in hide]
             pos["frascoG"] = [-.62, .86, .42]
             if t < T_CAN:
-                bala_fx(fx, bg, t, -.05, [-.4, MY + 4.4, -43], [-.9, 1.75, 2.4], .15, 20); FR0 = [-3.4, 1.95, .30]; bala_fx(fx, bg, t, T_B0 - .10, [-1.2, 2.1, -4.5], FR0, .10, 20); x = t - T_B0
-                if 0 <= x < .8: fx += [dict(t="cristal", p=FR0, u=round(x, 3), n=26, s=1.3)]
-                if 0 <= x < .16: fx.append(dict(t="flare", p=FR0, r=round(150 * (1 - x / .16), 1), l=6))
+                bala_fx(fx, bg, t, -.05, [-.4, MY + 4.4, -43], [-.9, 1.75, 2.4], .15, 20)
             if t < T_CAN:
-                sogas(fx, t, p); hide += ["vigas", "parapeto"]
+                fx.append(atar(t)); hide += ["vigas", "parapeto"]
                 for a in T_TIRON:
                     x = t - a; ff = a == T_NUDO0
                     if 0 <= x < .35: fx.append(dict(t="masa", b=[[round(q, 3) if h else round(q, 3) for h, q in enumerate(lado(p, (H(j, 210) - .5) * (.5 + 1.8 * x), 1.10 + (H(j, 211) - .3) * 1.4 * x, .12) + [.026 * (1 - x / .35)])] for j in range(14)], col="#e8d6a8", som="#c8b080", ink=.5, ic="#7a6240", a=.9)); fx.append(dict(t="sacude", dx=round((30 if ff else 14) * math.exp(-x * 9) * math.sin(i * 2.6), 1), dy=round((22 if ff else 9) * math.exp(-x * 9) * math.sin(i * 3.7), 1)))
-                    if ff and 0 <= x < .30: c = lado(p, 0, 1.16, .1); fx += [dict(t="aro", p=c, r=round(.15 + 2.6 * x, 2), w=round(20 * (1 - x / .30), 1), a=round(1 - x / .30, 2)), dict(t="conc", p=c, r0=560, sd=n2, a=round(.95 - 3 * x, 2)), dict(t="flare", p=c, r=round(105 * (1 - x / .30), 1), l=8)]
+                    if ff and 0 <= x < .30: c = lado(p, 0, 1.28, .1); fx += [dict(t="aro", p=c, r=round(.15 + 2.6 * x, 2), w=round(20 * (1 - x / .30), 1), a=round(1 - x / .30, 2)), dict(t="conc", p=c, r0=560, sd=n2, a=round(.95 - 3 * x, 2)), dict(t="flare", p=c, r=round(105 * (1 - x / .30), 1), l=8)]
             for a, dd in ((T_CAN, 620), (T_CAN2 + .06, -700)):
                 if abs(t - a) < .13: fx.append(dict(t="barrido", dx=round(dd * (1 - abs(t - a) / .13))))
             if T_CAN + .5 < t < T_CAN2: k = ss(T_CAN + .5, T_CAN2 - .1, t); fx += [dict(t="flare", p=V.LENTE, r=round(20 + 70 * k, 1), rot=round(t, 2), l=7), dict(t="conc", p=V.LENTE, r0=620, sd=n2, a=round(.7 * k, 2)), dict(t="latido", a=round(.35 * max(0, math.sin(t * 8)) ** 3, 3))]

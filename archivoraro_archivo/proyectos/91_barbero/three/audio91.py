@@ -33,9 +33,9 @@ m.amb(m.bed_noise(150, 1000, .5, .2), 0, TOT, .012)
 # ---- 1 ----
 for x0 in V.T_LAZO: fiu(max(0, x0), .22, 500, 1900, .20)
 for q, x0 in enumerate(V.T_TIRON): f = q == len(V.T_TIRON) - 1; A(m.creak(.3), x0 - .06, .26); A(m.layer(m.hit(300, 120, .1, .06), m.noise(.06, 900, 6000, .0005, .04)), x0, .34 if f else .26)
+for k in range(3): A(m.creak(.26), 1.08 + k * .27, .30)      # estira las orejas de la lazada
 tambor(V.T_NUDO0, .5); A(m.layer(m.hit(190, 60, .25, .14), m.noise(.18, 300, 3200, .001, .1)), V.T_NUDO0, .38)
-fiu(.0, .28, 3200, 1100, .20); fiu(V.T_B0 - .12, .16, 3400, 1500, .22); A(m.noise(.3, 2500, 12000, .0005, .15), V.T_B0, .24)
-for k in range(6): A(m.tone(rng.uniform(2200, 5200), .5, .0005, .25, harm=(1, 2.4)), V.T_B0 + .02 * k, .045)
+fiu(.0, .28, 3200, 1100, .20);
 fiu(V.T_CAN - .1, .30, 500, 2200, .24); latido(V.T_CAN + .5, .4); cristal(V.T_CAN + .6, .06, 3136); fiu(V.T_CAN2 - .06, .26, 2200, 500, .22)
 for x0 in np.arange(V.T_ESP0 + .05, V.T_ESP1, .19): A(m.noise(.16, 700, 4200, .05, .07), x0, .12)
 plof(V.T_ESP1 - .1, .16); A(m.layer(m.metal(3100, .4, .12), m.noise(.08, 3000, 12000, .0005, .05)), V.T_NAVA, .30); cristal(V.T_NAVA + .06, .06, 3520)
