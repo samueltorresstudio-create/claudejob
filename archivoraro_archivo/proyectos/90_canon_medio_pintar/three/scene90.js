@@ -372,7 +372,7 @@ Object.assign(O3MK,{
  somb3:()=>{const t=tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,8,64,64,62);q.addColorStop(0,'rgba(38,26,16,1)');q.addColorStop(.6,'rgba(38,26,16,.85)');q.addColorStop(1,'rgba(38,26,16,0)');g.clearRect(0,0,w,h);g.fillStyle=q;g.fillRect(0,0,w,h);});const geo=new THREE.CircleGeometry(1,32);geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));const g=new THREE.Group();g.add(m);g.userData.upd=e=>{const R=e.s??1;g.scale.set(R,1,R*.6);m.material.opacity=e.o??.4;};return g;},
  aroB3:()=>{const g=new THREE.Group();const geo=new THREE.TorusGeometry(1,.12,10,40);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,T88(0xfbf8ee,{transparent:true,depthWrite:false}));g.add(m);g.userData.upd=e=>{const R=e.r??.5;g.scale.set(R,R*(e.g??1),R);m.material.opacity=e.o??1;};return g;},
  // gota/salpicón de pintura
- gota3:()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(.05,12,9);geo.scale(1,1.35,1);ADD(g,geo,T88(0xffffff,{emissive:0xe8e6e0,emissiveIntensity:.62}),inkThin);return g;},
+ gota3:()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(.05,12,9);geo.scale(1,1.35,1);ADD(g,geo,T88(0xffffff,{emissive:0xe8e6e0,emissiveIntensity:.62}),inkThin);g.traverse(m=>{m.castShadow=false;});return g;},
  // trozo de chapa del tanque roto
  trozo3:()=>{const g=new THREE.Group();const geo=new THREE.TetrahedronGeometry(.2,1);geo.scale(1.3,.35,.9);ADD(g,geo,T88(0x5c5856),inkMid);return g;},
  eslab3:()=>{const g=new THREE.Group();ADD(g,new THREE.BoxGeometry(.16,.05,.4),T88(0x77716a),inkMid);return g;},
