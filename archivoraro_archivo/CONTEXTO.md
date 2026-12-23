@@ -1157,3 +1157,4 @@ Datos de esta versión:
 - Todo en `textos/guion_91_barbero.txt`: guion para ElevenLabs, sitio nuevo (barbería en ruinas con sillón que gira), reparto nuevo, planos y el MOMENTO ANIME capa a capa (la bala enemiga le afeita la otra media cara; el disparo hace girar el sillón; la cámara va con la bala hasta el molino).
 - Motor y método: como el 86 (Blender → GLB → three.js + personajes 2D). Carpeta por crear: `proyectos/91_barbero/`.
 - SIGUIENTE: bocetos (con 3 del momento anime) → clip del momento anime con sonido y subtítulos, que lo vea el usuario → vídeo entero sin voz → MP3 → final. Render en la nube.
+- 23-12 (85): el usuario pidió el vídeo y las descripciones («el vídeo de las minas») → enviados la v18 (`render/v18/85_bailarin_v18_SUBIR.mp4`) y `textos/publicar_85_mina_bailarin.txt`. Falta solo la portada, si la pide.
