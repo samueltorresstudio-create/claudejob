@@ -31,21 +31,24 @@ MO.optA(m, 0, V.T_D1 - .1, .9); MO.optA(m, V.T_D1 + .5, V.T_ESPEJO, .9); MO.optA
 MO.optA(m, VU, V.T_NUCA, .5, mel=False); MO.optA(m, V.T_COCHE + .1, V.T_VUELTA, .8); MO.optA(m, V.C1 + .1, TOT - .05, .95)
 m.amb(m.bed_noise(150, 1000, .5, .2), 0, TOT, .012)
 # ---- 1 ----
-for a in V.T_TIRON: A(m.creak(.25), a + .02, .22); A(m.layer(m.hit(300, 120, .1, .06), m.noise(.06, 900, 6000, .0005, .04)), a + .10, .24)
-fiu(V.T_CAN + .1, .28, 500, 2200, .22); latido(V.T_CAN + .55, .4); cristal(V.T_CAN + .7, .06, 3136); fiu(V.T_CAN2 - .06, .26, 2200, 500, .22)
-for a in (.02, 1.62): fiu(a, .28, 3200, 1100, .20); plof(a + .06, .20)
-cristal(tw(0, "atrás…") - .35, .05, 2093)
-for a in np.arange(V.T_ESP0 + .2, V.T_ESP1, .21): A(m.noise(.16, 700, 4200, .05, .07), a, .10)
-plof(V.T_ESP0 + .35, .12); disparo(V.T_D1, .42); fiu(V.T_D1 + .03, .16, 3400, 1500, .22)
+for x0 in V.T_LAZO: fiu(max(0, x0), .22, 500, 1900, .20)
+for q, x0 in enumerate(V.T_TIRON): f = q == len(V.T_TIRON) - 1; A(m.creak(.3), x0 - .06, .26); A(m.layer(m.hit(300, 120, .1, .06), m.noise(.06, 900, 6000, .0005, .04)), x0, .34 if f else .26)
+tambor(V.T_NUDO0, .5); A(m.layer(m.hit(190, 60, .25, .14), m.noise(.18, 300, 3200, .001, .1)), V.T_NUDO0, .38)
+fiu(.0, .28, 3200, 1100, .20); fiu(V.T_B0 - .12, .16, 3400, 1500, .22); A(m.noise(.3, 2500, 12000, .0005, .15), V.T_B0, .24)
+for k in range(6): A(m.tone(rng.uniform(2200, 5200), .5, .0005, .25, harm=(1, 2.4)), V.T_B0 + .02 * k, .045)
+fiu(V.T_CAN - .1, .30, 500, 2200, .24); latido(V.T_CAN + .5, .4); cristal(V.T_CAN + .6, .06, 3136); fiu(V.T_CAN2 - .06, .26, 2200, 500, .22)
+for x0 in np.arange(V.T_ESP0 + .05, V.T_ESP1, .19): A(m.noise(.16, 700, 4200, .05, .07), x0, .12)
+plof(V.T_ESP1 - .1, .16); A(m.layer(m.metal(3100, .4, .12), m.noise(.08, 3000, 12000, .0005, .05)), V.T_NAVA, .30); cristal(V.T_NAVA + .06, .06, 3520)
+x0 = V.T_NAVA + .40
+while x0 < V.T_LANZA - .2: ras(x0, .34, .17); plof(x0 + .4, .07); x0 += 1.208
+disparo(V.T_D1, .42); fiu(V.T_D1 + .03, .16, 3400, 1500, .22)
 for k in range(9): A(m.tone(rng.uniform(2200, 5200), .5, .0005, .25, harm=(1, 2.4)), V.T_PIF + .015 * k + rng.uniform(0, .12) * (k > 3), .055)
 A(m.noise(.35, 2500, 12000, .0005, .18), V.T_PIF, .30)
 # ---- 2 ----
-pasos(T0[1] - .2, V.T_LANZA - .15); fiu(V.T_LANZA - .05, V.T_PLAF - V.T_LANZA, 420, 1100, .16)
+pasos(T0[1] - .4, V.T_LANZA - .4, .2, .11); fiu(V.T_LANZA - .50, .30, 300, 800, .13); fiu(V.T_LANZA - .05, V.T_PLAF - V.T_LANZA, 420, 1100, .18)
 A(m.layer(m.hit(190, 60, .25, .14), m.noise(.18, 300, 3200, .001, .1)), V.T_PLAF, .55); tambor(V.T_PLAF, .3)
 for k in range(3): A(m.noise(.5, 1800, 7000, .06, .3), V.T_GRITA + .25 + k * .75, .09)      # el vapor de las orejas
-disparo(V.T_CAZ - .13, .30); ping(V.T_CAZ, .34)
-for k in range(4): fiu(V.T_CAZ + .12 + k * .17, .15, 700, 1300, .07)
-A(m.metal(700, .4, .1), V.T_CAZ + 1.05, .16)
+disparo(V.T_CAZ - .11, .30); ping(V.T_CAZ, .34); disparo(V.T_TU + .19, .28); plof(V.T_TU + .30, .24)
 # ---- 3 ----
 fiu(V.T_DEDO + .3, .4, 900, 320, .12); plof(V.T_DEDO + .85, .10); cristal(V.T_BOCA + .35, .04, 3136); disparo(V.T_DESV - .12, .28); ping(V.T_DESV, .55); fiu(V.T_DESV + .02, .45, 3800, 900, .20); tambor(V.T_DESV, .35)
 # ---- 4 ----

@@ -1,5 +1,5 @@
 // fx91b.js — añadidos del vídeo entero: objetos sueltos, toalla/babero/melena por estado, retrovisor rectangular, cristales, taza de humo.
-{ const _pj = PJ82; PJ82 = function (ch) { if (ch.svgx) return SVGX[ch.svgx.k](ch.svgx); window.__TOA = ch.toa; window.__TOW = ch.tow || 0; window.__BABERO = ch.babero; window.__MEL = ch.mel; window.__PEI = ch.pei; window.__BRO = ch.bro; window.__PALO = ch.palo; window.__SINCASCO = ch.sincasco; const r = _pj(ch); window.__TOA = null; window.__BABERO = 0; return r; }; }
+{ const _pj = PJ82; PJ82 = function (ch) { if (ch.svgx) return SVGX[ch.svgx.k](ch.svgx); window.__TOA = ch.toa; window.__TOW = ch.tow || 0; window.__BABERO = ch.babero; window.__MEL = ch.mel; window.__PEI = ch.pei; window.__BRO = ch.bro; window.__PALO = ch.palo; window.__SINCASCO = ch.sincasco; window.__LAZ = ch.laz; window.__TOR = ch.tor; window.__TOR2 = ch.tor2; const r = _pj(ch); window.__LAZ = 0; window.__TOA = null; window.__BABERO = 0; return r; }; }
 window.__fx91 = window.FX;
 window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ctx || C.getContext('2d'), P = p => proj(cam, p), zv = p => -(cam.m[2] * p[0] + cam.m[6] * p[1] + cam.m[10] * p[2] + cam.m[14]), esc = p => { const z = zv(p); return z > .05 ? cam.pr[5] * 960 / z : 0; };
   for (const f of list || []) {
