@@ -95,6 +95,48 @@ m.whoosh(B + 10.58, .08, .4); clac(B + 11.0, .10, 640); pasos(B + W.S0, B + W.S1
 m.whoosh(B + 12.02, .07, .4); clac(B + 12.44, .11, 700); susto(B + 12.46, 420, .03, .4); pasos(B + 12.1, B + 13.25, 5, .05); pasos(B + 12.75, B + 13.75, 5, .04, .4); pasos(B + 13.12, B + 14.05, 6, .045, .6)
 m.whoosh(B + 14.12, .02, .3); thud(B + 15.02, .07); thud(B + 15.34, .07); jaja((B + 15.2, B + 15.38, B + 15.56), 330, .024, .4)
 m.whoosh(67.3, .05, .45); m.whoosh(W.H7 - .22, .09, .26); clang(W.H7, .42, 540); thud(W.H7, .34); cimbreo(W.H7 + .04, .07)
+# ---------- v2 · los sonidos de la actuación nueva (vida89.py)
+def boing(w, g=.04, f=260, pan=0): m.add(m.sweep(f, f * 2.3, .20, .14), w, g, pan)
+def cae(w, g=.09, pan=0): m.add(m.layer(m.hit(120, 48, .18, .1), m.noise(.07, 200, 1800, .001, .05) * .6), w, g, pan)
+import vida89 as VI
+for h, a in VI.SUSTO: susto(h + .02, 460, .030, -.5); boing(h + .08, .022, 420, -.5); cae(h + .37, .07, -.5); clac(h + .58, .04, 1100)
+for h, p_ in ((.78, .4), (1.52, -.5), (2.28, .3)): tiro(h - .08, .10, p_); silba(h - .02, .04, p_)
+pasos(7.35, 8.9, 13, .035, -.2); pasos(9.15, 10.7, 13, .035, -.2)
+for h in (7.78, 8.10, 8.42, 9.52, 9.82, 10.12): tiro(h - .06, .07, -.3); m.add(m.noise(.12, 300, 3000, .002, .08), h, .06, -.3)
+for z in (7.64, 8.04, 8.44, 9.17, 9.62): cae(z + .22, .07, .4)
+for k in range(8): m.add(m.noise(.11, 1800, 6500, .03, .05), 10.72 + .285 * k, .030)                                  # frota la punta
+boing(12.28, .035, 300, .4); cae(12.75, .24, .4); boing(W.H6 + .05, .06, 240, .4); susto(W.H6 + .07, 520, .04, .4); cae(W.H6 + .63, .20, .4)
+m.whoosh(16.3, .05, .3); m.add(m.layer(m.hit(420, 190, .12, .07), m.hit(210, 120, .16, .1)), 16.62, .30, -.4); boing(16.66, .03, 500, -.4); cae(17.47, .09, -.4); cae(17.69, .04, -.4)
+for z in (18.93, 19.53): cae(z + .22, .07, -.4)
+m.whoosh(19.95, .07, .5); m.add(m.layer(m.hit(300, 120, .1, .06), m.noise(.06, 600, 4000, .001, .04)), 20.49, .24, .4); cimbreo(20.5, .05); cae(20.9, .08, .5); cae(20.94, .07, .2)
+for h, p_ in ((23.12, -.4), (23.72, .5), (24.42, .3), (25.05, 0)): tiro(h - .08, .12, p_); silba(h - .02, .06, p_)
+for w in (23.46, 23.52, 23.58, 24.75, 24.8, 24.86): cae(w, .08, .2)
+for w in (23.18, 24.47): susto(w, 500, .035, .3); susto(w + .05, 360, .030, -.4)
+boing(25.07, .035, 420); clac(25.54, .05, 480)
+for k in range(5): m.add(m.hit(160, 90, .05, .03), 24.44 + .383 * k, .05)                                             # el pie, llevando el ritmo
+for z in (27.4, 28.1, 28.65): cae(z + .2, .05, -.2); cae(z + .28, .05, .2)
+hojas(29.8, .8, .07); boing(29.82, .03, 380, -.2); m.whoosh(30.45, .04, .2)
+for k in range(17): m.add(m.hit(190 + 25 * (k % 3), 90, .045, .03), 32.82 + .052 * k, .060, -.5 if k % 2 else .5)     # corren en el sitio
+m.whoosh(32.8, .05, .8); boing(33.98, .035, 420); clac(34.43, .05, 480)
+for k in range(6): cae(35.4 + .33 * k, .045, (-1) ** k * .3)
+for i in range(5):
+    for a in (37.36, 38.18): boing(a + .11 * i, .018, 300 + 50 * i, (i - 2) * .25); cae(a + .11 * i + .34, .045, (i - 2) * .25)
+for k in range(5): m.add(m.noise(.10, 250, 1600, .02, .06), 37.55 + .185 * k, .07, -.3)                                # sacude la manguera
+cae(W.T_AGUA + .28, .09, -.3)
+for i in (0, 1, 3, 4): cae(39.98 + .05 * abs(i - 2), .05, (i - 2) * .25)
+boing(W.T_UNO + .29, .04, 420); x = np.arange(int(.8 * SR)) / SR; m.add(np.sin(2 * np.pi * np.cumsum(180 + 420 * (x / .8) ** 2) / SR) * (.5 + .5 * np.sin(2 * np.pi * 22 * x)) * (x / .8), W.T_DEDO + .06, .045)
+for z in (45.10, 45.52, 45.94, 46.36): boing(z, .016, 420, -.4); cae(z + .36, .055, -.4)
+clac(W.PUMP[0], .24, 800); clac(W.PUMP[1], .26, 560)
+susto(S0 + .06, 420, .035, -.4); m.add(m.sweep(220, 90, 2.2, 2.0), S0 + .15, .035); cae(S1 + .37, .20, -.3); cae(S1 + .41, .22, .3)
+m.add(m.sweep(140, 330, 1.9, 1.8), 49.8, .030, .1); m.add(m.noise(.5, 900, 4000, .2, .3), 49.75, .035)                  # coge aire y se hincha
+for i, r_ in enumerate(V.REAC): boing(B + r_ + .03, .026, 300 + 45 * i, (i - 2) * .3); cae(B + r_ + .42, .07, (i - 2) * .3); clac(B + r_ + .57, .03, 900 + 90 * i)
+for k in range(int((V.T_DOM + .2 - V.REAC[2] - .5) / .057)): m.add(m.hit(210, 100, .04, .03), B + V.REAC[2] + .5 + .057 * k, .038)
+for z in (61.86, 62.20, 62.56, 62.92): boing(z, .018, 380, .4); cae(z + .32, .055, .4)
+for z in (61.92, 62.24): cae(z + .32, .08, -.4)
+for z, p_ in ((65.35, .4), (65.75, .2), (66.35, .4), (66.75, .2)): m.add(m.noise(.09, 300, 2200, .004, .06), z, .09, p_); cae(z + .27, .05, p_)
+for k in range(3): m.whoosh(W.M0[1] + .02 + .16 * k, .07, .14)
+clac(W.M0[2], .14, 420); thud(W.M0[3], .10); susto(W.H7 + .04, 520, .035, .4)
+for i in range(3): cae(W.H7 + .42 + .03 * i, .14, (i - 1) * .4)
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); bed = m.bed / rms(m.bed) * .045; fx = m.fx / (np.abs(m.fx).max() + 1e-9) * .85
 mix = np.tanh((bed + fx)[:int(T * SR)] * 1.5); fo = int(.12 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]; mix *= .84 / np.abs(mix).max()
 with wave.open(OUT, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
