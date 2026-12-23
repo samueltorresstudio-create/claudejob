@@ -94,7 +94,7 @@ rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); n = int(TOT *
 mix = m.bed / rms(m.bed) * .055 + m.fx / (np.percentile(np.abs(m.fx), 99.9) + 1e-9) * .55; mix = np.tanh(mix[:n] * 1.25)
 with wave.open(CLIP) as w: c = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2) / 32767; assert w.getframerate() == SR
 a = int(V.C0 * SR); b = min(n, a + len(c)); c = c[:b - a] * .92; f = int(.12 * SR); g = np.zeros(n); g[a:b] = 1; g[a:a + f] = np.linspace(0, 1, f); g[b - f:b] = np.linspace(1, 0, f)
-z = np.zeros((n, 2)); z[a:b] = c; mix = mix * (1 - g)[:, None] + z * np.maximum(g, (g > 0) * .0 + g)[:, None]
+z = np.zeros((n, 2)); z[a:b] = c; mix = mix * (1 - .5 * g)[:, None] + z * np.maximum(g, (g > 0) * .0 + g)[:, None]
 q = int(.35 * SR); mix[-q:] *= np.linspace(1, 0, q)[:, None]; mix *= .92 / np.abs(mix).max()
 with wave.open(OUT, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 L = [20 * np.log10(np.sqrt(np.mean(mix[int(k * SR):int((k + 1) * SR)] ** 2)) + 1e-9) for k in range(int(TOT))]; print('dB por segundo:', ' '.join(f'{v:.0f}' for v in L))

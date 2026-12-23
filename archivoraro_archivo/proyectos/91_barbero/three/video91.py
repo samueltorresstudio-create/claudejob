@@ -243,8 +243,10 @@ def frame(i):
         if delante:
             cas = t < T_CAZ - .02
             if t < T_V4: q = ss(T0[1] - .5, T0[1] - .1, t) * (1 - ss(T_SILLA, T_SILLA + .4, t)); ch += [extra_e2(t, .86 - 1.42 * q + 1.0 * (1 - ss(T_ESP0 - .3, T_ESP0 + .5, t)))]
-            if T0[1] - .5 < t < T_SILLA + 1.2:   # casco en un palo… ¡ping!
+            if T0[1] - .5 < t < T_SILLA + 1.4:   # casco en un palo… ¡ping!
                 up = ss(T0[1] - .3, T0[1] + .1, t); e = extra_e1(t, .66 + 1.3 * (1 - up), -1.10); e["foot"][1] = round(.02 + .05 * abs(math.sin(t * 5.2)), 3)
+                hu = ss(T_SILLA + .35, T_SILLA + 1.25, t)   # huye corriendo por la derecha
+                if hu: e["foot"][0] = round(.66 + 3.4 * hu, 3); e["foot"][1] = round(.02 + .13 * abs(math.sin(t * 15)) , 3); e["lean"] = round(9 * min(1, hu * 5), 2)
                 if not cas: e.update(face="k_sorpresa", look=[0, -14]); e["head"] = [0, -12 * math.exp(-(t - T_CAZ) * 3), 0]
                 ch.append(e); pm = [.66 + 1.3 * (1 - up) + .36, e["foot"][1] + 1.74 + .02 * math.sin(t * 5.2), -1.10]
                 if cas: ch.append(dict(svgx=dict(k="casco"), who="e1", id="cs", foot=r3([pm[0], pm[1] + .20, pm[2]]), pivot=[0, 0], H=1.70, rot=round(6 * math.sin(t * 4), 1), noCast=True, zBias=.1))
@@ -339,13 +341,13 @@ def frame(i):
         if t >= T_BU - .1:
             u = eo((t - T_BU + .1) / .28, 3); b = golpe(t, T_BU + .1, 5, 16); ja = abs(math.sin(t * 9)); of = t < T_OYE - .05
             q = ss(T_OYE - .15, T_OYE + .12, t); mel = q * (1 + .22 * golpe(t, T_OYE + .1, 6, 26)); cut = t >= T_CORTA
-            x = t - T_CORTA; F0 = [-.86, -.95 + 1.13 * u + .05 * b + .03 * ja * of, -.36]
+            x = t - T_CORTA; F0 = [round(-.86 - 1.6 * (1 - u), 3), .18 + .22 * math.sin(math.pi * u) + .05 * b + .03 * ja * of, -.36]
             d = PH("buC" if cut else "bu" if q > .02 else "buK", F0, "k_sorpresa" if cut and x > .1 else "k_contento", F(150 - 45 * q, -120 - 560 * q + 60 * q * math.sin(t * 9), prop="peine", ps=.95, front=1), F(200, 60 + 40 * ja), pei=round(-50 + 128 * q + 7 * math.sin(t * 9), 1), mel=round(mel, 3), look=[14, 0], head=[8 * q, 8 * ja * of, 7 * q + 4 * math.sin(t * 7) * of], lean=round(5 * q, 2), squash=round(.03 * ja * of, 3), id="bu", zBias=.3, talk=habla(t, T_OYE, T_CORTA))
             if cut: d["pose"] = dict(L=F(320, -330 + 20 * math.sin(t * 30)), R=F(300, -300 + 20 * math.sin(t * 28))); d["look"] = [0, -16]
             ch.append(d)
-            y = t - T_BORLA; su = y > .02; ag = ss(.02, .14, y) * (1 - .45 * ss(.9, 1.4, y)); tb = .05 * math.sin(t * 34) * (1 - ss(.5, 1.4, y)) if su else 0
+            ul = eo((t - T_BU + .02) / .30, 3); y = t - T_BORLA; su = y > .02; ag = ss(.02, .14, y) * (1 - .45 * ss(.9, 1.4, y)); tb = .05 * math.sin(t * 34) * (1 - ss(.5, 1.4, y)) if su else 0
             if su: ch.append(PH("blS", [.98 + .3 * tb, round(.10 - .34 * ag, 3), -.50], "k_sorpresa", F(150, -420 + 30 * math.sin(t * 26)), F(150, -420 + 30 * math.sin(t * 24)), look=[0, -16], head=[-2, 10 * ag, 40 * tb], squash=round(.10 * golpe(t, T_BORLA, 6, 18), 3), lean=4, id="bl", zBias=.3))
-            else: ch.append(PH("bl", [.98, -.90 + 1.0 * eo((t - T_BU - .06) / .28, 3) + .04 * ja, -.50], "k_contento", F(60, 60 + 50 * ja, front=1), F(260, -60 - 80 * ja), look=[-14, 0], head=[-6, 14 * ja, 6 * math.sin(t * 9)], squash=round(.04 * ja, 3), lean=round(-4 + 3 * math.sin(t * 5), 2), id="bl", zBias=.3))
+            else: ch.append(PH("bl", [round(.98 + 1.7 * (1 - ul), 3), .10 + .22 * math.sin(math.pi * ul) + .04 * ja, -.50], "k_contento", F(60, 60 + 50 * ja, front=1), F(260, -60 - 80 * ja), look=[-14, 0], head=[-6, 14 * ja, 6 * math.sin(t * 9)], squash=round(.04 * ja, 3), lean=round(-4 + 3 * math.sin(t * 5), 2), id="bl", zBias=.3))
             BP = [.90, 2.68, -.45]; bala_fx(fx, bg, t, T_BORLA - .12, [0, MY + 4.4, -43], BP, .12, 22); bala_fx(fx, bg, t, T_BORLA, BP, [1.25, 1.75, 3.0], .10, 20)
             bala_fx(fx, bg, t, T_BALA3, [0, MY + 4.4, -43], [-.22, 1.95, 3.0], .16, 22)
             if 0 <= y < 1.0:
