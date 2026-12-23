@@ -9,7 +9,7 @@ sub("[[INFO89.hoguera[0],.75,INFO89.hoguera[2],.07]]","[[-4.6,.75,2.7,.07]]"); s
 sub("const MOODS={","""const MOODS={
  tarde90:{top:'#5f97cf',mid:'#a9cbe0',hor:'#f7dfae',sun:[-.62,.46,.52],sunCol:'#ffe3a0',sunI:2.5,sunL:'#ffe0ae',hemi:['#e6e8ea','#8a7450',1.15],fog:['#efdcb4',60,260],glow:.4,ss:0,cl:['#fff0d8',1],stars:0,smoke:0},
  noche90:{top:'#101c40',mid:'#22376c',hor:'#4a639a',sun:[-.55,.62,.42],sunCol:'#c8d8ff',sunI:.95,sunL:'#a9beff',hemi:['#6a82c4','#2a2a34',.85],fog:['#34467a',40,230],glow:.12,ss:0,cl:['#7486bc',.75],stars:1,smoke:0},
- alba90:{top:'#c3d6df',mid:'#ece9da',hor:'#f7f1e0',sun:[.5,.42,-.62],sunCol:'#fff0cc',sunI:2.3,sunL:'#ffeccc',hemi:['#eef0ea','#97895f',1.3],fog:['#f3ecd9',45,240],glow:.12,ss:0,cl:['#fffaf0',.0],stars:0,smoke:0},
+ alba90:{top:'#86b3d4',mid:'#c0dae5',hor:'#dbe8e8',sun:[.5,.42,-.62],sunCol:'#fff0cc',sunI:2.3,sunL:'#ffeccc',hemi:['#eef0ea','#97895f',1.3],fog:['#f3ecd9',45,240],glow:.12,ss:0,cl:['#fffaf0',.0],stars:0,smoke:0},
  dia90:{top:'#6aa5d8',mid:'#aed2e6',hor:'#f3ecd4',sun:[-.5,.6,.45],sunCol:'#fff2cc',sunI:2.4,sunL:'#fff0d2',hemi:['#e6eef4','#8f8058',1.25],fog:['#ece6cf',60,260],glow:.25,ss:0,cl:['#ffffff',1],stars:0,smoke:0},
  valle90:{top:'#5f9fcf',mid:'#b4d2da',hor:'#f2dfae',sun:[-.45,.5,.6],sunCol:'#ffeab4',sunI:2.45,sunL:'#ffe9c0',hemi:['#e8eaea','#8f7c50',1.2],fog:['#ecdcb0',50,240],glow:.35,ss:0,cl:['#fff4e0',1],stars:0,smoke:0},
  cocina90:{top:'#efe7d6',mid:'#efe7d6',hor:'#efe7d6',sun:[-.45,.7,.75],sunCol:'#fff6e0',sunI:1.9,sunL:'#fff2d8',hemi:['#fff6e6','#c0a880',1.45],fog:['#f4ecdc',60,240],glow:0,ss:0,cl:['#ffffff',0],stars:0,smoke:0},""")
