@@ -89,6 +89,7 @@ pasos(V.C1 + .05, TE, .26, .12); boing(TE + .28, .18, 200, 820, .5); plof(TE + .
 A(m.noise(.25, 500, 3500, .03, .12), TS + .15, .12); risa(TS + .5, 392, .05); risa(TP + .15, 330, .06); risa(TP + .45, 494, .05)
 for a in (TA + .1, TA + .5, TA + .9): cristal(a, .025, 3520); ras(a, .12, .06)
 cristal(TP + .1, .06, 2637)
+fiu(TP + .28, .14, 900, 4200, .24); A(m.layer(m.metal(3100, .4, .12), m.noise(.08, 3000, 12000, .0005, .05)), TP + .42, .36); tambor(TP + .42, .35)
 # ---- mezcla ----
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); n = int(TOT * SR)
 mix = m.bed / rms(m.bed) * .055 + m.fx / (np.percentile(np.abs(m.fx), 99.9) + 1e-9) * .55; mix = np.tanh(mix[:n] * 1.25)

@@ -412,9 +412,9 @@ def frame(i):
 # ================= frase 17 =================
 def final(i, t):
     T = t - C0; x = t - C1; s = V.frame(V_N := round(V.TOT * FPS) + round(x * FPS)); zs = V.SL(20); fx, bg = [], []
-    TE = tw(16, "quita") - .10; TS = TE + .55; TA = tw(16, "«A"); TP = tw(16, "patillas.»")
+    TE = tw(16, "quita") - .10; TS = TE + .55; TA = tw(16, "«A"); TP = tw(16, "patillas.»"); TZ = TP + .42   # último navajazo: le salta un mechón de la patilla
     c0, c1, c2 = V.camara(V.TOT); o = lambda *v: list(v)
-    K = [(C1 - .001, list(c0) + list(c1) + [c2]), (TE + .1, [.10, 1.66, 4.75, -.05, 1.46, .6, 52]), (TS + .3, [.14, 1.66, 4.85, .30, 1.46, .7, 52]), (TA - .1, [.05, 1.64, 4.45, .27, 1.48, .8, 50]), (TP, [.22, 1.64, 4.05, .22, 1.50, .8, 49]), (TOT, [.42, 1.64, 4.25, .24, 1.50, .8, 50])]
+    K = [(C1 - .001, list(c0) + list(c1) + [c2]), (TE + .1, [.10, 1.66, 4.75, -.05, 1.46, .6, 52]), (TS + .3, [.14, 1.66, 4.85, .30, 1.46, .7, 52]), (TA - .1, [.05, 1.64, 4.75, .33, 1.48, .8, 50]), (TP, [.26, 1.64, 4.45, .36, 1.50, .8, 50]), (TOT, [.46, 1.64, 4.30, .34, 1.52, .8, 50])]
     v = keys(K, t); s["p"] = r3(sway(v[:3], T, .7)); s["l"] = r3(v[3:6]); s["fov"] = round(v[6], 3); s["t"] = round(T, 3)
     # el sargento llega, le da un culetazo y se sienta
     P0, P1 = [-1.18, 0, -.75], [-.62, 0, .55 + zs * .4]
@@ -428,17 +428,23 @@ def final(i, t):
     if t < TE + .30: bb = [c for c in s["chars"] if c["who"] == "bb"][0]
     else:
         u = lin(TE + .30, TE + .85, t); f = mix([0, .24, .12 + zs], [.86, 0, .30 + zs], u); f[1] += .52 * math.sin(pi * u); w = t - TE - .85; g = golpe(t, TE + .85, 6, 18); air = u < 1
-        a = ss(TA - .2, TA + .2, t); bb = PH("bb", f, "k_sorpresa" if t < TE + 1.0 else "k_contento", NAV(300, -300) if air else NAV(230 - 60 * a + 26 * a * math.sin(t * 14), -150 + 60 * a), F(330, -330) if air else F(120, 120, front=1), legIK=dict(hip=[0, 0], L=[-120, -130 * math.sin(pi * u)], R=[120, -130 * math.sin(pi * u)], kneeOut=.5) if air else None, rot=round(360 * ss(0, 1, u), 1) if False else 0, head=[-6, 8 * g, -6 + 5 * math.sin(t * 4)], look=[-12, 0], squash=round(.09 * math.exp(-w * 8), 3) if w > 0 else 0, zBias=.35, blink=1 if TP + .55 < t < TP + .75 else None)
+        zz = ss(TZ - .22, TZ - .06, t) * 1.0 - .9 * eo((t - TZ + .02) / .10, 3) * (t > TZ - .02) - .1 * ss(TZ + .1, TZ + .5, t); a = ss(TA - .2, TA + .2, t); bb = PH("bb", f, "k_sorpresa" if t < TE + 1.0 else "k_contento", NAV(300, -300) if air else NAV(230 - 60 * a + 26 * a * math.sin(t * 14) + 170 * zz, -150 + 60 * a - 330 * zz), F(330, -330) if air else F(120, 120, front=1), legIK=dict(hip=[0, 0], L=[-120, -130 * math.sin(pi * u)], R=[120, -130 * math.sin(pi * u)], kneeOut=.5) if air else None, rot=round(360 * ss(0, 1, u), 1) if False else 0, head=[-6, 8 * g, -6 + 5 * math.sin(t * 4)], look=[-12, 0], squash=round(.09 * math.exp(-w * 8), 3) if w > 0 else 0, zBias=.35, blink=1 if TP + .55 < t < TP + .75 else None)
         if 0 <= w < .5: bg.append(dict(t="masa", b=polvareda([.86, .05, .3 + zs], w, 16, .11, 400), col="#d8c39a", som="#b89c70", ink=.6, ic="#7a6240"))
     # los guasones y el del palo asoman por detrás
     up = ss(TS + .15, TS + .5, t); ja = abs(math.sin(t * 8)); ch = [sj, bb]
     if up > 0:
-        ch += [PH("buC", [-.98, -1.0 + 1.05 * up + .04 * ja, -.55], "k_contento", F(200, -60 + 50 * ja), F(150, 60 - 40 * ja, front=1), look=[12, 0], head=[4, 8 * ja, 5 * math.sin(t * 6)], id="bu"), PH("e2", [.62, -1.05 + 1.02 * up + .03 * ja, -.95], "k_contento", F(200, -100 - 60 * ja), F(200, -100 - 60 * ja), look=[-10, 0], head=[0, 8 * ja, 4 * math.sin(t * 7)])]
+        ch += [PH("buC", [round(-.98 - 1.9 * (1 - up), 3), .05 + .04 * ja + .12 * math.sin(math.pi * up), -.55], "k_contento", F(200, -60 + 50 * ja), F(150, 60 - 40 * ja, front=1), look=[12, 0], head=[4, 8 * ja, 5 * math.sin(t * 6)], id="bu"), PH("e2", [round(.52 + 2.4 * (1 - up), 3), -.03 + .03 * ja + .12 * math.sin(math.pi * up), -.95], "k_contento", F(200, -100 - 60 * ja), F(200, -100 - 60 * ja), look=[-10, 0], head=[0, 8 * ja, 4 * math.sin(t * 7)])]
     y = t - TE - .28
     if 0 <= y < .35: fx += [dict(t="conc", p=[0, 1.4, zs], r0=580, sd=i // 2, a=round(.9 - 2.5 * y, 2)), dict(t="sacude", dx=round(34 * math.exp(-y * 9) * math.sin(i * 2.6), 1), dy=round(20 * math.exp(-y * 9) * math.sin(i * 3.7), 1)), dict(t="aro", p=[.1, 1.2, zs + .3], r=round(.25 + 2.6 * y, 2), w=round(20 * (1 - y / .35), 1), a=round(1 - y / .35, 2))]
     y = t - TS
     if 0 <= y < .5: fx.append(dict(t="sacude", dx=0, dy=round(40 * math.exp(-y * 9) * math.sin(i * 2.9), 1))); bg.append(dict(t="onda3", p=[0, .03, zs], r=round(.4 + 3 * eo(y / .5, 2), 2), w=round(.5 * (1 - y), 2), a=round(max(0, .9 - 1.8 * y), 2)))
     if t > TA: y = (t - TA) * 1.1; fx.append(dict(t="flare", p=[.30, 1.50, .45 + zs], r=round(55 * max(0, math.sin(y * 3)) ** 2, 1), rot=round(T, 2), l=6))
+    y = t - TZ
+    if y >= 0:
+        ZP = [.40, 1.86, zs + .45]
+        if y < .75: fx.append(dict(t="masa", b=[[round(ZP[0] + (H(j, 420) - .45) * 2.2 * y, 3), round(ZP[1] + (H(j, 421) - .25) * 2.0 * y - 2.2 * y * y, 3), round(ZP[2] + .2 * H(j, 422), 3), round((.018 + .03 * H(j, 423)) * (1 - y / .8), 4)] for j in range(22)], col="#c0662a", som="#7e3c14"))
+        if y < .16: fx += [dict(t="flare", p=ZP, r=round(210 * (1 - y / .16), 1), rot=.4, l=8), dict(t="conc", p=ZP, r0=560, sd=i // 2, a=round(.9 - 4 * y, 2))]
+        if y < .3: fx += [dict(t="aro", p=ZP, r=round(.06 + 2.2 * y, 2), w=round(16 * (1 - y / .3), 1), a=round(1 - y / .3, 2)), dict(t="sacude", dx=round(18 * math.exp(-y * 9) * math.sin(i * 2.6), 1), dy=round(12 * math.exp(-y * 9) * math.sin(i * 3.7), 1))]
     y = t - TP - .1
     if y > 0: fx.append(dict(t="masa", b=[[round((H(j, 410) - .5) * 1.9, 3), round(max(.02, 2.75 - ((H(j, 411) + y * .33) % 1) * 2.8), 3), round(zs - .8 + 1.6 * H(j, 412), 3), round((.014 + .022 * H(j, 413)) * ss(0, .3, y), 4)] for j in range(30)]))      # nieva espuma
     s["chars"] = ch; s["fx"] = fx; s["bgfx"] = [q for q in s["bgfx"] if q["t"] == "brasas"] + bg; s["pos"].update(sillon=[0, 0, round(zs, 4)], sillon_base=[0, 0, round(zs, 4)], fusilE=[0, 0, round(zs, 4)]); k = golpe(t, TS, 5, 17) + .7 * golpe(t, TE + .28, 5, 17)
