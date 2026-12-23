@@ -51,7 +51,7 @@ m.whoosh(A['d2'] - .15, .05, .25); pinta(Z['d2'] + .2, A['e1'], 2, .03)
 # ---------- 4 · la lata, los cien pasos, el ojo, la noche
 m.whoosh(W.TL - .6, .06, .4); clang(W.TL, .30, 460); thud(W.TL, .16); clac(W.TL + .12, .06, 700)
 n = Z['e2'] - W.TL - .15; k = int(n * SR); y = m.noise(n, 1500, 9000, .05, 60)[:k]; y *= .35 + .65 * np.abs(np.interp(np.arange(k), np.linspace(0, k, 60), rng.uniform(-1, 1, 60))); m.add(y, W.TL + .2, .075, -.2); [m.add(m.noise(.06, 2500, 9000, .001, .03), W.TL + .24 + .16 * i, .09, -.2) for i in range(5)]
-t1 = A['e3'] - .05; m.add(m.sweep(320, 720, .18, .12), t1, .045); thud(t1 + .3, .12); pasos(t1 + .32, Z['e3'] - .05, 11, .06); t3 = Z['e4'] + .12; t4 = t3 + .85
+t1 = A['e3'] - .05; m.add(m.sweep(320, 720, .18, .12), t1, .045); thud(t1 + .3, .12); pasos(t1 + .32, Z['e3'] - .05, 11, .06); t3 = Z['e4'] + .12; t4 = t3 + .92
 m.whoosh(A['e4'] - .2, .03, .25); m.add(m.tone(1568, .35, .002, .2), A['e4'] + .08, .035); pasos(t3, t4, 10, .06); m.add(m.sweep(320, 820, .2, .14), t4, .05); thud(t4 + .35, .14); pinta(t4 + .4, A['f1'] - .3, 2.6, .05)
 m.add(m.sweep(700, 330, .8, .6), A['e5'] - .05, .022); clac(A['e5'] + .3, .04, 1300)
 for w in (A['e6'] - .3, A['e6'] + .9): m.add(m.noise(.55, 90, 420, .3, .2), w, .10, -.3); m.add(m.noise(.4, 600, 1800, .1, .2), w + .55, .025, -.3)        # el vecino ronca
@@ -75,10 +75,10 @@ gira(A['j3'], A['j3'] + .9, .04); motor(A['j3'], Z['j3'] + .3, .10); m.whoosh(A[
 gira(A['k1'] + .55, Z['k1'] + .25, .055); motor(A['k1'], Z['k1'] + .3, .08); clac(Z['k1'] + .27, .16, 420); m.add(m.hit(56, 38, .14, .1), Z['k1'] + .42, .13); m.add(m.hit(50, 34, .1, .08), Z['k1'] + .57, .09)
 canonazo(TB, 1.25); m.add(m.noise(.9, 1200, 7000, .02, .5), TB + .05, .12); [plof(TB + .15 + .07 * i, .05, rng.uniform(-.6, .6)) for i in range(7)]; clang(TB + .02, .14, 300)
 k = int((TX - W.TJ) * SR); x = np.arange(k) / SR; n = TX - W.TJ; m.add(m.noise(n, 250, 1500, .35, 60)[:k] * (.6 + .4 * x / n), W.TJ, .10); m.add(np.sin(2 * np.pi * np.cumsum(520 - 260 * x / n + 14 * np.sin(2 * np.pi * 5 * x)) / SR) * np.clip(x / .3, 0, 1) * np.clip((n - x) / .05, 0, 1), W.TJ, .035)   # el proyectil en cámara lenta
-susto(W.TJ + .85, 300, .06)
+susto(W.TJ + .6, 300, .06)
 canonazo(TX, 1.35); m.add(m.noise(1.6, 80, 900, .01, .9), TX + .05, .25); m.add(m.sweep(420, 1100, .9, .7), TX + .06, .04); [clac(TX + .8 + .15 * i, .06, 480 + 60 * (i % 4), rng.uniform(-.7, .7)) for i in range(8)]
-m.amb(m.bed_noise(300, 1800, .8, 3), TX + .8, W.BR[2][0] + .2, .024)                                                                              # el fuego
-for i in range(4): m.whoosh(A['l1'] + .25 + .62 * i, .022, .5)
+m.amb(m.bed_noise(300, 1800, .8, 3), TX + .8, W.BR[2][0] + .2, .06)                                                                              # el fuego
+for i in range(4): m.whoosh(W.TL0 + .2 + .5 * i, .022, .5)
 thud(W.TGO, .13); m.add(m.tone(523, .6, .004, .35, harm=(1, 2)), W.TGO + .05, .05)
 # ---------- 10 · «¿me dejas el bote?»
 te = Z['m2'] + .12; pasos(SW[2] + .1, Z['m1'], 13, .075, -.2); m.add(m.noise(.25, 400, 2500, .01, .15), Z['m1'], .08, -.1); pinta(SW[2] + .1, te - .2, 1.9, .028); m.whoosh(te - .08, .07, .45); clang(te + .50, .10, 980); clac(te + .50, .12, 600); jaja((te + .62, te + .78, te + .94), 290, .035); [thud(te + .5 + .35 * (i + 1), .07) for i in range(2)]

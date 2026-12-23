@@ -18,4 +18,4 @@ for s in S:
         w = .22 * abs(a[1] - b[1]); bb = [round(min(a[0], b[0]) - w), round(min(a[1], b[1])), round(max(a[0], b[0]) + w), round(max(a[1], b[1]))]
         ch.append(dict(id=c['id'], pie=[round(f[0], 3), round(f[2], 3)], bb=bb, vis=bb[2] > 0 and bb[0] < 1080 and bb[3] > 0 and bb[1] < 1920, extra=c['who'] in ('me', 'ay'), pose=json.dumps([c.get(k) for k in ('face', 'reach', 'pose', 'lean', 'head', 'look', 'air', 'talk', 'runW')])))
     out.append(dict(t=round(s['idx'] / 30, 4), ch=ch))
-json.dump(dict(fps=30, cortes=[W.CUT1, W.CUT2], salto_max=.35, frames=out), open(sys.argv[2], 'w')); print(len(out))
+json.dump(dict(fps=30, cortes=[W.CUT1, W.CUT2] + [math.ceil(b * 30) / 30 for b in W.SW], salto_max=.35, frames=out), open(sys.argv[2], 'w')); print(len(out))
