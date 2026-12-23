@@ -151,7 +151,7 @@ def vecinos_fondo(t):
 # ================= B · EL CAZADOR Y SUS DOCE =================
 TT = pal('b1', 5) + .12                                                              # dispara en «cañón largo»
 TI = TT + .16
-KB = [(SW[0] - .1, (301.7, 6.7, 39.5), (299.7, 3.0, 10), 46), (SW[0] + .7, (302.1, 6.4, 36.5), (299.9, 2.7, 5), 45), (TT - .45, (302.4, 5.4, 28.8), (300.4, 2.0, -6), 35), (TT - .02, (302.4, 5.3, 28.4), (300.6, 1.9, -6), 32), (TT + .9, (302.5, 5.6, 28.2), (300.3, 3.2, -6), 38), (A['b2'] + .85, (304.6, 5.2, 23.6), (300.4, 4.1, 26), 46), (A['b3'] - .15, (301.6, 3.7, 17.6), (300.1, 3.9, 27), 47), (Z['b3'] - .1, (301.2, 3.4, 18.4), (300.1, 3.75, 27), 45), (SW[1] + .1, (301.1, 3.35, 18.7), (300.1, 3.7, 27), 45)]
+KB = [(SW[0] - .1, (301.7, 6.7, 39.5), (299.7, 3.0, 10), 46), (SW[0] + .7, (302.1, 6.4, 36.5), (299.9, 2.7, 5), 45), (TT - .45, (302.4, 5.4, 28.8), (301.2, 2.0, -6), 32), (TT - .02, (302.4, 5.2, 27.0), (302.4, 2.0, -6), 27), (TT + .9, (302.5, 5.6, 28.2), (300.3, 3.2, -6), 38), (A['b2'] + .85, (304.6, 5.2, 23.6), (300.4, 4.1, 26), 46), (A['b3'] - .15, (301.6, 3.7, 17.6), (300.1, 3.9, 27), 47), (Z['b3'] - .1, (301.2, 3.4, 18.4), (300.1, 3.75, 27), 45), (SW[1] + .1, (301.1, 3.35, 18.7), (300.1, 3.7, 27), 45)]
 YH = 2.05
 def B_valle(t):
     p, l, fov = camara(KB, t); o = []; x = t - TT; av = min(t, TI) - SW[0]; H0 = [300, YH, 27.5]
@@ -159,10 +159,10 @@ def B_valle(t):
     n = 11 if t < pal('b3', 3) - .25 else 12; tc = pal('b3', 3) - .25; cae = 0 if t < tc else 5.5 * (1 - cl((t - tc) / .25) ** 1.6) if t < tc + .25 else bota(t, tc + .25, .12, .16); osc = .10 * math.exp(-max(0, x) * 1.3) * (x > 0) + (.55 * math.exp(-(t - tc - .25) * 3.2) if t > tc + .25 else 0)
     T = [dict(id='H', p=[H0[0], H0[1], H0[2]], ry=PI / 2, tur=round(tur, 4), el=-.035, ret=round(ret, 3), n=n, cae=round(cae, 3), osc=round(osc, 3), rz=round(.05 * math.exp(-x * 5) * math.sin(x * 16) if x > 0 else 0, 4))]
     z = -9.5 + 2.6 * av; xF = 298.6 + 2.2 * av; RB = -PI / 2 + .75; huida = max(0, t - TI - .35); atr = 1.6 * huida ** 1.6
-    T.append(dict(id='F', p=[xF, .06, z], ry=RB, u=0, tur=.10 * math.sin(t * 1.3), dist=3.4 * av, tizne=1 if t > TI + .05 else 0, vuela=[-1.2 * cl(t - TI, 0, 1.4), max(-.5, 9.5 * (t - TI) - 6.2 * (t - TI) ** 2), .9 * (t - TI), 2.2 * (t - TI), 3.1 * (t - TI), 1.6 * (t - TI)] if t > TI else None))
+    T.append(dict(id='F', p=[xF, .06, z], ry=RB, u=0, tur=round(.62 * ss(SW[0] + .2, TT - .5, t) + .03 * math.sin(t * 2.3), 4), dist=3.4 * av, tizne=1 if t > TI + .05 else 0, vuela=[-1.2 * cl(t - TI, 0, 1.4), max(-.5, 9.5 * (t - TI) - 6.2 * (t - TI) ** 2), .9 * (t - TI), 2.2 * (t - TI), 3.1 * (t - TI), 1.6 * (t - TI)] if t > TI else None))
     if t > TI + 1.6: T[-1]['vuela'] = [-1.7, -.9, 1.4, 2.6, .8, .5]
-    for i, (id_, dx, dz) in enumerate((('S', -6.0, -3.4), ('V', 5.6, -7.5))): T.append(dict(id=id_, p=[xF + dx - .7 * atr, .05, z + dz - atr], ry=RB + (.22 * (1 if i else -1)) * ss(0, .8, huida), dist=3.4 * av - atr, rz=round(.012 * math.sin(t * 17 + i) - .05 * math.exp(-huida * 4) * (huida > 0), 4)))
-    for j, (dx, dz) in enumerate(((0, 0), (-6.0, -3.4), (5.6, -7.5))):
+    for i, (id_, dx, dz) in enumerate((('S', -6.0, -3.4), ('V', -1.6, -8.6))): T.append(dict(id=id_, p=[xF + dx - .7 * atr, .05, z + dz - atr], ry=RB + (.22 * (1 if i else -1)) * ss(0, .8, huida), dist=3.4 * av - atr, rz=round(.012 * math.sin(t * 17 + i) - .05 * math.exp(-huida * 4) * (huida > 0), 4)))
+    for j, (dx, dz) in enumerate(((0, 0), (-6.0, -3.4), (-1.6, -8.6))):
         for k in range(5):
             f = (t * 1.1 + k / 5 + j * .3) % 1; o.append(dict(k='nubeT', p=[xF + dx - 2 - 1.8 * f + (.9 if k % 2 else -.9), .3 + .9 * f, z + dz - 2 - 2 * f], s=.5 + 1.5 * f, o=.6 * (1 - f)))
     if x > 0: mz = [300, YH + 1.86, 27.5 - 5.0]; o += [dict(k='llam3', p=mz, d=[0, 0, -1], s=1.15 * (1 - .25 * x / .13), sd=x * 40)] if x < .13 else []; o += humo(t, TT, mz, 14, 1.3, 'nubeB', .8, .4, 1.5, .8, v=(0, .1, -1.6), sd=3)
@@ -259,6 +259,8 @@ def C_camp(t):
         tp = A['f2'] + .95; up = back(cl((t - tp) / .3), 2.2)
         if t > tp: tb = pal('f3', 2) - .1; q = back(cl((t - tb) / .3), 1.3); c = dict(who='hz', id='hz', foot=dict(tq='H', en='torre', p=[-.62, round(.45 + 1.17 * up, 3), 0]), zBias=.5, squash=round(-.06 * math.sin(PI * cl((t - tp) / .3)), 3)); c['pose'] = poses([(0, P2((60, 100), (60, 100))), (tp + .1, P2((220, 160), (220, 160))), (tb - .15, P2((-40, 330), (-40, 330)), .15), (tb, P2((-70, -262), (-70, -262)), .28)], t); c['bino'] = [0, round(560 * (1 - q), 1), 0] if t > tb - .02 else None; c.update(cara([(0, 'k_rabia'), (tb + .3, 'k_chulo')], t)); ca.append(vivo(c, t, 2, .7))
         a = dict(who='ay', id='ay', foot=[-2.5, HZ + 2.6 - 6 * (1 - k)], pose=P2((40, 300), (260, -200), hr='point'), face='k_contento'); ca.append(vivo(a, t, 7)) if k > .8 else None
+    k = cl((t - TV1 + .22) / .22)
+    if k > 0: fx += [dict(t='foco', b=round(26 * k * k, 2)), dict(t='prism', r=round(1500 - (1500 - RP) * ss(0, 1, k), 1), cy=880)]
     return dict(p=p, l=l, fov=fov, mood=noche(t), tanks=T, obj3=o, chars=ca, fx=fx, farol=ss(A['e5'] + .3, Z['e5'], t) * (1 - ss(A['f1'] - .3, A['f1'] + .3, t)), farolOn=t > A['e4'], cajasFuera=t > A['f2'] + 1.0)
 # ================= D · PRISMÁTICOS (buscando) → «¡Escóndelo!» =================
 RP = 455                                                                               # radio de los prismáticos
@@ -283,11 +285,10 @@ def D_esconde(t):
     else:
         x = t - TSU; y0 = max(.04, gF(gx, elD(TSU))[1] - 1.93); y = max(0, y0 - 4.9 * x * x); td = TSU + math.sqrt(y0 / 4.9); q = math.exp(-(t - td) * 6) if t > td else 0
         v.update(foot=[round(gF(gx, elD(TSU))[0], 3), -.7], air=round(y, 3), squash=round(.22 * q, 3), pose=poses([(TSU, P2((200, -420), (200, -420))), (td, P2((230, 60), (230, 60)), .12), (td + .3, P2((-150, -330), (-150, -330)))], t), face='k_sorpresa', legIK={"hip": [0, 60 * q], "kneeOut": .6}); o += humo(t, td, [v['foot'][0], .1, -.7], 9, .6, 'nubeT', .7, .2, .6, .2, sd=8)
-    if t > TG - .35: ca.append(vivo(v, t, 4, .6))
-    else: v.update(foot=[-5.2, -2.4], pose=P2((-190, 280), (280, -60), hr='point'), face='k_contento', squash=.05 * abs(math.sin(t * 9))); ca.append(vivo(v, t, 4))
+    ca.append(vivo(v, t, 4, .6))
     if t < TG + .4 or 1: ca.append(vivo(dict(who='me', id='me', foot=[-6.5, -2.6] if t < TG + .5 else [-3.4, -2.9], face='k_contento' if t < TG + .5 else 'k_sorpresa', pose=P2((-150, 260), (-150, 250)) if t < TG + .5 else P2((-110, -300), (-110, -300)), lean=8 * math.sin(t * 5)), t, 6))
     k = ss(TG + .1, TG + .45, t)
-    if k < 1: fx += [dict(t='foco', b=round(16 * (1 - ss(TV1, TV1 + .5, t)) + 7 * abs(math.sin((t - TV1) * 6)) * (TV1 + .5 < t < TV1 + .8), 2)), dict(t='prism', r=round(RP + 1300 * k ** 1.5, 1), cy=880)]
+    if k < 1: fx += [dict(t='foco', b=round(26 * (1 - ss(TV1, TV1 + .45, t)) + 7 * abs(math.sin((t - TV1) * 6)) * (TV1 + .5 < t < TV1 + .8), 2)), dict(t='prism', r=round(RP + 1300 * k ** 1.5, 1), cy=880)]
     H = [] if p[2] < -55 else [dict(id='H', p=[0, HY, HZ], ry=-PI / 2)]
     return dict(p=p, l=l, fov=fov, mood='alba90', tanks=[F_(1, 1, el=round(el, 4)), S_()] + H, obj3=o, chars=ca, fx=fx)
 # ================= E · LA COCINA: el vaso de leche =================
@@ -322,20 +323,27 @@ def F_prism(t):
     return dict(p=list(OJ), l=l, fov=fov, mood='alba90', tanks=[F_(1, 1, el=EL, k=k), S_(tur=.0)], obj3=[], chars=[vivo(c, t, 1), vivo(v, t, 4), vivo(m, t, 6)], fx=fx)
 # ================= G · «Ese no me hace ni cosquillas» · apunta al vecino =================
 TW = Z['i3'] + .08; TWf = TW + .34                                                      # se da la vuelta (barrido) y sale delante del cazador
-KG = [(TWf, (-.9, 1.1, -55.6), (0, 1.0, -62), 40), (A['j2'] - .1, (-.7, 1.25, -56.6), (0, 1.15, -62), 38), (Z['j2'], (-1.0, 1.0, -56.0), (0, 1.0, -62), 41), (A['j3'] + .25, (1.7, 1.3, -56.8), (-.3, .3, -62), 46), (A['j3'] + .55, (2.6, 1.5, -61), (-1.2, .3, -50), 50), (Z['j3'] - .15, (-1.0, 1.35, -46), (-9.2, 1.2, 0), 26), (Z['j3'] + .28, (-8.7, 1.6, -13.4), (-9.0, 1.8, 0), 40)]
+TV2 = A['j3'] + .28; TV3 = TV2 + .46                                                    # «y apunta al vecino»: la cámara se da la vuelta y vuela hacia él
+KG = [(TWf, (-.9, 1.1, -55.6), (0, 1.0, -62), 40), (A['j2'] - .1, (-.7, 1.25, -56.6), (0, 1.15, -62), 38), (Z['j2'], (-1.0, 1.0, -56.0), (0, 1.0, -62), 41), (TV2, (-1.2, .95, -55.2), (0, .9, -62), 43), (TV2 + .3, (-1.2, .95, -55.0), (0, .9, -62), 43)]
+KG2 = [(TV3 - .3, (-1.6, 1.3, -52.5), (-9.0, 1.3, 0), 30), (TV3, (-1.9, 1.35, -50.0), (-9.0, 1.3, 0), 28), (Z['j3'] - .02, (-3.6, 1.45, -40), (-9.0, 1.45, 0), 24), (Z['j3'] + .28, (-8.7, 1.6, -13.4), (-9.0, 1.8, 0), 40), (Z['j3'] + .6, (-8.6, 1.6, -13.0), (-9.0, 1.8, 0), 40)]
 turH = lambda t: kf([(0, -.10), (A['j3'] + .02, .16, .28, 's'), (A['j3'] + .32, -.146, .55, 'b')], t)
 def G_cazador(t):
     fx = []; o = []
     if t < TWf:                                                                          # barrido: gira 180° sobre sí mismo mientras sale hacia delante
         u = ss(TW, TWf, t); a = PI * u; q = mix(list(OJ), list(KG[0][1]), u); l0 = [math.sin(a + 0) * 10, .9 + .1 * u, -math.cos(a) * -10]; p = q; l = [q[0] + 10 * math.sin(a), q[1] - .1, q[2] + 10 * math.cos(a)]; fov = mix(15, 40, u); fx.append(dict(t='barrido', dx=round(900 * math.sin(PI * u), 1)))
         if u < .30: fx.append(dict(t='prism', r=round(RP + 2400 * u, 1), cy=880))
-    else: p, l, fov = camara(KG, t)
+    elif t < TV2: p, l, fov = camara(KG, t)
+    elif t < TV3:
+        u = ss(TV2, TV3, t); a0, b0, f0 = camara(KG, t); a1, b1, f1 = camara(KG2, t); ang = lambda P, L: math.atan2(L[0] - P[0], L[2] - P[2]); g0 = ang(a0, b0) % (2 * PI); g1 = ang(a1, b1) % (2 * PI); g1 += 2 * PI if g1 < g0 - PI else 0
+        g = g0 + ((g1 - g0) if abs(g1 - g0) <= PI else (g1 - g0 - 2 * PI)) * u; p = mix(a0, a1, u); l = [p[0] + 12 * math.sin(g), p[1] + .1 * (1 - u), p[2] + 12 * math.cos(g)]; fov = mix(f0, f1, u)
+    else: p, l, fov = camara(KG2, t)
     r = abs(math.sin(t * 10)); tj = A['j2']; c = dict(who='hz', id='hz', foot=dict(tq='H', en='torre', p=[-.62, 1.62, 0]), zBias=.5); q = back(cl((t - TWf - .05) / .3), 1.3); c['bino'] = [0, round(470 * q, 1), round(-8 * q, 1)] if t < A['j3'] - .1 else None
     c['pose'] = poses([(0, P2((-70, -262), (-70, -262))), (TWf + .05, P2((-60, 260), (-60, 260))), (tj + .15, P2((-60, 260), (270, -320), hr='point')), (tj + .75, P2((-60, 260), (200, -160))), (A['j3'] - .02, P2((40, 260), (400, -190), hr='point'))], t); c.update(cara([(0, 'k_contento'), (tj + .05, 'k_chulo'), (Z['j2'] - .4, 'k_contento'), (A['j3'], 'k_rabia')], t)); c['talk'] = talk(t, 'j2')
     rr = r * (t < tj or Z['j2'] - .3 < t < A['j3']); c['head'] = [0, 10 * rr, -7 * rr + 6 * math.sin(t * 3)]; c['squash'] = .05 * rr; c['lean'] = -5 * rr; ca = []
-    if t > TW + .1 and p[2] < -47: ca.append(vivo(c, t, 2)); a = dict(who='ay', id='ay', foot=[-2.7, HZ + 3.0], face='k_contento', pose=P2((-190, 270 + 20 * r), (-190, 260 - 20 * r)), head=[0, 14 * r, 6 * math.sin(t * 5)], squash=.07 * r, lean=6 * math.sin(t * 4)); a.update(cara([(0, 'k_contento'), (A['j3'] + .1, 'k_chulo')], t)); ca.append(vivo(a, t, 7))
+    if t > TW + .1 and t < TV3: ca.append(vivo(c, t, 2)); a = dict(who='ay', id='ay', foot=[-2.7, HZ + 3.0], face='k_contento', pose=P2((-190, 270 + 20 * r), (-190, 260 - 20 * r)), head=[0, 14 * r, 6 * math.sin(t * 5)], squash=.07 * r, lean=6 * math.sin(t * 4)); a.update(cara([(0, 'k_contento'), (A['j3'] + .1, 'k_chulo')], t)); ca.append(vivo(a, t, 7))
     s = t > A['j3'] + .5; w = math.sin(t * 11); v = dict(who='vb', id='vb', foot=[-8.7, -3.0], face='k_sorpresa', pose=P2((230 + 40 * w, -430), (230 - 40 * w, -430)), lean=6 * w, head=[0, 8 * abs(w), 6 * w], air=round(.10 * abs(math.sin(t * 9)), 3)); m = dict(who='me', id='me', foot=dict(tq='S', en='torre', p=[-.35, 1.72, 0]), zBias=.5, face='k_sorpresa', pose=P2((200, -470 + 50 * w), (200, -470 - 50 * w)), lean=5 * w)
-    if s or t < TW + .2: ca += [vivo(v, t, 4), vivo(m, t, 6)]
+    if t < TWf: q_ = dict(who='pi', id='pi', foot=dict(tq='F', en='torre', p=[-.35, 1.80, 0]), zBias=.5, pose=P2((-250, 190), (-250, 170)), face='k_chulo'); ca.append(vivo(q_, t, 1))
+    if t > TV2 or t < TW + .2: ca += [vivo(v, t, 4), vivo(m, t, 6)]
     T = [F_(1, 1, el=EL, k=1 if t < A['j3'] + .5 else round(1 - ss(Z['j3'] - .4, Z['j3'], t), 3)), S_()] + ([dict(id='H', p=[0, HY, HZ], ry=-PI / 2, tur=round(turH(t), 4), el=.05 * ss(A['j3'] + .3, A['j3'] + .8, t), osc=.05 * r + .2 * math.exp(-abs(t - A['j3'] - .3) * 4))] if not (t < TWf and p[2] < -59.2) else [])
     return dict(p=p, l=l, fov=fov, mood='alba90', tanks=T, obj3=o, chars=ca, fx=fx)
 # ================= H · GIRA DESPACIO… ¡BUM! · EL PROYECTIL =================
@@ -372,7 +380,7 @@ def H_bum(t):
         if y >= 0: H.update(tizne=round(ss(.0, .12, y), 2), sinTrofeos=1 if y > .05 else 0, vuela=[round(-.5 * y, 3), round(11.5 * y - 5.2 * y * y, 3), round(-1.6 * y, 3), round(1.7 * y, 3), round(3.4 * y, 3), round(2.2 * y, 3)] if y < 2.1 else [-1, -30, 0, 0, 0, 0], rz=round(vib(t, TX, .06, 14, 4), 4))
         if y >= 0: o += explosion(t, TX, [0, HY + 1.9, HZ + 1.0], 1.75, 90, 3.4) + trozos(t, TX, [0, HY + 1.6, HZ + 3], 12, 'punta3', 5.5, 9.5, 1.1, 77, 2.4)
     # gente
-    if t < TJ + .3:
+    if t < TJ + .62:
         c = dict(who='pi', id='pi', foot=dict(tq='F', en='torre', p=[-.35, 1.80, 0]), zBias=.5); c['pose'] = poses([(0, P2((-250, 190), (-250, 170))), (Z['k1'] - .3, P2((60, 160), (300, -420), hr='point')), (TB - .03, P2((60, 160), (380, -60), hr='point'), .1), (TB + .1, P2((-90, -330), (-90, -330)))], t); c.update(cara([(0, 'k_chulo'), (TB - .05, 'k_rabia'), (TB + .15, 'k_contento')], t)); c['lean'] = -9 * math.exp(-x * 4) if x > 0 else 0; ca.append(vivo(c, t, 1))
         v = dict(who='vb', id='vb', foot=[-3.6, -2.6] if t > A['k1'] + .4 else [-8.7, -3.0], face='k_sorpresa'); w = math.sin(t * 11); v['pose'] = poses([(0, P2((230 + 40 * w, -430), (230 - 40 * w, -430))), (A['k1'] + .3, P2((-110, -330), (-110, -330)))], t); v['legIK'] = {"hip": [0, 90 * ss(A['k1'] + .3, A['k1'] + .6, t)], "kneeOut": .7}; v['lean'] = 5 * math.sin(t * 8)
         if x > 0: v['foot'] = [-3.6 - .8 * ss(0, .4, x), -2.6]; v['lean'] = -16 * math.exp(-x * 3)
@@ -433,7 +441,7 @@ def M_final(t):
         q = back(cl((t - te) / .3), 1.3)
         if q > .05: v['reach'] = {'R': mix([xx + .4, 1.0, 1.9], [fin[0] + .34, fin[1] + .30, 2.1], cl(q)), 'L': mix([xx - .4, 1.0, 1.9], [fin[0] - .34, fin[1] + .30, 2.1], cl(q))}; v['look'] = [4, -20]
         if t > tc: v['reach'] = {'R': add(bb, [.19, .12, .04]), 'L': add(bb, [-.19, .12, .04])}; v['punos'] = 1; y_ = .14 * abs(math.sin((t - tc) * 9)); v['air'] = round(y_, 3); bb[1] += y_; v['reach']['R'][1] += y_; v['reach']['L'][1] += y_
-    m = dict(who='me', id='me', foot=[-.9, .9], face='k_contento', lean=5 * math.sin(t * 4), pose=P2((60, 250), (260, -380 + 60 * math.sin(t * 9))))
+    m = dict(who='me', id='me', foot=[1.15, 1.56], face='k_contento', lean=5 * math.sin(t * 4), pose=P2((60, 250), (260, -380 + 60 * math.sin(t * 9))))
     for i in range(4): h = t0 + .5 + i * 1.05; o += gotas(t, h, gF(MIT + .8), 6, 1.4, 1.9, 1., 170 + i, dr=[.2, 0, .8])
     return dict(p=p, l=l, fov=fov, mood='dia90', tanks=[F_(U, 1), S_()], obj3=o, chars=[vivo(c, t, 1), vivo(v, t, 4), vivo(m, t, 6)], fx=[])
 # ================= MONTAJE =================
@@ -458,6 +466,10 @@ def estado(i):
         if a <= t < b: s['fx'] = s['fx'] + [dict(t='brochazo', u=round(cl((t - a) / (b - a - .03)), 3))]
         elif b <= t < c: s['fx'] = s['fx'] + [dict(t='brochazo', v=round(cl((t - b) / (c - b)), 3))]
     for k in ('p', 'l'): s[k] = [round(x, 4) for x in s[k]]
+    if f is not H_bum and not any(e['t'] in ('barrido', 'prism') for e in s['fx']) and not any(abs(t - c) < .05 for c in (CUT1, CUT2, *SW)):
+        q = f(t + .5 / FPS if tramo(t + .5 / FPS) is f else t - .5 / FPS); d0 = [s['l'][i] - s['p'][i] for i in range(3)]; d1 = [q['l'][i] - q['p'][i] for i in range(3)]; ya = (math.atan2(d1[0], d1[2]) - math.atan2(d0[0], d0[2]) + PI) % (2 * PI) - PI
+        px = abs(ya) * 2 / math.radians(s['fov'] * .5625) * 1080
+        if px > 330: s['fx'] = [dict(t='barrido', dx=round(min(700, .55 * px), 1))] + s['fx']
     s['fov'] = round(s['fov'], 3); s['obj3'] = [fija(q) for q in s['obj3'] if q]; s['tanks'] = [{k: v for k, v in fija(q).items() if v is not None} for q in s['tanks']]
     for c in s['chars']:
         for k in [k for k, v in c.items() if v is None]: c.pop(k)

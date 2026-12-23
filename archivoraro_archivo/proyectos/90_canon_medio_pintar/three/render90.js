@@ -7,6 +7,7 @@ const S = JSON.parse(fs.readFileSync(path.join(D, process.env.FR || 'frames.json
 const md5 = s => cr.createHash('md5').update(JSON.stringify(s) + (process.env.VER || '')).digest('hex');
 const hecho = ([n, s]) => { const f = path.join(OUT, n); return fs.existsSync(f + '.jpg') && fs.existsSync(f + '.h') && fs.readFileSync(f + '.h', 'utf8') === md5(s); };
 async function worker(list) {
+  list = list.filter(x => !hecho(x)); const resto = list.slice(+(process.env.TANDA || 120)); list = list.slice(0, +(process.env.TANDA || 120)); if (!list.length) return;   // por tandas: el navegador se reinicia para no comerse la memoria
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); p.on('pageerror', e => console.log('ERROR fondo', e.message)); p.on('console', m => { if (m.type() === 'error' && !/ERR_FILE/.test(m.text())) console.log('fondo:', m.text().slice(0, 300)); });
   await p.goto('file://' + D + '/page_q.html?s=scene90'); await p.waitForFunction(() => window.DONE, null, { timeout: 300000 });
@@ -20,7 +21,7 @@ async function worker(list) {
     await q.screenshot({ path: f + '.tmp.jpg', type: 'jpeg', quality: +(process.env.Q || 93) }); fs.renameSync(f + '.tmp.jpg', f); fs.writeFileSync(path.join(OUT, n + '.h'), h);
     if (process.env.TIEMPO) console.log(n, Date.now() - t0, 'ms');
     if (process.env.FLOTA && d.ch.length) { const fc = await q.evaluate(([cam, chars]) => window.FLOATCHK(cam, chars), [d.cam, d.ch]); const bad = fc.filter(r => !r.fuera && !r.air && r.dz > .45); if (bad.length) console.log('  FLOTA?', n, JSON.stringify(bad)); } }
-  await b.close();
+  await b.close(); if (resto.length) return worker(resto);
 }
 (async () => {
   if (process.env.SOLO) { const [k, n] = process.env.SOLO.split('/').map(Number); for (let a = 0; a < 4; a++) { try { await worker(S.filter((_, i) => i % n === k)); return; } catch (e) { console.log(`proceso ${k} reintenta: ${e.message.slice(0, 200)}`); } } return; }
