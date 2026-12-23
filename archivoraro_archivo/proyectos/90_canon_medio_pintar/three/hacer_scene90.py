@@ -19,6 +19,7 @@ sub("candle.position.set(-.9,.95,2.0);","candle.position.set(6.4,1.9,2.2);candle
 sub("const LANT=[[-2.4,2.35],[4.4,2.35],[-9.6,.86],[-14.5,-.86]].map(([x,z])=>{const l=new THREE.PointLight(0xffb060,0,6,1.4);l.position.set(x,1.6,z*.85);","const LANT=[[-4.6,2.7,.7],[-14,-3,1.2]].map(([x,z,y])=>{const l=new THREE.PointLight(0xffb060,0,8,1.3);l.position.set(x,y,z);")
 sub("candle.intensity=6*(window.__night||0)*","candle.intensity=(s.farol??1)*15*(window.__night||0)*")
 sub("moon.position.copy(sd).multiplyScalar(600)","moon.position.set(150,330,-560)")
+sub("step(.996,h(q))*stars*","step(.996,h(q))*stars*stars*stars*")
 # construir
 sub("const SELVA=build(scene,{GRAD,inkM,inkThin,tex,blot});window.INFO89=INFO89;","const SELVA=build(scene,{GRAD,inkM,inkMid,inkThin,tex,blot});const TQ=await tanques(scene,{GRAD,inkM,inkMid,inkThin,tex});window.TQ=TQ;")
 objs=r"""
@@ -30,9 +31,10 @@ Object.assign(O3MK,{
  // proyectil largo: +y = hacia delante; e.spin gira
  proy3:()=>{const g=new THREE.Group();const la=T88(0xd2a548),ac=T88(0x5d6552),cb=T88(0xb5593a);const pr=[[0,.62],[.012,.6],[.035,.5],[.06,.36],[.075,.2],[.08,.06],[.08,-.22],[.07,-.3],[0,-.3]].reverse().map(q=>new THREE.Vector2(...q));ADD(g,new THREE.LatheGeometry(pr,24),ac,inkMid);for(const [y,c] of [[-.12,cb],[-.2,cb]]){const m=ADD(g,new THREE.CylinderGeometry(.086,.086,.045,24),c,inkThin);m.position.y=y;}const f=ADD(g,new THREE.CylinderGeometry(.0815,.0815,.09,24),la,null);f.position.y=.0;for(let i=0;i<3;i++){const k=ADD(g,new THREE.BoxGeometry(.02,.16,.012),T88(0xfbf8ee),null);const a=i*2.094;k.position.set(Math.sin(a)*.081,-.02,Math.cos(a)*.081);k.rotation.y=a;}return g;},
  // aro de aire o de pintura: +y = eje; e.r radio, e.g grosor, e.o opacidad
+ somb3:()=>{const t=tex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,8,64,64,62);q.addColorStop(0,'rgba(38,26,16,1)');q.addColorStop(.6,'rgba(38,26,16,.85)');q.addColorStop(1,'rgba(38,26,16,0)');g.clearRect(0,0,w,h);g.fillStyle=q;g.fillRect(0,0,w,h);});const geo=new THREE.CircleGeometry(1,32);geo.rotateX(-Math.PI/2);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4}));const g=new THREE.Group();g.add(m);g.userData.upd=e=>{const R=e.s??1;g.scale.set(R,1,R*.6);m.material.opacity=e.o??.4;};return g;},
  aroB3:()=>{const g=new THREE.Group();const geo=new THREE.TorusGeometry(1,.12,10,40);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,T88(0xfbf8ee,{transparent:true,depthWrite:false}));g.add(m);g.userData.upd=e=>{const R=e.r??.5;g.scale.set(R,R*(e.g??1),R);m.material.opacity=e.o??1;};return g;},
  // gota/salpicón de pintura
- gota3:()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(.05,12,9);geo.scale(1,1.35,1);ADD(g,geo,T88(0xfbf8ee,{emissive:0x8a867c,emissiveIntensity:.35}),inkThin);return g;},
+ gota3:()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(.05,12,9);geo.scale(1,1.35,1);ADD(g,geo,T88(0xffffff,{emissive:0xe8e6e0,emissiveIntensity:.62}),inkThin);return g;},
  // trozo de chapa del tanque roto
  trozo3:()=>{const g=new THREE.Group();const geo=new THREE.TetrahedronGeometry(.2,1);geo.scale(1.3,.35,.9);ADD(g,geo,T88(0x5c5856),inkMid);return g;},
  eslab3:()=>{const g=new THREE.Group();ADD(g,new THREE.BoxGeometry(.16,.05,.4),T88(0x77716a),inkMid);return g;},

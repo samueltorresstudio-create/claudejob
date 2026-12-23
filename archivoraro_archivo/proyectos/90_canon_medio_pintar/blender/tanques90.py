@@ -50,6 +50,9 @@ for f, pre, no in ((P + '83_tanque_cadenas/blender/crab83.glb', 'A', ('rotor', '
         if k.split('_')[0] in ('rueda', 'motriz', 'tensora', 'rodillo') and d[k] not in out: bpy.data.objects.remove(d.pop(k))
     if pre == 'A':                                                    # remaches que en el 83 tapaban los brazos: aquí flotaban por delante del morro
         for k in ('casco',): aplica(d[k]); fuera(d[k], lambda a, b: (b - a).length < .12 and b.x > 1.35 and a.z > 1.5)
+    if pre == 'A':                                                    # fuera la estrella del costado: no se dicen bandos
+        for k in ('casco', 'casco_det', 'bogies', 'suspension'):
+            if k in d: aplica(d[k]); fuera(d[k], lambda a, b: b.y - a.y < .02 and .4 < b.x - a.x < .8 and abs((a.x + b.x) / 2 + .55) < .12 and abs((a.z + b.z) / 2 - 1.45) < .12)
     cas = junta([d[k] for k in ('casco', 'casco_det', 'bogies', 'suspension') if k in d], pre + '_casco'); dec(cas, .5 if pre == 'A' else .22); out.append(cas)
     tor = junta([d['torreta'], d['torreta_det']], pre + '_torreta'); dec(tor, .8 if pre == 'A' else .35); out.append(tor)
 sel(out); bpy.ops.export_scene.gltf(filepath=H + '/tanques90.glb', export_format='GLB', use_selection=True, export_texcoords=False, export_yup=True)
