@@ -1134,3 +1134,4 @@ Datos de esta versión:
 - 23-12: las 10 primeras de la tanda 41 «Son malísimas». No hacer más listas hasta saber qué falla (ver quejas_usuario.md).
 - 23-12: respondió qué falla: gancho flojo, poco espectaculares, y quiere INVENTOS que no siempre sean un truco físico → `textos/ideas_2026-12-23_guerras_tanda42_espectaculares.txt` (mano gigante, mar en llamas, órgano del tanque, rueda loca; recomendada: la mano gigante). Esperando elección.
 - 23-12: sobre la 42, «no es algo ilógico que parezca una tontería y alguien se ría de él» → `textos/ideas_2026-12-23_guerras_tanda43_tonterias.txt` (bombardero de madera, puerto de cemento, cohete con hilo; recomendada: el bombardero de madera). Esperando elección.
+- 23-12: pegó una lista de 40 inventos → analizada en `textos/ideas_2026-12-23_guerras_lista40_analisis.txt`; pasan el misil con palomas (recomendada) y la bomba de murciélagos. Esperando elección.
