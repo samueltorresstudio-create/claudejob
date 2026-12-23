@@ -5,6 +5,7 @@
 import json, sys, math, os
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
 import prueba89 as V
+import vida89 as VI                                                                              # v2: la capa de actuación (todo el mundo hace algo)
 from prueba89 import Q, P2, QU, on, rnd, gait, chispas, hojas
 from anim89 import *
 from encuadre89 import proyecta
@@ -73,8 +74,8 @@ def pato1(t):
     if t < 22.42: c['reach'].pop('R' if k <= .5 and t > 20.36 else 'L' if k > .5 else 'x', 0); c['pose']['L']['d'] = [90, 330 + 60 * math.sin(t * 7)]          # al hombro con una mano; la otra acompaña el paso
     return c
 def palo(t):                                                                                     # el palo que hace de espada: lo saca del cinturón, estocada, y lo tira
-    if not 18.3 < t < 20.95: return None
-    x = t - 20.15; a = kf([(0, -100), (18.42, 78, .26, 'b'), (18.95, 34, .14, 'b'), (19.3, 82, .2, 'b'), (19.55, 38, .13, 'b')], t)
+    if not 18.3 < t < 22.6: return None
+    a = kf([(0, -100), (18.42, 78, .26, 'b'), (18.95, 34, .14, 'b'), (19.3, 82, .2, 'b'), (19.55, 38, .13, 'b')], t)
     return a
 def sg1(t):
     if t < 10.35: return A_sg(t)
@@ -154,10 +155,10 @@ T_CAN = [32.30 + .17 * i for i in range(5)]; T_FUEGO = [33.50 + .11 * i for i in
 def canon(i, t):                                                                                  # un cañón de fusil que asoma entre las hojas y apunta al largo
     x = Q.FILA[i][1] * 1.02; k = back(cl((t - T_CAN[i]) / .14), 2.4) * (1 - ss(34.62 + .03 * i, 34.8 + .03 * i, t)) if t > T_CAN[i] else 0; r = sum(math.exp(-(t - z) * 16) for z in (T_FUEGO[i], T_FUEGO[5 + i]) if t >= z)
     B = [.55 - .12 * i, 1.15, -1.2]; p = [x, 1.18 + .16 * (i % 2), -7.55 + .85 * k - .12 * r]; d = [B[j] - p[j] for j in range(3)]; n = math.sqrt(sum(q * q for q in d)); return k, p, [q / n for q in d]
-K1 = V.KA + [(11.15, (.74, 1.94, 5.0), (.56, 1.11, .3), 51), (12.0, (.66, 1.9, 5.5), (.46, 1.16, .1), 50), (13.5, (.58, 1.92, 5.6), (.42, 1.18, .2), 50), (14.85, (.48, 1.95, 5.3), (.36, 1.14, .3), 51), (15.7, (.02, 1.68, 4.3), (-.18, 1.12, .5), 46), (16.9, (-.36, 1.62, 4.2), (-.46, 1.14, .6), 47), (17.85, (-.12, 1.9, 5.95), (-.16, 1.18, .1), 49),
-      (19.2, (-.05, 1.95, 6.1), (-.14, 1.22, .0), 49), (20.35, (.6, 2.0, 6.1), (-.02, 1.15, -.2), 48), (21.2, (2.8, 2.5, 4.0), (-.1, 1.05, -.7), 48), (21.8, (3.95, 2.7, .3), (-.1, 1.0, -1.5), 48), (22.35, (3.75, 2.25, -3.3), (0, 1.05, -2.1), 47), (22.9, (1.95, 1.85, -5.9), (0, 1.08, -2.3), 47), (23.45, (.25, 1.62, -6.5), (0, 1.1, -2.35), 47),
+K1 = V.KA + [(11.15, (.74, 1.94, 5.0), (.56, 1.11, .3), 51), (12.0, (.66, 1.9, 5.5), (.46, 1.16, .1), 50), (12.75, (.95, 1.92, 5.7), (.56, 1.18, .1), 51), (13.6, (1.05, 1.95, 5.8), (.60, 1.20, .1), 51), (14.95, (.60, 2.0, 5.8), (.52, 1.26, .1), 51), (15.7, (.02, 1.68, 4.3), (-.18, 1.12, .5), 46), (16.7, (-.42, 1.70, 4.55), (-.52, 1.27, .5), 48), (17.85, (-.12, 1.9, 5.95), (-.16, 1.18, .1), 49),
+      (19.2, (.35, 1.95, 5.9), (-.06, 1.24, .0), 50), (20.35, (.55, 2.0, 6.3), (-.02, 1.2, -.2), 50), (21.2, (2.8, 2.5, 4.0), (-.1, 1.05, -.7), 48), (21.8, (3.95, 2.7, .3), (-.1, 1.0, -1.5), 48), (22.35, (3.75, 2.25, -3.3), (0, 1.05, -2.1), 47), (22.9, (1.95, 1.85, -5.9), (0, 1.08, -2.3), 47), (23.45, (.25, 1.62, -6.5), (0, 1.1, -2.35), 47),
       (24.9, (-.05, 1.48, -5.95), (0, 1.13, -2.35), 42), (25.4, (.35, 1.52, -6.25), (0, 1.1, -2.4), 44), (25.8, (1.95, 1.8, -5.7), (0, 1.1, -2.5), 45), (26.15, (3.6, 2.35, -3.4), (-.02, 1.05, -3.0), 48), (26.45, (3.3, 2.8, -.9), (.0, 1.0, -5.0), 51), (26.75, (1.6, 2.65, -1.0), (.1, 1.05, -7.4), 53), (27.15, (.35, 2.4, -1.75), (0, 1.1, EZ), 53),
-      (29.4, (-.25, 2.2, -2.05), (0, 1.12, EZ), 52), (30.4, (-.9, 2.2, -1.7), (-.05, 1.15, -8.2), 51), (30.85, (-1.9, 2.3, -.3), (.1, 1.12, -6), 51), (31.3, (-1.1, 2.15, 2.1), (.12, 1.1, -3.2), 51), (32.2, (-.05, 1.98, 3.4), (.02, 1.1, -3), 51), (34.45, (.06, 1.9, 3.7), (.0, 1.12, -3), 50), (35.0, (-1.0, 2.35, 1.5), (.05, 1.1, -6.3), 51), (35.6, (-1.75, 2.6, -1.6), (-.05, 1.08, EZ), 51), (CUT1 + .05, (-1.35, 2.4, -2.35), (0, 1.12, EZ), 48)]
+      (29.4, (-.25, 2.2, -2.05), (0, 1.12, EZ), 52), (30.4, (-.9, 2.2, -1.7), (-.05, 1.15, -8.2), 51), (30.85, (-1.9, 2.3, -.3), (.1, 1.12, -6), 51), (31.3, (-1.1, 2.15, 2.1), (.12, 1.1, -3.2), 51), (32.2, (-.10, 1.98, 3.75), (.06, 1.14, -3), 52), (34.45, (.40, 1.9, 3.7), (.03, 1.16, -3), 51), (35.0, (-1.0, 2.35, 1.5), (.05, 1.1, -6.3), 51), (35.6, (-1.75, 2.6, -1.6), (-.05, 1.08, EZ), 51), (CUT1 + .05, (-1.35, 2.4, -2.35), (0, 1.12, EZ), 48)]
 V.KA = K1; V.escA = lambda t: esc1(t) if t < 60 else esc_sg(t)
 V.pato_A = lambda t: pato1(t) if t < 60 else A_pato(t); V.topo_A = lambda t: tp1(t) + lg1(t); V.sargento_A = sg1
 def visibles(S):
@@ -174,10 +175,11 @@ def st1(t):
     if t > 25.9: S['chars'] += cinco1(t)
     a = palo(t)
     if a is not None:
-        c = next(c for c in S['chars'] if c['who'] == 'sg'); x = t - 20.15; H = [c['foot'][0], c['foot'][-1]]
+        c = next(c for c in S['chars'] if c['who'] == 'sg'); x = t - 19.93; H = [c['foot'][0], c['foot'][-1]]
         P = kf([(0, [.10, .82, .30]), (18.42, [.52, 1.62, .92], .22, 'b'), (18.95, [.60, 1.90, .95], .12, 'b'), (19.3, [.50, 1.66, .92], .18, 'b'), (19.55, [.62, 1.92, .95], .11, 'b')], t); th = math.radians(a); D = [math.cos(th), math.sin(th), 0]
         if x < 0: hp = [H[0] + P[0], P[1], H[1] + P[2]]; c['reach'] = dict(R=hp); o.append(dict(k="espada3", p=[round(q, 4) for q in hp], r=[0, 0, round(th, 4)], s=1.0))
-        else: o.append(dict(k="espada3", p=[H[0] + .62 - 2.4 * x, 1.92 + 3.2 * x - 4.2 * x * x, H[1] + .95 - 1.5 * x], r=[0, 0, round(th + 14 * x, 3)], s=1.0))           # la tira por encima del hombro
+        else:
+            u = cl(x / .56); A = [-.64, 1.92, .85]; B = [1.02, .80, .98]; o.append(dict(k="espada3", p=[round(q, 4) for q in add(mix(A, B, u), [0, 4 * 1.25 * u * (1 - u), 0])], r=[0, 0, round(mix(math.radians(38), math.radians(-94 - 720), u) + vib(t, 20.49, .22, 34, 5), 4)], s=1.0))      # da dos vueltas en el aire y se clava
     if 16.42 < t < 16.95: e = V.escA(t); u = (t - 16.42) / .5; fx.append(dict(t="brillo", p=on(e['p'], e['d'], .88, .03), r=round(4 + 24 * math.sin(math.pi * cl(u)), 1)))
     x = t - H6                                                                                    # el martillazo gordo: polvo en corona
     if 0 <= x < .7: o += [dict(k="polvo3", p=[.1 + math.cos(k) * (.5 + 1.3 * x), .1 + .2 * x, 1.0 + math.sin(k) * (.5 + 1.3 * x)], s=round(.25 + .8 * x, 3), o=round(.6 * (1 - x / .7), 3)) for k in (0, 1.05, 2.1, 3.14, 4.2, 5.2)]
@@ -211,6 +213,7 @@ def st1(t):
 XB, BZ = .5, -3.4; J = lambda x: JX + x; T_AGUA, T_UNO, T_DEDO, T_ABAN = 38.75, 40.05, 42.55, 43.42
 def boq(t):                                                                                       # punta de la manguera (tiembla con el agua)
     g = [J(-.42), .98 + .012 * math.sin(t * 41) * (t > T_AGUA), 2.70]; g = add(g, kf([(0, [0, -.10, .10]), (38.1, [0, .10, 0], .3, 'b'), (T_AGUA, [0, 0, .08], .08), (T_AGUA + .1, [0, 0, 0], .3, 'b'), (T_ABAN, [0, .03, .10], .07), (T_ABAN + .1, [0, 0, 0], .3, 'b')], t))
+    k = ss(37.5, 37.6, t) * (1 - ss(38.5, 38.62, t)); g[1] += .17 * k * math.sin((t - 37.5) * 17); g[0] += .05 * k * math.sin((t - 37.5) * 17 + 1); k = ss(T_DEDO, T_ABAN, t) * (t < T_ABAN); g[1] += .022 * k * math.sin(t * 61); g[0] += .015 * k * math.cos(t * 53)      # la sacude · la presión la hace temblar
     sw = kf([(0, 0), (43.75, -.10, .3), (44.1, .12, .4)], t); return g, [.17 + sw, .16, -1]
 def mang(g, t): x, y, z = g; w = .05 * math.sin(t * 9) * math.exp(-max(0, t - T_AGUA) * 2) * (t > T_AGUA); return dict(k="manguera3", pts=[[round(v, 4) for v in p] for p in ([J(-5.4), .82, 1.35], [J(-5.2), .3, 1.8], [J(-4.6), .05, 2.4], [J(-3.4), .05, 3.0 + w], [J(-2.6), .05, 2.3 - w], [J(-3.3), .05, 1.7], [J(-2.0), .05 + abs(w), 2.2 + w], [x - .5, .1 + abs(w), z + .75], [x - .3, .45, z + .5 + w], [x - .1, y - .1, z + .2], [x, y, z])])
 def pj2(t):
@@ -232,7 +235,7 @@ def banda(t):
         if m: a = b_ = [330 + 20 * math.sin(t * 19 + i), -420]; u = ss(H, H + .5, t); Z -= .55 * u; air = bota(t, H, .28, .3, .35) + .05 * abs(math.sin(y * 9 + i)); lean = (7 + 6 * math.sin(y * 11 + i)) * (1 if i > 1 else -1); hd = [0, -6, 8 * math.sin(y * 9 + i)]; lk = [6 * math.sin(y * 7 + i), -4]; X += (x0 * .16) * u
         c = C("b" + w[1], t, round(X, 3), round(Z, 3), cara([(0, "k_contento" if i % 2 else "k_chulo"), (38.4, "k_contento"), (h if b else 39.6, "k_sorpresa" if b else "k_chulo"), (41.6 if b else 40.4, "k_rabia" if b else "k_contento"), (H, "k_sorpresa")], t), P2(a, b_, ho, ho, 0 if m or (b and t > h) else 1, 0 if m or (b and t > h) else 1), lk, hd, lean, air=round(air, 3), squash=round(.10 * q + (.12 * math.exp(-y * 7) if m else 0), 3)); o.append(c)
     return o
-K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.03), 3.1, 8.2), (J(.08), .92, -1.0), 47), (40.2, (J(-.06), 3.0, 7.8), (J(.08), .85, -1.4), 47), (41.45, (J(.05), 2.6, 7.2), (J(.0), .9, -.2), 47), (42.2, (J(.66), 2.05, 4.75), (J(-.38), 1.20, 2.35), 48), (42.95, (J(.62), 2.0, 4.7), (J(-.43), 1.19, 2.35), 47), (43.4, (J(-.02), 2.8, 7.7), (J(-.04), .9, -1.0), 48), (CUT2 + .05, (J(-.05), 3.0, 8.0), (J(.05), .85, -1.6), 47)]
+K2 = [(CUT1, (J(.02), 3.0, 8.5), (J(.10), 1.0, -1.0), 47), (38.6, (J(-.45), 3.0, 8.0), (J(.05), .95, -1.0), 47), (40.2, (J(.10), 2.85, 7.8), (J(.05), .92, -1.4), 48), (41.45, (J(.20), 2.5, 7.4), (J(-.06), .95, -.2), 48), (42.2, (J(.66), 2.05, 4.75), (J(-.38), 1.20, 2.35), 48), (42.95, (J(.62), 2.0, 4.7), (J(-.43), 1.19, 2.35), 47), (43.2, (J(.35), 2.35, 6.2), (J(-.36), 1.08, 1.2), 48), (43.55, (J(.0), 2.8, 7.7), (J(-.04), .9, -1.0), 48), (CUT2 + .05, (J(-.05), 3.0, 8.0), (J(.05), .85, -1.6), 47)]
 def st2(t):
     p, l, f = camara(K2, t); a = .03 * math.exp(-(t - T_ABAN) * 7) if t > T_ABAN else 0; S = dict(name="J", p=[p[0] + .012 * N(t * .6) + a * math.sin(t * 60), p[1] + .01 * N(t * .5, 1) + a * math.cos(t * 53), p[2]], l=l, fov=f, t=t, mood="jardin"); g, d = boq(t); o = [mang([round(v, 4) for v in g], t)]
     m = back(cl((t - T_DEDO) / .16), 2.2) if t > T_DEDO else 0; ap = round(m, 3); o.append(dict(k="punta3", p=[round(v, 4) for v in g], d=[round(v, 4) for v in d], m=ap)); B = add(g, d, .29); hit = [J(XB + .03), .95, BZ + .28]
@@ -248,6 +251,7 @@ def st2(t):
     S['chars'] = [pj2(t)] + banda(t); S['obj3'] = o; S['fx'] = []; return visibles(S)
 # ============================== TRAMO 3 · DEL «A LO ANCHO» AL REMATE (b = segundos del clip B) ==============================
 g12, d12 = [.16, .74, -2.75], [-.2, -.03, -1]; bS, bR = 46.72 - B0, 49.22 - B0                      # salen los perdigones · rebobinan
+PUMP = (45.62, 45.98)
 def esc3(b):
     if b > -.2: 
         e = B_esc(b)
@@ -257,14 +261,22 @@ def esc3(b):
             u = cl(x / .42); T_ = tpG(b); P = [.10, .86, -1.18]; e['p'] = add(mix(P, T_[0], u), [0, 4 * .75 * u * (1 - u), 0]); an = math.atan2(.45, .70) - 2 * math.pi * u; e['d'] = mix([.73 * math.cos(an), .84 * math.sin(an), .2], T_[1], ss(.7, 1, u)); e['up'] = [.1, .74, .67]
         e['p'] = [round(v, 4) for v in e['p']]; e['d'] = [round(v, 4) for v in e['d']]; e['vib'] = round(vib(b, 12.44, .02, 40, 6), 4); return e
     e = B_esc(0); k = back(cl((b + 2.33) / .42), 1.4); r = math.exp(-(b - bS) * 6) * ss(bS, bS + .04, b); q = math.exp(-(b - bR - .36) * 10) if b > bR + .36 else 0
-    p = add(mix(g12, V.gR, k), [0, .02 * r - .02 * q, .10 * r - .05 * q]); d = add(mix(d12, V.dR, k), [0, .12 * r, 0]); e.update(p=[round(v, 4) for v in p], d=[round(v, 4) for v in d], up=mix([0, 1, 0], [0, .1, -1], cl(k)), boca=round(r, 3)); return e
+    p = add(mix(g12, V.gR, k), [0, .02 * r - .02 * q, .10 * r - .05 * q]); d = add(mix(d12, V.dR, k), [0, .12 * r, 0]); bo = kf([(-99, 0), (PUMP[0] - B0, 1, .09, 'b'), (PUMP[1] - B0, 0, .09, 'b')], b); z = sum(vib(b, q - B0, .05, 34, 9) for q in PUMP); p = add(p, [0, .10 * ss(-6.75, -6.5, b) * (1 - ss(-5.75, -5.45, b)) + z, .05 * z]); d = add(d, [0, .28 * ss(-6.75, -6.5, b) * (1 - ss(-5.75, -5.45, b)) + 2 * z, 0]); e.update(p=[round(v, 4) for v in p], d=[round(v, 4) for v in d], up=mix([0, 1, 0], [0, .1, -1], cl(k)), boca=round(r, 3), bomba=round(bo, 3)); return e
 def pie3(b): return anda(dict(foot=[0, -1.6], head=[0, 0, 0]), b, [(12.1, 13.25, (0, -1.6), (PX, .35))])['foot']
+M0, MC = (66.22, 66.44, 66.94, 67.14), [.40, 1.02, .84]; maza_ = V.maza
+def maza2(t):
+    g, d, s_, U, sep, k = maza_(t)
+    if M0[0] < t < M0[3]:
+        q = ss(M0[0], M0[1], t) * (1 - ss(M0[2], M0[3], t)); u = cl((t - M0[1]) / (M0[2] - M0[1])); g = add(mix(g, MC, q), [0, 4 * .95 * u * (1 - u), 0]); an = V.AS + 134 * q + 720 * u; d, U = V.dirM(an)
+    return g, d, s_, U, sep, k
+V.maza = maza2
 def pato3(b):
     t = b + B0
     if b > 13.55: 
         c = A_pato(t); lv = V.LIFT[5]; c.update(cara([(0, "k_chulo"), (66.45, "k_contento"), (lv + .1, "k_esfuerzo"), (H7 + .2, "k_contento")], t)); k = 1 - ss(lv - .1, lv + .2, t)
         c['look'] = mix(c['look'], [-14, -4], k); c['head'] = mix(c['head'], [0, 4, kf([(0, 5), (66.25, -8, .2, 'b'), (67.0, 4, .25, 'b')], t)], k); c['lean'] = mix(c['lean'], kf([(0, 1), (66.3, -5, .25, 'b'), (66.95, 3, .25, 'b')], t), k); q = ss(13.55, 13.85, b)
         if q < 1: c['reach'] = {s: mix(list(m), v, q) for (s, v), m in zip(sorted(c['reach'].items()), ([PX - .25, .70, .55], [PX + .30, .75, .60]))}
+        if M0[1] - .02 < t < M0[2]: u = cl((t - M0[1]) / (M0[2] - M0[1])); c['reach']['R'] = [MC[0], round(MC[1] + .10 * math.sin(math.pi * u), 3), MC[2]]; c['look'] = [10, round(4 - 18 * math.sin(math.pi * u), 1)]; c['head'] = [0, round(4 - 14 * math.sin(math.pi * u), 1), 4]
         return pest(c, t, (66.0, 66.7))
     if b > 11.5:
         S_ = 1 - ss(11.5, 11.95, b); c = C("pt", t, 0, -1.6, cara([(0, "k_contento"), (12.0, "k_chulo"), (12.6, "k_contento"), (13.3, "k_chulo")], t), P2(kf([(0, [60, 200]), (12.0, [300, -300], .12, 'b'), (12.5, [30, 330], .25)], b), kf([(0, [60, 200]), (12.0, [340, -330], .12, 'b'), (12.5, [30, 330], .25)], b), "open", "open"), kf([(0, [4, 0]), (11.9, [14, -6], .1), (12.6, [-6, 10], .15)], b), [0, kf([(0, 0), (11.5, 14, .15), (11.8, -6, .2, 'b'), (12.5, 5, .3)], b), kf([(0, 7), (11.95, 8, .15, 'b'), (12.5, -3, .3)], b)], kf([(0, 0), (11.5, 10, .2), (11.85, -4, .2, 'b'), (12.02, 9, .1, 'b'), (12.5, 0, .3)], b), punos=1, legIK={"hip": [0, 470 * S_], "L": [-150 + 90 * (1 - S_), 0], "R": [150 - 90 * (1 - S_), 0], "kneeOut": .4}, squash=round(.08 * math.exp(-(b - 11.95) * 8) if b > 11.95 else 0, 3))
@@ -276,7 +288,7 @@ def pato3(b):
     if b < 0:
         e = esc3(b); r = math.exp(-(b - bS) * 6) * ss(bS, bS + .04, b); k = ss(-2.33, -1.98, b); q = math.exp(-(b - bR - .36) * 8) if b > bR + .36 else 0
         c.update(cara([(-99, "k_chulo"), (-5.0, "k_esfuerzo"), (-4.6, "k_chulo"), (-3.55, "k_contento"), (bR, "k_sorpresa"), (-1.95, "k_contento")], b)); c['look'] = kf([(-99, [-4, 6]), (-5.0, [0, 12], .1), (-3.4, [4, 14], .2), (-2.2, [0, 0], .2)], b); c['lean'] = round(kf([(-99, -3), (-6.2, 3, .3, 'b'), (-5.6, -2, .3), (-2.5, 0, .3)], b) - 6 * r + 5 * q, 2); c['head'] = [0, round(kf([(-99, 6), (-6.1, -4, .3, 'b'), (-5.4, 8, .2, 'b'), (-3.5, 12, .3), (-2.5, 0, .4)], b) - 8 * r, 2), round(kf([(-99, -5), (-6.1, 5, .3, 'b'), (-4.2, -5, .5), (-3.4, 6, .3, 'b'), (-2.4, 4, .4)], b), 2)]
-        h = Q.cogeI(e['p'], e['d']); o = [e['p'][0], e['p'][1] - .04, e['p'][2]]
+        h = dict(L=on(e['p'], e['d'], -.03, -.05), R=on(e['p'], e['d'], .42 - .13 * e.get('bomba', 0), -.05)); o = [e['p'][0], e['p'][1] - .04, e['p'][2]]
         if k < .5: c['reach'] = h; c['pose'] = P2((60, 200), (60, 200)); c['punos'] = 1
         else: c['reach'] = dict(L=o); c['pose']['R']['d'] = mix([60, 200], [20, -420], ss(-2.15, -1.75, b))
     return c
@@ -317,8 +329,8 @@ def lg3(b):
     anda(c, b, [(13.1, 14.05, (3.6, -1.5), (.34, -1.25))], corre=1); f = c['foot']; p = [f[0] + .0, 1.0, f[1] + .34]; d = [.30, .92, .1]; c['reach'] = dict(R=add(p, d, .02), L=add(p, d, .38)); return [c], [dict(k="fusil3", p=[round(v, 4) for v in p], d=d)]     # se pone a la cola con su fusil
 V.escB, V.pato_B = esc3, pato3; V.otros_B = lambda b: sg3(b) + tp3(b) + lg3(b)[0]
 KB = V.KB
-V.KB = [(CUT2 - B0 - .05, (.35, 3.15, -7.7), (.0, .82, -2.6), 47), (-4.8, (-.05, 3.35, -8.0), (.0, .70, -3.0), 47), (-2.75, (-.35, 2.85, -7.5), (-.02, .88, -2.6), 46), (-1.75, (-1.15, 1.8, -4.9), (-.98, 1.18, -.9), 44), (-.75, (-1.22, 1.62, -4.35), (-1.05, 1.22, -.8), 42), (.22, KB[0][1], KB[0][2], KB[0][3])] + KB[1:-1] \
-     + [(11.25, (.14, 1.84, 3.15), (-.12, .86, -1.35), 47), (11.9, (-.12, 2.05, 5.0), (-.46, 1.0, -.5), 49), (12.6, (-.36, 2.0, 6.2), (-.42, 1.10, .2), 48), (14.2, (-.30, 1.95, 6.4), (-.28, 1.14, .25), 48), (15.3, (-.24, 1.92, 6.1), (-.27, 1.16, .3), 48), (17.2, (-.22, 1.98, 6.15), (-.24, 1.17, .35), 50)]
+V.KB = [(CUT2 - B0 - .05, (.55, 2.75, -7.3), (.0, 1.0, -2.3), 47), (-5.3, (.85, 2.95, -7.6), (-.04, .98, -2.5), 48), (-4.0, (.45, 3.1, -8.2), (-.10, 1.0, -2.6), 49), (-2.75, (.0, 2.85, -7.6), (-.12, 1.02, -2.4), 49), (-1.75, (-1.15, 1.8, -5.2), (-.98, 1.24, -.9), 45), (-.75, (-1.30, 1.62, -4.7), (-1.05, 1.32, -.8), 44), (.22, (-.35, 1.64, -7.2), (-.16, 1.12, -2.35), 44), (1.3, (.25, 1.6, -6.8), (-.12, 1.14, -2.35), 43)] + [(k[0], (.10, 1.93, -2.35), (.02, 1.06, EZ), 52, 1) if abs(k[0] - V.T_DOM - .92) < .01 else k for k in KB[2:-1]] \
+     + [(11.25, (.14, 1.84, 3.15), (-.12, .86, -1.35), 47), (11.9, (-.12, 2.05, 5.0), (-.46, 1.0, -.5), 49), (12.6, (-.36, 2.0, 6.2), (-.42, 1.10, .2), 48), (14.2, (-.55, 1.95, 6.5), (-.28, 1.18, .25), 49), (15.6, (.05, 1.95, 6.2), (-.22, 1.24, .3), 50), (17.2, (.20, 2.02, 6.25), (-.18, 1.27, .35), 51)]
 def st3(t):
     b = t - B0; S = V.stateB(b); o, fx = S['obj3'], S['fx']
     if b < 3.6 or b > 8.6: g, d, s, U, _, _ = V.maza(t); o.append(dict(k="maza3", p=[round(q, 4) for q in g], d=[round(q, 4) for q in d], up=[round(q, 4) for q in U], L=V.ML))
@@ -339,14 +351,9 @@ def st3(t):
         if x < .16: S['flash'], S['flashP'] = round(1.4 * (1 - x / .16), 3), [.15, 1.0, 1.7]
         if x < .7: o += [dict(k="polvo3", p=[.1 + math.cos(k) * (.5 + 1.3 * x), .1 + .2 * x, 1.0 + math.sin(k) * (.5 + 1.3 * x)], s=round(.25 + .8 * x, 3), o=round(.6 * (1 - x / .7), 3)) for k in (0, 1.05, 2.1, 3.14, 4.2, 5.2)]
     return visibles(S)
-RESP = (('tp', .06, 1.15), ('tp', 2.3, 3.65), ('pt', 51.35, 52.6))                                 # respiran: nadie congelado más de 1 s
 def ST(t):
     S = st1(t) if t < CUT1 else st2(t) if t < CUT2 else st3(t)
-    for q, a, b in RESP:
-        if a < t < b:
-            for c in S['chars']:
-                if c['id'] == q: c['lean'] = round((c.get('lean') or 0) + 1.6 * math.sin(math.pi * (t - a) / (b - a)) * math.sin((t - a) * 5.2), 3)
-    return S
+    return visibles(VI.vida(S, t, sys.modules[__name__]))
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'plan'
     if m == 'words': json.dump(WORDS, sys.stdout, ensure_ascii=False)
