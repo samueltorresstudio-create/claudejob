@@ -52,7 +52,7 @@ def t1(S, t, W):
             if h <= t < h + .75:
                 j = bota(t, h, a, .36, .15); sube(tp, j); k = pul(t, h, h + .42, .08); br(tp, k, [320, -380], hand="open", front=0); lean(tp, vib(t, h + .36, 7, 16, 6)); baja(tp, k, 0, 110); tp['squash'] = round(.16 * math.exp(-(t - h - .37) * 9) if t > h + .37 else 0, 3)
                 fc(tp, [(0, "k_chulo"), (h, "k_sorpresa"), (h + .55, "k_chulo")], t); gorro(S, W, tp, bota(t, h + .06, .34 + a * .3, .50, .12), rot=-60 * math.sin(math.pi * cl((t - h - .06) / .5)), id='casc'); polvo(o, [-1.22, .05, -1.45], t - h - .36, .4, .12)
-        for h, A, B in ((.78, [1.5, 1.7, -6.0], [1.75, .9, 2.4]), (1.52, [-1.5, 1.8, -6.0], [-2.0, .12, -1.2]), (2.28, [.9, 2.0, -6.0], [1.05, .05, -.6])):
+        for h, A, B in ((.78, [1.5, 1.7, -6.0], [1.75, .9, 2.4]), (1.52, [2.6, 1.55, -6.0], [2.1, .12, -1.2]), (2.28, [.9, 2.0, -6.0], [1.05, .05, -.6])):
             if -.1 <= t - h < .04: fx.append(dict(t="disparo", p=A, p2=B, r=46 if t < h else 30, occ=1, occT=2))
             tirito(S, W, t, h, A, B, pol=B[1] < .3); o += W.hojas(t, h - .06, 3, [A[0], A[1] + .1, -5.5], sd=int(h * 9), w=.6, dur=1.4)
     # 7,3–10,9 · al fondo, media guerra: el topo cruza a la carrera con las balas en los talones y luego el largo
@@ -61,6 +61,7 @@ def t1(S, t, W):
         if 0 < x < 1.7:
             X = -2.7 + v * x; c = W.C(id, t, X, z, dict(face="k_sorpresa"), W.P2((250, -400), (250, -400), "open", "open", 0, 0), (10, 0), (0, 4, 4)); w = pies(c, W, t, a, v); lean(c, 14 + 3 * w); c['pose']['L']['d'][0] += 50 * w; c['pose']['R']['d'][0] -= 50 * w; c['air'] = round(.05 * abs(w), 3); S['chars'].append(c)
         for h in bl: B = [-2.7 + v * (h - a) - .45, .05, z + .2]; o += W.chispas(t, h, 7, B, 1.7, .055, int(h * 10)) if t >= h else []; polvo(o, B, t - h, .5, .16)      # sin trazadora: cruzaría por delante de la cara del herrero
+    if 7.9 < t < 8.4: fx[:] = [f for f in fx if f.get('p') != [-2.2, 1.9, -6.0] and f['t'] != 'traz']                       # ese tiro salía justo detrás de su cara: parecía que le daban a él
     if sg and 7.5 < t < 10.35:                                                                     # el sargento bota de rabia con cada grito
         for z in (7.64, 8.04, 8.44, 9.17, 9.62): sube(sg, bota(t, z, .15, .22, .2)); polvo(o, [1.2, .05, .4], t - z - .22, .35, .12)
     # 10,7–15,2 · él frota la punta sin mirar a nadie; el sargento salta, se cae de culo y el martillazo lo dispara para arriba
