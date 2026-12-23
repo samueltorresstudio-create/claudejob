@@ -1139,3 +1139,4 @@ Datos de esta versión:
 - 23-12: tanda 44 → «Que no tengan animales que ver» → `textos/ideas_2026-12-23_guerras_tanda45_ridiculas.txt` (los calzoncillos con picapica, el perfume, el bigote; recomendada: los calzoncillos). Esperando elección.
 - 23-12: preguntó si no me gustaban 7 de la lista (rayas, periscopio, barcos trampa, fuego griego, murciélagos, cerdos, cañones de madera) → me quedo con el barco trampa: `textos/ideas_2026-12-23_guerras_barco_trampa.txt`. Compite con los calzoncillos (tanda 45). Esperando elección.
 - 23-12: «¿La de las bicis?» → `textos/ideas_2026-12-23_guerras_bicicletas.txt` (cien bicis sin goma que suenan a tanques; recomendada por delante de la abuela y los calzoncillos). Esperando elección.
+- 23-12: «Ya no se me ocurre qué decirte para que me des ideas que me llamen la atención y no tan aburridas» → `textos/ideas_2026-12-23_guerras_tanda46_encerrados.txt` (la pared, el puente, el ala; recomendada: la pared). Esperando elección.
