@@ -1,12 +1,12 @@
-VÍDEO 93 · EL ENTERRADOR · trincheras · 23-12-2026 · guion v1 · 209 palabras, unos 70 s; «Verás» al 58 %
+VÍDEO 93 · EL ENTERRADOR · trincheras · 23-12-2026 · guion v1 · 205 palabras, unos 69 s; «Verás» al 58 %
 INVENTADO, verosímil. Base real: Messines, junio de 1917: túneles bajo las posiciones enemigas y 19 minas voladas a la vez (comprobado: Imperial War Museum, Australian War Memorial).
 Lo de tapar la tierra del túnel con tumbas falsas es INVENTADO (buscado: no hay ninguna fuente). No decir nunca que pasó de verdad.
 
 === TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
-Este soldado cava una tumba nueva cada noche, delante del enemigo… y no se ha muerto nadie.
+Este soldado cava una tumba cada noche, delante del enemigo… y no se ha muerto nadie.
 [angry] Su capitán lee la cruz: «¡Aquí pone mi nombre!»
 [deadpan] Él sigue cavando: «Es que mañana le toca, capitán.»
-En la colina, un general los machaca con cien cañones.
+En la colina, un general los machaca a cañonazos.
 Y se pone más raro. Cada mañana hacen un entierro… y el muerto toca la trompeta.
 [sarcastic] Los demás ya le llaman «el enterrador». «Oye… ¿a mí me pones flores?»
 El general cuenta las cruces. Cinco. Doce. Dieciocho.
@@ -18,7 +18,7 @@ Verás: si haces un hoyo en la playa, el montón de arena te delata.
 Pero nadie sospecha de un montón de tierra… si tiene una cruz encima.
 No eran tumbas. Era la tierra de un túnel.
 Y en los ataúdes no iban muertos… iba la pólvora.
-[tense] La taza del general empieza a temblar…
+[tense] La taza del general tiembla…
 [excited] y la colina entera salta por los aires.
 [deadpan] El general cae sentado, delante de una tumba con su nombre.
 Sale una mano de la tierra… y le da la pala: «Esta… la cava usted.»
