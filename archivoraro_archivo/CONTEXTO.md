@@ -1112,3 +1112,11 @@ Datos de esta versión:
 - 23-12: «Piensa 5 de tanques» → `textos/ideas_2026-12-23_guerras_tanda37_tanques.txt` (cañón a medio pintar, tanque de cemento, tanque felpudo, bala de plastilina, tanque de dos cabezas; recomendada: el cañón a medio pintar). Esperando elección.
 - 23-12: GUARDÓ de los tanques el cañón a medio pintar («se puede hacer muy buena visualmente») y la bala de plastilina → `textos/ideas_2026-12-23_guerras_tanques_GUARDADAS.txt`. Pidió 5 más, rebuscadas, visuales y que enganchen hasta el final → `textos/ideas_2026-12-23_guerras_tanda38_tanques_visuales.txt` (tanque en llamas, motores de avión, casa que se acerca, tanque enterrado, tractores que rugen; recomendada: el tanque en llamas). Esperando elección.
 - 23-12: GUARDÓ también el tanque con motores de avión (mismo archivo GUARDADAS de tanques). Preguntó cuál es la mejor de todas para hacer ahora: recomendado EL CAÑÓN A MEDIO PINTAR («el pintor»). Esperando su sí para el guion.
+
+
+## Vídeo 90 (guerras): «EL CAÑÓN A MEDIO PINTAR» — EN CURSO (23-12-2026)
+- **Encargo:** tanquista que pinta de blanco medio cañón; el cazador de tanques dispara primero al del cañón largo. Pidió «hazlo entero, no preguntes». La voz de ElevenLabs la pasa él después: se entrega primero SIN VOZ (tiempos estimados) y al llegar el MP3 se resincroniza.
+- **Guion:** `textos/guion_90_canon_medio_pintar.txt` (187 palabras).
+- **Proyecto:** `proyectos/90_canon_medio_pintar/` · `blender/tanques90.py` (tanques; F = pintor, S/V = cañón corto, H = cazador) · `three/video90.py` (línea de tiempo entera, todo cuelga de las frases FR) · `three/fx90.js` (brochazo de pintura = transición) · `three/sync90.sh TALLER` prepara la carpeta de trabajo · `three/render90.js`.
+- **Para meter la voz:** crear `three/words90.json` = {clave de frase: [[ini, fin, palabra], …]} con los tiempos reales; el vídeo se recoloca solo.
+- **Reglas del encargo:** explicación al 54 %; momento estrella = vista de prismáticos (cielo claro detrás del blanco); fuera de los prismáticos el cañón se ve largo; nadie atraviesa el tanque; no decir bandos; motor sin ruido molesto; 2 cortes (entrar y salir de la cocina).
