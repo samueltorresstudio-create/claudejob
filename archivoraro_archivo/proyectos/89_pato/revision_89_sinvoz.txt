@@ -1,3 +1,6 @@
+v2 (23-12-2026) · repasada tras «lo veo muy parado»: 9 hojas del vídeo montado + tiras densas de lo nuevo (12,2–15,3 · 16,6–21,3 · 31,2–35 · 57,7–60,9 · 61,5–64,5 · 66–68,9), saltos.py (solo los 2 cortes) y comprobador. Los 4 puntos sin marcar esperan a la voz.
+Avisos vistos uno a uno: silencio 51,7 (a propósito), figurantes quietos 55–58 (tapados por las hojas) y 61–63 (caídos en el suelo), subtítulo de color 59 (falso: es la hierba, ahí no hay subtítulo).
+
 REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
 Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
 cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
