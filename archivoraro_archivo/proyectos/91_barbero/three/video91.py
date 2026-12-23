@@ -68,6 +68,8 @@ T_G = [T_MOL + .25, T_MOL + 1.15, T_MOL + 2.15]           # veces que se asoma
 T_NUCA = tw(7, "nuca.") - .30; T_ERR = tw(8, "error.") - .10
 T_COCHE = T0[9] - .06; T_ZR = tw(10, "ves") - .15; T_VUELTA = T0[11] - .10
 T_CAN = tw(0, "apuntando") - .12; T_CAN2 = tw(0, "y") - .28      # la cámara recorre el cañón hasta el molino · y vuelve
+T_DESV = tw(2, "reír,") + .12                          # desvía una bala con la navaja, sin mirar
+T_GATI = T_V4 + 1.05                                   # hasta aquí, primer plano del nudo en el gatillo
 ZR = .10                                               # el fusil que lleva atado, de pie
 
 # ================= escenario por momento =================
@@ -104,6 +106,8 @@ def barbero(t, p):
             if t > T_DEDO - .1: u = ss(T_DEDO - .1, T_DEDO + .25, t); R = F(130 - 190 * u + 200 * q, 90 - 330 * u + 560 * q, front=1)
             if q >= 1: k.pop("toa"); R = F(150, 60 + 10 * math.sin(t * 3))
         if t > T_BOCA - .1: u = ss(T_BOCA - .1, T_BOCA + .3, t); L = NAV(120 + 60 * u, -60 - 260 * u + 14 * math.sin(t * 5)); k["talk"] = habla(t, T_BOCA, ult(2)); hd = add(hd, [-6 * u, 0, -6 * u + 3 * math.sin(t * 4)])
+        if t > T_DESV - .16:
+            q = ss(T_DESV - .16, T_DESV - .02, t); w = math.exp(-max(0, t - T_DESV) * 4); L = NAV(180 + 90 * q * w, -320 - 210 * q * w); hd = add(hd, [5 * q * w, 0, 8 * q * w]); lean = 5 * q * w
         if t > T0[3] - .1: k.pop("talk", 0); L = NAV(180, -320)
     else:   # sentado
         foot = [0, .24, .12]; esp = dict(a=205, b=980); k["legIK"] = SEN; k["zBias"] = .3; k["rampa"] = .03
@@ -113,7 +117,7 @@ def barbero(t, p):
         if t > T_ESPEJO - .2 and t < T_V4: L = NAV(180 + 10 * math.sin(t * 4), -120); u = ss(T_ESPEJO - .1, T_ESPEJO + .2, t); m = sum(golpe(t, q, 14, 30) for q in T_MM); R = F(170, 60); hd = [-10 * u, 0, -5 * u - 7 * m]
         if t >= T_V4:
             if t < T_NUDO2 + .15:   # se enrolla la cuerda en la muñeca y prueba: ¡tac!
-                e = lin(T_V4 + .35, T_NUDO2 - .22, t); a = e * 6 * pi; m = 95 * math.sin(pi * min(1, e * 1.1)); g = math.exp(-((t - T_NUDO2) / .10) ** 2); R = F(60 + m * math.cos(a) + 150 * g, 10 + m * math.sin(a) + 20 * g, front=1, hs=1.15); L = F(250, 60); face = "k_esfuerzo" if g > .25 else "k_contento"; hd = [6 * math.cos(a) * (e < 1), 10, 5 + 7 * g]; lean = 5 * g; look = [10, 8]; sq = .03 * g
+                e = lin(T_GATI + .05, T_NUDO2 - .22, t); a = e * 6 * pi; m = 95 * math.sin(pi * min(1, e * 1.1)); g = math.exp(-((t - T_NUDO2) / .10) ** 2); R = F(60 + m * math.cos(a) + 150 * g, 10 + m * math.sin(a) + 20 * g, front=1, hs=1.15); L = F(250, 60); face = "k_esfuerzo" if g > .25 else "k_contento"; hd = [6 * math.cos(a) * (e < 1), 10, 5 + 7 * g]; lean = 5 * g; look = [10, 8]; sq = .03 * g
             else:
                 R = F(120, 90 + 8 * math.sin(t * 3)); L = NAV(60, -300); n = sum(t > q for q in RAS)
                 if n:
@@ -126,6 +130,7 @@ def barbero(t, p):
             u = ss(T_CORTA - .28, T_CORTA - .06, t); v = eo((t - T_CORTA + .04) / .12, 3) if t > T_CORTA - .04 else 0; L = NAV(200 - 60 * u + 330 * v, -130 + 90 * u - 520 * v); hd = [0, 0, 6 * u - 12 * v]; face = "k_contento" if t > T_CORTA else "k_chulo"
     d = PH("bb", foot, face, L, R, look=look, head=[round(v, 2) for v in hd], lean=round(lean, 2), squash=round(sq, 3), **k)
     d.setdefault("zBias", .25)
+    if T_CAE + .5 < t < T_HOMBRO: d["zBias"] = 1.1
     if esp and esp["b"] - esp["a"] > 60: d["esp"] = esp
     th = math.atan2(p[0], p[2] - .12)
     if abs(th) > pi / 2:
@@ -149,6 +154,7 @@ def sargento(t):
     if t >= T_GRITA - .05:
         s = math.sin(t * 13); d["pose"] = dict(L=F(260 + 20 * s, -170 + 70 * s), R=F(200 + 60 * s, -60 - 90 * s, front=1)); d["talk"] = habla(t, T_GRITA, ult(1)); d["head"] = [8 * s, 8 * math.sin(t * 9), 5 * math.sin(t * 7)]; d["lean"] = round(5 + 3 * s, 2); d["squash"] = round(.03 * abs(s), 3)
     if t >= T_TU: d["pose"] = dict(L=F(230, 110), R=F(330 + 26 * math.sin(t * 15), 20 + 16 * math.sin(t * 13), front=1))
+    if T_DESV < t < T_SILLA - .3: d["face"] = "k_sorpresa"
     if t > ult(1) + .05: d["pose"] = dict(L=F(230, 130 + 8 * math.sin(t * 9)), R=F(230, 130 - 8 * math.sin(t * 9))); d["squash"] = round(.02 * math.sin(t * 20), 3); d.pop("talk", 0)
     if t > T_SILLA - .25: d.update(face="k_sorpresa", look=[16, 8]); d["foot"] = r3(mix(P1, [-1.20, 0, -.70], ss(T_SILLA, T_ESPEJO - .5, t))); d["pose"] = dict(L=F(300, -300), R=F(300, -300)) if t < T_CAE + .7 else dict(L=F(230, 130), R=F(230, 130))
     return d
@@ -169,15 +175,16 @@ def cam_a(t):   # frases 1–3 y el sillón
     o = lambda az, r, y, lx, ly, lz, f: orb(az, r, y) + [lx, ly, lz, f]
     A = tw(0, "atrás…")
     K = [(-.4, o(27, 3.1, 1.74, .10, 1.26, -.20, 50)), (.9, o(31, 2.95, 1.70, .12, 1.26, -.22, 49)), (T_CAN - .1, o(30, 2.85, 1.72, .14, 1.28, -.24, 49)), (T_CAN + .42, [.80, 1.98, .42, .24, 1.62, -1.6, 52]), (T_CAN2 - .55, [.66, 1.98, -.05, .34, 1.92, -3.2, 44]), (T_CAN2 - .1, [.60, 2.02, -.20, .42, 2.14, -4.6, 38]), (T_CAN2 + .30, o(24, 2.6, 1.70, .02, 1.27, -.10, 49)), (T_ESP0 + .35, o(14, 2.75, 1.62, .0, 1.24, .0, 48)), (T_D1 - .2, o(3, 3.0, 1.62, -.14, 1.36, .0, 47)), (T_PIF + .5, o(-3, 3.0, 1.6, -.22, 1.3, .1, 47)),
-         (T_LANZA, o(-5, 4.35, 1.70, -.40, 1.30, .1, 50)), (T_GRITA, o(-2, 4.4, 1.72, -.46, 1.40, .1, 50)), (T_CAZ + .3, o(-3, 4.3, 1.74, -.38, 1.44, .0, 50)), (ult(1), o(0, 4.1, 1.66, -.44, 1.38, .1, 49)), (T_DEDO + .5, o(-2, 2.35, 1.58, -.04, 1.34, .1, 46)), (T_BOCA + .6, o(5, 2.45, 1.60, -.08, 1.40, .1, 45)), (ult(2), o(9, 2.55, 1.60, -.06, 1.38, .1, 46)),
-         (T_SILLA, o(9, 3.3, 1.62, .10, 1.22, .0, 48)), (T_CAE + .5, o(4, 3.35, 1.72, .0, 1.32, .0, 48)), (tw(3, "espaldas"), o(-6, 3.3, 2.2, .0, 1.62, -.4, 50)), (T_ESPEJO, o(-9, 3.1, 2.45, -.05, 1.66, -.6, 50)), (T_ESPEJO + .5, o(-10, 3.05, 2.45, -.05, 1.66, -.6, 50))]
+         (T_LANZA, o(-5, 4.35, 1.70, -.40, 1.30, .1, 50)), (T_GRITA, o(-2, 4.4, 1.72, -.46, 1.40, .1, 50)), (T_CAZ + .3, o(-3, 4.3, 1.74, -.38, 1.44, .0, 50)), (ult(1), o(0, 4.1, 1.66, -.44, 1.38, .1, 49)), (T_DEDO + .5, o(-2, 2.35, 1.58, -.04, 1.34, .1, 46)), (T_BOCA + .5, o(5, 2.45, 1.60, -.14, 1.42, .1, 45)), (T_DESV, o(4, 2.75, 1.60, -.24, 1.46, .1, 47)), (ult(2), o(7, 2.95, 1.60, -.16, 1.42, .1, 47)),
+         (T_SILLA, o(9, 3.3, 1.62, .10, 1.22, .0, 48)), (T_CAE + .5, o(4, 3.35, 1.72, .0, 1.32, .0, 48)), (tw(3, "Se") + .1, o(2, 3.3, 1.8, .0, 1.40, -.1, 49)), (tw(3, "enemigo…") - .15, [.55, 2.85, 2.55, .12, 1.95, -3, 57]), (T_ESPEJO, [.42, 2.80, 2.15, .08, 2.12, -3.4, 52]), (T_ESPEJO + .5, [.40, 2.80, 2.1, .08, 2.12, -3.4, 52])]
     v = keys(K, t); return v[:3], v[3:6], v[6]
 T_HOMBRO = T_ESPEJO + .12                                          # pasamos por encima del hombro a ver el espejo
 def cam_b(t):   # por encima de su hombro, hacia el espejo (acaba donde empieza el clip)
     k = ss(T_HOMBRO, T_V4, t); return mix([-.50, 2.10, -1.75], [-.70, 1.92, -.55], k), mix([-.66, 1.74, 1.25], [-.82, 1.80, 1.25], k), 52 - 10 * k
 def cam_c(t):   # frases 5 y 6, delante
+    if t < T_GATI: k = lin(T_V4, T_GATI, t); return [-.60 + .05 * k, 1.42 - .03 * k, -.52 + .07 * k], [.1, 1.350, -.27], 27 - 3.5 * k
     o = lambda az, r, y, lx, ly, lz, f: orb(az, r, y) + [lx, ly, lz, f]
-    K = [(T_V4 - .2, o(-24, 2.5, 1.36, .12, 1.26, .1, 48)), (T_NUDO, o(-16, 2.05, 1.40, .16, 1.32, .15, 46)), (T_NUDO2 + .1, o(-10, 2.35, 1.46, .10, 1.36, .1, 47)), (RAS[0] + .1, o(-3, 2.45, 1.60, -.14, 1.46, .1, 45)), (RAS[2] + .3, o(5, 2.35, 1.62, -.12, 1.48, .1, 45)), (T_BU + .35, o(3, 3.35, 1.66, -.06, 1.42, -.1, 50)), (T_OYE, o(-3, 3.4, 1.62, -.30, 1.50, -.1, 49)), (T_CORTA - .1, o(-5, 3.25, 1.62, -.44, 1.62, -.1, 49)), (T_VUELO + .1, o(-3, 3.4, 1.70, -.36, 1.62, -.1, 50))]
+    K = [(T_GATI - .1, o(-26, 2.5, 1.36, .12, 1.26, .1, 48)), (T_NUDO, o(-16, 2.05, 1.40, .16, 1.32, .15, 46)), (T_NUDO2 + .1, o(-10, 2.35, 1.46, .10, 1.36, .1, 47)), (RAS[0] + .1, o(-3, 2.45, 1.60, -.14, 1.46, .1, 45)), (RAS[2] + .3, o(5, 2.35, 1.62, -.12, 1.48, .1, 45)), (T_BU + .35, o(3, 3.35, 1.66, -.06, 1.42, -.1, 50)), (T_OYE, o(-3, 3.4, 1.62, -.30, 1.50, -.1, 49)), (T_CORTA - .1, o(-5, 3.25, 1.62, -.44, 1.62, -.1, 49)), (T_VUELO + .1, o(-3, 3.4, 1.70, -.36, 1.62, -.1, 50))]
     v = keys(K, t); return v[:3], v[3:6], v[6]
 def cam_d(t):   # vuela por el campo hasta el molino; allí se hace la distraída
     if t < T_MOL:
@@ -232,6 +239,7 @@ def frame(i):
         ep = espejo_p(t); pos["espejo"] = r3(ep)
         if t < T_ESPEJO - .35 or t >= T_V4: hide.append("espejo")
         if t < T_BU - .1: ch.append(sargento(t)) if t < T_HOMBRO else None
+        if T_SILLA < t < T_HOMBRO: hide.append("vigas")   # la grúa pasa por debajo: que no tape el molino
         if delante:
             cas = t < T_CAZ - .02
             if t < T_V4: q = ss(T0[1] - .5, T0[1] - .1, t) * (1 - ss(T_SILLA, T_SILLA + .4, t)); ch += [extra_e2(t, .86 - 1.42 * q + 1.0 * (1 - ss(T_ESP0 - .3, T_ESP0 + .5, t)))]
@@ -281,6 +289,12 @@ def frame(i):
             bg.append(dict(t="masa", b=B, col="#f4efe6", som="#cfc8ba", ink=.6, ic="#8a7f70", a=.92))
         # --- frase 3 ---
         if T_BOCA < t < T_BOCA + .9: x = (t - T_BOCA) / .9; fx.append(dict(t="flare", p=[-.52, 1.42, .35], r=round(60 * math.sin(x * pi), 1), rot=round(t * 1.5, 2), l=6))
+        NVP = [-.56, 1.92, .30]; bala_fx(fx, bg, t, T_DESV - .10, V.boca(), NVP, .10, 24); bala_fx(fx, bg, t, T_DESV, NVP, [-1.35, 3.1, 1.6], .14, 22); x = t - T_DESV
+        if 0 <= x < .6:
+            fx.append(dict(t="chispasI", p=NVP, u=round(x, 3)))
+            if x < .22: fx += [dict(t="flare", p=NVP, r=round(230 * (1 - x / .22), 1), rot=.4, l=8), dict(t="conc", p=NVP, r0=560, sd=n2, a=round(.95 - 4 * x, 2)), dict(t="sacude", dx=round(26 * math.exp(-x * 9) * math.sin(i * 2.6), 1), dy=round(18 * math.exp(-x * 9) * math.sin(i * 3.7), 1))]
+            if x < .035: fx.append(dict(t="golpe", c=4, b=1.2))
+            if x < .3: fx.append(dict(t="aro", p=NVP, r=round(.08 + 2.6 * x, 2), w=round(18 * (1 - x / .3), 1), a=round(1 - x / .3, 2)))
         # --- frase 4: el sillón lo barre ---
         x = t - T_SILLA
         if -.30 < x < .55:
@@ -304,8 +318,15 @@ def frame(i):
         for tc, dx in ((T_HOMBRO, 900), (T_V4, -900)):   # latigazo: tapa el cambio de frente a espaldas
             if abs(t - tc) < .15: q = 1 - abs(t - tc) / .15; fx.append(dict(t="barrido", dx=round(dx * q))); fx.append(dict(t="flash", a=round(.35 * q ** 2, 2)))
         # --- frase 5: cuerda y media cara ---
-        if t >= T_V4:
-            GT = [.1, 1.347, -.292]; e = lin(T_V4 + .35, T_NUDO2 - .22, t); g = math.exp(-((t - T_NUDO2) / .10) ** 2); base = dict(t="soga", ref=[0, 1.4, .12], w=.021, vib=round(1.3 * math.exp(-max(0, t - T_NUDO2) * 6) * (t > T_NUDO2) , 3), time=round(t, 3), g=round(.35 * g, 2))
+        if T_V4 <= t < T_GATI:
+            x = t - T_V4; ti = tw(4, "gatillo") + .05; y = t - ti; gi = .10 * ss(ti - .1, ti + .05, t) + .05 * golpe(t, ti, 7, 30); GP = [.1, 1.3805, -.3]; a = [GP[0], GP[1] - .040 * math.cos(gi), GP[2] + .040 * math.sin(gi) + .006]
+            ch = []; hide = ["espejo", "frascoG"]; s["flash"] = .6; bg.append(dict(t="tinte", col="rgb(206,180,156)")); fx.append(dict(t="gatillo2", p=GP, ang=round(gi, 3)))
+            fx.append(dict(t="soga", ref=a, w=.0105, vib=round(.9 * math.exp(-max(0, y) * 6) * (y > 0) + .1, 3), time=round(t, 3), g=round(.5 * math.exp(-(y / .12) ** 2), 2), pts=[a, [.02, 1.325, .35]], sag=round(.05 * (1 - ss(ti - .15, ti, t)), 3)))
+            if 0 <= y < .2: fx += [dict(t="flare", p=a, r=round(130 * (1 - y / .2), 1), l=8), dict(t="aro", p=a, r=round(.02 + .7 * y, 3), w=14, a=round(1 - y / .2, 2)), dict(t="sacude", dx=round(16 * (1 - y / .2) * math.sin(i * 2.6), 1), dy=round(12 * (1 - y / .2) * math.sin(i * 3.7), 1))]
+            if y > -.1: fx.append(dict(t="conc", p=a, r0=600, sd=n2, n=60, col="rgba(255,240,205,.85)", a=round(.7 * math.exp(-max(0, y) * 2.5), 2)))
+        if abs(t - T_GATI) < .13: fx.append(dict(t="barrido", dx=round(800 * (1 - abs(t - T_GATI) / .13))))
+        if t >= T_GATI:
+            GT = [.1, 1.347, -.292]; e = lin(T_GATI + .05, T_NUDO2 - .22, t); g = math.exp(-((t - T_NUDO2) / .10) ** 2); base = dict(t="soga", ref=[0, 1.4, .12], w=.021, vib=round(1.3 * math.exp(-max(0, t - T_NUDO2) * 6) * (t > T_NUDO2) , 3), time=round(t, 3), g=round(.35 * g, 2))
             bg.append(dict(base, pts=[GT, dict(m="ax")], sag=.08)); fx.append(dict(base, pts=[dict(m="ax"), dict(m="mano")], sag=round(.30 - .29 * g - .06 * e, 3), n=round(.2 + 2.8 * e, 2)))
             if 0 <= t - T_NUDO2 < .15: x = t - T_NUDO2; fx.append(dict(t="flare", m="mano", who="bb", p=[.2, 1.3, .4], r=round(100 * (1 - x / .15), 1), l=7)); fx.append(dict(t="sacude", dx=round(16 * math.sin(i * 2.6), 1), dy=8))
             for k, q in enumerate(RAS):

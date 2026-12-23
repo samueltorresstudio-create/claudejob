@@ -32,6 +32,7 @@ MO.optA(m, VU, V.T_NUCA, .5, mel=False); MO.optA(m, V.T_COCHE + .1, V.T_VUELTA, 
 m.amb(m.bed_noise(150, 1000, .5, .2), 0, TOT, .012)
 # ---- 1 ----
 for a in V.T_TIRON: A(m.creak(.25), a + .02, .22); A(m.layer(m.hit(300, 120, .1, .06), m.noise(.06, 900, 6000, .0005, .04)), a + .10, .24)
+fiu(V.T_CAN + .1, .28, 500, 2200, .22); latido(V.T_CAN + .55, .4); cristal(V.T_CAN + .7, .06, 3136); fiu(V.T_CAN2 - .06, .26, 2200, 500, .22)
 for a in (.02, 1.62): fiu(a, .28, 3200, 1100, .20); plof(a + .06, .20)
 cristal(tw(0, "atrás…") - .35, .05, 2093)
 for a in np.arange(V.T_ESP0 + .2, V.T_ESP1, .21): A(m.noise(.16, 700, 4200, .05, .07), a, .10)
@@ -46,7 +47,7 @@ disparo(V.T_CAZ - .13, .30); ping(V.T_CAZ, .34)
 for k in range(4): fiu(V.T_CAZ + .12 + k * .17, .15, 700, 1300, .07)
 A(m.metal(700, .4, .1), V.T_CAZ + 1.05, .16)
 # ---- 3 ----
-fiu(V.T_DEDO + .3, .4, 900, 320, .12); plof(V.T_DEDO + .85, .10); cristal(V.T_BOCA + .35, .06, 3136)
+fiu(V.T_DEDO + .3, .4, 900, 320, .12); plof(V.T_DEDO + .85, .10); cristal(V.T_BOCA + .35, .04, 3136); disparo(V.T_DESV - .12, .28); ping(V.T_DESV, .55); fiu(V.T_DESV + .02, .45, 3800, 900, .20); tambor(V.T_DESV, .35)
 # ---- 4 ----
 A(m.layer(m.noise(.5, 900, 4200, .1, .2), m.sweep(700, 1500, .5, .3) * .3), V.T_SILLA - .3, .22); boing(V.T_SILLA, .14); plof(V.T_CAE, .4); tambor(V.T_CAE, .45); A(m.metal(300, .5, .12), V.T_CAE + .02, .16)
 for a in np.arange(V.T_CAE + .9, V.T_ESPEJO - .2, .55): latido(a, .3)
@@ -54,7 +55,8 @@ A(m.noise(.5, 700, 3600, .08, .2), V.T_ESPEJO - .3, .16); fiu(V.T_HOMBRO - .14, 
 for a in V.T_MM[1:]: clic(a, .30); A(m.metal(1500, .15, .05), a, .08)
 cristal(V.T_MM[3] + .15, .08); tambor(V.T_MM[3] + .15, .3); fiu(V.T_V4 - .14, .28, 1900, 500, .20)
 # ---- 5 ----
-for a in np.arange(V.T_V4 + .35, V.T_NUDO2 - .25, .19): A(m.noise(.12, 500, 2600, .04, .06), a, .12); A(m.creak(.1), a + .03, .04)
+A(m.layer(m.hit(420, 150, .14, .07), m.metal(1500, .2, .06)), tw(4, "gatillo") + .05, .34); fiu(V.T_GATI - .12, .24, 600, 2400, .20)
+for a in np.arange(V.T_GATI + .05, V.T_NUDO2 - .25, .19): A(m.noise(.12, 500, 2600, .04, .06), a, .12); A(m.creak(.1), a + .03, .04)
 A(m.layer(m.hit(420, 150, .16, .08), m.tone(147, .5, .001, .25, harm=(1, 2, 3, 5)), m.noise(.07, 900, 7000, .0005, .04)), V.T_NUDO2, .38)
 for a in V.RAS: ras(a, .32, .20); cristal(a + .28, .03, 3520); plof(a + .62, .08)
 # ---- 6 ----
