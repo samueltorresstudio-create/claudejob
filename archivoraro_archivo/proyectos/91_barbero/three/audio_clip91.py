@@ -39,8 +39,8 @@ A(m.layer(m.noise(.08, 1500, 8000, .001, .05), m.sweep(1900, 700, .1, .06)), 4.0
 # cámara lenta: todo se hunde, latidos y la bala zumbando grave
 A(m.sweep(420, 46, .7, .6), V.SL0 - .05, .35); grave(V.SL0, 38, 1.9, .30)
 x = tt(V.SL1 - V.SL0); zum = np.sin(2 * np.pi * (74 * x + 5 * np.sin(2 * np.pi * 1.1 * x))) * (.6 + .4 * np.sin(2 * np.pi * 13 * x)) * np.sin(np.pi * np.clip(x / x[-1], 0, 1)) ** .8; A(zum, V.SL0, .20)
-for w in (4.75, 5.35, 5.95): latido(w, .5)
-nz = m.noise(1.0, 700, 5200, .3, .5); A(nz * (.6 + .4 * np.sin(np.arange(len(nz)) / SR * 2 * np.pi * 21)), 5.42, .20)   # la espuma se levanta (rasss)
+for w in (4.8, 5.3, 5.8): latido(w, .5)
+nz = m.noise(1.0, 700, 5200, .3, .5); A(nz * (.6 + .4 * np.sin(np.arange(len(nz)) / SR * 2 * np.pi * 21)), 5.72, .20)   # la espuma se levanta (rasss)
 cristal(5.6, .03, 2093)
 fiu(V.SL1, .24, 400, 3400, .34)
 # corta el poste: golpe y medio segundo de silencio
