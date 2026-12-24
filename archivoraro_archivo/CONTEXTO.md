@@ -1215,6 +1215,7 @@ Datos de esta versión:
 - 24-12 (94): su respuesta: quiere «algo absurdo» que «no tiene sentido pero q es funcional y sirve», «no una tontería infantil». Tanda 55 en marcha con esa regla.
 - 24-12 (94): tanda 55 (`textos/ideas_2026-12-24_guerras_tanda55_equipo.txt`), absurdo en serio con base real. **Enseñadas: «La puerta de fuego»** (RECOMENDADA: le queman la puerta del castillo y él echa más leña) **y «Fuego sobre mí»** (pide que bombardeen el sitio donde está). «De pie en el gas» no pasó. SIGUIENTE: que elija → `proyectos/94_NOMBRE/FICHA.md` → guion → crítico → usuario. Repasar las fuentes antes del guion.
 - 24-12 (94): La puerta de fuego y Fuego sobre mí RECHAZADAS («no son lo q busco, la solución es muy básica»). Referencia que le gustó, vista en otro canal: un tanque se tira al foso enemigo porque es un tanque puente. Tanda 56 en marcha con ese modelo (ver `quejas_usuario.md`).
+- 24-12 (94): aclara el modelo: «la acción de tirarse al foso es ilógica y el enemigo se ríe de él pero realmente funciona». Eso es lo que manda en la tanda 56, no que el objeto sea otra cosa.
 
 ## HERRAMIENTA · outliers de YouTube (24-12-2026)
 - El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.
