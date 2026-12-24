@@ -89,7 +89,7 @@ def terrones(t, t0, P, V, n, sd, s0=.8, disp=.9, suelo=0, k="terronA", vida=1.6)
     return o
 def sacude(fx, t, t0, dx, dy, i, d=.55):
     y = t - t0
-    if 0 <= y < d: fx.append(dict(t="sacude", dx=round(dx * math.exp(-y * 8) * math.sin(i * 2.6), 1), dy=round(dy * math.exp(-y * 8) * math.sin(i * 3.7), 1)))
+    if 0 <= y < d: fx.append(dict(t="sacude", dx=round(dx * math.exp(-y * 8) * math.sin(i * 2.6), 1), dy=round(dy * math.exp(-y * 8) * math.sin(i * 3.7), 1), z=round(1.1 * math.exp(-y * 8) * max(abs(dx) / 540, abs(dy) / 960), 4)))   # z: amplía solo lo justo para tapar el borde (antes 5 % fijo: daba un tirón al empezar y al acabar)
 def flare(fx, t, t0, P, r=90, d=.25, l=5):
     y = t - t0
     if 0 <= y < d: fx.append(dict(t="flare", p=r3(P), r=round(r * (1 - y / d), 1), rot=.4, l=l))
@@ -392,7 +392,7 @@ def tunel(t, s):   # frases 14–16, la tierra en corte
         s.ch.append(PH("ge", f, "k_sorpresa" if so else "k_contento", F(140, -200 + 120 * q), mezcla(F(190, -560 + 30 * math.sin(t * 4)), F(210, -300 + 14 * math.sin(w) * v), q), oR=dict(k="copa", s=1.0, rr=round(8 + 6 * v * math.sin(w), 1)), lean=-6 * q, head=[0, 9 * q, -5 * q + 2 * v * math.sin(w * .7)], look=[-14 * q, 12 * q]))
         s.offs["tazaT"] = r3([.014 * v * math.sin(w), .035 * v * abs(math.sin(w * .8)), .01 * v * math.cos(w)]); s.rot["tazaT"] = [round(.07 * v * math.sin(w * .9), 3), 0, round(.10 * v * math.cos(w * .8), 3)]; s.offs["mesaT"] = r3([.006 * v * math.sin(w * 1.1), .012 * v * abs(math.sin(w * .8)), 0]); s.offs["arribaT"] = r3([.01 * v * math.sin(w), 0, 0])
         if q > .1: s.ob += [dict(k="terron", p=r3([X0 + 27.0 + (H(j, 3) - .5) * .20, 5.56 + .30 * v * hop((t * 3.1 + H(j, 5)) % 1) * H(j, 6), -.60]), r=[t * 5, j, 0], s=round(.35 * min(1, q), 2)) for j in range(9)]
-        if q > .3: s.fx.append(dict(t="sacude", dx=round(5 * v * math.sin(s.i * 2.6), 1), dy=round(5 * v * math.sin(s.i * 3.7), 1)))
+        if q > .3: s.fx.append(dict(t="sacude", dx=round(5 * v * math.sin(s.i * 2.6), 1), dy=round(5 * v * math.sin(s.i * 3.7), 1), z=round(.0102 * abs(v), 4)))
         for j in range(3):   # anillos en el café y en el mantel
             z = (t * 2.6 + j / 3) % 1; s.fx.append(dict(t="aroG", p=[X0 + 27.0, 5.565, -.62], r=round(.10 * z, 3), a=round(q * (1 - z), 2))) if q > .05 else None
 def boomP(n, sd, r0, r1, y0, y1): return [(math.cos(j / n * 2 * pi + H(j, sd)) * (r0 + (r1 - r0) * H(j, sd + 1)), y0 + (y1 - y0) * H(j, sd + 2), math.sin(j / n * 2 * pi + H(j, sd)) * (r0 + (r1 - r0) * H(j, sd + 1))) for j in range(n)]
@@ -477,7 +477,7 @@ def vida(t, s):
         s.fx.append(dict(t="brasas", col="rgba(214,255,120,.75)", b=[[round(-4 + 8 * H(j, 41) + .5 * math.sin(t * .9 + j), 3), round(.35 + 1.7 * H(j, 42) + .25 * math.sin(t * 1.6 + j * 2), 3), round(-6 + 6.2 * H(j, 43), 3), round(.020 * max(0, math.sin(t * 2.2 + j * 1.7)), 4)] for j in range(26)]))
     else: s.bg.append(petalos(-4, 4, .1, 3.0, -4.5, .8, t, 26, 51, "#f7d7d0", "#e2867a")); s.bg.append(petalos(-3.5, 3.5, CH + .1, CH + 3.2, CZ + 1, CZ + 5, t, 12, 55, "#f3b4a8", "#d97a72"))
     # humo de la cocina y de las chimeneas
-    if t < T_BOOM: s.ob += [dict(k="humo3", p=r3([-1.2 + .5 * u + .15 * math.sin(j + t), 2.2 + 2.6 * u, 6.4]), s=round(.35 + .9 * u, 2), o=round(.55 * (1 - u), 2), spin=j) for j in range(7) for u in [((j / 7) + t * .28) % 1]]
+    if t < T_BOOM: s.ob += [dict(k="humo3", p=r3([-4.7 + .5 * u + .15 * math.sin(j + t), 2.2 + 2.6 * u, 7.2]), s=round(.35 + .9 * u, 2), o=round(.55 * (1 - u), 2), spin=j) for j in range(7) for u in [((j / 7) + t * .28) % 1]]
     # artilleros: cargan, se tapan los oídos; luego empujan los cañones y se acuestan
     if visto(t, T_COL + .05, T_RA + .55):
         for w, x, z, sg in (("a3", -1.42, 3.95, 1), ("a4", 1.62, 3.95, -1)):
