@@ -41,17 +41,23 @@ function publico(F, { quienes, eventos }, fps = 30) { quienes.forEach((id, v0) =
 // ---------- SUCIEDAD: ensucia(F, [{ quien, t, a, en = .15 }]) → sube hasta «a» (0..1) justo cuando pasa algo; nunca baja sola ----------
 function ensucia(F, E, fps = 30, base = 0) { F.forEach((f, n) => { const t = n / fps; for (const c of f.chars || []) { let q = c.suciedad ?? base; for (const e of [...E].sort((a, b) => a.t - b.t)) if ((e.quien === '*' || e.quien === (c.id || c.who)) && t >= e.t) q = q + Math.max(0, e.a - q) * ss(0, e.en ?? .15, t - e.t); if (q > 0) c.suciedad = r(q, 3); } }); return F; }
 
-// ---------- MIRADAS: miradas(F, [{ quien, t, a, lento = 0 }]) → primero van los ojos y luego la cabeza ----------
+// ---------- MIRADAS: miradas(F, [{ quien, t, a, lento = 1, cab = 1 }]) → primero van los ojos y luego la cabeza ----------
 //  quien: id, lista o '*' · a: id de otro personaje, [x, y, z], 'camara', { dir: [x, y] } (-1..1) o null. Sin órdenes, los secundarios de publico() miran a su «de».
-//  Va DESPUÉS de publico() y ANTES de vivir(). lento = segundos que tarda en girar (0 = rápido).
+//  Va DESPUÉS de publico() y ANTES de vivir(). lento = 2 tarda el doble · cab = .4 casi solo ojos (para el que sigue una conversación).
+//  REGLA (queja del 24-12, «al girar la mirada se bugean»): nunca giro y cambio de cara a la vez. Si coinciden, la cara espera a que acabe el giro, y el giro espera a que acabe el parpadeo.
+//  En la escena: giro en t, cara nueva en t + .35. Mínimo .7 s entre giro y giro.
 const CAB = (R, c) => { const K = R && R[c.who]; return (c.foot[1] || 0) + (K ? K.cab : 1.5); };
+const suave = (x, v, T, w, dt) => { const y = x - T, k = v + w * y, e = Math.exp(-w * dt); return [T + (y + k * dt) * e, (v - w * k * dt) * e]; };   // arranca y frena sin tirones ni pasarse
 function miradas(F, E = [], fps = 30, R = null) { const M = {}, dt = 1 / fps; E = [...E].sort((a, b) => a.t - b.t);
   F.forEach((f, n) => { const t = n * dt; for (const c of f.chars || []) { if (!c.pose) continue; const id = c.id || c.who; let a = c.miraA, e0 = null; for (const e of E) if (t >= e.t && (e.quien === '*' || (Array.isArray(e.quien) ? e.quien.includes(id) : e.quien === id)) && !(e.menos || []).includes(id)) { e0 = e; a = e.a === undefined ? a : e.a; if (e.a === 'libre') a = c.miraA; }
       let d = [0, 0]; if (typeof a === 'string' && a !== 'camara') { const o = f.chars.find(q => (q.id || q.who) === a); a = o && o !== c ? [o.foot[0], CAB(R, o), o.foot[2] || 0] : null; }
       if (a && a.dir) d = a.dir; else if (Array.isArray(a)) { const p = a.length === 2 ? [a[0], 1.1, a[1]] : a, dx = p[0] - c.foot[0], dy = p[1] - CAB(R, c), h = Math.hypot(dx, dy) || 1, k = Math.min(1, .35 + h * .75); d = [dx / h * k, -dy / h * k]; if (Math.abs(dx) > .15) d[0] = Math.sign(dx) * Math.max(.6, Math.abs(d[0])); }
-      const m = M[id] = M[id] || { o: [...d], c: [...d] }, kO = 1 - Math.exp(-dt / .045), kC = 1 - Math.exp(-dt / ((e0 && e0.lento) || .11)), an = Math.hypot(d[0] - m.o[0], d[1] - m.o[1]) > .5;
-      for (const i of [0, 1]) { m.o[i] += (d[i] - m.o[i]) * (e0 && e0.lento ? 1 - Math.exp(-dt / (e0.lento * .5)) : kO); m.c[i] += (m.o[i] - m.c[i]) * kC; }
-      c.ojos = m.o.map(x => r(x, 3)); c.mira = m.c.map(x => r(x, 3)); c.head = [r((c.head || [0, 0, 0])[0] + 13 * m.c[0]), r((c.head || [0, 0, 0])[1] + 9 * m.c[1]), r((c.head || [0, 0, 0])[2] + 3.2 * m.c[0])]; delete c.miraA; } }); return F; }
+      const cab = e0 && e0.cab !== undefined ? e0.cab : 1, L = (e0 && e0.lento) || 1, m = M[id] = M[id] || { d: [...d], o: [...d], vo: [0, 0], c: d.map(x => x * cab), vc: [0, 0], cara: c.face, nf: -99, esp: 0 };
+      if (Math.hypot(d[0] - m.d[0], d[1] - m.d[1]) < .3 || n - m.nf >= 6) m.d = [...d];   // el giro espera a que acabe el parpadeo
+      for (const i of [0, 1]) { [m.o[i], m.vo[i]] = suave(m.o[i], m.vo[i], m.d[i], 21 / L, dt); [m.c[i], m.vc[i]] = suave(m.c[i], m.vc[i], m.o[i] * cab, 17 / L, dt); }
+      const gira = Math.hypot(m.d[0] - m.o[0], m.d[1] - m.o[1]) > .15 || Math.hypot(m.o[0] * cab - m.c[0], m.o[1] * cab - m.c[1]) > .22;
+      if (c.face !== m.cara) { if (gira && m.esp < 12) { m.esp++; c.face = m.cara; } else { m.cara = c.face; m.nf = n; m.esp = 0; } } else m.esp = 0;
+      if (gira) c.gira = 1; c.ojos = m.o.map(x => r(x, 3)); c.mira = m.c.map(x => r(x, 3)); c.head = [r((c.head || [0, 0, 0])[0] + 8 * m.c[0]), r((c.head || [0, 0, 0])[1] + 6 * m.c[1]), r((c.head || [0, 0, 0])[2] + 1.8 * m.c[0])]; delete c.miraA; } }); return F; }
 
 // ---------- COLOCACIÓN ----------
 //  R = reparto medido: node medir_reparto.js compNN.html reparto.json → { quien: { cab, rad, ancho, alto } } en metros

@@ -17,6 +17,6 @@ function vivir(F, fps = 30, CAMBIO = 6) { const M = {}, dt = 1 / fps;
     const tira = -vx * 9 - m.hr.v() * .16 - m.le.v() * .22 + vy * 7;   // lo que cuelga se queda atrás
     c.vida = { pluma: r(Math.max(-20, Math.min(20, m.pl(tira, dt) + 1.2 * Math.sin(t * 2.7)))), bigote: r(Math.max(-5, Math.min(5, m.bi(tira * .18, dt)))) };
     // parpadeo suelto cada 2,5 s, solo en caras de ojos de punto
-    if ((n + m.fase) % 76 < 4 && !c.cara && /k_(chulo|malvado|preocupado|dudoso)$/.test(c.face)) c.cara = { de: c.face, u: .5, solo: 1 }; } });
+    if ((n + m.fase) % 76 < 4 && !c.cara && !c.gira && /k_(chulo|malvado|preocupado|dudoso)$/.test(c.face)) c.cara = { de: c.face, u: .5, solo: 1 }; } });
   return F; }
 module.exports = { vivir, muelle };
