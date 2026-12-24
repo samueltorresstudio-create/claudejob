@@ -125,7 +125,7 @@ tierra(V.T_MANO - .05, .4); boing(V.T_MANO, .16, 200, 760, .34); A(m.metal(700, 
 tierra(V.T_ESTA - .2, .35); boing(V.T_ESTA - .2, .13, 180, 560, .35); clic(V.T_UST, .3); madera(V.T_UST, .25); risa(ult(18) + .08, 392, .07); tambor(ult(18) + .75, .35)
 # ---- detalles del fondo (24-12): avionetas, pelota de los bañistas, artilleros, nana de grillos ----
 def avioneta(w, d, g=.05): x = tt(d); f = 92 * (1 + .10 * np.tanh((d / 2 - x) * 1.6)); p = 2 * np.pi * np.cumsum(f) / SR; A((np.sin(p) + .6 * np.sin(2 * p) + .4 * np.sin(3 * p)) * (.6 + .4 * np.sin(2 * np.pi * 17 * x)) * np.sin(np.pi * x / d) ** 2, w, g)
-for w_, d_ in ((V.T_COL + .2, 3.4), (V.T_BU - .2, 4.6), (V.T_RI, 3.8), (V.T_BR, 4.0), (V.T_NOM, 5.5)): avioneta(w_, d_)
+avioneta(V.T_RI, 3.8)
 for k in range(int(V.C1 / .9) + 1, int(V.C2 / .9) + 1):
     if V.C1 < k * .9 < V.C2: pelota(k * .9, .10)
 for a in V.T_TI: A(m.metal(520, .25, .07), a - .30, .07)
