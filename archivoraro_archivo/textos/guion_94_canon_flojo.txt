@@ -1,0 +1,22 @@
+VÍDEO 94 · EL CAÑÓN FLOJO · asedio, siglo XVII · guion v1 (24-12-2026)
+Encargo del usuario: «hazla entera sin preguntar». Base real: tiro de rebote de Vauban (Philippsburg 1688, Ath 1697). Personaje, cantidad de pólvora y las cinco ruedas de un tiro: INVENTADO.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este artillero tira al suelo la mitad de la pólvora de su único cañón… con cinco cañones enemigos disparándole.
+[angry] Su sargento lo agarra del cuello: «¡No le hacemos ni un rasguño a esa muralla… y tú le quitas fuerza!»
+Él ni levanta la vista: «Es que llega con demasiadas ganas.»
+Arriba, el general enemigo desayuna tranquilo: cada bala se clava en su muralla… y ahí se queda.
+Y se pone más raro. De noche arrastra el cañón hasta una esquina… donde no hay nada que romper.
+[sarcastic] Los demás ya le llaman «el flojo». «Oye, flojo, ¿la tiramos con la mano?»
+[tense] Amanece… y un cañón enemigo empieza a girar hacia él. Solo tiene un tiro.
+Enciende la mecha… y ¡pof!
+La bala va tan despacio que el general la saluda con el sombrero.
+[serious] Y ese es su error.
+Verás: en la bolera no tiras la bola contra la pared. La haces rodar por el pasillo… donde están los bolos.
+Y desde esa esquina se ve el pasillo de la muralla… con los cinco cañones en fila.
+[excited] La bala entra, bota… y les parte las ruedas. Uno. Dos. ¡Y cinco!
+Y llega rodando a las botas del general.
+[deadpan] El sargento tira otro puñado de pólvora: «¿Y si le quitamos un poco más?»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL: «La bala entra… Cinco»: la cámara va pegada a la bala, a ras de suelo, por el pasillo de la muralla; cada cañón se desploma con su rueda saltando hacia la cámara y artilleros saltando por encima.
+LÓGICA: de frente la bala solo toca el muro; desde la esquina, el pasillo se ve de punta a punta. Los cinco cañones miran al frente: para darle tienen que girar uno. A tope, la bala se clavaría o pasaría de largo; floja, cae dentro y va botando.
