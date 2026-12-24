@@ -1199,3 +1199,10 @@ Datos de esta versión:
 - El usuario: «Quiero crear un equipo de agentes para q trabajen en mis vídeos. Cada agente q tenga su función y la haga constantemente cuando se crea un vídeo». Creados 7 en `.claude/agents/`: guionista, critico, decorador, animador, sonidista, revisor y publicista. El chat principal es el director. Orden y normas en `.claude/skills/archivoraro/references/equipo.md`.
 - Se usan solos en cada vídeo nuevo, desde el 94. Los vídeos 89-93 no cambian. Aún no se ha hecho ningún vídeo entero con el equipo: el 94 es el estreno.
 - Prueba del `critico` (24-12) con la tanda 51: NO PASA ninguna tal cual. «La serpentina» (que era la recomendada) es muy conocida, enseña el truco al primer chorro y no tiene enemigo a la vista. Solo ve rescatable la 3, «El castillo que se come», si el gancho no cuenta el truco, hay un arquero que los caza y el final es enorme (lo comestible es tradición; el asedio, inventado). Es opinión del agente, no del usuario: él aún no ha contestado. Esa prueba gastó unos 116.000 tokens.
+
+## Vídeo 94 · IDEAS (24-12-2026) — esperando que el usuario elija
+- El usuario: «Empieza el 94 con el equipo: ideas nuevas, y enséñame solo las que pase el crítico». Primer trabajo real del equipo: `guionista` (20 ideas → 5) → `critico` (0 pasan tal cual, 3 con arreglo) → `guionista` arregla → `critico` (pasan 2).
+- Archivo: `textos/ideas_2026-12-24_guerras_tanda52_equipo.txt` (veredicto y pegas para el guion, arriba del todo).
+- **Enseñadas:** «El bumerán» (RECOMENDADA: ataca a cien enemigos con una escoba) y «El maestro» (los van a fusilar y enseña a roncar). Ninguna lleva francotirador en la primera frase; se le ha avisado.
+- **No enseñadas:** «La mamá» (jersey al francotirador; gran gancho, la lógica no aguanta), «El campeón» y «El forzudo».
+- SIGUIENTE: que elija → crear `proyectos/94_NOMBRE/FICHA.md` → `guionista` (guion) → `critico` → usuario.
