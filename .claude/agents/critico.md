@@ -23,3 +23,4 @@ Mira primero las fotos SIN leer el guion y escribe qué crees que hace cada pers
 Primera línea: **PASA** o **NO PASA**. Después, los fallos de más a menos grave: dónde está, por qué falla y qué queja del usuario repite. Separa lo grave de los detalles. No inventes fallos para rellenar: si está bien, di que pasa.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- 24-12 (94, «El bumerán»): lo pasaste y el usuario dijo «no lo entiendo» y «no es entretenida». Antes de la lógica, pregunta: ¿se entiende en una línea? ¿Temo por él en cada paso? ¿Qué quiero saber en el segundo 10, en el 20 y en el 30? Si no hay respuesta, NO PASA.

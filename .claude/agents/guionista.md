@@ -33,3 +33,4 @@ Piensa unas 20, descarta y entrega solo las que te pidan (por defecto 3), contad
 Guarda en `archivoraro_archivo/textos/` (`ideas_FECHA_guerras_tandaNN.txt` o `guion_NN_nombre.txt`): texto limpio para ElevenLabs, tabla frase a frase con lo que se ve y momento especial. Devuelve la ruta, el texto, el número de palabras y tus dudas. No hagas commit ni toques `CONTEXTO.md`.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- 24-12 (94, «El bumerán»): «no es entretenida». Sin peligro real y con la misma acción repetida tres veces. Cada paso, distinto y con más peligro que el anterior.

@@ -1206,3 +1206,4 @@ Datos de esta versión:
 - **Enseñadas:** «El bumerán» (RECOMENDADA: ataca a cien enemigos con una escoba) y «El maestro» (los van a fusilar y enseña a roncar). Ninguna lleva francotirador en la primera frase; se le ha avisado.
 - **No enseñadas:** «La mamá» (jersey al francotirador; gran gancho, la lógica no aguanta), «El campeón» y «El forzudo».
 - SIGUIENTE: que elija → crear `proyectos/94_NOMBRE/FICHA.md` → `guionista` (guion) → `critico` → usuario.
+- 24-12 (94): «El bumerán»: primero «No entiendo el bumerán» (se la conté sin el truco) y, ya explicada, «Me parece q no es entretenida» → RECHAZADA, no volver a proponerla. De «El maestro» no ha dicho nada. El equipo busca otras (tanda 53), con francotirador en la primera frase y peligro que crece.
