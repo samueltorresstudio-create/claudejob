@@ -19,13 +19,13 @@ function lv(t) { const c = { who: 'lv', id: 'lv', zBias: .3, foot: [-.09, 0, .14
   c.face = en(t, [[0, 'k_chulo'], [T_BUM + .06, 'k_sorpresa'], [1.95, 'k_chulo'], [T_SUELO + .12, 'k_carcajada'], [T_LEV + .45, 'k_miedo'], [T_EMP + .12, 'k_sorpresa'], [T_LVS, 'k_dolor'], [T_LVL + .3, 'k_triste'], [7.35, 'k_carcajada']]);
   let L = P(40, 330), R = P(120, 180);
   if (t < T_BUM + .06) { L = P(-120, 60, 1); R = P(-160, 160, 1); c.head = [6, 4, 6 + 2 * S(t * 3)]; c.lean = 2; }
-  else if (t < 1.95) { L = P(230, -330 + 20 * S(t * 25)); R = P(230, -350); c.lean = -5; c.head = [-6, -12, -5]; }
+  else if (t < 1.95) { L = P(-140, 90 + 10 * S(t * 25), 1); R = P(230, -350 + 20 * S(t * 25)); c.lean = -5; c.head = [-6, -12, -5]; }
   else if (t < T_SUELO + .12) { L = P(-120, 60, 1); R = P(-160, 160, 1); c.head = [6, 4, 6]; c.lean = 2; }
   else if (t < T_LEV + .45) { L = P(-150, 210 + 14 * j, 1); R = P(250, -30 - 40 * j); c.head = [2, 18 * j - 8, 6 - 6 * j]; c.lean = 5 - 6 * j; c.squash = .045 * j; }
   else if (t < T_EMP + .12) { const k = 3 * S(t * 46); L = P(-165, -70, 1); R = P(-165, -90, 1); c.lean = -6 + k * .3; c.head = [k, 12, -4]; c.squash = .06; }
   else if (t < T_LVL + .3) { L = P(200, -200); R = P(200, -200); }
   else if (t < 7.35) { L = P(20, 380); R = P(20, 380); c.head = [4, 26, 8]; c.squash = .04; c.look = [0, 12]; c.lagrima = +(((t - T_LVL - .3) * 1.1) % 1).toFixed(3); }
-  else { L = P(210, -60 - 60 * j); R = P(-150, 200 + 14 * j, 1); c.head = [0, 16 * j - 8, -6 * S(t * 3)]; c.lean = 4 - 6 * j; c.squash = .04 * j; }
+  else { L = P(-150, 215 + 16 * j, 1); R = P(-130, 175 - 14 * j, 1); c.head = [0, 16 * j - 8, -6 * S(t * 3)]; c.lean = 4 - 6 * j; c.squash = .04 * j; }
   c.pose = { L, R }; return c; }
 const sec = (who, x, z, y = 0) => ({ who, id: who, zBias: .3, foot: [x, y, z], look: [0, 0], head: [0, 0, 0], lean: 0, squash: 0, face: 'k_chulo', pose: { L: P(40, 330), R: P(40, 330) } });
 let F = []; for (let n = 0; n < D * FPS; n++) { const t = n / FPS, f = JSON.parse(JSON.stringify(B)), T = 16.2 + t; f.t = T; if (f.ej) f.ej.T = T; if (f.tela) f.tela.T = T; f.fx = []; f.pos = { ...(f.pos || {}), cajon: [-.70, 0, -.25] }; f.hide = [...(f.hide || []), 'barril']; f.bgfx = null;
@@ -34,8 +34,8 @@ let F = []; for (let n = 0; n < D * FPS; n++) { const t = n / FPS, f = JSON.pars
   for (const [b, x, k] of [[T_BUM, .88, 1], [T_SUELO, .95, 1.4], [T_LVS, .10, 1.4]]) { const u = t - b; if (u >= 0 && u < .5) for (const s of [-1, 1]) f.fx.push({ t: 'polvo', p: [+(x + s * (.28 + .75 * u) * k).toFixed(3), +(.05 + .12 * u).toFixed(3), .25], r: +(34 * k * (1 - u / .5) + 6).toFixed(1) }); }
   f.chars = [sec('b1', 1.66, -.42), sec('b2', .40, -.62), sec('ni', -.70, -.22, .35), cp(t), lv(t)]; f.name = 'f' + String(n).padStart(4, '0'); F.push(f); }
 const C = [.88, .1], V = [-.09, .14];
-publico(F, { quienes: ['b1', 'b2', 'ni'], eventos: [{ t: -1, tipo: 'mira', de: C }, { t: T_BUM, tipo: 'susto', de: C }, { t: 2.0, tipo: 'mira', de: C, varia: 1 }, { t: T_SUELO, tipo: 'risa', de: C, quienes: ['b1'] }, { t: T_SUELO, tipo: 'duele', de: C, quienes: ['b2'] }, { t: T_SUELO - .1, tipo: 'tapaojos', de: C, quienes: ['ni'] },
-  { t: 3.55, tipo: 'risa', de: C, quienes: ['b2'] }, { t: T_LEV + .3, tipo: 'disimula', de: C }, { t: T_LVS, tipo: 'duele', de: V, quienes: ['b1'] }, { t: T_LVS, tipo: 'tapaojos', de: V, quienes: ['ni'] }, { t: T_LVS, tipo: 'susto', de: V, quienes: ['b2'] }, { t: 6.5, tipo: 'miedo', de: V, quienes: ['b2'] }, { t: 7.1, tipo: 'risa', de: V, varia: 0 }] });
+publico(F, { quienes: ['b1', 'b2', 'ni'], eventos: [{ t: -1, tipo: 'mira', de: C }, { t: T_BUM, tipo: 'susto', de: C }, { t: 2.0, tipo: 'mira', de: C, varia: 1 }, { t: T_SUELO, tipo: 'risa', de: C, quienes: ['b1'] }, { t: T_SUELO, tipo: 'duele', de: C, quienes: ['b2'] }, { t: T_SUELO - .1, tipo: 'noMira', de: C, quienes: ['ni'] },
+  { t: 3.55, tipo: 'risa', de: C, quienes: ['b2'] }, { t: T_LEV + .3, tipo: 'disimula', de: C }, { t: T_LVS, tipo: 'duele', de: V, quienes: ['b1'] }, { t: T_LVS, tipo: 'noMira', de: V, quienes: ['ni'] }, { t: T_LVS, tipo: 'susto', de: V, quienes: ['b2'] }, { t: 6.5, tipo: 'miedo', de: V, quienes: ['b2'] }, { t: 7.1, tipo: 'risa', de: V, varia: 0 }] });
 vivir(F, FPS);
 golpes(F, [{ quien: 'cp', t: T_SALTO, tipo: 'salto', fuerza: 1.1 }, { quien: '*', menos: ['cp'], t: T_BUM, tipo: 'temblor', de: C }, { quien: 'cp', t: T_CAE, tipo: 'caida', lado: 1, dura: T_LEV - T_CAE, alto: .30, resbala: .92 }, { quien: '*', menos: ['cp'], t: T_SUELO, tipo: 'temblor', de: C, fuerza: .6 },
   { quien: 'lv', t: T_EMP + .12, tipo: 'caida', lado: -1, dura: T_LVL - T_EMP - .12, alto: .27, resbala: 1.06 }, { quien: '*', menos: ['lv', 'cp'], t: T_LVS, tipo: 'temblor', de: V, fuerza: .5 }, { quien: 'lv', t: 7.55, tipo: 'casco', fuerza: .5 }]);

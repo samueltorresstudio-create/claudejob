@@ -20,12 +20,12 @@
     return `<g fill="${col}" opacity="${(+op).toFixed(2)}">${d}</g>`; };
   // tizne de la cara: el mismo restregón difuminado que ya se aprobó, en varios sitios y giros
   const tizne = (x, y, k, g, op, id) => `<g transform="translate(${x},${y}) rotate(${g}) scale(${k.toFixed(2)}) translate(-405,-912)" filter="url(#${id}S1)" fill="#4a3a30" opacity="${op.toFixed(2)}"><path d="M350,900 C390,876 440,884 462,906 C440,930 380,940 344,926Z"/><path d="M364,950 C396,938 424,944 436,956 C416,970 384,972 364,962Z"/></g>`;
-  const CARA = [[838, 912, 1.05, -14], [342, 872, 1.0, 12], [470, 1066, .95, 20], [872, 742, .8, -40], [742, 1062, 1.0, -22], [306, 716, .75, 34], [606, 1098, 1.0, 4], [880, 850, .7, 20]];
+  const CARA = [[838, 912, 1.05, -14], [342, 872, 1.0, 12], [470, 1066, .95, 20], [872, 742, .8, -40], [742, 1062, 1.0, -22], [306, 716, .75, 34]];
   const _pj = PJ82;
   PJ82 = function (ch) { const q = ch.suciedad, K = !ch.svgx && CAST82[ch.who], t = q > .55 ? (q - .55) * 9 : 0, c = ch.casco || [0, 0, 0]; window.__CASCO = ch.casco || t ? [c[0], c[1], c[2] + t] : null; window.__SUC = q; let s; try { s = _pj(ch); } finally { window.__CASCO = null; window.__SUC = undefined; }
     if (!K || !(q > 0)) return s; const id = ch.id || ch.who, sd = [...id].reduce((a, l) => a + l.charCodeAt(0), 0), M = K.medidas || {}, w = M.wb || M.wm || 220;
     const sale = (i, n) => Math.max(0, Math.min(1, (q * (n + 1) - i) * 1.2));   // la mancha i crece cuando le toca
-    let ca = `<g clip-path="url(#${id}Hc)">`; CARA.forEach(([x, y, e, g], i) => { const k = sale(i, CARA.length); if (k > 0) ca += tizne(x, y, e * (.7 + .5 * k), g, .62 * k, id); }); ca += '</g>';
+    let ca = `<g clip-path="url(#${id}Hc)">`; CARA.forEach(([x, y, e, g], i) => { const k = sale(i, CARA.length); if (k > 0) ca += tizne(x, y, e * (.7 + .5 * k), g, .54 * k, id); }); ca += '</g>';
     const cp = (s.match(new RegExp('<clipPath id="' + id + 'Bc"[^>]*>\\s*<path d="([^"]+)"')) || [])[1], ys = cp ? cp.match(/-?\d+(?:\.\d+)?/g).map(Number).filter((_, i) => i % 2) : [1950], yb = Math.max(...ys), N = 11; let cu = `<g clip-path="url(#${id}Bc)">`;
     for (let i = 0; i < N; i++) { const k = sale(i, N); if (k <= 0) continue; const h = i / N, x = 595 + (az(sd + i * 3) * 2 - 1) * w * .86, y = yb - 60 - h * (yb - 1240) - az(sd + i * 7) * 70, r = 34 + 40 * az(sd + i * 5) * (1 - h * .4); cu += mancha(x, y, r * (.4 + .6 * k), sd + i + 90, i % 3 ? '#4e3722' : '#5f452b', .86 * k); } cu += '</g>';
     const fin = '</g><circle cx="590" cy="775" r="375" fill="none" stroke="#0e0c10" stroke-width="20"/>', f = s.indexOf(fin); if (f > 0) s = s.slice(0, f) + ca + s.slice(f);

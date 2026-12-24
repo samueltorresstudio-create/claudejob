@@ -10,10 +10,12 @@ Probado con los repartos del 90, 91 y 92 (caras y habla). El movimiento, solo co
 
 ## Tercera tanda (24-12-2026): secundarios, golpes y suciedad. PENDIENTE de que vea el clip
 El usuario eligió: «Haz las mejoras menos la 1» (la 1 eran los andares propios: NO, no volver a proponerlos).
-- `actuar_v5.js` (se usa al calcular los fotogramas, en este orden): `publico(F, { quienes, eventos })` → `vivir(F, 30)` → `golpes(F, eventos)` → `ensucia(F, eventos)`. Tipos de reacción: mira, susto, risa, tapaojos (y luego espía), duele, miedo, disimula, celebra. Tipos de golpe: salto, golpe, caida, temblor, casco. La suciedad va de 0 a 1 y no baja sola.
+- `actuar_v5.js` (se usa al calcular los fotogramas, en este orden): `publico(F, { quienes, eventos })` → `vivir(F, 30)` → `golpes(F, eventos)` → `ensucia(F, eventos)`. Tipos de reacción: mira, susto, risa, noMira (aparta la cara y luego espía con un ojo), duele, miedo, disimula, celebra. Tipos de golpe: salto, golpe, caida, temblor, casco. La suciedad va de 0 a 1 y no baja sola.
 - `pj_v5.js` (la mete `poner.py`): dibuja `ch.casco = [dx, dy, giro]` y `ch.suciedad`. Las capuchas y el pelo no saltan. Si el casco lleva cofia pegada: `cascoDesde` en el reparto.
 - `poner.py` arregla además la luz y la sombra de los tumbados en el html (antes se quedaban negros).
 - Al caerse, el cuerpo ocupa 1,5 m a lo ancho: abrir el plano o subir `resbala` para que la cabeza no se salga.
+- Aprendido: nadie se tapa los ojos con las manos (parecen dos ojos negros); la mano del protagonista no debe pasar por delante de la cara del de al lado; barro en pegotes redondos con gotas (las formas con picos parecían hojas); poca mancha en la cara.
+- Probado solo con el reparto del 92 y su escenario.
 - Clip: `reacciones_golpes_suciedad.mp4` (9 s, mudo, `escena_prueba2.js`). Hoja: `mejoras3_hoja.js`.
 
 ## Primera tanda

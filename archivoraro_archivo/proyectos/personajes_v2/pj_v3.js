@@ -18,7 +18,7 @@ window.PJV3 = window.PJV3 ?? { luz: 1, uso: 1, rasgos: 1 };
       ca += `<circle cx="590" cy="775" r="375" fill="url(#${id}V3h)"/>`;
     }
     if (O.uso && !(window.__SUC < .06)) {   // bajo manchado de barro, con salpicaduras (con ch.suciedad, limpio al empezar y sube con ella)
-      const al = 120 + 330 * Math.max(0, (window.__SUC || 0) - .1);
+      const al = 120 + 130 * Math.max(0, (window.__SUC || 0) - .1);
       cu += `<defs><linearGradient id="${id}V3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4028" stop-opacity="0"/><stop offset="1" stop-color="#4a3420" stop-opacity=".62"/></linearGradient></defs><rect x="0" y="${(yb - al).toFixed(0)}" width="1200" height="${(al + 50).toFixed(0)}" fill="url(#${id}V3m)"/>`
         + [[-.8, 96, 11], [-.62, 58, 16], [-.4, 104, 8], [-.18, 52, 12], [.1, 84, 9], [.34, 46, 15], [.56, 98, 10], [.78, 62, 13]].map(([a, y, r]) => `<ellipse cx="${(CX + a * wb).toFixed(0)}" cy="${yb - y}" rx="${r}" ry="${r * .8}" fill="#4a3420" opacity=".7"/>`).join('');
     }
