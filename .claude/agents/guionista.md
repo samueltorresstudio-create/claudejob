@@ -34,3 +34,4 @@ Guarda en `archivoraro_archivo/textos/` (`ideas_FECHA_guerras_tandaNN.txt` o `gu
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - 24-12 (94, «El bumerán»): «no es entretenida». Sin peligro real y con la misma acción repetida tres veces. Cada paso, distinto y con más peligro que el anterior.
+- 24-12 (94, tanda 53): «Piensa algunas q podrían pasar realmente». El truco y el final tienen que funcionar en la vida real; la exageración, solo en el humor.

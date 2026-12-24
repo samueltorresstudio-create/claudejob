@@ -24,3 +24,4 @@ Primera línea: **PASA** o **NO PASA**. Después, los fallos de más a menos gra
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - 24-12 (94, «El bumerán»): lo pasaste y el usuario dijo «no lo entiendo» y «no es entretenida». Antes de la lógica, pregunta: ¿se entiende en una línea? ¿Temo por él en cada paso? ¿Qué quiero saber en el segundo 10, en el 20 y en el 30? Si no hay respuesta, NO PASA.
+- 24-12 (94, tanda 53): pasaste un truco «exagerado» y el usuario pidió cosas «q podrían pasar realmente». Si un soldado de verdad no podría hacerlo, NO PASA, por divertido que sea.
