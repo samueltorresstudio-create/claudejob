@@ -14,5 +14,7 @@ for i, s in enumerate(F):
         if a and b: h = abs(a[1] - b[1]); cx = (a[0] + b[0]) / 2; bb = [round(cx - .24 * h), round(min(a[1], b[1])), round(cx + .24 * h), round(max(a[1], b[1]))]; vis = bb[2] > 0 and bb[0] < W and bb[3] > 0 and bb[1] < H
         k = c.get('id', c['who']); po = json.dumps({q: c.get(q) for q in ('pose', 'head', 'lean', 'squash', 'face')}, sort_keys=True); ch.append(dict(id=k, pie=[x, y, z], bb=bb, vis=vis, pose=po, extra=k in EX))
     out.append(dict(t=round(i / 30, 4), ch=ch))
+# el general sale volando y cae (vuelo de verdad, no teletransporte); el enterrador queda tapado del todo por la tierra en T_AM
+VU = [V.T_BOOM + k * .3 for k in range(6)] + [V.T_CAE + k * .3 for k in range(4)] + [V.T_AM + .35]; TR += VU
 co = sorted({round(k / 30, 4) for t in TR for k in range(int((t - .2) * 30), int((t + .2) * 30) + 1)})
 print(json.dumps(dict(fps=30, cortes=co, salto_max=.35, frames=out)))
