@@ -173,15 +173,15 @@ export function detallar(E){
   b.box([-4.3,.5,7.2],[1.3,.7,.8],'canonO',[0,.2,0],.04);b.cyl([-4.7,.8,7.2],[-4.7,2.2,7.2],.09,'canonO');b.cyl([-4.1,.85,7.2],[-4.1,1.15,7.2],.28,'lataA',.30,16);for(let i=0;i<40;i++)b.box([-1+2.2*Math.sin(i*.22),.06,6+i*1.0],[1.2,.05,.62],'duck',[0,.2*Math.cos(i*.22),0]);b.fin();bl.fin();}
 
  // ================= TÚNEL EN CORTE =================
- {const o=OBJ('d_corte',1,{sh:0}),h=OBJ('d_corteA',2,{sh:0});
+ {const o=OBJ('d_corte',1,{sh:0}),h0=OBJ('d_corteA',2,{sh:0}),hL=OBJ('d_lomaH',2,{sh:0});let h=h0;
   const hueco=(x,y)=>(x>1.1&&x<2.9&&y>-5.2)||(x>1.1&&x<24.6&&y>-5.2&&y<-2.45)||(x>23.9&&x<31.9&&y>-5.2&&y<-1.2);
   const en=(x,y)=>[X0+x,y,.0];
-  for(let i=0;i<110;i++){const x=R(-6,38),y=R(-9,DT(x)-.35);if(hueco(x,y)||y>DT(x)-.3)continue;const k=R(.07,.2);o.ell(en(x,y),[k*R(1,1.6),k,.05],pick(['piedraG','piedraO','tierraA','papel2','barroO']),[0,0,R(-.6,.6)],8);}
+  for(let i=0;i<110;i++){const x=R(-6,38),y=R(-9,DT(x)-.35);if(hueco(x,y)||y>DT(x)-.3||x>18&&y>-2.2)continue;const k=R(.07,.2);o.ell(en(x,y),[k*R(1,1.6),k,.05],pick(['piedraG','piedraO','tierraA','papel2','barroO']),[0,0,R(-.6,.6)],8);}
   // raíces que bajan de la hierba
-  for(let i=0;i<15;i++){const x=-5+i*2.9+R(-.3,.3);if(x>1.0&&x<3)continue;let p=[x,DT(x)-.05],r=.05,n=5+Math.floor(rnd()*3);for(let j=0;j<n;j++){const q=[p[0]+R(-.16,.16),p[1]-R(.14,.26)];if(hueco(q[0],q[1]))break;o.cyl([X0+p[0],p[1],.02],[X0+q[0],q[1],.02],r,'raiz',r*.75,6);if(j>0)o.cyl([X0+q[0],q[1],.02],[X0+q[0]+pick([-1,1])*R(.12,.26),q[1]-R(.05,.16),.02],r*.5,'raiz',.008,5);p=q;r*=.75;}}
+  for(let i=0;i<15;i++){const x=-5+i*2.9+R(-.3,.3);if(x>1.0&&x<3||x>18)continue;let p=[x,DT(x)-.05],r=.05,n=5+Math.floor(rnd()*3);for(let j=0;j<n;j++){const q=[p[0]+R(-.16,.16),p[1]-R(.14,.26)];if(hueco(q[0],q[1]))break;o.cyl([X0+p[0],p[1],.02],[X0+q[0],q[1],.02],r,'raiz',r*.75,6);if(j>0)o.cyl([X0+q[0],q[1],.02],[X0+q[0]+pick([-1,1])*R(.12,.26),q[1]-R(.05,.16),.02],r*.5,'raiz',.008,5);p=q;r*=.75;}}
   // fósiles, vasijas, cofre, espada, engranajes, cristales
   const amon=(x,y,k)=>{for(let i=0;i<26;i++){const a=i*.42,r=k*(1-i/30);o.ell([X0+x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,.03],[.17*k*(1.05-i/32),.17*k*(1.05-i/32),.06],i%2?'hueso':'huesoO',[0,0,0],7);}};
-  amon(4.4,-1.5,.44);amon(19.6,-1.5,.45);
+  amon(4.4,-1.5,.44);amon(17,-1.4,.45);
   const vasija=(x,y,k)=>{o.ell([X0+x,y,.03],[.26*k,.28*k,.10],'barro',[0,0,.2],14);o.cyl([X0+x-.05*k,y+.24*k,.05],[X0+x-.08*k,y+.42*k,.05],.12*k,'barro',.17*k,14);o.box([X0+x,y+.03*k,.125],[.48*k,.06*k,.02],'barroO',[0,0,.2]);};vasija(9.2,-1.2,1);
   const cofre=(x,y,k)=>{o.box([X0+x,y,.03],[.8*k,.42*k,.24],'cuero',[0,0,.08],.03);o.box([X0+x-.02*k,y+.30*k,.03],[.84*k,.22*k,.26],'cruzO',[0,0,.16],.05);for(const s of [-.3,0,.3])o.box([X0+x+s*k,y+.05*k,.16],[.07*k,.52*k,.02],'laton',[0,0,.08],.004);for(let i=0;i<16;i++)o.cyl([X0+x+R(-.35,.5)*k,y+R(.12,.28)*k-.02*i*k*.6,.14],[X0+x+R(-.35,.5)*k,y+R(.12,.28)*k-.02*i*k*.6,.17],.045*k,'oroM',.045*k,10);};cofre(27.0,-6.2,1.2);
   const cris=(x,y,k)=>{for(let i=0;i<7;i++){const a=-1+i*.33+R(-.1,.1),L=k*R(.3,.6);o.cyl([X0+x+a*.12*k,y,.03],[X0+x+Math.sin(a)*L,y+Math.cos(a)*L,.06],.07*k,i%2?'cristalA':'cristalB',.05*k,6);o.cono([X0+x+Math.sin(a)*L,y+Math.cos(a)*L-.02,.06],.05*k,.1*k,i%2?'cristalA':'cristalB',6);}};
@@ -195,10 +195,10 @@ export function detallar(E){
 
   o.fin();
   // arriba: hierba, flores, vallas, cementerio detrás, árboles
-  for(let i=0;i<110;i++){const x=R(-7,37),z=-rnd()*rnd()*12-.05;if(x>1.2&&x<2.8&&z>-1.3)continue;mata(h,X0+x,DT(x)*(1-.55*sm(-6,-30,z))+.03,z,1.1,5);}
-  for(let i=0;i<28;i++){const x=R(-7,37),z=-rnd()*rnd()*11-.05;if(x>1.2&&x<2.8&&z>-1.3)continue;flor(h,X0+x,DT(x)*(1-.55*sm(-6,-30,z))+.03,z,1.3,pick(['ama','ama','marg','lila','azulF']));}
-  for(let i=0;i<14;i++){const x=R(-10,40),z=-R(8,22),y=DT(x)*(1-.55*sm(-6,-30,z));i%2?pino(h,X0+x,y,z,R(1,1.8)):arbusto(h,X0+x,y,z,R(.8,1.5));}
-  h.fin();
+  for(let i=0;i<110;i++){const x=R(-7,37),z=-rnd()*rnd()*12-.05;if(x>1.2&&x<2.8&&z>-1.3)continue;h=x>17.8&&x<37.6?hL:h0;mata(h,X0+x,DT(x)*(1-.55*sm(-6,-30,z))+.03,z,1.1,5);}
+  for(let i=0;i<28;i++){const x=R(-7,37),z=-rnd()*rnd()*11-.05;if(x>1.2&&x<2.8&&z>-1.3)continue;h=x>17.8&&x<37.6?hL:h0;flor(h,X0+x,DT(x)*(1-.55*sm(-6,-30,z))+.03,z,1.3,pick(['ama','ama','marg','lila','azulF']));}
+  for(let i=0;i<14;i++){const x=R(-10,40),z=-R(8,22),y=DT(x)*(1-.55*sm(-6,-30,z));h=x>17.8&&x<38&&z>-13?hL:h0;i%2?pino(h,X0+x,y,z,R(1,1.8)):arbusto(h,X0+x,y,z,R(.8,1.5));}
+  h0.fin();hL.fin();
   let q=0;for(const [x,z] of [[-2.2,-4.2],[0.2,-5.4],[6.0,-4.6]]){const nm='d_ct'+q,c=cruz(nm,NOM[q++],1.05);c.position.set(X0+x,DT(x)+.02,z-.8);c.rotation.z=R(-.08,.08);const mo=OBJ('d_cm'+q);monton(mo,X0+x,z,1,'tierraA');mo.fin();}
   // dentro de la galería
   const i1=OBJ('d_gal'),il=OBJ('d_gal_l',0,{sh:0});for(let k=0;k<8;k++){const x=X0+4.4+k*2.45,z=-2.42;
@@ -233,7 +233,7 @@ export function detallar(E){
   o.box([X1-1.2,.20,-2.6],[.5,.34,.34],'plastB',[0,.3,0],.03);o.box([X1-1.2,.39,-2.6],[.53,.07,.37],'espu',[0,.3,0],.02);botella(o,X1-.85,.04,-2.5,1,'vidrioM');
 
   for(const [x,z,r] of [[-1.35,1.55,-.4],[-1.18,1.62,-.3]]){o.box([X1+x,.045,z],[.10,.03,.24],'plastB',[0,r,0],.012);o.tor([X1+x,.07,z-.04],.045,.012,'plastY',[1.2,0,0]);}
-  o.cyl([X1-.62,.02,1.15],[X1-.62,.26,1.15],.11,'plastR',.14,14);o.tor([X1-.62,.27,1.15],.13,.010,'espu');for(const [x,z,c] of []){for(let i=0;i<5;i++){const a=i*1.257;o.ell([X1+x+Math.cos(a)*.07,.06,z+Math.sin(a)*.07],[.06,.035,.035],c,[0,-a,0],7);}}
+  o.cyl([X1-1.25,.02,.95],[X1-1.25,.26,.95],.11,'plastR',.14,14);o.tor([X1-1.25,.27,.95],.13,.010,'espu');for(const [x,z,c] of []){for(let i=0;i<5;i++){const a=i*1.257;o.ell([X1+x+Math.cos(a)*.07,.06,z+Math.sin(a)*.07],[.06,.035,.035],c,[0,-a,0],7);}}
   for(const [x,z,c] of [[5.4,-4.6,'plastY'],[5.9,-4.7,'plastB'],[-4.2,-5.2,'plastR']]){const g=new THREE.SphereGeometry(1,14,10);g.scale(.24,1.15,.05);g.translate(X1+x,1.05,z);o.put(g,c);o.box([X1+x,1.05,z+.05],[.05,2.0,.02],'espu');}
   o.tor([X1+3.25,.10,.35],.30,.10,'plastR',[1.5708,0,0]);for(let i=0;i<4;i++){const a=i*1.57+.5;o.tor([X1+3.25+Math.cos(a)*.30,.10,.35+Math.sin(a)*.30],.105,.022,'espu',[0,-a,0]);}
   // castillo con banderas junto al niño

@@ -62,6 +62,9 @@ for k in range(5): madera(V.T_AQ + k * .35, .24); paso(V.T_AQ + .1 + k * .35, .2
 fiu(V.T_TOC - .2, .18, 400, 1300, .15); A(m.metal(620, .5, .16), V.T_TOC, .22); madera(V.T_TOC, .3); boing(V.T_TOC + .1, .09, 480, 240, .3); A(m.sweep(260, 130, .16, .1), V.T_GLU, .26)
 # ---- 4 ----
 fiu(V.T_COL, .75, 300, 1500, .2)
+for a, b, _, _ in V.OB: fiu(a, b - a, 1900, 420, .24)
+for a in (V.T_TI[2], V.T_TI[3]): plof(a, .6); tambor(a, .6); tierra(a + .1, .5); tierra(a + .45, .35)
+pasos(V.T_RA + .05, V.T_RA + .65, .11, .16)
 for a in V.T_TI: canon(a, .62); cristal(a + .08, .04, 2093); fiu(a + .1, .35, 1800, 500, .10)
 # ---- 5 ----
 fiu(V.T_RA, .7, 1500, 350, .18); pasos(V.T_RA + .3, V.T_PARA, .19, .13)
@@ -93,23 +96,25 @@ for k in range(8): plof(V.T_GAN + k * .11, .07)
 fiu(V.T_ERR - .4, .35, 500, 1500, .14); tambor(V.T_ERR, .55); cristal(V.T_ERR, .10, 2093)
 # ---- playa ----
 fiu(V.C1 - .10, .22, 600, 2300, .2); A(m.noise(2.6, 300, 2600, 1.2, 1.2), V.C1, .07); A(m.noise(3.0, 300, 2600, 1.4, 1.4), V.C1 + 3.2, .07)
-for k in range(int(V.C1 / .62), int((V.T_MON + .5) / .62) + 1):
-    a = (k + .30) * .62
-    if a > V.C1: pala(a, .16); tierra(a + .45, .12)
-boing(V.T_MON, .16, 180, 620, .4); plof(V.T_MON + .1, .3); pasos(V.T_MON + .2, V.T_DELA + .25, .12, .15); clic(V.T_DELA + .3, .15)
-for k in range(5): paso(V.T_DELA + .5 + k * .3, .12)
+for a in V.PT: pala(a - .14, .2); fiu(a, .22, 500, 1300, .07); plof(a + .37, .3); tierra(a + .38, .22)      # cada palada: clava, vuela y cae en el montón
+pasos(V.T_MON + .1, V.T_DELA - .04, .13, .2); tambor(V.T_DELA, .3); boing(V.T_DELA, .1, 420, 220, .3); plof(V.T_DELA + .05, .2)
+fiu(V.T_SOSP + .22, .36, 400, 1300, .16); plof(V.T_SOSP + .62, .35); fiu(V.T_SOSP + .82, .5, 700, 1500, .09); pasos(V.T_CZ - .72, V.T_CZ - .32, .09, .16); tierra(V.T_CZ + .32, .3)
 cristal(V.T_SOSP + .25, .06, 3136); fiu(V.T_CZ - .30, .26, 500, 1600, .16); madera(V.T_CZ, .6); tambor(V.T_CZ, .35); tela(V.T_ENC, .2)
 # ---- 14 y 15: el túnel ----
-fiu(V.C2 - .10, .22, 2100, 500, .2); fiu(V.T_ERA, V.T_TUN - V.T_ERA - .1, 1700, 380, .22)
-for k in range(9): clic(V.T_ERA + .05 + k * .11, .10)
-madera(V.T_TUN + .08, .5); A(m.noise(V.T_CAM - V.T_TUN + .3, 90, 1300, .3, .35), V.T_TUN + .08, .24)
-for a in np.arange(V.T_TUN + .1, V.T_CAM + .3, .085): A(m.metal(900, .06, .02), a, .07); paso(a, .09)
-A(m.metal(1900, .5, .2), V.T_CAM + .1, .14); boing(V.T_CAM + .42, .10, 300, 700, .3); plof(V.T_CAM + .8, .2)
+fiu(V.C2 - .10, .22, 2100, 500, .2); fiu(V.C2 + .30, .25, 400, 1200, .14)
+for k in range(5): madera(V.C2 + .56 + k * (V.T_SL - V.C2 - .56) / 5, .3)      # peldaños
+A(m.noise(V.T_LL - V.T_SL, 1800, 7000, .05, .1), V.T_SL, .22); fiu(V.T_SL, V.T_LL - V.T_SL, 1700, 420, .2)      # resbala por los largueros
+plof(V.T_LL, .5); tambor(V.T_LL, .35); madera(V.T_TUN + .03, .6); boing(V.T_TUN + .03, .1, 260, 180, .3); A(m.noise(V.T_ST - V.T_TUN, 90, 1300, .3, .15), V.T_TUN + .05, .28)
+for a in np.arange(V.T_TUN + .1, V.T_ST, .075): A(m.metal(900, .06, .02), a, .08); paso(a, .10)
+for a in np.arange(V.T_TUN + .35, V.T_ST, .165): fiu(a, .12, 900, 500, .07)      # vigas que pasan
+for k, a in enumerate((V.T_TUN + .5, V.T_TUN + .95, V.T_TUN + 1.35)): risa(a, 330 + 60 * k, .05)
+tambor(V.T_ST, .5); madera(V.T_ST, .6); fiu(V.T_ST, .35, 500, 1400, .16)
+A(m.metal(1900, .5, .2), V.T_CAM + .1, .14); plof(V.T_CAM + .56, .4); tierra(V.T_CAM + .58, .2)
 for k, a in enumerate(V.T_TAPAS): madera(a, .55); tambor(a, .25); cristal(a + .04, .05, 2093 * 2 ** (k * 2 / 12))
-psss(V.T_POL - .05, .3); fuego(V.T_POL, V.T_TZ - V.T_POL + .7, .22); A(m.noise(V.T_TIE - V.T_POL + .2, 3500, 12000, .1, .5), V.T_POL, .10); pasos(V.T_POL + .15, V.T_POL + 1.1, .08, .12); fiu(V.T_TZ - .1, .7, 350, 1500, .16)
+psss(V.T_POL - .05, .3); fuego(V.T_POL, V.T_TZ - V.T_POL + .7, .24); A(m.noise(V.T_TZ + .5 - V.T_POL, 3500, 12000, .1, .3), V.T_POL, .16); A(m.noise(V.T_BOOM - .16 - V.T_MEC, 3500, 12000, .15, .02), V.T_MEC, .2); fiu(V.T_MEC, .35, 1500, 400, .14); pasos(V.T_POL + .15, V.T_POL + 1.1, .08, .12); fiu(V.T_TZ - .1, .7, 350, 1500, .16)
 # ---- 16: la taza tiembla ----
-temblor(V.T_TIE - .3, V.T_BOOM - V.T_TIE + .3, .40)
-for a in np.arange(V.T_TIE, V.T_BOOM - .04, .052): cristal(a, .012 + .05 * (a - V.T_TIE) / (V.T_BOOM - V.T_TIE), rng.choice([2637, 2794, 2960]))
+temblor(V.T_TIE - .5, V.T_BOOM - V.T_TIE + .32, .40)
+for a in np.arange(V.T_TIE - .4, V.T_MEC + .1, .052): cristal(a, .012 + .05 * (a - V.T_TIE) / (V.T_BOOM - V.T_TIE), rng.choice([2637, 2794, 2960]))
 # ---- 17: ¡boom! ----
 b = V.T_BOOM; x = tt(3.0); A(np.sin(2 * np.pi * (30 * x + 70 * (1 - np.exp(-x * 9)) / 9)) * np.exp(-x * 1.4), b, .95); A(m.noise(2.6, 40, 900, .004, .9), b, .8); A(m.noise(.35, 700, 8000, .001, .12), b, .8); canon(b + .16, .6); canon(b + .42, .6)
 for k in range(26): tierra(b + .5 + rng.uniform(0, 1.7), .12)

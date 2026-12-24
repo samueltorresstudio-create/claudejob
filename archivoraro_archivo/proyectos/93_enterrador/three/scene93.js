@@ -200,6 +200,9 @@ const O3MK={
  polvo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xd8c39a}));return sp;},
  chispa3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc860}));return sp;}};
 O3MK.obus=()=>{const g=new THREE.Group();const geo=new THREE.CapsuleGeometry(.05,.13,6,14);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,TM(0x2e2c30));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkM));return g;};
+O3MK.terronM=()=>{const g=new THREE.Group();const geo=new THREE.IcosahedronGeometry(.05,1);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.22*Math.sin(x*90+y*60)*Math.cos(z*80);p.setXYZ(i,x*k*1.15,y*k*.8,z*k);}geo.computeVertexNormals();const m=new THREE.Mesh(geo,TM(0x8a6644));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkThin));return g;};
+O3MK.tabla3=()=>{const g=new THREE.Group();const geo=new THREE.BoxGeometry(.9,.05,.14);const m=new THREE.Mesh(geo,TM(0xa9783f));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkThin));return g;};
+O3MK.gota3=()=>{const g=new THREE.Group();const geo=new THREE.SphereGeometry(.05,14,10);geo.scale(1,1.25,1);const m=new THREE.Mesh(geo,TM(0xb3203a,{emissive:0x4a0814,emissiveIntensity:.4}));g.add(m,new THREE.Mesh(geo,inkThin));return g;};
 O3MK.gorra3=()=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(.2,16,10,0,6.3,0,1.6),TM(0x6c7266));g.add(m,new THREE.Mesh(m.geometry,inkM));return g;};
 const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
@@ -220,7 +223,7 @@ const HID=[],SC0=[];for(const [k,v] of Object.entries(s.sc||{})){const o=G[k];SC
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
- CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5);smoke(t);puffs(t);waveFlag(t);uprightFlag();
+ CLOUDS.forEach(([c,p0])=>c.position.x=p0.x+t*1.5+(s.p[0]>300?427.9:s.p[0]>150?200:0));smoke(t);puffs(t);waveFlag(t);uprightFlag();
  candle.position.set(...(s.vela||[0,-40,0]));candle.intensity=(s.velaI??1.1)*(1+.12*Math.sin(t*23)+.08*Math.sin(t*37));
  cam.updateMatrixWorld();let depth=null;
  if(s.depth){const cv=CLOUDS.map(([c])=>c.visible),sv=SMOKE.map(o=>o.s.visible);CLOUDS.forEach(([c])=>c.visible=false);SMOKE.forEach(o=>o.s.visible=false);sky.visible=false;moon.visible=false;

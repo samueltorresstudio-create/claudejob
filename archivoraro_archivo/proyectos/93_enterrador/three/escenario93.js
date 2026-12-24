@@ -3,6 +3,7 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {detallar} from './detalles93.js';
+import {accion} from './accion93.js';
 export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);const G={};
  Object.assign(MAT,{
@@ -112,14 +113,14 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
   const fo=OBJ('corte_f',0,{sh:0});fo.box([X0+16.5,-3.2,-2.62],[34,5.4,.08],'tierraA');fo.fin();
   // hierba de arriba
   const gg=new THREE.PlaneGeometry(62,46,124,20);gg.rotateX(-Math.PI/2);gg.translate(X0+17,0,-23);const p=gg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-X0,z=p.getZ(i);p.setY(i,DT(x)*(1-.55*sm(-6,-30,z))+.05*Math.sin(x*1.3)+(z<-24?2.2*sm(-24,-44,z)*(1+Math.sin(x*.2)):0)+.02);}gg.computeVertexNormals();boxUV(gg,.2);const gm=new THREE.Mesh(gg,new THREE.MeshToonMaterial({map:terT,color:0x9cab5c,gradientMap:GRAD}));gm.name='corte_h';gm.receiveShadow=true;scene.add(gm);
-  const v=OBJ('vigasT');for(let i=0;i<12;i++){const x=X0+3.4+i*1.9;if(x>X0+24)break;for(const z of [-.12,-2.4])v.cyl([x,-4.9,z],[x,-2.8,z],.085,'post',.085,9);v.box([x,-2.84,-1.25],[.2,.18,2.6],'post');}for(let i=0;i<3;i++){const x=X0+25+i*3.0;for(const z of [-.12,-2.4])v.cyl([x,-4.9,z],[x,-1.55,z],.11,'post',.11,9);v.box([x,-1.62,-1.25],[.26,.22,2.6],'post');}
+  const v=OBJ('vigasT');for(let i=0;i<12;i++){const x=X0+3.4+i*1.9;if(x>X0+24)break;for(const z of [-2.4])v.cyl([x,-4.9,z],[x,-2.8,z],.085,'post',.085,9);v.box([x,-2.84,-1.25],[.2,.18,2.6],'post');}for(let i=0;i<3;i++){const x=X0+25+i*3.0;for(const z of [-2.4])v.cyl([x,-4.9,z],[x,-1.55,z],.11,'post',.11,9);v.box([x,-1.62,-1.25],[.26,.22,2.6],'post');}
   for(let i=0;i<60;i++)v.box([X0+1.9+i*.49,-4.87,-1.2],[.36,.06,1.1],'duck');for(const z of [-.95,-1.45])v.cyl([X0+3,-4.80,z],[X0+31,-4.80,z],.035,'aro',.035,6);
   for(const x of [1.62,2.38])v.cyl([X0+x,-4.8,-.5],[X0+x,.1,-.5],.045,'post');for(let i=0;i<15;i++)v.cyl([X0+1.62,-4.6+i*.32,-.5],[X0+2.38,-4.6+i*.32,-.5],.032,'post');v.fin();
-  const fa=OBJ('farolesT'),fl=OBJ('farolesT_l',0,{sh:0});for(let i=0;i<7;i++){const x=X0+4.35+i*3.8;const y=i>5?-2.0:-3.15;fa.cyl([x,y+.36,-.5],[x,y+.18,-.5],.012,'aro');fa.cyl([x,y+.14,-.5],[x,y+.2,-.5],.10,'aro',.03);fa.cyl([x,y-.1,-.5],[x,y-.07,-.5],.09,'aro');fl.cyl([x,y-.06,-.5],[x,y+.13,-.5],.06,'flame',.05);}fa.fin();fl.fin();
+  const fa=OBJ('farolesT'),fl=OBJ('farolesT_l',0,{sh:0});for(let i=0;i<7;i++){const x=X0+4.35+i*3.8;const y=i>5?-2.0:-3.15;fa.cyl([x,y+.36,-.5],[x,y+.18,-.5],.012,'aro');fa.cyl([x,y+.14,-.5],[x,y+.2,-.5],.10,'aro',.03);fa.cyl([x,y-.1,-.5],[x,y-.07,-.5],.09,'aro');fl.cyl([x,y-.06,-.5],[x,y+.13,-.5],.06,'cruzO',.05);}fa.fin();fl.fin();
   // cámara: ataúdes en fila llenos de pólvora
   const al=OBJ('barrilesT');for(const [x,y,z] of [[24.9,0,-2.1],[25.55,0,-2.1],[26.2,0,-2.15],[25.2,.72,-2.1],[25.9,.72,-2.1],[28.9,0,-2.1],[29.55,0,-2.1],[30.2,0,-2.1],[30.85,0,-2.1],[29.2,.72,-2.1],[29.9,.72,-2.1],[30.5,.72,-2.1],[29.6,1.44,-2.1]])barril(al,X0+x,-4.84+y,z);al.fin();
   for(let i=0;i<4;i++){caja('ataudT'+i,scene,[X0+25.2+i*1.75,-4.84,-.75],Math.PI/2*0);}
-  const pv=OBJ('polvoraT',2);for(let i=0;i<4;i++)for(let k=0;k<3;k++){const x=X0+24.75+i*1.75+k*.42;pv.cyl([x,-4.5,-.75],[x,-4.12,-.75],.16,'barril',.17,14);pv.cyl([x,-4.40,-.75],[x,-4.36,-.75],.178,'aro',.178,14);pv.cyl([x,-4.13,-.75],[x,-4.11,-.75],.13,'polvora',.13,12);}pv.fin();
+  const pv=OBJ('polvoraT',2);for(let i=0;i<3;i++)for(let k=0;k<3;k++){const x=X0+24.75+i*1.75+k*.42;pv.cyl([x,-4.5,-.75],[x,-4.12,-.75],.16,'barril',.17,14);pv.cyl([x,-4.40,-.75],[x,-4.36,-.75],.178,'aro',.178,14);pv.cyl([x,-4.13,-.75],[x,-4.11,-.75],.13,'polvora',.13,12);}pv.fin();
   const cr=cruz('cruzT','YO',1.12);cr.position.set(X0+3.35,.02,-1.75);const mo=OBJ('montonT');monton(mo,X0+3.35,-1.0,.9,'tierraA');mo.fin();
   // arriba: silla y sombrilla del general (vista de lado)
   const s=OBJ('arribaT');s.box([X0+28,5.02,-1.2],[.95,.22,.8],'silloR',[0,0,0],.08);s.box([X0+28,5.62,-1.58],[.98,1.25,.18],'silloR',[-.08,0,0],.08);for(const q of [-1,1])s.box([X0+28+q*.5,5.26,-1.2],[.14,.16,.8],'silloR');s.cyl([X0+29.2,4.6,-1.8],[X0+29.2,7.5,-1.8],.035,'mantel');const s2=OBJ('arribaT',0);for(let i=0;i<12;i++){const a=i/12*6.283,b=(i+1)/12*6.283,gq=new THREE.BufferGeometry();const P=[[0,3.05,0],[Math.cos(a)*1.55,2.45,Math.sin(a)*1.55],[Math.cos(b)*1.55,2.45,Math.sin(b)*1.55]].map(q=>[q[0]+X0+29.2,q[1]+4.6,q[2]-1.8]);gq.setAttribute('position',new THREE.Float32BufferAttribute([...P[0],...P[2],...P[1],...P[0],...P[1],...P[2]],3));gq.computeVertexNormals();s2.put(gq,i%2?'rojoS':'cremaS');}s2.fin();s.fin();}
@@ -142,5 +143,6 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
   for(const [x,z,k] of [[X1-16,-60,2.2],[X1+22,-75,2.6]]){q.box([x,-.1,z],[4*k,.7*k,1.2*k],'plastR',[0,0,0],.2);q.cyl([x,.2,z],[x,5*k,z],.08*k,'cruzO');const t=new THREE.BufferGeometry();t.setAttribute('position',new THREE.Float32BufferAttribute([x+.15*k,.7*k,z,x+2.1*k,.8*k,z,x+.15*k,4.8*k,z,x+.15*k,.7*k,z,x+.15*k,4.8*k,z,x+2.1*k,.8*k,z],3));t.computeVertexNormals();q3.put(t,'espu');}
   q3.fin();q.fin();}
  detallar({THREE,scene,MAT,GRAD,OBJ,hf,sm,rnd,CZ,CH,hc,TPOS,NOM,cruz,monton,X0,X1,DT,G,barril,boxUV,terT});
+ accion({THREE,scene,MAT,GRAD,OBJ,X0,X1,DT,G,barril,boxUV,terT});
  for(const [k,n] of [['sillonG','libreS'],['mesaG','libreM'],['taza','libreT']]){const c=G[k].clone();c.traverse(o=>{o.name=n;});c.name=n;c.position.set(0,-50,0);scene.add(c);G[n]=c;}
  return G;}
