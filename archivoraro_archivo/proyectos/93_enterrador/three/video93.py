@@ -163,7 +163,7 @@ PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (-9, .1, dr(V7(-.62, .98, 4.25, .42, .90, -1, 41), V7(-.40, 1.06, 4.65, .36, .98, -1, 42), 0, T_DEL)),
  (T_DEL, .70, dr(V7(-.75, .92, 5.6, .15, 2.05, -5, 56), V7(-.55, 1.0, 5.4, .1, 1.9, -5, 55), T_DEL, T_NAD)),
  (T_NAD - .10, .55, dr(V7(.35, 1.30, 6.5, .22, .92, 0, 46), V7(.50, 1.30, 6.2, .3, .92, 0, 45), T_NAD, T0[1])),
- (T_CA, .60, dr(V7(.95, 1.25, 5.1, 1.10, .97, -1, 52), V7(1.25, 1.15, 4.6, 1.22, .97, -.8, 50), T_AQ - .4, T_MI + .2)),
+ (T_CA, .60, dr(V7(.95, 1.25, 5.1, 1.10, .97, -1, 52), V7(1.10, 1.15, 4.7, 1.10, .97, -.8, 51), T_AQ - .4, T_MI + .2)),
  (T_SIG, .55, dr(V7(.55, 1.12, 5.0, 1.02, .95, -.6, 51), V7(.85, 1.18, 4.6, 1.06, .97, -.6, 51), T_SIG, T_GLU)),
  (T_COL, .85, dr(V7(-.2, CH + 2.7, CZ + 13.9, 0, CH + 1.35, CZ + 2, 55), V7(-.3, CH + 2.3, CZ + 12.6, .05, CH + 1.35, CZ + 2.4, 54), T_COL, T_GE)),
  (T_GE, .60, dr(V7(-.7, CH + 1.5, CZ + 9.4, .10, CH + 1.25, CZ + 2.6, 52), V7(-.25, CH + 1.4, CZ + 8.7, .12, CH + 1.25, CZ + 2.6, 51), T_GE, T_RA)),
@@ -180,16 +180,16 @@ PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (T_BR, .80, dr(V7(1.0, CH + 1.2, CZ + 8.6, .10, CH + 1.2, CZ + 2.4, 47), V7(.55, CH + 1.25, CZ + 7.9, .08, CH + 1.22, CZ + 2.4, 46), T_BR, T_ERR - .3)),
  (T_ERR - .45, .55, dr(V7(.25, CH + 1.45, CZ + 6.9, .02, CH + 1.42, CZ + 3.4, 37), V7(.15, CH + 1.5, CZ + 6.3, .02, CH + 1.45, CZ + 3.4, 35), T_ERR - .4, C1)),
  (C1, 0, dr(V7(X1 - .75, .66, 3.3, X1 - .20, .66, -.3, 38), V7(X1 - .25, .86, 4.2, X1 + .24, .68, -.3, 39), C1, T_MON)),
- (T_MON - .15, .60, dr(V7(X1 + .30, .85, 4.7, X1 + .60, .84, -.6, 39), V7(X1 + .72, 1.0, 4.4, X1 + .72, .86, -.6, 39), T_MON, T_SOSP + .3)),
- (T_SOSP + .15, .60, dr(V7(X1 + .20, 1.05, 4.7, X1 + .66, .84, -.4, 40), V7(X1 + .55, .88, 4.4, X1 + .84, .92, -.4, 40), T_SOSP + .2, T_CZ - .3)),
- (T_CZ - .42, .38, dr(V7(X1 + .75, .85, 4.8, X1 + .92, 1.04, -.5, 42), V7(X1 + 1.05, 1.05, 4.2, X1 + .98, 1.0, -.5, 41), T_CZ - .1, C2)),
+ (T_MON - .15, .60, dr(V7(X1 + .30, .85, 4.7, X1 + .42, .84, -.6, 46), V7(X1 + .50, 1.0, 4.7, X1 + .54, .88, -.6, 47), T_MON, T_SOSP + .3)),
+ (T_SOSP + .15, .60, dr(V7(X1 + .20, 1.05, 4.7, X1 + .60, .88, -.4, 44), V7(X1 + .50, .88, 4.4, X1 + .80, .95, -.4, 42), T_SOSP + .2, T_CZ - .3)),
+ (T_CZ - .42, .38, dr(V7(X1 + .75, .85, 4.8, X1 + .86, 1.04, -.5, 43), V7(X1 + .95, 1.05, 4.3, X1 + .90, 1.0, -.5, 42), T_CZ - .1, C2)),
  (C2, 0, dr(V7(X0 + .9, 1.15, 4.6, X0 + 1.35, .72, -.5, 47), V7(X0 + 1.5, 1.35, 4.6, X0 + 1.7, .62, -.5, 47), C2, C2 + .5)),
  (C2 + .40, .35, cam_baja),
  (T_LL + .02, .34, cam_tun),
  (T_ST - .04, .50, dr(V7(X0 + 23.7, -3.20, 3.3, X0 + 26.1, -3.62, -1.0, 61), V7(X0 + 23.9, -3.30, 2.9, X0 + 26.2, -3.66, -1.0, 59), T_ST, T_POL - .3)),
  (T_POL - .42, .32, dr(V7(X0 + 24.6, -3.75, 3.3, X0 + 25.2, -3.72, -.4, 50), V7(X0 + 24.6, -3.95, 2.8, X0 + 25.2, -3.86, -.4, 48), T_POL - .4, T_POL)),
  (T_POL + .02, .30, cam_mec),
- (T_TZ + .22, .50, dr(V7(X0 + 27.1, 5.95, 3.5, X0 + 27.50, 5.78, -.8, 47), V7(X0 + 27.2, 5.85, 2.9, X0 + 27.46, 5.74, -.8, 47), T_TZ + .4, T_MEC)),
+ (T_TZ + .22, .50, dr(V7(X0 + 27.2, 5.95, 3.6, X0 + 27.52, 5.80, -.8, 47), V7(X0 + 27.32, 5.92, 2.2, X0 + 27.40, 5.72, -.8, 47), T_TZ + .5, T_TIE + .15)),
  (T_MEC, .40, dr(V7(X0 + 29.0, -3.75, 2.9, X0 + 29.7, -4.15, -.8, 48), V7(X0 + 29.45, -3.55, 2.5, X0 + 29.9, -4.0, -.8, 46), T_MEC + .2, T_BOOM)),
  (T_BOOM, 0, cam_boom),
  (T_AI - .05, .50, cam_ge),
@@ -281,7 +281,7 @@ def estalla(t, a, P, s, k=1.0):   # obús que cae: tierra, humo y destello
     if not 0 <= y < 1.3: return
     if y < .14: s.ob.append(dict(k="chispa3", p=[P[0], P[1] + .4, P[2]], s=round(3 * k * (1 - y / .16), 2), o=1))
     s.ob += terrones(t, a, [P[0], P[1] + .1, P[2]], [0, 4.4 * k, 0], 22, 77, 1.1, 3.6, k="terron")
-    s.bg += bolas([P[0], P[1] + .15, P[2]], 16, 210, y, 2.3 * k, 1.0 * k, .46 * k, .85, .12)
+    s.bg += bolas([P[0], P[1] + .15, P[2]], 16, 210, y, 2.1 * k, .9 * k, .40 * k, .62, .10)
     s.bg.append(dict(t="masa", b=polvareda([P[0], P[1] + .05, P[2] + .3], y * .6, 14, .16 * k, 211, 1.5), **ARENA)) if y < .85 else None
 def general(t, s):   # todo lo que pasa en la colina
     if visto(t, T_COL + .05, T_RA + .55):   # 4: dirige los cañonazos con la copa
@@ -327,7 +327,7 @@ def bombas(t, s):   # «los machaca a cañonazos»: caen a los lados y él ni se
         s.ch.append(en_de(d))
     else:
         x = FO[0] + 3.6 * sal; lg, br = anda(x * 1.0, 1.1, 1.3); s.ch.append(PH("en", [x, FO[1] * (1 - ss(0, .22, sal)) + .05 * abs(br), FO[2] - .5 * sal], "k_contento", F(130, -40 + 90 * br), F(150, -330, front=1), lean=8, head=[0, 4 * br, 5], legIK=lg, oR=dict(k="pala", s=.75, r=20), vt=round(12 * br, 1)))
-    for w, x, c in (("ca", -1.02, .0), ("b4", 1.05, .5)):   # los de la trinchera se tiran al suelo con las manos en la cabeza
+    for w, x, c in (("ca", -.92, .0), ("b4", .92, .5)):   # los de la trinchera se tiran al suelo con las manos en la cabeza
         ag = max(hop((t - a + .10) / .30), hop((t - b + .08) / .34)); z = 1 - ss(T_RA + .1, T_RA + .5, t); y = -2.75 + 1.55 * z - .85 * ag; j = math.sin(t * 24 + c * 6); s.ch.append(PH(w, [x, y, 2.45], "k_sorpresa", F(60, -520 + 25 * j, front=1), F(60, -520 - 25 * j, front=1), lean=5 * j, head=[0, 12 * ag, 5 * j]))
 def entierro(t, s):   # frases 5–6
     if not visto(t, T_RA + .15, T_CU + .5): return
@@ -406,11 +406,11 @@ def playa(t, s):
         s.ob += terrones(t, a + .02, [XH + .35, .60, -.1], [1.7, 2.6, .5], 9, 21 + j, .8, 1.4, k="terron", suelo=.05, vida=.8)
         if .36 <= y < .85: s.bg.append(dict(t="masa", b=polvareda([XM, top * .82, ZM + .1], y - .36, 9, .06, 60 + j), **ARENA)); s.ob += terrones(t, a + .36, [XM, top * .9, ZM + .15], [0, 1.2, .8], 8, 41 + j, .8, 1.6, k="terron", suelo=.03, vida=.7)
     # ----- el crío: cava, se hunde, se esconde, sale con la cruz, sube al montón y la clava
-    hun = sum(.066 * ss(a - .16, a - .02, t) for a in PT); FIN = PT[-1] + .16; esc = ss(T_DELA - .02, T_DELA + .14, t); asoma = hop((t - T_DELA - .50) / .55) * .8; T_S = T_SOSP + .22; T_P = T_S + .40; T_R = T_CZ - .72
+    hun = sum(.066 * ss(a - .16, a - .02, t) for a in PT); FIN = PT[-1] + .16; esc = ss(T_DELA - .02, T_DELA + .14, t); asoma = abs(math.sin((t - T_DELA) * 5.2)) * (t > T_DELA + .1); T_S = T_SOSP + .22; T_P = T_S + .40; T_R = T_CZ - .72
     kk = {}; o = None; lk = [8, 6]; zb = .02
     if t < T_S:
         u = ((t - PT[0]) / .43) % 1 if PT[0] - .43 < t < FIN else (.5 if t < C1 + .2 else .3); up = 1 if u < .16 else 1 - ss(.16, .50, u) if u < .80 else ss(.80, 1, u); up *= t < FIN + .1
-        f = [XH, -hun + .10 * hop((u - .84) / .3) - (.40 - .30 * asoma) * esc, -.22]; L = mezcla(F(190, 150, front=1), F(70, -260, front=1), up); R = mezcla(F(60, 190, front=1), F(330, -420, front=1), up); face = "k_esfuerzo" if .45 < u < .97 else "k_contento"
+        f = [XH, -hun + .10 * hop((u - .84) / .3) - (.17 - .20 * asoma) * esc, -.22]; L = mezcla(F(190, 150, front=1), F(70, -260, front=1), up); R = mezcla(F(60, 190, front=1), F(330, -420, front=1), up); face = "k_esfuerzo" if .45 < u < .97 else "k_contento"
         lean = 13 - 27 * up; hd = [0, 14 - 24 * up, 9 * up - 4]; o = dict(k="palita", s=1.35, r=round(165 - 125 * up, 1)); lk = [12, 12 - 24 * up]
         if esc > 0: L = mezcla(L, F(60, -170, front=1), esc); R = mezcla(R, F(60, -170, front=1), esc); face = "k_sorpresa"; lean = 0; hd = [0, -6, 6 * math.sin(t * 9) * asoma]; o = o if esc < .5 else None; lk = [14, -14]
     elif t < T_R:   # salta fuera del hoyo con la cruz en alto
@@ -425,17 +425,17 @@ def playa(t, s):
             f = [P1[0] + .10 * u, P1[1] + .72 * hop(u) * (t < T_CZ), P1[2]]; q = ss(.62, 1, u); L = mezcla(F(60, -480, front=1), M("n3", f, [XM - .06, top + .34, ZM + .3], "R", front=1), q); L = F(-40, -60, front=1) if q > .9 else L; R = mezcla(F(170, -520, front=1), M("n3", f, [XM - .02, top + .40, ZM + .3], "R", front=1), q); lean = -10 + 24 * q; hd = [0, -10 + 22 * q, 6]; face = "k_esfuerzo" if u < 1 else "k_contento"; o = dict(k="cruzn", s=1.7, r=round(-14 + 14 * q, 1)) if t < T_CZ - .02 else None
             if u < 1: kk["legIK"] = dict(hip=[0, -30], L=[30, -190 * hop(u)], R=[-30, -190 * hop(u)], rotL=-18, rotR=18, kneeOut=.5)
         if t > T_CZ + .22:
-            v = ss(T_CZ + .22, T_CZ + .42, t); f = [f[0] + (X1 + .28 - f[0]) * ba, f[1] * (1 - ba), f[2] + .1 * ba]; b = math.sin(t * 5); L = mezcla(L, F(-105, 60, front=1), v); R = mezcla(R, F(-105, 60, front=1), v); lean = 3 * b * v; hd = [0, 7 * v * abs(b), 4 * b]; face = "k_chulo" if t > T_ENC + .28 else "k_contento"; lk = [0, 0]
+            v = ss(T_CZ + .22, T_CZ + .42, t); f = [f[0] + (X1 + .40 - f[0]) * ba, f[1] * (1 - ba), f[2] + .1 * ba]; b = math.sin(t * 5); L = mezcla(L, F(-105, 60, front=1), v); R = mezcla(R, F(-105, 60, front=1), v); lean = 3 * b * v; hd = [0, 7 * v * abs(b), 4 * b]; face = "k_chulo" if t > T_ENC + .28 else "k_contento"; lk = [0, 0]
     s.ch.append(PH("n3", f, face, L, R, oR=o, lean=lean, head=hd, look=lk, zBias=zb, **kk))
     # la cruz
     if t >= T_CZ - .01:
         q = golpe(t, T_CZ, 6, 30); s.sc["cruzP"] = [1.55] * 3; s.offs["cruzP"] = [.17, round(top - .22 + .5 * max(0, 1 - (t - T_CZ + .01) / .05), 3), .02]; s.rot["cruzP"] = [0, 0, round(.10 * q, 3)]
-        s.bg.append(dict(t="masa", b=polvareda([XM, top * .8, ZM + .25], t - T_CZ, 16, .11, 69, 1.3), **ARENA)) if t < T_CZ + .5 else None; s.ob += terrones(t, T_CZ, [XM, top * .8, ZM + .2], [-.4, 1.7, 1.2], 16, 71, .9, 2.4, k="terron", suelo=.03, vida=.7)
+        s.bg.append(dict(t="masa", b=polvareda([XM, top * .8, ZM + .25], t - T_CZ, 14, .09, 69, .35), **ARENA)) if t < T_CZ + .5 else None; s.ob += terrones(t, T_CZ, [XM, top * .8, ZM + .2], [-.4, 1.7, 1.2], 16, 71, .9, 2.4, k="terron", suelo=.03, vida=.7)
         sacude(s.fx, t, T_CZ, 16, 22, s.i, .4); flare(s.fx, t, T_CZ + .10, [XM, top + .62, ZM + .1], 80)
     # ----- el socorrista: llega a zancadas, ve el montón, lo señala; con la cruz se le corta el enfado y se quita la gorra
     T_G = T_MON + .05
     if t > T_G:
-        x0 = X1 + 1.72; x = keyl([(T_G, X1 + 4.3), (T_DELA - .04, x0)], t); an = t < T_DELA - .04; lg, br = anda(-x * 1.1, 1.15, 1.32); w = math.sin(t * 9); f = [x, .04 * abs(br) * an, -1.35]; kk = {}; sr = 0
+        x0 = X1 + 1.62; x = keyl([(T_G, X1 + 4.3), (T_DELA - .04, x0)], t); an = t < T_DELA - .04; lg, br = anda(-x * 1.1, 1.15, 1.32); w = math.sin(t * 9); f = [x, .04 * abs(br) * an, -1.35]; kk = {}; sr = 0
         if an: kk["legIK"] = lg; L = F(150, -60 - 170 * br); R = F(150, -60 + 170 * br); lean = -9; hd = [0, 4 * br, -4]; face = "k_rabia"; lk = [-14, 6]
         elif t < T_CZ:
             q = back(lin(T_DELA, T_DELA + .20, t), 2.6); m = ss(T_SOSP - .05, T_SOSP + .18, t); n = ss(T_P + .1, T_P + .35, t); d = golpe(t, T_DELA, 6, 18)
@@ -480,7 +480,7 @@ def tunel(t, s):   # frases 14–16, la tierra en corte
         b = math.sin(t * 13); f = [X0 + xc - .1, -4.98 + .035 * abs(math.sin(t * 31)), -1.2]; m = ss(T_TUN + .45, T_TUN + .65, t) * (1 - ss(T_CAM - .28, T_CAM - .10, t)); d = dict(L=mezcla(F(130, 40, front=1), F(210, -440 + 60 * b), m), R=mezcla(F(60, -520, front=1), F(210, -440 - 60 * b), m), face="k_contento" if t < T_CAM - .05 else "k_sorpresa", lean=5 * math.sin(t * 6) - 0, head=[0, -5, 5 * b], vt=round(-20 + 14 * math.sin(t * 25), 1), look=[8 * math.sin(t * 5), 0]); zb = .02
     else:   # la vagoneta frena de golpe: sale volando, cae de pie, presenta los ataúdes, enciende la mecha y pies para qué os quiero
         T_F = T_CAM + .56; u = lin(T_ST - .01, T_F, t); y = t - T_F; m = ss(T_POL - .36, T_POL - .12, t); r = lin(T_POL + .10, T_POL + .95, t); x1 = 24.95
-        xx = x1 - 7.5 * r ** 1.3; f = [X0 + (xc - .1) * (1 - u) + xx * u, -4.95 * (1 - u) - 4.84 * u + .75 * hop(u), -1.2 * (1 - u) - .42 * u]; b = math.sin(t * 8)
+        xx = x1 - 7.5 * r ** 1.3; f = [X0 + (xc - .1) * (1 - u) + xx * u, -4.95 * (1 - u) - 4.84 * u + .45 * hop(u), -1.2 * (1 - u) - .42 * u]; b = math.sin(t * 8)
         if u < 1: d = dict(L=F(230, -300 + 160 * u), R=F(230, -300 - 100 * u), face="k_sorpresa", lean=12 * math.sin(u * 6), head=[0, -6, 8 * math.sin(u * 9)], vt=50, legIK=dict(hip=[0, -30], L=[-90 * hop(u), -200 * hop(u)], R=[90 * hop(u), -140 * hop(u)], rotL=20, rotR=-20, kneeOut=.4))
         else:
             sq = .20 * hop(y / .14); p = ss(T_F + .12, T_F + .28, t); d = dict(L=mezcla(mezcla(F(170, 60), F(80, 60), p), F(60, 150, front=1), m), R=mezcla(mezcla(F(170, 60), F(320, -250 + 40 * b), p), M("en", f, [X0 + 25.30, -4.12, -.1], "R", front=1), m), face="k_chulo" if m < .5 else "k_contento", lean=5 * b * p * (1 - m) + 24 * m, head=[4 * m, 12 * m, 4 * b * (1 - m) + 6 * m], squash=sq + .10 * m, vt=round(12 * b, 1), look=[14, 6 * m], legIK=dict(hip=[0, round(230 * m + 90 * hop(y / .16), 1)], L=[-30 * m, 0], R=[40 * m, 0], kneeOut=.55))
@@ -532,7 +532,7 @@ def bolas(C, n, sd, y, vy, vx, r, vida, y0=0):   # bolas de fuego con forma: cad
         w = y - y0 * H(j, sd + 9); L = vida * (.6 + .6 * H(j, sd))
         if w <= 0 or w > L: continue
         u = w / L; a = (H(j, sd + 1) - .5) * 2; e = eo(u, 2.2); p = [round(C[0] + a * vx * e, 3), round(C[1] + vy * (.25 + .75 * H(j, sd + 2)) * e, 3), round(C[2] + 1.5 * (H(j, sd + 3) - .5), 3)]; R = r * (.55 + .7 * H(j, sd + 4)) * min(1, .35 + w * 7)
-        H_.append(p + [round(R * (1 + .5 * u) * (1 - ss(.72, 1, u)), 3)]); N_.append(p + [round(R * .92 * (1 - u * 1.25), 3)]); q = [p[0], round(p[1] + .10 * R, 3), p[2]]; A_.append(q + [round(R * .68 * (1 - u * 1.7), 3)]); B_.append(q + [round(R * .42 * (1 - u * 2.6), 3)])
+        H_.append(p + [round(R * (1 + .5 * u) * (1 - ss(.58, 1, u)), 3)]); N_.append(p + [round(R * .92 * (1 - u * 1.25), 3)]); q = [p[0], round(p[1] + .10 * R, 3), p[2]]; A_.append(q + [round(R * .68 * (1 - u * 1.7), 3)]); B_.append(q + [round(R * .42 * (1 - u * 2.6), 3)])
     return [MASA(H_, "#75655c", "#54463f", "#2c211c"), MASA(N_, "#f0801f", "#cf5a12", "#8a2f0a", .6), MASA(A_, "#ffc636", "#f6a11e", "#ffc636", 0), MASA(B_, "#fff6d2", "#ffe79a", "#fff6d2", 0)]
 def boom(t, s):   # frase 17: la colina ENTERA salta (mismo sitio, sin cambiar de plano: la cámara sale despedida hacia atrás)
     y = t - T_BOOM; h = alto(y); w = max(0, t - T_AI); s.hide += ["corte", "d_corte", "d_lomaH", "arribaT", "d_arribaT", "mesaT", "tazaT", "polvoraT", "barrilesT", "barrilH", "ataudT", "tapaT", "mechaN", "farolesT", "luzT", "galF", "carroT", "d_gal", "vigasT"]; s.tun = [9 * max(0, 1 - y / 1.6)] * 7

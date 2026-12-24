@@ -13,7 +13,7 @@ export function accion({THREE,scene,MAT,GRAD,OBJ,X0,X1,DT,G,barril,boxUV,terT}){
   const hp=OBJ('hoyoPl');hp.cyl([0,-.02,0],[0,.045,0],.60,'dark',.60,36);for(let i=0;i<34;i++){const a=i/34*6.2832,f=Math.max(0,Math.sin(a));hp.rock([Math.cos(a)*.66,.03+.05*f,Math.sin(a)*.62],[.13+R(0,.05),.07+.11*f+R(0,.03),.11+R(0,.03)],'arenaH',[R(-.3,.3),R(0,3),0]);}hp.fin(scene,[X1-.35,0,-.05]);
   const cr=G.cruzP;cr.position.set(X1+.95,0,-.45);}
  // ---------- POZO: brocal de tablas y boca negra ----------
- {const o=OBJ('brocalT');o.box([X0+2,.055,-1.35],[1.1,.02,2.4],'dark',[0,0,0],.004);for(const x of [1.38,2.62])o.box([X0+x,.10,-1.3],[.16,.16,2.7],'post',[0,0,0],.03);o.box([X0+2,.10,-2.62],[1.4,.16,.16],'post',[0,0,0],.03);o.fin();}
+ {const o=OBJ('brocalT');o.box([X0+2,.055,-1.35],[1.1,.02,2.4],'dark',[0,0,0],.004);for(const x of [1.38,2.62])o.box([X0+x,.10,-1.3],[.16,.16,2.7],'post',[0,0,0],.03);o.box([X0+2,.10,-2.62],[1.4,.16,.16],'post',[0,0,0],.03);o.box([X0+2,-.6,-2.56],[1.5,1.3,.05],'tierraA',[0,0,0],.004);o.fin();}
  // ---------- GALERÍA por dentro: la pared de delante solo se ve desde dentro ----------
  {const g=new THREE.PlaneGeometry(21.65,2.15);g.rotateY(Math.PI);g.translate(X0+2.55+21.65/2,-3.825,.0);boxUV(g,.7);const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:MAT.tierraA.map,gradientMap:GRAD}));m.name='galF_pared';scene.add(m);
   const o=OBJ('galF');for(let i=0;i<11;i++){const x=X0+3.4+i*1.9;if(x>X0+24)break;o.cyl([x,-4.9,-.14],[x,-2.8,-.14],.085,'post',.085,9);}for(let i=0;i<4;i++)o.box([X0+5+i*5.2,-3.7-.1*(i%2),-.06],[1.5,.10,.05],'plank',[0,0,.03],.01);o.fin();}
