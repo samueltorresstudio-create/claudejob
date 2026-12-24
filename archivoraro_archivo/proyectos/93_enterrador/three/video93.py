@@ -251,7 +251,7 @@ def general(t, s):   # todo lo que pasa en la colina
     if visto(t, T_CU + .15, T_RI + .30):   # 7: de espaldas, contando
         y = max([golpe(t, a, 5, 14) for a in T_N], key=abs); n = sum(t >= a for a in T_N); f = [.50, CH + .14 * max([hop((t - a) / .28) for a in T_N]), CZ + 2.7]; d = ss(T_N[0] - .3, T_N[0], t); w = math.sin(t * 8)
         s.ch.append(PH("ge", f, "k_contento", F(-30 - 0 * d, -420 + 8 * w), F(-40 + 190 * d, -430 - 190 * d * max([hop((t - a) / .5) for a in T_N])), nuca=1, id="gnuca", lean=4 * y + 2 * math.sin(t * 2), head=[2 * w, 4 * y, 5 * y + 3 * math.sin(t * 2.4)]))
-    if visto(t, T_RI + .30, T_UL + .55):   # 8: «se están muriendo solos» · acuesta a los cañones
+    if visto(t, T_RI + .385, T_UL + .55):   # 8: «se están muriendo solos» · acuesta a los cañones
         f = [-.02, CH, CZ + 3.95]; a = t * 9; q = abs(math.sin(a * .5)); face = "k_contento"; L = F(170, -420 + 70 * math.sin(a)); R = F(170, -420 - 70 * math.sin(a)); hd = [4 * math.sin(a * .5), -6 * q, 7 * math.sin(a * .5)]; lean = 6 * math.sin(a * .5); f[1] += .09 * q; k = dict(talk=habla(t, T0[7], ult(7) if t < T_MAN else 0))
         if t > T_MAN - .1:   # ordena: izquierda, derecha… y a dormir (manos juntas en la mejilla)
             u = ss(T_MAN - .1, T_MAN + .15, t); v = ss(T_MAN + .35, T_MAN + .55, t); z = ss(T_DOR - .12, T_DOR + .15, t); L = F(270 * (1 - v) + 60 * v, -200 * (1 - v) + 60 * v); R = F(60 + 230 * v, 60 - 270 * v); L = mezcla(L, F(40, -330, front=1), z); R = mezcla(R, F(-120, -330, front=1), z); f[1] = CH; lean = (-8 + 16 * v) * (1 - z) + 9 * z + 2 * math.sin(t * 2.2); hd = [-6 * u + 12 * v - 4 * z, 0, (-6 + 12 * v) * (1 - z) + 11 * z]; face = "k_chulo" if t < T_DOR else "k_contento"; look = 0
@@ -447,6 +447,50 @@ def final(t, s):   # aterriza sentado, lee su nombre, y sale la mano
         u = back(lin(T_ESTA - .22, T_ESTA + .10, t), 1.5); b = t * 4; fe = [.22, -2.35 + 1.33 * u + .02 * math.sin(b), .10]; p = us > .5
         s.ch.append(PH("en", fe, "k_contento" if t > ult(18) + .15 else "k_chulo", F(120 - 60 * hop((t - T_CAVA) / .5), 40 - 380 * hop((t - T_CAVA) / .5), front=1), F(120, 40), lean=-4 + 3 * math.sin(b), head=[-3, -3 * math.sin(b * 2), -6 + 5 * math.sin(b)], look=[-12 * (1 - ss(ult(18), ult(18) + .15, t)), 0], talk=habla(t, T_ESTA, ult(18)), vt=round(10 * math.sin(t * 6), 1)))
         if t < T_ESTA + .7: s.ob += terrones(t, T_ESTA - .18, [.22, .05, .35], [0, 2.6, .4], 22, 121, .9, 2.0)
+# ================= vida: lo que se mueve al fondo todo el rato =================
+def petalos(x0, x1, y0, y1, z0, z1, t, n, sd, col, som, k=.022):
+    b = []
+    for j in range(n):
+        u = (t * (.10 + .06 * H(j, sd)) + H(j, sd + 1)) % 1; b.append([round(x0 + (x1 - x0) * ((H(j, sd + 2) + u * .7) % 1), 3), round(y1 + (y0 - y1) * u + .10 * math.sin(t * 3 + j), 3), round(z0 + (z1 - z0) * H(j, sd + 3), 3), round(k * (.6 + .6 * abs(math.sin(t * 5 + j * 2))) * hop(u) ** .4, 4)])
+    return dict(t="masa", b=b, col=col, som=som, ink=0)
+def vida(t, s):
+    if C1 <= t < C2:
+        for j, (n, x, y, z) in enumerate((("1", -2.6, 5.6, -14), ("2", 5.0, 6.6, -20), ("3", 1.0, 8.0, -26))): s.offs["d_cometa" + n] = r3([.7 * math.sin(t * 1.1 + j * 2), .45 * math.sin(t * 1.7 + j), 0]); s.rot["d_cometa" + n] = [0, 0, round(.22 * math.sin(t * 1.9 + j * 2), 3)]
+        # bañistas: uno chapotea con el flotador y otro salta para pillar la pelota
+        c = .9; q = (t / c) % 1; j2 = hop(q); s.ob.append(dict(k="pelota3", p=r3([X1 - 2.0 + (1.7 * q if int(t / c) % 2 == 0 else 1.7 * (1 - q)), .95 + 1.0 * j2, -4.6]), r=[t * 5, 0, t * 4], s=1))
+        for w, x, k_ in (("bn1", X1 - 2.35, 0), ("bn2", X1 + .05, 1)): g = hop(((t / c + .15) % 1) / .4) * ((int(t / c + .15) % 2) == k_); s.ch.append(PH(w, [x, .22 * g, -4.6], "k_contento", F(170, -330 - 60 * g), F(170, -330 - 60 * g), lean=5 * math.sin(t * 5 + k_ * 2), head=[0, 0, 6 * math.sin(t * 5 + k_)]))
+        s.offs["d_playaM"] = r3([.5 * math.sin(t * .9), .02 * math.sin(t * 2), .35 * math.sin(t * 1.3)]); s.offs["mar"] = r3([0, .015 * math.sin(t * 2), .12 * math.sin(t * 1.3)]); return
+    if t >= C2 and t < T_BOOM:
+        if t < T_TUN: s.bg.append(petalos(X0 - 1, X0 + 6, .1, 2.6, -2, .4, t, 16, 31, "#f6e6a0", "#d9b04a"))
+        s.ob += [dict(k="terron", p=r3([X0 + x_carro(t) - 2 + 5 * H(j, 7), -2.8 - 2 * ((t * 1.3 + H(j, 8)) % 1) ** 2, -.4 - 1.2 * H(j, 9)]), r=[t * 4, j, 0], s=.30) for j in range(9)]; return   # tierrilla que cae del techo
+    for j in range(5): s.offs['d_nube%d' % (j + 1)] = r3([(.35 + .12 * j) * (t - 20) * (-1) ** j, .3 * math.sin(t * .4 + j), 0])
+    # molino, globo, ropa tendida
+    s.rot["d_aspas"] = [0, 0, round(t * .9, 3)]; s.offs["d_globo"] = r3([.8 * math.sin(t * .5), .5 * math.sin(t * .8), 0]); s.rot["d_globo"] = [0, 0, round(.05 * math.sin(t * .7), 3)]
+    for j, n in enumerate("AB"): s.rot["d_ropa" + n] = [round(.28 * math.sin(t * 2.6 + j) + .12 * math.sin(t * 5.3), 3), 0, 0]
+    # aviones: cruzan el cielo echando humo
+    for n, a, d, P, Q, k in (("1", T_COL + .2, 3.4, [-26, 14.5, -62], [22, 19, -66], 2.0), ("2", T_BU - .2, 4.6, [20, 13.5, -46], [-18, 15.5, -50], 1.5), ("1", T_RI, 3.8, [24, 15, -60], [-24, 18.5, -62], 2.0), ("2", T_BR, 4.0, [-26, 15, -60], [24, 18, -62], 2.0), ("1", T_NOM, 7, [-20, 9, -46], [18, 13, -50], 1.6)):
+        if a <= t < a + d:
+            u = (t - a) / d; p = [P[i] + (Q[i] - P[i]) * u for i in range(3)]; p[1] += .8 * math.sin(u * 7); dr_ = 1 if Q[0] > P[0] else -1; s.pos["d_avion" + n] = r3(p); s.rot["d_avion" + n] = [round(.25 * math.sin(u * 7), 3), 0 if dr_ > 0 else 3.1416, round(.12 * math.cos(u * 7) * dr_, 3)]; s.sc["d_avion" + n] = [k] * 3
+            s.ob += [dict(k="humo3", p=r3([p[0] - dr_ * (2.6 + 1.1 * j) * k * .6, p[1] - .1, p[2]]), s=round(.7 + .22 * j, 2), o=round(.65 * (1 - j / 12), 2), spin=j) for j in range(12)]
+    noche = animo(t) in ("noche93",) or (isinstance(animo(t), list) and animo(t)[1 if animo(t)[2] > .5 else 0] == "noche93")
+    if noche:   # luciérnagas
+        s.fx.append(dict(t="brasas", col="rgba(214,255,120,.75)", b=[[round(-4 + 8 * H(j, 41) + .5 * math.sin(t * .9 + j), 3), round(.35 + 1.7 * H(j, 42) + .25 * math.sin(t * 1.6 + j * 2), 3), round(-6 + 6.2 * H(j, 43), 3), round(.020 * max(0, math.sin(t * 2.2 + j * 1.7)), 4)] for j in range(26)]))
+    else: s.bg.append(petalos(-4, 4, .1, 3.0, -4.5, .8, t, 26, 51, "#f7d7d0", "#e2867a")); s.bg.append(petalos(-3.5, 3.5, CH + .1, CH + 3.2, CZ + 1, CZ + 5, t, 12, 55, "#f3b4a8", "#d97a72"))
+    # humo de la cocina y de las chimeneas
+    if t < T_BOOM: s.ob += [dict(k="humo3", p=r3([-1.2 + .5 * u + .15 * math.sin(j + t), 2.2 + 2.6 * u, 6.4]), s=round(.35 + .9 * u, 2), o=round(.55 * (1 - u), 2), spin=j) for j in range(7) for u in [((j / 7) + t * .28) % 1]]
+    # artilleros: cargan, se tapan los oídos; luego empujan los cañones y se acuestan
+    if visto(t, T_COL + .05, T_RA + .55):
+        for w, x, z, sg in (("a3", -1.42, 3.95, 1), ("a4", 1.62, 3.95, -1)):
+            pr = min([a for a in T_TI if a > t] or [99]); ul = max([a for a in T_TI if a <= t] or [0]); ap = pr - t < .32 or t - ul < .25; b = math.sin(t * 9 + sg); g = hop((t - ul) / .3) if ul else 0
+            s.ch.append(PH(w, [x, CH + .12 * g, CZ + z], "k_esfuerzo" if ap else "k_contento", F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), oR=None if ap else dict(k="obusM", s=.75, r=round(8 * b, 1)), lean=(-7 * sg if ap else 4 * b), head=[0, 6 if ap else 0, 5 * b], squash=.08 * g))
+    if visto(t, T_RI + .385, T_UL + .55):
+        u = ss(T_MAN, T_MAN + .6, t); q = ss(T_DOR, T_DOR + .3, t)
+        for w, x, z, sg in (("a3", -1.42, 3.95, 1), ("a4", 1.55, 3.95, -1)):
+            b = math.sin(t * 10 + sg); s.ch.append(PH(w, [x + sg * .28 * u, CH + .03 * abs(b), CZ + z - .5 * u], "k_contento" if q > .5 or t < T_MAN else "k_esfuerzo", mezcla(F(150, -200 + 90 * b), F(40, -330, front=1), q) if q > 0 else (F(150, -300 + 70 * b) if t < T_MAN else F(230 if sg < 0 else 60, -60)), mezcla(F(150, -200 - 90 * b), F(-120, -330, front=1), q) if q > 0 else (F(150, -300 - 70 * b) if t < T_MAN else F(230 if sg > 0 else 60, -60)), lean=sg * (10 * u * (1 - q)) + 9 * q * sg + 2 * b, head=[0, 0, 9 * q * sg + 3 * b]))
+    # entierro: el llorón con la cebolla y el del pañuelo, detrás
+    if visto(t, T_RA + .15, T_CU + .5):
+        a = t * 8; u = ss(T_BU - .35, T_BU + .75, t); x = -.62 - 2.9 * u; an = 0 < u < 1; lg, br = anda(-x * 1.0, 1, 1.25)
+        s.ch.append(PH("s5", [x, .02 * abs(br) * an, -1.55], "k_sorpresa" if t > T_MU else "k_esfuerzo", F(-70, -250 + 20 * math.sin(a), front=1), F(-60, -120, front=1), oR=dict(k="cebolla", s=.9), oL=dict(k="panuelo", s=.8, r=round(12 * math.sin(a), 1)), lean=4 * math.sin(a * .5) - 5 * an, head=[0, 6 * abs(math.sin(a)), 6 * math.sin(a * .5)], **(dict(legIK=lg) if an else {})))
 # ================= fotograma =================
 def animo(t):
     if t >= C2: return "alba"
@@ -467,6 +511,7 @@ def frame(i):
         real = True
         if t >= T_BOOM: explota(t, s)
         else: cerca(t, s); general(t, s); entierro(t, s); suya(t, s)
+    vida(t, s)
     p, l, f = camara(t); h = s.hide + ["cama"]
     if real:
         for k in range(19):
@@ -484,9 +529,9 @@ def frame(i):
         else: s.offs["relleno"] = [0, round(s.relleno, 3), 0]
         if not s.gorros: h += ["gorroC", "mantaC"]
         if not s.crater: h.append("crater")
-        if T_CU + .35 < t < T_BR + .1: h += ["sillonG", "sombrillaG", "mesaG", "taza"]
+        if T_CU + .35 < t < T_BR + .1: h += ["sillonG", "sombrillaG", "mesaG", "taza", "d_mesita", "d_guir"]
         if T_CU + .35 < t < T_RI + .4: h += ["banderaG", "canon1", "canon0"]
-        if t >= T_BOOM: h += ["sillonG", "mesaG", "taza"]; h.append("monton")
+        if t >= T_BOOM: h += ["sillonG", "mesaG", "taza", "d_mesita"]; h.append("monton")
         if t > T_AI: h.append("farol")
         if t > T_AM + .35: h.append("monton") if s.relleno is not None else None
         for w in ("ataudF", "tapaF"):

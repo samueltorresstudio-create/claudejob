@@ -2,6 +2,7 @@
 // Ejes: prado a y=0; la trinchera hacia +z (z 1,7 a 3,5); la colina del enemigo hacia -z (centro z=-25). La cámara mira casi siempre hacia -z.
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+import {detallar} from './detalles93.js';
 export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);const G={};
  Object.assign(MAT,{
@@ -23,7 +24,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
    cono(c,r,h,m,seg=12){const g=new THREE.ConeGeometry(r,h,seg);g.translate(c[0],c[1]+h/2,c[2]);put(g,m);return A;},
    fin(parent=scene,pos){const gr=new THREE.Group();gr.name=name;for(const m in by){const g=mergeGeometries(by[m]);const d=MAT[m]||{color:0xff00ff};if(d.map)boxUV(g,(d.map.userData.rep)||1);
      const mt=new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},d));const me=new THREE.Mesh(g,mt);me.name=name;me.castShadow=o.sh!==0;me.receiveShadow=true;gr.add(me);
-     if(ink){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,ink===2?inkThin:inkM);h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
+     if(ink&&!/(_t$|^hierba|^tallo|^alamb|^cuerdaD|^agua93)/.test(m)){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,ink===2?inkThin:inkM);h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
     if(pos)gr.position.set(...pos);parent.add(gr);G[name]=gr;return gr;}};return A;}
 
  // ================= PRADO + TRINCHERA =================
@@ -140,5 +141,6 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   const q3=OBJ('cosasP',0);
   for(const [x,z,k] of [[X1-16,-60,2.2],[X1+22,-75,2.6]]){q.box([x,-.1,z],[4*k,.7*k,1.2*k],'plastR',[0,0,0],.2);q.cyl([x,.2,z],[x,5*k,z],.08*k,'cruzO');const t=new THREE.BufferGeometry();t.setAttribute('position',new THREE.Float32BufferAttribute([x+.15*k,.7*k,z,x+2.1*k,.8*k,z,x+.15*k,4.8*k,z,x+.15*k,.7*k,z,x+.15*k,4.8*k,z,x+2.1*k,.8*k,z],3));t.computeVertexNormals();q3.put(t,'espu');}
   q3.fin();q.fin();}
+ detallar({THREE,scene,MAT,GRAD,OBJ,hf,sm,rnd,CZ,CH,hc,TPOS,NOM,cruz,monton,X0,X1,DT,G,barril,boxUV,terT});
  for(const [k,n] of [['sillonG','libreS'],['mesaG','libreM'],['taza','libreT']]){const c=G[k].clone();c.traverse(o=>{o.name=n;});c.name=n;c.position.set(0,-50,0);scene.add(c);G[n]=c;}
  return G;}
