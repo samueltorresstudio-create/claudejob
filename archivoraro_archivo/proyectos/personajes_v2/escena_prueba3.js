@@ -1,5 +1,5 @@
 // escena_prueba3.js · escena muda de 9,4 s: miradas, bigote que no tapa los ojos y grupo bien colocado. node escena_prueba3.js base.json reparto.json salida.json
-const fs = require('fs'), { vivir } = require('./mov_v2.js'), { golpes, miradas, tapados } = require('./actuar_v5.js'), B = JSON.parse(fs.readFileSync(process.argv[2])), R = JSON.parse(fs.readFileSync(process.argv[3])), D = 9.4, FPS = 30, S = Math.sin, PI = Math.PI;
+const fs = require('fs'), { vivir } = require('./mov_v2.js'), { golpes, miradas, codos, tapados } = require('./actuar_v5.js'), B = JSON.parse(fs.readFileSync(process.argv[2])), R = JSON.parse(fs.readFileSync(process.argv[3])), D = 9.4, FPS = 30, S = Math.sin, PI = Math.PI;
 const lim = (a, b, x) => Math.max(0, Math.min(1, (x - a) / (b - a))), ss = (a, b, x) => { const t = lim(a, b, x); return t * t * (3 - 2 * t); };
 const P = (x, y, front) => ({ d: [x, y], hand: 'fist', ...(front ? { front: 1 } : {}) }), en = (t, L) => { let r = L[0][1]; for (const [a, v] of L) if (t >= a) r = v; return r; };
 // turnos de la bronca: [desde, hasta, quién]. Regla: primero el giro (E, abajo) y .35 s después la cara nueva
@@ -8,10 +8,10 @@ const habla = (t, q) => TUR.some(([a, b, w]) => w === q && t >= a && t < b), voz
 const DX = -.42, pos = { ni: [-.50, 0, .30], lv: [.13, 0, .05], b2: [.60, .38, -.62], cp: [1.12, 0, .02], b1: [1.78, 0, .14] };
 const nuevo = who => ({ who, id: who, zBias: .3, foot: [+(pos[who][0] + DX).toFixed(3), pos[who][1], pos[who][2]], look: [0, 0], head: [0, 0, 0], lean: 0, squash: 0 });
 const ACT = {
-  cp(t, c) { const h = habla(t, 'cp'), k = Math.abs(S(t * 8)); c.face = en(t, [[0, 'k_chulo'], [.55, 'k_rabia'], [T_NI + .75, 'k_sorpresa'], [T_NI + 1.45, 'k_rabia'], [T_B1 + .75, 'k_sorpresa'], [T_B1 + 1.45, 'k_malvado'], [T_CAM + .75, 'k_rabia']]);
+  cp(t, c) { const h = habla(t, 'cp'), k = S(t * 6.5) ** 2; c.face = en(t, [[0, 'k_chulo'], [.55, 'k_rabia'], [T_NI + .75, 'k_sorpresa'], [T_NI + 1.45, 'k_rabia'], [T_B1 + .75, 'k_sorpresa'], [T_B1 + 1.45, 'k_malvado'], [T_CAM + .75, 'k_rabia']]);
     if (t < .55) return [P(140, 170), P(140, 170)]; if (t < T_NI + .7) { if (h) { c.talk = voz(t); c.lean = -1.5 - k; c.head = [-2, 6 * k, -1.5]; return [P(250, -80 - 90 * k), P(150, -170 + 60 * k)]; } c.lean = 1.5; return [P(140, 160), P(140, 160)]; }
     if (t < T_NI + 1.45) { c.squash = -.03; return [P(200, -60), P(200, -40)]; } if (t < T_B1 + .7) { c.lean = -2; return [P(140, 170), P(150, 160)]; } if (t < T_B1 + 1.45) { c.squash = -.03; return [P(190, -60), P(200, -80)]; } if (t < T_CAM + .7) return [P(-150, 120 + 12 * S(t * 7), 1), P(-150, 90 - 12 * S(t * 7), 1)]; return [P(140, 170), P(140, 170)]; },
-  lv(t, c) { const h = habla(t, 'lv'), k = Math.abs(S(t * 8)); c.face = en(t, [[0, 'k_contento'], [1.0, 'k_sorpresa'], [1.6, 'k_preocupado'], [T_NI + .32, 'k_malvado'], [T_NI + 1.5, 'k_chulo'], [T_B1 + .6, 'k_sorpresa'], [T_B1 + 1.4, 'k_malvado'], [T_CAM + .65, 'k_chulo']]);
+  lv(t, c) { const h = habla(t, 'lv'), k = S(t * 6.5) ** 2; c.face = en(t, [[0, 'k_contento'], [1.0, 'k_sorpresa'], [1.6, 'k_preocupado'], [T_NI + .32, 'k_malvado'], [T_NI + 1.5, 'k_chulo'], [T_B1 + .6, 'k_sorpresa'], [T_B1 + 1.4, 'k_malvado'], [T_CAM + .65, 'k_chulo']]);
     if (t < .95) return [P(60, 320), P(60, 320)]; if (t < 1.6) { c.lean = -3; return [P(150, 60), P(210, -150)]; } if (t < T_NI) { if (h) { c.talk = voz(t); c.lean = .5 + k; c.head = [0, 6 * k, 1]; return [P(200, 60 - 60 * k), P(170, -40 - 70 * k)]; } c.lean = -2; return [P(120, 180), P(150, 120)]; }
     if (t < T_NI + 1.5) { c.lean = -3; return [P(255, 40 + 8 * S(t * 12)), P(120, 180)]; } if (t < T_CAM + .4) return [P(-140, 150, 1), P(-150, 200, 1)]; return [P(60, 330), P(120, 180)]; },
   ni(t, c) { c.face = en(t, [[0, 'k_chulo'], [T_NI + .35, 'k_sorpresa'], [T_NI + 1.0, 'k_preocupado'], [T_B1 + .1, 'k_contento'], [T_CAM + .5, 'k_malvado']]);
@@ -19,7 +19,7 @@ const ACT = {
   b2(t, c) { c.lean = t > .6 && t < T_NI ? -3.5 : 0;   // se aparta una vez para ver por el hueco, sin balancearse
     c.face = en(t, [[0, 'k_chulo'], [1.05, 'k_preocupado'], [T_NI + .6, 'k_sorpresa'], [T_NI + 1.35, 'k_malvado'], [T_B1 + .65, 'k_sorpresa'], [T_B1 + 1.5, 'k_chulo'], [T_CAM + .85, 'k_malvado']]); return t < T_NI ? [P(-20, 380), P(130, 190)] : [P(130, 190), P(130, 190)]; },
   b1(t, c) { c.face = en(t, [[0, 'k_contento'], [1.1, 'k_chulo'], [T_NI + .85, 'k_malvado'], [T_B1 + .4, 'k_sorpresa'], [T_B1 + 1.0, 'k_miedo'], [T_CAM + .3, 'k_contento'], [T_CAM + .95, 'k_chulo']]);
-    if (t < T_B1 + .4) return [P(-150, 200, 1), P(-130, 170, 1)]; if (t < T_B1 + 1.0) { c.squash = -.05; return [P(170, 40), P(190, 20)]; } if (t < T_CAM + .2) { const k = 1.6 * S(t * 42); c.head = [k, 6, 0]; return [P(-150, 95, 1), P(-150, 75, 1)]; } return [P(-150, 200, 1), P(150, 160)]; } };
+    if (t < T_B1 + .4) return [P(-150, 200, 1), P(-130, 170, 1)]; if (t < T_B1 + 1.0) { c.squash = -.05; return [P(170, 40), P(190, 20)]; } if (t < T_CAM + .2) { c.head = [0, 6, 0]; return [P(-150, 95, 1), P(-150, 75, 1)]; } return [P(-150, 200, 1), P(150, 160)]; } };
 const F = []; for (let n = 0; n < Math.round(D * FPS); n++) { const t = n / FPS, f = JSON.parse(JSON.stringify(B)), T = 16.2 + t; f.t = T; if (f.ej) f.ej.T = T; if (f.tela) f.tela.T = T; f.fx = []; f.bgfx = null; f.pos = { ...(f.pos || {}), cajon: [+(.62 + DX).toFixed(3), 0, -.62] }; f.hide = [...(f.hide || []), 'barril'];
   const q = ss(-1, D, t), a = ss(T_NI, T_NI + .9, t) * (1 - ss(T_B1, T_B1 + .8, t)), b = ss(T_B1, T_B1 + .9, t) * (1 - ss(T_CAM - .2, T_CAM + .6, t)), z = ss(T_CAM, T_CAM + 1.2, t);
   f.p = [+(DX + .56 + .12 * q - .09 * a + .07 * b).toFixed(4), +(1.55 - .05 * z).toFixed(4), +(6.72 - .10 * z - .1 * q).toFixed(4)]; f.l = [+(DX + .66 - .02 * a + .02 * b).toFixed(4), 1.06, -.4]; f.fov = 47;
@@ -29,5 +29,5 @@ for (const [a, , w] of TUR) E.push({ t: a + .15, quien: 'b2', a: w, cab: .4 }); 
 E.push({ t: T_NI, quien: 'lv', a: 'ni' }, { t: T_NI + .2, quien: 'b2', a: 'ni' }, { t: T_NI + .38, quien: 'cp', a: 'ni' }, { t: T_NI + .5, quien: 'b1', a: 'ni' }, { t: T_NI + 1.0, quien: 'ni', a: { dir: [-.6, .5] } }, { t: T_B1 - .3, quien: 'ni', a: 'b1' },
   { t: T_B1 + .22, quien: 'lv', a: 'b1' }, { t: T_B1 + .28, quien: 'b2', a: 'b1' }, { t: T_B1 + .38, quien: 'cp', a: 'b1' }, { t: T_B1 + 1.3, quien: 'b1', a: { dir: [.9, .1] } },
   { t: T_CAM - .05, quien: 'b1', a: 'camara' }, { t: T_CAM + .15, quien: 'ni', a: 'camara' }, { t: T_CAM + .3, quien: 'lv', a: 'camara' }, { t: T_CAM + .4, quien: 'cp', a: 'camara' }, { t: T_CAM + .5, quien: 'b2', a: 'camara' });
-miradas(F, E, FPS, R); vivir(F, FPS); golpes(F, [{ quien: 'cp', t: T_NI + .78, tipo: 'casco', fuerza: .45 }, { quien: 'b1', t: T_B1 + .42, tipo: 'casco', fuerza: .55 }]);
+miradas(F, E, FPS, R); vivir(F, FPS); golpes(F, [{ quien: 'cp', t: T_NI + .78, tipo: 'casco', fuerza: .32 }, { quien: 'b1', t: T_B1 + .42, tipo: 'casco', fuerza: .4 }]); codos(F, FPS);
 const A = tapados(F, R); console.log(F.length, A.length ? '\nTAPADOS:\n' + A.join('\n') : 'nadie tapado'); fs.writeFileSync(process.argv[4], JSON.stringify(F));
