@@ -1220,7 +1220,7 @@ Datos de esta versión:
 - `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
 
 ## PERSONAJES v2 (24-12-2026): TODO APROBADO, se usa en todos los vídeos nuevos («Úsalas a partir de ahora»)
-- Cómo se pone: `proyectos/personajes_v2/LEEME.md` (`poner.py`). Ideas de mejora contadas el 24-12 y sin hacer: andares propios de cada personaje, secundarios que reaccionan, suciedad que crece con la historia (esta ya aprobada). Falta que elija.
+- Cómo se pone: `proyectos/personajes_v2/LEEME.md` (`poner.py`). Ideas de mejora contadas el 24-12 y sin hacer: andares propios de cada personaje, secundarios que reaccionan, suciedad que crece con la historia (esta ya aprobada). El usuario (24-12): «Haz las mejoras menos la 1» → SÍ a secundarios que reaccionan, golpes y caídas con gracia y suciedad que crece; NO a los andares propios (no volver a proponerlos). En marcha: `pj_v5.js`.
 - El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
 - **Brazos y piernas: se quedan como siempre (línea fina).** El usuario vio mangas y pantalón y dijo «los quiero mantener así»; no volver a proponerlo.
 - (24-12) «Piensa más mejoras» → segunda tanda (luz de lado, cascos golpeados y barro, rasgo propio de cada uno, pluma/bigote con retraso, se ensucian con la historia): **APROBADA, «Me gustan las mejoras»**. Usarla en los vídeos nuevos, desde el 95.
