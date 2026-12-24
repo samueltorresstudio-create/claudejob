@@ -1,24 +1,24 @@
-VÍDEO 95 · LA ANILLA · trincheras, 1.ª Guerra Mundial · guion v1 (24-12-2026) · INVENTADO y verosímil
+VÍDEO 95 · LA ANILLA · trincheras, 1.ª Guerra Mundial · guion v2 (24-12-2026), con los arreglos del crítico · INVENTADO y verosímil
 Base: las granadas se devolvían (documentado). Nadie ha comprobado que se usara este truco: no decir que pasó. Parte de la premisa de «El cardo» (guardada por el usuario): el enemigo devuelve las granadas.
 
 === TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
-Este soldado le lanza su última granada a una ametralladora… sin quitarle la anilla.
+Este soldado le lanza su última granada a la ametralladora que los acribilla… sin quitarle la anilla.
 [angry] Su sargento se tira de los pelos: «¡Era la última… y se la has regalado!»
-Él ni parpadea: «La granada, sí. La anilla es mía.»
+Él ni parpadea: «Regalada, no. Prestada.»
 Y se pone más raro. Se tumba en el barro… y se enrolla un hilo en el dedo.
-[sarcastic] Los demás ya le llaman «el pescador». «Oye, pescador, ¿pican?»
+[sarcastic] Los demás ya le llaman «el pescador». «Pescador, ¿pican?»
 Enfrente, el ametrallador está teniendo el día más fácil de su guerra: cada granada que le tiran… la caza al vuelo y la devuelve.
-Pero esta no echa humo. Ve la anilla puesta… y se parte de risa: «¡Ni encenderla saben!»
-Y se la guarda en su caja.
+Pero esta llega rebozada en barro… y con la anilla puesta.
+Se parte de risa: «¡Ni usarlas saben! Esta me la quedo.» Y la guarda en su caja.
 [tense] «¡Tira ya!», le suplica el sargento. «Todavía no.»
-La tapa se cierra… y ese es su error.
-Verás: es como un tubo de confeti. No hace nada… hasta que alguien tira del hilo.
+[serious] La tapa se cierra… y ese es su error.
+Verás: una chispa sola no es nada. Dentro de una caja de fuegos artificiales… es otra cosa.
 Y en esa caja hay otras cien granadas.
-[tense] Así que el pescador tira… clic.
+[tense] El pescador tira… clic.
 El ametrallador abre la caja. Cien granadas. Una sin anilla. ¿Cuál?
 [excited] ¡BUM! El nido entero salta por los aires.
 Y por el barro vuelve la anilla, dando saltitos… hasta su dedo.
 [deadpan] El sargento se quita el casco: «Enhorabuena… ¿quién es la afortunada?»
 ===== FIN DEL TEXTO PARA GRABAR =====
 MOMENTO ESPECIAL: «clic… ¡BUM!»: silencio, el hilo tenso, el ametrallador buscando a dos manos entre cien granadas, y el nido que salta entero, con la ametralladora girando por el cielo.
-LÓGICA: si la lanza bien, vuelve. Con la anilla puesta, no hay prisa ni humo: se la queda. El hilo es fino y del color del barro. Espera a que esté en la caja porque ahí no se puede encontrar a tiempo.
+LÓGICA: el barro tapa el hilo. La tapa cerrada sujeta la granada: el tirón saca solo la anilla (se tiene que ver el hilo pillado por la tapa). Si la lanza bien, vuelve. Con la anilla puesta, no hay prisa ni humo: se la queda. El hilo es fino y del color del barro. Espera a que esté en la caja porque ahí no se puede encontrar a tiempo.

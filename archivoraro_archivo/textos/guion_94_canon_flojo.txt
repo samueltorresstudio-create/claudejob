@@ -1,4 +1,4 @@
-VÍDEO 94 · EL CAÑÓN FLOJO · asedio, siglo XVII · guion v1 (24-12-2026)
+VÍDEO 94 · EL CAÑÓN FLOJO · asedio, siglo XVII · guion v2 (24-12-2026), con los arreglos del crítico
 Encargo del usuario: «hazla entera sin preguntar». Base real: tiro de rebote de Vauban (Philippsburg 1688, Ath 1697). Personaje, cantidad de pólvora y las cinco ruedas de un tiro: INVENTADO.
 
 === TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
@@ -7,15 +7,14 @@ Este artillero tira al suelo la mitad de la pólvora de su único cañón… con
 Él ni levanta la vista: «Es que llega con demasiadas ganas.»
 Arriba, el general enemigo desayuna tranquilo: cada bala se clava en su muralla… y ahí se queda.
 Y se pone más raro. De noche arrastra el cañón hasta una esquina… donde no hay nada que romper.
-[sarcastic] Los demás ya le llaman «el flojo». «Oye, flojo, ¿la tiramos con la mano?»
+[sarcastic] Los demás ya le llaman «el flojo». «¿La tiramos con la mano?»
 [tense] Amanece… y un cañón enemigo empieza a girar hacia él. Solo tiene un tiro.
 Enciende la mecha… y ¡pof!
 La bala va tan despacio que el general la saluda con el sombrero.
-[serious] Y ese es su error.
-Verás: en la bolera no tiras la bola contra la pared. La haces rodar por el pasillo… donde están los bolos.
+Verás: en la bolera, si lanzas la bola con demasiadas ganas, sale volando. Flojita… rueda por el pasillo hasta los bolos.
 Y desde esa esquina se ve el pasillo de la muralla… con los cinco cañones en fila.
-[excited] La bala entra, bota… y les parte las ruedas. Uno. Dos. ¡Y cinco!
-Y llega rodando a las botas del general.
+[excited] Doce kilos de hierro entran botando… y les parten las ruedas. Uno. Dos. ¡Y cinco!
+La bala llega rodando a las botas del general.
 [deadpan] El sargento tira otro puñado de pólvora: «¿Y si le quitamos un poco más?»
 ===== FIN DEL TEXTO PARA GRABAR =====
 MOMENTO ESPECIAL: «La bala entra… Cinco»: la cámara va pegada a la bala, a ras de suelo, por el pasillo de la muralla; cada cañón se desploma con su rueda saltando hacia la cámara y artilleros saltando por encima.
