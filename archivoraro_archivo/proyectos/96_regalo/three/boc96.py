@@ -52,6 +52,7 @@ E("10_bala", [2.52, 1.78, 4.3], [2.54, 1.20, 1.4], 41, "noche96", [PH("rm", R10,
 # 11 apunta y contiene la respiración
 F11 = [.45, PY, -14.1]
 E("11_apunta", [.80, 11.80, -10.1], [.78, 11.45, -14.4], 42, "selva", [PH("fk", F11, "k_malvado", look=[.7, .3], lean=5, **fusil([520, 1300], 15, 250, 1.2))], pos=dict(cajaB=[2.0, PY, -14.9]))
+E("11b_mira", [.6, 11.7, -13.6], [-.05, .92, .5], 8.6, "selva", [PH("sa", [-.05, 0, .55], "k_preocupado", F(130, -60), F(120, -40), cas=1, look=[0, -.6])], pos=dict(cajaB=NOCAJA), fx=[dict(t="mira", cy=860, r=490)], hide=["rama4", "rama3", "rama2"])
 # 12 momento especial A: dentro del cañón, la bala se enciende
 E("12_ME_dentro", [X2 + 2.3, 3.1, -3.6], [X2 + .05, -.05, -9.3], 48, "tubo", [], rojo=dict(p=[X2, 1.0, -9.4], i=3.5), fx=[dict(t="ascua96", p=[X2, .5, -9.6], r=1.15, a=.75)])
 # 13 momento especial B: el cañón se abre como un plátano y la onda arranca las hojas
