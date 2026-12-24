@@ -8,15 +8,19 @@
     const boca = S.filter(P => y(P) > 888), r = S.filter(P => y(P) <= 888).sort((a, b) => y(a) - y(b)), cej = r.slice(0, 2).sort((a, b) => x(a) - x(b)), ojos = r.slice(2), m = ojos.length ? caja(ojos).x : 620;
     return C[f] = { boca, cejI: [cej[0]], cejD: [cej[1]], ojoI: ojos.filter(P => x(P) < m), ojoD: ojos.filter(P => x(P) >= m) }; }
   const pinta = (L, c, d, sx, sy) => L.map(P => 'M' + P.map(([x, y]) => (d.x + (x - c.x) * sx).toFixed(1) + ',' + (d.y + (y - c.y) * sy).toFixed(1)).join('L') + 'Z').join('');
-  function mezcla(a, b, u) { const A = piezas(a), B = piezas(b), e = u * u * (3 - 2 * u), sale = u < .5, N = sale ? A : B, k = Math.abs(2 * u - 1); let s = '';
+  // ojo cerrado de parpadeo: trazo con el grosor de siempre (aplastar el ojo dejaba un hilo finísimo)
+  const cerrado = (x, y, w = 122, g = 11) => { const A = [], B = [], n = 16; for (let i = 0; i <= n; i++) { const q = i / n * 2 - 1, h = 12 * (1 - q * q) - 5, r = g * (1 - .28 * q * q); A.push([x + q * w / 2, y + h - r]); B.push([x + q * w / 2, y + h + r]); }
+    const pu = s => [...Array(7)].map((_, i) => { const t = -Math.PI / 2 + Math.PI * (i + 1) / 8, r = g * .72; return [x + s * (w / 2 + r * Math.cos(t)), y - 5 + s * r * Math.sin(t)]; }); return 'M' + [...A, ...pu(1), ...B.reverse(), ...pu(-1)].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z'; };
+  function mezcla(a, b, u, solo) { const A = piezas(a), B = piezas(b), e = u * u * (3 - 2 * u), sale = u < .5, N = sale ? A : B, k = Math.abs(2 * u - 1); let s = '';
     for (const r of ['cejI', 'cejD', 'ojoI', 'ojoD', 'boca']) { if (!N[r].length || !N[r][0]) continue; const c = caja(N[r]), ca = A[r][0] ? caja(A[r]) : c, cb = B[r][0] ? caja(B[r]) : c, d = { x: ca.x + (cb.x - ca.x) * e, y: ca.y + (cb.y - ca.y) * e };
-      const sy = r[0] === 'c' ? 1 : r === 'boca' ? .35 + .65 * k : .1 + .9 * k; s += pinta(N[r], c, d, r === 'boca' ? .8 + .2 * k : 1, sy); }
+      if (r[0] === 'o' && k < .5) { s += cerrado(d.x, d.y + 6); continue; }
+      const kb = solo ? 1 : k, sy = r[0] === 'c' ? 1 : r === 'boca' ? .55 + .45 * kb : .35 + .65 * k; s += pinta(N[r], c, d, r === 'boca' ? .85 + .15 * kb : 1, sy); }
     return s; }
   // con bigote grande: en las caras nuevas suben ojos y cejas y bajan bigote y boca, para que el bigote no tape los ojos
   const BAJA = { k_carcajada: 18, k_dolor: 28, k_malvado: 32, k_triste: 12, k_preocupado: 14, k_miedo: 26, k_guino: 20, k_orgullo: 14 }, SUBE = 34;
   const conBigote = f => { if (!window.__BIG || !BAJA[f] || !CARAS_CALCO[f]) return f; const k = f + '#b'; if (!CARAS_CALCO[k]) CARAS_CALCO[k] = CARAS_CALCO[f].split(/(?=M)/).filter(s => s.trim()).map(pares).map(P => { const d = caja([P]).y > 888 ? BAJA[f] : -SUBE; return 'M' + P.map(([x, y]) => x.toFixed(1) + ',' + (y + d).toFixed(1)).join('L') + 'Z'; }).join(''); return k; };
-  const _f = faceT; faceT = function (f, o, id) { f = conBigote(f); let T = window.__CARA; if (T) T = { de: conBigote(T.de), u: T.u }; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || T.de === f || T.u >= 1) return _f(f, o, id);
-    CARAS_CALCO.__t = mezcla(T.de, f, T.u); return _f('__t', Object.assign({}, o, { talk: 0, blink: 0, faceFrom: null }), id); };
+  const _f = faceT; faceT = function (f, o, id) { f = conBigote(f); let T = window.__CARA; if (T) T = { de: conBigote(T.de), u: T.u, solo: T.solo }; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || (T.de === f && !T.solo) || T.u >= 1) return _f(f, o, id);
+    CARAS_CALCO.__t = mezcla(T.de, f, T.u, T.solo); return _f('__t', Object.assign({}, o, { talk: 0, blink: 0, faceFrom: null }), id); };
   // la pluma es lo primero que dibuja cada gorro (n trazos) y gira sobre su base
   const PLUMA = { cp: [2, 610, 200], cpB: [2, 610, 200], gn: [2, 630, 215], b2: [1, 770, 380] };
   for (const [k, [n, x, y]] of Object.entries(PLUMA)) { const K = CAST82[k]; if (!K) continue; const h = K.hat;

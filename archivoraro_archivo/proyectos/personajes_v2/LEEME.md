@@ -20,5 +20,5 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 - Personajes con bigote (`cp`, `cpB`, `gn`): `pj_v4.js` sube los ojos y baja el bigote en las caras nuevas para que no los tape. Si se crea otro personaje con bigote grande, añadirlo a `__BIG`.
 - Las cinco de siempre no se han tocado.
 - **Movimiento**: `mov_v2.js` (`vivir(fotogramas, 30)`: muelles en cabeza, tronco y manos, respiración, parpadeo, y datos de cambio de cara, pluma y bigote) + `pj_v4.js` (los dibuja: cambio de cara con parpadeo en 6 fotogramas; pluma y bigote con retraso). Si una mano toca o sujeta algo: `ch.fijo = true`.
-- **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`).
+- **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`). Revisados los 240 fotogramas y los cambios de cara ampliados. Los ojos NO se aplastan al parpadear (quedaban hilos finos): se cambian por un trazo de ojo cerrado (`cerrado` en `pj_v4.js`).
 - Orden de carga en `compNN.html`: `caras_v4.js` ANTES de `caras82.js`; tras `fxNN.js`: `pj_v2.js`, `pj_v3.js`, `reparto…`, `pj_v4.js`; y añadir las caras nuevas a `CARAS_OK83`.
