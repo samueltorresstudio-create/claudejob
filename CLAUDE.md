@@ -8,6 +8,7 @@ Este repo es el taller del canal **«Archivo Raro»** (TikTok @archivoraro9 y Yo
 
 - Responde siempre en **español de España, directo y breve**. NUNCA en inglés, ni siquiera en mensajes cortos de estado («todo bien», «subiendo…»): el usuario lo pidió expresamente.
 - Para cualquier vídeo, idea, guion, portada o descripción usa la skill **`archivoraro`** (`.claude/skills/archivoraro/`). El estilo por defecto es el **ESTILO 3D** (`references/estilo3d.md`).
+- **Equipo de agentes (el usuario, 24-12-2026):** en cada vídeo nuevo (desde el 94) lanza SIEMPRE a los agentes de `.claude/agents/`, cada uno en su paso, sin que lo pida. Tú eres el director. Reparto y normas en `.claude/skills/archivoraro/references/equipo.md`.
 - Rama de trabajo: `claude/archivoraro-skill`. Guarda allí todo lo que aprendas (commit y push).
 - **Cámara: máximo 2 cortes por vídeo; el resto, la cámara viaja de un plano a otro sin cortar.**
 - **Nada normal: cada vídeo lleva un EFECTO ESPECIAL espectacular (2–4 s) y todo entra de forma extravagante** (semilla → árbol al instante). Cuando el efecto esté hecho, se le pasa al usuario un clip solo de ese momento. Ver SKILL.md y `referencias/ref_efectos_ricksclips/ANALISIS.md`.

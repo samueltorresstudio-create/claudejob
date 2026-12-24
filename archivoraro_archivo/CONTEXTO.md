@@ -1194,3 +1194,7 @@ Datos de esta versión:
   - Por mejorar al animar: en el aire el general se ve de pie delante del sillón (tiene que ir sentado); al trompetista, que se le vea salir del ataúd; bajo la colina, manchas negras en la unión de las capas de tierra.
   - SIGUIENTE: clip del momento especial (mecha → colina que salta → general volando → cae ante su cruz) con sonido y subtítulos → vídeo entero sin voz → MP3 → final.
 - 24-12: «Piensa 10 más pero q no sean básicas y las sepa todo el mundo… algo q hicieran los soldados antes y parecía absurdo pero realmente funcionaba» → tanda 51 (`textos/ideas_2026-12-24_guerras_tanda51_diez_absurdas_reales.md`), con fuentes. RECOMENDADA: la 1, «La serpentina» (Irak 2006: serpentina en espray para ver los hilos de las bombas). Sigue sin contestar sobre «El castillo sin puerta» (tanda 50, n.º 1). El siguiente vídeo libre es el 94 (el 93 es «El enterrador», en otra sesión). Esperando respuesta.
+
+## EQUIPO DE AGENTES (24-12-2026)
+- El usuario: «Quiero crear un equipo de agentes para q trabajen en mis vídeos. Cada agente q tenga su función y la haga constantemente cuando se crea un vídeo». Creados 7 en `.claude/agents/`: guionista, critico, decorador, animador, sonidista, revisor y publicista. El chat principal es el director. Orden y normas en `.claude/skills/archivoraro/references/equipo.md`.
+- Se usan solos en cada vídeo nuevo, desde el 94. Los vídeos 89-93 no cambian. Aún no se ha hecho ningún vídeo entero con el equipo: el 94 es el estreno.
