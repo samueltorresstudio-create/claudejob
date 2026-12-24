@@ -12,15 +12,18 @@
     for (const r of ['cejI', 'cejD', 'ojoI', 'ojoD', 'boca']) { if (!N[r].length || !N[r][0]) continue; const c = caja(N[r]), ca = A[r][0] ? caja(A[r]) : c, cb = B[r][0] ? caja(B[r]) : c, d = { x: ca.x + (cb.x - ca.x) * e, y: ca.y + (cb.y - ca.y) * e };
       const sy = r[0] === 'c' ? 1 : r === 'boca' ? .35 + .65 * k : .1 + .9 * k; s += pinta(N[r], c, d, r === 'boca' ? .8 + .2 * k : 1, sy); }
     return s; }
-  const _f = faceT; faceT = function (f, o, id) { const T = window.__CARA; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || T.de === f || T.u >= 1) return _f(f, o, id);
+  // con bigote grande: en las caras nuevas suben ojos y cejas y bajan bigote y boca, para que el bigote no tape los ojos
+  const BAJA = { k_carcajada: 18, k_dolor: 28, k_malvado: 32, k_triste: 12, k_preocupado: 14, k_miedo: 26, k_guino: 20, k_orgullo: 14 }, SUBE = 34;
+  const conBigote = f => { if (!window.__BIG || !BAJA[f] || !CARAS_CALCO[f]) return f; const k = f + '#b'; if (!CARAS_CALCO[k]) CARAS_CALCO[k] = CARAS_CALCO[f].split(/(?=M)/).filter(s => s.trim()).map(pares).map(P => { const d = caja([P]).y > 888 ? BAJA[f] : -SUBE; return 'M' + P.map(([x, y]) => x.toFixed(1) + ',' + (y + d).toFixed(1)).join('L') + 'Z'; }).join(''); return k; };
+  const _f = faceT; faceT = function (f, o, id) { f = conBigote(f); let T = window.__CARA; if (T) T = { de: conBigote(T.de), u: T.u }; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || T.de === f || T.u >= 1) return _f(f, o, id);
     CARAS_CALCO.__t = mezcla(T.de, f, T.u); return _f('__t', Object.assign({}, o, { talk: 0, blink: 0, faceFrom: null }), id); };
   // la pluma es lo primero que dibuja cada gorro (n trazos) y gira sobre su base
   const PLUMA = { cp: [2, 610, 200], cpB: [2, 610, 200], gn: [2, 630, 215], b2: [1, 770, 380] };
   for (const [k, [n, x, y]] of Object.entries(PLUMA)) { const K = CAST82[k]; if (!K) continue; const h = K.hat;
     K.hat = id => { const s = h(id), g = (window.__VIDA || {}).pluma; if (!g) return s; let i = 0; for (let j = 0; j < n; j++) i = s.indexOf('/>', i) + 2; return `<g transform="rotate(${g.toFixed(2)},${x},${y})">${s.slice(0, i)}</g>${s.slice(i)}`; }; }
   for (const k of ['cp', 'cpB', 'gn']) { const K = CAST82[k]; if (!K || !K.faceTop) continue; const t = K.faceTop;
-    K.faceTop = (id, f) => { const s = t(id, f), g = (window.__VIDA || {}).bigote || 0, T = window.__CARA, m = calcoGeom(f); let dx = 0, dy = 0;
-      if (T && T.u < 1 && CARAS_CALCO[T.de] && m) { const a = calcoGeom(T.de).m, e = T.u * T.u * (3 - 2 * T.u); dx = (a[0] - m.m[0]) * (1 - e); dy = (Math.min(a[1], 1010) - Math.min(m.m[1], 1010)) * (1 - e); }
+    K.faceTop = (id, f) => { const s = t(id, f), g = (window.__VIDA || {}).bigote || 0, T = window.__CARA, m = calcoGeom(f); let dx = 0, dy = BAJA[f] || 0;
+      if (T && T.u < 1 && CARAS_CALCO[T.de] && m) { const a = calcoGeom(T.de).m, e = T.u * T.u * (3 - 2 * T.u); dx = (a[0] - m.m[0]) * (1 - e); dy += (Math.min(a[1], 1010) + (BAJA[T.de] || 0) - Math.min(m.m[1], 1010) - dy) * (1 - e); }
       return `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) rotate(${g.toFixed(2)},${m ? m.m[0] : 600},${m ? m.m[1] : 960})">${s}</g>`; }; }
-  const _pj = PJ82; PJ82 = function (ch) { window.__CARA = ch.cara || null; window.__VIDA = ch.vida || null; try { return _pj(ch); } finally { window.__CARA = window.__VIDA = null; } };
+  const _pj = PJ82; PJ82 = function (ch) { window.__CARA = ch.cara || null; window.__VIDA = ch.vida || null; window.__BIG = /^(cp|cpB|gn)$/.test(ch.who); window.__LAG = ch.lagrima; try { return _pj(ch); } finally { window.__CARA = window.__VIDA = window.__LAG = null; window.__BIG = false; } };
 })();

@@ -15,7 +15,10 @@ Hojas: `mas_mejoras.jpg` y `mas_mejoras_en_escena.jpg`. Descartado por feo: plie
 
 ## Expresiones nuevas y mejor movimiento (24-12-2026), PENDIENTE de su «sí»
 El usuario: «Me gustan las mejoras. También querría crear más expresiones y mejores movimiento. Las expresiones q se parezcan como las de ahora».
-- **Expresiones** (`expresiones.jpg`, se rehace con `caras_hoja.js`): 6 rescatadas de `engine_3d/pj99/caras_nuevas.js` (preocupado, miedo, guiño, duda = `k_dudoso`, carcajada, pasmado = `k_saltones`) y 6 nuevas en `caras_v4.js` (`k_triste`, `k_malvado`, `k_dolor`, `k_orgullo`, `k_asco`, `k_alucina`), generadas por `hacer_caras_v4.js` con piezas EXACTAS de las aprobadas. Las prohibidas siguen prohibidas (`k_decidido`, `k_chulo2`, `k_abiertos`…).
+- **Primera versión de las caras: RECHAZADA** («Son raras las caras. Como mal dibujadas»). Eran 12, con piezas de las aprobadas giradas y estiradas: bordes a picos, ojos en gancho, bocas torcidas. No repetir ese método ni usar `k_dudoso`, `k_saltones`, `k_asco`, `k_alucina`.
+- **Segunda versión** (`expresiones.jpg`, `caras_hoja.js`): 8 caras en `caras_v4.js` (`k_carcajada, k_triste` con lágrima, `k_preocupado, k_miedo, k_malvado, k_dolor, k_guino, k_orgullo`), generadas por `hacer_caras_v4.js` con un pincel de trazo liso y puntas redondas, al tamaño y grosor de las aprobadas, y sus ojos de chulo y cejas de rabia con el borde alisado. Mirarlas SIEMPRE ampliadas antes de enseñarlas.
+- Personajes con bigote (`cp`, `cpB`, `gn`): `pj_v4.js` sube los ojos y baja el bigote en las caras nuevas para que no los tape. Si se crea otro personaje con bigote grande, añadirlo a `__BIG`.
+- Las cinco de siempre no se han tocado.
 - **Movimiento**: `mov_v2.js` (`vivir(fotogramas, 30)`: muelles en cabeza, tronco y manos, respiración, parpadeo, y datos de cambio de cara, pluma y bigote) + `pj_v4.js` (los dibuja: cambio de cara con parpadeo en 6 fotogramas; pluma y bigote con retraso). Si una mano toca o sujeta algo: `ch.fijo = true`.
 - **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`).
 - Orden de carga en `compNN.html`: `caras_v4.js` ANTES de `caras82.js`; tras `fxNN.js`: `pj_v2.js`, `pj_v3.js`, `reparto…`, `pj_v4.js`; y añadir las caras nuevas a `CARAS_OK83`.
