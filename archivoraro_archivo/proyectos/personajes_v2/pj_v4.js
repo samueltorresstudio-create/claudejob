@@ -1,0 +1,26 @@
+// pj_v4.js (24-12-2026) · PROPUESTA: cambio de cara con parpadeo y pluma/bigote que se mueven con retraso. Va DESPUÉS de pj_v3.js.
+// Lee de cada personaje: ch.cara = { de, u } (u 0..1, cara anterior → ch.face) y ch.vida = { pluma, bigote } en grados. Los calcula mov_v2.js.
+(() => {
+  const pares = q => { const n = q.match(/-?[\d.]+/g).map(Number), P = []; for (let i = 0; i + 1 < n.length; i += 2) P.push([n[i], n[i + 1]]); return P; };
+  const C = {}, caja = L => { const p = L.flat(), x = p.map(a => a[0]), y = p.map(a => a[1]); return { x: (Math.min(...x) + Math.max(...x)) / 2, y: (Math.min(...y) + Math.max(...y)) / 2 }; };
+  // reparte las piezas de una cara: boca (con dientes), cejas (izq, der) y ojos (izq, der)
+  function piezas(f) { if (C[f]) return C[f]; const S = CARAS_CALCO[f].split(/(?=M)/).filter(s => s.trim()).map(pares), y = P => caja([P]).y, x = P => caja([P]).x;
+    const boca = S.filter(P => y(P) > 888), r = S.filter(P => y(P) <= 888).sort((a, b) => y(a) - y(b)), cej = r.slice(0, 2).sort((a, b) => x(a) - x(b)), ojos = r.slice(2), m = ojos.length ? caja(ojos).x : 620;
+    return C[f] = { boca, cejI: [cej[0]], cejD: [cej[1]], ojoI: ojos.filter(P => x(P) < m), ojoD: ojos.filter(P => x(P) >= m) }; }
+  const pinta = (L, c, d, sx, sy) => L.map(P => 'M' + P.map(([x, y]) => (d.x + (x - c.x) * sx).toFixed(1) + ',' + (d.y + (y - c.y) * sy).toFixed(1)).join('L') + 'Z').join('');
+  function mezcla(a, b, u) { const A = piezas(a), B = piezas(b), e = u * u * (3 - 2 * u), sale = u < .5, N = sale ? A : B, k = Math.abs(2 * u - 1); let s = '';
+    for (const r of ['cejI', 'cejD', 'ojoI', 'ojoD', 'boca']) { if (!N[r].length || !N[r][0]) continue; const c = caja(N[r]), ca = A[r][0] ? caja(A[r]) : c, cb = B[r][0] ? caja(B[r]) : c, d = { x: ca.x + (cb.x - ca.x) * e, y: ca.y + (cb.y - ca.y) * e };
+      const sy = r[0] === 'c' ? 1 : r === 'boca' ? .35 + .65 * k : .1 + .9 * k; s += pinta(N[r], c, d, r === 'boca' ? .8 + .2 * k : 1, sy); }
+    return s; }
+  const _f = faceT; faceT = function (f, o, id) { const T = window.__CARA; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || T.de === f || T.u >= 1) return _f(f, o, id);
+    CARAS_CALCO.__t = mezcla(T.de, f, T.u); return _f('__t', Object.assign({}, o, { talk: 0, blink: 0, faceFrom: null }), id); };
+  // la pluma es lo primero que dibuja cada gorro (n trazos) y gira sobre su base
+  const PLUMA = { cp: [2, 610, 200], cpB: [2, 610, 200], gn: [2, 630, 215], b2: [1, 770, 380] };
+  for (const [k, [n, x, y]] of Object.entries(PLUMA)) { const K = CAST82[k]; if (!K) continue; const h = K.hat;
+    K.hat = id => { const s = h(id), g = (window.__VIDA || {}).pluma; if (!g) return s; let i = 0; for (let j = 0; j < n; j++) i = s.indexOf('/>', i) + 2; return `<g transform="rotate(${g.toFixed(2)},${x},${y})">${s.slice(0, i)}</g>${s.slice(i)}`; }; }
+  for (const k of ['cp', 'cpB', 'gn']) { const K = CAST82[k]; if (!K || !K.faceTop) continue; const t = K.faceTop;
+    K.faceTop = (id, f) => { const s = t(id, f), g = (window.__VIDA || {}).bigote || 0, T = window.__CARA, m = calcoGeom(f); let dx = 0, dy = 0;
+      if (T && T.u < 1 && CARAS_CALCO[T.de] && m) { const a = calcoGeom(T.de).m, e = T.u * T.u * (3 - 2 * T.u); dx = (a[0] - m.m[0]) * (1 - e); dy = (Math.min(a[1], 1010) - Math.min(m.m[1], 1010)) * (1 - e); }
+      return `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) rotate(${g.toFixed(2)},${m ? m.m[0] : 600},${m ? m.m[1] : 960})">${s}</g>`; }; }
+  const _pj = PJ82; PJ82 = function (ch) { window.__CARA = ch.cara || null; window.__VIDA = ch.vida || null; try { return _pj(ch); } finally { window.__CARA = window.__VIDA = null; } };
+})();

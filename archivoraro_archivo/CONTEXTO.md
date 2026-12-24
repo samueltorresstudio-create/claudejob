@@ -1217,8 +1217,9 @@ Datos de esta versión:
 - Probado solo con respuestas simuladas de la API (falta una clave real). Los canales puestos son las cuentas de referencia de este archivo; sus @ de YouTube están sin comprobar.
 - `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
 
-## PERSONAJES v2 · propuesta (24-12-2026), PENDIENTE del «sí» del usuario
+## PERSONAJES v2 (24-12-2026): mejoras APROBADAS; expresiones y movimiento nuevos, pendientes
 - El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
 - **Brazos y piernas: se quedan como siempre (línea fina).** El usuario vio mangas y pantalón y dijo «los quiero mantener así»; no volver a proponerlo.
-- (24-12) Tras ver el clip dijo «Piensa más mejoras»: segunda tanda dibujada (luz de lado, cascos golpeados y barro, rasgo propio de cada uno) y dos ideas de movimiento solo contadas; falta que elija. Ver el `LEEME.md`, «Segunda tanda».
-- Hojas rehechas sin mangas ni pantalón y clip `personajes_en_movimiento.mp4`. NO usar en ningún vídeo hasta que diga que sí al resto. Los vídeos hechos no se han tocado.
+- (24-12) «Piensa más mejoras» → segunda tanda (luz de lado, cascos golpeados y barro, rasgo propio de cada uno, pluma/bigote con retraso, se ensucian con la historia): **APROBADA, «Me gustan las mejoras»**. Usarla en los vídeos nuevos, desde el 95.
+- (24-12) Pidió también «más expresiones» que «se parezcan como las de ahora» y «mejores movimiento»: hechas 12 caras y un clip mudo de 8 s; falta su opinión antes de usarlas. Ver `LEEME.md`, «Expresiones nuevas».
+- Hojas rehechas sin mangas ni pantalón y clip `personajes_en_movimiento.mp4`. Los vídeos hechos no se han tocado.
