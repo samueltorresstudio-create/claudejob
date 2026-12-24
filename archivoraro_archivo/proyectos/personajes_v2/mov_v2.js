@@ -1,4 +1,4 @@
-// mov_v2.js (24-12-2026) · PROPUESTA: pasa por una lista de fotogramas y da inercia a los personajes. const { vivir } = require('./mov_v2.js'); vivir(F, 30)
+// mov_v2.js (24-12-2026) · APROBADO: pasa por una lista de fotogramas y da inercia a los personajes. const { vivir } = require('./mov_v2.js'); vivir(F, 30)
 // Cabeza, tronco y manos persiguen su pose con un muelle (llegan, se pasan un poco y se asientan), cada parte con su retraso; la pluma y el bigote cuelgan de la cabeza.
 // ch.fijo = true: manos exactas (cuando tocan o sujetan algo). ch.quieto = true: no se toca.
 const muelle = (f, z) => { let x = null, v = 0; const w = 2 * Math.PI * f; const s = (T, dt) => { if (x === null) { x = T; return x; } for (let i = 0; i < 4; i++) { const h = dt / 4; v += (w * w * (T - x) - 2 * z * w * v) * h; x += v * h; } return x; }; s.v = () => v; return s; };

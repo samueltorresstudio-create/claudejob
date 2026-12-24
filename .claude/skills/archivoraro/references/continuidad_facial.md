@@ -1,5 +1,5 @@
 # Continuidad facial: las caras del personaje de la gorra roja con la «C» (orden del usuario, 06-12-2026)
-> **Para los soldados (80–83 y siguientes) manda la lista de caras aprobadas de `SKILL.md` regla de oro 4: k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza).** Lo de abajo es el origen de esas caras.
+> **Para los soldados (80–83 y siguientes) manda la lista de caras aprobadas de `SKILL.md` regla de oro 4: k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza) y las 8 nuevas de `personajes_v2/caras_v4.js` (24-12-2026).** Lo de abajo es el origen de esas caras.
 
 **Regla absoluta:** todas las caras de nuestros personajes copian EXACTAMENTE las del protagonista de la gorra roja con la «C» de las referencias de @claudeguyo («Why Pirates Carried Cheese», «Why Warships Were Painted Like Zebras»; vídeos a ×2). Fotogramas en `scratchpad/expr/` y `ref2/`. Las referencias escritas están en `ref_piratas_queso.md` §9 y `ref_cebras.md` §1 y §7.
 
@@ -81,7 +81,7 @@ Fotogramas nativos a 30 fps del vídeo de los piratas (n = fotograma, t = n/30 s
 - Comparación: `proyectos/pirata_boceto/sombras_antes_ahora.jpg`.
 
 ## 10. Caras nuevas con piezas de las aprobadas (07-12-2026)
-- El usuario: «según las caras que ya tenemos, crea 5 nuevas con el mismo estilo». Se hacen **combinando y transformando piezas reales** (cejas, ojos, bocas) de k_chulo, k_contento, k_rabia, k_sorpresa y k_esfuerzo: mismo trazo exacto, nada dibujado de cero.
+- El usuario: «según las caras que ya tenemos, crea 5 nuevas con el mismo estilo». Se hacen **combinando y transformando piezas reales** (cejas, ojos, bocas) de k_chulo, k_contento, k_rabia, k_sorpresa y k_esfuerzo: mismo trazo exacto, nada dibujado de cero. **OJO (24-12-2026): ese método falló después («raras, como mal dibujadas»). Las caras nuevas se hacen ahora con `personajes_v2/hacer_caras_v4.js`, trazo liso.**
 - `engine_3d/pj99/caras_nuevas.js` (cargar después de `caras_calco.js`): `k_preocupado` (cejas de rabia volteadas + ojos de sorpresa + puchero), `k_guino`, `k_miedo` (cejas de pena + dientes apretados), `k_dudoso` (una ceja muy subida), `k_carcajada` (boca «O» de sorpresa volteada y ancha).
 - Generador: `calco/caras_nuevas.js` (función `T` = escala, volteo, giro y desplazamiento de un grupo de piezas). Hoja: `archivoraro_archivo/proyectos/caras_nuevas/caras_nuevas.jpg` (arriba las 5 aprobadas, abajo las nuevas).
 

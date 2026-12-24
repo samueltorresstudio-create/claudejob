@@ -1219,9 +1219,10 @@ Datos de esta versión:
 - Probado solo con respuestas simuladas de la API (falta una clave real). Los canales puestos son las cuentas de referencia de este archivo; sus @ de YouTube están sin comprobar.
 - `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
 
-## PERSONAJES v2 (24-12-2026): mejoras APROBADAS; expresiones y movimiento nuevos, pendientes
+## PERSONAJES v2 (24-12-2026): TODO APROBADO, se usa en todos los vídeos nuevos («Úsalas a partir de ahora»)
+- Cómo se pone: `proyectos/personajes_v2/LEEME.md` (`poner.py`). Ideas de mejora contadas el 24-12 y sin hacer: andares propios de cada personaje, secundarios que reaccionan, suciedad que crece con la historia (esta ya aprobada). Falta que elija.
 - El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
 - **Brazos y piernas: se quedan como siempre (línea fina).** El usuario vio mangas y pantalón y dijo «los quiero mantener así»; no volver a proponerlo.
 - (24-12) «Piensa más mejoras» → segunda tanda (luz de lado, cascos golpeados y barro, rasgo propio de cada uno, pluma/bigote con retraso, se ensucian con la historia): **APROBADA, «Me gustan las mejoras»**. Usarla en los vídeos nuevos, desde el 95.
-- (24-12) Pidió también «más expresiones» que «se parezcan como las de ahora» y «mejores movimiento»: las 12 primeras caras NO gustaron («raras, como mal dibujadas»: piezas viejas giradas, bordes a picos). Rehechas: 8 con trazo liso y un clip mudo de 8 s; falta su opinión antes de usarlas. Ver `LEEME.md`, «Expresiones nuevas».
+- (24-12) Pidió también «más expresiones» que «se parezcan como las de ahora» y «mejores movimiento»: las 12 primeras caras NO gustaron («raras, como mal dibujadas»: piezas viejas giradas, bordes a picos). Rehechas: 8 con trazo liso y un clip mudo de 8 s; **APROBADAS**. Ver `LEEME.md`, «Expresiones nuevas».
 - Hojas rehechas sin mangas ni pantalón y clip `personajes_en_movimiento.mp4`. Los vídeos hechos no se han tocado.

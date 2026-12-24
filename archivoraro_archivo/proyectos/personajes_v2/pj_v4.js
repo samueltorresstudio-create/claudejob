@@ -1,4 +1,5 @@
-// pj_v4.js (24-12-2026) · PROPUESTA: cambio de cara con parpadeo y pluma/bigote que se mueven con retraso. Va DESPUÉS de pj_v3.js.
+// pj_v4.js (24-12-2026) · APROBADO: cambio de cara con parpadeo y pluma/bigote que se mueven con retraso. Va DESPUÉS de pj_v3.js.
+// En el reparto de cada vídeo (charsNN_2d.js): bigote: 1 si lleva un bigote grande en faceTop (si la función se llama «bigote…» se detecta solo) · pluma: [n, x, y] = la pluma son los n primeros trazos del gorro y gira sobre x,y.
 // Lee de cada personaje: ch.cara = { de, u } (u 0..1, cara anterior → ch.face) y ch.vida = { pluma, bigote } en grados. Los calcula mov_v2.js.
 (() => {
   const pares = q => { const n = q.match(/-?[\d.]+/g).map(Number), P = []; for (let i = 0; i + 1 < n.length; i += 2) P.push([n[i], n[i + 1]]); return P; };
@@ -22,12 +23,13 @@
   const _f = faceT; faceT = function (f, o, id) { f = conBigote(f); let T = window.__CARA; if (T) T = { de: conBigote(T.de), u: T.u, solo: T.solo }; if (!T || !CARAS_CALCO[f] || !CARAS_CALCO[T.de] || (T.de === f && !T.solo) || T.u >= 1) return _f(f, o, id);
     CARAS_CALCO.__t = mezcla(T.de, f, T.u, T.solo); return _f('__t', Object.assign({}, o, { talk: 0, blink: 0, faceFrom: null }), id); };
   // la pluma es lo primero que dibuja cada gorro (n trazos) y gira sobre su base
-  const PLUMA = { cp: [2, 610, 200], cpB: [2, 610, 200], gn: [2, 630, 215], b2: [1, 770, 380] };
-  for (const [k, [n, x, y]] of Object.entries(PLUMA)) { const K = CAST82[k]; if (!K) continue; const h = K.hat;
+  if (typeof PAL82 !== 'undefined' && PAL82.AZUL92) for (const [k, p] of Object.entries({ cp: [2, 610, 200], cpB: [2, 610, 200], gn: [2, 630, 215], b2: [1, 770, 380] })) { const K = CAST82[k]; if (K && /92$|CAMISON/.test(K.pal)) { K.pluma = K.pluma || p; if (k !== 'b2') K.bigote = 1; } }   // el reparto del 92 no lo lleva escrito
+  for (const K of Object.values(CAST82)) { if (!K.pluma || !K.hat) continue; const [n, x, y] = K.pluma, h = K.hat;
     K.hat = id => { const s = h(id), g = (window.__VIDA || {}).pluma; if (!g) return s; let i = 0; for (let j = 0; j < n; j++) i = s.indexOf('/>', i) + 2; return `<g transform="rotate(${g.toFixed(2)},${x},${y})">${s.slice(0, i)}</g>${s.slice(i)}`; }; }
-  for (const k of ['cp', 'cpB', 'gn']) { const K = CAST82[k]; if (!K || !K.faceTop) continue; const t = K.faceTop;
+  for (const K of Object.values(CAST82)) if (K.bigote === undefined && K.faceTop && /bigot|mostach|patillas|cejijunto/i.test(K.faceTop.toString())) K.bigote = 1;   // se detecta solo; bigote: 0 en el reparto lo apaga
+  for (const K of Object.values(CAST82)) { if (!K.bigote || !K.faceTop) continue; const t = K.faceTop;
     K.faceTop = (id, f) => { const s = t(id, f), g = (window.__VIDA || {}).bigote || 0, T = window.__CARA, m = calcoGeom(f); let dx = 0, dy = BAJA[f] || 0;
       if (T && T.u < 1 && CARAS_CALCO[T.de] && m) { const a = calcoGeom(T.de).m, e = T.u * T.u * (3 - 2 * T.u); dx = (a[0] - m.m[0]) * (1 - e); dy += (Math.min(a[1], 1010) + (BAJA[T.de] || 0) - Math.min(m.m[1], 1010) - dy) * (1 - e); }
       return `<g transform="translate(${dx.toFixed(1)},${dy.toFixed(1)}) rotate(${g.toFixed(2)},${m ? m.m[0] : 600},${m ? m.m[1] : 960})">${s}</g>`; }; }
-  const _pj = PJ82; PJ82 = function (ch) { window.__CARA = ch.cara || null; window.__VIDA = ch.vida || null; window.__BIG = /^(cp|cpB|gn)$/.test(ch.who); window.__LAG = ch.lagrima; try { return _pj(ch); } finally { window.__CARA = window.__VIDA = window.__LAG = null; window.__BIG = false; } };
+  const _pj = PJ82; PJ82 = function (ch) { window.__CARA = ch.cara || null; window.__VIDA = ch.vida || null; window.__BIG = !!(CAST82[ch.who] || {}).bigote; window.__LAG = ch.lagrima; try { return _pj(ch); } finally { window.__CARA = window.__VIDA = window.__LAG = null; window.__BIG = false; } };
 })();

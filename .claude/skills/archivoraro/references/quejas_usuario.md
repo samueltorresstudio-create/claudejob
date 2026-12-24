@@ -25,7 +25,7 @@ enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada quej
 
 ## B2 · PERSONAJES
 - [ ] Solo los personajes pjT aprobados; distintos por silueta (casco, gorra, boina, gafas, bigote, altura), no solo por color.
-- [ ] Caras: SOLO k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza). Sin cambiar piel ni color de rasgos.
+- [ ] Caras: SOLO k_chulo, k_contento, k_rabia, k_sorpresa (+ k_esfuerzo haciendo fuerza) y las 8 nuevas aprobadas el 24-12-2026 (carcajada, triste, preocupado, miedo, malvado, dolor, guino, orgullo). Sin cambiar piel ni color de rasgos.
 - [ ] **Manos = bolas de tinta SIN DEDOS** (nunca `hand:"open"`), tamaño normal (`hs` ≤ 1,2).
 - [ ] Gafas centradas en el ojo con todas las caras; sombreros y cascos asentados en la cabeza.
 - [ ] Objetos al tamaño real y siempre con una mano que los sujete; brazos que se vean (`front:1`, el que gesticula delante).

@@ -1,4 +1,14 @@
-# Personajes v2 · PROPUESTA (24-12-2026), pendiente del «sí» del usuario
+# Personajes v2 · APROBADO ENTERO (24-12-2026): «Úsalas a partir de ahora»
+Vale para todos los vídeos nuevos (94 incluido, que aún no tiene bocetos). Los hechos y el 93 no se tocan.
+
+## Cómo se pone en un vídeo
+1. En el taller: `python3 poner.py compNN.html repartoNN_v3.js` (mete las capas en su orden y copia los archivos; se puede repetir). El reparto se escribe como `reparto92_v3.js`: golpes del casco y un rasgo propio por personaje.
+2. En `charsNN_2d.js`: `pluma: [n, x, y]` si el gorro lleva pluma (los n primeros trazos giran sobre x,y). El bigote se detecta solo si su función se llama «bigote…»; con otro nombre, `bigote: 1`.
+3. Movimiento: `const { vivir } = require('./mov_v2.js'); vivir(F, 30)` sobre la lista de fotogramas antes de renderizar. Mano que toca o sujeta algo: `ch.fijo = true`.
+4. `node repartos_hoja.js compNN.html hoja.jpg quien1,quien2` y MIRARLA antes de los bocetos.
+Probado con los repartos del 90, 91 y 92 (caras y habla). El movimiento, solo con el lavandero y el capitán. Límites vistos: con monóculo, este baja con el bigote y se sale del ojo (dibujarlo aparte); una visera baja tapa las cejas; la perilla toca la boca en `k_carcajada`. Hablando se han mirado `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`; las otras cuatro, no.
+
+## Primera tanda
 - El usuario: «Quiero mejorar los personajes un poco». `pj_v2.js` es una capa que se carga la última en `compNN.html` (después de `fxNN.js`). No cambia ningún vídeo hasta que se añada ahí. `window.PJV2 = false` la apaga.
 - Igual que antes: dibujo, caras, proporciones, manos sin dedos y botas.
 - **BRAZOS Y PIERNAS: los de siempre, de línea fina.** El usuario vio la versión con mangas y pantalón y dijo: «Los brazos los quiero mantener así y las piernas también» (24-12-2026). No volver a proponer mangas ni pantalón. Quedan apagados en el código (`window.PJV2_ROPA`).
@@ -13,11 +23,11 @@ El usuario, tras ver el clip: «Piensa más mejoras». Dibujadas en `pj_v3.js` (
 Solo contadas, sin hacer: 4. pluma, bigote y pelo que se mueven con un poco de retraso. 5. la ropa y la cara se ensucian según avanza la historia.
 Hojas: `mas_mejoras.jpg` y `mas_mejoras_en_escena.jpg`. Descartado por feo: pliegues extra (la ropa ya los tiene), cicatriz con puntos (parecía hecha con cruces), ojeras (no se veían).
 
-## Expresiones nuevas y mejor movimiento (24-12-2026), PENDIENTE de su «sí»
+## Expresiones nuevas y mejor movimiento (24-12-2026): APROBADO
 El usuario: «Me gustan las mejoras. También querría crear más expresiones y mejores movimiento. Las expresiones q se parezcan como las de ahora».
 - **Primera versión de las caras: RECHAZADA** («Son raras las caras. Como mal dibujadas»). Eran 12, con piezas de las aprobadas giradas y estiradas: bordes a picos, ojos en gancho, bocas torcidas. No repetir ese método ni usar `k_dudoso`, `k_saltones`, `k_asco`, `k_alucina`.
 - **Segunda versión** (`expresiones.jpg`, `caras_hoja.js`): 8 caras en `caras_v4.js` (`k_carcajada, k_triste` con lágrima, `k_preocupado, k_miedo, k_malvado, k_dolor, k_guino, k_orgullo`), generadas por `hacer_caras_v4.js` con un pincel de trazo liso y puntas redondas, al tamaño y grosor de las aprobadas, y sus ojos de chulo y cejas de rabia con el borde alisado. Mirarlas SIEMPRE ampliadas antes de enseñarlas.
-- Personajes con bigote (`cp`, `cpB`, `gn`): `pj_v4.js` sube los ojos y baja el bigote en las caras nuevas para que no los tape. Si se crea otro personaje con bigote grande, añadirlo a `__BIG`.
+- Personajes con bigote (`cp`, `cpB`, `gn`): `pj_v4.js` sube los ojos y baja el bigote en las caras nuevas para que no los tape. En otros repartos se detecta solo (ver arriba).
 - Las cinco de siempre no se han tocado.
 - **Movimiento**: `mov_v2.js` (`vivir(fotogramas, 30)`: muelles en cabeza, tronco y manos, respiración, parpadeo, y datos de cambio de cara, pluma y bigote) + `pj_v4.js` (los dibuja: cambio de cara con parpadeo en 6 fotogramas; pluma y bigote con retraso). Si una mano toca o sujeta algo: `ch.fijo = true`.
 - **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`). Revisados los 240 fotogramas y los cambios de cara ampliados. Los ojos NO se aplastan al parpadear (quedaban hilos finos): se cambian por un trazo de ojo cerrado (`cerrado` en `pj_v4.js`).
