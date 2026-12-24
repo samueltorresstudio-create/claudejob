@@ -42,3 +42,13 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 - **Movimiento**: `mov_v2.js` (`vivir(fotogramas, 30)`: muelles en cabeza, tronco y manos, respiración, parpadeo, y datos de cambio de cara, pluma y bigote) + `pj_v4.js` (los dibuja: cambio de cara con parpadeo en 6 fotogramas; pluma y bigote con retraso). Si una mano toca o sujeta algo: `ch.fijo = true`.
 - **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`). Revisados los 240 fotogramas y los cambios de cara ampliados. Los ojos NO se aplastan al parpadear (quedaban hilos finos): se cambian por un trazo de ojo cerrado (`cerrado` en `pj_v4.js`).
 - Orden de carga en `compNN.html`: `caras_v4.js` ANTES de `caras82.js`; tras `fxNN.js`: `pj_v2.js`, `pj_v3.js`, `reparto…`, `pj_v4.js`; y añadir las caras nuevas a `CARAS_OK83`.
+
+## Cuarta tanda: miradas, bigote y grupo sin tapados (24-12-2026) · hecha con su «Hazlo», PENDIENTE de que vea el clip
+- **Miradas:** `miradas(F, [{ quien, t, a, lento }], 30, reparto)` en `actuar_v5.js`. `a` = id de otro, `[x,y,z]`, `'camara'`, `{dir:[x,y]}` o null. Primero van los ojos y luego la cabeza. Los secundarios de `publico()` miran solos a su «de». El dibujo (`ch.mira`, `ch.ojos`) está en `pj_v4.js`.
+- **Bigote:** en `k_rabia` y `k_sorpresa` los ojos suben para que el bigote no los tape (solo personajes con bigote; permiso del usuario). En `k_chulo` y `k_contento` aún los roza: no tocar sin su «sí».
+- **Cicatriz:** con los ojos muy abiertos pasa al lado del ojo (antes se veía a través).
+- **Grupo:** `node medir_reparto.js compNN.html reparto.json` y luego `tapados(F, R)` avisa, ANTES de renderizar, de caras tapadas más de medio segundo. Truco: el de atrás, subido a algo y apartándose cuando el de delante se inclina.
+- **Orden:** `publico` → `miradas` → `vivir` → `golpes` → `ensucia`.
+- **Límites:** el monóculo se sale del ojo en enfado, sorpresa y miedo (no usarlo con esas caras); la pintura de cara hecha en `faceTop` asoma fuera de la cabeza al mirar de lado (hacerla como rasgo, que va recortado).
+- **Probado:** clip entero con el reparto del 92; hoja fija con los del 90 y 91 (`repartos_miradas.js`, mirarla con cada reparto nuevo); miradas + reacciones juntas, solo en 12 fotos.
+- Clip: `miradas_y_grupo.mp4` (8,6 s, mudo). Escena: `escena_prueba3.js`. Hoja: `miradas_hoja.js`.

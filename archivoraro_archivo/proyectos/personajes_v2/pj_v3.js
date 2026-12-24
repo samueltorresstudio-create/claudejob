@@ -22,7 +22,9 @@ window.PJV3 = window.PJV3 ?? { luz: 1, uso: 1, rasgos: 1 };
       cu += `<defs><linearGradient id="${id}V3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4028" stop-opacity="0"/><stop offset="1" stop-color="#4a3420" stop-opacity=".62"/></linearGradient></defs><rect x="0" y="${(yb - al).toFixed(0)}" width="1200" height="${(al + 50).toFixed(0)}" fill="url(#${id}V3m)"/>`
         + [[-.8, 96, 11], [-.62, 58, 16], [-.4, 104, 8], [-.18, 52, 12], [.1, 84, 9], [.34, 46, 15], [.56, 98, 10], [.78, 62, 13]].map(([a, y, r]) => `<ellipse cx="${(CX + a * wb).toFixed(0)}" cy="${yb - y}" rx="${r}" ry="${r * .8}" fill="#4a3420" opacity=".7"/>`).join('');
     }
-    if (O.rasgos) for (const r of K.rasgos || []) ca += typeof RAS[r] === 'function' ? RAS[r](id) : RAS[r];
+    if (O.rasgos) for (const r of K.rasgos || []) { let q = typeof RAS[r] === 'function' ? RAS[r](id) : RAS[r]; const D = window.__MIRAD;
+      if (r === 'cicatriz' && /^k_(sorpresa|miedo)/.test(ch.face || '')) q = `<path d="M800,690 C848,738 858,800 836,866" stroke="#b5705a" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M807,701 C850,744 859,800 840,856" stroke="#f3cdb4" stroke-width="6" fill="none" stroke-linecap="round"/>`;   // con los ojos muy abiertos, al lado del ojo: nunca se ve a través
+      ca += D && /cicatriz|pecas|lunar/.test(r) ? `<g transform="translate(${D[0].toFixed(1)},${D[1].toFixed(1)})">${q}</g>` : q; }
     const h = `<circle cx="590" cy="775" r="375" fill="url(#${id}H)"/>`, i = s.indexOf(h); if (i < 0) return s;
     const fin = `</g><circle cx="590" cy="775" r="375" fill="none" stroke="${INK}" stroke-width="20"/>`, f = s.indexOf(fin, i);
     if (f > 0) s = s.slice(0, f) + ca + s.slice(f);
