@@ -6,6 +6,7 @@ window.__fx91b = window.FX;
 window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ctx || C.getContext('2d'), P = p => proj(cam, p), zv = p => -(cam.m[2] * p[0] + cam.m[6] * p[1] + cam.m[10] * p[2] + cam.m[14]), esc = p => { const z = zv(p); return z > .05 ? cam.pr[5] * 960 / z : 0; };
   for (const f of list || []) {
     // agua: gotas alargadas con brillo. b = [[x,y,z,r,vx,vy]…] (v en pantalla aprox., estira la gota)
+    if (f.t === 'aroG') { const n = 40; X.save(); X.globalAlpha = f.a ?? 1; X.strokeStyle = f.col || '#e9d2ae'; X.lineWidth = 5; X.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * 6.2832, c = P([f.p[0] + Math.cos(a) * f.r, f.p[1], f.p[2] + Math.sin(a) * f.r]); i ? X.lineTo(c[0], c[1]) : X.moveTo(c[0], c[1]); } X.stroke(); X.restore(); continue; }
     if (f.t === 'agua') { X.save(); X.globalAlpha = f.a ?? 1; const L = f.b.map(b => { const z = zv(b); if (z < .15) return null; const a = P(b), k = esc(b); return [a[0], a[1], b[3] * k, Math.atan2(-(b[5] || -1), b[4] || .001), Math.min(2.6, 1 + Math.hypot(b[4] || 0, b[5] || 0) * .28)]; }).filter(b => b && b[2] > .7 && b[2] < 400);
       const d = (b, m, c) => { X.fillStyle = c; X.save(); X.translate(b[0], b[1]); X.rotate(b[3]); X.beginPath(); X.ellipse(0, 0, b[2] * b[4] + m, b[2] + m, 0, 0, 7); X.fill(); X.restore(); };
       for (const b of L) d(b, Math.min(7, 2 + b[2] * .14), '#2f5566'); for (const b of L) d(b, 0, f.col || '#a9dcec'); X.fillStyle = '#ffffff'; for (const b of L) if (b[2] > 4) { X.beginPath(); X.arc(b[0] - b[2] * .3, b[1] - b[2] * .35, b[2] * .3, 0, 7); X.fill(); } X.restore(); continue; }
@@ -21,4 +22,4 @@ window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ct
 // objetos sueltos dibujados (ropa que vuela) y rayos de sol por los agujeros del calzoncillo
 if (typeof SVGX === 'undefined') window.SVGX = {}; SVGX.obj = q => `<g transform="scale(${q.o.s || 1}) rotate(${q.o.r || 0})">${OBJ92[q.o.k](q.o)}</g>`;
 
-{ const _p = PJ82; PJ82 = ch => { window.__VELA93 = ch.velaOff ? 0 : 1; window.__VT93 = ch.vt || 0; return _p(ch); }; }
+{ const _p = PJ82; PJ82 = ch => { window.__VELA93 = ch.velaOff ? 0 : 1; window.__VT93 = ch.vt || 0; window.__SH93 = ch.sinhat || 0; return _p(ch); }; }

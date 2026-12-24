@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {construir} from './escenario93.js';
-const INFO86={};window.FLAG_POS=[-6.3,-.2,-10.5];window.FLAG_ROT=.18;
+const INFO86={};window.FLAG_POS=[4.9,-.2,-10.2];window.FLAG_ROT=.18;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.toneMapping=THREE.NoToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
@@ -177,7 +177,7 @@ function signTex(txt,sub,w,h){return tex(512,Math.round(512*h/w),(g,W,Hh)=>{g.fi
  g.fillText(txt,W/2,Hh*(sub?.38:.52));if(sub){g.fillStyle='#a8241c';let f2=Hh*.3;g.font=`900 ${f2}px Arial Black, sans-serif`;while(g.measureText(sub).width>W*.9)g.font=`900 ${f2-=2}px Arial Black, sans-serif`;g.fillText(sub,W/2,Hh*.76);}
  g.strokeStyle='#5a3a1a';g.lineWidth=10;g.strokeRect(5,5,W-10,Hh-10);});}
 
-const puffT=tex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(235,232,228,.95)');gr.addColorStop(.6,'rgba(220,216,210,.6)');gr.addColorStop(1,'rgba(220,216,210,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});
+const puffT=tex(512,512,(g,w,h)=>{const gr=g.createRadialGradient(256,256,8,256,256,250);gr.addColorStop(0,'rgba(235,232,228,.95)');gr.addColorStop(.55,'rgba(226,222,216,.62)');gr.addColorStop(1,'rgba(220,216,210,0)');g.fillStyle=gr;g.fillRect(0,0,w,h);});puffT.magFilter=THREE.LinearFilter;puffT.minFilter=THREE.LinearMipmapLinearFilter;puffT.generateMipmaps=true;puffT.needsUpdate=true;
 const MUZ=new THREE.Vector3(.1,1.58,-1.3);const flashL=new THREE.PointLight(0xffd080,0,14,1.2);flashL.position.copy(MUZ);scene.add(flashL);window.MUZ=MUZ;
 const PUFFS=[];[[-15,-1.2,-62,1.5,12],[12,-1,-66,1.6,12],[30,0,-72,2.2,12],[-34,0,-74,2.2,12],[6.5,4.2,17,.9,10]].forEach(([x,y,z,sz,n])=>{for(let k=0;k<n;k++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7}));sp.name='humo_pequeño';scene.add(sp);PUFFS.push({sp,x,y,z,sz,k,n});}});
 function puffs(t){PUFFS.forEach(o=>{const u=((o.k/o.n)+t*.12)%1;const sc=o.sz*(1+u*4);o.sp.position.set(o.x+u*o.sz*3+Math.sin(u*6+o.k)*o.sz*.6,o.y+u*o.sz*9,o.z);o.sp.scale.set(sc,sc,1);o.sp.material.opacity=.7*(1-u)*Math.min(1,u*6);});}
@@ -195,6 +195,7 @@ const O3MK={
  humo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xe8e0d0}));return sp;},
  polvo3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,opacity:.7,color:0xd8c39a}));return sp;},
  chispa3:()=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc860}));return sp;}};
+O3MK.obus=()=>{const g=new THREE.Group();const geo=new THREE.CapsuleGeometry(.05,.13,6,14);geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,TM(0x2e2c30));m.castShadow=true;g.add(m,new THREE.Mesh(geo,inkM));return g;};
 O3MK.gorra3=()=>{const g=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(.2,16,10,0,6.3,0,1.6),TM(0x6c7266));g.add(m,new THREE.Mesh(m.geometry,inkM));return g;};
 const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
