@@ -281,11 +281,11 @@ def entierro(t, s):   # frases 5–6
         s.ch.append(PH("s6", [A[0], .02 * abs(br) * vx + ju, A[2]], "k_esfuerzo" if t < T_MU else "k_contento", M("s6", A, [A[0] + .58, hh + .10, 1.1], "R", front=1), M("s6", A, [A[0] + .64, hh + .02, 1.1], "R", front=1), lean=6 + 3 * br * vx - 9 * q, head=[0, 5 * math.sin(t * 6), 4 * br], **k3))
         if t < T_BU - .03: s.ch.append(PH("b3", [B[0], .02 * abs(br) * vx + ju, B[2]], "k_esfuerzo" if t < T_MU else "k_sorpresa", M("b3", B, [x + .84, hh + .06, 1.1], "L", front=1), mezcla(F(60, 120 - 30 * br), F(170, -420 + 30 * math.sin(t * 16)), q), lean=-6 + 3 * br * vx + 11 * q, head=[0, 4 * math.sin(t * 6 + 1) - 8 * q, -3 * br], **k3))
         # va dejando un hilillo negro (la pista)
-        s.bg.append(dict(t="masa", b=[[round(x + .70 + .02 * math.sin(j), 3), round((h - .02) * (1 - (t * 2.2 + j / 9) % 1), 3), .12 + 1.0, .016] for j in range(9)], col="#2a272b", som="#111", ink=0))
+        if t < c: s.bg.append(dict(t="masa", b=[[round(x + .70 + .02 * math.sin(j), 3), round((h - .02) * (1 - (t * 2.2 + j / 9) % 1), 3), .12 + 1.0, .016] for j in range(9)], col="#2a272b", som="#111", ink=0))
     s.ob += [dict(k="terron", p=r3([x + .70 - .15 * j, .03, 1.02 + .05 * H(j, 3)]), r=[j, j * 2, 0], s=.34) for j in range(int(max(0, min(20, (x + 2.9) / .15))))]
     # el «muerto»: sale como un muelle y toca
-    if visto(t, T_MU - .02, c + .30):
-        q = back(lin(T_MU, T_MU + .26, t), 3.2); b = t - T_TROM; y = abs(math.sin(b * 11)) * (b > 0); f = [x, h - .12 - 1.25 * (1 - q) + .05 * y, .66 - .7 * cae]; r = ss(T_TROM - .22, T_TROM, t)
+    if visto(t, T_MU - .02, c + .46):
+        q = back(lin(T_MU, T_MU + .26, t), 3.2); b = t - T_TROM; y = abs(math.sin(b * 11)) * (b > 0); f = [x, h - .12 - 1.25 * (1 - q) + .05 * y - 1.75 * ss(c + .06, c + .42, t), .66 - .7 * cae]; r = ss(T_TROM - .22, T_TROM, t)
         R = mezcla(F(170, -300), M("tr", f, [f[0] + .17, f[1] + 1.14 + .03 * y, .7], "R", front=1), r); L = mezcla(F(170, -330), F(-20 + 20 * y, 20, front=1), r)
         s.ch.append(PH("tr", f, "k_contento" if t < T_TROM or (b % .7) > .5 else "k_chulo", L, R, oR=dict(k="trompeta", s=round(1.1 + .08 * y, 3), r=round(-14 - 10 * math.sin(b * 5.5) * (b > 0) - 60 * (1 - r), 1)), zBias=-.02, lean=5 * math.sin(b * 5.5) * r, head=[0, -8 * r * y, 5 * math.sin(b * 5.5)], squash=.06 * y))
         for j in range(5):   # el aire que sale de la campana
@@ -322,7 +322,7 @@ def suya(t, s):   # frase 9
             u = ss(T_SUY - .1, T_SUY + .15, t); a = abs(math.sin((t - T_SUY) * 9)); f = list(FO); R = M("en", f, [.80 + .05 * a, .78 + .05 * a, .3], "R", front=1); d = dict(foot=f, L=F(60, 160), R=R, lean=6 * u, head=[4, -3 * a, 7 * u], look=[14 * (1 - ss(T_SUY + .3, T_SUY + .5, t)), 0], face="k_contento", squash=0, oR=None, vt=8 * math.sin(t * 7)); d["oL"] = dict(k="pala", s=.62, r=4)
         if t > T_MET - .02:   # salto y al fondo
             u = lin(T_MET, T_MET + .42, t); f = [.02 * u, -.64 + 1.15 * hop(u * .8) * (u < 1) - .56 * u, -.05 + .15 * u]; f[1] = -.64 + .75 * math.sin(pi * u) - .56 * u; z = lin(T_TAP, T_APA, t); w = math.sin(t * 13); q = ss(T_TAP - .1, T_TAP + .1, t)
-            d = dict(foot=[f[0], f[1] - .34 * ss(T_APA, T_APA + .35, t), f[2]], L=F(170 - 60 * q + 40 * w * q, -430 + 330 * q + 60 * w * q), R=F(170 - 60 * q - 40 * w * q, -430 + 330 * q - 60 * w * q), lean=4 * w * q, head=[3 * w * q, 0, 5 * w * q], look=[0, 0], face="k_contento" if u < 1 else "k_chulo", squash=.10 * hop((t - T_MET - .42) / .25), oR=None, vt=round(18 * math.sin(pi * 2 * u) + 6 * math.sin(t * 8), 1))
+            d = dict(foot=[f[0], f[1] - 1.15 * ss(T_APA - .15, T_APA + .42, t), f[2]], L=F(170 - 60 * q + 40 * w * q, -430 + 330 * q + 60 * w * q), R=F(170 - 60 * q - 40 * w * q, -430 + 330 * q - 60 * w * q), lean=4 * w * q, head=[3 * w * q, 0, 5 * w * q], look=[0, 0], face="k_contento" if u < 1 else "k_chulo", squash=.10 * hop((t - T_MET - .42) / .25), oR=None, vt=round(18 * math.sin(pi * 2 * u) + 6 * math.sin(t * 8), 1))
             s.relleno = -.70 + .70 * ss(T_TAP - .05, T_APA + .05, t)
             if visto(t, T_MET + .40, T_MET + .9): s.bg.append(dict(t="masa", b=polvareda([0, .05, .2], t - T_MET - .40, 18, .13, 68, 1.1), **POLVO))
             sacude(s.fx, t, T_MET + .42, 10, 14, s.i, .4)
@@ -508,7 +508,7 @@ def _vec(c): p = c["pose"]; return p["L"]["d"] + p["R"]["d"] + [c.get("lean", 0)
 def suaviza(Fs):
     E = {}; n = 0
     for i, s in enumerate(Fs):
-        t = i / FPS; corte = any(abs(t - c) < .02 for c in CORTES); vivos = set()
+        t = i / FPS; corte = any(t - 1 / FPS < c <= t + 1e-6 or abs(t - c) < .012 for c in CORTES); vivos = set()
         for c in s["chars"]:
             k = c.get("id"); vivos.add(k); v = _vec(c); e = E.get(k)
             if e is None or corte or e["who"] != c["who"]: E[k] = dict(who=c["who"], v=v, vel=[0] * 11, off=[(0, 0, 1)] * 11); continue
