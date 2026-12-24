@@ -1214,3 +1214,7 @@ Datos de esta versión:
 - El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.
 - Probado solo con respuestas simuladas de la API (falta una clave real). Los canales puestos son las cuentas de referencia de este archivo; sus @ de YouTube están sin comprobar.
 - `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
+
+## PERSONAJES v2 · propuesta (24-12-2026), PENDIENTE del «sí» del usuario
+- El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, mangas, pantalones, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
+- NO usar en ningún vídeo hasta que diga que sí. Los vídeos hechos no se han tocado. Falta verlo en movimiento.
