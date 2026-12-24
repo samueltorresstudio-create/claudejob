@@ -1216,5 +1216,6 @@ Datos de esta versión:
 - `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
 
 ## PERSONAJES v2 · propuesta (24-12-2026), PENDIENTE del «sí» del usuario
-- El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, mangas, pantalones, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
-- NO usar en ningún vídeo hasta que diga que sí. Los vídeos hechos no se han tocado. Falta verlo en movimiento.
+- El usuario: «Quiero mejorar los personajes un poco» (no dijo qué). Hecha una prueba con el reparto del 92 en `proyectos/personajes_v2/` (leer su `LEEME.md`): barbilla casi sin azul, sombra de la cabeza en la ropa, fuera la raya negra de la ropa y rasgos siempre en tinta oscura. Mismo dibujo, caras, manos y botas.
+- **Brazos y piernas: se quedan como siempre (línea fina).** El usuario vio mangas y pantalón y dijo «los quiero mantener así»; no volver a proponerlo.
+- Hojas rehechas sin mangas ni pantalón y clip `personajes_en_movimiento.mp4`. NO usar en ningún vídeo hasta que diga que sí al resto. Los vídeos hechos no se han tocado.
