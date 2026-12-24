@@ -1,0 +1,7 @@
+// node mejoras3_hoja.js salida.jpg → suciedad en 4 pasos y casco saltando
+const {chromium}=require('playwright');(async()=>{const W=2000,H=1500;const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:W,height:H}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/comp92.html');
+await p.evaluate(([W,H])=>{window.PJV3={luz:1,uso:1,rasgos:1};document.body.style.cssText=document.documentElement.style.cssText=`width:${W}px;height:${H}px`;const A={L:{d:[60,330],hand:'fist'},R:{d:[60,330],hand:'fist'}};
+const g=(ch,x,y,S)=>`<g transform="translate(${x},${y}) scale(${S}) translate(-595,-2100)">${PJ82(Object.assign({noShadow:1,pose:JSON.parse(JSON.stringify(A))},ch))}</g>`;let s='';
+[0,.33,.66,1].forEach((q,i)=>{s+=g({who:'lv',id:'a'+i,face:['k_contento','k_preocupado','k_rabia','k_triste'][i],suciedad:q},130+i*250,730,.33)+g({who:'cp',id:'b'+i,face:['k_orgullo','k_sorpresa','k_rabia','k_preocupado'][i],suciedad:q},1130+i*250,730,.31)});
+[['lv',[0,-90,8]],['cp',[0,-110,-10]],['b1',[10,-80,9]],['gn',[0,-90,6]],['b2',[0,-90,9]],['ni',[0,-90,9]],['lv',[60,-330,150]],['cp',[0,0,11]]].forEach(([w,c],i)=>s+=g({who:w,id:'c'+i,face:'k_sorpresa',casco:c},130+i*250,1470,.32));
+document.body.innerHTML=`<svg width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#cfcfbb"/>${s}</svg>`},[W,H]);await p.screenshot({path:process.argv[2],type:'jpeg',quality:90});await b.close()})();

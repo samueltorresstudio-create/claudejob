@@ -8,6 +8,14 @@ Vale para todos los vídeos nuevos (94 incluido, que aún no tiene bocetos). Los
 4. `node repartos_hoja.js compNN.html hoja.jpg quien1,quien2` y MIRARLA antes de los bocetos.
 Probado con los repartos del 90, 91 y 92 (caras y habla). El movimiento, solo con el lavandero y el capitán. Límites vistos: con monóculo, este baja con el bigote y se sale del ojo (dibujarlo aparte); una visera baja tapa las cejas; la perilla toca la boca en `k_carcajada`. Hablando se han mirado `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`; las otras cuatro, no.
 
+## Tercera tanda (24-12-2026): secundarios, golpes y suciedad. PENDIENTE de que vea el clip
+El usuario eligió: «Haz las mejoras menos la 1» (la 1 eran los andares propios: NO, no volver a proponerlos).
+- `actuar_v5.js` (se usa al calcular los fotogramas, en este orden): `publico(F, { quienes, eventos })` → `vivir(F, 30)` → `golpes(F, eventos)` → `ensucia(F, eventos)`. Tipos de reacción: mira, susto, risa, tapaojos (y luego espía), duele, miedo, disimula, celebra. Tipos de golpe: salto, golpe, caida, temblor, casco. La suciedad va de 0 a 1 y no baja sola.
+- `pj_v5.js` (la mete `poner.py`): dibuja `ch.casco = [dx, dy, giro]` y `ch.suciedad`. Las capuchas y el pelo no saltan. Si el casco lleva cofia pegada: `cascoDesde` en el reparto.
+- `poner.py` arregla además la luz y la sombra de los tumbados en el html (antes se quedaban negros).
+- Al caerse, el cuerpo ocupa 1,5 m a lo ancho: abrir el plano o subir `resbala` para que la cabeza no se salga.
+- Clip: `reacciones_golpes_suciedad.mp4` (9 s, mudo, `escena_prueba2.js`). Hoja: `mejoras3_hoja.js`.
+
 ## Primera tanda
 - El usuario: «Quiero mejorar los personajes un poco». `pj_v2.js` es una capa que se carga la última en `compNN.html` (después de `fxNN.js`). No cambia ningún vídeo hasta que se añada ahí. `window.PJV2 = false` la apaga.
 - Igual que antes: dibujo, caras, proporciones, manos sin dedos y botas.

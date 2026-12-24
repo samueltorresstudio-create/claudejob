@@ -17,8 +17,9 @@ window.PJV3 = window.PJV3 ?? { luz: 1, uso: 1, rasgos: 1 };
       cu += `<defs><linearGradient id="${id}V3b" gradientUnits="userSpaceOnUse" x1="${CX - w}" y1="0" x2="${CX + w}" y2="0"><stop offset="0" stop-color="#fff3d0" stop-opacity=".34"/><stop offset=".2" stop-color="#fff3d0" stop-opacity="0"/><stop offset=".6" stop-color="#1c1428" stop-opacity="0"/><stop offset="1" stop-color="#1c1428" stop-opacity=".46"/></linearGradient><radialGradient id="${id}V3h" gradientUnits="userSpaceOnUse" cx="490" cy="690" r="500"><stop offset=".56" stop-color="#a8643c" stop-opacity="0"/><stop offset=".82" stop-color="#a8643c" stop-opacity=".30"/><stop offset="1" stop-color="#7a4430" stop-opacity=".56"/></radialGradient></defs><rect x="0" y="1000" width="1200" height="1000" fill="url(#${id}V3b)"/>`;
       ca += `<circle cx="590" cy="775" r="375" fill="url(#${id}V3h)"/>`;
     }
-    if (O.uso) {   // bajo manchado de barro, con salpicaduras
-      cu += `<defs><linearGradient id="${id}V3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4028" stop-opacity="0"/><stop offset="1" stop-color="#4a3420" stop-opacity=".62"/></linearGradient></defs><rect x="0" y="${yb - 120}" width="1200" height="170" fill="url(#${id}V3m)"/>`
+    if (O.uso && !(window.__SUC < .06)) {   // bajo manchado de barro, con salpicaduras (con ch.suciedad, limpio al empezar y sube con ella)
+      const al = 120 + 330 * Math.max(0, (window.__SUC || 0) - .1);
+      cu += `<defs><linearGradient id="${id}V3m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4028" stop-opacity="0"/><stop offset="1" stop-color="#4a3420" stop-opacity=".62"/></linearGradient></defs><rect x="0" y="${(yb - al).toFixed(0)}" width="1200" height="${(al + 50).toFixed(0)}" fill="url(#${id}V3m)"/>`
         + [[-.8, 96, 11], [-.62, 58, 16], [-.4, 104, 8], [-.18, 52, 12], [.1, 84, 9], [.34, 46, 15], [.56, 98, 10], [.78, 62, 13]].map(([a, y, r]) => `<ellipse cx="${(CX + a * wb).toFixed(0)}" cy="${yb - y}" rx="${r}" ry="${r * .8}" fill="#4a3420" opacity=".7"/>`).join('');
     }
     if (O.rasgos) for (const r of K.rasgos || []) ca += typeof RAS[r] === 'function' ? RAS[r](id) : RAS[r];
