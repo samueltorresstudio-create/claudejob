@@ -1208,3 +1208,8 @@ Datos de esta versión:
 - SIGUIENTE: que elija → crear `proyectos/94_NOMBRE/FICHA.md` → `guionista` (guion) → `critico` → usuario.
 - 24-12 (94): «El bumerán»: primero «No entiendo el bumerán» (se la conté sin el truco) y, ya explicada, «Me parece q no es entretenida» → RECHAZADA, no volver a proponerla. De «El maestro» no ha dicho nada. El equipo busca otras (tanda 53), con francotirador en la primera frase y peligro que crece.
 - 24-12 (94): tanda 53 (`textos/ideas_2026-12-24_guerras_tanda53_equipo.txt`), dos vueltas con el crítico. **Enseñadas: «La mamá»** (RECOMENDADA: teje un jersey al francotirador; la noria de vapor hace de lavadora y lo encoge) **y «El friolero»** (sale a por leña; la leña es la torre del francotirador). Las dos están ya casi escritas como guion (197 y 192 palabras). «El estreñido» NO pasó: no enseñada. SIGUIENTE: que elija → `proyectos/94_NOMBRE/FICHA.md` → guion → crítico → usuario.
+
+## HERRAMIENTA · outliers de YouTube (24-12-2026)
+- El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.
+- Probado solo con respuestas simuladas de la API (falta una clave real). Los canales puestos son las cuentas de referencia de este archivo; sus @ de YouTube están sin comprobar.
+- `MAX_DURACION_SEG = 65` lo pidió él; nuestros vídeos duran 61–71 s, así que se le propuso subirlo a 75.
