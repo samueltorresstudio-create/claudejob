@@ -3,7 +3,7 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {detallar} from './detalles93.js';
-export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd}){
+export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z);const G={};
  Object.assign(MAT,{
   tierraA:{map:tex(256,256,(g,w,h)=>{g.fillStyle='#6f7d8c';g.fillRect(0,0,w,h);blot(g,w,h,40,['#5e6c7c','#8493a0','#4f5b6b'],8,30,.5);},.7)},   // tierra AZULADA del túnel (la pista)
@@ -24,7 +24,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
    cono(c,r,h,m,seg=12){const g=new THREE.ConeGeometry(r,h,seg);g.translate(c[0],c[1]+h/2,c[2]);put(g,m);return A;},
    fin(parent=scene,pos){const gr=new THREE.Group();gr.name=name;for(const m in by){const g=mergeGeometries(by[m]);const d=MAT[m]||{color:0xff00ff};if(d.map)boxUV(g,(d.map.userData.rep)||1);
      const mt=new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},d));const me=new THREE.Mesh(g,mt);me.name=name;me.castShadow=o.sh!==0;me.receiveShadow=true;gr.add(me);
-     if(ink&&!/(_t$|^hierba|^tallo|^alamb|^cuerdaD|^agua93)/.test(m)){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,ink===2?inkThin:inkM);h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
+     if(ink&&!/(_t$|^hierba|^tallo|^alamb|^cuerdaD|^agua93)/.test(m)){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,inkDe(d,ink===2));h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
     if(pos)gr.position.set(...pos);parent.add(gr);G[name]=gr;return gr;}};return A;}
 
  // ================= PRADO + TRINCHERA =================
@@ -72,7 +72,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const r=14.2*j/M,a=i/N*6.2832,x=Math.cos(a)*r*1.12,z=Math.sin(a)*r;let y=hc(r)+(r>4.6?.22*nz(x*.5,z*.5)*sm(4.6,6.5,r)*(1-sm(11,14,r)):0)-.25*sm(13,14.2,r);pos.push(x,y,z);c.copy(A).lerp(B,sm(-.4,.9,nz2(x*.45,z*.45))).lerp(C,sm(5,6,r)*(1-sm(6.6,8,r))*.55);col.push(c.r,c.g,c.b);}
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,b,a+1,b+1);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();boxUV(g,.2);
-  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD,side:THREE.DoubleSide}));m.name='colina93';m.receiveShadow=true;m.castShadow=true;gr.add(m);const ik=new THREE.Mesh(g,inkM);ik.name='colina93_t';gr.add(ik);
+  const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:terT,vertexColors:true,gradientMap:GRAD,side:THREE.DoubleSide}));m.name='colina93';m.receiveShadow=true;m.castShadow=true;gr.add(m);const ik=new THREE.Mesh(g,inkDe({color:0x8d9450}));ik.name='colina93_t';gr.add(ik);
   gr.position.set(0,0,CZ);scene.add(gr);G.colina93=gr;
   const b=OBJ('colinaB');b.cono([0,0,0],13.6,9,'tierra',22);const bg=b.fin(gr);bg.rotation.x=Math.PI;bg.position.y=.1;bg.visible=true;   // panza de tierra: solo se ve cuando sube
   for(let i=0;i<40;i++){}
@@ -108,7 +108,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot
   const forma=new THREE.Shape();forma.moveTo(-14,-13);P.filter(p=>p[0]<1.45).forEach(([x,y])=>forma.lineTo(x,y));forma.lineTo(1.45,0);forma.lineTo(1.45,-4.9);forma.lineTo(31.5,-4.9);forma.lineTo(31.5,-1.5);forma.lineTo(24.2,-1.5);forma.lineTo(24.2,-2.75);forma.lineTo(2.55,-2.75);forma.lineTo(2.55,0);P.filter(p=>p[0]>2.55).forEach(([x,y])=>forma.lineTo(x,y));forma.lineTo(48,-13);forma.closePath();
   const g=new THREE.ExtrudeGeometry(forma,{depth:2.6,bevelEnabled:false});g.translate(X0,0,-2.6);boxUV(g,.1);const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({map:MAT.estrato.map,gradientMap:GRAD}));m.name='corte';m.receiveShadow=true;m.castShadow=false;scene.add(m);
   // borde de tinta de la sección
-  const li=forma.getPoints();for(const z of [.012]){const o=OBJ('corte_b',0,{sh:0});for(let i=0;i<li.length;i++){const a=li[i],b=li[(i+1)%li.length];if(a.distanceTo(b)<.02||a.y<-12.9&&b.y<-12.9)continue;o.cyl([X0+a.x,a.y,z],[X0+b.x,b.y,z],.035,'dark',.035,6);}o.fin();}
+  MAT.filoT={color:0x5a3a22};const li=forma.getPoints();for(const z of [.012]){const o=OBJ('corte_b',0,{sh:0});for(let i=0;i<li.length;i++){const a=li[i],b=li[(i+1)%li.length];if(a.distanceTo(b)<.02||a.y<-12.9&&b.y<-12.9)continue;o.cyl([X0+a.x,a.y,z],[X0+b.x,b.y,z],.018,'filoT',.018,6);}o.fin();}
   const fo=OBJ('corte_f',0,{sh:0});fo.box([X0+16.5,-3.2,-2.62],[34,5.4,.08],'tierraA');fo.fin();
   // hierba de arriba
   const gg=new THREE.PlaneGeometry(62,46,124,20);gg.rotateX(-Math.PI/2);gg.translate(X0+17,0,-23);const p=gg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i)-X0,z=p.getZ(i);p.setY(i,DT(x)*(1-.55*sm(-6,-30,z))+.05*Math.sin(x*1.3)+(z<-24?2.2*sm(-24,-44,z)*(1+Math.sin(x*.2)):0)+.02);}gg.computeVertexNormals();boxUV(gg,.2);const gm=new THREE.Mesh(gg,new THREE.MeshToonMaterial({map:terT,color:0x9cab5c,gradientMap:GRAD}));gm.name='corte_h';gm.receiveShadow=true;scene.add(gm);

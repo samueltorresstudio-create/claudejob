@@ -110,14 +110,17 @@ function mood(m){const A=Array.isArray(m)?MOODS[m[0]]:MOODS[m],B=Array.isArray(m
  LANT.forEach(l=>l.intensity=5*night);candle.intensity=6*night;window.__night=night;
  window.__sd=sd;}
 // ---------- contorno de tinta ----------
-const inkM=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0024},col:{value:new THREE.Color('#2a1a14')}},
+const inkM=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0012},luz:{value:1},col:{value:new THREE.Color('#4a3226')}},
  vertexShader:`uniform float k;void main(){vec4 q=vec4(position,1.);vec3 nn=normal;
 #ifdef USE_INSTANCING
 q=instanceMatrix*q;nn=mat3(instanceMatrix)*nn;
 #endif
-vec4 mv=modelViewMatrix*q;vec3 n=normalize(normalMatrix*nn);mv.xyz+=n*min(-mv.z,25.)*k;gl_Position=projectionMatrix*mv;}`,
- fragmentShader:'uniform vec3 col;void main(){gl_FragColor=vec4(col,1.);}'});
-const inkThin=inkM.clone();inkThin.uniforms={k:{value:.0005},col:inkM.uniforms.col};
+vec4 mv=modelViewMatrix*q;vec3 n=normalize(normalMatrix*nn);float d=-mv.z;mv.xyz+=n*min(d,25.)*k*mix(1.,.45,smoothstep(5.,24.,d));gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:'uniform vec3 col;uniform float luz;void main(){gl_FragColor=vec4(col*luz,1.);}'});
+const inkThin=inkM.clone();inkThin.uniforms={k:{value:.0004},luz:inkM.uniforms.luz,col:inkM.uniforms.col};
+// 24-12: «el delineado negro de los escenarios es muy potente» → cada cosa lleva el contorno de SU color oscurecido y fino; el negro queda para los personajes
+const INKC={};const MED=t=>{const im=t&&t.image;if(!im||!im.width)return new THREE.Color(1,1,1);const c=document.createElement('canvas');c.width=c.height=1;const g=c.getContext('2d');g.drawImage(im,0,0,1,1);const p=g.getImageData(0,0,1,1).data;return new THREE.Color().setRGB(p[0]/255,p[1]/255,p[2]/255,THREE.SRGBColorSpace);};
+const inkDe=(d,fina)=>{const c=new THREE.Color(d&&d.color!==undefined?d.color:0xffffff);if(d&&d.map)c.multiply(MED(d.map));const h={};c.getHSL(h);const L=Math.max(.045,h.l*.34);c.setHSL(h.h,Math.min(.75,h.s*1.05),L);const q=c.getHexString()+(fina?'f':'');if(!INKC[q]){const m=(fina?inkThin:inkM).clone();m.uniforms={k:(fina?inkThin:inkM).uniforms.k,luz:inkM.uniforms.luz,col:{value:c}};INKC[q]=m;}return INKC[q];};
 const CR=[[-8,-16,2.4],[14,-22,3.0],[-2,-31,2.0],[24,-12,2.0],[-20,-36,3.2],[9,-40,2.2],[-28,-14,2.2],[30,-33,2.8]];
 const nz=(x,z)=>Math.sin(x*.41+1.3)*Math.sin(z*.53-.7)+.6*Math.sin(x*.97+z*.61)+.4*Math.sin(x*1.9-z*1.3);
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -129,7 +132,7 @@ function terrainColors(o){const g=o.geometry,p=g.attributes.position,c=new Float
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);let d=(v.z<-9?ss(-1.1,.6,nz2(v.x,v.z)):ss(-.1,1.0,nz2(v.x,v.z)))*.8,mud=0;for(const [cx,cz,r] of CR){const q=1-ss(r*.5,r*1.25,Math.hypot(v.x-cx,v.z-cz));d=Math.max(d,q);mud=Math.max(mud,q);}
   if(v.y<1.95){col.copy(CW).lerp(CD,ss(.0,.15,-v.y+.15));}else col.copy(CG).lerp(CD,d).lerp(CM,mud*.55);c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b;}
  g.setAttribute('color',new THREE.BufferAttribute(c,3));}
-window.G=construir({THREE,scene,MAT,GRAD,inkM,inkThin,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd});window.EXTRA=()=>{};window.DONE=true;
+window.G=construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,tex,blot,grain,nz,nz2,ss,rnd});window.EXTRA=()=>{};window.DONE=true;
 // ---- bandera del canal (logo Archivo Raro) ----
 const FLAG_POS=window.FLAG_POS||[9.5,1.05,1.75];
 function logoCanvas(g,w,h){const Y='#ecc65a',Y2='#d1a843',INK='#14151a',PAPER='#ece6d6';
@@ -209,7 +212,7 @@ function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);
 // nombre → objeto de nivel más alto con ese nombre (los del GLB están dentro de su grupo: antes «offs» solo miraba scene.children)
 function topNamed(k){const out=[];scene.traverse(o=>{if(o.name&&o.name.startsWith(k)&&!(o.parent&&o.parent.name&&o.parent.name.startsWith(k)))out.push(o);});return out;}
 // SHOT: {p, l, fov, mood, t}
-window.SHOT=s=>{if(G.balon)G.balon.scale.set(...(s.esc||[1,1,1]));mood(s.mood||'oro');scene.traverse(o=>{if(o.name&&/^(ojo_)/.test(o.name))o.visible=!!(s.show&&s.show.some(h=>o.name.startsWith(h)));});{const zf=Math.min(1.25,Math.tan((s.fov||40)*Math.PI/360)/Math.tan(16*Math.PI/180));inkM.uniforms.k.value=s.ink??.0024*zf;inkThin.uniforms.k.value=.0005*zf;}   // el contorno se escala con el zoom: con teleobjetivo salía gordísimo (plantas de la plancha)
+window.SHOT=s=>{if(G.balon)G.balon.scale.set(...(s.esc||[1,1,1]));mood(s.mood||'oro');scene.traverse(o=>{if(o.name&&/^(ojo_)/.test(o.name))o.visible=!!(s.show&&s.show.some(h=>o.name.startsWith(h)));});{const zf=Math.min(1.25,Math.tan((s.fov||40)*Math.PI/360)/Math.tan(16*Math.PI/180));inkM.uniforms.k.value=(s.ink??.0024)*.5*zf;inkThin.uniforms.k.value=.0004*zf;inkM.uniforms.luz.value=1-.55*(window.__night||0);}   // el contorno se escala con el zoom: con teleobjetivo salía gordísimo (plantas de la plancha)
 const HID=[],SC0=[];for(const [k,v] of Object.entries(s.sc||{})){const o=G[k];SC0.push([o,o.scale.clone()]);o.scale.set(...v);}TUN.forEach((l,i)=>l.intensity=s.tun?(s.tun[i]??s.tun[0]):0);if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov>=20?.05:.05*Math.pow(20/cam.fov,2);/* teleobjetivo: más precisión de profundidad (motas en la plancha) */cam.updateProjectionMatrix();const t=s.t||0;const MOV=[];if(s.offs)for(const k in s.offs)if(k!=='ojo_canon')topNamed(k).forEach(o=>{o.position.x+=s.offs[k][0];o.position.y+=s.offs[k][1];o.position.z+=s.offs[k][2];MOV.push([o,s.offs[k]]);});obj3(s.obj3);window.EXTRA(s);
  const P0=[];for(const [k,v] of Object.entries(s.rot||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.rotation.set(...v);}for(const [k,v] of Object.entries(s.pos||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.position.set(...v);}
  if(s.fp)flashL.position.set(...s.fp);else flashL.position.copy(MUZ);
