@@ -36,3 +36,4 @@ Guarda en `archivoraro_archivo/textos/` (`ideas_FECHA_guerras_tandaNN.txt` o `gu
 - 24-12 (94, «El bumerán»): «no es entretenida». Sin peligro real y con la misma acción repetida tres veces. Cada paso, distinto y con más peligro que el anterior.
 - 24-12 (94, tanda 53): «Piensa algunas q podrían pasar realmente». El truco y el final tienen que funcionar en la vida real; la exageración, solo en el humor.
 - 24-12 (94, tras tres tandas rechazadas): «algo q no tiene sentido pero q es funcional y sirve», «no una tontería infantil». Absurdo EN SERIO, como doblar el único fusil. Nada de objetos de casa graciosos ni payasadas. No repetir el molde «¡nos está matando… y tú…!».
+- 24-12 (94): modelo que le gustó: el tanque que se tira al foso y resulta ser un puente para los demás. La respuesta tiene que ser «no era un X, era un Y», real y en una sola imagen. Un simple motivo es «solución muy básica».
