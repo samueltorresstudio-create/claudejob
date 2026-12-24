@@ -1,6 +1,6 @@
 TANDA 53 (24-12-2026) · VÍDEO 94 · equipo (guionista) · tras el rechazo de El bumerán («No entiendo el bumerán» / «Me parece q no es entretenida»)
-Manda el entretenimiento; la lógica va después. Las 3 son INVENTADAS. PENDIENTES DEL CRÍTICO.
-RECOMENDADA: la 1, LA MAMÁ (con truco nuevo). Segunda: la 2, EL ESTREÑIDO.
+ÚLTIMA VUELTA DE ARREGLOS: quedan 2, LA MAMÁ y EL FRIOLERO, rehechas. El estreñido, tumbado (al final). Las 2 son INVENTADAS.
+PENDIENTES DEL ÚLTIMO VISTO BUENO DEL CRÍTICO. RECOMENDADA: la 1, LA MAMÁ.
 
 RITMO DE LOS TRES QUE FUNCIONARON (segundos calculados por palabras del guion, no medidos en el vídeo)
  seg.  | 86 dormilón                       | 82 titiritero                        | 80 fusil doblado
@@ -21,44 +21,104 @@ LO QUE COPIO: algo nuevo cada 4-6 s; una frase que deja una espera (10-15 s); el
 ======================================================================
 1 · LA MAMÁ  ← RECOMENDADA · INVENTADA · parque de atracciones en ruinas
 ======================================================================
-UNA LÍNEA, CON TRUCO: le teje un jersey al francotirador; cuando llueve, el jersey encoge y lo deja atado como una salchicha, sin poder disparar.
+UNA LÍNEA, CON TRUCO: le teje un jersey de lana al francotirador y luego pone en marcha la noria de vapor donde está subido: la noria es una lavadora gigante, y el jersey encoge hasta dejarlo atado.
 
-GANCHO: «Este soldado le teje un jersey… al francotirador que los está cazando.»
-SITIO: cinco soldados tras la taquilla rota de un parque de atracciones. El francotirador está en lo más alto de la noria, en una cesta sin techo, muerto de frío. Detrás de la noria, su campamento.
+GEOGRAFÍA: la noria, en lo alto de una cuesta. A un lado, los cinco soldados tras la taquilla rota. Al otro, cuesta abajo, el campamento enemigo (se ve desde el principio). La noria es vieja, de vapor: una caldera con chimenea a los pies. Sube al francotirador cada mañana y se queda encendida, sola.
 
-HISTORIA
- 1. Teje con las dos varillas de limpiar los fusiles. ¡Pam! Una bala le parte una aguja. Él coge otra y sigue.
- 2. El sargento: «¡Nos está matando… y tú abrigándolo!» Él: «Es que tiene frío. Y mañana, más.»
- 3. Se pone de pie, con los brazos abiertos: «¿Qué talla usas?» ¡Pam! ¡Pam! Un tiro a cada lado. «Perfecto. Grande.»
- 4. Le enseña el jersey desde lejos: no tiene mangas. El francotirador lo tiene en la mira… y baja el fusil. Un muerto no teje mangas. Mote: «Mamá, ¿le pones también la merienda?»
- 5. Lo termina. Sale sin fusil, cruza el parque entero con el jersey en las manos y lo deja al pie de la noria. Se da la vuelta. Ya no lo necesitan vivo. ¡Pam! Le arranca el tacón. ¡Pam! Le quita el gorro. Entra rodando.
- 6. Amanece nublado. El francotirador, calentito, con su jersey enorme, los tiene a todos. Y el soldado sale otra vez… se planta en medio, quieto, y mira al cielo.
- 7. PARECE QUE HA FALLADO: la mira le sube del pecho a la frente. El dedo aprieta. Le cae una gota en la nariz. El sargento se tapa los ojos.
- 8. Verás: ¿te acuerdas de aquel jersey de lana que metiste en la lavadora… y salió para un muñeco? Empieza a llover. Las mangas suben. Los brazos se le pegan al cuerpo. El fusil se le tuerce solo.
- 9. El tiro sale hacia abajo y parte el freno de la noria. Cruje. Gira. Se sale del eje… y la noria ENTERA rueda por encima del campamento enemigo con él arriba.
-10. CHISTE: el sargento se había puesto a escondidas otro jersey de la mamá. Ahora le llega al ombligo y no puede bajar los brazos: «El mío… ¿también encogía?»
+HISTORIA (texto casi de guion: 197 palabras, unos 66 s; «Verás:» al 65 %)
+Este soldado le teje un jersey… al francotirador que los está cazando.
+¡Pam! Le parte una aguja. Coge otra, y sigue.
+Su sargento: «¡Nos está matando… y tú abrigándolo!»
+Se pone de pie, brazos abiertos: «¿Qué talla usas?»
+¡Pam! ¡Pam! «Vale… grande.»
+Cada mañana, una noria vieja, echando humo, sube al francotirador. Y arriba se congela.
+«Mamá, ¿le pones la merienda?»
+Él le enseña el jersey. Le faltan las mangas. Y el francotirador… baja el fusil.
+Un muerto no teje mangas.
+Termina una. Termina la otra… y cruza desarmado a llevárselo.
+El francotirador lo sube con una cuerda. Se lo pone. Y ya no necesita a nadie.
+El soldado corre a la palanca de la noria. ¡Pam! La palanca sale volando.
+Y la mira le sube a la frente.
+Verás: ¿qué pasa si metes un jersey de lana en la lavadora?
+Clava una aguja donde estaba la palanca… y tira.
+La noria gira entre el vapor. Una vuelta: encogen las mangas. Dos: no puede mover los brazos.
+Tres… el centrifugado.
+La noria se suelta, rueda colina abajo… y aplasta su campamento.
+Del vapor sale el sargento, con su jersey por el ombligo: «El mío… ¿también encoge?»
 
 PREGUNTAS ABIERTAS
  seg. 5: ¿por qué abriga al que los está matando?
- seg. 15: ¿le va a dar cuando se ponga de pie?
- seg. 25: ¿qué pasará cuando termine las mangas?
- seg. 35: ¿por qué sale otra vez, y qué espera del cielo?
-CADA PASO, PEOR: le dan a la aguja → se pone de pie → le enseña que le falta poco → cruza desarmado → se queda quieto en medio.
-
+ seg. 15: ¿le va a dar, ahí de pie?
+ seg. 25: ¿qué va a pasar cuando el jersey tenga las dos mangas?
+ seg. 35: ¿por qué va él mismo a llevárselo, si ya no lo necesita vivo?
+ seg. 45: sin palanca y con la mira en la frente, ¿cómo sale de esta?
+CADA PASO, PEOR: le dan a la aguja → se pone de pie → le enseña lo poco que falta → cruza desarmado → se queda al pie de la noria, sin palanca y sin nada que lo tape.
 ¿POR QUÉ EL ENEMIGO NO HACE LO OBVIO?
- - No lo mata mientras teje: quiere las mangas. En cuanto tiene el jersey entero, dispara a matar.
- - Se fía de la prenda: la revisa y es lana, nada más. La trampa es que es lana.
- - No se protege de la lluvia: la cesta no tiene techo y tiene un blanco fácil delante. Por eso sale el soldado: para que siga apuntando.
- - Por qué no le ponen una bomba al pie de la noria: ahí está el campamento enemigo y él la vería.
-MOMENTO ESPECIAL (frases 7 a 9): silencio y una gota → primer plano de las mangas subiendo, hilo a hilo → el fusil gira solo hacia abajo → chispa en el freno → la noria se suelta, bombillas encendiéndose y reventando, y rueda hacia el campamento: tiendas, cañones y cazuelas aplastados.
+ - Mientras teje, lo quiere vivo por las mangas. En cuanto se pone el jersey, dispara: no espera ni un segundo.
+ - El jersey lo revisa y es solo lana. La trampa no está en el jersey, está debajo de él desde la primera escena.
+ - No salta de la cesta: en la primera vuelta todavía cree que puede disparar; en la segunda ya no puede mover los brazos.
+ - Por qué no pusieron la noria en marcha antes: bajaría con el fusil listo. Con el jersey, baja atado.
+MOMENTO ESPECIAL (frases «Verás» a «campamento»): corte de un segundo a una lavadora de casa con un jersey dando vueltas → el mismo plano redondo se convierte en la noria girando entre vapor → en cada vuelta el francotirador pasa por delante, más apretado → la noria acelera, bombillas reventando, tiembla como una lavadora coja… y se suelta.
+PISTAS (solo se ven): la chimenea de la noria echa humo desde el primer plano; las agujas son las varillas de hierro de limpiar los fusiles (por eso una aguanta de palanca); el sargento se pone a escondidas el jersey de prueba.
 SIN VOZ SE ENTIENDE: un soldado haciendo punto mientras las balas le rompen las agujas.
-PISTA QUE SE SIEMBRA (solo se ve): cae una gotera en la taquilla y él tapa el jersey con su casco, no la cabeza.
-PUNTO DÉBIL: la lana encoge sobre todo con agua caliente y movimiento, no con lluvia fría y en segundos. Todo el mundo ha visto un jersey encogido y se acepta como fábula, pero alguien lo dirá en comentarios.
-COMPROBADO: busqué «jersey», «tejer», «lana», «ovillo», «encoge», «encoger», «mangas», «salchicha», «noria», «feria», «parque de atracciones». El gancho es el de la tanda 52 (no enseñado al usuario). El truco de encoger no ha salido nunca. Lo cercano: la bufanda-cuerda del preso (t12), los calzoncillos con picapica (t45: ropa trucada, pero para que se rasquen; por eso descarté el jersey que pica), «La rueda loca» (t42: rueda con cohetes; aquí es el final, no el invento).
+DUDAS: (1) en tres vueltas encoge muy deprisa: es fábula, pero ahora con vapor y vueltas, como en casa. (2) La máquina se nombra en el segundo 17 como la forma de subir al francotirador; no volver a enseñar el humo de cerca hasta «Verás:». (3) Una noria de vapor hay que dibujarla muy clara: caldera, chimenea, palanca grande.
+CAMBIOS: fuera la lluvia y la salida del día siguiente · el agua caliente la pone la propia noria y la provoca él · entrega y duelo seguidos, sin bajón · en cuanto el tirador tiene el jersey, dispara · la noria ya no se rompe por un tiro de rebote: es el centrifugado · se conservan gancho, mangas, noria y jersey del sargento.
+COMPROBADO: a lo de antes («jersey», «tejer», «encoge», «mangas», «noria», «feria») sumé «lavadora», «centrifug», «caldera», «vapor»: la lavadora no ha salido en ninguna idea de guerra. Lo cercano: «La rueda loca» (t42, rueda con cohetes), calzoncillos con picapica (t45), bufanda-cuerda (t12) y el tren sin agua (t23, vapor como cafetera).
 
 ======================================================================
-2 · EL ESTREÑIDO · INVENTADA · avenida en ruinas
+2 · EL FRIOLERO · INVENTADA · estación de tren, de noche (era la 3)
 ======================================================================
+UNA LÍNEA, CON TRUCO: sale a por leña con un francotirador cazándolos, y la leña es la torre de madera donde está subido el francotirador.
+
+GEOGRAFÍA, en línea recta: estación (los nuestros) → vías vacías → torre → cañones enemigos, DETRÁS de la torre. Le corta las dos patas de atrás, así que cae hacia los cañones, lejos de los suyos.
+
+HISTORIA (texto casi de guion: 192 palabras, unos 65 s; «Verás:» al 60 %)
+Este soldado sale a por leña… con un francotirador cazándolos.
+¡Pam! Empuja una carretilla. Y encima lleva… la puerta que los protegía.
+Su sargento: «¡Sin balas, sin puerta… y tú con frío!»
+Él escucha: «Allí hay leña de la buena.»
+Pero allí no hay ni un árbol. Es de noche. Solo hay una luz, en lo alto, buscándolo.
+«Friolero, ¿te llevo una mantita?»
+Detrás de la luz, el francotirador. Y detrás, cuarenta cañones esperando al amanecer.
+La luz lo encuentra. ¡Pam! Le revienta la rueda. ¡Pam! La puerta se parte en dos.
+Y él… corre hacia la luz. Y desaparece.
+Toc. Toc. Toc.
+La luz baja, despacio… y lo pilla justo debajo. El francotirador le apunta.
+Verás: de noche, si ves una ventana encendida, no ves la casa. Solo ves la luz.
+¿Y en qué está subida esta?
+En una torre de madera, con un depósito de agua. Y ya le faltan dos patas.
+El francotirador se asoma un poco más… Crac.
+La torre cae hacia atrás, encima de los cañones, y una ola se los lleva todos.
+El friolero vuelve cargado de leña. El sargento escurre un palo: «Genial. Está mojada.»
+
+PREGUNTAS ABIERTAS
+ seg. 5: ¿por qué se lleva justo la puerta que los protege?
+ seg. 15: ¿qué leña, si allí no hay ni un árbol?
+ seg. 25: ¿llegará antes de que lo encuentre la luz?
+ seg. 35: sin carretilla y sin puerta, ¿por qué corre HACIA el francotirador?
+ seg. 42: ¿qué son esos golpes en lo oscuro?
+CADA PASO, PEOR: sale con la puerta → lo busca la luz → se queda sin rueda y sin puerta → corre sin nada → lo tiene justo encima.
+¿POR QUÉ EL ENEMIGO NO HACE LO OBVIO?
+ - Le dispara en cuanto lo ve, y en cada tiro le quita algo.
+ - Debajo de su propia torre no lo encuentra hasta que baja la luz; cuando lo encuentra, ya faltan dos patas.
+ - Los cañones no tiran de noche a un solo hombre: esperan al amanecer para acabar con la estación.
+ - Los nuestros no disparan a la luz porque no les quedan balas (lo dice el sargento).
+ - Nadie sabía que era una torre: es de noche y solo se ve la luz de arriba. Él lo supo de oído: la madera cruje. (Se ve: se lleva la mano a la oreja; suena un «ñiiic» lejano.)
+MOMENTO ESPECIAL (de «desaparece» a la ola): negro, solo la luz y los «toc» → la luz baja despacio y aparece él, hacha al hombro, saludando → «Verás:» → crac → la luz se tuerce, barre el cielo y, al caer, ilumina por primera vez la torre entera y los cañones debajo → oscuridad, estruendo, ola.
+PISTAS (solo se ven): a él le cae una gota al llegar a lo oscuro, y no llueve; los cañones se ven en el plano del francotirador, sin enseñar en qué está subido.
+SIN VOZ SE ENTIENDE: un hombre empujando una puerta en una carretilla mientras una luz lo busca y le disparan.
+DUDAS: (1) dos patas de torre con tres hachazos es rápido: que se vean ya viejas y rotas. (2) Al oír «toc, toc» alguno lo adivinará, pero ya es el segundo 38 y queda el susto. (3) Escena oscura: en el móvil tiene que verse bien al soldado. (4) En la t16 al usuario no le gustó la hoguera que «cegaba»; por eso aquí nadie queda ciego: simplemente es de noche.
+CAMBIOS: está fuera desde la primera frase, ya con la puerta en la carretilla · fuera la silla, el serrar la puerta y el tronco que rueda · es de noche y solo se ve una luz: el sargento ya no hace trampa · los cañones salen en el segundo 25 · la torre cae hacia el enemigo · el «Verás:» explica la leña (en qué está subida la luz), no el balcón · fuera la patrulla y los vagones.
+COMPROBADO: a lo de antes («leña», «hacha», «depósito de agua», «torre de agua») sumé «foco», «reflector», «las luces», «ventana encendida», «cruje». Lo cercano: el foco de las nueve (t41 n.º 36, REAL, un barco que ilumina una colina), la torre talada a cañonazos (t41 n.º 26), «La pared» (t46, fachada sobre un tanque) y el depósito agujereado (t23). Ninguna es esta.
+
+======================================================================
+TUMBADAS POR EL CRÍTICO · no enseñar
+======================================================================
+EL ESTREÑIDO. Motivo: son cinco tiros a cosas con él sentado y el tirador juega con él, así que baja el miedo; mismo truco que «La cama en tierra de nadie» (t50, n.º 76) y momento especial del 93; nadie sujeta el periódico cuando ya se ha ido.
+GUARDAR PARA OTRA: el gancho («Este soldado se sienta en un váter en mitad de la calle… con un francotirador apuntándole.») y el chiste «¿Has tirado de la cadena?».
+Texto original, sin cambios:
+
+2 · EL ESTREÑIDO · INVENTADA · avenida en ruinas
 UNA LÍNEA, CON TRUCO: se sienta en un váter en mitad de la calle porque debajo está la alcantarilla que llega hasta el baño del francotirador.
 
 GANCHO: «Este soldado se sienta en un váter en mitad de la calle… con un francotirador apuntándole.»
@@ -92,42 +152,6 @@ MOMENTO ESPECIAL (frases 7 a 9): casco rodando en silencio → pantalones vacío
 SIN VOZ SE ENTIENDE: un hombre en un váter leyendo mientras le disparan.
 PUNTO DÉBIL: humor de baño (el usuario puede encontrarlo bajo). El tiro al periódico y el muñeco vacío recuerdan algo a la cabeza de cartón del 82. No enseñar el baño del francotirador antes de la frase 9: solo la ventana. La carrera de la mecha bajo tierra se parece al momento especial del 93: no seguidos, o hacerla más corta.
 COMPROBADO: busqué «váter», «retrete», «letrina», «inodoro», «cadena», «alcantarilla», «cloaca», «tubería», «periódico», «estreñid», «cebo». Lo cercano: el castillo tomado por el váter (t41 n.º 68, REAL: suben por el tubo de la letrina; allí el gancho ya cuenta el truco y no hay tirador), el submarino y el váter (t48), la cama en tierra de nadie con el túnel debajo (t50 n.º 76). Ninguna es esta escena.
-
-======================================================================
-3 · EL FRIOLERO · INVENTADA · estación de tren en ruinas
-======================================================================
-UNA LÍNEA, CON TRUCO: sale a por leña con un francotirador cazándolos, y la leña es la torre de madera donde está subido el francotirador.
-
-GANCHO: «Este soldado sale a por leña… con un francotirador cazándolos.»
-SITIO: noche helada, SIN nieve. Cinco soldados en la sala de espera de una estación. Enfrente, cien metros de vías vacías. El francotirador está «allí arriba»: solo se ve un brillo. Que está encima de un depósito de agua con patas de madera NO se enseña hasta el final.
-
-HISTORIA
- 1. Hace astillas la silla del sargento. Con el sargento sentado.
- 2. El sargento: «¡No tenemos ni balas… y tú con frío!» Él mira la puerta que los protege… y empieza a serrarla. ¡Pam! ¡Pam! Ahora las balas entran hasta el fondo.
- 3. «Friolero, ¿te traigo una mantita?» Él señala al otro lado de las vías: «Allí hay leña de la buena.» El sargento mira: allí no hay ni un árbol.
- 4. Carga la puerta y los troncos en una carretilla, bien altos, y sale detrás empujando. Las balas se clavan en la madera: toc, toc, toc.
- 5. A mitad de camino, un tiro revienta la rueda. Vuelca. Se queda en medio de las vías, tumbado detrás de un solo tronco. Y silba.
- 6. Echa a rodar el tronco y rueda con él. ¡Pam! El tronco se parte. Corre los últimos metros a cuerpo… y desaparece en lo oscuro. Se oye un hacha: toc. Toc.
- 7. PARECE QUE HA FALLADO: el francotirador se levanta, se asoma por la barandilla y apunta recto hacia abajo. Lo tiene a tres metros. Sonríe.
- 8. Verás: es como cuando llaman a tu puerta y te asomas al balcón: para ver quién está justo debajo… tienes que echar todo el cuerpo fuera. Y ese era el último empujón que faltaba. Crac.
- 9. Por fin se ve entera: una torre de madera con un depósito gigante encima. Le faltan dos patas. Se inclina despacio, el francotirador agarrado a la barandilla, y cae sobre las vías. Revienta el depósito: una ola de tres metros barre la estación y se lleva vagones, cañones y a toda la patrulla enemiga.
-10. CHISTE: silencio, todo chorreando. El friolero vuelve orgulloso con un montón enorme de leña. El sargento coge un palo, lo escurre: «Genial. Está mojada.»
-
-PREGUNTAS ABIERTAS
- seg. 5: ¿de verdad tiene tanto frío como para jugarse la vida?
- seg. 15: ¿por qué rompe la puerta que los protege?
- seg. 25: ¿qué leña, si allí no hay ni un árbol?
- seg. 35: ¿cómo sale de ahí con un solo tronco?
-CADA PASO, PEOR: rompe la silla → rompe la puerta → sale empujando → se queda sin rueda → corre sin nada → lo tiene encima.
-
-¿POR QUÉ EL ENEMIGO NO HACE LO OBVIO?
- - Le dispara todo el rato; al principio lo tapa un metro de madera y luego la oscuridad.
- - Debajo de su propia torre no lo ve: tiene que asomarse. Y al asomarse la tira.
- - Por qué no le disparan ellos: no les quedan balas; solo tienen un hacha.
-MOMENTO ESPECIAL (frases 7 a 9): el cañón apuntando a cámara desde arriba → la sonrisa → crac, la sonrisa se le borra → la cámara se aleja y por fin se ve la torre entera, inclinándose → cae → la ola.
-SIN VOZ SE ENTIENDE: un hombre haciendo leña con la puerta que los protege mientras entran balas.
-PUNTO DÉBIL: es la que más se puede adivinar; depende de no enseñar la torre hasta la frase 9. Un montón de troncos parando balas de fusil es fábula.
-COMPROBADO: busqué «leña», «leñador», «hacha», «depósito de agua», «torre de agua», «balcón», «vuelca». Lo cercano: agujerear el depósito de la estación para parar un tren (t23), talar la torre propia a cañonazos (t41 n.º 26), «La pared» que cae como un árbol sobre un tanque (t46) y la torre de El forzudo (t52, tumbada). Ninguna tiene a un soldado haciendo leña bajo el tirador. Ojo: con «La pared» comparte el final de algo que se tumba hacia el enemigo.
 
 ======================================================================
 DESCARTADAS (no enseñar)
