@@ -27,3 +27,4 @@ Primera línea: **PASA** o **NO PASA**. Después, los fallos de más a menos gra
 - 24-12 (94, tanda 53): pasaste un truco «exagerado» y el usuario pidió cosas «q podrían pasar realmente». Si un soldado de verdad no podría hacerlo, NO PASA, por divertido que sea.
 - 24-12 (94): también rechazó El calcetín de la campana («no las veo entretenidas»). Quiere absurdo EN SERIO que sirva, «no una tontería infantil». Si el gancho suena a chiste o a dibujos animados, NO PASA aunque cumpla lo demás.
 - 24-12 (94): rechazó La puerta de fuego y Fuego sobre mí: «la solución es muy básica». Su modelo es el tanque que se tira al foso (era un tanque puente): acción ilógica, el ENEMIGO se ríe, y funciona. Pregunta: ¿la acción se ve en un segundo? ¿El enemigo se reiría de verdad? ¿Se le corta la risa en una imagen? ¿Sorprende el porqué? Si falla una, NO PASA.
+- 25-12: en los bocetos, si un adulto parece un enano al lado de otro, NO PASA (queja del usuario).

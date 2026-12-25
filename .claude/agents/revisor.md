@@ -25,3 +25,4 @@ Fondos lisos o blancos, cosas que flotan, atraviesan o aparecen de golpe, person
 Primera línea: **SE PUEDE ENTREGAR** o **NO SE PUEDE ENTREGAR**. Después, cada fallo con segundo exacto, qué se ve, gravedad y quién lo arregla (guionista, decorador, animador o sonidista). Termina con lo que NO has podido comprobar. Con un ERROR del comprobador no se entrega. No inventes fallos ni escondas los que encuentres.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- 25-12: comprobar la estatura del reparto (`medir_reparto.js`): ningún adulto con piernas cortas ni por debajo del 88 % del más alto.

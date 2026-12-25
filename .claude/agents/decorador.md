@@ -33,3 +33,4 @@ Unos 14, con la cámara donde se VE la acción, y 3 del momento especial (aviso,
 Rutas de las hojas, lista de personajes y objetos con sus claves para el animador, orden para repintar y puntos flojos. No hagas commit ni toques `CONTEXTO.md`.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- 25-12 (94-99): el reparto salió con enanos (piernas de 210-480) y el usuario lo notó. Todos los adultos con `pierna` ≥ 620 y el más bajo al 88 % del más alto; medirlo con `medir_reparto.js` antes de los bocetos.
