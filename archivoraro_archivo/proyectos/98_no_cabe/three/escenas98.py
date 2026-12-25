@@ -290,15 +290,11 @@ def temblor(t, s):
             for cx, cz in ((4.45, -6.2),):
                 for j in range(3): e = (t * 2.2 + j / 3) % 1; s.fx.append(dict(t="aroG", p=[cx, -.41, cz], r=round(.25 + 1.55 * e, 3), a=round(.75 * (1 - e) * k, 2), col="#e4f1f2"))
     # el albañil: a lo suyo, una palada más, y se va andando con la pala al hombro
-    if t < T_EQ + .2:
-        if t < SAL:   # a lo suyo: clava, tiembla el suelo y se le cae la tierra de la pala, los ve salir corriendo… y la última
+    if t < SAL:
+        if 1:   # a lo suyo: clava, tiembla el suelo y se le cae la tierra de la pala, los ve salir corriendo… y la última
             v = act([(C2, (-.42, 1.00, -24, 4, 35, 34)), (C2 + .26, HS + (-66, 98), "g"), (C2 + .32, (-.52, .51, -110, -14, -72, 108), "d"), (C2 + .44, (-.51, .60, -94, -3, 10, 100)), (T_TIE + .16, (-.46, .70, -72, 2, 36, 42)), (T_TIE + .45, (-.44, .73, -62, -1, -12, 30)), (T_TIE + .68, LS + (-16, 18)), (T_COR + .18, (-.39, .82, -32, 4, 44, 12)), (T_COR + .75, (-.39, .82, -34, 2, 26, 18)), (T_COR + 1.15, (-.40, .80, -44, -5, -40, 22)), (T_PAL - .42, LS + (0, 14)), (T_PAL - .15, (-.42, 1.02, -22, 7, 50, 14)), (T_PAL - .09, (-.42, 1.02, -28, 5, 25, 42)), (T_PAL, HS + (-78, 104), "g"), (T_PAL + .06, (-.52, .51, -110, -15, -84, 118), "d"), (T_PAL + .15, (-.51, .60, -96, -3, 10, 112)), (T_PAL + .28, (-.50, .70, -76, 4, 42, 34), "d"), (SAL, LS + (0, 14))], t); tr = visto(t, C2 + .30, T_TIE + .35) or t > T_PAL + .02; m = hop((t - T_COR - .10) / 1.0); by = .014 * k * math.sin(t * 19) ** 2
             conpala(s, "al", [A11[0], A11[1] + by, A11[2]], "k_chulo", "L", v, tr, None, 0, 11, (.7 * m - .3 * (1 - m), .1 - .5 * hop((t - T_PAL + .1) / .5)), head=[4 * m, 3 * hop((t - T_PAL) / .4), 3 * m])
             s.ob += vuelan(t, T_PAL + .01, [A11[0] - .7, -2.0, .25], [-.4, 1.8, .4], 9, 88, .6, 1.0, -2.15, vida=.8)
-        else:
-            f, d, mov = corre11(t, A11, SAL, 3.95, 2.6); u = ss(SAL, SAL + .25, t); lado = "R"; vv = mix((-.40, .92, -52, -4), (.20, 1.0, -28, 3), u)
-            if mov and t < T_CRA: conpala(s, "al", f, "k_chulo", "L", mix(LS, (-.30, .92, -24, 3), u), 0, F(60, 80 + 60 * math.sin(d * 5)), u, 11, (.6, 0), legIK=pasos(d * 1.2, 1.28)[0])
-            else: asoma = ss(T_CRA + .15, T_CRA + .4, t); conpala(s, "al", [3.95, suelo98(3.95, 1), .05], "k_orgullo" if t > T_CLA else "k_chulo", "L", (-.40, .84 + .08 * hop((t - T_CUL - .1) / .35) + .06 * hop((t - T_CLA - .5) / .3), -6, 0), 0, mz(F(50, 120), M("al", .34, 1.45, "R", front=1), ss(T_CLA + 1.0, T_CLA + 1.25, t) * (1 - ss(T_CUL - .1, T_CUL + .1, t))), 1, 11, (-.6, -.1), head=[0, 5 * hop((t - T_CUL - .1) / .4) + 4 * hop((t - T_CLA - .5) / .35), 6 * ss(T_CLA + 1.0, T_CLA + 1.25, t) - 12 * ss(T_CUL + .5, T_CUL + .75, t)])
     for who, (A, a, xf) in R11.items():
         A = [A[0], suelo98(0, 1) - .10, A[2]]
         if t > T_EQ + .2: continue
@@ -314,7 +310,7 @@ def temblor(t, s):
 for a in (T_TIE + .05, T_TIE + .45, T_TIE + .9, T_PAL): GOLPES.append(dict(quien="al_11", t=round(a, 3), tipo="casco", fuerza=.55))
 # ------------------------------------------------ 12-13 · asoma, se queda en equilibrio y cae
 TP = T_CRA + .80
-S12 = dict(al=(3.30, -.16, .04, .10), sg=(3.85, .15, .11, .30), bv=(4.40, -.15, .19, .36), bu=(4.95, .13, .28, .24))   # sitio, cuándo salta y cuánto
+S12 = dict(sg=(3.30, -.14, .04, .24), al=(3.85, .15, .11, .16), bv=(4.40, -.15, .19, .36), bu=(4.95, .13, .28, .24))   # sitio, cuándo salta y cuánto
 def salto(t, s):   # encogidos en el pasillo: el tanque rebota y, al caer otra vez, saltan en fila; cuando aterriza el gordo, botan los demás
     if not visto(t, T_VU + .06, T_CLA + .1): return
     gor = TP + .28 + .31
@@ -327,6 +323,36 @@ def salto(t, s):   # encogidos en el pasillo: el tanque rebota y, al caer otra v
         else: e = ss(a - .02, a + .10, t) * (1 - ss(a + d, a + d + .2, t)); s.ch.append(PH(who, f, "k_sorpresa" if t > a else "k_miedo", mz(F(70, -300, front=1), F(190, -120), e), mz(F(70, -310, front=1), F(190, -150), e), 12, (.6, .3), lean=w[0], cad=w[1:3], head=[0, w[3], w[4]], **k))
         polvo(s, t, a + d, [x, suelo98(x, 1) + .02, z + .1], 7, .07, 171, .7)
     sacude(s, t, TP, 12, 18, .4); sacude(s, t, gor, 5, 9, .25); polvo(s, t, TP, [1.3, -1.7, -1.4], 14, .2, 181, 1.6); s.ob += vuelan(t, TP, [1.4, -1.8, -1.5], [1.0, 2.6, .4], 10, 184, .6, 1.6, -2.15, vida=.9, bota=.2)
+# debajo de la panza: ha ido a mirarlo de cerca, tan tranquilo; le cae tierra en el casco, se la sacude, mira a cámara… y al crujido se quita de un salto
+QX, QZ, QY = -.27, -2.0, -2.16; T_TER = T_DEB - .02; T_LIM = [T_DEB + .42, T_DEB + .64, T_DEB + .84]; T_MIR = T_DEB + 1.02; T_ALZ = T_EQ + .06; T_CRJ = T_EQ + .50 * (T_CAE - T_EQ) + .04; T_BRI = T_CRJ + .27
+GOLPES += [dict(quien="al_11", t=round(T_TER, 3), tipo="casco", fuerza=.45), dict(quien="al_11", t=round(T_TER + .16, 3), tipo="casco", fuerza=.3)]
+def enpan(X, Y, z):   # punto del mundo que se ve en (X, Y) de la pantalla, a z metros
+    p, f, r, u, k = base(CAM); return [p[q] + f[q] * z + r[q] * (X - 540) * z / k - u[q] * (Y - 960) * z / k for q in range(3)]
+def panza(t, s):
+    if t < SAL or t > T_CAE + .1: return
+    q = ss(SAL, SAL + 1.25, t); f = [A11[0] + (QX - A11[0]) * q, A11[1] + (QY - A11[1]) * ss(.55, 1, q), A11[2] + (QZ - A11[2]) * q]; k = {}
+    if 0 < q < 1: k["legIK"] = pasos(1.9 * q * 1.2, 1.28)[0]
+    u = lin(T_BRI, T_BRI + .42, t); y = .34 * 4 * u * (1 - u); pa = ss(T_TER + .30, T_TER + .62, t); f = [f[0] + .17 * pa - 2.1 * u, f[1] + y, f[2]]
+    if 0 < pa < 1: k["legIK"] = pasos(.16 * pa, 1.28)[0]   # un pasito a un lado
+    if u > 0: k["air"] = y; k["legIK"] = patas(math.sin(u * 5) * .8, 1.0)
+    v = act([(SAL, LS + (0, 14)), (SAL + .30, (.20, 1.0, -28, 3, 20, 16)), (SAL + 1.25, PQ + (0, 0, 14)), (T_MED + .55, PQ + (-3, -20, 10)), (T_MED + 1.05, PQ + (-4, -26, 2)), (T_MED + 1.45, PQ + (2, 18, 18)), (T_TER - .03, PQ + (2, 20, 14)),
+             (T_TER + .09, PQ + (4, 26, 62), "d"), (T_TER + .16, PQ + (3, 22, 40)), (T_TER + .24, PQ + (4, 26, 66), "d"), (T_LIM[0] - .10, PQ + (0, 4, 10), "o"), (T_LIM[1], PQ + (3, 20, 16)), (T_LIM[2], PQ + (-2, -10, 14)), (T_MIR + .16, PQ + (-3, -22, 20)), (T_ALZ, PQ + (-2, -14, 14)), (T_ALZ + .32, PQ + (-4, -28, 4)),
+             (T_CRJ, PQ + (-4, -28, 6)), (T_CRJ + .09, PQ + (-2, -16, -14), "d"), (T_BRI - .02, (.44, .54, 10, 5, 44, 96), "d"), (T_BRI + .10, (.36, .66, 14, -12, -40, -24), "g"), (T_BRI + .42, (.36, .66, 18, -9, -20, 0))], t)
+    h = act([(SAL, (0, 0)), (T_MED + .5, (-15, -1)), (T_TER - .02, (-15, 1)), (T_TER + .08, (8, 2), "d"), (T_TER + .30, (7, -1)), (T_LIM[0], (4, 2)), (T_LIM[2], (3, 1)), (T_MIR + .16, (0, -1)), (T_ALZ + .1, (0, -1)), (T_ALZ + .3, (-15, 0)), (T_CRJ + .02, (-15, 0)), (T_CRJ + .14, (2, 1), "d"), (T_BRI, (6, 2)), (T_BRI + .2, (-3, 3))], t)
+    mi = [keys([(SAL, .4), (T_MED + .3, .35), (T_TER + .16, .35), (T_TER + .26, 0), (T_MIR - .10, -.2), (T_MIR + .04, 0), (T_ALZ, 0), (T_ALZ + .14, .35), (T_BRI - .06, .35), (T_BRI + .04, -.6)], t), keys([(SAL, 0), (T_MED + .3, -.95), (T_TER + .16, -.95), (T_TER + .26, .1), (T_MIR - .10, -.5), (T_MIR + .04, .1), (T_ALZ, .1), (T_ALZ + .14, -.95), (T_BRI - .06, -.95), (T_BRI + .04, 0)], t)]   # y negativa = arriba
+    w = act([(T_LIM[0] - .48, (0, -.44, 1.10)), (T_LIM[0] - .06, (1, -.26, 1.60)), (T_LIM[0] + .08, (1, -.05, 1.66)), (T_LIM[1] - .02, (1, -.27, 1.56)), (T_LIM[1] + .10, (1, -.04, 1.65)), (T_LIM[2], (1, -.20, 1.62)), (T_LIM[2] + .12, (1, -.46, 1.44), "g"), (T_LIM[2] + .36, (0, -.44, 1.0))], t); L = mz(F(60, 70), M("al", w[1], w[2], "L", v[3], front=1), w[0]) if t > T_LIM[0] - .48 else F(60, 70)
+    e = ss(T_BRI - .16, T_BRI - .02, t); L = mz(L, F(150, 120), e * (1 - ss(T_BRI, T_BRI + .10, t))); L = mz(L, F(190, -160), ss(T_BRI, T_BRI + .12, t))
+    cara = "k_orgullo" if T_TER < t < T_TER + .46 else "k_contento" if t > T_CRJ else "k_chulo"
+    conpala(s, "al", f, cara, "L" if t < SAL + .15 else "R", v if t >= SAL + .15 else LS + (0, 14), 0, L, 1 if t > SAL + .4 else ss(SAL + .15, SAL + .4, t), 11, mi, head=[0, h[0], h[1]], **k)
+    if t > T_MED + .5:   # la tierra que le cae en el casco: rebota en el ala y sigue bajando
+        g = pyr(CAM, f); X0, Y0, S = g[0], g[1] - HCAS * abs(g[1] - pyr(CAM, [f[0], f[1] + 1, f[2]])[1]), 1.55
+        for j in range(12):
+            a = T_TER - .30 + (.16 if j > 6 else 0) + .05 * H(j, 201); d = .30; dx = (H(j, 202) - .5) * 230; z = t - a
+            if 0 <= z < d: s.ob.append(dict(k="terron8", p=r3(enpan(X0 + dx, -120 + (Y0 + 120) * (.25 * z / d + .75 * (z / d) ** 2), S)), r=[round(z * 9, 2), j, 0], s=round(.35 + .75 * H(j, 203), 2)))
+            elif d <= z < .85: z -= d; s.ob.append(dict(k="terron8", p=r3(enpan(X0 + dx + (1 if dx > 0 else -1) * (220 + 260 * H(j, 204)) * z, Y0 - 520 * z + 2600 * z * z, S)), r=[round(3 + z * 7, 2), j, 0], s=round((.35 + .75 * H(j, 203)) * .8, 2)))
+        for a, n, r in ((T_TER, 9, .05), (T_LIM[0] + .02, 7, .035), (T_LIM[1] + .02, 7, .035), (T_LIM[2], 8, .04)): polvo(s, t, a, enpan(X0 - (0 if a == T_TER else 90), Y0, S), n, r, 211, .35)
+    if t > T_BRI: polvo(s, t, T_BRI + .02, [QX, QY + .05, QZ], 9, .10, 213, .8)
+PQ = (.35, .62, 7); HCAS = 1.80
 def caida(t, s):
     if t < T_L: return
     salto(t, s)
