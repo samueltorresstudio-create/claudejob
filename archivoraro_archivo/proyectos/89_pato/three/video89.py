@@ -357,6 +357,8 @@ def ST(t):
 if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'plan'
     if m == 'words': json.dump(WORDS, sys.stdout, ensure_ascii=False)
+    elif m == 'tiempos':                                                                         # para mejoras89.js (personajes nuevos)
+        json.dump(dict(CUT1=CUT1, CUT2=CUT2, B0=B0, H6=H6, H7=H7, IR=T_IR, TIRO=V.T_TIRO, CAE=V.T_CAE, AG=V.T_AG, AGUA=T_AGUA, UNO=T_UNO, DEDO=T_DEDO, ABAN=T_ABAN, BUM=B0 + V.T_BUM, DOM=B0 + V.T_DOM, TOT=TOT), sys.stdout)
     elif m == 'plan':
         g = [(round(b[0] - a[1], 2), a[2], b[2]) for a, b in zip(WORDS, WORDS[1:]) if b[0] - a[1] > .5]; print(len(WORDS), 'palabras', WORDS[-1][1], TOT, 'huecos', g)
     else:

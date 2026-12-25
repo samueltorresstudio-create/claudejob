@@ -119,12 +119,19 @@ PIN = [4.55, 1.24, -.72]                                                        
 def cepillo(t, x0, x1, f=2.1, sd=0):
     """mano que va y viene por el cañón pintando (pasadas de distinto largo, sin compás): devuelve x sobre el cañón y altura"""
     s = .5 + .5 * math.sin(t * f * 2 * PI + .7 * math.sin(t * 1.9 + sd)); return x0 + (x1 - x0) * s, .02 + .07 * math.sin(t * f * 2 * PI * .5 + sd)
-def pintor_caja(t, x0, x1, f=2.1, sd=0, **k):
+PN = os.environ.get('PERSONAJES')                                                    # personajes nuevos (personajes90.sh)
+def zurdo(c):
+    """la misma postura con la otra mano: la brocha no salta de mano al señalar"""
+    c['pose'] = dict(L=c['pose']['R'], R=c['pose']['L']); c['lean'] = -c.get('lean', 0); c['head'] = [c['head'][0], c['head'][1], -c['head'][2]]; c['look'] = [-abs(c['look'][0]), c['look'][1]]; return c
+def pintor_caja(t, x0, x1, f=2.1, sd=0, mano=None, **k):
     x, y = cepillo(t, x0, x1, f, sd); el = k.pop('el', 0); m = gF(x, el); px = k.pop('px', PIN[0]); vx = math.cos(t * f * 2 * PI)
     der = m[0] > px - .05
+    if PN: der = mano == 'R' if mano else gF((x0 + x1) / 2, el)[0] > px + .3                                     # personajes nuevos: la brocha se queda en su mano toda la pasada (antes saltaba de una a otra)
     c = dict(who='pi', id='pi', foot=[px, PIN[1], PIN[2]], zBias=.1, armK=1.12, punos=1, lean=round((m[0] - px) * 7 + 2 * vx, 2), head=[0, 4, round((m[0] - px) * 5, 2)], look=[18 if der else -18, -14], squash=round(.02 * vx, 3))
     c['pose'] = P2((40, 230), (220, -120), pL=('bottle', .82), pR=('brocha90', .95)) if der else P2((220, -120), (40, 230), pL=('brocha90', .95), pR=('bottle', .82))
-    c['reach'] = {('R' if der else 'L'): [round(m[0] + (-.17 if der else .17), 3), round(m[1] + .06 + y, 3), .14]}; c.update(k); return c
+    c['reach'] = {('R' if der else 'L'): [round(m[0] + (-.17 if der else .17), 3), round(m[1] + .06 + y, 3), .14]}
+    if PN: c['look'] = [round(13 * max(-1, min(1, (gF((x0 + x1) / 2, el)[0] - px) * 1.6)), 1), 12]           # mira lo que pinta
+    c.update(k); return c
 def uA(t): return kf([(0, .10), (.08, .20, .30, 'b'), (.75, .30, .35), (1.4, .38, .35), (2.1, .47, .4), (2.9, .54, .4), (3.7, .58, .4), (4.5, .62, .4)], t)
 KA = [(0, (7.7, 2.75, 2.0), (4.75, 2.42, -.2), 46), (1.2, (7.2, 2.6, 2.75), (4.7, 2.4, -.2), 46), (2.7, (5.9, 2.35, 4.3), (4.4, 2.3, 0), 47), (4.0, (4.9, 2.5, 4.9), (4.25, 2.3, 0), 48), (5.0, (4.5, 2.75, 4.6), (4.3, 2.35, -1), 46), (5.9, (4.6, 2.7, 4.2), (4.5, 2.4, -1), 45), (6.6, (4.6, 2.7, 4.1), (4.5, 2.4, -1), 45)]
 def F_(u, lata=0, **k): return dict(id='F', p=[0, 0, 0], u=round(u, 4), lata=round(lata, 4), **k)
@@ -132,12 +139,13 @@ S_ = lambda **k: dict(dict(id='S', p=[-9.5, 0, -.6], ry=.0), **k)
 def A_gancho(t):
     p, l, fov = camara(KA, t); o = []; u = uA(t); tb = BR[0][0]
     x0, x1 = MIT + .1 + 2.4 * max(0, u - .28), MIT + .15 + 2.45 * u
-    c = pintor_caja(t, x0 + .15, x1 + .12, 1.9); c.update(cara([(0, 'k_esfuerzo'), (.85, 'k_chulo'), (4.3, 'k_contento'), (5.2, 'k_chulo')], t))
+    c = pintor_caja(t, x0 + .15, x1 + .12, 1.9, **(dict(mano='L', px=PIN[0] + .10) if PN else {})); c.update(cara([(0, 'k_esfuerzo'), (.85, 'k_chulo'), (4.3, 'k_contento'), (5.2, 'k_chulo')], t))
     tq = pal('a2', 8); se = tb - .42                                                   # «cazador»: señala la colina con la brocha por encima del hombro; luego pinta la pantalla
     if t > tq - .5:
         q = back(cl((t - tq + .5) / .3), 1.5); c['pose'] = mixP(P2((40, 230), (220, -120), pL=('bottle', .82), pR=('brocha90', .95)), P2((40, 230), (300, -470), pL=('bottle', .82), pR=('brocha90', .95)), q); c['pose']['R'].update(prop='brocha90', ps=.95); c['pose']['L'].update(prop='bottle', ps=.82); c['reach'] = {}; c['look'] = [14, -18]; c['head'] = [0, 0, 8 * q]; c['lean'] = -5 * q
     if t > se:
         q = cl((t - se) / .3); c['pose']['R']['d'] = mix([300, -470], [60, -60], ss(.35, 1, q)); c['pose']['R']['ps'] = round(.95 + 1.6 * ss(.3, 1, q), 3); c['lean'] = -5 - 6 * math.sin(PI * q) + 10 * q; c['look'] = [0, 8]
+    if PN and t > tq - .5: zurdo(c)
     vivo(c, t, 1)
     for i, h in enumerate((.10, .62, 1.12, 1.7, 2.25, 2.9, 3.5)): o += gotas(t, h, gF(MIT + .2 + 2.4 * uA(h), 0), 12 if i == 0 else 7, 2.0, 2.6, 1.5 if i == 0 else 1.1, 10 * i, dr=[.6, .2, 1.0])
     fx = [dict(t='salpica', x=230, y=1240, r=96 * back(cl((t - .16) / .12)) * (1 - ss(.75, 1.1, t)), s=1)] if .16 < t < 1.1 else []
@@ -207,8 +215,8 @@ def C_camp(t):
     # ---- pintor
     t1 = A['e3'] - .05; t2 = Z['e3'] - .05; t3 = Z['e4'] + .12; t4 = t3 + .92; Zp = -9.1; tz = lambda u: (lambda q: (q * q / .26 if q < .13 else .065 + q - .13 if q < .87 else .87 - (1 - q) ** 2 / .26) / .87)(cl(u)); Yp = lambda z: None
     if t < A['e1'] + .1:
-        c = pintor_caja(t, MIT + 1.05, MIT + 1.62, 1.8, 2); c.update(cara([(0, 'k_chulo')], t)); ds = A['d2']
-        q = back(cl((t - ds + .12) / .3), 1.4) * (1 - ss(Z['d2'] + .1, Z['d2'] + .35, t))                         # «Que se ría de él»: señala el cañón con el pulgar, sin girarse
+        c = pintor_caja(t, MIT + 1.05, MIT + 1.62, 1.8, 2, 'R' if PN else None); c.update(cara([(0, 'k_chulo')], t)); ds = A['d2']
+        q = back(cl((t - ds + .12) / .3), 1.4) * (1 if PN else 1 - ss(Z['d2'] + .1, Z['d2'] + .35, t))                         # «Que se ría de él»: señala el cañón con el pulgar, sin girarse
         if q > .01:
             c['reach'] = {}; c['pose'] = mixP(P2((40, 230), (220, -120), pL=('bottle', .82), pR=('brocha90', .95)), P2((40, 230), (330, -330), pL=('bottle', .82), pR=('brocha90', .95)), q); c['pose']['R'].update(prop='brocha90', ps=.95); c['pose']['L'].update(prop='bottle', ps=.82); c['look'] = mix([18, -14], [4, 2], ss(0, .5, q)); c['head'] = [0, 4, -5 * q]; c['talk'] = talk(t, 'd2')
     elif t < t1:                                                                       # suelda la lata
@@ -241,8 +249,8 @@ def C_camp(t):
                 f = i * .07
                 if 0 < di - f * 14 - .3: o.append(dict(k='nubeT', p=[px + .15 * (-1) ** i, None, z + (1 if ade else -1) * -(.3 + f * 9)], s=.25 + .1 * i, o=.65 - .12 * i))
     else:                                                                             # toda la noche: pinta a lo largo, y al alba remata
-        k = ss(t4 + .1, A['e6'] + .9, t); c = pintor_caja(t, MIT + .75 + 1.1 * k, MIT + 1.35 + 1.1 * k, 2.6, 5, px=4.45 + .45 * k); c.update(cara([(0, 'k_esfuerzo'), (A['e6'], 'k_chulo')], t))
-        if t < t4 + .36: x = cl((t - t4) / .34); c['reach'] = {}; c['pose'] = P2((190, -380), (190, -380), pR=('brocha90', .95)); c['foot'] = [round(mix(5.25, 4.45, x), 3), round(mix(gy(5.25, -1.9), PIN[1], x) + 1.0 * math.sin(PI * x), 3), round(mix(-1.9, PIN[2], x), 3)]; c['punos'] = 0; c['zBias'] = .3
+        k = ss(t4 + .1, A['e6'] + .9, t); c = pintor_caja(t, MIT + .75 + 1.1 * k, MIT + 1.35 + 1.1 * k, 2.6, 5, 'R' if PN else None, px=(4.30 + .60 * k) if PN else 4.45 + .45 * k); c.update(cara([(0, 'k_esfuerzo'), (A['e6'], 'k_chulo')], t))
+        if t < t4 + .36: x = cl((t - t4) / .34); c['reach'] = {}; c['pose'] = P2((190, -380), (190, -380), pR=('brocha90', .95)); c['foot'] = [round(mix(5.25, 4.30 if PN else 4.45, x), 3), round(mix(gy(5.25, -1.9), PIN[1], x) + 1.0 * math.sin(PI * x), 3), round(mix(-1.9, PIN[2], x), 3)]; c['punos'] = 0; c['zBias'] = .3
         for i in range(7): h = t4 + .5 + i * .42; o += gotas(t, h, gF(MIT + 1.2 + .25 * i), 5, 1.4, 1.8, 1., 70 + i, dr=[.2, 0, .8])
     if 'foot' in c and t < A['f2'] + .4: ca.append(tinta(vivo(c, t, 1), t, .75))
     # ---- vecino: se parte de risa, sacude un bote vacío, y luego se queda dormido
@@ -450,7 +458,7 @@ def M_final(t):
     else:
         q = t - t1; v['pose'] = poses([(0, P2((200, -120), (200, -120))), (t1, P2((-210, 40), (-210, 30)), .22), (te, P2((-60, 160), (230, -130)), .25)], t); v['squash'] = round(.16 * math.exp(-q * 7) + .02 * math.sin(t * 9), 3); v['talk'] = talk(t, 'm2'); v['look'] = [18, -14]; v['head'] = [0, 8, 8 + 4 * math.sin(t * 4)]; v['lean'] = 5; v['legIK'] = {"hip": [0, 40 + 12 * math.sin(t * 6)], "kneeOut": .6}; v.update(cara([(0, 'k_sorpresa'), (t1 + .15, 'k_contento'), (pal('m2', 1), 'k_chulo'), (te + .1, 'k_contento')], t)); o += humo(t, t1 - .1, [xx + .2, .1, 1.8], 9, .6, 'nubeT', .6, .2, .6, .3, sd=160)
     # el pintor ya vuelve a pintar; sin mirar, le pasa el bote
-    c = pintor_caja(t, MIT + .55, MIT + 1.05, 1.9, 3, px=4.45); c.update(cara([(0, 'k_chulo'), (te - .1, 'k_contento')], t)); U = .10 + .16 * ss(t0, TOT, t)
+    c = pintor_caja(t, MIT + .55, MIT + 1.05, 1.9, 3, 'L' if PN else None, px=4.55 if PN else 4.45); c.update(cara([(0, 'k_chulo'), (te - .1, 'k_contento')], t)); U = .10 + .16 * ss(t0, TOT, t)
     if t > te - .30:                                                                   # le lanza el bote por encima del cañón, sin mirar, y sigue pintando
         c['look'] = [18, -14]; h0 = [3.95, 2.55, -.30]; h1 = [4.0, 3.15, -.20]; k = ss(te - .30, te - .06, t); k2 = back(cl((t - te + .06) / .12), 1.5); hp = mix(mix([4.1, 2.45, -.4], h0, k), h1, k2) if t < te + .25 else mix(h1, [4.05, 2.6, -.3], ss(te + .25, te + .5, t))
         c['pose']['L'] = {"d": [220, -100], "hand": "fist", "front": 1}; c['reach'] = {'R': [round(MIT + GP[0] + .75 + .25 * math.sin(t * 11), 3), 2.24, .14], 'L': hp}; tc = te + .50; f = cl((t - te) / .50); fin = [xx + .06, .98, 2.25]
@@ -504,4 +512,7 @@ if __name__ == '__main__':
     m = sys.argv[1] if len(sys.argv) > 1 else 'info'
     if m == 'frames': st = int(sys.argv[2]) if len(sys.argv) > 2 else 1; json.dump([estado(i) for i in range(0, NF, st)], sys.stdout)
     elif m == 'words': json.dump(WD, sys.stdout, ensure_ascii=False)
+    elif m == 'tiempos':      # para mejoras90.js
+        G_ = {k: v for k, v in globals().items() if (k.startswith('T') or k in ('CUT1', 'CUT2', 'SW')) and isinstance(v, (int, float, list)) and not isinstance(v, bool)}
+        print(json.dumps(dict(G_, A=A, Z=Z, P={k: [w[0] for w in W0[k]] for k in W0})))
     else: print('total', round(TOT, 2), 'fotogramas', NF, 'palabras', len(WD), 'Verás', round(A['h1'] / TOT * 100, 1), '%', 'cortes', round(CUT1, 2), round(CUT2, 2), 'brochazos', BR, 'BUM', TB, 'impacto', TX, 'gorra', round(TGO, 2))

@@ -1,0 +1,15 @@
+// resolver89.js (25-12-2026) · node resolver89.js escena.json salida.json — ANTES de aplicar.js. En el 89 los pies van en [x, z] sobre el terreno y las manos se agarran a puntos del mundo («reach»). Copia de resolver90.js sin tanques.
+// Pasa cada pie a su sitio real [x, y, z] y calcula dónde queda la mano agarrada (toca: 1), para que las mejoras la respeten. Al pintar, «reach» sigue corrigiendo al milímetro.
+// El fundido viejo de caras (faceFrom) se quita: lo hacen las capas nuevas.
+const { chromium } = require('playwright'), fs = require('fs'), D = process.cwd(), [, , E, S] = process.argv, F = JSON.parse(fs.readFileSync(E));
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'] });
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }), q = await b.newPage({ viewport: { width: 1080, height: 1920 } }); for (const [n, z] of [['fondo', p], ['comp', q]]) z.on('pageerror', e => console.log('ERROR', n, e.message));
+  await Promise.all([p.goto('file://' + D + '/page_q.html?s=scene89').then(() => p.waitForFunction(() => window.DONE, null, { timeout: 300000 })), q.goto('file://' + D + '/comp89.html')]);
+  for (let i = 0; i < F.length; i += 60) { const L = F.slice(i, i + 60);
+    const M = await p.evaluate(L => L.map(s => ({ p: s.p, l: s.l, c: (s.chars || []).map(c => ({ f: c.foot.length === 3 ? c.foot : [c.foot[0], HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]] })) })), L);
+    L.forEach((s, j) => (s.chars || []).forEach((c, k) => { const m = M[j].c[k]; c.foot = m.f.map(v => +v.toFixed(4)); delete c.dy; delete c.faceFrom; delete c.faceU; }));
+    const A = await q.evaluate(L => L.map(s => { const z = [0, 1, 2].map(i => s.p[i] - s.l[i]), n = Math.hypot(...z), Z = z.map(v => v / n), h = Math.hypot(Z[2], Z[0]), X = [Z[2] / h, 0, -Z[0] / h], Y = [Z[1] * X[2] - Z[2] * X[1], Z[2] * X[0] - Z[0] * X[2], Z[0] * X[1] - Z[1] * X[0]], d = V => -(V[0] * s.p[0] + V[1] * s.p[1] + V[2] * s.p[2]), f = 1 / Math.tan(s.fov * Math.PI / 360);
+      const cam = { m: [X[0], Y[0], Z[0], 0, X[1], Y[1], Z[1], 0, X[2], Y[2], Z[2], 0, d(X), d(Y), d(Z), 1], pr: [f * 1920 / 1080, 0, 0, 0, 0, f, 0, 0, 0, 0, -1, -1, 0, 0, -.1, 0] };
+      return s.chars.map(c => { if (!c.reach || !Object.keys(c.reach).length) return null; const o = JSON.parse(JSON.stringify(c)); PREP(cam, [o]); return Object.fromEntries(Object.keys(c.reach).map(k => [k, o.pose[k].d.map(v => +v.toFixed(1))])); }); }), L.map((s, j) => ({ p: M[j].p, l: M[j].l, fov: s.fov, chars: s.chars || [] })));
+    L.forEach((s, j) => (s.chars || []).forEach((c, k) => { for (const m in A[j][k] || {}) c.pose[m] = { ...c.pose[m], d: A[j][k][m], toca: 1 }; })); }
+  await b.close(); fs.writeFileSync(S, JSON.stringify(F)); let n = 0, mx = 0; F.forEach(s => (s.chars || []).forEach(c => ['L', 'R'].forEach(k => { if (c.pose && c.pose[k].toca) { n++; mx = Math.max(mx, Math.hypot(...c.pose[k].d)); } }))); console.log('resuelto:', F.length, 'fotogramas,', n, 'manos agarradas, la más lejana a', mx.toFixed(0)); })();
