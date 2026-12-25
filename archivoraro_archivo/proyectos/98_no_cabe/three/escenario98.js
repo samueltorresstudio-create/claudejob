@@ -68,7 +68,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
    this.mf((u,v,c)=>{const x=hx(u),zf=zFf(x,w),y0=hf(x,zf),y1=-D(x,w),y=y0+(y1-y0)*v;capa(-y,x,c);return [x,y,zf+(v>0&&v<1?rz(x,-y):0)+.10*v,x,y];});
    this.pi((u,v,c)=>{const x=hx(u),a=zFf(x,w)+.10,b=zBf(x),z=a+(b-a)*v,y=-D(x,w)+.03*nz(x*1.3,z*1.3)*(v>0&&v<1?1:0);c.copy(TB).lerp(TF,.55+.3*sm(-.6,.8,nz2(x,z)));return [x,y,z,x,z];});
    this.mb((u,v,c)=>{const x=hx(u),zb=zBf(x),y0=hf(x,zb),y1=-D(x,w),y=y1+(y0-y1)*v;capa(-y,x,c);return [x,y,zb,x,y];});
-   this.la((u,v,c)=>{const x=hx(u),zf=zFf(x,w);c.set('#2b1c12');return [x,hf(x,zf)+(v?-.004:.034),zf+(v?.036:-.030),x,v];});   // canto fino: el borde de la zanja se lee de lejos
+   this.la((u,v,c)=>{const x=hx(u),zf=zFf(x,w);c.set('#2b1c12');return [x,hf(x,zf)+(v?-.004:.026),zf+(v?.032:-.012),x,v];});   // canto fino: el borde de la zanja se lee de lejos
    this.pe((u,v,c)=>{const x=hx(u),zf=zFf(x,w);c.set('#2b1c12');return [x,-D(x,w)+(v?.012:.045),zf+(v?.135:.088),x,v];});
    this.de((u,v,c)=>{const x=hx(u),zb=zBf(x),z=zb+(z1-zb)*v,y=hf(x,z);ta(x,z,c,.5*(1-sm(0,.12,v)));return [x,y,z,x,z];});}});
  const Z=zanjaDe('zj_',X0,X1,NU,zF,zB,FON,-6.5,5,1);

@@ -125,7 +125,7 @@ def cava(t, s):
             lado = "R"
         else:
             lado = "L"; face = "k_esfuerzo"; v = list(TIRA)
-            if t < BL[0]: v = mix(mix((-.30, .80, 10, 0), TIRA, ss(T_CAVA - .30, T_CAVA - .11, t)), GOLP, lin(BL[0] - .09, BL[0], t) ** 2)
+            if t < BL[0]: v = mix(mix((-.46, .80, -8, 0), TIRA, ss(T_CAVA - .30, T_CAVA - .11, t)), GOLP, lin(BL[0] - .09, BL[0], t) ** 2)
             else:
                 j = max(i for i, b in enumerate(BL) if b <= t); y = t - BL[j]; v = mix(GOLP, TIRA, ss(.02, .17, y)); tr = y < .15
                 if j < NB - 1: v = mix(v, GOLP, lin(DB - .10, DB, y) ** 2)
@@ -133,7 +133,7 @@ def cava(t, s):
             if fin > 0: f = mix(f, FC, fin); v = mix(v, (-.48, .82, -4, 0), fin); face = "k_orgullo" if t > T_CAL + .3 else face; otra = M("al", .46, 1.12, "R", front=1); so = fin; mi = (0, .1); hd = [0, -4 * fin, 0]
         conpala(s, "al", f, face, lado, v, tr, otra, so, 6, mi, head=hd, **k)
     if visto(t, T_AMA - .2, T_B + .9):   # el sargento se despierta y se encuentra la calle
-        q = ss(T_CAL - .5, T_CAL - .3, t); j = hop((t - T_CAL + .5) / .28); s.ch.append(PH("sg", [3.95, D0 + .10 + .10 * j, .12], "k_chulo" if q < .5 else "k_sorpresa", mz(F(60, 60), F(150, -330, front=1), q), mz(M("sg", .10, 1.05, "R", front=1), F(150, -330, front=1), q), 6, (-.6, -.2), lean=-4 * q, head=[0, 0, 4 * math.sin(t * 3) * (1 - q)]))
+        q = ss(T_CAL - .5, T_CAL - .3, t); j = hop((t - T_CAL + .5) / .28); s.ch.append(PH("sg", [3.12, suelo98(3.12, zanja(t)) + .10 * j, .02], "k_chulo" if q < .5 else "k_sorpresa", mz(F(60, 60), F(150, -330, front=1), q), mz(M("sg", .10, 1.05, "R", front=1), F(150, -330, front=1), q), 6, (-.6, -.2), lean=-4 * q, head=[0, 0, 4 * math.sin(t * 3) * (1 - q)]))
 # ------------------------------------------------ 7 · «el albañil»
 B7 = dict(al=[-.60, suelo98(0, 1), -.15], bv=[.13, suelo98(0, 1), .35], bu=[.90, suelo98(0, 1), -.05])
 def burla(t, s):
@@ -184,7 +184,7 @@ def charco(t, s):
 
 # ------------------------------------------------ 11 · tiembla todo; todos corren; él, una palada más
 A11 = [-.28, suelo98(0, 1), -.08]; R11 = dict(bu=([.46, 0, -2.45], T_COR + .06, 5.25), sg=([1.10, 0, -2.25], T_COR, 4.55), bv=([1.72, 0, -2.05], T_COR - .06, 5.95))
-HS, LS = (-.42, .56, -148, -12), (-.40, .80, -46, -3)
+HS, LS = (-.52, .52, -108, -12), (-.40, .80, -46, -3)
 SAL = T_PAL + .40
 def corre11(t, A, a, xf, vm=3.9):   # del foso al recodo: primero en diagonal, luego por el pasillo
     d = max(0, t - a); d = vm * (d - .22 * (1 - math.exp(-d / .22))); x = min(xf, A[0] + d); u = ss(A[0], 3.1, x); z = A[2] + (.05 - A[2]) * u + (2.3 * ss(5.0, 6.5, x)); return [x, suelo98(x, 1) - .10 * (1 - ss(3.0, 3.6, x)) * (abs(z) > .45), z], x - A[0], x < xf - .01
@@ -208,7 +208,7 @@ def temblor(t, s):
             s.ob += vuelan(t, T_PAL + .01, [A11[0] - .7, -2.0, .25], [-.4, 1.8, .4], 9, 88, .6, 1.0, -2.15, vida=.8)
         else:
             f, d, mov = corre11(t, A11, SAL, 3.95, 2.6); u = ss(SAL, SAL + .25, t); lado = "R"; vv = mix((-.40, .92, -52, -4), (.20, 1.0, -28, 3), u)
-            if mov and t < T_CRA: conpala(s, "al", f, "k_chulo", "L", mix(LS, (-.30, .92, -24, 3), u), 0, F(60, 80 + 60 * math.sin(d * 5)), u, 11, (.6, 0), legIK=anda(d, .85, 1.28)[0])
+            if mov and t < T_CRA: conpala(s, "al", f, "k_chulo", "L", mix(LS, (-.30, .92, -24, 3), u), 0, F(60, 80 + 60 * math.sin(d * 5)), u, 11, (.6, 0), legIK=pasos(d * 1.2, 1.28)[0])
             else: asoma = ss(T_CRA + .15, T_CRA + .4, t); conpala(s, "al", [3.95, suelo98(3.95, 1), .05], "k_orgullo" if t > T_CLA else "k_chulo", "L", (-.40, .84 + .08 * hop((t - T_CUL - .1) / .35) + .06 * hop((t - T_CLA - .5) / .3), -6, 0), 0, mz(F(50, 120), M("al", .34, 1.45, "R", front=1), ss(T_CLA + 1.0, T_CLA + 1.25, t) * (1 - ss(T_CUL - .1, T_CUL + .1, t))), 1, 11, (-.6, -.1), head=[0, 5 * hop((t - T_CUL - .1) / .4) + 4 * hop((t - T_CLA - .5) / .35), 6 * ss(T_CLA + 1.0, T_CLA + 1.25, t) - 12 * ss(T_CUL + .5, T_CUL + .75, t)])
     for who, (A, a, xf) in R11.items():
         A = [A[0], suelo98(0, 1) - .10, A[2]]
@@ -244,5 +244,5 @@ def remate(t, s):
     x = keys([(T_RE + .3, -2.7), (T_ACE + .05, .30), (T_LLA + .30, .66)], t); z = keys([(T_RE + .3, 1.55), (T_ACE - .1, 1.40), (T_ACE + .25, 1.10), (T_LLA + .55, -1.16)], t); f = [x, max(.02, py(z)) if x > .1 else .02, z]; d = (x + 2.7) + (1.55 - z); an = t < T_LLA + .55; lle = ss(T_LLA + .45, T_LLA + .75, t); pu = ss(T_PUES - .25, T_PUES, t)
     if an: camina(s, "sg", f, d * .9, "k_preocupado" if t < T_LLA else "k_chulo", 1, 14, (.5, .1) if t < T_LLA else (-.4, 0), prisa=0)
     else:
-        e = max(ss(a - .13, a - .05, t) * (1 - ss(a - .05, a, t)) for a in TOC); lean = -5 * lle - 2 * e + 6 * pu; q = lle * (1 - pu); L = mz(F(60, 60), M("sg", -.60 + .05 * e, 1.02 + .12 * e, "L", lean, front=1), q); L = mz(L, F(60, 120), pu); g = hop((t - T_PUES - .75) / .5); R = mz(F(60, 120), M("sg", .40, 1.16 + .08 * g, "R", lean, front=1), pu); s.ch.append(PH("sg", f, "k_chulo" if t < T_FIN + .12 else "k_guino", L, R, 14, (-.6, -.1) if t < T_PUES - .2 else (.45, -.35) if t < T_FIN + .1 else (.05, 0), lean=lean, head=[-3 * q, 4 * e + 2 * q - 3 * g, -4 * q + 6 * pu], talk=habla(t, T_PUES, T_FIN)))
+        e = max(ss(a - .13, a - .05, t) * (1 - ss(a - .05, a, t)) for a in TOC); lean = -5 * lle - 2 * e + 6 * pu; q = lle * (1 - pu); L = mz(F(60, 60), M("sg", -.60 + .05 * e, 1.02 + .26 * e, "L", lean, front=1), q); L = mz(L, F(60, 120), pu); g = hop((t - T_PUES - .75) / .5); R = mz(F(60, 120), M("sg", .40, 1.16 + .08 * g, "R", lean, front=1), pu); s.ch.append(PH("sg", f, "k_chulo" if t < T_FIN + .12 else "k_guino", L, R, 14, (-.6, -.1) if t < T_PUES - .2 else (.45, -.35) if t < T_FIN + .1 else (.05, 0), lean=lean, head=[-3 * q, 4 * e + 2 * q - 3 * g, -4 * q + 6 * pu], talk=habla(t, T_PUES, T_FIN)))
     o = ss(T_PUES + .25, T_PUES + .5, t); g = hop((t - T_FIN - .05) / .35); w = hop((t - T_ACE) / .7); conpala(s, "al", [1.36, .02, .98], "k_chulo" if t < T_PUES + .3 else "k_orgullo", "R", (.34, .80 + .03 * g, 3, 0), 0, mz(F(40, 150), M("al", -.30, 1.05, "L", front=1), w), 1, 14, (0, .05) if T_LLA + .75 < t < T_NUD - .1 or t > T_PUES + .3 else (-.6, .25), head=[-2 * (1 - o) + 5 * visto(t, T_LLA + .75, T_NUD - .1) * ss(T_LLA + .75, T_LLA + .95, t) * (1 - ss(T_NUD - .3, T_NUD - .1, t)), 3 * max(hop((t - a) / .22) for a in TOC) - 4 * o, -4 * (1 - o) + 3 * o])
