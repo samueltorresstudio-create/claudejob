@@ -1233,6 +1233,7 @@ Datos de esta versión:
 ## Vídeos 97, 98 y 99 · TRINCHERAS (encargo del 25-12-2026)
 - El usuario, tras recibir el 94-96: «Piensa 10 que sea en una trinchera. Como los virales del canal. Piensa 10 súper buenas y haz el top 3, haz los vídeos enteros sin preguntarme nada. Hazlo sin errores, haz varias revisiones.» → 10 ideas de trinchera → crítico → top 3 → tres vídeos enteros sin voz, sin parar a enseñar bocetos y con DOS revisiones completas de cada uno.
 - Diez ideas en `textos/ideas_2026-12-25_guerras_tanda58_trincheras.txt`. ELEGIDAS tras el crítico: **97 El tapón · 98 No cabe · 99 La estufa** (La cuesta, repetida del 08-12, fuera; La raya, de reserva). Guiones v2 en `textos/guion_97/98/99_*.txt`, fichas en `proyectos/97_tapon`, `98_no_cabe`, `99_estufa`. En fase 1 (decorado y bocetos), tres agentes a la vez.
+- Fase 1 hecha en los tres (bocetos en `proyectos/9[789]_*/bocetos/`), vistos por el director. En fase 2 (animación y sonido) los tres. Al 98 se le rehace el decorado: parecía una granja con vallas y no una trinchera.
 
 ## HERRAMIENTA · outliers de YouTube (24-12-2026)
 - El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.
