@@ -1,7 +1,7 @@
 // actua99.js — pasa los fotogramas por la actuación: miradas → vivir → golpes → contacto de las manos → codos. Entra por stdin {F, miradas, golpes, saltos}, sale por stdout la lista final. node actua99.js reparto99.json
 const { miradas, golpes, codos, tapados } = require('./actuar_v5.js'), { vivir } = require('./mov_v2.js'), fs = require('fs');
 const R = JSON.parse(fs.readFileSync(process.argv[2])), I = JSON.parse(fs.readFileSync(0)), F = I.F, FPS = 30;
-const SHY = { rm: [874, 884], sa: [1134, 1144], bu: [1174, 1184], la: [634, 644], fk: [434, 444], fq: [434, 444], ni: [1074, 1084], hn: [1174, 1184] }, HH = { rm: 1.28, sa: 1.24, bu: 1.06, la: 1.44, fk: 1.68, fq: 1.68, ni: 1.18, hn: 1.04 };
+const SHY = {"dz": [634, 644], "gt": [864, 874], "tb": [869, 879], "ta": [774, 784], "ag": [794, 804], "aq": [794, 804], "yd": [824, 834], "yq": [824, 834], "oz": [754, 764], "cz": [834, 844]}, HH = {"dz": 1.44, "gt": 1.42, "tb": 1.42, "ta": 1.42, "ag": 1.46, "aq": 1.46, "yd": 1.4, "yq": 1.4, "oz": 1.36, "cz": 1.42};
 const G = Math.PI / 180, gira = (x, y, cx, cy, a) => { const c = Math.cos(a * G), s = Math.sin(a * G); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
 // quien lleva fusil (arma): pose de relleno para que mirada, inercia y parpadeo también le lleguen
 F.forEach(f => f.chars.forEach(c => { c.pose = { L: { ...c.pose.L, d: [...c.pose.L.d] }, R: { ...c.pose.R, d: [...c.pose.R.d] } }; if (c.toca) for (const k of ['L', 'R']) if (c.toca[k]) c.fijo2 = 1; }));

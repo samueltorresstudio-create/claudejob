@@ -1,4 +1,4 @@
-// escenario99.js — LA ESTUFA: trinchera nevada de tablas (suelo y=-1,9; borde y=0; paredes z=-1 y z=1,95) · campo corto · NIDO enemigo en una loma (x NX, z NZ, suelo y=LY) · pinos azules y ermita rota al fondo.
+// escenario99.js — LA ESTUFA: trinchera nevada de tablas (suelo y=-2,35; borde y=0; paredes z=-1 y z=1,95) · campo corto · NIDO enemigo en una loma (x NX, z NZ, suelo y=LY) · pinos azules y ermita rota al fondo.
 // Sitio aparte: OFICINA del «Verás» (X1=200). La cámara mira casi siempre hacia -z; la pared de atrás se esconde sola cuando la cámara está detrás.
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -11,7 +11,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
   hierroE:{color:0x4b4c54},hierroO:{color:0x34353c},hierroC:{color:0x73757f},reja:{color:0x24252b},laton:{color:0xd9ab4c},
   tuboN:{map:tex(256,256,(g,w,h)=>{g.fillStyle='#43444c';g.fillRect(0,0,w,h);blot(g,w,h,22,['#35363d','#51535c'],14,50,.35);},.9)},aroT:{color:0x5d5f69},oxido:{color:0x8a5238},
   ascua:{color:0xff9a3a,emissive:0xff6a14,emissiveIntensity:1.5},ascua2:{color:0xffa838,emissive:0xff8a1c,emissiveIntensity:1.6},
-  alambreM:{color:0xe0b070,emissive:0x6a4416,emissiveIntensity:.35},carbon:{color:0x2a2a30},cubo:{color:0x8b98a4},
+  alambreM:{color:0xb4bec8,emissive:0x4a545e,emissiveIntensity:.45},carbon:{color:0x2a2a30},cubo:{color:0x8b98a4},
   sacoN:{map:MAT.sandbag.map,color:0xb4b6c8},sacoN2:{map:MAT.sandbag2.map,color:0xa2a5b8},
   acero:{map:tex(512,512,(g,w,h)=>{g.fillStyle='#7f93a6';g.fillRect(0,0,w,h);blot(g,w,h,20,['#74889b','#8c9fb1'],30,90,.4);},.5)},aceroO:{color:0x56687a},remache:{color:0xb4c3d0},balazo:{color:0x33404c},
   cuadros:{map:tex(256,256,(g,w,h)=>{g.fillStyle='#c2473c';g.fillRect(0,0,w,h);g.fillStyle='rgba(60,22,30,.55)';for(let i=0;i<2;i++){g.fillRect(i*128+20,0,44,h);g.fillRect(0,i*128+20,w,44);}g.fillStyle='rgba(246,226,170,.85)';for(let i=0;i<2;i++){g.fillRect(i*128+96,0,9,h);g.fillRect(0,i*128+96,w,9);}},2.2)},cuadrosB:{color:0xf0dcae},
@@ -47,7 +47,7 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
 
  const sm=(a,b,x)=>ss(a,b,x);
  // ================= TERRENO =================
- const NX=1.15,NZ=-12.4,LY=1.55,FY=-1.9;Object.assign(G,{NX,NZ,LY,FY});
+ const NX=1.15,NZ=-12.4,LY=1.55,FY=-2.35;Object.assign(G,{NX,NZ,LY,FY});
  const loma=(x,z)=>LY*(1-sm(2.3,5.6,Math.hypot((x-NX)*.9,(z-NZ))));
  const hf=(x,z)=>{const a=Math.abs(z)<2.2?.4:1;let y=.16*nz(x*.45,z*.45)*sm(1.2,3.5,Math.abs(z))+.05*nz2(x*.8,z*.8)*sm(1.2,3,Math.abs(z));const L=loma(x,z);y=y*(1-L/LY)+L;y+=sm(12,34,Math.abs(x))*3.6+sm(-24,-70,z)*7.5+sm(14,40,z)*4;for(const [cx,cz,r] of [[-2.7,-5.4,1.25],[4.6,-6.2,1.1],[-5.6,-10,1.5]]){const d=Math.hypot(x-cx,z-cz);y+=-.42*r*(1-sm(0,r,d))+.16*r*Math.exp(-(((d-r)/.35)**2));}return y;};G.HF=hf;window.HF=hf;
  const nieveTx=tex(512,512,(g,w,h)=>{g.fillStyle='#ffffff';g.fillRect(0,0,w,h);const el=(x,y,a,b,c,o,t)=>{g.fillStyle=c;g.globalAlpha=o;for(const dx of [-w,0,w])for(const dy of [-h,0,h]){g.beginPath();g.ellipse(x+dx,y+dy,a,b,t,0,7);g.fill();}};for(let i=0;i<26;i++)el(rnd()*w,rnd()*h,30+rnd()*50,16+rnd()*26,'#e4ebf2',.17,rnd()*3);for(let i=0;i<70;i++)el(rnd()*w,rnd()*h,2+rnd()*4,1.5+rnd()*2,'#c6d4e2',.55,rnd()*3);g.globalAlpha=1;},.12);
@@ -61,18 +61,18 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
  // ================= TRINCHERA =================
  {const o=OBJ('trinS',1);const g=new THREE.PlaneGeometry(40,3.4);g.rotateX(-Math.PI/2);g.translate(0,FY-.05,.45);o.put(g,'tablaO');for(let i=-26;i<=26;i++)o.box([i*.62+R(-.01,.01),FY-.03,.42+R(-.03,.03)],[.55,.07,2.5+R(-.12,.12)],i%4?'tabla2':'tabla',[0,R(-.015,.015),0]);o.fin();
   const s=OBJ('nieveS',1);for(const [x,z,a,b] of [[-2.35,-.62,.62,.30],[1.9,-.72,.7,.24],[-4.6,-.6,.9,.3],[4.8,-.55,.9,.32],[-.55,-.86,.5,.14]])s.ell([x,FY+.01,z],[a,.10,b],'nieve',[0,.1,0],16);s.fin();}
- const pared=(name,z,q,sh)=>{const o=OBJ(name,1,{sh});for(let r=0;r<7;r++){let x=-16+R(0,1);while(x<16){const w=R(2.2,3.4);o.box([x+w/2,FY+.14+r*.272,z-q*.05+q*R(-.012,.012)],[w-.03,.255,.08],['tabla','tabla2','tabla','tablaO'][Math.floor(rnd()*3.3)],[0,0,R(-.006,.006)]);x+=w;}}
-  for(let i=-6;i<=6;i++){const x=i*2.32+(q>0?1.16+.0:.4);o.box([x,FY+.98,z+q*.045],[.17,2.05,.13],'poste',[0,0,R(-.02,.02)]);}
-  o.box([0,FY+.95,z-q*.13],[32,2.0,.06],'tablaO');o.box([0,.02,z-q*.06],[32,.10,.24],'tabla2');o.fin();};
+ const pared=(name,z,q,sh)=>{const o=OBJ(name,1,{sh});for(let r=0;r<9;r++){let x=-16+R(0,1);while(x<16){const w=R(2.2,3.4);o.box([x+w/2,FY+.13+r*.258,z-q*.05+q*R(-.012,.012)],[w-.03,.243,.08],['tabla','tabla2','tabla','tablaO'][Math.floor(rnd()*3.3)],[0,0,R(-.006,.006)]);x+=w;}}
+  for(let i=-6;i<=6;i++){const x=i*2.32+(q>0?1.16+.0:.4);o.box([x,FY/2+.02,z+q*.045],[.17,-FY+.14,.13],'poste',[0,0,R(-.02,.02)]);}
+  o.box([0,FY/2,z-q*.13],[32,-FY+.1,.06],'tablaO');o.box([0,.02,z-q*.06],[32,.10,.24],'tabla2');o.fin();};
  pared('frente',-1.0,1);pared('trasera',1.98,-1,0);
  {const o=OBJ('sacosF');for(let r=0;r<1;r++)for(let i=-20;i<=20;i++)o.box([i*.72+R(-.02,.02),.16,-1.30],[.72,.24,.44],i%2?'sacoN':'sacoN2',[0,R(-.05,.05),R(-.03,.03)],.11);o.fin();
   const s=OBJ('nieveF',1);nieveR(s,-14.5,14.5,.24,-1.32,.13,.31,'nieve',1);nieveR(s,-14,-4.6,.06,-1.03,.05,.13,'nieve',2);nieveR(s,-3.9,-1.55,.06,-1.03,.05,.12,'nieve',3);nieveR(s,2.1,5.3,.06,-1.03,.05,.13,'nieve',5);nieveR(s,5.9,14,.06,-1.03,.05,.13,'nieve',6);s.fin();
-  const h=OBJ('caramF',1);for(const [x,L] of [[-6.2,.3],[-5.9,.2],[-5.5,.35],[-3.4,.3],[-3.1,.42],[-2.0,.22],[-1.84,.36],[-1.68,.18],[-.78,.20],[-.62,.34],[-.48,.16],[1.16,.24],[1.30,.42],[1.45,.26],[2.4,.3],[2.62,.4],[4.4,.3],[5.0,.36],[6.8,.4]])caram(h,x,-.01,-.90,L,.036+L*.03);h.fin();
+  const h=OBJ('caramF',1);for(const [x,L] of [[-6.2,.3],[-5.9,.2],[-5.5,.35],[-3.4,.3],[-3.1,.42],[-2.0,.22],[-1.84,.36],[-1.68,.18],[-.38,.20],[-.24,.30],[-.10,.16],[1.62,.24],[1.76,.40],[1.90,.26],[2.4,.3],[2.62,.4],[4.4,.3],[5.0,.36],[6.8,.4]])caram(h,x,-.01,-.90,L,.036+L*.03);h.fin();
   const t=OBJ('nieveT',1,{sh:0});nieveR(t,-14,14,.05,2.12,.16,.34,'nieve',4);t.fin();}
  // escalera para salir
- {const o=OBJ('escalera');const A=(x)=>{o.cyl([x,FY,-.42],[x*.99,.32,-.98],.045,'poste',.04,8);};A(-2.75);A(-2.25);for(let i=0;i<6;i++){const u=(i+.6)/6.4;o.cyl([-2.80,FY+2.2*u,-.42-.56*u],[-2.20,FY+2.2*u,-.42-.56*u],.032,'tabla',.032,7);}o.fin();}
+ {const o=OBJ('escalera');const A=(x)=>{o.cyl([x,FY,-.42],[x*.99,.32,-.98],.045,'poste',.04,8);};A(-2.75);A(-2.25);for(let i=0;i<7;i++){const u=(i+.6)/7.4;o.cyl([-2.80,FY+2.65*u,-.42-.56*u],[-2.20,FY+2.65*u,-.42-.56*u],.032,'tabla',.032,7);}o.fin();}
  // ================= ESTUFA (origen en el suelo, puerta hacia +z). ESTX,ESTZ =================
- const ESTX=.66,ESTZ=-.30;Object.assign(G,{ESTX,ESTZ});
+ const ESTX=1.00,ESTZ=-.30;Object.assign(G,{ESTX,ESTZ});
  {const o=OBJ('estufa');const lathe=(P,m,n=30)=>{const g=new THREE.LatheGeometry(P.map(p=>new THREE.Vector2(...p)),n);o.put(g,m);};
   // patas curvas
   for(const a of [.78,2.36,3.93,5.5]){const c=Math.cos(a),s=Math.sin(a);o.tubo([[c*.22,.20,s*.22],[c*.33,.17,s*.33],[c*.33,.07,s*.33],[c*.40,.02,s*.40]],u=>.045-.012*u,'hierroO',10,8);o.ell([c*.41,.025,s*.41],[.05,.028,.05],'hierroO',[0,0,0],10);}
@@ -107,8 +107,14 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
   const k=OBJ('llave');k.cyl([0,.985,TR-.01],[0,.985,TR+.05],.012,'laton',.012,8);k.box([0,.985,TR+.055],[.13,.028,.02],'laton',[0,0,.5],.008);k.fin(G.tubo);
   // alambre: UNA sola hélice continua; G.alam(u) enseña de abajo arriba hasta u
   const vueltas=17,ya=.31,yb=TL-.085,ra=TR+.017,Pt=[];const n=vueltas*16;for(let i=0;i<=n;i++){const u=i/n,a=u*vueltas*6.2832+1.2;let e=0;const y=ya+(yb-ya)*u;for(const q of [y0,.76])e=Math.max(e,.012*(1-sm(.018,.045,Math.abs(y-q))));Pt.push(V(Math.cos(a)*(ra+e),y,Math.sin(a)*(ra+e)));}
-  const cu=new THREE.CatmullRomCurve3(Pt),seg=n*2,rs=7,mk=(r,m)=>{const g=new THREE.TubeGeometry(cu,seg,r,rs,false);const q=new THREE.Mesh(g,m);q.name='alambre';return q;};const w=mk(.0125,new THREE.MeshToonMaterial(Object.assign({gradientMap:GRAD},MAT.alambreM)));w.castShadow=true;const wk=mk(.0125,inkDe(MAT.alambreM));const gr=new THREE.Group();gr.name='alambre';gr.add(w,wk);G.tubo.add(gr);G.alambre=gr;
-  G.alam=u=>{gr.visible=u>0;const c=Math.floor(seg*Math.min(1,u))*rs*6;w.geometry.setDrawRange(0,c);wk.geometry.setDrawRange(0,c);};G.alamP=u=>cu.getPoint(Math.min(1,u)).toArray();}
+  const cu=new THREE.CatmullRomCurve3(Pt),seg=n*2,rs=7,mk=(r,m)=>{const g=new THREE.TubeGeometry(cu,seg,r,rs,false);const q=new THREE.Mesh(g,m);q.name='alambre';return q;};const w=mk(.0125,new THREE.MeshToonMaterial(Object.assign({gradientMap:GRAD},MAT.alambreM)));w.castShadow=true;const wk=mk(.0125,inkDe(MAT.alambreM));const gr=new THREE.Group();gr.name='alambre';gr.add(w,wk);
+  // brillo del metal: un arquito blanco por vuelta, en la cara que mira a la cámara
+  {const hs=[];for(let v=0;v<vueltas;v++){const P=[];for(let i=0;i<=8;i++){const a=(.50+.22*i/8)*Math.PI,u=(v*6.2832+a-1.2)/(vueltas*6.2832),y=ya+(yb-ya)*Math.max(0,u);P.push(V(Math.cos(a)*(ra+.012),y+.004,Math.sin(a)*(ra+.012)));}const q=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),10,.0042,5,false);hs.push(q);}const g=mergeGeometries(hs),h=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff}));h.name='alambre';gr.add(h);G.brilloA=h;G.brilloN=g.index.count/vueltas;}
+  G.tubo.add(gr);G.alambre=gr;
+  G.alam=u=>{gr.visible=u>0;const c=Math.floor(seg*Math.min(1,u))*rs*6;w.geometry.setDrawRange(0,c);wk.geometry.setDrawRange(0,c);G.brilloA.geometry.setDrawRange(0,Math.floor(Math.max(0,Math.min(1,u)*vueltas-.3))*G.brilloN);};G.alamP=u=>cu.getPoint(Math.min(1,u)).toArray();}
+ // carámbano gordo que se rompe (origen arriba) y hoguera del final: cacho de sillón y manta que salen volando del nido
+ {const o=OBJ('caramX',1);caram(o,0,0,0,.46,.058);caram(o,.09,0,.0,.20,.035);o.ell([.02,.01,0],[.12,.035,.06],'nieve',[0,0,0],12);o.fin(scene,[-.58,-.01,-.86]);}
+ {const o=OBJ('hoguera');for(const [a,r] of [[.2,.30],[1.3,.33],[2.3,.30],[3.4,.31],[4.5,.33],[5.5,.29]])o.cyl([Math.cos(a)*r*1.35,.05,Math.sin(a)*r*1.1],[-Math.cos(a)*.05,.42+.05*Math.sin(a*3),-Math.sin(a)*.05],.055,'quemadoM',.045,8);for(let i=0;i<11;i++)o.rock([Math.cos(i*2.4)*.26*(i%3?1:.4),.05,Math.sin(i*2.4)*.22*(i%3?1:.4)],[.085,.06,.08],i%3?'quemadoM':'ascua',[i,i,0]);o.box([.42,.10,.20],[.30,.05,.24],'cuadros',[.1,.6,.16],.02);o.ell([0,.0,0],[.62,.03,.50],'quemadoM',[0,0,0],20);o.fin(scene,[0,-60,0]);}
  // base donde se planta: nieve pisada y dos tablones
  {const o=OBJ('base');for(const [x,z,r] of [[-.20,.17,.5],[.02,-.22,-.2],[.36,.20,-.6]])o.box([x,.045,z],[.34,.10,.13],'tabla',[0,r,0]);o.ell([0,.0,0],[.42,.07,.34],'nieve2',[0,0,0],16);o.fin(scene,[0,-60,0]);}
  // caja de latas y cajón
@@ -190,8 +196,8 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
  const bolon=(c,e)=>{let geo=null;return ()=>{if(!geo){const L=[],add=(x,y,z,r)=>{const g=new THREE.SphereGeometry(r,20,14);g.deleteAttribute('uv');g.deleteAttribute('normal');g.translate(x,y,z);const m=mergeVertices(g,1e-4);m.computeVertexNormals();L.push(m);};add(0,0,0,.70);for(let i=0;i<13;i++){const y=1-(i+.5)/13*2,q=Math.sqrt(1-y*y),a=i*2.399;add(Math.cos(a)*q*.60,y*.56,Math.sin(a)*q*.60,.34+.10*((i*5)%4)/3);}geo=mergeGeometries(L);}const g=new THREE.Group();g.add(new THREE.Mesh(geo,TM(c,e)),new THREE.Mesh(geo,inkDe({color:c})));return g;};};
  G.O3={lata:lata(0,0),lataM:lata(1,0),lataA:lata(0,1),holl:bolon(0x4a4b55,{emissive:0x14141c,emissiveIntensity:.6}),hollC:bolon(0x6a6b76,{emissive:0x1c1c26,emissiveIntensity:.6}),nube:bolon(0xdfe8f0,{emissive:0x44586e,emissiveIntensity:.4}),fuegoB:bolon(0xffb03a,{emissive:0xff7a18,emissiveIntensity:.9}),fuegoR:bolon(0xf0602c,{emissive:0xd83a10,emissiveIntensity:.8}),
   papelB:()=>{const g=new THREE.Group();let geo=new THREE.IcosahedronGeometry(.085,1);const p=geo.attributes.position;for(let i=0;i<p.count;i++){const k=1+.17*Math.sin(p.getX(i)*70)*Math.cos(p.getY(i)*80);p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,p.getZ(i)*k);}geo.computeVertexNormals();mete(g,geo,TM(0xffffff,{emissive:0x8a8a86,emissiveIntensity:.5}));g.children[1].material=inkDe({color:0x8a7a62});return g;},
-  tierraT:()=>{const g=new THREE.Group();mete(g,new THREE.DodecahedronGeometry(.04,0),TM(0x6b4d37));return g;},nieveT:()=>{const g=new THREE.Group();mete(g,new THREE.DodecahedronGeometry(.05,1),TM(0xeaf2f9));return g;}};
+  tierraT:()=>{const g=new THREE.Group();mete(g,new THREE.DodecahedronGeometry(.04,0),TM(0x6b4d37));return g;},hieloT:()=>{const g=new THREE.Group(),q=new THREE.OctahedronGeometry(.045,0);q.scale(.7,1.5,.7);mete(g,q,TM(0xb9dcee,{emissive:0x5a8fb0,emissiveIntensity:.45}));return g;},nieveG:()=>{const g=new THREE.Group(),q=new THREE.SphereGeometry(.16,14,10);q.scale(1.25,.7,1);mete(g,q,TM(0xeaf2f9));return g;},nieveT:()=>{const g=new THREE.Group();mete(g,new THREE.DodecahedronGeometry(.05,1),TM(0xeaf2f9));return g;}};
  // ================= por fotograma =================
- G.cada=s=>{G.alam(s.alam??0);const t=s.t||0,ofi=s.p[0]>100;G.fuego(s.fuego,s.p,t);G.copos(s.p,s.l,t,!ofi&&s.copos!==0);G.trasera.visible=G.nieveT.visible=s.p[2]<1.6||s.p[1]>1.2;G.restos.visible=!!s.quemado;for(const k of ['manta','sillon','termo'])G[k].visible=!s.quemado;
+ G.cada=s=>{G.alam(s.alam??0);const t=s.t||0,ofi=s.p[0]>100;G.fuego(s.fuego,s.p,t);G.copos(s.p,s.l,s.tc??t,!ofi&&s.copos!==0);G.trasera.visible=G.nieveT.visible=s.p[2]<1.6||s.p[1]>1.2;G.restos.visible=!!s.quemado;for(const k of ['manta','sillon','termo'])G[k].visible=!s.quemado;
   const b=s.brasa??1;for(const m of G.estufaL.children)m.material.emissiveIntensity=1.5*b*(1+.10*Math.sin(t*11)+.07*Math.sin(t*17.3));};
  G.OBJ=OBJ;return G;}

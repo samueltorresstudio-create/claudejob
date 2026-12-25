@@ -16,7 +16,7 @@ def PH(who, foot, face, L=None, R=None, **k):
     d.update(k); d.setdefault("zBias", .30); d.setdefault("tint", AZUL); return d
 S = []
 def E(name, p, l, fov, mood, chars, **k): S.append(dict(name=name, p=p, l=l, fov=fov, t=k.pop("t", 2.0), mood=mood, chars=chars, **k))
-FY, LY, NX, NZ, TL, X1 = -1.9, 1.55, 1.15, -12.4, 1.27, 200
+FY, LY, NX, NZ, TL, X1 = -2.35, 1.55, 1.15, -12.4, 1.27, 200
 SX, SZ = NX - .52, NZ - .50            # sillón del ametrallador
 
 AG = [SX, LY + .15, SZ - .06]; YD = [NX + .62, LY + .02, NZ - .98]

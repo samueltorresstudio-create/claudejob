@@ -1235,6 +1235,7 @@ Datos de esta versión:
 - Diez ideas en `textos/ideas_2026-12-25_guerras_tanda58_trincheras.txt`. ELEGIDAS tras el crítico: **97 El tapón · 98 No cabe · 99 La estufa** (La cuesta, repetida del 08-12, fuera; La raya, de reserva). Guiones v2 en `textos/guion_97/98/99_*.txt`, fichas en `proyectos/97_tapon`, `98_no_cabe`, `99_estufa`. En fase 1 (decorado y bocetos), tres agentes a la vez.
 - Fase 1 hecha en los tres (bocetos en `proyectos/9[789]_*/bocetos/`), vistos por el director. En fase 2 (animación y sonido) los tres. Al 98 se le rehace el decorado: parecía una granja con vallas y no una trinchera.
 - 25-12, el usuario: «¿Estás haciendo a los personajes más bajitos…?». Era verdad (desde el 92). Corregido en 97, 98 y 99 antes de renderizar; 94, 95 y 96 están entregados con los bajitos y se le ha ofrecido alargarlos al meter la voz.
+- 25-12, 16:25 UTC: los tres se pararon por el límite de uso de 5 horas y se retoman. Orden: 99 y 98 primero (más avanzados), 97 cuando acabe uno. Los guiones de animación están en `three/video9N.py`.
 
 ## HERRAMIENTA · outliers de YouTube (24-12-2026)
 - El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.

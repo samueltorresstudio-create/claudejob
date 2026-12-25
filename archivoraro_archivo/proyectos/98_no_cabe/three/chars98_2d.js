@@ -70,16 +70,18 @@ function sueste98(id) { return nuca98('#7a4a26') + _hg(id + 'Su', '#f4d880', '#d
 // ---------- REPARTO ----------
 const en98 = (tipo, ropa, pal, H, medidas, sleeve, hat, faceTop, x = {}) => Object.assign({ tipo, equip: [], ropa, pal, H, medidas, sleeve, brow: '#241814', hat, faceTop }, x);
 Object.assign(CAST82, {
-  al: en98('fuerte', 'al98', 'ALB98', 1.28, { wt: 350, wm: 356, wb: 338, h: 760, pierna: 480, lx: 120 }, '#b06a52', id => nuca98('#6b4630') + `<g transform="translate(0,-40)">${cascoAl98(id)}</g>`),
-  sg: en98('flaco', 'sg98', 'SAR98', 1.40, { wt: 184, wm: 178, wb: 172, h: 860, pierna: 620, lx: 52 }, '#8f4d42', id => plato98(id), (id, f) => bigSar98(f), { bigote: 1 }),
-  bu: en98('gordo', 'bu98', 'BUR98', 1.34, { wt: 320, wm: 420, wb: 370, h: 780, pierna: 440, lx: 116 }, '#f2e9d2', id => borla98(id), (id, f) => mofletes98(f)),
-  bv: en98('bajito', 'bv98', 'CAP98', 1.10, { wt: 230, wm: 280, wb: 330, h: 640, pierna: 360, lx: 90 }, '#b9ab7c', id => capucha98(id)),
-  cn: en98('pera', 'cn98', 'TAN98', 1.24, { wt: 280, wm: 350, wb: 330, h: 760, pierna: 460, lx: 108 }, '#5a4c46', id => chicho98(id)),
+  al: en98('fuerte', 'al98', 'ALB98', 1.28, { wt: 350, wm: 356, wb: 338, h: 790, pierna: 680, lx: 120 }, '#b06a52', id => nuca98('#6b4630') + `<g transform="translate(0,-40)">${cascoAl98(id)}</g>`),
+  sg: en98('flaco', 'sg98', 'SAR98', 1.40, { wt: 184, wm: 178, wb: 172, h: 840, pierna: 700, lx: 52 }, '#8f4d42', id => plato98(id), (id, f) => bigSar98(f), { bigote: 1 }),
+  bu: en98('gordo', 'bu98', 'BUR98', 1.34, { wt: 320, wm: 420, wb: 370, h: 780, pierna: 630, lx: 116 }, '#f2e9d2', id => borla98(id), (id, f) => mofletes98(f)),
+  bv: en98('pera', 'bv98', 'CAP98', 1.26, { wt: 214, wm: 262, wb: 306, h: 780, pierna: 725, lx: 84 }, '#b9ab7c', id => capucha98(id)),
+  cn: en98('pera', 'cn98', 'TAN98', 1.30, { wt: 280, wm: 350, wb: 330, h: 780, pierna: 660, lx: 108 }, '#5a4c46', id => chicho98(id)),
   nc: en98('bajito', 'nc98', 'NIN98', .98, { wt: 190, wm: 235, wb: 270, h: 600, pierna: 400, lx: 76 }, '#e6bd4a', id => sueste98(id)),
 });
 // ---------- OBJETOS EN LA MANO (la mano cae en 0,0) ----------
 Object.assign(OBJ92, {
   // pala: puño en D abajo y hoja ancha arriba (girar con r). o.t = terrón en la hoja
   pala98: o => `<g>${lin98('M0,300 L0,-300', '#c89a5e', 30)}<path d="M-70,300 L70,300 L70,390 L-70,390Z" fill="none" stroke="${TKc}" stroke-width="46" stroke-linejoin="round"/><path d="M-70,300 L70,300 L70,390 L-70,390Z" fill="none" stroke="#9c6c3e" stroke-width="28" stroke-linejoin="round"/><path d="M-34,-240 L34,-240 L42,-330 L-42,-330Z" fill="#6f7a7c" ${st98(12)}/><path d="M-140,-330 L140,-330 C152,-460 134,-590 0,-660 C-134,-590 -152,-460 -140,-330Z" fill="#a9b4b6" ${st98(16)} stroke-linejoin="round"/><path d="M0,-350 L0,-560 M-92,-360 C-98,-450 -86,-520 -50,-570" stroke="#dfe7e8" stroke-width="15" fill="none" stroke-linecap="round"/>${o.t ? `<path d="M-150,-400 C-190,-520 -110,-600 -60,-640 C0,-710 90,-690 120,-620 C190,-570 180,-460 140,-400 C60,-370 -70,-370 -150,-400Z" fill="#9a7650" ${st98(14)} stroke-linejoin="round"/><path d="M-90,-520 q30,-40 70,-20 M30,-580 q40,-10 50,30" stroke="#c9a578" stroke-width="13" fill="none" stroke-linecap="round"/>` : ''}</g>`,
+  // marco de tablas (ventana de broma): la mano DERECHA en el larguero derecho; hueco de 620x540
+  marco98: () => `<g transform="translate(-355,0)"><path fill-rule="evenodd" d="M-400,-350 L400,-350 L400,350 L-400,350Z M-310,-268 L-310,268 L310,268 L310,-268Z" fill="#c08a58" ${st98(16)} stroke-linejoin="round"/><path d="M-400,-268 L-310,-268 M400,-268 L310,-268 M-400,268 L-310,268 M400,268 L310,268" ${st98(12)}/><path d="M-360,-310 L340,-306 M-350,312 L350,306 M-356,-200 L-352,200 M356,-200 L352,200" stroke="#8a5c34" stroke-width="10" stroke-linecap="round"/></g>`,
   tablon98: () => `<g><path d="M-330,-44 L330,-44 L330,44 L-330,44Z" fill="#b3946e" ${st98(14)} stroke-linejoin="round"/><path d="M-300,-12 C-100,-24 100,6 310,-10 M-300,20 L300,18" stroke="#8f7050" stroke-width="9" fill="none"/></g>`,
 });

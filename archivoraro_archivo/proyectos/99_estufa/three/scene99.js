@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 import {construir} from './escenario99.js';
-const INFO86={};window.FLAG_POS=[-1.36,-.62,-1.80];window.FLAG_ROT=.25;
+const INFO86={};window.FLAG_POS=[-1.02,-.74,-1.80];window.FLAG_ROT=.25;
 const W=1080,H=1920;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.toneMapping=THREE.NoToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
@@ -87,7 +87,7 @@ const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:moonT,transparent:true
 const TUN=[4.35,8.15,11.95,15.75,19.55,23.35,27.6].map((x,i)=>{const l=new THREE.PointLight(0xffcf96,0,6.5,1.2);l.position.set(400+x,i>5?-2.1:-3.2,-.25);scene.add(l);return l;});window.TUN=TUN;
 const MOODS={
  nieve:{top:'#3f6a9e',mid:'#86aecd',hor:'#d3e3ec',sun:[-.50,.60,.62],sunCol:'#eaf4ff',sunI:1.75,sunL:'#e6f0ff',hemi:['#b4cdee','#7c92b4',1.28],fog:['#bcd3e4',22,120],glow:.22,ss:0,cl:['#d6e4f0',0],stars:0,smoke:0},
- nieveF:{top:'#365a8c',mid:'#7d9fc0',hor:'#d9d6d4',sun:[-.50,.55,.62],sunCol:'#ffe2c0',sunI:1.55,sunL:'#eef0f8',hemi:['#b4c8ec','#8490ac',1.26],fog:['#b9c8d8',20,110],glow:.25,ss:0,cl:['#d6dcea',0],stars:0,smoke:0},
+ nieveF:{top:'#365a8c',mid:'#7d9fc0',hor:'#c9dae6',sun:[-.50,.55,.62],sunCol:'#e6f0ff',sunI:1.50,sunL:'#e2ecff',hemi:['#a8c2e6','#6f88ac',1.16],fog:['#b9c8d8',20,110],glow:.25,ss:0,cl:['#d6dcea',0],stars:0,smoke:0},
  selva:{top:'#5f9fc4',mid:'#a9cdc0',hor:'#e6ebc4',sun:[-.46,.66,.60],sunCol:'#fff2c0',sunI:2.35,sunL:'#fff0c8',hemi:['#dfeed8','#6f7a4a',1.25],fog:['#c3d6b0',26,135],glow:.35,ss:0,cl:['#fdfbe8',0],stars:0,smoke:0,rayos:.30},
  albaS:{top:'#6d8fb4',mid:'#c9c4a8',hor:'#f6dca6',sun:[-.55,.42,.60],sunCol:'#ffe6ac',sunI:2.35,sunL:'#ffdca4',hemi:['#e6e2d2','#6d6a48',1.2],fog:['#d3cfa6',22,120],glow:.5,ss:0,cl:['#fff0d8',0],stars:0,smoke:0,rayos:.42},
  casa:{top:'#8cc4e4',mid:'#bfe0ea',hor:'#f2efdc',sun:[-.36,.62,.72],sunCol:'#fff2cc',sunI:1.9,sunL:'#fff0d2',hemi:['#fff4e0','#b08a62',1.45],fog:['#f0e4cc',60,300],glow:.2,ss:0,cl:['#ffffff',1],stars:0,smoke:0,rayos:0},
@@ -161,7 +161,7 @@ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.055,.08,5.4,12),new THREE.
 const knob=new THREE.Mesh(new THREE.SphereGeometry(.08,12,8),new THREE.MeshStandardMaterial({color:0x8a7a52,roughness:.5,metalness:.6}));knob.position.y=5.13;flagGrp.add(knob);
 [4.93,4.0].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,6,14),new THREE.MeshStandardMaterial({color:0x6a6050,metalness:.6,roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=y;flagGrp.add(r);});
 const rope=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,4.4,5),new THREE.MeshStandardMaterial({color:0xcdbb92,roughness:1}));rope.position.set(.085,2.6,0);flagGrp.add(rope);
-flagGrp.position.set(...FLAG_POS);flagGrp.scale.setScalar(.44);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
+flagGrp.position.set(...FLAG_POS);flagGrp.scale.setScalar(.36);flagGrp.rotation.y=window.FLAG_ROT??1.05;scene.add(flagGrp);
 const fl=new THREE.PointLight(0xffd9a0,0,5,1.5);const rojo=new THREE.PointLight(0xff3a18,0,7,1.3);scene.add(rojo);fl.position.set(FLAG_POS[0]+.6,FLAG_POS[1]+4.4,FLAG_POS[2]-1.2);scene.add(fl);
 // mástil siempre recto EN PANTALLA (usuario: «está inclinado»): la perspectiva con la cámara mirando arriba/abajo inclina las verticales
 // cerca del borde; se compensa girando el mástil sobre su base alrededor del eje de la cámara hasta que base y punta quedan en la misma x de pantalla.
@@ -229,7 +229,7 @@ function topNamed(k){const out=[];scene.traverse(o=>{if(o.name&&o.name.startsWit
 // SHOT: {p, l, fov, mood, t}
 window.SHOT=s=>{if(G.balon)G.balon.scale.set(...(s.esc||[1,1,1]));mood(s.mood||'oro');scene.traverse(o=>{if(o.name&&/^(ojo_)/.test(o.name))o.visible=!!(s.show&&s.show.some(h=>o.name.startsWith(h)));});{const zf=Math.min(1.25,Math.tan((s.fov||40)*Math.PI/360)/Math.tan(16*Math.PI/180));inkM.uniforms.k.value=(s.ink??.0024)*.5*zf;inkThin.uniforms.k.value=.0004*zf;inkM.uniforms.luz.value=1-.55*(window.__night||0);}   // el contorno se escala con el zoom: con teleobjetivo salía gordísimo (plantas de la plancha)
 const HID=[],SC0=[];for(const [k,v] of Object.entries(s.sc||{})){const o=G[k];SC0.push([o,o.scale.clone()]);o.scale.set(...v);}TUN.forEach((l,i)=>l.intensity=s.tun?(s.tun[i]??s.tun[0]):0);if(s.hide)scene.traverse(o=>{if(s.hide.some(h=>o.name&&o.name.startsWith(h))&&o.visible){o.visible=false;HID.push(o);}});cam.position.set(...s.p);cam.lookAt(...s.l);cam.fov=s.fov||40;cam.near=cam.fov>=20?.05:.05*Math.pow(20/cam.fov,2);/* teleobjetivo: más precisión de profundidad (motas en la plancha) */cam.updateProjectionMatrix();const t=s.t||0;const MOV=[];if(s.offs)for(const k in s.offs)if(k!=='ojo_canon')topNamed(k).forEach(o=>{o.position.x+=s.offs[k][0];o.position.y+=s.offs[k][1];o.position.z+=s.offs[k][2];MOV.push([o,s.offs[k]]);});obj3(s.obj3);window.EXTRA(s);G.cada(s);
- rojo.intensity=s.rojo?s.rojo.i:0;if(s.rojo){rojo.position.set(...s.rojo.p);rojo.color.set(s.rojo.c||'#ff9a34');rojo.distance=s.rojo.d||8;}
+ rojo.intensity=s.rojo?s.rojo.i:0;if(s.rojo){rojo.position.set(...s.rojo.p);rojo.color.set(s.rojo.c||'#ff9a08');rojo.distance=s.rojo.d||8;}
  const P0=[];for(const [k,v] of Object.entries(s.rot||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.rotation.set(...v);}for(const [k,v] of Object.entries(s.pos||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.position.set(...v);}
  if(s.fp)flashL.position.set(...s.fp);else flashL.position.copy(MUZ);
  flashL.intensity=s.flash||0;
