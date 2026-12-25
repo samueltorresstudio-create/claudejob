@@ -36,3 +36,8 @@ Con «hazlo entero y no preguntes» se hace todo seguido, sin saltarse ni al cr�
 - **Gasto:** cada agente gasta uso aparte. Para cambios pequeños (una frase, un color, un segundo suelto) lo hace el director sin lanzar a nadie; aun así, el vídeo corregido pasa por el `revisor`.
 - **Si sale «Agent type not found»:** el chat se abrió antes de tener los agentes. Se lanza un `general-purpose` con «lee `.claude/agents/NOMBRE.md` y actúa exactamente como dice». En un chat nuevo abierto en esta rama cargan solos (comprobado el 24-12-2026).
 - **Chat abierto en otra rama o sin el repo:** bajar el repo, pasar a `claude/archivoraro-skill` y llamar a `register_repo_root`; los agentes aparecen con su nombre en el siguiente turno (visto el 24-12-2026). Mientras tanto, `general-purpose` con la ficha.
+
+## Aprendido en los vídeos 94-96 (25-12-2026)
+- Nada de animales de adorno (un loro en el nido del 96 hubo que quitarlo): el decorador no los pone y el revisor los marca.
+- Un cambio de plano tapado por un fogonazo TAMBIÉN es un corte: cuenta para el máximo de dos.
+- El director espera al `FIN` del montaje antes de lanzar comprobador y revisor; al revisor se le dan los fotogramas `sV/` y `fV/`.
