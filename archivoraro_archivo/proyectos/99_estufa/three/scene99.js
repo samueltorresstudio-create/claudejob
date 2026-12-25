@@ -232,7 +232,7 @@ const HID=[],SC0=[];for(const [k,v] of Object.entries(s.sc||{})){const o=G[k];SC
  rojo.intensity=s.rojo?s.rojo.i:0;if(s.rojo){rojo.position.set(...s.rojo.p);rojo.color.set(s.rojo.c||'#ff9a08');rojo.distance=s.rojo.d||8;}
  const P0=[];for(const [k,v] of Object.entries(s.rot||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.rotation.set(...v);}for(const [k,v] of Object.entries(s.pos||{})){const o=G[k];P0.push([o,o.rotation.clone(),o.position.clone()]);o.position.set(...v);}
  if(s.fp)flashL.position.set(...s.fp);else flashL.position.copy(MUZ);
- flashL.intensity=s.flash||0;
+ flashL.intensity=s.flash||0;flashL.distance=s.fr||14;
  sky.position.copy(cam.position);
  if(MOOD!=='noche'){const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}
  else{const L=new THREE.Vector3(...s.l);sun.position.copy(L).addScaledVector(window.__sd,90);sun.target.position.copy(L);sun.target.updateMatrixWorld();}

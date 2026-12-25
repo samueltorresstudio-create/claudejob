@@ -254,7 +254,7 @@ PL = [
  (T_ALU + .10, .50, dr(V7(-.86, -.92, 2.45, -.42, -.70, .42, 37), V7(-.76, -.88, 2.30, -.42, -.70, .42, 35), T_IN, T_LUE)),
  (T_LUE - .16, .40, dr(V7(-1.05, -1.50, 3.65, -.06, -1.05, .10, 47), V7(-.80, -1.42, 3.65, -.02, -1.05, .10, 47), T_LUE, T_NO)),
  (T_NO + .02, .85, cam_vu),
- (T_SN - .04, .34, dr(V7(-1.45, -2.0, 3.85, -.52, -1.12, .10, 47), V7(-.85, -2.14, 2.75, -.22, -.62, .10, 52), T_PL + .1, T_CIE + .35)),
+ (T_SN - .04, .34, dr(V7(-1.45, -2.0, 3.85, -.52, -1.12, .10, 47), V7(-1.0, -2.10, 3.25, -.44, -.80, .10, 52), T_PL + .1, T_CIE + .35)),
  (T_MO - .06, .70, dr(V7(.62, .72, 2.35, .05, -1.12, .12, 47), V7(.42, .60, 2.10, .06, -1.06, .12, 45), T_MO + .3, T_PUF)),
  (T_PUF + .14, .62, dr(V7(-.75, -.36, 4.25, .13, -.98, .05, 47), V7(-.25, -.52, 4.0, .13, -.98, .05, 47), T_DES + .4, T_NI)),
  (T_NI, .95, dr(V7(.35, 4.0, -8.5, .98, 2.52, -12.6, 43), V7(2.15, 3.25, -8.95, .94, 2.50, -12.7, 42), T_NI + .5, T_PLA)),
@@ -295,9 +295,10 @@ def rafaga(t, s):   # la ametralladora barre el borde: nieve, sacos y chispas de
     for k in range(9):
         a = T_FUE + k * .085
         if a > T_VU + .2: break
-        flare(s, a, MZ, 210 if k % 2 else 150, .09, 8)
-        if 0 <= t - a < .06: s.flash = 6; s.fp = [MZ[0], MZ[1] + .3, MZ[2] + .8]
+        flare(s, a, MZ, 104 if k % 2 else 80, .11, 6)
         s.ob += bocanada(t, a, [MZ[0] + .25, MZ[1] - .02, MZ[2]], 2, 300 + k, "nube", .05, .12, .25, .5, .16, (.75, 0, 0))
+    fu = T_FUE + 8 * .085; e = ss(T_FUE - .03, T_FUE + .25, t) * (1 - ss(fu, fu + .55, t))
+    if e > 0: s.flash = 1.5 * e; s.fp = [MZ[0], MZ[1] + .05, MZ[2] + .34]; s.fr = 1.5
     n = 13
     for k in range(n):
         a = T_RA + (T_RB - T_RA) * k / (n - 1); x = -1.45 + 3.2 * k / (n - 1); Q = [x, .13 + .08 * H(k, 9), -1.06]
@@ -350,9 +351,9 @@ def soldado(t, s):   # dz: ni tiembla
             z, zv = zar(t - .03), zar(t - .02) - zar(t - .13); x += .035 * z; nev = back(lin(T_ALU, T_ALU + .16, t), 1.5)
             if t < T_SU + .10: zp, zn = max(0, min(1, z)), max(0, min(1, -z)); lg = ik(78 * z, 26 + 26 * abs(z), L=(-64 * zn, -46 * math.sin(pi * zn)), R=(64 * zp, -46 * math.sin(pi * zp)), rL=-8 * math.sin(pi * zn), rR=8 * math.sin(pi * zp), k=.7); le = 13 * zar(t - .06); hd = [-52 * zv, 4 + 9 * abs(zv), -13 * zv]
             elif t < T_CG + .3: u = hop((t - T_SU - .06) / .5); le = -11 * u + 2 * b; hd = [14 * u, 4, 9 * u]; lg = mas(lg, 0, 40 * u)      # lo quita de en medio de un empujón
-            su = 1 - ss(T_SU - .10, T_SU + .08, t); co = ss(T_ALU + .06, T_ALU + .34, t); so = ss(T_LUE - .10, T_LUE + .24, t); br_ = hop((t - T_SU) / .7); R = mz(mz(P(190, 160, 1), P(110, 90), ss(T_CG, T_CG + .3, t)), P(210, -60), br_); L = mz(P(120, 60), P(230, -110), br_)
+            su = 1 - ss(T_SU - .10, T_SU + .08, t); co = ss(T_ALU + .06, T_ALU + .34, t); so = ss(T_LUE - .10, T_LUE + .24, t); br_ = hop((t - T_SU) / .7); R = mz(mz(P(190, 160, 1), P(-20, 420), ss(T_CG - .3, T_CG, t)), P(-20, 420), br_ ** .35); L = mz(P(120, 60), P(230, -110), br_)
             to = dict(R=tp(t, .5 if t < T_ALU else mix(.70, .82, so)) + [su if t < T_ALU else co], L=tp(t, .24) + [so if t > T_ALU else 0])
-            if T_CG + .2 < t < T_ALU: w = ss(T_CG + .2, T_CG + .45, t); L = mz(L, P(-95, 240 + 5 * math.sin(t * 5), 1), w); R = mz(R, P(-80, 215, 1), w); hd = [8 * w, -4 * w + 3 * math.sin((t - T_CG) * 5), 6 * w]; le = 3 * w      # mira cómo no puede, de brazos cruzados
+            if T_CG + .2 < t < T_ALU: w = ss(T_CG + .3, T_CG + .62, t); L = mz(L, P(-95, 240 + 5 * math.sin(t * 5), 1), w); R = mz(R, P(-80, 215, 1), w); hd = [8 * w, -4 * w + 3 * math.sin((t - T_CG) * 5), 6 * w]; le = 3 * w      # mira cómo no puede, de brazos cruzados
         if t > T_IN: tk = habla(t, T_EL, ult(2)); hd = [A[3] + 6 * math.sin((t - T_IN) * 2.1), A[4] - 9 * hop((t - T_EL + .15) / .5) + 5 * hop((t - T_EL - .12) / .4), A[5] + 6 * math.sin((t - T_IN) * 2.6)]; le = A[2] + 2.5 * math.sin((t - T_IN) * 2.1)
         if t > T_LUE - .2: cu = .3
     elif t < T_AL0:
@@ -401,8 +402,8 @@ def act_gt(t):   # el sargento: [cadera x, cadera y, tronco, cabeza x, y, giro, 
     return acto(K, t)
 def sargento(t, s):   # gt: el que más frío tiene. Lo zarandea, quiere volver a poner el tubo y acaba enterrado
     if t < T_SA - .1 or t > T_PL + 1.95: return
-    x, lg, b = paseo(t, [(T_SA - .1, -2.25), (T_SA + .72, -.72), (T_SU + .04, -.72), (T_CG + .08, .28), (T_NO + .20, .28), (T_NO + .85, .44), (T_PL + .55, .44), (T_PL + 1.95, -2.7)], "gt", 620)
-    z = keys([(T_GR - .2, .56), (T_GR, .70), (T_SU, .70), (T_SU + .20, .84), (T_CG + .06, -.45), (T_NO + .2, -.45), (T_NO + .85, -.42)], t); sal = hop((t - T_PL - .02) / .36); f = [x, FY + .30 * sal, z]; tk = habla(t, T_NOS, ult(1)); an = bool(lg); A = act_gt(t); FR = frio(t, 2.55)
+    x, lg, b = paseo(t, [(T_SA - .1, -2.25), (T_SA + .72, -.72), (T_SU + .04, -.72), (T_CG + .02, .03), (T_CG + .12, .03), (T_PON + .02, .17), (T_BON - .34, .17), (T_BON - .10, .28), (T_NO + .20, .28), (T_NO + .85, .44), (T_TI - .04, .44), (T_TI + .26, .66), (T_PL + .55, .66), (T_PL + 1.55, 2.9)], "gt", 620)
+    z = keys([(T_GR - .2, .56), (T_GR, .70), (T_SU, .70), (T_SU + .20, .80), (T_CG + .02, .64), (T_CG + .26, -.45), (T_NO + .2, -.45), (T_NO + .85, -.42), (T_PL + .50, -.42), (T_PL + .80, -.62)], t); sal = hop((t - T_PL - .02) / .36); f = [x, FY + .30 * sal, z]; tk = habla(t, T_NOS, ult(1)); an = bool(lg); A = act_gt(t); FR = frio(t, 2.55)
     fr = ss(T_SA + .62, T_SA + .80, t) * (1 - ss(T_HIE - .06, T_HIE, t)) + ss(T_HIE + .40, T_HIE + .60, t) * (1 - ss(T_GR - .34, T_GR - .16, t)) + ss(T_NO + .85, T_NO + 1.05, t) * (1 - ss(T_PL - .1, T_PL, t))
     br = FR["b"]; L, R = P(-150, 78 + br[0] * 1.6, 1), P(-150, 98 + br[1] * 1.6, 1); to = {}; des = .86 * (t >= T_ROM); sq = .05 * math.exp(-max(0, t - T_PL - .38) * 9) * (t >= T_PL + .38) - .05 * sal + .10 * math.exp(-max(0, t - T_ALU) * 6) * (t >= T_ALU)
     le = 2 * b; hd = [0, 5 * tk + 4, 0]
@@ -415,13 +416,13 @@ def sargento(t, s):   # gt: el que más frío tiene. Lo zarandea, quiere volver 
         z_ = zar(t); zl = zar(t - .03); xd = .06 + .035 * zl + 78 * zl * UN + .34 * math.sin(math.radians(13 * zar(t - .06))); to = dict(L=[xd - .17, FY + .92, .62, g], R=[xd + .03, FY + 1.05, .62, g]); L, R = P(-60, 60, 1), P(120, 40, 1)
         if t < T_SU: w = ss(T_GR, T_GR + .10, t) * (1 - ss(T_SU - .06, T_SU, t)); le = mix(A[2], 5 + 12 * z_, w); hd = [8 + 16 * (zar(t + .02) - zar(t - .08)) - 4 * z_, 5 * tk + 3 - 6 * z_, 4 + 5 * z_]; zp, zn = max(0, min(1, z_)), max(0, min(1, -z_)); lg = ik(mix(A[0], 84 * z_, w), mix(A[1], 74 - 34 * z_, w), L=(-110 - 50 * zn, -34 * math.sin(pi * zn)), R=(60 + 60 * zp, -40 * math.sin(pi * zp)), rL=-6 * math.sin(pi * zn), rR=8 * math.sin(pi * zp), k=.8)
     w = ss(T_CG - .10, T_CG + .04, t) * (1 - ss(T_BON - .04, T_BON + .06, t))
-    if T_SU + .16 <= t < T_ALU + .3: ma = ss(T_BON, T_BON + .14, t); to = dict(L=tp(t, .34) + [w], R=tp(t, .70) + [w]); L, R = mz(P(60, 40, 1), P(60, -430, 1), ma), mz(P(60, 40, 1), P(60, -430, 1), ma)
+    if T_SU + .16 <= t < T_ALU + .3: ma = ss(T_BON, T_BON + .14, t); to = dict(L=tp(t, .34) + [w], R=tp(t, .70) + [w]); L, R = mz(P(60, 40), P(60, -430, 1), ma), mz(P(60, 40, 1), P(60, -430, 1), ma)
     if t >= T_ALU + .3 and t < T_NO + .3: ag = ss(T_LUE - .02, T_LUE + .14, t) * (1 - ss(T_NO + .02, T_NO + .24, t)); sa = 1 - ss(T_ALU + .3, T_ALU + .55, t); L, R = mz(L, P(40, -330, 1), max(ag, sa)), mz(R, P(40, -330, 1), max(ag, sa))
     if T_AL0 < t < T_PL: hd = [hd[0] + 6 * math.cos(fi_(t - .1)), hd[1] - 8, hd[2] + 6 * math.cos(fi_(t - .1))]
     if t > T_PL + .5 and an: le -= 3; L, R = mz(L, P(60, 250, 1), .5 + .5 * b), mz(R, P(60, 250, 1), .5 - .5 * b)
     if sal > 0: L, R = mz(L, P(190, -330), sal), mz(R, P(190, -330), sal); lg = ik(0, 0, L=(-70 * sal, -110 * sal), R=(70 * sal, -90 * sal), k=.6)
     elif visto(t, T_PL + .38, T_PL + .56): lg = ik(0, 210 * hop((t - T_PL - .36) / .24), L=(-40, 0), R=(40, 0), k=.9)
-    s.ch.append(PJ("gt", f, en(t, [(0, "k_triste"), (T_HIE, "k_dolor"), (T_HIE + .36, "k_rabia"), (T_CG, "k_esfuerzo"), (T_BON, "k_dolor"), (T_ALU + .45, "k_sorpresa"), (T_LUE + .06, "k_miedo"), (T_NO + .2, "k_rabia"), (T_AL0 + .3, "k_sorpresa"), (T_PL + .5, "k_rabia")]), L, R, toca=to, lean=le, head=hd, squash=sq, talk=tk, deshielo=des or None, cuerpo=.4 if T_GR - .1 < t < T_NO + .2 else None, **lg))
+    s.ch.append(PJ("gt", f, en(t, [(0, "k_triste"), (T_HIE, "k_dolor"), (T_HIE + .36, "k_rabia"), (T_CG, "k_esfuerzo"), (T_BON, "k_dolor"), (T_ALU + .45, "k_sorpresa"), (T_LUE + .06, "k_miedo"), (T_NO + .2, "k_rabia"), (T_AL0 + .3, "k_sorpresa"), (T_PL + .5, "k_rabia")]), L, R, toca=to, lean=le, head=hd, squash=sq, talk=tk, deshielo=des or None, cuerpo=.4 if T_GR - .1 < t < T_NO + .2 else None, zBias=mix(.30, .06, max(ss(T_AL0 + .1, T_AL0 + .5, t), ss(T_SU + .3, T_SU + .5, t) * (1 - ss(T_ALU + .25, T_ALU + .4, t)))), tras=dict(L=1) if T_SU + .16 <= t < T_BON else None, **lg))
     vaho(s, boca_de("gt", f), 3, .62 if tk else .95, .45 if tk else .4, .12, .75)
     s.fx.append(dict(t="temblor", p=[x, f[1] + .98, f[2]], r=150)) if visto(t, T_SA + .7, T_GR) or visto(t, T_NO + .9, T_PL) else None
     s.ob += salta(t, T_ROM, [x + .10, FY + 1.18, z + .34], [.5, 1.5, .9], 14, 393, "hieloT", 1.15, 2.2, FY + .02, 1.5, 4.9, 1)      # del grito se le parten los carámbanos del bigote
@@ -514,9 +515,9 @@ def estufa(t, s):   # tose hollín, echa una llamarada y se va apagando
 def pofs(t, s):
     for i, (a, k) in enumerate(((T_P1, 1), (T_P2, 1), (T_L, 1.5))):
         if not -.3 < t - a < 1.8: continue
-        flare(s, a, [BOCA[0], BOCA[1] + .08, BOCA[2] + .1], 150 * k, .16, 7); s.ob += bocanada(t, a, [BOCA[0], BOCA[1] + .05, BOCA[2]], int(15 * k), 500 + i * 9, "nube", .09, .20, .95 * k, 1.0, .30, (0, .25, .05)); polvo(s, t, a, [PT[0], FY + .06, PT[2] + .2], 18, .13, 505 + i, 1.2 * k); sacude(s, a, 14 * k, 26 * k, .45)
+        flare(s, a, [BOCA[0], BOCA[1] + .08, BOCA[2] + .1], 105 * k, .18, 6); s.ob += bocanada(t, a, [BOCA[0], BOCA[1] + .05, BOCA[2]], int(15 * k), 500 + i * 9, "nube", .09, .20, .95 * k, 1.0, .30, (0, .25, .05)); polvo(s, t, a, [PT[0], FY + .06, PT[2] + .2], 18, .13, 505 + i, 1.2 * k); sacude(s, a, 14 * k, 26 * k, .45)
         s.ob += salta(t, a, [BOCA[0], BOCA[1], BOCA[2]], [0, 3.4, .3], 6, 508 + i, "chispa3", .16, 1.6, FY, .45) + [q for x in (-1.6, -.5, .6, 1.5) for q in salta(t, a + .03, [x, .06, -.95], [0, .6, .5], 3, int(520 + x * 10 + i), "nieveT", .9, .8, FY + .02, 1.1)]
-        if 0 <= t - a < .08: s.flash = 3.2; s.fp = [BOCA[0], BOCA[1] + .4, BOCA[2] + .8]
+        if 0 <= t - a < .50: s.flash = 1.5 * ss(-.03, .07, t - a) * (1 - ss(.07, .50, t - a)); s.fp = [BOCA[0], BOCA[1] + .3, BOCA[2] + .3]; s.fr = 1.7
     # latas que se ven caer dentro del tubo
     for d in (T_DRO, T_DR2, T_DR3):
         y = t - d
@@ -661,7 +662,7 @@ def bum(t, s):
     cam = camara(t)[0]; c = ss(T_CRU, T_CRU + .8, t); s.rojo = dict(p=r3(mix([NX, 3.4, NZ + 2.2], [HX, HG + 1.0, HZ + .7], c)), c='#ffc23c', i=round((2.3 * g + 4 * math.exp(-y * 4)) * (1 - .35 * c) * (1 + .06 * math.sin(t * 13)), 2), d=round(mix(12, 7, c), 2))
     if t < T_CRU + .8: pose_h(t, "aq", s); pose_h(t, "yq", s)
 # ================= toda la trinchera cruza =================
-SITIO = dict(gt=([-1.1, -2.0], [.22, -6.35], .55, 1.15), dz=([2.3, -2.0], [1.66, -6.65], .45, 1.15), ta=([2.9, -2.1], [.96, -7.95], .62, 1.35), tb=([-1.7, -2.1], [-.44, -7.35], .70, 1.25))
+SITIO = dict(gt=([-1.1, -2.0], [.22, -6.35], .55, 1.15), dz=([2.3, -2.0], [1.66, -6.65], .62, 1.0), ta=([2.9, -2.1], [.96, -7.95], .40, 1.35), tb=([-1.7, -2.1], [-.44, -7.35], .70, 1.25))
 def cruza(t, s):
     if t < T_CRU: return
     for w, (A, B, a, d) in SITIO.items():
@@ -692,16 +693,23 @@ def casa(t, s):
     O = [X1 - .86, 0, .20]; C = [X1 + .10, 0, .05]; PA = [X1 + .84, 0, .10]; s.pos["papelera"] = PA; s.copos = 0
     HO = [X1 - .42, .98, .46]; HU = [X1 - .54, .74, .30]; HF = [X1 - .42, 1.56, .46]; FA = [X1 - .06, 1.50, .40]
     w1 = ss(T_B1 - .66, T_B1 - .28, t); f1 = lin(T_B1 - .28, T_B1 + .02, t); w2 = ss(T_B2 - .42, T_B2 - .12, t); f2 = lin(T_B2 - .10, T_B2 + .06, t); d1 = 1 - ss(T_B1 + .2, T_B1 + .45, t); d2 = 1 - ss(T_B2 + .3, T_B2 + .6, t)
-    h0 = 0; jug = .16 * hop(((t - C1) % .62) / .5) if t < T_B1 - .6 else 0; h = mix(HO, HU, w1); h = mix(h, HF, f1); h = mix(HO, h, d1) if t > T_B1 else h
-    if t > T_B1 + .05: h = keys([(T_B1 + .02, HF), (T_B1 + .40, [X1 - .56, .84, .40]), (T_B1 + .62, [X1 - .34, 1.14, .50]), (T_B2 + .05, [X1 - .37, 1.64, .50]), (T_B2 + .34, [X1 - .35, 1.60, .50]), (T_B2 + .76, HO)], t)
+    c = C1
+    HB = [(c, HO), (c + .70, HO), (c + .86, [X1 - .46, 1.04, .46]), (c + 1.03, [X1 - .38, 1.42, .46]), (T_TAP + .06, [X1 - .36, 1.45, .46]), (T_TAP + .24, [X1 - .42, 1.08, .46]), (c + 1.60, [X1 - .34, .84, .46]), (c + 1.88, [X1 - .40, .94, .46]), (c + 2.08, [X1 - .42, .98, .46]), (c + 2.24, [X1 - .46, 1.36, .46]), (c + 2.38, [X1 - .22, 1.32, .46]), (c + 2.52, [X1 - .25, 1.27, .46]), (c + 2.70, [X1 - .58, .88, .46]), (c + 2.86, [X1 - .57, .93, .46]), (T_B1 - .66, HO)]
+    jug = .32 * hop((t - c - .08) / .56); h = acto(HB, t) if t < T_B1 - .66 else mix(HO, HU, w1); h = mix(h, HF, f1)
+    CJ = [X1 - .60, .88, .48]      # la segunda bola la lleva en la otra mano desde el principio; tras el primer tiro se la cambia
+    if t > T_B1 + .05: h = keys([(T_B1 + .02, HF), (T_B1 + .40, CJ), (T_B1 + .62, [X1 - .34, 1.14, .50]), (T_B2 + .05, [X1 - .37, 1.64, .50]), (T_B2 + .34, [X1 - .35, 1.60, .50]), (T_B2 + .76, HO)], t)
     cele = ss(T_ENC, T_ENC + .15, t); lz = hop((t - T_B1 + .14) / .3) + hop((t - T_B2 + .12) / .3)
-    q = acto([(T_B1 - .72, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B1 - .34, [-60, 110, -12, -6, 6, -4, 0, -30]), (T_B1 - .14, [-70, 80, -14, -8, -4, -6, -90, -20]), (T_B1 + .02, [70, 90, 12, 10, 8, 6, 150, 0]), (T_B1 + .22, [60, 60, 8, 6, 2, 3, 150, 0]), (T_B1 + .50, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B2 - .50, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B2 - .22, [-30, 190, -7, -4, 16, -3, -30, 0]), (T_B2 + .03, [20, -24, 6, 6, -20, 5, -20, 0]), (T_B2 + .24, [16, -8, 4, 4, -14, 4, 0, 0]), (T_B2 + .55, [0, 10, 0, 0, -4, 0, 0, 0]), (T_ENC - .02, [6, 60, 3, 4, 4, 2, 0, 0]), (T_ENC + .12, [0, -30, -4, 0, -16, -4, 0, 0]), (T_ENC + .28, [0, 60, 2, 0, 4, 2, 0, 0]), (T_ENC + .42, [0, -20, -3, 0, -12, -3, 0, 0]), (T_ENC + .6, [0, 20, 0, 0, 0, 0, 0, 0])], t)
-    zl = ik(q[0], q[1], R=(q[6], -50 * hop((t - T_B1 + .30) / .32)), L=(q[7], 0), k=.75) if T_B1 - .72 < t < T_B1 + .5 or T_B2 - .5 < t < T_ENC + .6 else {}
-    L = mz(P(110, 80), P(190, -330 - 40 * math.sin((t - T_ENC) * 14)), cele); L = mz(L, P(230, -60), hop((t - T_B1 + .3) / .6)); s.ch.append(PJ("oz", O, en(t, [(0, "k_chulo"), (T_B1 - .1, "k_esfuerzo"), (T_CAR1 + .1, "k_serio"), (T_B2 - .3, "k_malvado"), (T_B2 + .5, "k_contento"), (T_ENC + .05, "k_carcajada")]), L, P(120, 40, 1), toca=dict(R=h + [1 - .8 * cele]), lean=q[2], head=[4 + q[3], q[4] - 5 * (jug > .05), q[5] + 3 * math.sin(t * 2.4)], squash=0, tint=VT, **zl))
-    y1 = t - T_CAR1; gp = golpe(t, T_CAR1, 6, 18); si = ss(T_B2 + .10, T_B2 + .40, t); to = ss(T_ENC + .10, T_ENC + .25, t); mv = .16 * math.sin((t - T_TAP) * 5.2) * ss(T_TAP, T_TAP + .15, t) * (1 - ss(T_B1 - .5, T_B1 - .3, t))
+    q = acto([(c, [0, 20, 1, 2, 4, 1, 0, 0]), (c + .10, [0, 46, 3, 5, 10, 3, 0, 0]), (c + .34, [0, -14, -2, 0, -14, -2, 0, 0]), (c + .64, [4, 44, 3, 5, 8, 3, 0, 0]), (c + .86, [-34, 60, -8, -5, 2, -6, 0, 0]), (c + 1.03, [38, 40, 9, 9, -2, 8, 40, 0]), (T_TAP + .06, [34, 30, 8, 9, -4, 6, 40, 0]), (T_TAP + .24, [-44, 50, -11, -10, -14, -8, 20, -40]), (c + 1.60, [30, 90, 11, 18, 8, 11, 20, -40]), (c + 1.88, [-40, -20, -9, -12, -22, -9, 0, -30]), (c + 2.08, [-6, 40, -2, 0, 6, 0, 0, 0]), (c + 2.24, [-60, 110, -13, -6, 6, -6, -60, -20]), (c + 2.38, [66, 90, 13, 12, 6, 8, 110, 0]), (c + 2.52, [30, 40, 3, 2, -4, 0, 90, 0]), (c + 2.70, [-14, 10, -4, -8, -6, -9, 0, 0]), (c + 2.86, [10, 30, 1, 6, 4, 7, 0, 0]),
+              (T_B1 - .72, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B1 - .34, [-60, 110, -12, -6, 6, -4, 0, -30]), (T_B1 - .14, [-70, 80, -14, -8, -4, -6, -90, -20]), (T_B1 + .02, [70, 90, 12, 10, 8, 6, 150, 0]), (T_B1 + .22, [60, 60, 8, 6, 2, 3, 150, 0]), (T_B1 + .50, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B2 - .50, [0, 0, 0, 0, 0, 0, 0, 0]), (T_B2 - .22, [-30, 190, -7, -4, 16, -3, -30, 0]), (T_B2 + .03, [20, -24, 6, 6, -20, 5, -20, 0]), (T_B2 + .24, [16, -8, 4, 4, -14, 4, 0, 0]), (T_B2 + .55, [0, 10, 0, 0, -4, 0, 0, 0]), (T_ENC - .02, [6, 60, 3, 4, 4, 2, 0, 0]), (T_ENC + .12, [0, -30, -4, 0, -16, -4, 0, 0]), (T_ENC + .28, [0, 60, 2, 0, 4, 2, 0, 0]), (T_ENC + .42, [0, -20, -3, 0, -12, -3, 0, 0]), (T_ENC + .6, [0, 20, 0, 0, 0, 0, 0, 0])], t)
+    zl = ik(q[0], q[1], R=(q[6], -50 * max(hop((t - T_B1 + .30) / .32), hop((t - c - 2.24) / .15), hop((t - c - 2.54) / .16), hop((t - c - .88) / .14))), L=(q[7], -40 * hop((t - T_TAP - .08) / .15)), k=.75) if t < T_B1 + .5 or T_B2 - .5 < t < T_ENC + .6 else {}
+    L = mz(P(110, 80), P(190, -330 - 40 * math.sin((t - T_ENC) * 14)), cele); L = mz(L, P(230, -60), hop((t - T_B1 + .3) / .6)); pl = 1 - ss(T_B1 + .42, T_B1 + .58, t); HL = mix([X1 - 1.05 + q[0] * UN * 1.2, .70 - q[1] * UN * .6, .46], CJ, ss(T_B1 + .14, T_B1 + .40, t)); s.ch.append(PJ("oz", O, en(t, [(0, "k_contento"), (c + .88, "k_guino"), (T_TAP + .10, "k_sorpresa"), (c + 1.62, "k_serio"), (c + 2.20, "k_esfuerzo"), (c + 2.44, "k_contento"), (c + 2.66, "k_preocupado"), (T_B1 - .70, "k_malvado"), (T_B1 - .1, "k_esfuerzo"), (T_CAR1 + .1, "k_serio"), (T_B2 - .3, "k_malvado"), (T_B2 + .5, "k_contento"), (T_ENC + .05, "k_carcajada")]), L, P(120, 40, 1), toca=dict(R=h + [1 - .8 * cele], L=HL + [pl]), lean=q[2], head=[4 + q[3], q[4] - 5 * (jug > .05), q[5] + 3 * math.sin(t * 2.4)], squash=0, tint=VT, **zl))
+    y1 = t - T_CAR1; gp = golpe(t, T_CAR1, 6, 18); si = ss(T_B2 + .10, T_B2 + .40, t); to = ss(T_ENC + .10, T_ENC + .25, t)
+    ca = acto([(c, [.08, .80, 0]), (c + .32, [.02, .84, -7]), (c + .60, [.10, .78, 5]), (T_TAP - .14, [.30, 1.04, 12]), (T_TAP + .05, [.77, .47, 0]), (T_TAP + .16, [.76, .53, 3]), (c + 1.74, [.75, .51, -3]), (c + 1.98, [.16, .86, -12]), (c + 2.30, [.04, .90, -5]), (c + 2.46, [.02, 1.22, 4]), (c + 2.62, [.03, 1.17, 0]), (c + 2.84, [.12, .82, 11]), (c + 3.04, [.05, .88, -7]), (c + 3.30, [.09, .85, 6]), (T_B1, [.06, .86, 0]), (T_B1 + .1, [.06, .86, 0])], t)      # la carpeta: tapa la papelera como una tapadera, luego le tapa a él
+    B = acto([(c, [0, 0, 0, 0, 0, 0]), (c + .32, [-20, 14, -4, -8, -6, -5]), (c + .60, [6, 56, 3, 4, 10, 3]), (T_TAP - .14, [16, -18, 3, 6, -14, 4]), (T_TAP + .05, [72, 120, 15, 14, 16, 9]), (T_TAP + .30, [50, 50, 10, -8, -10, -7]), (c + 1.58, [58, 76, 12, -4, -4, -4]), (c + 1.74, [40, 40, 8, -8, -10, -6]), (c + 1.98, [-34, 66, -8, -6, 6, -5]), (c + 2.30, [-8, 16, -3, -8, -12, -5]), (c + 2.46, [30, 150, 11, 12, 26, 9]), (c + 2.62, [34, 120, 9, 8, 18, 5]), (c + 2.84, [-6, 6, -6, -4, -18, -7]), (c + 2.96, [0, 56, 3, 2, 0, 3]), (c + 3.10, [-4, 4, -6, -4, -16, -6]), (c + 3.24, [0, 46, 2, 2, -2, 2]), (T_B1 - .16, [-10, 4, -4, -6, -10, -4]), (T_B1 + .10, [0, 0, 0, 0, 0, 0]), (T_B1 + .2, [0, 0, 0, 0, 0, 0])], t)
+    dd = hop((t - T_TAP - .28) / .62) ** .6; ri = hop((t - c - 2.72) / .6)
     c_ = acto([(T_CAR1 - .02, [0, 0, 0, 0, 0, 0, 0, 0]), (T_CAR1 + .07, [-20, 40, 10, 22, -22, 10, 0, 0]), (T_CAR1 + .20, [50, 130, 13, 6, 6, 4, 0, 110]), (T_CAR1 + .42, [10, 40, -3, -4, 4, -3, 0, 60]), (T_CAR1 + .60, [0, 0, 0, 0, 0, 0, 0, 0])], t); lz_ = math.sin((t - T_CAR1) * 13) * visto(t, T_CAR1 + .42, T_B2 + .1); c_[2] += 4 * lz_; c_[4] += 8 * lz_
-    cl = ik(c_[0], c_[1], R=(c_[7], -50 * hop((t - T_CAR1 - .06) / .16)), k=.8) if T_CAR1 - .02 < t < T_CAR1 + .6 else ik(0, 90 * to, L=(-20 * to, 0), R=(20 * to, 0), k=.8) if to > 0 else {}
-    s.ch.append(PJ("cz", [C[0] + .5 * mv, 0, C[2]], en(t, [(0, "k_malvado"), (T_CAR1, "k_dolor"), (T_CAR1 + .42, "k_carcajada"), (T_B2 + .16, "k_sorpresa"), (T_ENC + .34, "k_preocupado")]), mz(P(-150, 60, 1), P(60, 330), to), P(-60, 160, 1), toca=dict(R=[X1 + .06 + mv, mix(.86 + .05 * math.sin(t * 6) * (t < T_B1), .60, to), .36, 1]), oR=dict(k="carpeta", s=1.05, a=round(6 * mv * 10 + 14 * to, 1)), lean=c_[2] + 9 * si * (1 - to) + 3 * mv * 10, head=[8 * si + c_[3], c_[4] - 22 * si * (1 - to) + 16 * to, c_[5] + 7 * si + 5 * to], tint=VT, **cl))
+    cl = ik(c_[0], c_[1], R=(c_[7], -50 * hop((t - T_CAR1 - .06) / .16)), k=.8) if T_CAR1 - .02 < t < T_CAR1 + .6 else ik(B[0], B[1], R=(90 * ss(T_TAP - .12, T_TAP + .04, t) * (1 - ss(c + 1.74, c + 1.92, t)), -50 * max(hop((t - T_TAP + .12) / .16), hop((t - c - 1.76) / .16))), k=.8) if t < T_B1 + .1 else ik(0, 90 * to, L=(-20 * to, 0), R=(20 * to, 0), k=.8) if to > 0 else {}
+    s.ch.append(PJ("cz", [C[0], 0, C[2]], en(t, [(0, "k_malvado"), (T_TAP - .16, "k_chulo"), (T_TAP + .26, "k_orgullo"), (c + 2.36, "k_miedo"), (c + 2.74, "k_carcajada"), (c + 3.26, "k_malvado"), (T_CAR1, "k_dolor"), (T_CAR1 + .42, "k_carcajada"), (T_B2 + .16, "k_sorpresa"), (T_ENC + .34, "k_preocupado")]), mz(mz(mz(P(-60, 170, 1), P(170, -170, 1), dd), P(-130, 190 + 22 * math.sin(t * 26), 1), ri), P(60, 330), to), P(-60, 160, 1), toca=dict(R=[X1 + ca[0], mix(ca[1], .60, to), .36, 1]), oR=dict(k="carpeta", s=1.05, a=round(ca[2] + 14 * to, 1)), lean=B[2] + c_[2] + 9 * si * (1 - to), head=[8 * si + c_[3] + B[3] + 7 * dd * math.sin(t * 15), c_[4] + B[4] - 22 * si * (1 - to) + 16 * to, c_[5] + B[5] + 7 * si + 5 * to], tint=VT, **cl))
     ga = lambda q: dict(k="papelB", p=r3(q[:3]), r=[round(q[3], 2), round(q[3] * 1.3, 2), 0], s=1.5)
     # bola 1: en la mano → a la cara → rebota y rueda
     if t < T_B1: s.ob.append(ga([h[0] + .02, h[1] + .10 + jug, max(.80, h[2] + .05), t * 5 * (jug > 0)]))
@@ -710,8 +718,8 @@ def casa(t, s):
     # bola 2: por encima → a la papelera
     A = [X1 - .35, 1.76, .80]
     def b2(x): u = lin(T_B2, T_ENC, x); return [mix(A[0], PA[0], u), A[1] + (.42 - A[1]) * u + 4 * 1.30 * u * (1 - u), mix(A[2], PA[2] + .02, max(0, (u - .70) / .30))]
-    if T_B1 + .40 <= t < T_B2: s.ob.append(dict(ga([h[0] + .02, h[1] + .10, max(.80, h[2] + .05), 1]), s=round(1.5 * ss(T_B1 + .36, T_B1 + .50, t), 3)))
-    elif T_B2 <= t < T_ENC: s.ob.append(ga(b2(t) + [t * 9])); 
+    if t < T_B2: hb = HL if t < T_B1 + .40 else h; s.ob.append(ga([hb[0] - .03 * pl * (t < T_B1 + .40) + .02 * (t >= T_B1 + .40), hb[1] + .08 + .02 * (t >= T_B1 + .40), max(.80, hb[2] + .05), 1]))
+    elif t < T_ENC: s.ob.append(ga(b2(t) + [t * 9])); 
     elif t >= T_ENC: v = t - T_ENC; s.ob.append(ga([PA[0] + .03 * eo(v / .3), .42 - .26 * ei(v / .10) + .06 * hop((v - .10) / .2) * (v > .1), PA[2], 6 + 3 * eo(v / .4)])); s.rot["papelera"] = [0, 0, round(.10 * golpe(t, T_ENC, 5, 19), 3)]; s.ob += salta(t, T_ENC, [PA[0], .5, PA[2]], [0, 1.4, .5], 5, 990, "nieveT", .4, 1.2, 0, .5)
     if t >= T_B2 + .08: s.fx.append(dict(t="puntos99", pts=[r3(b2(T_B2 + .07 * j)) for j in range(1, 14) if T_B2 + .07 * j < min(t - .05, T_ENC - .06) and t < T_ENC + .5 + .02 * j]))
 # ================= vida de fondo =================
@@ -721,7 +729,7 @@ def animo(t):
     if C1 <= t < C2: return "casa"
     k = round(ss(T_BUM + .05, T_BUM + .6, t), 4); return "nieve" if k <= 0 else "nieveF" if k >= 1 else ["nieve", "nieveF", k]
 def frame(i):
-    t = i / FPS; s = S(); s.i = i; s.t = t; s.ch, s.fx, s.bg, s.ob, s.hide, s.fuego = [], [], [], [], [], []; s.offs, s.rot, s.sc, s.pos = {}, {}, {}, {}; s.vela = None; s.velaI = None; s.flash = 0; s.fp = None; s.rojo = None; s.alam = None; s.quemado = 0; s.copos = None; s.brasa = None
+    t = i / FPS; s = S(); s.i = i; s.t = t; s.ch, s.fx, s.bg, s.ob, s.hide, s.fuego = [], [], [], [], [], []; s.offs, s.rot, s.sc, s.pos = {}, {}, {}, {}; s.vela = None; s.velaI = None; s.flash = 0; s.fp = None; s.fr = None; s.rojo = None; s.alam = None; s.quemado = 0; s.copos = None; s.brasa = None
     if C1 <= t < C2: casa(t, s)
     else:
         trinchera(t, s); nido(t, s); tercera(t, s); bum(t, s); cruza(t, s)
@@ -747,7 +755,7 @@ def frame(i):
                 a, b = pantalla(F_, q), pantalla(F_, [q[0], q[1] + 1, q[2]]); u = 960 / math.tan(math.radians(f / 2)) / max(.3, a[2]); c["H"] = round(HH[c["who"]] * mix(1, min(14, u / max(1, math.hypot(a[0] - b[0], a[1] - b[1]))), w), 4); c["zBias"] = 4; c["noCast"] = True
     o = dict(t=round(t, 3), tc=round(tc(t), 4), mood=animo(t), p=r3(p), l=r3(l), fov=round(f, 3), chars=s.ch, fx=s.fx, bgfx=s.bg, obj3=s.ob, hide=s.hide, offs={k: r3(v) for k, v in s.offs.items()}, rot=s.rot, sc=s.sc, pos=s.pos, fuego=s.fuego)
     if s.vela: o["vela"] = r3(s.vela); o["velaI"] = round(s.velaI, 3)
-    if s.flash: o["flash"] = round(s.flash, 2); o["fp"] = r3(s.fp)
+    if s.flash: o["flash"] = round(s.flash, 2); o["fp"] = r3(s.fp); o.update(dict(fr=s.fr) if s.fr else {})
     for k in ("rojo", "alam", "quemado", "copos", "brasa"):
         if getattr(s, k) is not None and not (k == "quemado" and not s.quemado): o[k] = getattr(s, k)
     return o
