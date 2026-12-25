@@ -88,3 +88,7 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 
 ## cuerpo_v1.js (25-12-2026)
 Cuerpo entero realista (peso, impulso, tronco que se curva, péndulo de brazos). Orden: miradas → vivir → golpes → contacto de manos → **cuerpo** → codos. Se apoya en `legIK.comba`, `kneeL` y `kneeR` de `80_canon_curvo/video/pjt.js` (sin ellos, los vídeos antiguos salen igual).
+
+## Antes y después de cada render entero (25-12-2026)
+- **Antes:** `node efectos_ok.js TALLER NN` pasa los efectos de todos los fotogramas sin pintar la escena y debe acabar en `EFECTOS_OK`. En el 99, un resplandor que quedó detrás de la cámara en UN fotograma dejó 179 sin pintar.
+- **Después:** solo se monta si `r.log` acaba en `FULL_OK` (`cola_render.sh`, que lleva las rutas de la sesión del 97-99: cambiar `S`). Comprobar siempre que la duración del mp4 es la del guion: si faltan fotogramas, el montaje se corta en el primer hueco sin avisar.
