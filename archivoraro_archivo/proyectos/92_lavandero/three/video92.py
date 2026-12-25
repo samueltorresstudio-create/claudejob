@@ -64,7 +64,7 @@ F = lambda x, y, **k: dict(d=[round(x, 1), round(y, 1)], hand="fist", **k)
 def M(who, foot, P, lado, sg=1, **k):
     """mano (lado L o R del dibujo) que llega al punto P del mundo. sg=1: la cámara mira hacia -z; sg=-1: mira hacia +z"""
     s = 1700 / HH[who]; X = 595 + sg * (P[0] - foot[0]) * s; Y = 2100 - (P[1] - foot[1]) * s; a, b = SHY[who]
-    return F(305 - X, Y - a, **k) if lado == "L" else F(X - 888, Y - b, **k)
+    k["toca"] = 1; return F(305 - X, Y - a, **k) if lado == "L" else F(X - 888, Y - b, **k)   # toca: mano exacta (personajes_v2/aplicar.js)
 def PH(who, foot, face, L, R, **k):
     d = dict(who=who, id=k.pop("id", who), foot=r3(foot), face=face, pose=dict(L=L, R=R)); d.update({a: b for a, b in k.items() if b is not None}); d.setdefault("zBias", .30); return d
 STEP = 420
@@ -224,7 +224,7 @@ def lavandero(t):
     else:   # final: con una pinza le tapa un agujero
         q = T_Y + .45; v = ss(T_LEV + .55, T_LEV + 1.15, t); f = [-1.75 + .96 * v, .05 * abs(math.sin(2 * pi * v)), .02]; k["legIK"] = anda(.96 * v, 1)[0] if 0 < v < 1 else None; a = t * 4; L = F(90, 110 + 10 * math.sin(a)); R = F(60, 60 + 12 * math.sin(a), front=1); look = [14, -2]; hd = [6 * v, 2 * math.sin(a), 6 * v + 4 * math.sin(a * .6)]; lean = 5 * v; face = "k_sorpresa" if T_LEV + 1.1 < t < T_LEV + 1.75 else "k_chulo"
         for a0, hx, hy in ((q, -.35, 1.53), (q + .72, -.41, 1.34)):   # le tapa dos agujeros con pinzas
-            if a0 - .3 < t < a0 + .42: u = math.sin(pi * lin(a0 - .3, a0 + .42, t)) ** .6; R = mix(R["d"], M("lv", f, [hx - .02, hy, 0], "R")["d"], u); R = F(R[0], R[1], front=1); hd = [8 * u, -4, 7 * u]; face = "k_contento"
+            if a0 - .3 < t < a0 + .42: u = math.sin(pi * lin(a0 - .3, a0 + .42, t)) ** .6; R = mix(R["d"], M("lv", f, [hx - .02, hy, 0], "R")["d"], u); R = F(R[0], R[1], front=1, **(dict(toca=1) if u > .55 else {})); hd = [8 * u, -4, 7 * u]; face = "k_contento"
         k["oR"] = dict(k="pinza", s=.7) if t < q + .72 else None
     d = PH("lv", f, face, L, R, look=look, head=[round(v, 2) for v in hd], lean=round(lean, 2), squash=round(sq, 3), **k); return d
 def tirador(who, t, f, j, sg=1):
@@ -591,4 +591,5 @@ if __name__ == "__main__":
     if m == "frames": print(json.dumps(todos()))
     elif m == "words": print(json.dumps(WORDS, ensure_ascii=False))
     elif m == "plan": print("TOT", TOT, "cortes", C1, C2); [print(l + 1, round(a, 2), LINES[l][0][:50]) for l, a in enumerate(T0)]; print({k: (round(v, 2) if not isinstance(v, list) else [round(x, 2) for x in v]) for k, v in globals().items() if k.startswith("T_")})
+    elif m == "tiempos": print(json.dumps(dict({k: v for k, v in globals().items() if (k.startswith("T_") or k in ("T0", "C1", "C2", "MUDA", "TOT", "CORTES")) and isinstance(v, (int, float, list))}, FIN=[ult(l) for l in range(len(LINES))])))      # para mejoras92.js
     elif m == "key": T_ = todos(); print(json.dumps([dict(T_[round(float(x) * FPS)], name=f"t{float(x):05.2f}") for x in sys.argv[2].split(",")]))

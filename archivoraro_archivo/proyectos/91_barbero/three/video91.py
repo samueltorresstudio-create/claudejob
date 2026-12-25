@@ -495,4 +495,7 @@ if __name__ == "__main__":
     if m == "frames": print(json.dumps([frame(i) for i in range(round(TOT * FPS))]))
     elif m == "words": print(json.dumps(WORDS, ensure_ascii=False))
     elif m == "plan": print("TOT", TOT, "clip", C0, C1); [print(l + 1, round(a, 2)) for l, a in enumerate(T0)]; print({k: (round(v, 2) if not isinstance(v, list) else [round(x, 2) for x in v]) for k, v in globals().items() if k.startswith("T_") or k == "RAS"})
+    elif m == "tiempos":      # para mejoras91.js
+        TE = tw(16, "quita") - .10; TA = tw(16, "«A"); TP = tw(16, "patillas.»")
+        print(json.dumps(dict({k: v for k, v in globals().items() if (k.startswith("T_") or k in ("T0", "C0", "C1", "TOT", "RAS")) and isinstance(v, (int, float, list))}, FIN=[ult(l) for l in range(len(T0))], TE=TE, TS=TE + .55, TA=TA, TP=TP, TZ=TP + .42, V={k: v for k, v in vars(V).items() if k.startswith("T_") and isinstance(v, (int, float))})))
     elif m == "key": print(json.dumps([dict(frame(round(float(x) * FPS)), name=f"t{float(x):05.2f}") for x in sys.argv[2].split(",")]))
