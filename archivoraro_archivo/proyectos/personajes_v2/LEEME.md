@@ -9,6 +9,17 @@ Vale para todos los vídeos nuevos. Los publicados no se tocan. A los que estaba
 4. `node repartos_hoja.js compNN.html hoja.jpg quien1,quien2` y MIRARLA antes de los bocetos.
 Probado con los repartos del 90, 91 y 92 (caras y habla). El movimiento, solo con el lavandero y el capitán. Límites vistos: con monóculo, este baja con el bigote y se sale del ojo (dibujarlo aparte); una visera baja tapa las cejas; la perilla toca la boca en `k_carcajada`. Hablando se han mirado `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`; las otras cuatro, no.
 
+## Ponerlos en un vídeo YA HECHO (25-12-2026, «aplícalo a todo»)
+No cambia guion, tiempos, planos ni acción: solo personajes, caras, miradas y movimiento. Un solo paso por vídeo: `bash proyectos/NN_…/three/personajesNN.sh TALLER` → deja `TALLER/fP.json`; luego render (`FR=fP.json OUTD=fV`) y `montarNN.sh TALLER NN_nombre_personajes`. La orden exacta va en la 2.ª línea de cada `personajesNN.sh`.
+- `aplicar.js escena.json salida.json mejorasNN.js reparto.json tiempos.json`: aplica todas las capas en su orden, por apariciones (nada se arrastra de un plano a otro), y adelanta cada gesto lo que luego se retrasa al suavizarlo. `mejorasNN.js` lleva las caras nuevas, quién mira a quién, golpes y suciedad, con los tiempos de `videoNN.py tiempos`: en el 90, 91 y 92 se recolocan solos al llegar la voz; en el 89 parte de los segundos están escritos a mano, igual que en su `video89.py`, y habrá que repasarlos.
+- `resolver90.js` y `resolver89.js` (antes de `aplicar.js`): para vídeos con manos agarradas a puntos del mundo (`reach`) o pies `[x, z]`. Marcan la mano con `toca: 1` para que las capas la respeten.
+- `frenteOriginal: 1` en `mejorasNN.js`: la mano que sujeta algo va por delante o por detrás de la cabeza como en el original (89: con la maza en alto los brazos cruzaban la cara).
+- `K.sobreOjos = ([x, y] izquierdo, [x, y] derecho) => svg` en el reparto: monóculo (`hz` del 90) y parche (`v4` del 89) centrados en el ojo de verdad, con cualquier cara.
+- Los brazos estirables (`armK`) ya no dan codazos con el codo suave.
+- **Texturas pintadas aparte** (los ejércitos del fondo del 92): hay que repintarlas también (`PERSONAJES=1 node hacer_tex92.js`), si no siguen con la cara antigua.
+- Comprobar siempre: `tirones.js` del original y del mejorado (los avisos de manos agarradas fuera de cuadro son los mismos que tenía), `giros.js`, `medir_tope.js`, hojas de ojos ampliados y muestras de todo el vídeo comparadas con la versión aprobada.
+- Con un render en marcha, no pasar dos `tirones.js` a la vez: la máquina se queda sin memoria y cae un navegador del render (se recupera solo, pero hay que mirar que acabe en `FULL_OK`).
+
 ## Tercera tanda (24-12-2026): secundarios, golpes y suciedad. APROBADA (25-12-2026)
 El usuario eligió: «Haz las mejoras menos la 1» (la 1 eran los andares propios: NO, no volver a proponerlos).
 - `actuar_v5.js` (se usa al calcular los fotogramas, en este orden): `publico(F, { quienes, eventos })` → `vivir(F, 30)` → `golpes(F, eventos)` → `ensucia(F, eventos)`. Tipos de reacción: mira, susto, risa, noMira (aparta la cara y luego espía con un ojo), duele, miedo, disimula, celebra. Tipos de golpe: salto, golpe, caida, temblor, casco. La suciedad va de 0 a 1 y no baja sola.

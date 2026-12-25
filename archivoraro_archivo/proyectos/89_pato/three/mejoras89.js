@@ -26,4 +26,4 @@ module.exports = T => { const Z9 = 999, { CUT1, CUT2, B0, BUM, DOM, H6, H7, IR }
   golpes: [
     { quien: ['sg', 'tp'], t: BUM + .05, tipo: 'temblor', fuerza: .7 }, { quien: 'lg', t: H7 + .04, tipo: 'casco', fuerza: .4 }],
   sucio: [{ quien: 'pt', t: BUM + .05, a: .32, en: .4 }, { quien: ['sg'][0], t: BUM + .1, a: .3, en: .4 }, { quien: 'tp', t: BUM + .1, a: .34, en: .4 }, ...CINCO.map((v, i) => ({ quien: v, t: DOM + i * .13 + .4, a: .55, en: .3 }))],
-  sinMirar: [], fijo: () => false }; };
+  frenteOriginal: 1, sinMirar: [], fijo: () => false }; };
