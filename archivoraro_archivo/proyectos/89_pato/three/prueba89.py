@@ -168,6 +168,7 @@ def stateA(t):
 
 # ============================== B · EL DISPARO ==============================
 TB = 11.6
+OREJA = [150, -395] if __import__('os').environ.get('PERSONAJES') else [20, -420]            # la mano que escucha: con los personajes nuevos, en la oreja (antes tapaba medio ojo)
 T_RAMA, T_OJO, T_ALZA, T_BUM = 1.55, 2.0, 2.15, 3.35
 # v2: la revelación va POR ORDEN: cruzan los perdigones (cámara ya quieta) · medio segundo de nada · las hojas caen en ola → · cada uno se sorprende al quedar descubierto · se miran · dominó →
 T_LLEGA, T_OLA = 4.50, 5.05; VOLA, XOLA = .34, -1.7; T_BARRIGA, T_MIRAN, T_DOM = 7.06, 7.50, 7.96; SR = 1.96; T_CLAC = 8.5 + SR
@@ -196,7 +197,7 @@ def pato_B(t):
     hip = 30 * al + 440 * S if x >= 0 else 40 * al + 14 * ss(T_BUM - .4, T_BUM, t)
     c['legIK'] = {"hip": [0, hip - 0], "L": [-60 - 60 * al - 90 * S, -260 * math.sin(math.pi * S)], "R": [60 + 60 * al + 90 * S, -200 * math.sin(math.pi * S)], "kneeOut": .4}
     c['lean'] = kf([(0, 0), (T_RAMA, 5, .15, 'b'), (T_ALZA, -4, .1), (T_ALZA + .1, 6, .2, 'b'), (T_BUM, -24, .1), (T_BUM + .5, 5, .2, 'b'), (T_BUM + .8, 0, .3)], t); c['head'] = [0, kf([(0, 0), (T_ALZA, 14, .2, 'b'), (T_BUM, -20, .08), (T_BUM + .55, 26, .12, 'b'), (T_BUM + .8, 0, .3)], t), kf([(0, 4), (.5, 9, .4), (T_RAMA, -7, .12, 'b'), (T_ALZA, 5, .2, 'b'), (T_BUM, -12, .1), (T_BUM + .55, 6, .2, 'b'), (7.8 + SR, -4, .3, 'b'), (8.95 + SR, 7, .3, 'b')], t)]
-    lo = mix([20, -420], [120, 100], al); c['pose'] = P2((40, 300), lo, "fist", "open" if al < .3 else "fist", 1, 1)
+    lo = mix(OREJA, [120, 100], al); c['pose'] = P2((40, 300), lo, "fist", "open" if al < .3 else "fist", 1, 1)
     h = Q.coge(e['p'], e['d']); hb = on(e['p'], e['d'], .42 - .13 * e['bomba'], -.05)
     c['reach'] = dict(L=[e['p'][0], e['p'][1] - .04, e['p'][2]]) if t < T_ALZA else dict(L=h['R'], R=hb) if False else dict(R=h['R'], L=hb)
     if t > 5.6: c['reach'] = dict(R=on(e['p'], e['d'], -.02, -.10), L=on(e['p'], e['d'], .42 - .15 * e['bomba'], -.13))      # los puños asoman por debajo: uno en la empuñadura y otro tirando de la corredera

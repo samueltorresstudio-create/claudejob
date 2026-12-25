@@ -290,7 +290,7 @@ def pato3(b):
         c.update(cara([(-99, "k_chulo"), (-5.0, "k_esfuerzo"), (-4.6, "k_chulo"), (-3.55, "k_contento"), (bR, "k_sorpresa"), (-1.95, "k_contento")], b)); c['look'] = kf([(-99, [-4, 6]), (-5.0, [0, 12], .1), (-3.4, [4, 14], .2), (-2.2, [0, 0], .2)], b); c['lean'] = round(kf([(-99, -3), (-6.2, 3, .3, 'b'), (-5.6, -2, .3), (-2.5, 0, .3)], b) - 6 * r + 5 * q, 2); c['head'] = [0, round(kf([(-99, 6), (-6.1, -4, .3, 'b'), (-5.4, 8, .2, 'b'), (-3.5, 12, .3), (-2.5, 0, .4)], b) - 8 * r, 2), round(kf([(-99, -5), (-6.1, 5, .3, 'b'), (-4.2, -5, .5), (-3.4, 6, .3, 'b'), (-2.4, 4, .4)], b), 2)]
         h = dict(L=on(e['p'], e['d'], -.03, -.05), R=on(e['p'], e['d'], .42 - .13 * e.get('bomba', 0), -.05)); o = [e['p'][0], e['p'][1] - .04, e['p'][2]]
         if k < .5: c['reach'] = h; c['pose'] = P2((60, 200), (60, 200)); c['punos'] = 1
-        else: c['reach'] = dict(L=o); c['pose']['R']['d'] = mix([60, 200], [20, -420], ss(-2.15, -1.75, b))
+        else: c['reach'] = dict(L=o); c['pose']['R']['d'] = mix([60, 200], V.OREJA, ss(-2.15, -1.75, b))
     return c
 # ---- el sargento saca SU escopeta de la espalda y la planta en el yunque
 SG0, SG1 = (-.86, -2.15), (-1.30, .30); S0, S1, T_PON = 11.05, 12.12, 12.38
