@@ -7,3 +7,5 @@ mas3('e1',()=>abolla3([[720,350,.8,24]]),[]);
 mas3('e2',null,['tizne']);
 // hasta dónde bajan casco, gorro o pelo (medir_tope.js): las cejas no se quedan escondidas
 for (const [w, t] of Object.entries({ bb: 553, sj: 571, fr: 675, bu: 508, buK: 546, buC: 490, bl: 650, blS: 650, e1: 595, e2: 593 })) if (CAST82[w]) CAST82[w].tope = t;
+// la espuma, un poco más baja en el centro: no le tapa las pupilas al barbero
+window.__ESPBAJA = 34;

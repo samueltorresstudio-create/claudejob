@@ -36,8 +36,9 @@ function giro91(id){const N=window.__NU;if(!N)return '';const R=404,c=N.c,g=N.s,
 // window.__ESP = {a, b}: se dibuja solo entre x=a y x=b (de 205 a 975). null = cara limpia.
 function espuma91(f) { const E = window.__ESP; if (!E) return ''; const g = _g(f), m = g.m || [595, 1000], id = 'esp' + (window.__EID = (window.__EID || 0) + 1);
   const mx = m[0], my = m[1]; const bul = []; const top = [[226, 860], [262, 905], [312, 938], [372, 950], [432, 938], [492, 918], [550, 905], [612, 902], [672, 912], [732, 932], [792, 948], [850, 944], [904, 914], [946, 868]];
-  top.forEach(([x, y], i) => bul.push([x, y, 34 + (i * 7) % 5 * 5])); for (let i = 0; i <= 12; i++) { const a = Math.PI * (.06 + .88 * i / 12); bul.push([590 - Math.cos(a) * 362, 775 + Math.sin(a) * 366 + 14, 40 + (i * 11) % 5 * 5]); }
-  const area = `M226,850 C330,960 450,930 595,898 C740,930 850,960 954,850 C950,1010 800,1166 592,1170 C380,1166 236,1010 226,850Z`;
+  const baja = x => (window.__ESPBAJA || 0) * Math.max(0, Math.min(1, (330 - Math.abs(x - 605)) / 150));   // personajes nuevos: el borde de arriba, más bajo en el centro, para que no tape las pupilas
+  top.forEach(([x, y], i) => bul.push([x, y + baja(x), 34 + (i * 7) % 5 * 5])); for (let i = 0; i <= 12; i++) { const a = Math.PI * (.06 + .88 * i / 12); bul.push([590 - Math.cos(a) * 362, 775 + Math.sin(a) * 366 + 14, 40 + (i * 11) % 5 * 5]); }
+  const area = `M226,850 C330,960 450,${930 + baja(605)} 595,${898 + baja(605)} C740,${930 + baja(605)} 850,960 954,850 C950,1010 800,1166 592,1170 C380,1166 236,1010 226,850Z`;
   const onda = x => [...Array(8)].map((_, i) => `Q${x + (i % 2 ? 20 : -20)},${735 + i * 75} ${x},${772 + i * 75}`).join(' '), vuelta = x => [...Array(8)].map((_, i) => 7 - i).map(i => `Q${x + (i % 2 ? 20 : -20)},${735 + i * 75} ${x},${697 + i * 75}`).join(' ');
   const A0 = E.a, B0 = Math.max(E.a, E.b), corte = `M${A0},697 ${onda(A0)} L${B0},1297 ${vuelta(B0)}Z`;
   const boca = `<ellipse cx="${mx}" cy="${my + 2}" rx="96" ry="50" fill="black"/>`;
