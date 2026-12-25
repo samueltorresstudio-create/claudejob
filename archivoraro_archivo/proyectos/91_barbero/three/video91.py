@@ -30,6 +30,23 @@ C0 = round(round((t - .1) * FPS) / FPS, 4); C1 = C0 + V.TOT                     
 WORDS += [[round(a + C0, 3), round(b + C0, 3), w, l - 1] for a, b, w, l in V.WORDS]
 T0 += [C0, C0 + 3.1, C0 + 6.85, C0 + 8.6, C1 + .12]; WORDS += reparte(FIN[0], C1 + .12, FIN[1], 16)
 TOT = round((C1 + .12 + FIN[1] + 1.0) * FPS) / FPS
+warp = unwarp = lambda x: x            # tiempo dentro del vídeo (desde C0) ↔ tiempo del clip aprobado
+if os.path.exists(AL) and not os.environ.get("SIN_VOZ"):      # tiempos de la voz de verdad (voz91.py)
+    WORDS = json.load(open(AL)); T0 = [next(w[0] for w in WORDS if w[3] == l) for l in range(17)]; _w = lambda l, w: next(x[0] for x in WORDS if x[3] == l and re.sub(r"[^a-záéíóúñ]", "", x[2].lower()) == w)
+    C0 = round(round((T0[12] - .12) * FPS) / FPS, 4); BU = _w(15, "su")
+    ANC = [(C0, 0), (_w(12, "asoma"), 2.0), (_w(12, "cabeza") + .26, V.T_SW), (T0[13] + .02, V.T_F), (_w(13, "cuello") - .10, 5.0), (_w(13, "la") + .10, 5.62), (_w(13, "rozando") + .72, V.SL1), (T0[14] + .22, V.T_POLE), (_w(14, "afeita") + .55, 7.5), (_w(15, "sonríe") - .05, V.T_SMILE), (_w(15, "tira") + .10, V.T_PULL), (BU, V.T_B), (BU + V.TOT - V.T_B, V.TOT)]
+    ANC = [(a - C0, b) for a, b in ANC]; _n1 = len(ANC); _d = [(ANC[j + 1][1] - ANC[j][1]) / (ANC[j + 1][0] - ANC[j][0]) for j in range(_n1 - 1)]; _m = [_d[0]] + [2 * p * q / (p + q) for p, q in zip(_d, _d[1:])] + [1.0]; _m[-2] = 1.0
+    def warp(x):      # curva suave que pasa por las marcas: sin cambios de velocidad a golpes
+        if x <= 0: return x
+        if x >= ANC[-1][0]: return ANC[-1][1] + x - ANC[-1][0]
+        j = max(k for k in range(_n1) if ANC[k][0] <= x); (a, p), (b, q) = ANC[j], ANC[j + 1]; h = b - a; u = (x - a) / h; u2, u3 = u * u, u ** 3
+        return (2 * u3 - 3 * u2 + 1) * p + (u3 - 2 * u2 + u) * h * _m[j] + (3 * u2 - 2 * u3) * q + (u3 - u2) * h * _m[j + 1]
+    def unwarp(y):
+        if y <= 0 or y >= V.TOT: return y if y <= 0 else ANC[-1][0] + y - V.TOT
+        a, b = 0, ANC[-1][0]
+        for _ in range(40): c = (a + b) / 2; a, b = (c, b) if warp(c) < y else (a, c)
+        return (a + b) / 2
+    C1 = round(round((C0 + ANC[-1][0]) * FPS) / FPS, 4); TOT = round((WORDS[-1][1] + .95) * FPS) / FPS
 _n = lambda s: re.sub(r"[^a-záéíóúñ]", "", s.lower())
 def tw(l, w, k=0, fin=False): L = [x for x in WORDS if x[3] == l and _n(x[2]) == _n(w)]; return L[k][1 if fin else 0]
 def ult(l): return [x for x in WORDS if x[3] == l][-1][1]
@@ -264,7 +281,7 @@ def polvareda(p, x, n=12, r=.10, seed=0): return [[round(p[0] + (H(j, seed) - .5
 def frame(i):
     t = i / FPS; n2 = i // 2
     if C0 - 1e-6 <= t < C1 - 1e-6:
-        s = V.frame(round((t - C0) * FPS)); return s
+        s = V.frame(round(warp(t - C0) * FPS, 4)); return s
     if t >= C1 - 1e-6: return final(i, t)
     fx, bg, o3 = [], [], []; s = dict(t=round(t, 3)); hide = ["gatillo", "frascoG"]; rot = {"aspas": [0, 0, round(-.60 + .02 * t, 4)]}; pos = {}
     if t < T_VUELO:
@@ -497,5 +514,5 @@ if __name__ == "__main__":
     elif m == "plan": print("TOT", TOT, "clip", C0, C1); [print(l + 1, round(a, 2)) for l, a in enumerate(T0)]; print({k: (round(v, 2) if not isinstance(v, list) else [round(x, 2) for x in v]) for k, v in globals().items() if k.startswith("T_") or k == "RAS"})
     elif m == "tiempos":      # para mejoras91.js
         TE = tw(16, "quita") - .10; TA = tw(16, "«A"); TP = tw(16, "patillas.»")
-        print(json.dumps(dict({k: v for k, v in globals().items() if (k.startswith("T_") or k in ("T0", "C0", "C1", "TOT", "RAS")) and isinstance(v, (int, float, list))}, FIN=[ult(l) for l in range(len(T0))], TE=TE, TS=TE + .55, TA=TA, TP=TP, TZ=TP + .42, V={k: v for k, v in vars(V).items() if k.startswith("T_") and isinstance(v, (int, float))})))
+        print(json.dumps(dict({k: v for k, v in globals().items() if (k.startswith("T_") or k in ("T0", "C0", "C1", "TOT", "RAS")) and isinstance(v, (int, float, list))}, FIN=[ult(l) for l in range(len(T0))], TE=TE, TS=TE + .55, TA=TA, TP=TP, TZ=TP + .42, V={k: round(unwarp(v), 4) for k, v in vars(V).items() if (k.startswith("T_") or k in ("SL0", "SL1")) and isinstance(v, (int, float))})))
     elif m == "key": print(json.dumps([dict(frame(round(float(x) * FPS)), name=f"t{float(x):05.2f}") for x in sys.argv[2].split(",")]))

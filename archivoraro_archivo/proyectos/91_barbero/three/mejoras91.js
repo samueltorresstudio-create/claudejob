@@ -1,7 +1,7 @@
 // mejoras91.js (25-12-2026, «aplícalo a todo») · quién mira a quién, caras nuevas, golpes y suciedad del 91. Lo usa personajes_v2/aplicar.js. T = tiempos de «video91.py tiempos»: con la voz se recoloca solo.
 // El barbero NO mira a nadie («Él ni se gira»): es la gracia. Miran los demás.
 module.exports = T => { const Z = 999, c = x => T.C0 + T.V[x], molino = [0, 4.6, -43]; return {
-  cortes: [T.T_CAN, T.T_CAN + .33, T.T_CAN2, T.T_HOMBRO, T.T_V4, T.T_GATI, T.T_VUELO, T.T_NUCA, T.T_COCHE, T.T_VUELTA, T.C0, c('T_SW'), c('T_OUT'), T.C0 + 4.62, c('T_GAT'), c('T_B'), c('T_GO'), c('T_RET')],
+  cortes: [T.T_CAN, T.T_CAN + .33, T.T_CAN2, T.T_HOMBRO, T.T_V4, T.T_GATI, T.T_VUELO, T.T_NUCA, T.T_COCHE, T.T_VUELTA, T.C0, c('T_SW'), c('T_OUT'), c('SL0'), c('T_GAT'), c('T_B'), c('T_GO'), c('T_RET')],
   caras: [ // [quién, desde, hasta, cara de antes, cara nueva]
     ['sj', 0, T.T_LANZA - .6, 'k_sorpresa', 'k_miedo'], ['sj', c('T_OUT'), c('T_B'), 'k_sorpresa', 'k_miedo'], ['sj', T.TP + .25, Z, 'k_rabia', 'k_orgullo'],
     ['bb', T.RAS[0] - .1, T.T_BU - .1, 'k_chulo', 'k_orgullo'],

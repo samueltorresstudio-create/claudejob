@@ -200,8 +200,8 @@ def polvo(T):   # polvo de los sacos y del suelo
     return B
 
 LENTE = add(boca(), [-.29, .02, 0]); BO = boca()
-def frame(i):
-    T = i / FPS; p, l, f = camara(T); s = dict(p=[round(v, 4) for v in p], l=[round(v, 4) for v in l], fov=round(f, 3), t=round(T, 3)); fx, bg, o3 = [], [], []
+def frame(i):   # i puede no ser entero: con la voz, video91.py estira o encoge el tiempo del clip
+    T = i / FPS; i = round(i); p, l, f = camara(T); s = dict(p=[round(v, 4) for v in p], l=[round(v, 4) for v in l], fov=round(f, 3), t=round(T, 3)); fx, bg, o3 = [], [], []
     rot = {"aspas": [0, 0, round(aspa(T), 4)]}; pos = {}; zs = round(SL(T), 4)
     if zs: pos = {k: [0, 0, zs] for k in ("sillon", "sillon_base", "fusilE")}; rot["sillon"] = [round(cab(T), 4), 0, 0]; rot["fusilE"] = [round(cab(T), 4), 0, 0]
     n2 = i // 2
