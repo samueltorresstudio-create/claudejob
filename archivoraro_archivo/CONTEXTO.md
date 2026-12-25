@@ -1261,3 +1261,4 @@ Datos de esta versión:
 - Rehacerlo (desde `three/`): `voz91.py TALLER` → `sync.sh` → `personajes91.sh TALLER` → `render91.js full 4` → `montar91.sh TALLER 91_barbero_con_voz`.
 - FALLO que pasó: el taller no tenía `voz91.json` y pintó las imágenes con los tiempos SIN voz; se entregó un vídeo malo (69,8 s) y hubo que rehacerlo. Ahora `sync.sh` lo copia y `montar91.sh` para si los fotogramas no cuadran con la voz. Lección para todos: comparar imagen y palabra sobre el vídeo final ANTES de enviarlo.
 - El comprobador sigue marcando apariciones y saltos (16,0 / 31,0 / 51,7 / 62,3–63,9 s) y 5 cortes de cámara. No está pasada la plantilla de revisión a mano. Falta la opinión del usuario.
+- **91 PUBLICADO (25-12, dicho por el usuario: «Este ya lo publiqué. Da igual»).** No se sabe si subió la versión buena (70,3 s) o la primera, descoordinada (69,8 s). Apuntar las visitas cuando las diga.
