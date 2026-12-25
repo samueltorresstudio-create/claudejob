@@ -64,7 +64,8 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
   // tono del sitio: un poco del color del suelo que le rebota
   ox.fillStyle=ch.tint||'rgba(170,140,80,.07)';ox.fillRect(0,0,1080,1920);ox.globalCompositeOperation='source-over';
   // --- lo que está delante lo tapa ---
-  if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
+  if(D){const fz=-zv(ch.foot);let bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
+   if(ch.zMano){const m=ch.zMano,c=proj(cam,m),R=G.pxw*m[3];for(let y=Math.max(0,c[1]-R|0);y<Math.min(1920,c[1]+R);y++)for(let x=Math.max(0,c[0]-R|0);x<Math.min(1080,c[0]+R);x++){const i=y*1080+x;if(q[i*4+3]&&D[i]<fz-m[4])q[i*4+3]*=1-Math.min(1,(fz-m[4]-D[i])/.004);}}   // 95: alrededor de la mano manda la profundidad de verdad (el anillo la rodea)
    for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){const k=Math.min(1,(fz-bias-d)/(ch.rampa||.12));q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
   X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)

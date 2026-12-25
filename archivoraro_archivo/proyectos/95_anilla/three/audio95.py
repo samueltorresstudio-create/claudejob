@@ -14,7 +14,7 @@ def tambor(w, g=.35): x = tt(.7); A(np.sin(2 * np.pi * (62 * x + 60 * (1 - np.ex
 def fiu(w, d, f0, f1, g=.1, p=0): A(m.layer(m.sweep(f0, f1, d, d * .7) * .5, m.noise(d, 1200, 7000, d * .4, d * .4) * .8), w, g, p)
 def aire(w, d, g=.14, lo=300, hi=3200): n = int(d * SR); x = m.band(rng.standard_normal(n), lo, hi) * np.sin(np.linspace(0, np.pi, n)) ** 2; A(m.norm(x), w, g)
 def cristal(w, g=.05, f=2637, d=1.0): A(m.layer(m.tone(f, d, .001, .6 * d, harm=(1, 2.76)), m.tone(f * 1.5, .7 * d, .001, .4 * d)), w, g)
-def anillo(w, g=.12, f=3100, d=1.4): A(m.layer(m.tone(f, d, .0008, .5 * d, harm=(1, 1.47, 2.09)), m.tone(f * 1.006, d, .0008, .45 * d), m.noise(.02, 3000, 11000, .0004, .008) * .6), w, g)      # el tintineo de la anilla: el sonido propio del vídeo
+def anillo(w, g=.12, f=3100, d=1.4, det=1.006): A(m.layer(m.tone(f, d, .0008, .5 * d, harm=(1, 1.47, 2.09)), m.tone(f * det, d, .0008, .45 * d), m.noise(.02, 3000, 11000, .0004, .008) * .6), w, g)      # el tintineo de la anilla: el sonido propio del vídeo
 def plof(w, g=.2): A(m.layer(m.hit(210, 70, .16, .09), m.noise(.18, 200, 1600, .004, .09)), w, g)
 def paso(w, g=.07): A(m.layer(m.hit(140, 60, .1, .07), m.noise(.06, 300, 2500, .002, .05) * .7), w, g)
 def pasos(a, b, e=.24, g=.07):
@@ -48,7 +48,7 @@ def temblor(w, d, g=.3): x = tt(d); A((np.sin(2 * np.pi * 36 * x) + .5 * np.sin(
 # ---- música: debajo de todo; se calla en el clic y en el segundo de silencio ----
 MO.optA(m, 0, V.T_PEL - .1, .85); MO.optA(m, V.T_PEL, V.T_PZ - .05, .6, mel=False); MO.optA(m, V.T_PZ + .1, V.T_TUM - .05, .85); MO.optA(m, V.T_HIL - .3, V.T_ENF - .1, .8); MO.optA(m, V.T_ENF + .1, V.T_LLE - .1, .95)
 MO.optA(m, V.T_EST, V.T_CAZ - .1, .45, mel=False); MO.optA(m, V.T_CAZ + .1, V.T_TIY - .1, .85); MO.optA(m, V.T_TIY + .1, V.T_TAP, .75, mel=False); MO.optA(m, V.T_CIE + .1, V.C1 - .05, .55, mel=False)
-MO.optA(m, V.C1 + .1, V.C2 - .1, .85); MO.optA(m, V.C2 + .05, V.T_PE2, .6); MO.optA(m, V.T_AB2 - .5, V.T_UNA - .05, .75, mel=False); MO.optA(m, V.T_VUE + .1, V.T_DEDO - .05, .85); MO.optA(m, V.T_QUI, V.T_AFO - .15, .8, mel=False)
+MO.optA(m, V.C1 + .1, V.C2 - .1, .85); MO.optA(m, V.C2 + .05, V.T_PE2, .6); MO.optA(m, V.T_AB2 - .5, V.T_UNA - .05, .75, mel=False); MO.optA(m, V.T_VUE + .1, V.T_DEDO - .05, .85); MO.optA(m, V.T_QUI, V.T_AFO - .10, 1.25)
 # ---- ambiente por sitio ----
 guerra = m.bed_noise(60, 420, .6, .15); campo = m.bed_noise(180, 1100, .5, .2); noche = m.bed_noise(300, 1500, .4, .12)
 for a, b in ((0, V.C1), (V.C2, V.T_HAL + .05), (V.T_BUM, TOT)): m.amb(guerra, a, b, .016); m.amb(campo, a, b, .010)
@@ -136,7 +136,8 @@ for k in range(12): anillo(V.C2 + .25 + k * .06, .022, 2300 * 2 ** (k * 2 / 12) 
 madera(V.T_CI2, .85); tambor(V.T_CI2, .4)
 # ---- 13: tira… clic ----
 aire(V.T_PE2, .8, .22); cuerda(V.T_PE2 + .5, 82, .3); A(m.creak(.35), V.T_TIR - .34, .10); cuerda(V.T_TIR, 330, .55); cuerda(V.T_TIR + .01, 331.5, .4); fiu(V.T_TIR, .42, 700, 3400, .24)
-A(m.layer(m.tone(2100, .05, .0004, .03), m.noise(.03, 1500, 8000, .0004, .016), m.hit(520, 240, .06, .035)), V.T_CLI, .62); anillo(V.T_CLI + .015, .30, 3100, 2.0); psss(V.T_CLI + .25, .05, 1.0)
+A(m.layer(m.tone(2100, .05, .0004, .03), m.noise(.03, 1500, 8000, .0004, .016), m.hit(520, 240, .06, .035)), V.T_CLI, .62); anillo(V.T_CLI + .015, .30, 3100, 2.0, 1.0)      # sin batido: sonaba «tuctuctuc»
+psss(V.T_CLI + .25, .05, 1.0)
 gemido(V.T_CLI + .22, .22, 190, 260, .05)
 for a in (V.T_CLI + .82,): anillo(a, .10, 2900, .7); plof(a, .10)
 # ---- 14: ¿cuál? ----
@@ -165,13 +166,16 @@ fiu(V.T_AG - .32, .3, 900, 260, .2); agua(V.T_AG, .7); plof(V.T_AG, .7); tambor(
 tierra(VB[4][0], .22); anillo(VB[4][0], .16, 2637, .6); a = VB[4][0] + .06
 while a < VB[5][0]: A(m.noise(.03, 1800, 7000, .001, .012), a, .10); a += rng.uniform(.035, .055)      # rueda de canto
 boing(VB[5][0], .14, 420, 980, .3); anillo(VB[5][0], .12, 3136, .6); chapa(VB[6][0], .5, 1400, .8); anillo(VB[6][0], .20, 3729, 1.0); fiu(VB[6][0] + .02, V.T_DEDO - VB[6][0] - .04, 900, 2200, .08)
-clic(V.T_DEDO, .34); plof(V.T_DEDO, .22); anillo(V.T_DEDO, .34, 4186, 2.2)
-for k, s in enumerate((0, 4, 7, 12)): A(MO.pluck(MO.NT(s, 784)), V.T_DEDO + .06 + k * .06, .14)
+clic(V.T_DEDO, .22); a = V.T_DEDO + .05; k = 0
+while a < V.T_ENC - .05: anillo(a, .10 + .02 * k, 2637 * 2 ** (k * 2 / 12), .35, 1.0); a += (.13 - .012 * k) * rng.uniform(.75, 1.25); k += 1      # da vueltas en el dedo, cada vez más pequeña
+clic(V.T_ENC, .40); plof(V.T_ENC, .24); anillo(V.T_ENC, .34, 4186, 2.0, 1.0)
+for k, s in enumerate((0, 4, 7, 12)): A(MO.pluck(MO.NT(s, 784)), V.T_ENC + .05 + k * .06, .14)
+A(m.sweep(420, 150, V.HU1 - V.HU0, .3), V.HU0 + .05, .09); agua(V.HU0 + .12, .10)      # se hunde: glub
 # ---- 17: final en serio ----
 pasos(T0[16] - .06, T0[16] + .5, .13, .15); aire(T0[16] + .08, .5, .09); tela(V.T_QUI + .16, .22, .25); boing(V.T_QUI + .18, .06, 300, 480, .2); aire(V.T_CAS + .05, .35, .10); plof(V.T_CAS + .40, .22)
-for k, s in enumerate((0, 4, 7, 5)): A(MO.pluck(MO.NT(s - 12, 392), .8), V.T_ENH + k * .32, .24)      # cuatro notas de boda, muy serias
-gemido(V.T_CAS + .3, .3, 180, 150, .03); cristal(V.T_AFO + .1, .05, 3136); chapa(V.T_AFO - .1, .05, 900, .3)
-z = ult(16); tambor(z + .12, .6); cuerda(z + .12, 98, .5); cristal(z + .34, .12, 3136, .9); anillo(z + .34, .16, 4186, .9); carcajada(z + .30, 4, 230, .05, .12)
+for k, s in enumerate((0, 4, 7, 5)): A(MO.pluck(MO.NT(s - 12, 392), .8), V.T_ENH + k * .32, .42); cuerda(V.T_ENH + k * .32, 98 * (1, 1.26, 1.5, 1.335)[k], .16)      # cuatro notas de boda, muy serias
+gemido(V.T_CAS + .3, .3, 180, 150, .03); cristal(V.T_AFO + .1, .14, 3136); cuerda(V.T_AFO - .02, 147, .40); A(MO.pluck(588, .8), V.T_AFO - .02, .34)
+z = ult(16); tambor(z + .12, .8); cuerda(z + .12, 98, .65); cristal(z + .34, .12, 3136, .9); anillo(z + .34, .16, 4186, .9); carcajada(z + .30, 4, 230, .05, .12)
 # ---- mezcla ----
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x).sum(1) > 1e-6] ** 2)); n = int(TOT * SR)
 mix = m.bed / rms(m.bed) * .05 + m.fx / (np.percentile(np.abs(m.fx), 99.9) + 1e-9) * .62
