@@ -45,13 +45,15 @@ function pjT(o) {
   // L:[dx,dy], R:[dx,dy] (pie respecto a su sitio de reposo; dy<0 = levantarlo), rotL/rotR (giro del zapato), knee:'out'|'L'|'R' (hacia dónde dobla la rodilla)}.
   // Cada pierna es IK de dos huesos (muslo + espinilla) dibujada como manguera curva que pasa por la rodilla. El cuerpo sigue a la cadera y al lean.
   const IK = o.legs === null ? null : o.legIK, HX = IK && IK.hip ? IK.hip[0] : 0, HY = IK && IK.hip ? IK.hip[1] : 0;
+  // 25-12-2026 («animaciones realistas, no tan robóticas»): IK.comba = grados que el tronco se CURVA hacia un lado (base casi quieta, hombros desplazados, cabeza sin deformar); kneeL / kneeR = rodilla de cada pierna por separado.
+  const CB = IK && IK.comba ? Math.tan(IK.comba * Math.PI / 180) : 0;
   let legPath = o.legs === null ? '' : (W8 && !IK ? walkLegs : (d => d))(upLeg(o.legs || 'M478,1880 L470,2100 M712,1880 L722,2100'));
   let ikFeet = null;
   if (IK) { const n = legPath.match(/-?\d+(?:\.\d+)?/g).map(Number), A = ((SWAY + (o.lean || 0)) * Math.PI) / 180;
-    const bodyPt = (x, y) => { const yl = y + LEG, dx = x - 595, dy = yl - 2000; return [595 + dx * Math.cos(A) - dy * Math.sin(A) + HX, 2000 + dx * Math.sin(A) + dy * Math.cos(A) - LEG + BOB + HY]; };
+    const bodyPt = (x, y) => { const yl = y + LEG, dy = yl - 2000, dx = x - 595 - CB * dy; return [595 + dx * Math.cos(A) - dy * Math.sin(A) + HX, 2000 + dx * Math.sin(A) + dy * Math.cos(A) - LEG + BOB + HY]; };
     const legs = [[n[0], n[1], n[2], n[3], IK.L || [0, 0], -1], [n[4], n[5], n[6], n[7], IK.R || [0, 0], 1]].map(([hx, hy, fx, fy, d, sd]) => {
       const H = bodyPt(hx, hy), Fp = [fx + d[0], fy + d[1]], seg = Math.hypot(fx - hx, fy - hy) / 2 * 1.02, dd = Math.hypot(Fp[0] - H[0], Fp[1] - H[1]) || 1;
-      const ks = IK.knee === 'L' ? -1 : IK.knee === 'R' ? 1 : sd, ux = (Fp[0] - H[0]) / dd, uy = (Fp[1] - H[1]) / dd, hgt = (dd < 2 * seg ? Math.sqrt(seg * seg - dd * dd / 4) : 0) * (IK.kneeOut ?? 1);   // kneeOut < 1: rodilla hacia delante (escorzo), no abierta en O
+      const ks = IK.knee === 'L' ? -1 : IK.knee === 'R' ? 1 : sd, ux = (Fp[0] - H[0]) / dd, uy = (Fp[1] - H[1]) / dd, hgt = (dd < 2 * seg ? Math.sqrt(seg * seg - dd * dd / 4) : 0) * ((sd < 0 ? IK.kneeL : IK.kneeR) ?? IK.kneeOut ?? 1);   // kneeOut < 1: rodilla hacia delante (escorzo), no abierta en O
       let px = -uy, py = ux; if (px * ks < 0) { px = -px; py = -py; }
       const mx = (H[0] + Fp[0]) / 2, my = (H[1] + Fp[1]) / 2, kx = mx + px * hgt, ky = my + py * hgt, cx = 2 * kx - mx, cy = 2 * ky - my;
       return { d: `M${H[0].toFixed(1)},${H[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${Fp[0].toFixed(1)},${Fp[1].toFixed(1)}`, F: Fp }; });
@@ -86,7 +88,9 @@ function pjT(o) {
   </g><path d="${BP}" fill="none" stroke="${K}" stroke-width="22" stroke-linejoin="round"/>
   <path d="${o.bodyEdge || 'M908,1420 C918,1650 900,1840 600,1900'}" stroke="${K}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
   if (o.front) s += o.front(id);
-  const HD = o.head || null; if (HD) s += `<g transform="translate(${HD[0].toFixed(1)},${HD[1].toFixed(1)}) rotate(${HD[2].toFixed(2)},590,1160)">`;
+  const HD = o.head || null; if (HD && CB) { const a = HD[2] * Math.PI / 180, c = Math.cos(a), n = Math.sin(a), C2 = c * CB - n, D2 = n * CB + c;   // giro de la cabeza + deshacer la curva del tronco, en una sola matriz corta (pj_v2 busca este grupo a menos de 120 letras del círculo de la cabeza)
+    s += `<g transform="matrix(${[c, n, C2, D2, HD[0] + 590 - c * 590 - C2 * 1160, HD[1] + 1160 - n * 590 - D2 * 1160].map(q => +q.toFixed(4)).join()})" data-cab="1">`; }
+  else if (HD) s += `<g transform="translate(${HD[0].toFixed(1)},${HD[1].toFixed(1)}) rotate(${HD[2].toFixed(2)},590,1160)">`;
   // cabeza (idéntica al tendero)
   s += `<circle cx="590" cy="775" r="375" fill="url(#${id}H)"/><g clip-path="url(#${id}Hc)">
     <circle cx="560" cy="700" r="375" fill="none" stroke="#c89c8c" stroke-width="90" opacity="${(.35 * SK).toFixed(3)}" filter="url(#${id}So)" transform="translate(70,90)"/>
@@ -104,7 +108,8 @@ function pjT(o) {
   const defs0 = s.slice(0, s.indexOf('</defs>') + 7), body0 = s.slice(s.indexOf('</defs>') + 7);
   const SQ = o.squash || 0, JP = o.jump || 0, shK = Math.max(.4, 1 - JP / 900);
   const shadowJ = JP ? `<g transform="translate(595,2096) scale(${shK.toFixed(3)}) translate(-595,-2096)">${shadowSvg}</g>` : shadowSvg;
-  return shadowJ + `<g transform="translate(0,${(-JP).toFixed(1)}) translate(595,2100) scale(${(1 + SQ * .6).toFixed(4)},${(1 - SQ).toFixed(4)}) translate(-595,-2100)">` + legsSvg + (W8 || IK ? '' : underSvg) + `<g transform="translate(${HX.toFixed(1)},${(-LEG + BOB + HY).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${limbs}${pjOutline(id, defs0 + body0)}${armsFront}</g></g>`;
+  const comba = q => CB ? `<g data-cb="${CB.toFixed(5)}" transform="translate(595,2000) matrix(1,0,${(-CB).toFixed(5)},1,0,0) translate(-595,-2000)">${q}</g>` : q;
+  return shadowJ + `<g transform="translate(0,${(-JP).toFixed(1)}) translate(595,2100) scale(${(1 + SQ * .6).toFixed(4)},${(1 - SQ).toFixed(4)}) translate(-595,-2100)">` + legsSvg + (W8 || IK ? '' : underSvg) + `<g transform="translate(${HX.toFixed(1)},${(-LEG + BOB + HY).toFixed(1)}) rotate(${(SWAY + (o.lean || 0)).toFixed(2)},595,2000) translate(595,2000) scale(1,${(1 + (o.breath || 0)).toFixed(4)}) translate(-595,-2000)">${comba(limbs)}${pjOutline(id, defs0 + comba(body0))}${comba(armsFront)}</g></g>`;
 }
 
 // cara con el mismo dibujo que el tendero: cejas en bloque, ojos de párpado + media pupila; boca rellena con contorno si no hay bigote
@@ -336,3 +341,11 @@ function remedios2d(o = {}) {
       ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${900 + i * 25},${400 - i * 35} l${30},-10" stroke="#b8a68e" stroke-width="4"/>`).join('')}</g>`
   }, o));
 }
+
+// 25-12-2026: Chromium descoloca los difuminados (sombras de la ropa) dentro de un grupo inclinado (skew). Con IK.comba, cada pieza difuminada del tronco se inclina POR DENTRO del filtro.
+function combaFix(s) { if (!s.includes('data-cb=')) return s; let cb = 0, prof = 0, en = -1, cab = -1; const T = q => `transform="translate(595,2000) matrix(1,0,${q},1,0,0) translate(-595,-2000)"`;
+  return s.replace(/<\/?[a-zA-Z][^<>]*>/g, t => { const g = /^<g[\s>]/.test(t), fg = t === '</g>', sola = t.endsWith('/>');
+    if (g && !sola) { prof++; const m = t.match(/data-cb="([-\d.]+)"/); if (m) { cb = +m[1]; en = prof; } else if (en > 0 && cab < 0 && t.includes('data-cab=')) cab = prof; return t; }
+    if (fg) { if (prof === cab) cab = -1; if (prof === en) { en = -1; cb = 0; } prof--; return t; }
+    if (en > 0 && cab < 0 && sola) { const f = t.match(/ filter="[^"]*"/); if (f) return `<g ${T(cb.toFixed(5))}><g${f[0]}><g ${T((-cb).toFixed(5))}>${t.replace(f[0], '')}</g></g></g>`; } return t; }); }
+if (typeof window !== 'undefined') window.addEventListener('load', () => { if (typeof PJ82 === 'function') { const _p = PJ82; PJ82 = ch => combaFix(_p(ch)); } });

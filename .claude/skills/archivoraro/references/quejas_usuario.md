@@ -412,3 +412,8 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 
 ## 25-12-2026 · Estatura de los personajes
 - «¿Estás haciendo a los personajes más bajitos o soy yo q me he confundido?» → Tenía razón. En el 82/86/88 las piernas medían 600-860 y casi todos eran igual de altos; desde el 92 había piernas de 210-480. REGLA (C, reparto; repite la del 85): todos los adultos con `pierna` ≥ 620 y `h` ≥ 760, y el más bajo al menos al 88 % del más alto (medirlo con `medir_reparto.js`). Se distinguen por ancho, ropa, gorro y cara. Solo los niños son bajos.
+
+## 25-12-2026 · «Haz animaciones realistas también y no tan robóticas» (dicho mientras se hacían 97, 98 y 99) → FIJO en todos los vídeos
+- [ ] **El cuerpo entero trabaja.** Medido: el tronco estaba quieto el 70-95 % del tiempo y las piernas iban rectas; solo se movían cabeza y manos. Capa obligatoria `proyectos/personajes_v2/cuerpo_v1.js` (después de vivir, golpes y contacto de manos; antes de codos): peso en una pierna, rodillas que ceden, tronco que se CURVA (no gira como una tabla), cabeza que llega después, brazos sueltos que se balancean, manos en curva.
+- [ ] **Actuación con peso:** prepararse → salir rápido → pasarse → asentarse, con la cadera primero. Nadie aguanta una postura más de 0,7 s. Los objetos pesan. Las piernas nunca en X. Los demás reaccionan uno detrás de otro.
+- [ ] Mirarlo en tiras antes/después, no solo con números.

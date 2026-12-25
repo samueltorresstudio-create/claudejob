@@ -78,3 +78,6 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 - **Límites:** el monóculo se sale del ojo en enfado, sorpresa y miedo (no usarlo con esas caras); la pintura de cara hecha en `faceTop` asoma fuera de la cabeza al mirar de lado (hacerla como rasgo, que va recortado).
 - **Probado:** clip entero con el reparto del 92; hoja fija con los del 90 y 91 (`repartos_miradas.js`, hecha antes de acortar el recorrido; mirarla con cada reparto nuevo); miradas + reacciones juntas, solo en 12 fotos y con el giro antiguo. La escena de golpes (`escena_prueba2.js`) con `miradas` y `codos` añadidos pasa de 5 personajes mal a un solo aviso en el medidor (f152-158, la mano de `ni` apoyada en el borde del casco: no es un salto), pero su clip NO se ha vuelto a renderizar.
 - Clip: `miradas_y_grupo_v4.mp4` (9,4 s, mudo). Escena: `escena_prueba3.js`. Hoja: `miradas_hoja.js`.
+
+## cuerpo_v1.js (25-12-2026)
+Cuerpo entero realista (peso, impulso, tronco que se curva, péndulo de brazos). Orden: miradas → vivir → golpes → contacto de manos → **cuerpo** → codos. Se apoya en `legIK.comba`, `kneeL` y `kneeR` de `80_canon_curvo/video/pjt.js` (sin ellos, los vídeos antiguos salen igual).

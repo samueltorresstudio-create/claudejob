@@ -26,3 +26,4 @@ Primera línea: **SE PUEDE ENTREGAR** o **NO SE PUEDE ENTREGAR**. Después, cada
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - 25-12: comprobar la estatura del reparto (`medir_reparto.js`): ningún adulto con piernas cortas ni por debajo del 88 % del más alto.
+- (25-12, el usuario: «animaciones realistas y no tan robóticas») El cuerpo entero trabaja: capa `personajes_v2/cuerpo_v1.js`, gestos con preparación, peso y asentamiento; nadie quieto en una postura más de 0,7 s; piernas nunca en X.
