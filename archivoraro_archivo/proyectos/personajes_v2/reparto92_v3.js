@@ -5,3 +5,5 @@ mas3('cpB',()=>abolla3([[770,430,1,34]])+aranazo3([[420,480,56,-40],[450,494,40,
 mas3('gn',()=>aranazo3([[720,330,56,40],[744,322,44,32]]),[]);
 mas3('b1',()=>abolla3([[440,400,.9,-30]]),['barbaDias']);
 mas3('ni',null,['tizne']);
+// hasta dónde baja el casco, el pelo o el ala (medido con medir_tope.js): las cejas no se quedan escondidas debajo
+for (const [w, t] of Object.entries({ lv: 651, cp: 582, cpB: 582, b1: 697, b2: 582, ni: 628, gn: 594 })) if (CAST82[w]) CAST82[w].tope = t;

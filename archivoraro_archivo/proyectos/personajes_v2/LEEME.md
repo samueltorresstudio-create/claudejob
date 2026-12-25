@@ -49,14 +49,20 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 - **La v2 tampoco gustó («Sigue muy mal. Arréglalo hasta q esté perfecto»). Lo gordo no eran los ojos:** el motor cambiaba el codo de lado de un fotograma a otro cuando la mano pasaba por el hombro (300-450 unidades de salto), la boca pasaba de dientes a óvalo de golpe al empezar y acabar de hablar, cejas y boca se cambiaban de golpe a mitad del parpadeo, la mano pasaba detrás del cuerpo de golpe y había parpadeos pegados. Arreglos de la v3, sin tocar el motor:
   - `codos(F)` (`actuar_v5.js`), SIEMPRE lo último: el codo cambia de lado estirando el brazo. Mismo brazo, mismo grosor.
   - `miradas()` arranca suave manos, cuerpo y cabeza, abre y cierra la boca poco a poco y deja 13 fotogramas entre dos cambios de cara. Llamarla aunque no haya miradas (`miradas(F, [], 30, reparto)`).
-  - `pj_v4.js`: cejas y boca se transforman una en otra; al hablar, la boca de la cara (con sus dientes) se abre; la cara gira como una bola.
+  - `pj_v4.js`: cejas y boca se transforman una en otra; al hablar, la boca de la cara (con sus dientes) se abre.
   - `vivir()`: no parpadea pegado a un cambio de cara ni a un giro.
   - En las escenas, nada de `Math.abs(S(...))` ni temblores rápidos: usar `S(...) ** 2`.
   - **`node tirones.js compNN.html escena.json`** mide brazos, boca, cejas, ojos, parpadeos y manos que desaparecen un instante de cada personaje ANTES de renderizar: tiene que decir «SIN TIRONES». La v2 daba 4 personajes mal de 5.
-- **Bigote:** en `k_rabia` y `k_sorpresa` los ojos suben para que el bigote no los tape (solo personajes con bigote; permiso del usuario). En `k_chulo` y `k_contento` aún los roza: no tocar sin su «sí».
+- **La v3 tampoco gustó («Siguen mal los ojos», 25-12). Era el DIBUJO del ojo:** en las caras de ojos entornados el párpado y la pupila son una sola pieza y al mirar de lado se estiraba (pupila torcida, con gancho; bultos en las cejas); los ojos redondos se aplastaban enteros al parpadear, como unas gafas. Rehecho en la v4 (`pj_v4.js`, apartado OJOS):
+  - Mirar: el párpado no se mueve y la pupila se desliza entera por debajo. La cara ya no se deforma, solo se corre.
+  - Parpadear: el párpado baja; el trazo mantiene su grosor y la pupila queda tapada, nunca aplastada.
+  - Cejas siempre a la vista: `tope: N` en el reparto (`node medir_tope.js compNN.html quien1,quien2`; el del 92, en `reparto92_v3.js`).
+  - Pecas en las mejillas (saltaban y se ponían sobre los ojos), cicatriz al lado del ojo y flequillo que asoma poco a poco al subir el casco (`pj_v5.js`).
+  - **Con cada reparto nuevo, ANTES de renderizar, mirar dos hojas muy ampliadas:** `node ojos_hoja.js salida.jpg quien caras compNN.html` (la 1.ª columna es la cara aprobada; las demás, mirando) y `node parpadeo_hoja.js salida.jpg compNN.html "quien:cara1>cara2;quien:cara*"`.
+- **Bigote:** en `k_rabia` y `k_sorpresa` los ojos suben para que el bigote no los tape (solo personajes con bigote; permiso del usuario). Desde la v4 también en `k_chulo`, `k_dudoso` y `k_contento` («Siguen mal los ojos»).
 - **Cicatriz:** con los ojos muy abiertos pasa al lado del ojo (antes se veía a través).
 - **Grupo:** `node medir_reparto.js compNN.html reparto.json` y luego `tapados(F, R)` avisa, ANTES de renderizar, de caras tapadas más de medio segundo. Truco: el de atrás, subido a algo y apartándose cuando el de delante se inclina.
 - **Orden:** `publico` → `miradas` → `vivir` → `golpes` → `ensucia` → `codos`.
 - **Límites:** el monóculo se sale del ojo en enfado, sorpresa y miedo (no usarlo con esas caras); la pintura de cara hecha en `faceTop` asoma fuera de la cabeza al mirar de lado (hacerla como rasgo, que va recortado).
 - **Probado:** clip entero con el reparto del 92; hoja fija con los del 90 y 91 (`repartos_miradas.js`, hecha antes de acortar el recorrido; mirarla con cada reparto nuevo); miradas + reacciones juntas, solo en 12 fotos y con el giro antiguo. La escena de golpes (`escena_prueba2.js`) con `miradas` y `codos` añadidos pasa de 5 personajes mal a un solo aviso en el medidor (f152-158, la mano de `ni` apoyada en el borde del casco: no es un salto), pero su clip NO se ha vuelto a renderizar.
-- Clip: `miradas_y_grupo_v3.mp4` (9,4 s, mudo). Escena: `escena_prueba3.js`. Hoja: `miradas_hoja.js`.
+- Clip: `miradas_y_grupo_v4.mp4` (9,4 s, mudo). Escena: `escena_prueba3.js`. Hoja: `miradas_hoja.js`.
