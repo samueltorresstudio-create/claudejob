@@ -6,10 +6,11 @@
   for (const K of Object.values(CAST82)) if (K.casco === undefined && K.hat && /capuch|pelo\d|cabello|venda|barb/i.test(K.hatFn || K.hat.toString())) K.casco = 0;
   // pelo aplastado: lo que se ve debajo cuando el casco se levanta
   const pelo = c => `<path d="M236,640 C222,470 360,402 590,400 C820,402 958,470 944,640 C914,590 880,566 846,556 C826,590 790,600 764,566 C736,604 690,606 662,566 C632,604 586,606 560,566 C530,604 486,604 458,566 C430,600 392,594 366,558 C316,566 268,590 236,640Z" fill="${c}" stroke="#0e0c10" stroke-width="13" stroke-linejoin="round"/>`;
+  const tapa = c => (-26 * Math.max(0, 1 + c[1] / 26)).toFixed(1);   // el pelo asoma poco a poco según sube el casco (antes aparecía de golpe)
   for (const K of Object.values(CAST82)) { if (!K.hat) continue; const h = K.hat;
     K.hat = id => { const s = h(id), c = window.__CASCO; if (!c || window.__NUCA || K.casco === 0 || (Math.abs(c[0]) + Math.abs(c[1]) + Math.abs(c[2]) < .4) || /fill-rule="evenodd"/.test(s)) return s;   // una capucha con hueco para la cara no salta
       const i = K.cascoDesde ? s.indexOf(K.cascoDesde) : 0, a = i > 0 ? s.slice(0, i) : '', b = i > 0 ? s.slice(i) : s;
-      return (i > 0 && c[1] < -14 ? `<path d="M262,560 C262,352 420,376 590,374 C760,376 918,352 918,560Z" fill="#fbf7ec" stroke="#0e0c10" stroke-width="15"/>` : '') + a + (i > 0 || c[1] > -14 ? '' : pelo(K.brow || '#3a2a20')) + `<g transform="translate(${c[0].toFixed(1)},${c[1].toFixed(1)}) rotate(${c[2].toFixed(2)},590,430)">${b}</g>`; }; }
+      return (i > 0 && c[1] < -1 ? `<path transform="translate(0,${tapa(c)})" d="M262,560 C262,352 420,376 590,374 C760,376 918,352 918,560Z" fill="#fbf7ec" stroke="#0e0c10" stroke-width="15"/>` : '') + a + (i > 0 || c[1] > -1 ? '' : `<g transform="translate(0,${tapa(c)})">${pelo(K.brow || '#3a2a20')}</g>`) + `<g transform="translate(${c[0].toFixed(1)},${c[1].toFixed(1)}) rotate(${c[2].toFixed(2)},590,430)">${b}</g>`; }; }
   // manchas: aparecen una a una según sube la suciedad; nunca encima de ojos ni boca
   const az = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // barro: un pegote redondo hecho de bolas, con gotas sueltas y a veces un chorretón

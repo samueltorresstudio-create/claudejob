@@ -2,6 +2,13 @@
 Vale para todos los vídeos nuevos. Los publicados no se tocan. A los que estaban sin publicar (89, 90, 91 y 92) se les pone en una versión aparte, sin borrar la aprobada. Del 93 al 96 decide el chat que los lleva.
 **OJO, 95 y 96:** llevan copiadas en su carpeta capas ANTERIORES a la v4 de los ojos (`pj_v3.js`, `pj_v4.js`, `pj_v5.js`, `mov_v2.js`). Antes de renderizar, volver a pasar `poner.py` para traer las nuevas y añadir `tope` en su reparto.
 
+## OJOS v5 (25-12-2026, noche) · EN ESPERA DE SU VISTO BUENO
+El usuario, tras ver el 94, 95 y 96: «Los ojos siguen mal, son como mirar raros, mal dibujados y raros inclinados». Causa: los ojos de las caras base (`CARAS_CALCO`) estaban calcados a mano y los dos eran distintos (altura, inclinación, picos). La v4 solo arregló cómo se mueven.
+- `ojos_v5.js` (justo después de `caras82.js`; lo mete `poner.py`): los dos ojos iguales, a la misma altura, párpado recto, pupila centrada; solo en el enfado el párpado baja un poco hacia dentro, en espejo. Cejas en su sitio con el borde alisado; bocas sin tocar.
+- `pj_v4.js`: con párpado, la pupila se corre como mucho 11 (antes 36): más parecía torcida.
+- Hoja: `ojos_v5_antes_y_ahora.jpg`. Mirado ampliado en fotos (9 caras, 5 miradas, parpadeos). FALTA verlo en movimiento y pasar `tirones.js` con todos los fotogramas.
+- Para ponerlo en un vídeo: volver a pasar `poner.py` y renderizar de nuevo.
+
 ## Cómo se pone en un vídeo
 1. En el taller: `python3 poner.py compNN.html repartoNN_v3.js` (mete las capas en su orden y copia los archivos; se puede repetir). El reparto se escribe como `reparto92_v3.js`: golpes del casco y un rasgo propio por personaje.
 2. En `charsNN_2d.js`: `pluma: [n, x, y]` si el gorro lleva pluma (los n primeros trazos giran sobre x,y). El bigote se detecta solo si su función se llama «bigote…»; con otro nombre, `bigote: 1`.

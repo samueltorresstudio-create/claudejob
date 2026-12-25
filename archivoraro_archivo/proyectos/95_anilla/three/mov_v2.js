@@ -19,6 +19,6 @@ function vivir(F, fps = 30, CAMBIO = 6) { const M = {}, dt = 1 / fps;
     // parpadeo suelto cada 2,5 s, solo en caras de ojos de punto
     // (nunca pegado a un cambio de cara ni a un giro: se veía abrir los ojos un solo fotograma entre dos parpadeos)
     if ((n + m.fase) % 76 === 0) { m.pes = n - m.n0 > 16; for (let j = 1; j <= 14 && m.pes; j++) { const q = F[n + j] && (F[n + j].chars || []).find(q => (q.id || q.who) === id); if (q && (q.face !== c.face || (j < 5 && q.gira))) m.pes = false; } if (c.gira) m.pes = false; }
-    if ((n + m.fase) % 76 < 4 && m.pes && !c.cara && /k_(chulo|malvado|preocupado|dudoso)$/.test(c.face)) c.cara = { de: c.face, u: .5, solo: 1 }; } });
+    if ((n + m.fase) % 76 < 5 && m.pes && !c.cara && /k_(chulo|malvado|preocupado|dudoso)$/.test(c.face)) c.cara = { de: c.face, u: [.24, .5, .5, .68, .84][(n + m.fase) % 76], solo: 1 }; } });
   return F; }
 module.exports = { vivir, muelle };
