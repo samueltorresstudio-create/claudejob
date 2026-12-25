@@ -22,4 +22,4 @@ Si estuvieras helado en esa trinchera, ¿qué le dirías al que se carga la estu
 
 PORTADA:
 Imagen: proyectos/99_estufa/video/portada_99.jpg
-Sale del segundo 0,3, con la cámara más cerca que en el vídeo: subirla como imagen. Si solo se puede elegir un fotograma, ese segundo es el más parecido.
+Sale del segundo 0,5, con la cámara más cerca que en el vídeo: subirla como imagen. Si solo se puede elegir un fotograma, ese segundo es el más parecido.
