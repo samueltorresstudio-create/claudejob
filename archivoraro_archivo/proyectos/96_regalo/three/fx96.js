@@ -24,7 +24,7 @@ if (typeof SVGX === 'undefined') window.SVGX = {}; SVGX.obj = q => `<g transform
 
 
 // ---------- 96 ----------
-{ const _p = PJ82; PJ82 = ch => { window.__CAS = ch.cas ?? 3; return _p(ch); }; }
+{ const _p = PJ82; PJ82 = ch => { window.__CAS = ch.cas ?? 3; window.__HOJ = ch.hoj || []; return _p(ch); }; }
 { const _fx = window.FX; window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ctx || C.getContext('2d');
   for (const f of list || []) {
     // llamarada: sale de la boca de f.who (o de px/p) hacia el ángulo ang (rad), largo L px, u = tiempo para que ondee
@@ -35,6 +35,10 @@ if (typeof SVGX === 'undefined') window.SVGX = {}; SVGX.obj = q => `<g transform
         X.beginPath(); X.moveTo(0, -w * .12); let p = [0, -w * .12]; for (let i = 0; i < n; i++) { const a = up[i]; X.quadraticCurveTo(p[0] + (a[0] - p[0]) * .35, a[1] * 1.05, a[0], a[1]); const b = [a[0] - l * .035, a[1] * .62]; X.lineTo(a[0] + l * (.09 + .03 * Math.sin(u * 17 + i)), a[1] * 1.12); X.lineTo(b[0] + l * .02, b[1]); p = b; }
         X.quadraticCurveTo(l * 1.05, -w * .2, l * (1.16 + .05 * Math.sin(u * 11 + sd)), 0); X.quadraticCurveTo(l * 1.05, w * .2, dn[n - 1][0] - l * .02, dn[n - 1][1] * .62); for (let i = n - 1; i >= 0; i--) { const a = dn[i]; X.lineTo(a[0] + l * (.08 + .03 * Math.sin(u * 15 + i * 2)), a[1] * 1.12); X.quadraticCurveTo(a[0] - l * .08, a[1] * 1.02, i ? dn[i - 1][0] : 0, i ? dn[i - 1][1] * .66 : w * .12); } X.closePath(); X.fillStyle = col; X.fill(); if (st) { X.lineWidth = st; X.strokeStyle = '#4a1c0c'; X.stroke(); } };
       capa(L, W, '#e8552a', 9, 0); capa(L * .82, W * .70, '#ff9a2c', 0, 1); capa(L * .62, W * .44, '#ffd75a', 0, 2); capa(L * .38, W * .22, '#fffbe0', 0, 3); X.restore(); continue; }
+    // boca del cañón que se traga la cámara: aro de acero y negro. c = [x,y] px o p en el mundo; r px
+    if (f.t === 'boca96') { const c = f.c || proj(cam, f.p), r = f.r; X.save(); X.beginPath(); X.arc(c[0], c[1], r * 1.32, 0, 7); X.fillStyle = '#261717'; X.fill(); X.beginPath(); X.arc(c[0], c[1], r * 1.26, 0, 7); const g = X.createLinearGradient(c[0] - r, c[1] - r, c[0] + r, c[1] + r); g.addColorStop(0, '#c9d2d6'); g.addColorStop(.5, '#7d878b'); g.addColorStop(1, '#4d5356'); X.fillStyle = g; X.fill(); X.beginPath(); X.arc(c[0], c[1], r, 0, 7); X.fillStyle = '#0b0708'; X.fill(); X.restore(); continue; }
+    // hojas que pasan pegadas a la cámara: h = [[x,y,largo,ang,col]…] px
+    if (f.t === 'hojasL') { X.save(); for (const [x, y, L, a, col] of f.h) { X.save(); X.translate(x, y); X.rotate(a); X.beginPath(); X.moveTo(-L / 2, 0); X.quadraticCurveTo(0, -L * .34, L / 2, 0); X.quadraticCurveTo(0, L * .34, -L / 2, 0); X.closePath(); X.fillStyle = col || '#7f9a48'; X.fill(); X.lineWidth = Math.max(2, L * .022); X.strokeStyle = '#261717'; X.lineJoin = 'round'; X.stroke(); X.beginPath(); X.moveTo(-L * .42, 0); X.lineTo(L * .42, 0); X.lineWidth = Math.max(1.5, L * .014); X.strokeStyle = '#4c6130'; X.stroke(); X.restore(); } X.restore(); continue; }
     // brillo rojo de la carga (aditivo): p, r en metros
     if (f.t === 'ascua96') { const c = proj(cam, f.p), z = -(cam.m[2] * f.p[0] + cam.m[6] * f.p[1] + cam.m[10] * f.p[2] + cam.m[14]); if (z < .1) continue; const r = f.r * cam.pr[5] * 960 / z; X.save(); X.globalCompositeOperation = 'lighter'; X.globalAlpha = f.a ?? .8; const g = X.createRadialGradient(c[0], c[1], 0, c[0], c[1], r); g.addColorStop(0, 'rgba(255,190,120,.95)'); g.addColorStop(.25, 'rgba(255,90,40,.6)'); g.addColorStop(1, 'rgba(255,40,10,0)'); X.fillStyle = g; X.beginPath(); X.arc(c[0], c[1], r, 0, 7); X.fill(); X.restore(); continue; }
     // trazo del disparo: p0 → p1, con a

@@ -215,7 +215,7 @@ function hilo95(L){HIL.forEach(m=>m.visible=false);(L||[]).forEach((h,j)=>{const
    cam.updateMatrixWorld();for(let i=0;i<N;i++){A.copy(P[Math.max(0,i-1)]);B.copy(P[Math.min(N-1,i+1)]);t.subVectors(B,A);s.subVectors(cam.position,P[i]);const d=s.length();t.cross(s).normalize();const e=h.bri==null?0:Math.exp(-Math.pow((D[i]/T-h.bri)/(h.brw||.06),2));const r=w*k0*d*(1+(q?1.1:.3)*e),pp=P[i].clone().addScaledVector(s,(q?.006:.004));
     v.set([pp.x+t.x*r,pp.y+t.y*r,pp.z+t.z*r,pp.x-t.x*r,pp.y-t.y*r,pp.z-t.z*r],i*6);cc.copy(C).lerp(W,q?e:0);c.set([cc.r,cc.g,cc.b,cc.r,cc.g,cc.b],i*6);if(i<N-1){const o=i*2;ix.push(o,o+1,o+2,o+2,o+1,o+3);}}
    m.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(ix);m.geometry=g;m.material.opacity=h.a??1;m.visible=(h.a??1)>.01;}});}
-window.hilo95=hilo95;
+window.hilo95=hilo95;window.HF95=HF;
 const O3POOL={};const _Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3(),_q3=new THREE.Quaternion(),_q4=new THREE.Quaternion();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};
  for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]);const i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k]();o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
