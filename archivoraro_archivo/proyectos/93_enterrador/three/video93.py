@@ -189,7 +189,7 @@ PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (T_ST - .04, .50, dr(V7(X0 + 23.7, -3.20, 3.3, X0 + 26.1, -3.62, -1.0, 61), V7(X0 + 23.9, -3.30, 2.9, X0 + 26.2, -3.66, -1.0, 59), T_ST, T_POL - .3)),
  (T_POL - .42, .32, dr(V7(X0 + 24.6, -3.75, 3.3, X0 + 25.2, -3.72, -.4, 50), V7(X0 + 24.6, -3.95, 2.8, X0 + 25.2, -3.86, -.4, 48), T_POL - .4, T_POL)),
  (T_POL + .02, .30, cam_mec),
- (T_TZ + .22, .50, dr(V7(X0 + 27.2, 5.95, 3.6, X0 + 27.52, 5.80, -.8, 47), V7(X0 + 27.32, 5.92, 2.2, X0 + 27.40, 5.72, -.8, 47), T_TZ + .5, T_TIE + .15)),
+ (T_TZ + .22, .50, dr(V7(X0 + 27.2, 5.95, 3.6, X0 + 27.74, 5.80, -.8, 48), V7(X0 + 27.32, 5.92, 2.45, X0 + 27.76, 5.72, -.8, 50), T_TZ + .5, T_TIE + .15)),
  (T_MEC, .40, dr(V7(X0 + 29.0, -3.75, 2.9, X0 + 29.7, -4.15, -.8, 48), V7(X0 + 29.45, -3.55, 2.5, X0 + 29.9, -4.0, -.8, 46), T_MEC + .2, T_BOOM)),
  (T_BOOM, 0, cam_boom),
  (T_AI - .05, .50, cam_ge),
@@ -283,10 +283,12 @@ def estalla(t, a, P, s, k=1.0):   # obús que cae: tierra, humo y destello
     s.ob += terrones(t, a, [P[0], P[1] + .1, P[2]], [0, 4.4 * k, 0], 22, 77, 1.1, 3.6, k="terron")
     s.bg += bolas([P[0], P[1] + .15, P[2]], 16, 210, y, 2.1 * k, .9 * k, .40 * k, .62, .10)
     s.bg.append(dict(t="masa", b=polvareda([P[0], P[1] + .05, P[2] + .3], y * .6, 14, .16 * k, 211, 1.5), **ARENA)) if y < .85 else None
+def BAJA(t, d): u = lin(T_RA + d, T_RA + d + .40, t); return .22 * hop(min(1, u / .35)) - 2.5 * ss(.25, 1, u)   # saltito y se mete detrás del muro
 def general(t, s):   # todo lo que pasa en la colina
-    if visto(t, T_COL + .05, T_RA + .55):   # 4: dirige los cañonazos con la copa
-        for j, a in enumerate(T_TI): disparo(t, a, [1, 2, 1, 2][j], s); sacude(s.fx, t, a, 9, 12, s.i, .4)
-        f = [0, CH, CZ + 3.55]; ult_ = max([a for a in T_TI if a <= t] or [0]); g = math.exp(-(t - ult_) * 6) if ult_ else 0; sig = min([a for a in T_TI if a > t] or [99]); pre = hop(lin(sig - .30, sig + .05, t)); b = t * 6
+    if visto(t, T_COL + .05, T_RA + 2.2): [disparo(t, a, [1, 2, 1, 2][j], s) for j, a in enumerate(T_TI)]   # el humo acaba de deshacerse solo
+    if visto(t, T_COL + .05, T_RA + .95):   # 4: dirige los cañonazos con la copa
+        for j, a in enumerate(T_TI): sacude(s.fx, t, a, 9, 12, s.i, .4)
+        f = [0, CH + BAJA(t, .42), CZ + 3.55]; ult_ = max([a for a in T_TI if a <= t] or [0]); g = math.exp(-(t - ult_) * 6) if ult_ else 0; sig = min([a for a in T_TI if a > t] or [99]); pre = hop(lin(sig - .30, sig + .05, t)); b = t * 6
         s.ch.append(PH("ge", [f[0], f[1] + .10 * g, f[2]], "k_contento" if (t - T_COL) % 1.6 < 1.1 else "k_chulo", F(130 + 20 * math.sin(b), -60 - 260 * pre + 120 * g), F(210, -420 - 130 * pre + 220 * g), lean=-4 + 6 * math.sin(b * .5) - 5 * pre + 7 * g, head=[3 * math.sin(b * .5), -7 * pre + 9 * g, 6 * math.sin(b * .5)], squash=.05 * g, oR=dict(k="copa", s=.8, r=round(12 * math.sin(b) + 16 * pre - 20 * g, 1)), oL=dict(k="prism", s=.9), look=[0, -6 * pre]))
     if visto(t, T_CU + .15, T_RI + .30):   # 7: de espaldas, contando
         y = max([golpe(t, a, 5, 14) for a in T_N], key=abs); n = sum(t >= a for a in T_N); f = [.50, CH + .14 * max([hop((t - a) / .28) for a in T_N]), CZ + 2.7]; d = ss(T_N[0] - .3, T_N[0], t); w = math.sin(t * 8)
@@ -347,7 +349,7 @@ def entierro(t, s):   # frases 5–6
     if visto(t, T_MU - .02, c + .86):
         q = back(lin(T_MU, T_MU + .26, t), 3.2); b = t - T_TROM; y = abs(math.sin(b * 11)) * (b > 0); f = [x, h - .12 - 1.25 * (1 - q) + .05 * y - 1.65 * ss(c + .04, c + .84, t), .66 - .7 * cae]; r = ss(T_TROM - .22, T_TROM, t)
         R = mezcla(F(170, -300), M("tr", f, [f[0] + .17, f[1] + 1.14 + .03 * y, .7], "R", front=1), r); L = mezcla(F(170, -330), F(-20 + 20 * y, 20, front=1), r)
-        s.ch.append(PH("tr", f, "k_contento" if t < T_TROM or (b % .7) > .5 else "k_chulo", L, R, oR=dict(k="trompeta", s=round(1.1 + .08 * y, 3), r=round(-14 - 10 * math.sin(b * 5.5) * (b > 0) - 60 * (1 - r), 1)), zBias=-.02, lean=5 * math.sin(b * 5.5) * r, head=[0, -8 * r * y, 5 * math.sin(b * 5.5)], squash=.06 * y))
+        s.ch.append(PH("tr", f, "k_contento" if t < T_TROM or (b % .7) > .5 else "k_chulo", L, R, oR=dict(k="trompeta", s=round(1.1 + .08 * y, 3), r=round(-14 - 10 * math.sin(b * 5.5) * (b > 0) - 60 * (1 - r), 1)), zBias=-.02, corte=round(h + .03, 3) if t < c else None, lean=5 * math.sin(b * 5.5) * r, head=[0, -8 * r * y, 5 * math.sin(b * 5.5)], squash=.06 * y))
         for j in range(5):   # el aire que sale de la campana
             z = b * 2.2 - j * .33
             if 0 < z % 1.65 < 1 and b > .02: z = z % 1.65; s.bg.append(dict(t="masa", b=[[round(f[0] + .66 + .75 * z, 3), round(f[1] + 1.36 + .30 * z + .06 * math.sin(t * 12 + j), 3), .5, round(.05 + .07 * z * (1 - z), 4)]], col="#ffffff", som="#e6e2d8", ink=0, a=round(.8 * (1 - z), 2)))
@@ -440,7 +442,7 @@ def playa(t, s):
         elif t < T_CZ:
             q = back(lin(T_DELA, T_DELA + .20, t), 2.6); m = ss(T_SOSP - .05, T_SOSP + .18, t); n = ss(T_P + .1, T_P + .35, t); d = golpe(t, T_DELA, 6, 18)
             L = mezcla(F(150, -100), M("so", f, [XM + .05 + .06 * w, top + .20 + .05 * w, -.9], "L", front=1), min(1, q)); L = mezcla(L, F(-60, -560, front=1), m); L = mezcla(L, F(60, 150, front=1), n); R = mezcla(F(150, 0), F(50, 150, front=1), ss(T_DELA, T_DELA + .2, t))
-            lean = -6 * (1 - m) - 15 * m * (1 - n) - 4 * n + 3 * d; hd = [-6 * m, 4 + 6 * m + 3 * w * (1 - m), -6 - 8 * m * (1 - n)]; face = "k_rabia" if t < T_SOSP or t > T_P + .55 else "k_sorpresa"; lk = [-14, 10]; lz = max(0, math.sin(t * 15)) * n; kk["legIK"] = dict(hip=[0, 0], L=[0, 0], R=[0, 0], rotL=round(-16 * lz, 1), rotR=0)
+            lean = -6 * (1 - m) - 15 * m * (1 - n) - 4 * n + 3 * d; hd = [-6 * m, 4 + 6 * m + 3 * w * (1 - m), -6 - 8 * m * (1 - n)]; face = "k_rabia" if t < T_SOSP or t > T_P + .55 else "k_sorpresa"; lk = [-14, 10]; lz = max(0, math.sin(t * 15)) * n; hd[2] += 4 * math.sin(t * 7.5) * n; hd[1] += 3 * abs(math.sin(t * 7.5)) * n; lean += 2.5 * math.sin(t * 7.5) * n; f[1] += .03 * lz; kk["legIK"] = dict(hip=[0, 0], L=[0, 0], R=[0, 0], rotL=round(-16 * lz, 1), rotR=0)
         else:
             y = t - T_CZ; su = hop(y / .22); en = ss(T_ENC - .06, T_ENC + .14, t); f = [x0, .20 * su, -1.35]; L = mezcla(F(190, -330), F(20, 120, front=1), en); R = mezcla(F(190, -330), F(-150, 40, front=1), en); lean = 5 * su - 5 * en; hd = [-3 * en, -8 * su + 15 * en + 2 * math.sin(t * 5) * en, -5 * en]; face = "k_sorpresa" if t < T_ENC + .35 else "k_contento"; lk = [-12, 14 * en]; sr = t > T_ENC - .02
         s.ch.append(PH("so", f, face, L, R, lean=lean, head=hd, look=lk, sinhat=1 if sr else None, oR=dict(k="gorra", s=1.0) if sr else None, **kk))
@@ -645,10 +647,10 @@ def vida(t, s):
     # humo de la cocina y de las chimeneas
     if t < T_BOOM: s.ob += [dict(k="humo3", p=r3([-4.7 + .5 * u + .15 * math.sin(j + t), 2.2 + 2.6 * u, 7.2]), s=round(.35 + .9 * u, 2), o=round(.55 * (1 - u), 2), spin=j) for j in range(7) for u in [((j / 7) + t * .28) % 1]]
     # artilleros: cargan, se tapan los oídos; luego empujan los cañones y se acuestan
-    if visto(t, T_COL + .05, T_RA + .55):
+    if visto(t, T_COL + .05, T_RA + .85):
         for w, x, z, sg in (("a3", -1.42, 3.95, 1), ("a4", 1.62, 3.95, -1)):
             pr = min([a for a in T_TI if a > t] or [99]); ul = max([a for a in T_TI if a <= t] or [0]); ap = pr - t < .32 or t - ul < .25; b = math.sin(t * 9 + sg); g = hop((t - ul) / .3) if ul else 0
-            s.ch.append(PH(w, [x, CH + .12 * g, CZ + z], "k_esfuerzo" if ap else "k_contento", F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), oR=None if ap else dict(k="obusM", s=.75, r=round(8 * b, 1)), lean=(-7 * sg if ap else 4 * b), head=[0, 6 if ap else 0, 5 * b], squash=.08 * g))
+            s.ch.append(PH(w, [x, CH + .12 * g + BAJA(t, .22 if sg > 0 else .32), CZ + z], "k_esfuerzo" if ap else "k_contento", F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), F(-95, -350, front=1) if ap else F(70, 20 + 40 * b, front=1), oR=None if ap else dict(k="obusM", s=.75, r=round(8 * b, 1)), lean=(-7 * sg if ap else 4 * b), head=[0, 6 if ap else 0, 5 * b], squash=.08 * g))
     if visto(t, T_RI + .385, T_UL + .55):
         u = ss(T_MAN, T_MAN + .6, t); q = ss(T_DOR, T_DOR + .3, t)
         for w, x, z, sg in (("a3", -1.42, 3.95, 1), ("a4", 1.55, 3.95, -1)):

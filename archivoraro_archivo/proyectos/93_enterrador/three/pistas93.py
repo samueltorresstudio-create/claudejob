@@ -5,7 +5,7 @@ F = json.load(open(sys.argv[1])); sys.path[:0] = [os.path.dirname(os.path.abspat
 import encuadre86 as E, video93 as V
 W, H = 1080, 1920; out = []; EX = ('a1', 'a2', 's5t', 'trt', 'cat', 'b4t')
 # transiciones tapadas por barrido, zoom o destello: ahí el cambio de reparto no es un salto
-TR = [V.C1, V.C2, V.T_BOOM, V.T_MU + .05, V.T_NAD + .1, V.T_AI + .1, V.T_ESTA] + [a + d * q for a, d in V.VIAJES for q in (.25, .5, .8)] + [V.T_TUN + k * .3 for k in range(7)] + [V.C2 + .4, V.T_LL, V.T_LL + .2, V.T_ST + .1, V.T_ST + .35, V.T_POL + .3, V.T_POL + .7, V.T_SW, V.T_TI[1] + .1, V.T_TI[2], V.T_RA + .3, V.T_SOSP + .4, V.T_CZ - .15, V.T_CZ + .4]   # saltos y carreras de verdad (v5)
+TR = [V.C1, V.C2, V.T_BOOM, V.T_MU + .05, V.T_NAD + .1, V.T_AI + .1, V.T_ESTA] + [a + d * q for a, d in V.VIAJES for q in (.25, .5, .8)] + [V.T_TUN + k * .3 for k in range(7)] + [V.C2 + .4, V.T_LL, V.T_LL + .2, V.T_ST + .1, V.T_ST + .35, V.T_POL + .3, V.T_POL + .7, V.T_SW, V.T_TI[1] + .1, V.T_TI[2], V.T_RA + .3, V.T_SOSP + .4, V.T_CZ - .15, V.T_CZ + .4] + [V.T_RA + q for q in (.62, .78, .95)]   # (los tres últimos: general y artilleros se agachan detrás del muro, comprobado a tamaño real) · saltos y carreras de verdad (v5)
 for i, s in enumerate(F):
     ch = []
     for c in s['chars']:
