@@ -3,13 +3,13 @@ import os, sys, wave, json
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); R = '/home/user/claudejob/'
 sys.path[:0] = [H, R + '.claude/skills/archivoraro/scripts', R + 'archivoraro_archivo/proyectos/82_cabezas_carton/video']
-import anim91 as V
+import anim91 as V, video91 as VV      # con la voz, cada sonido se coloca donde cae ahora su momento (VV.unwarp)
 from audio_core import Mix, SR
 import musopts as MO
 OUT = sys.argv[1]; WK = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'aud91'); os.makedirs(WK, exist_ok=True)
-TOT = V.TOT; json.dump({'total': TOT, 'cut': TOT - .03, 'ev': [], 'beats': []}, open(WK + '/events.json', 'w'))
+U = VV.unwarp; TOT = round(U(V.TOT), 3); json.dump({'total': TOT, 'cut': TOT - .03, 'ev': [], 'beats': []}, open(WK + '/events.json', 'w'))
 m = Mix(WK, seed=91); rng = np.random.default_rng(91); tt = lambda d: np.arange(int(d * SR)) / SR
-A = m.add
+A = lambda x, w, g=1.0, pan=0.0: m.add(x, U(w), g, pan)
 def grave(w, f=48, d=1.2, g=.5): x = tt(d); A(np.sin(2 * np.pi * (f * x + 26 * (1 - np.exp(-x * 9)) / 9)) * np.exp(-x * 3.2 / d), w, g)
 def tambor(w, g=.35): x = tt(.7); A(np.sin(2 * np.pi * (62 * x + 60 * (1 - np.exp(-x * 22)) / 22)) * np.exp(-x * 6) + .25 * m.noise(.7, 90, 900, .001, .12)[:len(x)], w, g)
 def choque(w, g=.25, d=1.5): A(m.noise(d, 2500, 13000, .002, d * .35), w, g)
@@ -38,7 +38,7 @@ for q in np.arange(3.72, 4.45, b / 2): tambor(q, .32)
 A(m.layer(m.noise(.08, 1500, 8000, .001, .05), m.sweep(1900, 700, .1, .06)), 4.02, .14)            # parte la hoja
 # cámara lenta: todo se hunde, latidos y la bala zumbando grave
 A(m.sweep(420, 46, .7, .6), V.SL0 - .05, .35); grave(V.SL0, 38, 1.9, .30)
-x = tt(V.SL1 - V.SL0); zum = np.sin(2 * np.pi * (74 * x + 5 * np.sin(2 * np.pi * 1.1 * x))) * (.6 + .4 * np.sin(2 * np.pi * 13 * x)) * np.sin(np.pi * np.clip(x / x[-1], 0, 1)) ** .8; A(zum, V.SL0, .20)
+x = tt(U(V.SL1) - U(V.SL0)); zum = np.sin(2 * np.pi * (74 * x + 5 * np.sin(2 * np.pi * 1.1 * x))) * (.6 + .4 * np.sin(2 * np.pi * 13 * x)) * np.sin(np.pi * np.clip(x / x[-1], 0, 1)) ** .8; A(zum, V.SL0, .20)
 for w in (4.8, 5.3, 5.8): latido(w, .5)
 nz = m.noise(1.0, 700, 5200, .3, .5); A(nz * (.6 + .4 * np.sin(np.arange(len(nz)) / SR * 2 * np.pi * 21)), 5.72, .20)   # la espuma se levanta (rasss)
 cristal(5.6, .03, 2093)
@@ -47,7 +47,7 @@ fiu(V.SL1, .24, 400, 3400, .34)
 A(m.noise(.35, 700, 6000, .02, .14), V.T_POLE - .03, .30); plof(6.86, .20); plof(6.98, .11)
 cristal(7.18, .07)
 # sonrisa: sube la tensión
-cuerdas(8.05, 2.35, (110, 164.8, 220, 261.6, 329.6), .060); m.riser(9.0, V.T_B, .20)
+cuerdas(8.05, U(10.4) - U(8.05), (110, 164.8, 220, 261.6, 329.6), .060); m.riser(U(9.0), U(V.T_B), .20)
 for q in np.arange(V.T_ENR, V.T_PULL - .12, .15): A(m.noise(.12, 500, 2600, .04, .06), q, .11); A(m.creak(.12), q + .03, .04)      # la cuerda se enrolla en el puño
 A(m.layer(m.hit(420, 150, .16, .08), m.tone(147, .7, .001, .3, harm=(1, 2, 3, 5, 7)), m.noise(.07, 900, 7000, .0005, .04)), V.T_PULL, .52)      # ¡TAC! se tensa
 fiu(V.T_GAT - .04, .22, 700, 3000, .26)
@@ -73,4 +73,4 @@ bed = m.bed / (np.sqrt(np.mean(m.bed ** 2)) + 1e-9) * .02; mix = bed + m.fx; mix
 f = int(.12 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]; mix *= .92 / np.abs(mix).max()
 with wave.open(OUT, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 rm = lambda a, b: round(20 * np.log10(np.sqrt(np.mean(mix[int(a * SR):int(b * SR)] ** 2)) + 1e-9), 1)
-print('dB:', {k: rm(*v) for k, v in dict(espejo=(0, 2.4), disparo=(3.16, 3.5), lenta=(4.6, 6.3), silencio=(6.75, 7.0), sonrisa=(9, 10.4), bum=(10.45, 11), molino=(11.5, 12.7), final=(13.4, 14.2)).items()})
+print('dB:', {k: rm(U(v[0]), U(v[1])) for k, v in dict(espejo=(0, 2.4), disparo=(3.16, 3.5), lenta=(4.6, 6.3), silencio=(6.75, 7.0), sonrisa=(9, 10.4), bum=(10.45, 11), molino=(11.5, 12.7), final=(13.4, 14.2)).items()})
