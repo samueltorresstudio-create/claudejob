@@ -120,6 +120,7 @@ fiu(V.T_CAE - .02, V.T_CRA - V.T_CAE + .02, 900, 140, .34); A(m.sweep(110, 36, V
 c = V.T_CRA; canon(c, 1.0); A(m.hit(70, 24, 1.6, .7), c, .80); hierro(c + .01, .60, 120); hierro(c + .03, .45, 205); tambor(c, .7); crac(c, .60); A(m.noise(1.8, 50, 1400, .003, .55), c, .55); canon(c + .16, .45); hierro(c + .22, .30, 260)
 for k in range(14): madera(c + .12 + rng.uniform(0, .9), .12 * rng.uniform(.5, 1.2)); hierro(c + .25 + rng.uniform(0, 1.0), .06, rng.uniform(300, 700))
 terrones(c + .3, 26, 1.4, .16); A(m.noise(1.6, 500, 3500, .2, .6), c + .3, .10); crujido(c + .95, .6, .22)
+c = V.TP; A(m.layer(m.noise(.4, 60, 900, .004, .18), m.hit(95, 30, .6, .25)), c, .60); hierro(c + .01, .30, 150); tierra(c + .05, .25); tambor(c + .59, .30); tierra(c + .60, .16)   # el tanque se asienta de golpe y botan todos; el gordo cae el último
 c = V.T_CLA + .12; crujido(V.T_CLA - .12, .22, .20); A(m.layer(m.noise(.35, 90, 900, .004, .15), m.hit(130, 38, .5, .22)), c, .85); plof(c, .60); hierro(c + .01, .40, 170); tierra(c + .06, .40); terrones(c + .15, 14, .8, .14)
 for k in range(7): A(m.metal(150, .22, .07), c + .10 + .11 * k * (1 + .05 * k), .17 * .76 ** k)          # se queda cabeceando
 fiu(V.T_CLA + .85, .9, 420, 1000, .10); boing(V.T_CUL, .10, 240, 560, .4); clic(V.T_CUL + .05, .06)
