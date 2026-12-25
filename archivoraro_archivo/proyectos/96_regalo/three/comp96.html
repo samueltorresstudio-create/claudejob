@@ -30,7 +30,7 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun)=>{window.__CH=chars;window.__CAM=
  const bg=await LOADIMG(img);X.globalCompositeOperation='source-over';X.filter='none';X.globalAlpha=1;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);
  let D=null;if(depthSrc){const di=await LOADIMG(depthSrc);const dc=new OffscreenCanvas(1080,1920),dx=dc.getContext('2d');dx.drawImage(di,0,0);const a=dx.getImageData(0,0,1080,1920).data;D=new Float32Array(1080*1920);for(let i=0,j=0;i<D.length;i++,j+=4)D[i]=(a[j]*65536+a[j+1]*256+a[j+2])/16777215*400;}
  const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m[10]*p[2]+cam.m[14];window.__D=D;if(window.__BGFX&&window.__BGFX.length)FX(cam,window.__BGFX);
- chars=chars.filter(c=>{if(!(zv(c.foot)<-0.3))return false;const q=proj(cam,c.foot);return Math.abs(q[0]-540)<5000&&Math.abs(q[1]-960)<8000;}).sort((a,b)=>zv(a.foot)-zv(b.foot));   // v15: casi en el plano de la cámara se proyecta gigante y oscurece todo el fotograma
+ chars=chars.filter(c=>{if(!(zv(c.foot)<-0.3))return false;const q=proj(cam,c.foot);return Math.abs(q[0]-540)<5000&&Math.abs(q[1]-960)<8000;}).sort((a,b)=>zv(a.foot)+(a.zo||0)-zv(b.foot)-(b.zo||0));   // v15: casi en el plano de la cámara se proyecta gigante y oscurece todo el fotograma
  const sl=Math.hypot(sun[0],sun[2])||1,shD=[-sun[0]/sl,0,-sun[2]/sl],tanEl=Math.max(.25,sun[1]/sl);
  // vector «derecha» de la cámara en horizontal
  const rx=cam.m[0],rz=cam.m[8],rl=Math.hypot(rx,rz)||1,R3=[rx/rl,0,rz/rl];

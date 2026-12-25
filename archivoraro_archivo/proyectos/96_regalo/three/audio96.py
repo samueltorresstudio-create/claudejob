@@ -30,7 +30,6 @@ def zumb(w, g=.16): A(m.sweep(3600, 900, .09, .07) + m.noise(.09, 2500, 9000, .0
 def cerrojo(w, g=.2): clic(w, g); A(m.metal(1500, .12, .03), w + .05, g * .6); clic(w + .17, g * 1.1)
 def chapa(w, g=.3, f=900): A(m.layer(m.metal(f, .55, .16), m.noise(.04, 1500, 8000, .0005, .02) * .6), w, g)
 def cuchara(w, g=.16): A(m.layer(m.tone(3100, .7, .0008, .28, harm=(1, 2.71)), m.tone(4400, .4, .0008, .15)), w, g)
-def loro(w, g=.12, f=1300): x = tt(.24); A(np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f * (1 + .35 * np.sin(np.pi * x / .24)) + 160 * np.sin(2 * np.pi * 70 * x)) / SR)) * np.sin(np.pi * x / .24) ** .6, w, g)
 def temblor(w, d, g=.3): x = tt(d); A((np.sin(2 * np.pi * 36 * x) + .5 * np.sin(2 * np.pi * 53 * x + 1)) * (x / d) ** 1.3 * (.8 + .2 * np.sin(2 * np.pi * 7 * x)), w, g)
 def fuego(w, d, g=.12): n = m.noise(d, 90, 1400, .03, d * .5); x = tt(d)[:len(n)]; A(n * (.7 + .3 * np.sin(2 * np.pi * 9 * x)), w, g)
 def latido(w, g=.4): A(m.hit(74, 40, .24, .11), w, g); A(m.hit(62, 36, .24, .11), w + .17, g * .7)
@@ -57,7 +56,7 @@ for a, b in ((V.T_NO + .2, V.T_DEJ + .5), (V.C2, V.T_AP + .5)):
 sitio(V.C1, V.C2, 120, 500, .025); sitio(V.T_CON, V.T_TUB, 60, 260, .035); sitio(V.T_TUB, V.T_BUM, 40, 180, .05, .1)
 # ---- 1: la caja, y las balas que le pasan por encima ----
 fiu(0, .30, 900, 380, .10); madera(.30, .55); A(m.metal(1200, .5, .12), .31, .14); tierra(.32, .22)
-tiro(V.T_P1, .55); zumb(V.T_P1 + .01, .22); hojas(V.T_P1 + .05, .45, .20); clic(V.T_P1 + .05, .14); loro(V.T_P1 + .22, .09)
+tiro(V.T_P1, .55); zumb(V.T_P1 + .01, .22); hojas(V.T_P1 + .05, .45, .20); clic(V.T_P1 + .05, .14)
 A(m.creak(.24), V.T_AB, .16); madera(V.T_AB + .22, .25, 210); cristal(V.T_AB + .20, .10, 2093); cristal(V.T_AB + .28, .08, 2637); clic(V.T_AB + .75, .10); clic(V.T_AB + .98, .08)
 fiu(V.T_ZO, .34, 260, 1900, .30); cerrojo(V.T_P2 - .35, .22); tiro(V.T_P2, .75); fiu(V.T_VU, .30, 1900, 260, .28); zumb(V.T_P3, .3); tiro(V.T_P3, .35); hojas(V.T_P3 + .12, .4, .22); clic(V.T_P3 + .12, .16)
 # ---- 2 y 3: el sargento ----
@@ -65,7 +64,7 @@ boing(V.T_SA, .16, 180, 620, .32); fiu(V.T_SA + .1, .35, 400, 1200, .12); plof(V
 for k in range(5): tela(V.T_AGA + .28 + k * .285 + rng.uniform(-.02, .02), .13, .18)
 tiro(V.T_UNO, .5); zumb(V.T_UNO + .02, .2); tierra(V.T_UNO + .07, .34); boing(V.T_UNO + .06, .08, 420, 200, .25); fiu(V.T_TU - .2, .24, 600, 1200, .10); clic(V.T_MUN, .10)
 tela(V.T_IN - .05, .16); tela(V.T_GOR, .12, .2); fiu(V.T_ES, .3, 500, 900, .06); boing(V.T_ES + .8, .06, 300, 520, .2)
-tiro(V.T_POC, .55); zumb(V.T_POC + .01, .22); clic(V.T_POC + .04, .26); A(m.noise(.5, 2500, 8000, .02, .25) * (1 + np.sign(np.sin(2 * np.pi * 26 * tt(.5)))) * .5, V.T_POC + .06, .13); boing(V.T_POC + .08, .09, 260, 640, .3); loro(V.T_POC + .3, .08, 1500)
+tiro(V.T_POC, .55); zumb(V.T_POC + .01, .22); clic(V.T_POC + .04, .26); A(m.noise(.5, 2500, 8000, .02, .25) * (1 + np.sign(np.sin(2 * np.pi * 26 * tt(.5)))) * .5, V.T_POC + .06, .13); boing(V.T_POC + .08, .09, 260, 640, .3)
 # ---- 4: la noche y el camino ----
 fiu(V.T_NO, .7, 1500, 420, .18)
 w = V.T_NO + .5
@@ -93,7 +92,6 @@ cristal(V.T_CIEN + .05, .08, 2637); cristal(V.T_CIEN + .35, .08, 3136)
 for a in (V.T_CIEN + .34, V.T_CIEN + .76, V.T_GRA + .44): plof(a, .26); A(m.creak(.10), a, .08)
 risa(V.T_CIEN + .35, 330, .07, 8); fiu(V.T_GRA - .1, .3, 500, 1500, .14)
 for k in range(16): cuchara(V.T_GRA + .25 + rng.uniform(0, .65), .05)
-loro(V.T_CIEN + .5, .09, 1200); loro(V.T_GRA + .1, .09, 1450)
 # ---- 7 y 8: la trinchera ----
 fiu(V.T_CA, .8, 1700, 260, .24); boing(V.T_ASO, .12, 240, 700, .3)
 for q in (.42, .80, 1.18, 1.46): plof(V.T_ASO + q, .09); A(MO.pluck(MO.NT(int(5 + q * 5), 392)), V.T_ASO + q, .06)
@@ -110,8 +108,8 @@ cristal(V.T_LAN + .24, .13, 2637); clic(V.T_REC - .12, .22); clic(V.T_REC + .22,
 fiu(V.C1 - .08, .22, 600, 2300, .20)
 for a in (V.C1 + .12, V.C1 + .55, V.C1 + 1.0, V.C1 + 1.5, V.T_TOD, V.T_TOD + .30, V.T_TOD + .60): plof(a, .10); A(MO.pluck(MO.NT(int(rng.integers(5, 14)), 523)), a, .07)
 fiu(V.T_HAS - .5, .5, 400, 900, .07); A(m.noise(.10, 1500, 7000, .005, .05), V.T_HAS - .03, .16); fiu(V.T_HAS, .35, 500, 1000, .07); A(m.noise(.14, 700, 5000, .002, .05), V.T_MU, .34)
-for a in np.arange(V.T_MU + .2, V.T_PIC - .1, .21): A(m.noise(.08, 300, 2200, .01, .04), a, .13)
-A(m.sweep(500, 1500, .25, .3), V.T_PIC - .22, .10); fuego(V.T_PIC, V.C2 - V.T_PIC - .02, .62); A(m.noise(.4, 700, 7000, .01, .2), V.T_PIC, .30); tambor(V.T_PIC, .4); risa(V.T_PIC + .15, 523, .07, 5)
+for a in np.arange(V.T_MU + .2, V.T_LLA - .1, .21): A(m.noise(.08, 300, 2200, .01, .04), a, .13)
+A(m.sweep(500, 1500, .25, .3), V.T_LLA - .22, .10); fuego(V.T_LLA, V.C2 - V.T_LLA - .02, .62); A(m.noise(.4, 700, 7000, .01, .2), V.T_LLA, .30); tambor(V.T_LLA, .4); risa(V.T_LLA + .15, 523, .07, 5)
 # ---- 11: la bala por dentro ----
 fiu(V.C2 - .08, .22, 2100, 500, .20)
 for a in (V.C2 + .72, V.C2 + 1.0): chapa(a, .16, 1900)
@@ -134,7 +132,7 @@ b = V.T_BUM; x = tt(3.0); A(np.sin(2 * np.pi * (30 * x + 75 * (1 - np.exp(-x * 9
 for k, d in enumerate((.30, .62, .98)): A(m.noise(.7, 60, 700 - 120 * k, .04, .3), b + d, .30 - .08 * k)
 A(m.noise(2.6, 1800, 9500, .45, 1.1), b + .1, .26)      # la nube de hojas
 for k in range(14): cuchara(b + .35 + rng.uniform(0, 1.0), .035)
-for k in range(4): loro(b + .25 + k * .17, .10 - .015 * k, 1500 + 90 * k)
+fiu(b + .02, .40, 1900, 220, .22)      # la cámara sale disparada por la boca del cañón
 for k, a in enumerate(V.T_TIRA): tira(a, k)
 boing(V.T_TIRA[4] + .26, .10, 500, 260, .4); A(m.noise(.8, 1500, 5000, .05, .4), V.T_TIRA[4] + .3, .05); clic(V.T_TIRA[4] + .55, .10)
 # ---- 14: cuatro ramas, cuatro golpes ----

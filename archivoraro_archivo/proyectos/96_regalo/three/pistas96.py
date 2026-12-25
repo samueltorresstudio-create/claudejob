@@ -5,7 +5,7 @@ AQ = os.path.dirname(os.path.abspath(__file__)); F = json.load(open(sys.argv[1])
 import encuadre86 as E, video96 as V
 W, H = 1080, 1920; out = []; ALTO = dict(rm=1.55, sa=1.32, bu=1.12, la=1.62, fk=2.5, fq=2.5, ni=1.3, hn=1.2)
 # transiciones tapadas por barrido, zoom o destello: ahí el cambio de reparto no es un salto
-TR = [V.C1, V.C2, V.T_TUB, V.T_BUM] + [a + d * q for a, d in V.VIAJES for q in (.1, .3, .5, .7, .9)] + [V.T_ZO + .15, V.T_VU + .15, V.T_MI + .12, V.T_CON + .13]
+TR = [V.C1, V.C2, V.T_TUB, V.T_BUM, V.T_SAL] + [a + d * q for a, d in V.VIAJES for q in (.1, .3, .5, .7, .9)] + [V.T_ZO + .15, V.T_VU + .15, V.T_MI + .12, V.T_CON + .13]
 # la caída rama a rama es un vuelo de verdad (sale despedido, rebota y cae), no un teletransporte
 TR += [V.T_BAJ + k * .3 for k in range(int((V.T_ATE - V.T_BAJ) / .3) + 2)]
 for i, s in enumerate(F):
