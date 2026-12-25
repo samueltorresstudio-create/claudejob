@@ -92,3 +92,6 @@ Cuerpo entero realista (peso, impulso, tronco que se curva, péndulo de brazos).
 ## Antes y después de cada render entero (25-12-2026)
 - **Antes:** `node efectos_ok.js TALLER NN` pasa los efectos de todos los fotogramas sin pintar la escena y debe acabar en `EFECTOS_OK`. En el 99, un resplandor que quedó detrás de la cámara en UN fotograma dejó 179 sin pintar.
 - **Después:** solo se monta si `r.log` acaba en `FULL_OK` (`cola_render.sh`, que lleva las rutas de la sesión del 97-99: cambiar `S`). Comprobar siempre que la duración del mp4 es la del guion: si faltan fotogramas, el montaje se corta en el primer hueco sin avisar.
+- **Sonido que saturaba (99):** `loudnorm` trabaja a 192 kHz y el limitador iba antes de bajar a 48 kHz: al pasar a AAC los tiros llegaban a +1,4 dB. En `montarNN.sh` va así: `loudnorm=…,aresample=48000,alimiter=limit=0.70:attack=2:release=60:level=disabled` y AAC a 256k. El pico queda en −2,8 dB.
+- **Ráfagas:** el fogonazo solo en la boca del cañón; la luz sobre la pared, suave y sin encender y apagar toda la imagen (parpadea; el comprobador lo da como «fotograma suelto roto»).
+
