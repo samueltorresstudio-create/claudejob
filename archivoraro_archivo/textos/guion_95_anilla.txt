@@ -18,7 +18,7 @@ Y en esa caja hay otras cien granadas.
 El ametrallador abre la caja. Cien granadas. Una sin anilla. ¿Cuál?
 [excited] ¡BUM! El nido entero salta por los aires.
 Y por el barro vuelve la anilla, dando saltitos… hasta su dedo.
-[deadpan] El sargento se quita el casco: «Enhorabuena… ¿quién es la afortunada?»
+[deadpan] El sargento se quita la gorra: «Enhorabuena… ¿quién es la afortunada?»
 ===== FIN DEL TEXTO PARA GRABAR =====
 MOMENTO ESPECIAL: «clic… ¡BUM!»: silencio, el hilo tenso, el ametrallador buscando a dos manos entre cien granadas, y el nido que salta entero, con la ametralladora girando por el cielo.
 LÓGICA: el barro tapa el hilo. La tapa cerrada sujeta la granada: el tirón saca solo la anilla (se tiene que ver el hilo pillado por la tapa). Si la lanza bien, vuelve. Con la anilla puesta, no hay prisa ni humo: se la queda. El hilo es fino y del color del barro. Espera a que esté en la caja porque ahí no se puede encontrar a tiempo.
