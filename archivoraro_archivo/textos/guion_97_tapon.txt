@@ -1,0 +1,22 @@
+VÍDEO 97 · EL TAPÓN · trincheras, 1.ª Guerra Mundial · guion v1 (25-12-2026) · INVENTADO y verosímil
+Base: guerra de túneles, trincheras inundadas y galerías anegadas (reales). No hay constancia de que alguien vaciara su trinchera en el túnel enemigo: no decir que pasó.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este soldado cava un agujero en su trinchera inundada… con un francotirador esperando a que salgan.
+[angry] Su sargento le tira el cubo: «¡Nos estamos ahogando… y tú cavando más hondo!»
+Él ni levanta la vista: «No sobra agua. Está mal colocada.»
+Y se pone más raro. Clava un palo en el barro… lo muerde… y escucha con los dientes.
+[sarcastic] Los demás ya le llaman «el pocero». «Pocero, ¿a qué sabe?»
+Enfrente, el capitán enemigo mira su reloj y se parte de risa: «Hoy no gasto ni una bala.»
+El agua ya les llega al pecho. Él hunde un barril sin fondo… y sigue cavando dentro.
+Toc. La pala da en madera.
+[serious] Verás: debajo hay un túnel. El enemigo lleva un mes cavándolo… para volarlos por los aires.
+Y ese barril es el tapón de la bañera.
+[tense] Abajo encienden la mecha… y echan a correr. Arriba, él se abraza al barril… y tira.
+[excited] ¡Fuuum! La trinchera entera se va por el agujero. Apaga la mecha, alcanza a los que corren… y los escupe en su propia trinchera.
+Ahora el agua les llega a ellos al cuello.
+Vuelve a llover. El pocero va a tapar el agujero… y el sargento le quita la pala:
+[deadpan] «Eso… ni tocarlo.»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL: «y tira… ¡Fuuum!»: silencio, el barril sale, remolino; la cámara baja con el agua por el agujero y corre por el túnel delante de la ola, con los mineros corriendo hacia nosotros, hasta salir disparada en la trinchera enemiga.
+LÓGICA: nuestra trinchera está en lo alto de una cuesta y la enemiga abajo; el túnel sube hacia nosotros, así que el agua corre hacia ellos. El barril asoma por encima del agua y deja el agujero seco: por eso puede cavar, y por eso al ARRANCARLO cae toda. El techo del túnel es de tablas: antes de tirar ya ha roto una y ve la luz de la mecha. El capitán enemigo NO enseña el túnel antes del «Verás»: solo el reloj. El francotirador explica por qué no salen del agua. La mecha es larga: quien la enciende corre.

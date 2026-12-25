@@ -1,0 +1,9 @@
+# 97 · EL TAPÓN
+- **Encargo (25-12-2026):** «Piensa 10 que sea en una trinchera, como los virales del canal… haz el top 3, haz los vídeos enteros sin preguntarme nada. Hazlo sin errores, haz varias revisiones». El usuario aún no conoce la idea.
+- **Guion:** `textos/guion_97_tapon.txt` · **Taller:** `/tmp/claude-0/s/693420336761/scratchpad/t97`
+- **Época y sitio:** 1.ª Guerra Mundial, lluvia, cielo gris azulado con un claro cálido de tormenta. Nuestra trinchera está EN LO ALTO de una cuesta, inundada: agua marrón verdosa que se mueve, con cosas flotando grandes (una bota, un cubo, una mesa). La enemiga está abajo, a pocos metros, seca, con sillón y cafetera. Debajo, el túnel entibado con tablas, que BAJA de la nuestra a la suya, y la cámara de los barriles de pólvora. La cuesta se tiene que ver cortada, como una maqueta, en el «Verás».
+- **El agua es el protagonista:** nivel creíble por fases (cintura → pecho → vacía), superficie con ondas y salpicaduras alrededor de cada cuerpo, piernas tapadas por ella. Se resuelve y se prueba LO PRIMERO.
+- **Reparto nuevo:** el pocero (bajito, calma total, mangas arremangadas, gorro propio) · sargento (alto, cubo en la mano, cada vez más empapado) · dos burlones · el capitán enemigo (redondo, impecable y seco, reloj de cadena, taza) · tres mineros con farol en el casco.
+- **Objeto clave:** la pala y luego el barril sin fondo, clavado vertical en el agua, con el borde asomando: por dentro está seco y él cava dentro. Fotograma 0: él cavando en el agua, grande.
+- **«Verás»:** corte de la tierra con el túnel debajo (la cámara baja, sin corte) y la bañera de casa con el tapón (corte 1 y vuelta, corte 2). El túnel NO sale antes.
+- **Momento especial:** arranca el barril → silencio → remolino → la cámara baja con el agua y corre por el túnel delante de la ola, con los mineros corriendo hacia nosotros → chorro en la trinchera enemiga.

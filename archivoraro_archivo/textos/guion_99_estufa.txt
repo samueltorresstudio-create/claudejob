@@ -1,0 +1,22 @@
+VÍDEO 99 · LA ESTUFA · trincheras en la nieve, 1.ª Guerra Mundial · guion v1 (25-12-2026) · INVENTADO y verosímil
+Base real: morteros improvisados con tuberías y bombas hechas con latas de mermelada, 1914-1915 (IWM; Western Front Association). El soldado y la historia son inventados.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este soldado arranca el tubo de la única estufa de su trinchera… en plena nevada, con una ametralladora esperando a que se asomen.
+[angry] Su sargento, con carámbanos en el bigote: «¡Nos estamos congelando… y tú te cargas la estufa!»
+Él ni tiembla: «El calor, luego.»
+Y se pone más raro. Forra el tubo con alambre, vuelta a vuelta… y lo planta en el suelo, mirando al cielo.
+[sarcastic] Ya le llaman «el deshollinador». «Deshollinador, ¿esperas a Papá Noel?»
+Enfrente, el ametrallador tiene el día más fácil de su guerra: manta en las piernas… y una plancha de acero donde todo rebota.
+El soldado mete una lata de sardinas en el tubo. ¡Pof! Se queda corta. Otra. ¡Pof! Demasiado larga.
+El ametrallador se parte de risa: «¡Ya nos tiran la basura!»
+[serious] Verás: si alguien te tapa la papelera, no le tiras la bola de papel a la cara. La tiras por encima.
+Y esa plancha tapa por delante. Por arriba… no hay nada.
+[tense] La tercera sube… sube… y le cae en la manta.
+Lee la etiqueta: «¿Sardinas?»
+[excited] ¡BUM! El nido arde entero, y salen corriendo con el culo echando humo.
+Y toda la trinchera acerca las manos al fuego.
+[deadpan] El sargento, calentito: «¿No tendrás… otra latita?»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL: «La tercera sube… sube… ¡BUM!»: la cámara sube pegada a la lata, se para arriba entre los copos, sin sonido, con el campo entero debajo, y cae con ella hasta la manta.
+LÓGICA: la boca del tubo NUNCA asoma por encima del borde. El alambre evita que reviente. Corta, larga, en medio: así apunta sin asomarse; un compañero mira con un espejito en un palo. Las dos primeras también eran bombas de lata, pero caen en la nieve honda y solo hacen un ¡pof! de nieve: el enemigo cree que es basura. La mecha de la tercera es larga: da tiempo a leer la etiqueta. Al nido no le pusieron techo porque solo teme lo que viene de frente. Cuando el ametrallador huye ya se puede salir a calentarse.

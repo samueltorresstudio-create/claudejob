@@ -1,0 +1,22 @@
+VÍDEO 98 · NO CABE · trincheras, 1.ª Guerra Mundial · guion v1 (25-12-2026) · INVENTADO y verosímil
+Base real: los alemanes ensancharon trincheras hasta unos 4 metros para que los tanques no pudieran cruzarlas (warfarehistorynetwork.com, Cambrai). El soldado y la caída son inventados.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este soldado derriba la pared de su propia trinchera… con un tanque a punto de aplastarlos.
+[angry] Su sargento lo agarra del cuello: «¡Es lo único que nos protege… y tú nos la tiras!»
+Él ni suelta la pala: «Es que así no cabe.»
+Todo lo que le disparan… rebota. Y la trinchera de delante la pasó por encima, como quien pisa una raya del suelo.
+Solo lo ha parado la noche.
+Y se pone más raro. Cava hasta el amanecer: donde antes cabía un hombre… ahora cabe un camión.
+[sarcastic] Ya le llaman «el albañil». «Albañil, ¿nos pones una ventana?»
+Sale el sol. El del tanque mira por su rendija y se parte de risa: «¡Nos abren paso!»
+Es el día más fácil de su guerra. Ni frena.
+[tense] El suelo tiembla. Todos corren… y él quita una palada más.
+[serious] Verás: un charco normal lo pasas de una zancada. Pero si es el doble de ancho… acabas dentro.
+El tanque asoma el morro… asoma media panza… y debajo no hay nada.
+[excited] ¡CRAAAC! Cae de cabeza, clava el cañón en el barro… y se queda con el culo en alto.
+Silencio. El sargento se acerca y llama a la trampilla con los nudillos:
+[deadpan] «Pues sí que cabía.»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL: «media panza… ¡CRAAAC!»: desde el fondo del foso, mirando arriba: la panza del tanque tapa el cielo, se queda un segundo en equilibrio, sin sonido, y cae hacia la cámara.
+LÓGICA: tanque ligero con torreta y un solo cañón. El único paso firme está entre dos cráteres llenos de agua (se ven al presentarlo): tiene que cruzar por ahí. La trinchera normal mide menos de media panza; la nueva, bastante más. Con las tablas de la pared derribada refuerza la de atrás, y por eso aguanta el golpe. El cañón queda clavado en el suelo: no puede disparar. Queda clavado de morro, inclinado, no de pie del todo. Los soldados se apartan tras el recodo. De noche el tanque no se mueve: no ve los cráteres.
