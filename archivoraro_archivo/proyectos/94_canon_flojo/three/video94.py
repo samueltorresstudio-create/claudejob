@@ -189,7 +189,7 @@ def cam_bola(t):   # pegada a la bala, a ras de suelo; en cada golpe se acerca y
     b = bola_pas(t); g = sum(math.exp(-((t - h - .10) / .22) ** 2) for h in HIT); g2 = min(1.15, sum(math.exp(-((t - h - .32) / .26) ** 2) for h in HIT)); y = AY + .185 + .28 * (b[1] - AY - .185); s = ss(T_CAE - .2, T_CAE + .5, t)
     return V7(b[0] + 3.30 + .62 * g2, y + .56 + .10 * g, -25.55, b[0] - 4.55, y + .50 + .22 * g2, -24.25 + .42 * g2, 59 + 2.5 * g)
 def bola_bol(t): u = lin(T_ROD, T_BOL, t); return [X2 + .02 - .10 * u, .25, -.55 - 4.85 * u ** .92 - 4.6 * lin(T_BOL, T_BOL + .75, t)]
-def cam_bol(t): z = max(bola_bol(t)[2], -5.1); k = ss(T_ROD - .1, T_ROD + .7, t); return mix(V7(X2 + .1, 1.55, 4.2, X2 + .06, .85, -6, 50), V7(X2 + .16, .98, z + 3.0, X2 + .02, .62, z - 3.5, 52), k)
+def cam_bol(t): z = max(bola_bol(t)[2], -5.1); k = ss(T_ROD - .1, T_ROD + .7, t); return mix(V7(X2 + .1, 1.55, 4.2, X2 + .06, .85, -6, 50), V7(X2 + .16, .98, z + 3.0, X2 + .02, .40, z - 3.5, 52), k)
 def cam_vuela(t): b = bola_aire(t); return V7(b[0] + .55, b[1] + .22, b[2] + 4.3, b[0] + .10, b[1] - .12, b[2], 46)   # se va con la bala, a su lado
 PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (-9, .1, dr(V7(-.02, 1.30, 5.15, .20, 1.20, -4, 46), V7(.12, 1.40, 5.60, .22, 1.36, -4, 46), 0, T_CIN)),
@@ -211,7 +211,7 @@ PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (C2, 0, dr(V7(27.4, 9.80, -25.10, 9.0, 6.75, -24.95, 40), V7(26.6, 9.65, -25.10, 9.0, 6.70, -24.95, 41), C2, T_PAS)),
  (T_PAS, 1.70, dr(V7(12.2, 9.90, -25.25, 1.6, 5.70, -24.80, 46), V7(10.6, 9.55, -25.25, .6, 5.75, -24.80, 48), T_PAS + .6, T_D)),
  (T_D, 1.05, cam_bola),
- (T_RO, .75, dr(V7(-5.15, AY + .95, -25.62, -9.7, AY + .80, -24.95, 52), V7(-5.60, AY + 1.02, -25.55, -9.5, AY + .80, -25.08, 51), T_RO + .2, T_VU)),
+ (T_RO, .75, dr(V7(-5.15, AY + .95, -25.62, -9.7, AY + .60, -24.95, 59), V7(-5.60, AY + 1.02, -25.55, -9.5, AY + .60, -25.08, 58), T_RO + .2, T_VU)),
  (T_VU, 1.20, dr(V7(22.5, 7.72, -18.7, 19.55, 7.02, -25.5, 47), V7(22.35, 7.66, -19.15, 19.60, 7.06, -25.5, 46), T_VU + .6, TOT))]
 def ang(v): d = [v[3] - v[0], v[4] - v[1], v[5] - v[2]]; return v[:3], math.atan2(d[0], -d[2]), math.atan2(d[1], math.hypot(d[0], d[2])), v[6]
 def funde(A, B, k, k2):   # se mueve el sitio y gira la vista por el camino corto (nunca pasa por «mirar a sus pies»)
