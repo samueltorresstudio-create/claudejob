@@ -1254,3 +1254,9 @@ Datos de esta versión:
 - (24-12) «Piensa más mejoras» → segunda tanda (luz de lado, cascos golpeados y barro, rasgo propio de cada uno, pluma/bigote con retraso, se ensucian con la historia): **APROBADA, «Me gustan las mejoras»**. Usarla en los vídeos nuevos, desde el 95.
 - (24-12) Pidió también «más expresiones» que «se parezcan como las de ahora» y «mejores movimiento»: las 12 primeras caras NO gustaron («raras, como mal dibujadas»: piezas viejas giradas, bordes a picos). Rehechas: 8 con trazo liso y un clip mudo de 8 s; **APROBADAS**. Ver `LEEME.md`, «Expresiones nuevas».
 - Hojas rehechas sin mangas ni pantalón y clip `personajes_en_movimiento.mp4`. Los vídeos hechos no se han tocado.
+
+### 91 «El barbero» CON VOZ: entregado el 25-12-2026 (70,3 s)
+- Vídeo: `proyectos/91_barbero/video/91_barbero_con_voz_{SUBIR,VER}.mp4` (el completo, 89 MB, no está en GitHub). Textos: `textos/publicar_91_barbero.txt`. Portada: `video/portada_91.jpg` (segundo 61,7, la explosión).
+- Rehacerlo (desde `three/`): `voz91.py TALLER` → `sync.sh` → `personajes91.sh TALLER` → `render91.js full 4` → `montar91.sh TALLER 91_barbero_con_voz`.
+- FALLO que pasó: el taller no tenía `voz91.json` y pintó las imágenes con los tiempos SIN voz; se entregó un vídeo malo (69,8 s) y hubo que rehacerlo. Ahora `sync.sh` lo copia y `montar91.sh` para si los fotogramas no cuadran con la voz. Lección para todos: comparar imagen y palabra sobre el vídeo final ANTES de enviarlo.
+- El comprobador sigue marcando apariciones y saltos (16,0 / 31,0 / 51,7 / 62,3–63,9 s) y 5 cortes de cámara. No está pasada la plantilla de revisión a mano. Falta la opinión del usuario.
