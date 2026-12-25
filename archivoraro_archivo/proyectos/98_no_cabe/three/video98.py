@@ -52,14 +52,18 @@ def habla(t, a, b): return round(.22 + .62 * math.sin(t * 9.3) ** 2, 2) if a <= 
 # ================= personajes =================
 HH = dict(al=1.28, sg=1.40, bu=1.34, bv=1.26, cn=1.30, nc=.98, nd=.98)
 _H = dict(al=(790, 680), sg=(840, 700), bu=(780, 630), bv=(780, 725), cn=(780, 660), nc=(600, 400), nd=(600, 400)); SHY = {w: (2294 - h - p, 2304 - h - p) for w, (h, p) in _H.items()}   # hombros: salen de medidas.h y medidas.pierna (chars98_2d.js)
+LEGS = {w: h + p - 1034 for w, (h, p) in _H.items()}   # el cuerpo gira por la cadera, que está LEGS más alta que en el dibujo base
 SUB = dict(al=.173, sg=.049, bu=.150, bv=.450, cn=0, nc=0, nd=0)   # lo que han subido los hombros al alargar las piernas (las alturas de mano se escriben respecto al cuerpo de antes)
-F = lambda x, y, **k: dict(d=[round(x, 1), round(y, 1)], hand="fist", **k)
+F = lambda x, y, **k: dict(d=[round(x, 1), round(y, 1)], hand="fist", **k)      # m = 1: puesta en un sitio del mundo (la cadera no la arrastra); s = 1: agarrada o apoyada
 def M(who, dx, dy, lado, lean=0, real=0, **k):   # mano a dx metros a la derecha DE LA CÁMARA y dy de altura desde los pies (deshace la inclinación del cuerpo)
     s = 1700 / HH[who]; dy += 0 if real else SUB[who]
-    if lean: a = math.radians(lean); y0 = 100 / s; x, y = dx, dy - y0; dx = x * math.cos(a) - y * math.sin(a); dy = y0 + y * math.cos(a) + x * math.sin(a)
+    k.setdefault("m", 1)
+    if lean: a = math.radians(lean); y0 = (100 + LEGS[who]) / s; x, y = dx, dy - y0; dx = x * math.cos(a) - y * math.sin(a); dy = y0 + y * math.cos(a) + x * math.sin(a)
     X = 595 + dx * s; Y = 2100 - dy * s; a, b = SHY[who]; return F(305 - X, Y - a, **k) if lado == "L" else F(X - 888, Y - b, **k)
 def MP(who, foot, P, lado, lean=0, **k):   # mano en un punto P del mundo, tal como se ve en pantalla
-    q = pyr(CAM, P); f = pyr(CAM, foot); S = f[2]; return M(who, (q[0] - f[0]) / S, (f[1] - q[1]) / S, lado, lean, 1, **k)
+    q = pyr(CAM, P); f = pyr(CAM, foot); S = f[2]; o = M(who, (q[0] - f[0]) / S, (f[1] - q[1]) / S, lado, lean, 1, **{"s": 1, **k}); n = math.hypot(*o["d"])
+    if n > 1280: o["d"] = [round(x * 1280 / n, 1) for x in o["d"]]      # el brazo no da más de sí (pasa cuando la cámara aún viaja)
+    return o
 def base(c):
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(a * a for a in f)); f = [a / n for a in f]; m = math.hypot(f[0], f[2]); r = [-f[2] / m, 0, f[0] / m]
     return p, f, r, [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], 960 / math.tan(math.radians(c[6] / 2))
@@ -67,15 +71,16 @@ def pyr(c, P): p, f, r, u, k = base(c); d = [P[i] - p[i] for i in range(3)]; z =
 def W(c, sx, z, y):   # punto del mundo que cae en la columna sx de la pantalla, a z metros y altura y
     p, f, r, u, k = base(c); t = (y - p[1] - f[1] * z) / u[1]; return [round(p[i] + f[i] * z + r[i] * (sx - 540) * z / k + u[i] * t, 3) for i in range(3)]
 def HP(foot, dx, dy, lean=0, z=.06, who="al"):   # punto del mundo pegado al cuerpo (dx derecha de cámara, dy altura), siguiendo la inclinación
-    _, f, r, u, k = base(CAM); a = math.radians(lean); y0 = 100 * HH[who] / 1700; x, y = dx, dy + SUB[who] - y0; dx, dy = x * math.cos(a) + y * math.sin(a), y0 + y * math.cos(a) - x * math.sin(a); return [foot[0] + r[0] * dx - f[0] * z, foot[1] + dy, foot[2] + r[2] * dx - f[2] * z]
+    _, f, r, u, k = base(CAM); a = math.radians(lean); y0 = (100 + LEGS[who]) * HH[who] / 1700; x, y = dx, dy + SUB[who] - y0; dx, dy = x * math.cos(a) + y * math.sin(a), y0 + y * math.cos(a) - x * math.sin(a); return [foot[0] + r[0] * dx - f[0] * z, foot[1] + dy, foot[2] + r[2] * dx - f[2] * z]
 def PH(who, foot, face, L, R, n=0, mi=None, **k):
     d = dict(who=who, id=k.pop("id", f"{who}_{n}"), foot=r3(foot), face=face, pose=dict(L=L, R=R)); d.update({a: b for a, b in k.items() if b is not None}); d.setdefault("zBias", .30)
     if mi: d["miraA"] = dict(dir=[round(mi[0], 2), round(mi[1], 2)])
+    if "cad" in d: d["cad"] = [round(x, 1) for x in d["cad"]]
     if "head" in d: d["head"] = [round(x, 2) for x in d["head"]]
     for q in ("lean", "squash", "air", "rot"):
         if q in d: d[q] = round(d[q], 3)
     return d
-def mz(a, b, u): d = dict(b if u > .5 else a); d["d"] = [round(x + (y - x) * u, 1) for x, y in zip(a["d"], b["d"])]; return d
+def mz(a, b, u): u = max(-.3, min(1.3, u)); d = dict(b if u > .5 else a); d.update({q: round(a.get(q, 0) + (b.get(q, 0) - a.get(q, 0)) * max(0, min(1, u)), 3) for q in "ms"}); d["d"] = [round(x + (y - x) * u, 1) for x, y in zip(a["d"], b["d"])]; return d
 STEP = 420
 def anda(dist, amp=1.0, Hh=1.3):
     s_m = STEP * Hh / 2000; p = dist / (2 * s_m); o = {}
@@ -133,7 +138,7 @@ def keys_l(K, t):   # llaves con velocidad continua (Hermite monótono)
 # ================= mundo (igual que escenario98.js) =================
 X2 = 300; D0 = -1.55; ab = lambda x: 1 - ss(2.8, 3.6, abs(x)); FON = lambda x, w: .02 + 1.53 * (1 - ss(13, 13.95, abs(x))) + .65 * ss(.25, 1, w) * ab(x); zF = lambda x, w: -.55 - 3.35 * w * ab(x) * (1 + .03 * math.sin(x * 2.3 + 1) * w)
 def pala(lado, dx, dy, r, lean=0, tierra=0, s=1.1, who="al"):   # la mano de «lado» coge el palo y la otra la empuñadura
-    a = math.radians(r); g = (dx - .5 * s / 1.1 * math.sin(a), dy - .5 * s / 1.1 * math.cos(a)); A = M(who, dx, dy, lado, lean, front=1); B = M(who, *g, "R" if lado == "L" else "L", lean, front=1); o = dict(k="pala98", s=s, r=round(r - lean, 1)); o.update(dict(t=1) if tierra else {})
+    a = math.radians(r); g = (dx - .287 * s / 1.1 * math.sin(a), dy - .287 * s / 1.1 * math.cos(a)); A = M(who, dx, dy, lado, lean, front=1, s=1); B = M(who, *g, "R" if lado == "L" else "L", lean, front=1, s=1); o = dict(k="pala98", s=s, r=round(r - lean, 1)); o.update(dict(t=1) if tierra else {})
     return dict(L=A, R=B, oL=o) if lado == "L" else dict(L=B, R=A, oR=o)
 def kv(K, t): return [keys([(k[0], k[1 + j]) for k in K], t) for j in range(len(K[0]) - 1)]
 def corre(d, Hh=1.3, amp=1.05): lg, br = anda(d, amp, Hh); return lg, br
@@ -176,7 +181,7 @@ def tanque(t):
             u = t - T_EQ; D = T_CAE - T_EQ; q = u / D; th = .015 + .095 * ss(0, .42, q) - .060 * ss(.45, .72, q) + .085 * ss(.76, 1.0, q); m = -.03 - .05 * ss(0, 1, q); y = m * math.sin(th); z = -3.95 - m * math.cos(th)
             if t >= T_CAE:
                 u = lin(T_CAE, T_CRA, t) ** 2.1; y, z, th = mix([y, z, th], P1, u); ca = .30 * u
-            if t >= T_CRA: q = golpe(t, T_CRA, 7, 24); k = lin(T_CLA - .10, T_CLA + .12, t) ** 1.6; y, z, th = mix(P1, P2, k); th -= .05 * abs(q) * (1 - k); th += .035 * golpe(t, T_CLA + .12, 3.0, 13); ca = .30 + .05 * k
+            if t >= T_CRA: q = golpe(t, T_CRA, 7, 24); k = lin(T_CLA - .10, T_CLA + .12, t) ** 1.6; y, z, th = mix(P1, P2, k); th -= .05 * abs(q) * (1 - k); th += .035 * golpe(t, T_CLA + .12, 3.0, 13); th += (-.075 * hop((t - T_CRA - .40) / .32) + .03 * golpe(t, T_CRA + .72, 7, 26)) * (1 - k); ca = .30 + .05 * k
         tr = keys([(TOC[2] + .1, 0), (T_FIN + .12, 0), (T_FIN + .34, .30), (T_FIN + .52, .24)], t) + sum(.07 * hop((t - a) / .13) for a in TOC)
     mov = abs(vel(t)); y += .010 * math.sin(z * 11) * min(1, mov * 2); th += .006 * math.sin(z * 7.3) * min(1, mov * 2)
     return y, z, th, ca, to, vi, tr
@@ -197,8 +202,8 @@ def dr(a, b, t0, t1): return lambda t: mix(a, b, ss(t0, t1, t))
 def rig(t): return .026 * N(t * 1.25, 1), .022 * N(t * 1.05, 5)
 # ================= cámara =================
 CA = [-.25, .15, 5.62, .02, -.13, -4, 43]; CB = [.90, .15, 7.0, -.26, -.20, -4, 40]; CC = [-.05, .0, 5.6, .42, -.30, -4, 43]; CP = [19.2, 2.75, -13.4, 0, .02, -16.75, 38]; CN = [.3, .45, 6.1, .0, -.35, -4.6, 45]
-C8 = [-2.95, 1.05, -2.35, .6, -1.22, -2.14, 64]; C7 = [.10, -.62, 5.75, .14, -.80, -4, 44]; C9 = [.62, 1.62, -3.95, .03, 1.80, -7.5, 36]; C10 = [1.05, .42, -2.9, .20, 1.15, -8, 56]
-C13 = [-.6, -.45, 4.6, .5, -.42, -4, 50]; C14 = [10.6, 8.5, -4.1, 0, -.75, -4.5, 66]; C15 = [.35, -1.95, .05, .05, .25, -3.2, 70]; C16 = [.35, -1.95, .10, .05, .45, -2.6, 71]; C18 = [7.0, 5.1, -1.0, 0, -1.10, -1.60, 58]; C18b = [3.0, .55, -.05, .05, -1.45, -.60, 50]; C18c = [4.5, .75, -2.5, .85, 1.50, -4.05, 46]; C18d = [.18, -.42, -.06, 2.9, -.95, -.42, 64]
+C8 = [-2.05, .35, -2.30, .75, -1.20, -2.05, 60]; C7 = [.10, -.62, 5.75, .14, -.80, -4, 44]; C9 = [.62, 1.62, -3.95, .03, 1.80, -7.5, 36]; C10 = [1.05, .42, -2.9, .20, 1.15, -8, 56]
+C13 = [-.6, -.45, 4.6, .5, -.42, -4, 50]; C14 = [10.6, 8.5, -4.1, 0, -.75, -4.5, 66]; C15 = [.35, -1.95, .05, .05, .25, -3.2, 70]; C16 = [.35, -1.95, .10, .05, .45, -2.6, 71]; C18 = [8.2, 5.6, -1.6, 1.4, -1.10, -1.30, 58]; C18b = [3.0, .55, -.05, .05, -1.45, -.60, 50]; C18c = [4.5, .75, -2.5, .85, 1.50, -4.05, 46]; C18d = [2.25, -.50, -3.35, 2.68, -1.02, -.30, 54]
 C19 = [.66, 1.30, 4.6, .56, .62, -2.0, 46]; C19b = [.38, 1.75, 2.75, .30, 1.50, -1.2, 44]; C19c = [.78, 1.78, 2.05, .74, 1.62, -.5, 37]; C19d = [1.00, 1.66, 2.95, 1.04, 1.42, -.5, 43]
 def cam_ch(t): x = keys([(C1, X2 - 1.98), (T_ZA0 - .3, X2 - 1.85), (T_ZA + .1, X2 - 1.15), (T_PERO, X2 - .95), (T_SAL, X2 + .55), (T_ACA + .1, X2 + 1.30), (T_ACA + .55, X2 + 1.33), (T_ACA + 1.1, X2 + 1.55)], t); return [x + .1, 1.15, 4.3 + .15 * ss(T_ACA, T_ACA + .3, t), x, .17, -1, 42]
 def mv(c, *d): return [a + b for a, b in zip(c, d)] + c[len(d):]
@@ -219,9 +224,9 @@ PL = [(-9, .1, lambda t: mv(CA, *kv([(0, 0, 0, 0, 0, 0), (T_PAR, .10, .02, -.05,
  (T_L, 1.0, dr(C14, mv(C14, -.4, -.3), T_L + .8, T_MED)),
  (T_MED, 1.10, dr(C15, C16, T_DEB, T_CAE)),
  (T_VU, .92, dr(C18, mv(C18, .1, .1), T_CRA + .6, T_CLA)),
- (T_CLA - .98, .98, dr(C18b, mv(C18b, .25, .25, -.30, 0, .25, 0), T_CLA, T_CLA + 1.1)),      # el cañón hundido en el barro
+ (T_CLA - .74, .80, dr(C18b, mv(C18b, .25, .25, -.30, 0, .25, 0), T_CLA, T_CLA + 1.1)),      # el cañón hundido en el barro
  (T_CLA + .85, 1.20, dr(C18c, mv(C18c, .35, .25, .10), T_CUL - .3, T_CUL + .4)),   # la rueda girando sola
- (T_CUL + .10, .95, dr(C18d, mv(C18d, .22, .02, 0), T_CUL + 1.1, T_PUE)),   # baja a los nuestros
+ (T_CUL + .10, .95, dr(C18d, mv(C18d, .05, .02, .22), T_CUL + 1.1, T_PUE)),   # baja a los nuestros
  (T_PUE - .12, 1.05, dr(C19, mv(C19, 0, .12, -.25, 0, .12), T_PUE + .8, T_LLA + .9)),
  (T_LLA + 1.0, .95, dr(C19b, mv(C19b, 0, 0, -.12), T_NUD - .2, T_NUD + .6)),
  (T_PUES - .24, .50, dr(C19c, mv(C19c, .0, .0, -.12), T_PUES + .2, T_FIN)),
@@ -275,7 +280,7 @@ def frame(i):
     if s.vela: o["vela"] = r3(s.vela); o["velaI"] = s.velaI or 1
     return o
 # ================= ningún cambio de postura en un solo fotograma =================
-UMB = [150] * 4 + [3.5] + [6] * 3 + [.16] * 3
+UMB0 = [150] * 4 + [3.5] + [6] * 3 + [.16] * 3; UMBC = [250] * 4 + [12] + [10] * 3 + [.16] * 3   # con la actuación escrita (cad) los golpes rápidos son a propósito: solo se liman los saltos de verdad
 def _vec(c): p = c["pose"]; return p["L"]["d"] + p["R"]["d"] + [c.get("lean", 0)] + list(c.get("head", [0, 0, 0])) + list(c["foot"])
 def suaviza(Fs):
     E = {}; n = 0
@@ -283,7 +288,7 @@ def suaviza(Fs):
         vivos = set()
         for c in s["chars"]:
             if "pose" not in c: continue
-            k = c["id"]; vivos.add(k); v = _vec(c); e = E.get(k)
+            UMB = UMBC if "cad" in c else UMB0; k = c["id"]; vivos.add(k); v = _vec(c); e = E.get(k)
             if e is None: E[k] = dict(v=v, vel=[0] * 11, off=[(0, 0, 1)] * 11); continue
             sal = [0] * 11
             for j in range(11):
@@ -297,7 +302,7 @@ def suaviza(Fs):
             if k not in vivos: del E[k]
     print("suavizados", n, file=sys.stderr); return Fs
 def todos():
-    Fs = suaviza([frame(i) for i in range(round(TOT * FPS))]); d = tempfile.mkdtemp(); a, b = d + "/a.json", d + "/b.json"; json.dump(dict(F=Fs, golpes=GOLPES, HH=HH, SHY=SHY), open(a, "w"))
+    Fs = suaviza([frame(i) for i in range(round(TOT * FPS))]); d = tempfile.mkdtemp(); a, b = d + "/a.json", d + "/b.json"; json.dump(dict(F=Fs, golpes=GOLPES, HH=HH, SHY=SHY, LEGS=LEGS), open(a, "w"))
     subprocess.run(["node", os.path.join(AQUI, "mueve98.js"), a, b], check=True); return json.load(open(b))
 if __name__ == "__main__":
     m = sys.argv[1]

@@ -72,7 +72,7 @@ def brasa(a, b, g):      # la estufa cruje mientras le queda leña
     while w < b: A(m.noise(.03, 1200, 8000, .0004, .012), w, g * rng.uniform(.4, 1)); w += rng.uniform(.10, .42)
 brasa(.1, V.T_ZO, .12); brasa(V.T_VU, V.T_NO, .08); brasa(V.T_NO, V.T_NI, .05); brasa(V.T_LA + .4, V.T_P1, .05)
 # ---- 1: arranca el tubo ----
-for k in range(3): A(m.creak(.11), .02 + k * .095, .20 + .05 * k)
+for k, q in enumerate((.02, .11, .33, .43)): A(m.creak(.11), q, .19 + .04 * k)      # dos tirones: cruje, afloja, cruje más
 x = tt(.34); A(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(230 + 420 * (x / .34) ** 2) / SR)) * np.sin(np.pi * x / .34), V.T_YA - .22, .10)      # chapa que cede
 chapa(V.T_YA, .62, 430); tambor(V.T_YA, .4); A(m.noise(.5, 200, 2600, .01, .2), V.T_YA, .30); fuego(V.T_YA, .55, .42)
 fiu(V.T_YA + .10, .5, 380, 1100, .16); boing(V.T_YA + .10, .06, 320, 640, .28); chapa(V.T_PO, .55, 300); madera(V.T_PO, .6, 110); tambor(V.T_PO, .35)
