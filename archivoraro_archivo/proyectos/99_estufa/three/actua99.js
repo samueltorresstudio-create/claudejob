@@ -21,4 +21,6 @@ F.forEach((f, n) => { const t = n / FPS; for (const c of f.chars) { if (c.pest &
 for (let i = 0; i + 1 < cortes.length; i++) cuerpo(F.slice(cortes[i], cortes[i + 1]), FPS);
 for (let i = 0; i + 1 < cortes.length; i++) codos(F.slice(cortes[i], cortes[i + 1]), FPS);
 const A = tapados(F, R); if (A.length) process.stderr.write('TAPADOS:\n' + A.join('\n') + '\n');
+// media vuelta: el cuerpo se estrecha, pero nunca queda fino como un papel
+F.forEach(f => f.chars.forEach(c => { if (c.sx !== undefined && !c.rot && c.sx < .97) c.sx = +(.58 + .42 * Math.abs(c.sx)).toFixed(4); }));
 process.stdout.write(JSON.stringify(F));
