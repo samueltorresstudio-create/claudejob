@@ -115,14 +115,14 @@ crac(V.T_CAE, .25)
 for i, h in enumerate(V.HIT):
     canon(h, .52 + .05 * i); crac(h, .50); hierro(h + .01, .34, 300 + 40 * i); tambor(h, .55); boing(h + .05, .08, 300 + 60 * i, 900 + 80 * i, .3); fiu(h + .06, .45, 500, 1300 + 100 * i, .10)
     for k in range(5): madera(h + .55 + rng.uniform(0, .7), .10)
-h = V.HIT; hierro(h[0] + .30, .42, 170); madera(h[0] + .32, .4); hierro(h[1] + .78, .45, 190); tambor(h[1] + .78, .4); A(m.creak(.5), h[1] + .95, .10); plof(h[2] + .42, .45); hierro(h[2] + .42, .30, 150)
+h = V.HIT; hierro(h[0] + .30, .42, 170); madera(h[0] + .32, .4); hierro(h[1] + 1.25, .32, 190); tambor(h[1] + 1.25, .3); A(m.creak(.5), h[1] + 1.42, .10); plof(h[2] + .42, .45); hierro(h[2] + .42, .30, 150)
 fiu(h[3] + .05, .85, 420, 900, .14); fiu(h[3] + .95, .55, 1100, 240, .16); fiu(h[4] + .05, 1.0, 400, 1900, .18); gallina(h[2] + .15); gallina(h[4] + .2, .12)
 c = h[4] + 1.12; hierro(c, .70, 205); madera(c, .6); tambor(c, .7)
 for k in range(6): A(m.metal(300, .16, .05), c + .10 + .085 * k * (1 + .06 * k), .12 * .78 ** k)          # el tubo se queda temblando de pie
 A(m.creak(.35), h[4] + 1.35, .12); madera(h[4] + 1.55, .22)
 # ---- 12: la bala llega cada vez más despacio… y toca la bota (silencio) ----
 d = V.T_BOTA - V.HIT[4] - .5; x = tt(d); n = m.noise(d, 90, 620, .1, .15)[:len(x)]; x = x[:len(n)]; A(n * np.interp(x / d, (0, .5, 1), (1, .6, .18)), V.HIT[4] + .5, .26); A(m.layer(m.hit(330, 190, .06, .035), m.noise(.04, 500, 2600, .001, .02)), V.T_BOTA, .16)
-plof(V.T_MIRA + .62 + .40, .16); paso(V.T_MIRA + 1.22, .07)
+A(m.sweep(190, 95, .16, .10), V.T_MIRA - .10, .10); plof(V.T_MUS + .40, .16); paso(V.T_MUS + .60, .07); tela(V.T_MUS + .46, .10, .22)      # traga, se le cae el muslo y se rinde
 # ---- 13: remate ----
 fiu(V.T_VU, 1.1, 380, 1600, .20); polvora(V.T_PU + .05, V.T_MAS - V.T_PU + .3, .07); tela(V.T_PU - .20, .14, .2); tierra(V.T_PU + .30, .30); plof(V.T_PU + .32, .22); clic(V.T_YSI + .5, .06); clic(V.T_MAS - .22, .20); cristal(V.T_MAS - .20, .08, 2637); risa(V.T_MAS + .10, 392, .06); tambor(V.T_MAS + .72, .35); madera(V.T_MAS + .72, .25)
 # ---- mezcla ----

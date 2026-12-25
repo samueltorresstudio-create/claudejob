@@ -85,6 +85,14 @@ def anda(dist, amp=1.0, Hh=1.3):
         o[f] = [round(x * amp, 1), round(y, 1)]; o["rot" + f] = round(rt, 1)
     ph = 4 * pi * p
     return dict(hip=[round(10 * math.sin(2 * pi * p) * amp, 1), round(26 - 18 * (1 - math.cos(ph) ** 2) * amp, 1)], L=o["L"], R=o["R"], rotL=o["rotL"], rotR=o["rotR"], kneeOut=.35), math.sin(2 * pi * p)
+def pasos(dist, Hh=1.3, amp=.42, ab=55):   # andar visto de frente o de lado SIN cruzar las piernas en X: zancada corta, pies separados y rodilla alta
+    o, br = anda(dist, amp, Hh); o["L"] = [round(min(-6, o["L"][0] - ab), 1), round(o["L"][1] * 1.7, 1)]; o["R"] = [round(max(6, o["R"][0] + ab), 1), round(o["R"][1] * 1.7, 1)]; return o, br
+def curva(P, n=9):   # curva suave (Catmull-Rom) por puntos del mundo: una cuerda, no un palo
+    Q = [P[0]] + P + [P[-1]]; o = []
+    for i in range(1, len(Q) - 2):
+        a, b, c, d = Q[i - 1:i + 3]
+        for k in range(n): u = k / n; o.append(r3([.5 * (2 * b[j] + (c[j] - a[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * u ** 3) for j in range(3)]))
+    return o + [r3(P[-1])]
 def patas(a, k=1): return dict(hip=[0, 0], L=[round(-30 + 95 * a * k, 1), round(-18 - 40 * max(0, a) * k, 1)], R=[round(30 + 95 * a * k, 1), round(-18 - 40 * max(0, -a) * k, 1)], rotL=round(16 * a, 1), rotR=round(16 * a, 1), kneeOut=.3)   # piernas que cuelgan
 # ---------- terreno (igual que escenario94.js) ----------
 AY = 5.635; KX, KZ, KY = 20, -24.7, 6.1; X2 = 300; GX = [5.4, 2.7, 0, -2.7, -5.4]; ZC = -23.9; ZF = -22
@@ -154,7 +162,7 @@ C1 = T0[9] - .06; T_LAN = tw(9, "ganas,") - .30; T_VOL = tw(9, "volando.") - .02
 C2 = T0[10] - .06; T_PAS = tw(10, "pasillo") - .25; T_FI = tw(10, "cinco") - .1
 T_D = T0[11] - .22; T_CAE = tw(11, "hierro") + .02; T_UNO = tw(11, "Uno.") - .02; T_DOS = tw(11, "Dos.") - .02; T_CIN5 = tw(11, "cinco!") - .05
 HIT = [T_UNO, T_DOS, T_DOS + .36 * (T_CIN5 - T_DOS), T_DOS + .70 * (T_CIN5 - T_DOS), T_CIN5]
-T_RO = T0[12] - .22; T_BOTA = tw(12, "botas") + .10; T_MIRA = T_BOTA + .30; T_VU = T0[13] - .72; T_PU = tw(13, "puñado") - .10; T_YSI = tw(13, "«¿Y") - .02; T_MAS = ult(13)
+T_RO = T0[12] - .22; T_BOTA = tw(12, "botas") + .10; T_MIRA = T_BOTA + .30; T_MUS = T_MIRA + .12; T_VU = T0[13] - .72; T_PU = tw(13, "puñado") - .10; T_YSI = tw(13, "«¿Y") - .02; T_MAS = ult(13)
 # ================= sitios =================
 CA = [.05, 1.38, 5.5, .18, 1.42, -4, 46]; CB = [.15, 1.35, 4.9, .15, 1.12, -3, 46]; CC = [.1, 1.45, 4.9, .1, 1.02, -1.6, 46]; CD = [-8.75, 6.4, -17.0, -9.2, 5.45, -23, 48]
 CFQ = [21.5, 7.75, -17.6, 20.15, 7.05, -25.4, 50]; CGB = [21.3, 7.55, -17.6, 20.35, 7.0, -24.5, 50]; C18 = [22.6, 7.75, -18.9, 19.5, 7.0, -25.5, 47]
@@ -193,7 +201,7 @@ def cam_bol(t): z = max(bola_bol(t)[2], -5.1); k = ss(T_ROD - .1, T_ROD + .7, t)
 def cam_vuela(t): b = bola_aire(t); return V7(b[0] + .55, b[1] + .22, b[2] + 4.3, b[0] + .10, b[1] - .12, b[2], 46)   # se va con la bala, a su lado
 PL = [   # (cuándo empieza, cuánto dura el viaje, plano)
  (-9, .1, dr(V7(-.02, 1.30, 5.15, .20, 1.20, -4, 46), V7(.12, 1.40, 5.60, .22, 1.36, -4, 46), 0, T_CIN)),
- (T_CIN - .10, .65, dr(V7(-.15, 1.62, 5.5, .02, 2.55, -5, 44), V7(-.15, 1.72, 5.1, -.12, 2.85, -5, 41), T_CIN, T_SA)),
+ (T_CIN - .10, .65, dr(V7(-.15, 1.58, 5.6, .02, 1.42, -5, 50), V7(-.15, 1.62, 5.3, -.06, 1.44, -5, 49), T_CIN, T_SA)),
  (T_SA, .60, dr(V7(.06, 1.30, 5.1, .08, 1.12, -3, 47), V7(.10, 1.34, 4.65, .06, 1.13, -3, 47), T_SA, T_SUE)),
  (T_SUE + .02, .55, dr(V7(.08, 1.40, 5.0, .17, 1.02, -1.6, 46), V7(.20, 1.38, 4.75, .20, 1.04, -1.6, 46), T_SUE, T_TI)),
  (T_TI + .06, 1.02, dr(V7(-8.45, 6.30, -17.2, -8.95, 5.55, -23, 48), V7(-8.95, 6.40, -17.7, -9.15, 5.60, -23, 47), T_TI + .5, T_NOC)),
@@ -247,6 +255,7 @@ def frame(i):
         if visto(t, c, c + .13): s.fx.append(dict(t="barrido", dx=round(460 * (1 - (t - c) / .13))))
     o = dict(t=round(t, 3), mood=animo(t), p=r3(p), l=r3(l), fov=round(f, 3), chars=[c for c in s.ch if c], fx=s.fx, bgfx=s.bg, obj3=s.ob, hide=s.hide, offs={k: r3(v) for k, v in s.offs.items()}, rot={k: r3(v) for k, v in s.rot.items()}, sc=s.sc, pos={k: r3(v) for k, v in s.pos.items()}, suelo=s.suelo)
     if s.vela: o["vela"] = r3(s.vela); o["velaI"] = s.velaI or 4
+    if T_NOC + .10 < t < T_ESQ + .62: o["rev"] = 2      # cambió escenario94.js (alabarda): que el render repinte estos fotogramas
     if s.flash: o["flash"] = round(s.flash, 1); o["fp"] = r3(s.fp)
     return o
 # ================= ningún cambio de postura en un solo fotograma =================
@@ -272,11 +281,18 @@ def suaviza(Fs):
             if k not in vivos: del E[k]
     print("suavizados", n, file=sys.stderr); return Fs
 def todos():
-    Fs = suaviza([frame(i) for i in range(round(TOT * FPS))]); d = tempfile.mkdtemp(); a, b = d + "/a.json", d + "/b.json"; json.dump(dict(F=Fs, golpes=GOLPES), open(a, "w"))
+    Fs = suaviza([frame(i) for i in range(round(TOT * FPS))]); d = tempfile.mkdtemp(); a, b = d + "/a.json", d + "/b.json"; json.dump(dict(F=Fs, golpes=GOLPES, HH=HH, SHY=SHY), open(a, "w"))
     subprocess.run(["node", os.path.join(AQUI, "mueve94.js"), a, b], check=True); return json.load(open(b))
 if __name__ == "__main__":
     m = sys.argv[1]
-    if m == "frames": print(json.dumps(todos()))
+    if m == "frames":      # frames [fV_ya_pintado.json]: los fotogramas que solo cambian en un pelo la inercia de pluma o bigote (< 1°) se dejan IDÉNTICOS a los ya pintados, para no repintarlos
+        T_ = todos(); B = json.load(open(sys.argv[2])) if len(sys.argv) > 2 else []; J = json.loads(json.dumps(T_))
+        sin = lambda f: json.dumps({**f, "chars": [{k: v for k, v in c.items() if k != "vida"} for c in f["chars"]]}); vi = lambda f: [v for c in f["chars"] for v in (c.get("vida") or {}).values()]
+        for i in range(min(len(J), len(B))):
+            if J[i] != B[i] and sin(J[i]) == sin(B[i]):
+                a, b = vi(J[i]), vi(B[i])
+                if len(a) == len(b) and all(x == y or isinstance(x, (int, float)) and abs(x - y) < 1 for x, y in zip(a, b)): T_[i] = B[i]
+        print(json.dumps(T_))
     elif m == "words": print(json.dumps(WORDS, ensure_ascii=False))
     elif m == "plan": print("TOT", TOT, "cortes", round(C1, 2), round(C2, 2)); [print(l + 1, round(a, 2), LINES[l][0][:50]) for l, a in enumerate(T0)]; print({k: (round(v, 2) if not isinstance(v, list) else [round(x, 2) for x in v]) for k, v in globals().items() if k.startswith("T_") and k != "T_"})
     elif m == "key": T_ = todos(); print(json.dumps([dict(T_[min(len(T_) - 1, round(float(x) * FPS))], name=f"t{float(x):05.2f}") for x in sys.argv[2].split(",")]))
