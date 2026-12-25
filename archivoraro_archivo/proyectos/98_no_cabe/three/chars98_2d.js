@@ -67,6 +67,8 @@ function chicho98(id) { const rod = [[318, -20], [452, -7], [590, 0], [728, 7], 
   return nuca98('#54403a') + _hg(id + 'Ch', '#84675c', '#54403a', '#2a1e1b') + `<path d="M200,900 C120,560 230,250 590,240 C950,250 1060,560 980,900 C960,990 880,980 880,900 C900,780 880,640 846,580 C700,520 480,520 334,580 C300,640 280,780 300,900 C300,980 220,990 200,900Z" fill="url(#${id}Ch)" ${st98(17)} stroke-linejoin="round"/>${rod}${window.__NUCA ? '' : `<path d="M220,520 C360,440 820,440 960,520" stroke="${TKc}" stroke-width="66" fill="none"/><path d="M220,520 C360,440 820,440 960,520" stroke="#2f2724" stroke-width="44" fill="none"/>${[-1, 1].map(s => `<rect x="${590 + s * 128 - 104}" y="380" width="208" height="150" rx="62" fill="#c3ccd0" ${st98(14)}/><rect x="${590 + s * 128 - 76}" y="406" width="152" height="98" rx="42" fill="#d9b45a" ${st98(10)}/><path d="M${590 + s * 128 - 42},440 q20,-22 54,-18" stroke="#fff4cc" stroke-width="15" fill="none" stroke-linecap="round"/>`).join('')}`}`; }
 // sueste amarillo del niño: ala larga por detrás, corta por delante
 function sueste98(id) { return nuca98('#7a4a26') + _hg(id + 'Su', '#f4d880', '#dcb342', '#8f6c1c') + `<path d="M280,520 C290,300 420,214 590,212 C760,214 890,300 900,520Z" fill="url(#${id}Su)" ${st98(16)}/><path d="M440,240 C420,330 414,420 418,520 M740,240 C760,330 766,420 762,520" stroke="#a8832a" stroke-width="11" fill="none"/><path d="M96,700 C130,560 330,500 590,500 C850,500 1050,560 1084,700 C1000,690 960,650 880,630 C700,596 480,596 300,630 C220,650 180,690 96,700Z" fill="url(#${id}Su)" ${st98(16)} stroke-linejoin="round"/><path d="M220,606 C340,548 840,548 960,606" stroke="#fbeab4" stroke-width="13" fill="none" stroke-linecap="round" opacity=".8"/>`; }
+// pelo mojado y pegado del niño (cuando se le va el sueste)
+function pelo98(id) { return nuca98('#7a4a26') + `<path d="M214,700 C196,470 340,340 590,336 C840,340 984,470 966,700 C940,640 926,610 900,580 L872,720 L800,560 L742,690 L676,545 L604,700 L540,545 L470,690 L404,560 L330,716 L292,580 C262,610 240,640 214,700Z" fill="#6e4a2c" ${st98(17)} stroke-linejoin="round"/><path d="M360,460 C440,400 560,390 640,400" stroke="#a07a52" stroke-width="15" fill="none" stroke-linecap="round"/>`; }
 // ---------- REPARTO ----------
 const en98 = (tipo, ropa, pal, H, medidas, sleeve, hat, faceTop, x = {}) => Object.assign({ tipo, equip: [], ropa, pal, H, medidas, sleeve, brow: '#241814', hat, faceTop }, x);
 Object.assign(CAST82, {
@@ -75,6 +77,7 @@ Object.assign(CAST82, {
   bu: en98('gordo', 'bu98', 'BUR98', 1.34, { wt: 320, wm: 420, wb: 370, h: 780, pierna: 630, lx: 116 }, '#f2e9d2', id => borla98(id), (id, f) => mofletes98(f)),
   bv: en98('pera', 'bv98', 'CAP98', 1.26, { wt: 214, wm: 262, wb: 306, h: 780, pierna: 725, lx: 84 }, '#b9ab7c', id => capucha98(id)),
   cn: en98('pera', 'cn98', 'TAN98', 1.30, { wt: 280, wm: 350, wb: 330, h: 780, pierna: 660, lx: 108 }, '#5a4c46', id => chicho98(id)),
+  nd: en98('bajito', 'nc98', 'NIN98', .98, { wt: 190, wm: 235, wb: 270, h: 600, pierna: 400, lx: 76 }, '#e6bd4a', id => pelo98(id)),   // el niño sin sueste, empapado
   nc: en98('bajito', 'nc98', 'NIN98', .98, { wt: 190, wm: 235, wb: 270, h: 600, pierna: 400, lx: 76 }, '#e6bd4a', id => sueste98(id)),
 });
 // ---------- OBJETOS EN LA MANO (la mano cae en 0,0) ----------

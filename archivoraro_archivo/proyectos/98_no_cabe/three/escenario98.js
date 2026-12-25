@@ -61,15 +61,13 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
  const ESTR=[[0,'#54402c'],[.13,'#6e4e34'],[.42,'#835f41'],[.72,'#93704e'],[1.02,'#7c5a3e'],[1.5,'#6a4b34'],[2.4,'#5c412d']].map(([d,c])=>[d,C(c)]);
  const capa=(d,x,col)=>{const e=d+.05*Math.sin(x*1.7)+.03*Math.sin(x*4.1+1);let a=ESTR[0];for(const s of ESTR)if(e>=s[0])a=s;return col.copy(a[1]);};   // capas de tierra: se ve que está recién cavada
  const X0=-14,X1=14,NU=224;
- const zanjaDe=(pre,X0,X1,NU,zFf,zBf,D,z0,z1,rug)=>({del:tira(pre+'suelo_f',NU,28),mf:tira(pre+'muro_f',NU,14),pi:tira(pre+'piso',NU,14),mb:tira(pre==='zj_'?'atr_muro_b':pre+'muro_b',NU,8),de:tira(pre==='zj_'?'atr_suelo_b':pre+'suelo_b',NU,16),la:tira(pre+'labio',NU,1),pe:tira(pre+'pie',NU,1),
+ const zanjaDe=(pre,X0,X1,NU,zFf,zBf,D,z0,z1,rug)=>({del:tira(pre+'suelo_f',NU,28),mf:tira(pre+'muro_f',NU,14),pi:tira(pre+'piso',NU,14),mb:tira(pre==='zj_'?'atr_muro_b':pre+'muro_b',NU,8),de:tira(pre==='zj_'?'atr_suelo_b':pre+'suelo_b',NU,16),
   haz(w){const hx=u=>X0+u*(X1-X0),ta=(x,z,col,b)=>{tono(x,z,col);col.lerp(TF,b);return col;};
    const rz=(x,d)=>rug*(.035*Math.sin(x*4.3+1)+.02*Math.sin(x*9.7-d*1.3))*(1+1.2*w);
    this.del((u,v,c)=>{const x=hx(u),zf=zFf(x,w),z=z0+(zf-z0)*v,y=hf(x,z);ta(x,z,c,.55*sm(.9,1,v));return [x,y,z,x,z];});
    this.mf((u,v,c)=>{const x=hx(u),zf=zFf(x,w),y0=hf(x,zf),y1=-D(x,w),y=y0+(y1-y0)*v;capa(-y,x,c);return [x,y,zf+(v>0&&v<1?rz(x,-y):0)+.10*v,x,y];});
    this.pi((u,v,c)=>{const x=hx(u),a=zFf(x,w)+.10,b=zBf(x),z=a+(b-a)*v,y=-D(x,w)+.03*nz(x*1.3,z*1.3)*(v>0&&v<1?1:0);c.copy(TB).lerp(TF,.55+.3*sm(-.6,.8,nz2(x,z)));return [x,y,z,x,z];});
    this.mb((u,v,c)=>{const x=hx(u),zb=zBf(x),y0=hf(x,zb),y1=-D(x,w),y=y1+(y0-y1)*v;capa(-y,x,c);return [x,y,zb,x,y];});
-   this.la((u,v,c)=>{const x=hx(u),zf=zFf(x,w);c.set('#2b1c12');return [x,hf(x,zf)+(v?-.004:.026),zf+(v?.032:-.012),x,v];});   // canto fino: el borde de la zanja se lee de lejos
-   this.pe((u,v,c)=>{const x=hx(u),zf=zFf(x,w);c.set('#2b1c12');return [x,-D(x,w)+(v?.012:.045),zf+(v?.135:.088),x,v];});
    this.de((u,v,c)=>{const x=hx(u),zb=zBf(x),z=zb+(z1-zb)*v,y=hf(x,z);ta(x,z,c,.5*(1-sm(0,.12,v)));return [x,y,z,x,z];});}});
  const Z=zanjaDe('zj_',X0,X1,NU,zF,zB,FON,-6.5,5,1);
  const Z2=zanjaDe('zv_',-12,2.5,58,x=>-17.55+.3*Math.min(0,Math.sin((x-2.5)*.4)),x=>-16.45+.3*Math.min(0,Math.sin((x-2.5)*.4)),x=>.02+1.28*sm(-11.95,-10.6,x),-19,-15,.6);Z2.haz(0);
@@ -192,6 +190,10 @@ export function construir({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,terT,te
 
  // ================= COSAS SUELTAS (se colocan con pos/rot) =================
  {const m=(n,r,h)=>{const o=OBJ(n);o.torno([[r,0],[r*.86,h*.22],[r*.55,h*.62],[r*.22,h*.93],[0,h]],[0,0,0],'barroC',[0,0,0],14);for(let i=0;i<14;i++){const a=i*2.4,d=r*(.5+.62*((i*.618)%1));o.rock([Math.sin(a)*d,Math.max(.03,h*(1-d/r)*.9),Math.cos(a)*d],[.10+.06*(i%3),.08,.10],i%2?'barro8':'barroC',[i,i*2,0]);}o.fin(scene,[0,-40,0]);};m('monton1',1.15,.95);m('monton2',.8,.6);}
+ // ventana que «instalan»: dos estacas, marco y dos postigos con bisagra (vent_i, vent_d)
+ {const o=OBJ('ventana'),cy=1.28;for(const s of [-1,1]){o.box([s*.43,.86,0],[.09,1.72,.08],'tab',undefined,.015);o.box([s*.43,1.745,0],[.13,.05,.12],'tab3',undefined,.01);}
+  o.box([0,cy+.38,0],[.95,.10,.10],'tab');o.box([0,cy-.38,.03],[1.02,.09,.17],'tab3');o.fin(scene,[0,-40,0]);
+  for(const [n,s] of [['vent_i',1],['vent_d',-1]]){const h=OBJ(n);h.box([s*.19,0,0],[.37,.66,.035],'puer',undefined,.01);for(const q of [-1,1])h.box([s*.19,q*.20,.026],[.30,.17,.02],'ref1',undefined,.01);h.ell([s*.33,0,.045],[.022,.022,.022],'hierro8');h.fin(scene,[0,-40,0]);}}
  {const o=OBJ('puente');o.box([0,0,0],[.36,.07,3.0],'tab');o.box([.38,0,.05],[.34,.07,2.9],'tab3');for(const z of [-1.1,1.1])o.box([.19,-.06,z],[.78,.06,.14],'tab2');o.fin(scene,[0,-40,0]);}
  {const o=OBJ('carret');o.pris([[-.42,.62],[.46,.62],[.30,.28],[-.24,.28]],.56,[0,0,0],'oxi');o.ell([0,.64,0],[.36,.14,.24],'barroC');for(const s of [-1,1]){o.cyl([-.98,.50,s*.24],[.42,.26,s*.12],.03,'pal');o.cyl([-.22,.30,s*.22],[-.30,0,s*.22],.028,'hierro8');}o.tor([.62,.2,0],.18,.04,'goma');o.cyl([.62,.2,-.12],[.62,.2,.12],.03,'hierro8');for(const s of [-1,1])o.cyl([.40,.28,s*.12],[.62,.2,s*.1],.025,'hierro8');o.fin(scene,[0,-40,0]);}
  {const o=OBJ('cascotes');for(let i=0;i<30;i++){const a=i*2.4,d=.35+1.5*((i*.618)%1);o.rock([Math.sin(a)*d*1.25,.04,Math.cos(a)*d*.8],[.10+.10*((i*.37)%1),.08+.05*(i%3),.11],i%2?'barro8':'barroC',[i,i*2,0]);}o.fin(scene,[0,-40,0]);}

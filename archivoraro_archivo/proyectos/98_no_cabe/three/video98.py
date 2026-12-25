@@ -50,9 +50,9 @@ def tw(l, w, k=0, fin=False): L = [x for x in WORDS if x[3] == l and _n(x[2]) ==
 def ult(l): return [x for x in WORDS if x[3] == l][-1][1]
 def habla(t, a, b): return round(.22 + .62 * math.sin(t * 9.3) ** 2, 2) if a <= t < b else None
 # ================= personajes =================
-HH = dict(al=1.28, sg=1.40, bu=1.34, bv=1.26, cn=1.30, nc=.98)
-_H = dict(al=(790, 680), sg=(840, 700), bu=(780, 630), bv=(780, 725), cn=(780, 660), nc=(600, 400)); SHY = {w: (2294 - h - p, 2304 - h - p) for w, (h, p) in _H.items()}   # hombros: salen de medidas.h y medidas.pierna (chars98_2d.js)
-SUB = dict(al=.173, sg=.049, bu=.150, bv=.450, cn=0, nc=0)   # lo que han subido los hombros al alargar las piernas (las alturas de mano se escriben respecto al cuerpo de antes)
+HH = dict(al=1.28, sg=1.40, bu=1.34, bv=1.26, cn=1.30, nc=.98, nd=.98)
+_H = dict(al=(790, 680), sg=(840, 700), bu=(780, 630), bv=(780, 725), cn=(780, 660), nc=(600, 400), nd=(600, 400)); SHY = {w: (2294 - h - p, 2304 - h - p) for w, (h, p) in _H.items()}   # hombros: salen de medidas.h y medidas.pierna (chars98_2d.js)
+SUB = dict(al=.173, sg=.049, bu=.150, bv=.450, cn=0, nc=0, nd=0)   # lo que han subido los hombros al alargar las piernas (las alturas de mano se escriben respecto al cuerpo de antes)
 F = lambda x, y, **k: dict(d=[round(x, 1), round(y, 1)], hand="fist", **k)
 def M(who, dx, dy, lado, lean=0, real=0, **k):   # mano a dx metros a la derecha DE LA CÁMARA y dy de altura desde los pies (deshace la inclinación del cuerpo)
     s = 1700 / HH[who]; dy += 0 if real else SUB[who]
@@ -150,7 +150,7 @@ NB = 9; DB = (T_CAL - T_CAVA) / (NB - 1); BL = [T_CAVA + DB * j for j in range(N
 T_B = T0[6] - .42; T_ALB = tw(6, "«el") - .08; T_2 = tw(6, "«Albañil,"); T_VEN = tw(6, "ventana?»") - .06
 T_SOL = T0[7] - .30; T_VT = T_SOL + .72; T_MIRA = tw(7, "mira") - .10; T_RIS = tw(7, "parte") - .10; T_PASO = tw(7, "«¡Nos")
 T_CIE = T0[8] - .16; T_ARR = ult(8) - .10
-C1 = T0[9] - .06; T_ZA0 = tw(9, "pasas") - .12; T_ZA = tw(9, "zancada.") - .02; T_PERO = tw(9, "Pero") - .1; T_SAL = tw(9, "ancho…") + .10; T_ACA = tw(9, "acabas") + .02
+C1 = T0[9] - .06; T_ZA0 = tw(9, "pasas") - .12; T_ZA = tw(9, "zancada.") - .02; T_PERO = tw(9, "Pero") - .1; T_SAL = tw(9, "ancho…") + .10; T_ACA = tw(9, "acabas") - .06
 C2 = T0[10] - .24; T_TIE = tw(10, "tiembla.") - .25; T_COR = tw(10, "Todos") - .02; T_YEL = tw(10, "él") - .05; T_QUI = tw(10, "quita") + .16; T_PAL = tw(10, "palada") + .12
 T_L = T0[11] - .62; T_MOR = tw(11, "morro…"); T_MED = tw(11, "asoma", 1) - .30; T_DEB = tw(11, "debajo") - .05; T_EQ = ult(11) + .12
 T_CAE = T0[12] - .36; T_CRA = T0[12] + .02; T_VU = T_CRA - .03; T_CLA = tw(12, "clava") + .10; T_CUL = tw(12, "culo") - .10
@@ -196,18 +196,21 @@ def V7(*a): return list(a)
 def dr(a, b, t0, t1): return lambda t: mix(a, b, ss(t0, t1, t))
 def rig(t): return .026 * N(t * 1.25, 1), .022 * N(t * 1.05, 5)
 # ================= cámara =================
-CA = [-.25, .15, 5.62, .02, -.13, -4, 43]; CB = [1.0, .15, 6.9, -.14, -.20, -4, 40]; CC = [-.05, .0, 5.6, .42, -.30, -4, 43]; CP = [19.2, 2.75, -13.4, 0, .02, -16.75, 38]; CN = [.3, .45, 6.1, .0, -.35, -4.6, 45]
-C6 = [-4.4, 2.35, .05, .3, -1.35, -.85, 54]; C8 = [-5.1, 3.7, -3.9, .3, -1.40, -1.75, 56]; C7 = [.0, -.62, 5.4, .08, -.80, -4, 44]; C9 = [.62, 1.62, -3.95, .03, 1.80, -7.5, 36]; C10 = [1.05, .42, -2.9, .20, 1.15, -8, 56]
-C13 = [-.6, -.45, 4.6, .5, -.42, -4, 50]; C14 = [10.6, 8.5, -4.1, 0, -.75, -4.5, 66]; C15 = [.35, -1.95, .05, .05, .25, -3.2, 70]; C16 = [.35, -1.95, .10, .05, .45, -2.6, 71]; C18 = [7.0, 5.1, -1.0, 0, -1.10, -1.60, 58]; C18b = [8.3, 6.0, -1.25, 0, -.52, -1.95, 58]; C19 = [.90, 1.95, 5.75, .88, 1.02, -2.0, 44]
-def cam_ch(t): x = keys([(C1, X2 - 1.98), (T_ZA0 - .3, X2 - 1.85), (T_ZA + .1, X2 - 1.15), (T_PERO, X2 - .95), (T_SAL, X2 + .55), (T_ACA + .1, X2 + 1.35)], t); return [x + .1, 1.15, 4.3 - .25 * ss(T_ACA, T_ACA + .6, t), x, .17, -1, 42 - 2 * ss(T_ACA, T_ACA + .6, t)]
+CA = [-.25, .15, 5.62, .02, -.13, -4, 43]; CB = [.90, .15, 7.0, -.26, -.20, -4, 40]; CC = [-.05, .0, 5.6, .42, -.30, -4, 43]; CP = [19.2, 2.75, -13.4, 0, .02, -16.75, 38]; CN = [.3, .45, 6.1, .0, -.35, -4.6, 45]
+C8 = [-2.95, 1.05, -2.35, .6, -1.22, -2.14, 64]; C7 = [.10, -.62, 5.75, .14, -.80, -4, 44]; C9 = [.62, 1.62, -3.95, .03, 1.80, -7.5, 36]; C10 = [1.05, .42, -2.9, .20, 1.15, -8, 56]
+C13 = [-.6, -.45, 4.6, .5, -.42, -4, 50]; C14 = [10.6, 8.5, -4.1, 0, -.75, -4.5, 66]; C15 = [.35, -1.95, .05, .05, .25, -3.2, 70]; C16 = [.35, -1.95, .10, .05, .45, -2.6, 71]; C18 = [7.0, 5.1, -1.0, 0, -1.10, -1.60, 58]; C18b = [3.0, .55, -.05, .05, -1.45, -.60, 50]; C18c = [4.5, .75, -2.5, .85, 1.50, -4.05, 46]; C18d = [.18, -.42, -.06, 2.9, -.95, -.42, 64]
+C19 = [.66, 1.30, 4.6, .56, .62, -2.0, 46]; C19b = [.38, 1.75, 2.75, .30, 1.50, -1.2, 44]; C19c = [.78, 1.78, 2.05, .74, 1.62, -.5, 37]; C19d = [1.00, 1.66, 2.95, 1.04, 1.42, -.5, 43]
+def cam_ch(t): x = keys([(C1, X2 - 1.98), (T_ZA0 - .3, X2 - 1.85), (T_ZA + .1, X2 - 1.15), (T_PERO, X2 - .95), (T_SAL, X2 + .55), (T_ACA + .1, X2 + 1.30), (T_ACA + .55, X2 + 1.33), (T_ACA + 1.1, X2 + 1.55)], t); return [x + .1, 1.15, 4.3 + .15 * ss(T_ACA, T_ACA + .3, t), x, .17, -1, 42]
 def mv(c, *d): return [a + b for a, b in zip(c, d)] + c[len(d):]
-PL = [(-9, .1, dr(CA, mv(CA, .42, .06, -.20, .36, .07), 0, T_SG)),
+def cam6(t):   # de noche, a su lado: baja al foso y le sigue según avanza
+    w = lin(T_CAVA, T_CAL, t); z = .28 - 3.0 * w; q = ss(T_CAVA - .5, T_CAVA + .3, t); return [-2.35, .55 - .30 * q, -.24 - 1.75 * w, .45, -1.05 - .22 * w, z + .10 - .32 * q, 53]
+PL = [(-9, .1, lambda t: mv(CA, *kv([(0, 0, 0, 0, 0, 0), (T_PAR, .10, .02, -.05, .10, .02), (T_TRI + .3, .02, .03, -.12, .02, .03), (T_TRI + 1.5, -.12, .04, -.20, -.18, .05), (T_SG, .20, .06, -.20, .14, .07)], t))),
  (T_SG + .02, .62, dr(CB, mv(CB, -.05, 0, -.35), T_SG, T0[2])),
  (T0[2] - .30, .60, dr(CC, mv(CC, .05, .04, -.30), T0[2], T_P)),
  (T_P, 1.15, dr(mv(CP, .3, .1, 0, 0, 0, -1.45), mv(CP, -.5, -.1, .1), T_P1 - .2, T_RAY)),
  (T_N, 1.20, dr(CN, mv(CN, 0, -.03, -.35), T_N + 1, T_R)),
- (T_R, 1.10, dr(C6, mv(C6, .30, -.12), T_R + .6, T_CAVA + .6)),
- (T_AMA - .35, 1.75, dr(C8, mv(C8, -.35, .15), T_AMA + 1, T_B)),
+ (T_R, 1.10, cam6),
+ (T_AMA - .35, 1.75, dr(C8, mv(C8, .25, -.05, .05, 0, 0, .12), T_AMA + 1.3, T_B)),
  (T_B, 1.05, dr(C7, mv(C7, .05, 0, -.25), T_B + .6, T_SOL)),
  (T_VT, 1.22, dr(C9, mv(C9, -.10, .02, -.45), T_VT + 1, T_CIE)),
  (T_CIE + .06, .62, dr(C10, mv(C10, .0, .0, .25, 0, .10, 0, 4), T_CIE + .5, C1)),
@@ -216,14 +219,19 @@ PL = [(-9, .1, dr(CA, mv(CA, .42, .06, -.20, .36, .07), 0, T_SG)),
  (T_L, 1.0, dr(C14, mv(C14, -.4, -.3), T_L + .8, T_MED)),
  (T_MED, 1.10, dr(C15, C16, T_DEB, T_CAE)),
  (T_VU, .92, dr(C18, mv(C18, .1, .1), T_CRA + .6, T_CLA)),
- (T_CLA + .45, 1.30, dr(C18b, mv(C18b, .2, .1), T_CUL, T_RE)),
- (T_RE, 1.30, dr(C19, mv(C19, .0, .10, -.42, -.02, .08), T_LLA, TOT))]
+ (T_CLA - .98, .98, dr(C18b, mv(C18b, .25, .25, -.30, 0, .25, 0), T_CLA, T_CLA + 1.1)),      # el cañón hundido en el barro
+ (T_CLA + .85, 1.20, dr(C18c, mv(C18c, .35, .25, .10), T_CUL - .3, T_CUL + .4)),   # la rueda girando sola
+ (T_CUL + .10, .95, dr(C18d, mv(C18d, .22, .02, 0), T_CUL + 1.1, T_PUE)),   # baja a los nuestros
+ (T_PUE - .12, 1.05, dr(C19, mv(C19, 0, .12, -.25, 0, .12), T_PUE + .8, T_LLA + .9)),
+ (T_LLA + 1.0, .95, dr(C19b, mv(C19b, 0, 0, -.12), T_NUD - .2, T_NUD + .6)),
+ (T_PUES - .24, .50, dr(C19c, mv(C19c, .0, .0, -.12), T_PUES + .2, T_FIN)),
+ (T_FIN - .22, .60, dr(C19d, mv(C19d, .02, .0, -.12), T_FIN + .3, TOT))]
 def ang(v): d = [v[3] - v[0], v[4] - v[1], v[5] - v[2]]; return v[:3], math.atan2(d[0], -d[2]), math.atan2(d[1], math.hypot(d[0], d[2])), v[6]
 def funde(A, B, k, k2, largo=False):   # se mueve el sitio y gira la vista por el camino corto (nunca pasa por «mirar a sus pies»)
     a, ya, pa, fa = ang(A); b, yb, pb, fb = ang(B); dy = (yb - ya + pi) % (2 * pi) - pi; dy += 2 * pi if largo else 0; y = ya + dy * k2; q = pa + (pb - pa) * k2; p = mix(a, b, k); return [p[0], p[1], p[2], p[0] + math.sin(y) * math.cos(q) * 5, p[1] + math.sin(q) * 5, p[2] - math.cos(y) * math.cos(q) * 5, fa + (fb - fa) * k]
 
-SUBE = {T_P: 2.6, T_N: 1.6, T_R: .5, T_B: .8, T_VT: .9, T_L: 1.0, T_RE: 1.0, T_MED: .5}
-GIRO = {T_R: (.35, 1), T_B: (0, .62), T_L: (.42, 1), T_P: (0, .95), T_VT: (.1, 1), T_VU: (.12, .95), T_RE: (0, .9)}
+SUBE = {T_P: 2.6, T_N: 1.6, T_R: .5, T_B: .8, T_VT: .9, T_L: 1.0, T_MED: .5, T_PUE - .12: 1.9, T_CUL + .10: .5}
+GIRO = {T_R: (.35, 1), T_B: (0, .62), T_L: (.42, 1), T_P: (0, .95), T_VT: (.1, 1), T_VU: (.12, .95), T_CUL + .10: (0, .74)}
 LARGO = {T_P}
 def camara(t):
     i = max(j for j, p in enumerate(PL) if p[0] <= t); v = PL[i][2](t); j = i; pend = []
@@ -251,13 +259,13 @@ def frame(i):
     t = i / FPS; s = S(); s.i = i; s.t = t; s.ch, s.fx, s.bg, s.ob, s.hide, s.offs, s.rot, s.sc, s.pos = [], [], [], [], [], {}, {}, {}, {}; s.vela = None; s.velaI = None; s.ex = {}
     p, l, f = camara(t); CAM = list(p) + list(l) + [f]
     if C1 <= t < C2: charco(t, s)
-    else: tanq(t, s); derriba(t, s); mirones(t, s); parada(t, s); cava(t, s); burla(t, s); chofer(t, s); temblor(t, s); caida(t, s); remate(t, s)
+    else: tanq(t, s); derriba(t, s); mirones(t, s); parada(t, s); cava(t, s); burla(t, s); chofer(t, s); temblor(t, s); caida(t, s); asoman(t, s); remate(t, s)
     corte = p[2] > .75 and t < T_CRA and not C1 <= t < C2 and l[2] < p[2]
     s.hide += ["atr_"] if corte else []; s.hide += ["pf", "sf"] if t > T_R + .4 else []
     if C1 - .3 < t < C2: s.hide += ["agua"]
     if visto(t, T_R + .4, T_B + .5): s.hide += ["bandera"]      # el mástil se cruzaba por delante de la cámara
     for a, d in VIAJES:
-        if a != T_RE and visto(t, a + .1, a + d - .1) or a == T_RE and visto(t, a + .1, a + d - .3): s.fx.append(dict(t="zoomb", k=round(.13 * hop((t - a - .1) / (d - .2)), 3), x=540, y=880))
+        if a < T_VU + .01 and visto(t, a + .1, a + d - .1): s.fx.append(dict(t="zoomb", k=round(.13 * hop((t - a - .1) / (d - .2)), 3), x=540, y=880))
     for c in (C1, C2):
         if visto(t, c, c + .13): s.fx.append(dict(t="barrido", dx=round(460 * (1 - (t - c) / .13))))
     y, z, th, ca, to, vi, tr = tanque(t); s.pos["tanque"] = [0, y, z]; s.rot["tanque"] = [th, 0, 0]; nk = 0 if C1 <= t < C2 or t >= C2 else noche_k(t)

@@ -60,18 +60,24 @@ def terrones(a, n, d, g=.06):
     for k in range(n): q = a + rng.uniform(0, d); A(m.layer(m.hit(rng.uniform(170, 300), 90, .06, .035), m.noise(.05, 300, 2200, .001, .03) * .7), q, g * rng.uniform(.4, 1))
 # ---- música: siempre algo debajo, menos en el segundo de equilibrio ----
 MO.optA(m, 0, V.T_SG, .85); MO.optA(m, V.T_SG, V.T_P, .65); MO.optA(m, V.T_P, V.T_N, .75, mel=False); MO.optA(m, V.T_N, V.T_PARA, .5, mel=False); MO.optA(m, V.T_PARA + .35, V.T_CAL, .7); MO.optA(m, V.T_CAL + .1, V.T_VT, .9); MO.optA(m, V.T_VT, V.T_CIE - .02, .8)
-MO.optA(m, V.T_CIE + .1, V.C1 - .08, .5, mel=False); MO.optA(m, V.C1 + .05, V.C2 - .08, .85); MO.optA(m, V.C2, V.T_L, .5, mel=False); MO.optA(m, V.T_L, V.T_EQ - .05, .35, mel=False); MO.optA(m, V.T_CLA + .5, V.T_RE, .6, mel=False); MO.optA(m, V.T_RE, TOT - .05, .9)
+MO.optA(m, V.T_CIE + .1, V.C1 - .08, .5, mel=False); MO.optA(m, V.C1 + .05, V.C2 - .08, .85); MO.optA(m, V.C2, V.T_L, .5, mel=False); MO.optA(m, V.T_L, V.T_EQ - .05, .35, mel=False); MO.optA(m, V.T_CLA + .5, V.T_CUL + .9, .55, mel=False); MO.optA(m, V.T_PUE + .1, TOT - .05, .9)
 m.amb(m.bed_noise(150, 1000, .5, .2), 0, V.T_EQ, .012); m.amb(m.bed_noise(150, 1000, .5, .2), V.T_CRA, TOT, .012)
 # ---- 1: derriba la pared de su propia trinchera ----
 crac(0, .45); madera(.0, .55); hierro(.0, .22, 700); madera(.24, .60); tambor(.24, .45); tierra(.26, .30); plof(.42, .30); plof(.55, .24); madera(.48, .40); pasos(.42, .95, .22, .10); ralenti(.8, V.T_SG + 1, .035)
 for a in (V.T_PAR, V.T_TRI): fiu(a - .16, .16, 400, 1300, .16); hierro(a, .26, 720); crac(a, .45)
 madera(V.T_PAR + .51, .60); tambor(V.T_PAR + .51, .45); tierra(V.T_PAR + .53, .28); madera(V.T_PAR + .60, .25)
 for j in range(6): plof(V.T_TRI + .52 + .06 * j, .30 - .02 * j)
-tierra(V.T_TRI + .55, .24); clic(V.T_TRI + .66, .08); A(m.creak(.35), V.T_TAN - .1, .16); hierro(V.T_TAN + .30, .16, 300); tela(V.T_TAN, .09, .3); boing(V.T_TAN + .5, .05, 300, 430, .3)
+tierra(V.T_TRI + .55, .24); clic(V.T_TRI + .52, .10); pasos(V.T_TRI + .55, V.TJ[0] - .1, .16, .10); clic(V.TJ[0] - .06, .16)
+for a in V.TJ: A(m.creak(.20), a - .02, .34); madera(a + .02, .22)
+crac(V.TL, .55); fiu(V.TL + .05, .40, 700, 260, .12); madera(V.TL + .46, .62); tambor(V.TL + .46, .45); tierra(V.TL + .48, .30)
+for j in range(4): plof(V.TL + .56 + .07 * j, .24)
+hierro(V.TB, .42, 560); plof(V.TB + .01, .34); boing(V.TB + .02, .08, 420, 250, .3); plof(V.TB + .50, .30)
+clic(V.TH - .34, .12); madera(V.TH - .33, .16); fiu(V.TH - .05, .55, 420, 1500, .20); madera(V.TH + .62, .36); boing(V.TH + .10, .06, 500, 320, .25)
 # ---- 2: el sargento ----
 pasos(V.T_SG, V.T_AG - .05, .14, .17); tela(V.T_AG, .45, .25); boing(V.T_AG + .05, .13, 200, 620, .35); tambor(V.T_AG + .02, .3)
 for a, q in V.ZAR: tela(a + .10, .15 + .08 * abs(q), .16); clic(a + .13, .07)
 paso(V.T_SU + .13, .4); plof(V.T_SU + .12, .3); hierro(V.T_SU + .16, .12, 700); pasos(V.T_SU + .16, V.T_SU + .55, .13, .10)
+for b in V.BG: fiu(b - .12, .12, 500, 1100, .08); pala(b, .26); terrones(b + .1, 4, .3, .08)      # sigue dándole a la pala en el aire
 # ---- 3: así no cabe ----
 tela(T0[2] + .45, .14, .25); clic(T0[2] + .75, .12)
 for a in (.05, .45): hierro(V.T_ASI + a + .05, .07, 640)
@@ -89,7 +95,9 @@ for j, b in enumerate(V.BL):
     if j: A(MO.pluck(MO.NT((0, 2, 4, 5, 7, 9, 11, 12, 14)[j], 262)), b, .07); madera(b + .24, .20)
 fiu(V.T_AMA - .35, 1.4, 300, 1700, .19); gallo(V.T_AMA + .50, .10); cristal(V.T_AMA + .55, .05, 1568); boing(V.T_CAL - .5, .06, 420, 760, .28); hierro(V.T_CAL + .46, .14, 740); tambor(V.T_CAL + .02, .3)
 # ---- 7: «el albañil» ----
-fiu(V.T_B, .75, 1200, 420, .15); pasos(V.T_B + .1, V.T_B + 1.1, .16, .14); pasos(V.T_B + .25, V.T_B + 1.35, .15, .10); risa(V.T_ALB + .1, 294, .08); risa(V.T_ALB + .7, 440, .06); madera(V.T_2 - .08, .14); fiu(V.T_2 - .08, .3, 400, 900, .10); clic(V.T_2 + .22, .10); risa(V.T_VEN + .45, 330, .07); risa(V.T_VEN + .62, 440, .06); boing(V.T_VEN + .2, .05, 330, 420, .3)
+fiu(V.T_B, .75, 1200, 420, .15); pasos(V.T_B + .1, V.T_B + 1.1, .16, .14); pasos(V.T_B + .25, V.T_B + 1.35, .15, .10); risa(V.T_ALB + .1, 294, .08); risa(V.T_ALB + .7, 440, .06); fiu(V.T_2 - .16, .2, 400, 900, .10); madera(V.TV0, .50); tambor(V.TV0, .25); tierra(V.TV0 + .02, .16); A(m.creak(.22), V.TV1, .22); clic(V.TV1 + .24, .14); A(m.creak(.12), V.TV2, .14); madera(V.TV2 + .13, .36); clic(V.TV2 + .14, .14)
+for a in V.NUD: madera(a, .34); clic(a, .12)
+A(m.creak(.16), V.TV3, .20); clic(V.TV3 + .18, .12); pala(V.TV2 + .02, .24); fiu(V.TEC - .12, .4, 380, 1100, .16); tierra(V.TLL, .46); tierra(V.TLL + .04, .34); terrones(V.TLL, 12, .5, .16); boing(V.TLL + .08, .07, 460, 260, .3)
 # ---- 8: el del tanque se parte ----
 fiu(V.T_VT, 1.0, 420, 1500, .18); A(m.creak(.25), V.T_MIRA, .26); hierro(V.T_MIRA + .24, .26, 420); A(m.sweep(700, 420, .3, .2), V.T_MIRA + .45, .05)
 for a, f in ((V.T_RIS + .05, 262), (V.T_RIS + .55, 294), (V.T_PASO + .75, 262)): risa(a, f, .08)
@@ -99,7 +107,7 @@ hierro(V.T_CIE + .11, .50, 300); tambor(V.T_CIE + .11, .3)
 A(np.sin(2 * np.pi * np.cumsum(np.linspace(28, 74, int(.7 * SR))) / SR) * np.linspace(.3, 1, int(.7 * SR)), V.T_ARR - .45, .22); canon(V.T_ARR, .38); psss(V.T_ARR, .14, .5); cadenas(V.T_ARR, V.C1, .30, lambda t: .75 + .3 * V.ss(V.T_ARR, V.C1, t)); tiembla(V.T_ARR, V.C1, .12)
 # ---- 10: el charco ----
 fiu(V.C1 - .10, .22, 600, 2300, .2); boing(V.C1 + .35, .06, 420, 620, .3); pasos(V.T_ZA0 - .8, V.T_ZA0 - .1, .17, .10); boing(V.T_ZA0, .12, 300, 900, .38); paso(V.T_ZA, .34); clic(V.T_ZA + .02, .08); cristal(V.T_ZA + .2, .06, 2093); pasos(V.T_PERO + .05, V.T_PERO + .75, .17, .10); boing(V.T_PERO + .85, .06, 500, 380, .4); pasos(V.T_SAL - .42, V.T_SAL - .05, .11, .12); boing(V.T_SAL, .13, 280, 820, .42); A(m.sweep(900, 420, .3, .2), V.T_ACA - .32, .05)
-A(m.layer(m.noise(.9, 250, 5200, .003, .28), m.hit(190, 55, .3, .14)), V.T_ACA, .75); plof(V.T_ACA, .45); A(m.noise(1.0, 1500, 8000, .05, .35), V.T_ACA + .12, .16)
+A(m.layer(m.noise(.9, 250, 5200, .003, .28), m.hit(190, 55, .3, .14)), V.T_ACA, .75); plof(V.T_ACA, .45); A(m.noise(1.0, 1500, 8000, .05, .35), V.T_ACA + .12, .16); plof(V.T_ACA + .34, .16); A(m.layer(m.noise(.5, 300, 3000, .12, .2)), V.T_ACA + .58, .22); pasos(V.T_ACA + .75, V.T_ACA + 1.1, .16, .10)
 for k in range(7): A(m.sweep(rng.uniform(700, 1100), rng.uniform(1200, 1700), .06, .04), V.T_ACA + .35 + k * .11 + rng.uniform(0, .05), .05)
 # ---- 11: tiembla todo; todos corren; él, una palada más ----
 fiu(V.C2 - .10, .22, 2100, 500, .2); cadenas(V.C2, V.T_EQ, .26, lambda t: .55 + .5 * V.ss(V.C2, V.T_MED, t) - .75 * V.ss(V.T_DEB, V.T_EQ, t)); tiembla(V.C2, V.T_EQ, .15); pala(V.C2 + .30, .26); tierra(V.C2 + .72, .16); terrones(V.T_TIE, 22, 3.2, .09)
@@ -114,13 +122,14 @@ for k in range(14): madera(c + .12 + rng.uniform(0, .9), .12 * rng.uniform(.5, 1
 terrones(c + .3, 26, 1.4, .16); A(m.noise(1.6, 500, 3500, .2, .6), c + .3, .10); crujido(c + .95, .6, .22)
 c = V.T_CLA + .12; crujido(V.T_CLA - .12, .22, .20); A(m.layer(m.noise(.35, 90, 900, .004, .15), m.hit(130, 38, .5, .22)), c, .85); plof(c, .60); hierro(c + .01, .40, 170); tierra(c + .06, .40); terrones(c + .15, 14, .8, .14)
 for k in range(7): A(m.metal(150, .22, .07), c + .10 + .11 * k * (1 + .05 * k), .17 * .76 ** k)          # se queda cabeceando
-fiu(V.T_CLA + .45, .9, 500, 900, .09); boing(V.T_CUL, .10, 240, 560, .4); clic(V.T_CUL + .05, .06)
+fiu(V.T_CLA + .85, .9, 420, 1000, .10); boing(V.T_CUL, .10, 240, 560, .4); clic(V.T_CUL + .05, .06)
 for k in range(6): hierro(V.T_CUL + .10 + .24 * k * (1 + .12 * k), .10 * .82 ** k, 330)      # las cadenas giran en el aire y se van parando
-psss(V.T_CUL + .3, .08, 1.0)
+psss(V.T_CUL + .3, .06, .8)
+for k in range(3): A(m.creak(.22), V.T_RE - .05 + .36 * k, .055 * .8 ** k)      # en el silencio solo chirría la rueda, cada vez más despacio
+for (_, a, *_r) in V.AS: paso(a + .15, .07); paso(a + .42, .08)
 # ---- 13: remate, toc toc toc ----
-fiu(V.T_RE, 1.15, 420, 1500, .18); pasos(V.T_RE + .5, V.T_ACE - .05, .21, .12)
-for a in np.arange(V.T_ACE + .05, V.T_LLA + .5, .23): madera(a, .13)
-A(m.creak(.3), V.T_ACE + .3, .10)
+fiu(V.T_PUE - .12, 1.0, 420, 1300, .16); pasos(V.T_PUE - .1, V.TS[0], .15, .13); tela(V.TS[0] + .1, .18, .3); tierra(V.TS[1] - .1, .18); fiu(V.TS[2] - .02, .18, 900, 380, .14); plof(V.TS[2] + .10, .32); terrones(V.TS[2], 8, .5, .14); tela(V.TS[3], .22, .35)
+paso(V.TS[4], .22); madera(V.TS[5] + .06, .34); A(m.creak(.25), V.TS[5] + .1, .12); tela(V.TS[5] + .28, .16, .2); clic(V.TS[5] + .55, .08)
 for j, a in enumerate(V.TOC): hierro(a, .62, 520); A(m.tone(260, .16, .001, .06, harm=(1, 2.7)), a, .22)
 tela(V.T_PUES - .15, .10, .2); A(m.creak(.32), V.T_FIN + .12, .22); hierro(V.T_FIN + .50, .10, 460); cristal(V.T_FIN + .14, .08, 2637); risa(V.T_FIN + .35, 392, .06); tambor(V.T_FIN + .95, .35)
 # ---- mezcla ----
