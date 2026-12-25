@@ -95,31 +95,43 @@ for q in (0, .20, .40, .60): paso(V.T_SA + q, .20)
 dientes(V.T_SA + .7, V.T_HIE - .1, .16); A(m.creak(.14), V.T_HIE - .50, .10); fiu(V.T_HIE - .34, .32, 1900, 700, .10)
 chapa(V.T_HIE, .50, 820); hielo(V.T_HIE + .01, .42, 14); boing(V.T_HIE + .04, .09, 420, 240, .3)
 for k in range(5): A(m.tone(rng.uniform(2400, 4200), .16, .0008, .05), V.T_HIE + .75 + rng.uniform(0, .5), .05)
-soplo(V.T_NOS - .2, .10); golpenieve(V.T_PAT, .30); madera(V.T_PAT, .50, 120); tambor(V.T_PAT, .22); boing(V.T_TU, .09, 260, 520, .22); tela(V.T_TU, .18)
-A(m.hit(170, 70, .26, .11), V.T_CAR, .26); fuego(V.T_CAR + .05, .42, .32); A(m.noise(.3, 250, 1800, .01, .13), V.T_CAR, .18)
-fiu(V.T_IN, .5, 900, 420, .08); soplo(V.T_EL - .22, .09); fiu(V.T_LUE, .42, 420, 1150, .14); chapa(V.T_LUE + .40, .13, 340); cristal(V.T_LUE + .55, .05, 1568); dientes(V.T_IN + .6, V.T_NO - .1, .10)
+soplo(V.T_NOS - .2, .10); tela(V.T_GR, .34)
+for k in range(7): tela(V.T_GR + .14 + k * .143, .20, .16)      # lo zarandea
+hielo(V.T_ROM, .40, 12)
+for q in (0, .13, .26): paso(V.T_SU + q, .18)
+fiu(V.T_CG, .40, 380, 900, .14); chapa(V.T_CG, .16, 420)
+for k in (0, 1): chapa(V.T_PON + .02 + .28 * k, .46, 330 + 50 * k); clic(V.T_PON + .02 + .28 * k, .16)      # no encaja: clonc, clonc
+A(m.creak(.20), V.T_BON - .28, .16); chapa(V.T_BON, .55, 760); boing(V.T_BON + .03, .10, 420, 220, .28)
+A(m.noise(.32, 200, 1500, .22, .1), V.T_ALU - .30, .20); golpenieve(V.T_ALU, .75); tambor(V.T_ALU, .4); golpenieve(V.T_ALU + .07, .5); A(m.noise(.8, 300, 3000, .01, .35), V.T_ALU + .05, .18)
+for k in range(8): nieve(V.T_ALU + .2 + rng.uniform(0, .6), .09)
+fiu(V.T_IN, .5, 900, 420, .08); soplo(V.T_EL - .22, .09); fiu(V.T_LUE, .42, 420, 1150, .14); zumb(V.T_LUE + .16, .16); chapa(V.T_LUE + .40, .24, 340); cristal(V.T_LUE + .55, .05, 1568); dientes(V.T_IN + .6, V.T_NO - .1, .10)
 # ---- 4: el alambre ----
 fiu(V.T_NO, .55, 1200, 480, .13)
 for q in (.12, .34, .56): paso(V.T_NO + q, .18)
 chapa(V.T_NO + .66, .26, 330); madera(V.T_NO + .66, .26, 130); clic(V.T_NO + .62, .14); A(m.metal(1500, .2, .06), V.T_NO + .64, .10)
 w = V.T_AL0; n = 0
-while w < V.T_AL1 - .05: alambre(w, .20); A(MO.pluck(MO.NT(int(2 + n * .9), 523)), w + .04, .06); w += .36 - .012 * n + rng.uniform(-.03, .03); n += 1      # cada vuelta, un tono más arriba
-cristal(V.T_AL1, .09, 2093); fiu(V.T_PL - .50, .36, 380, 980, .15); A(m.creak(.2), V.T_PL - .48, .10)
+while w < V.T_TI - .05: alambre(w, .20); A(MO.pluck(MO.NT(int(2 + n * .9), 523)), w + .04, .06); w += .36 - .012 * n + rng.uniform(-.03, .03); n += 1      # cada vuelta, un tono más arriba
+for k in range(13): paso(V.T_AL0 + .16 + k * .165, .13)      # corre alrededor
+golpenieve(V.T_AL0 + .14, .20); A(m.creak(.34), V.T_TI + .10, .20); x = tt(V.T_SN - V.T_TI); A(np.sin(2 * np.pi * np.cumsum(700 + 900 * (x / x[-1]) ** 2) / SR) * (x / x[-1]), V.T_TI, .10); clic(V.T_SN, .34); boing(V.T_SN, .13, 900, 380, .35); cristal(V.T_SN + .02, .09, 2093)      # estira y ¡tang!
+fiu(V.T_PL - .42, .30, 380, 980, .16)
 chapa(V.T_PL, .50, 260); madera(V.T_PL, .75, 95); tambor(V.T_PL, .65); golpenieve(V.T_PL + .01, .45)
+for k, d in enumerate((.36, .40, .43, .47, .52, .56)): madera(V.T_PL + d, .30 - .03 * k, 120 + 25 * k)      # las tablas vuelven a caer
+for a in (V.T_PL + .40, V.T_PL + .45): paso(a, .22)
 for k in range(7): nieve(V.T_PL + .25 + rng.uniform(0, .6), .08)
 fiu(V.T_CIE, .75, 420, 1300, .11); cristal(V.T_CIE + .55, .06, 2637)
 # ---- 5: el deshollinador ----
 for a in (V.T_MO, V.T_MO + .19, V.T_MO + .37, V.T_MO + .56, V.T_MO + .74): paso(a, .15); paso(a + .08, .10)
-for a, f in ((V.T_MO + .55, 392), (V.T_DES - .25, 440), (V.T_NOE + .25, 392), (V.T_NOE + .32, 523)): risa(a, f, .055, 6)
-w = V.T_MO + .5
-while w < V.T_NOE: A(m.sweep(1400, 2100, .12, .08) * .5 + m.noise(.12, 2500, 8000, .04, .05)[:int(.12 * SR)], w, .06); w += rng.uniform(.34, .52)      # saca brillo al tubo
+for a, f in ((V.T_DES + .1, 440), (V.T_NOE + .20, 392), (V.T_NOE + .30, 523)): risa(a, f, .055, 5)
+A(m.creak(.12), V.T_SUB, .12); chapa(V.T_SUB + .18, .18, 380); x = tt(.36); A(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(90 + 160 * x / .36) / SR)) * (x / .36), V.T_PUF - .38, .10)      # se asoma y el tubo se atraganta
+A(m.hit(170, 60, .30, .12), V.T_PUF, .50); A(m.noise(.45, 200, 2200, .005, .18), V.T_PUF, .42); tambor(V.T_PUF, .35); boing(V.T_PUF + .06, .09, 300, 620, .26); paso(V.T_PUF + .34, .24)
+tela(V.T_CAL - .02, .22); boing(V.T_CAL + .02, .05, 500, 760, .2)
 for k in range(6): A(m.tone(2794 if k % 2 else 3136, .28, .001, .12, harm=(1, 2.1)), V.T_NOE - .28 + k * .11, .045)      # cascabeles de Papá Noel
-A(m.creak(.12), V.T_PLO - .42, .12); fiu(V.T_PLO - .24, .24, 1500, 420, .14); golpenieve(V.T_PLO, .62); tambor(V.T_PLO, .3); boing(V.T_PLO + .04, .10, 420, 220, .28); A(m.noise(.7, 2500, 9000, .02, .35), V.T_PLO + .36, .13)
+A(m.hit(150, 55, .28, .12), V.T_PLO, .36); A(m.noise(.35, 220, 2000, .005, .15), V.T_PLO, .30); boing(V.T_PLO + .05, .09, 420, 700, .25)      # el tubo eructa
 # ---- 6: el día más fácil ----
 fiu(V.T_NI, .9, 300, 1700, .24); A(m.creak(.28), V.T_NI + .70, .12); soplo(V.T_NI + 1.0, .12); A(m.noise(.30, 1400, 5200, .1, .1), V.T_SOR + 1.35, .10); cuchara(V.T_SOR + 1.95, .06)
 tela(V.T_MAN0 + .1, .34, .4); tela(V.T_MAN0 + .5, .22, .3); fiu(V.T_PLA, .7, 1200, 500, .14); chapa(V.T_PLA + .75, .14, 460)
-for k, a in enumerate(V.T_BAL): tiro(a - .10, .20); rebote(a, .62, (1.0, 1.22, .88, 1.35)[k])
-cuchara(V.T_BAL[1] + .16, .13); risa(V.T_BAL[2] + .1, 330, .06, 7)
+for k, a in enumerate(V.T_BAL): tiro(a - .10, .20); rebote(a, .62, (1.0, 1.22, .88, 1.35, 1.1)[k]); A(m.tone(2350 * (1.0, 1.22, .88, 1.35, 1.1)[k], .5, .0006, .16, harm=(1, 2.76, 5.4)), a, .20)      # «clin»
+hielo(V.T_BAL[2] + V.D_AZ, .24, 5); cuchara(V.T_BAL[3] + .35, .10); risa(V.T_BAL[2] + .3, 330, .06, 7)
 # ---- 7: dos latas ----
 fiu(V.T_LA, .9, 1700, 280, .23); lata(V.T_LA + .62, .14); dientes(V.T_LA + 1.0, V.T_DRO - .5, .08)
 for d in (V.T_DRO, V.T_DR2): lata(d, .26); A(m.sweep(520, 1500, .26, .3), d + .02, .10); chapa(d + .27, .24, 380)
