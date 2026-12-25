@@ -24,7 +24,7 @@ En `archivoraro_archivo/proyectos/NN_nombre/`: `three/escenarioNN.js`, `three/sc
 - Objeto clave con detalle real, grande y reconocible sin voz. Colores naturales, no muy saturados.
 - Personajes dentro del mundo: pies apoyados, sombra de contacto y luz del sitio. El logo del canal, visible en una bandera o un casco.
 
-- **Personajes mejorados, siempre (24-12-2026):** lee `proyectos/personajes_v2/LEEME.md`, «Cómo se pone en un vídeo». Escribe `repartoNN_v3.js` (golpes del casco y un rasgo propio por personaje), pásale `poner.py` a `compNN.html` y mira la hoja de `repartos_hoja.js` con todo el reparto antes de los bocetos. Deja las viseras altas: una gorra baja tapa las cejas.
+- **Personajes mejorados, siempre (24-12-2026):** lee `proyectos/personajes_v2/LEEME.md`, «Cómo se pone en un vídeo». Escribe `repartoNN_v3.js` (golpes del casco y un rasgo propio por personaje), pásale `poner.py` a `compNN.html` y mira la hoja de `repartos_hoja.js` con todo el reparto antes de los bocetos. Deja las viseras altas: una gorra baja tapa las cejas. Pon `tope` a cada uno (`medir_tope.js`) y mira muy ampliadas `ojos_hoja.js` y `parpadeo_hoja.js`: pupilas enteras, nada encima de los ojos (bigote, flequillo, cicatriz, pecas). En los grupos, `medir_reparto.js` + `tapados`: nadie con la cara tapada.
 
 ## Bocetos
 Unos 14, con la cámara donde se VE la acción, y 3 del momento especial (aviso, pico, consecuencia). Míralos a tamaño real antes de darlos por hechos y arregla lo que veas.

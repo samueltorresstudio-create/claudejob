@@ -1,14 +1,15 @@
-# Personajes v2 · APROBADO ENTERO (24-12-2026): «Úsalas a partir de ahora»
-Vale para todos los vídeos nuevos (94 incluido, que aún no tiene bocetos). Los hechos y el 93 no se tocan.
+# Personajes v2 · APROBADO ENTERO, las cuatro tandas (25-12-2026): «Está bien, aplícalo a todo»
+Vale para todos los vídeos nuevos. Los publicados no se tocan. A los que estaban sin publicar (89, 90, 91 y 92) se les pone en una versión aparte, sin borrar la aprobada. Del 93 al 96 decide el chat que los lleva.
+**OJO, 95 y 96:** llevan copiadas en su carpeta capas ANTERIORES a la v4 de los ojos (`pj_v3.js`, `pj_v4.js`, `pj_v5.js`, `mov_v2.js`). Antes de renderizar, volver a pasar `poner.py` para traer las nuevas y añadir `tope` en su reparto.
 
 ## Cómo se pone en un vídeo
 1. En el taller: `python3 poner.py compNN.html repartoNN_v3.js` (mete las capas en su orden y copia los archivos; se puede repetir). El reparto se escribe como `reparto92_v3.js`: golpes del casco y un rasgo propio por personaje.
 2. En `charsNN_2d.js`: `pluma: [n, x, y]` si el gorro lleva pluma (los n primeros trazos giran sobre x,y). El bigote se detecta solo si su función se llama «bigote…»; con otro nombre, `bigote: 1`.
-3. Movimiento: `const { vivir } = require('./mov_v2.js'); vivir(F, 30)` sobre la lista de fotogramas antes de renderizar. Mano que toca o sujeta algo: `ch.fijo = true`.
+3. Movimiento, sobre la lista de fotogramas antes de renderizar y SIEMPRE en este orden: `publico` → `miradas` (aunque sea `miradas(F, [], 30, reparto)`) → `vivir(F, 30)` → `golpes` → `ensucia` → `codos(F)`. Después `node tirones.js compNN.html escena.json` tiene que decir «SIN TIRONES». Mano que toca o sujeta algo: `ch.fijo = true`.
 4. `node repartos_hoja.js compNN.html hoja.jpg quien1,quien2` y MIRARLA antes de los bocetos.
 Probado con los repartos del 90, 91 y 92 (caras y habla). El movimiento, solo con el lavandero y el capitán. Límites vistos: con monóculo, este baja con el bigote y se sale del ojo (dibujarlo aparte); una visera baja tapa las cejas; la perilla toca la boca en `k_carcajada`. Hablando se han mirado `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`; las otras cuatro, no.
 
-## Tercera tanda (24-12-2026): secundarios, golpes y suciedad. PENDIENTE de que vea el clip
+## Tercera tanda (24-12-2026): secundarios, golpes y suciedad. APROBADA (25-12-2026)
 El usuario eligió: «Haz las mejoras menos la 1» (la 1 eran los andares propios: NO, no volver a proponerlos).
 - `actuar_v5.js` (se usa al calcular los fotogramas, en este orden): `publico(F, { quienes, eventos })` → `vivir(F, 30)` → `golpes(F, eventos)` → `ensucia(F, eventos)`. Tipos de reacción: mira, susto, risa, noMira (aparta la cara y luego espía con un ojo), duele, miedo, disimula, celebra. Tipos de golpe: salto, golpe, caida, temblor, casco. La suciedad va de 0 a 1 y no baja sola.
 - `pj_v5.js` (la mete `poner.py`): dibuja `ch.casco = [dx, dy, giro]` y `ch.suciedad`. Las capuchas y el pelo no saltan. Si el casco lleva cofia pegada: `cascoDesde` en el reparto.
@@ -43,7 +44,7 @@ El usuario: «Me gustan las mejoras. También querría crear más expresiones y 
 - **Clip**: `expresiones_y_movimiento.mp4`, escena muda de 8 s (`escena_prueba.js`). Revisados los 240 fotogramas y los cambios de cara ampliados. Los ojos NO se aplastan al parpadear (quedaban hilos finos): se cambian por un trazo de ojo cerrado (`cerrado` en `pj_v4.js`).
 - Orden de carga en `compNN.html`: `caras_v4.js` ANTES de `caras82.js`; tras `fxNN.js`: `pj_v2.js`, `pj_v3.js`, `reparto…`, `pj_v4.js`; y añadir las caras nuevas a `CARAS_OK83`.
 
-## Cuarta tanda: miradas, bigote y grupo sin tapados (24-12-2026) · hecha con su «Hazlo», PENDIENTE de que vea el clip
+## Cuarta tanda: miradas, bigote y grupo sin tapados (24-12-2026) · APROBADA en su v4 (25-12-2026, «Está bien, aplícalo a todo»)
 - **Miradas:** `miradas(F, [{ quien, t, a, lento, cab }], 30, reparto)` en `actuar_v5.js`. `a` = id de otro, `[x,y,z]`, `'camara'`, `{dir:[x,y]}` o null. Primero van los ojos y luego la cabeza. Los secundarios de `publico()` miran solos a su «de». El dibujo (`ch.mira`, `ch.ojos`) está en `pj_v4.js`.
 - **Giros (la v1 no gustó: «Al girar la mirada para mirarse se bugean»):** la pupila saltaba casi todo el recorrido en un fotograma, a la vez había parpadeo, cambio de cara y bote, y el de atrás giraba cada medio segundo. Ahora arrancan y frenan suaves, nunca coinciden con un cambio de cara ni un parpadeo (`miradas()` hace esperar a uno de los dos) y recorren menos. En la escena: giro en t, cara nueva en t + .35; mínimo .7 s entre giros; quien sigue una conversación, `cab: .4` (casi solo ojos). Antes de renderizar: `node giros.js escena.json` tiene que decir «todos los giros bien»; después, mirar cada giro ampliado y seguido, no solo en hojas pequeñas.
 - **La v2 tampoco gustó («Sigue muy mal. Arréglalo hasta q esté perfecto»). Lo gordo no eran los ojos:** el motor cambiaba el codo de lado de un fotograma a otro cuando la mano pasaba por el hombro (300-450 unidades de salto), la boca pasaba de dientes a óvalo de golpe al empezar y acabar de hablar, cejas y boca se cambiaban de golpe a mitad del parpadeo, la mano pasaba detrás del cuerpo de golpe y había parpadeos pegados. Arreglos de la v3, sin tocar el motor:

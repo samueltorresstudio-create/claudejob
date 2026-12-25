@@ -26,7 +26,7 @@ En `archivoraro_archivo/proyectos/NN_nombre/three/`: `videoNN.py`, `fxNN.js`, `c
 - Sin iconos, X, sellos, rótulos ni bocadillos.
 - No cambies planos que el usuario ya ha visto si no lo ha pedido él.
 
-- **Movimiento nuevo, siempre (24-12-2026):** pasa la lista de fotogramas por `vivir(F, 30)` de `personajes_v2/mov_v2.js`. Con una mano que toca o sujeta algo, `ch.fijo = true`; si no, el muelle la separa del objeto. Usa las caras nuevas donde toque la emoción; hablando, solo `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`.
+- **Movimiento nuevo, siempre (24-12-2026):** pasa la lista de fotogramas, en este orden, por `publico` → `miradas` → `vivir` → `golpes` → `ensucia` → `codos` (`personajes_v2/actuar_v5.js` y `mov_v2.js`; ver «Tercera» y «Cuarta tanda» de su `LEEME.md`). Los secundarios reaccionan y se miran entre ellos; los golpes y caídas llevan rebote y casco suelto; la ropa se ensucia con la historia. Antes de renderizar, `tirones.js` dice «SIN TIRONES» y `giros.js` «todos los giros bien». Con una mano que toca o sujeta algo, `ch.fijo = true`; si no, el muelle la separa del objeto. Usa las caras nuevas donde toque la emoción; hablando, solo `k_malvado`, `k_preocupado`, `k_miedo` y `k_orgullo`.
 
 ## Pruebas
 Mira tiras de fotogramas SEGUIDOS de cada acción, no solo fotos sueltas. No lances el render entero: lo lanza el director, porque dos a la vez se quedan sin memoria.
