@@ -6,7 +6,7 @@ aqui = pathlib.Path(__file__).resolve().parent; h = pathlib.Path(sys.argv[1]).re
 CARAS = ['k_carcajada', 'k_triste', 'k_preocupado', 'k_miedo', 'k_malvado', 'k_dolor', 'k_guino', 'k_orgullo']
 s = re.sub(r'<!--pj-->.*?<!--/pj-->', '', h.read_text(), flags=re.S)
 m = re.search(r'<script src="[^"]*caras82\.js"></script>', s); assert m, 'no encuentro caras82.js en ' + h.name
-s = s[:m.start()] + '<!--pj--><script src="caras_v4.js"></script><!--/pj-->' + s[m.start():]
+s = s[:m.start()] + '<!--pj--><script src="caras_v4.js"></script><!--/pj-->' + m.group(0) + '<!--pj--><script src="ojos_v5.js"></script><!--/pj-->' + s[m.end():]
 # tumbados (golpes de actuar_v5.js): sin el degradado oscuro de los pies, que los ennegrecía enteros, y con su sombra en el suelo
 if 'ch.tumba' not in s:
     n = 0
@@ -17,6 +17,6 @@ if 'ch.tumba' not in s:
     if n != 3: print('AVISO: no he podido arreglar la luz de los tumbados en este html (', n, 'de 3 ): mirarlo a mano')
 capa = ['<script>CARAS_OK83.push(' + ','.join(repr(c) for c in CARAS) + ')</script>'] + [f'<script src="{f}"></script>' for f in ['pj_v2.js', 'pj_v3.js', *[pathlib.Path(r).name for r in rep], 'pj_v4.js', 'pj_v5.js']]
 i = s.rindex('</body>'); h.write_text(s[:i] + '<!--pj-->' + ''.join(capa) + '<!--/pj-->' + s[i:])
-for f in ['caras_v4.js', 'pj_v2.js', 'pj_v3.js', 'pj_v4.js', 'pj_v5.js', 'mov_v2.js', 'actuar_v5.js']:
+for f in ['caras_v4.js', 'ojos_v5.js', 'pj_v2.js', 'pj_v3.js', 'pj_v4.js', 'pj_v5.js', 'mov_v2.js', 'actuar_v5.js']:
     if aqui != h.parent: shutil.copy(aqui / f, h.parent / f)
 print('puesto en', h.name)

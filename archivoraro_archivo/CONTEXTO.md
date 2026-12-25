@@ -1263,3 +1263,8 @@ Datos de esta versión:
 - FALLO que pasó: el taller no tenía `voz91.json` y pintó las imágenes con los tiempos SIN voz; se entregó un vídeo malo (69,8 s) y hubo que rehacerlo. Ahora `sync.sh` lo copia y `montar91.sh` para si los fotogramas no cuadran con la voz. Lección para todos: comparar imagen y palabra sobre el vídeo final ANTES de enviarlo.
 - El comprobador sigue marcando apariciones y saltos (16,0 / 31,0 / 51,7 / 62,3–63,9 s) y 5 cortes de cámara. No está pasada la plantilla de revisión a mano. Falta la opinión del usuario.
 - **91 PUBLICADO (25-12, dicho por el usuario: «Este ya lo publiqué. Da igual»).** No se sabe si subió la versión buena (70,3 s) o la primera, descoordinada (69,8 s). Apuntar las visitas cuando las diga.
+
+### OJOS v5 (25-12-2026) — LEER antes de renderizar CUALQUIER vídeo, también 97, 98 y 99
+- El usuario, viendo 94, 95 y 96: «Los ojos siguen mal, son como mirar raros, mal dibujados y raros inclinados». Rehechos en el dibujo base: `proyectos/personajes_v2/ojos_v5.js` (ver su LEEME). Puestos en el código del 94, 95 y 96; NO renderizados enteros: se le ha enseñado la hoja de antes y ahora y se espera su sí.
+- **97, 98 y 99 (otro chat): hay que volver a pasar `poner.py`; lo que esté pintado lleva los ojos que el usuario ha rechazado.** Este chat no ha tocado sus archivos.
+- El `sync.sh` del 94 ya no usa `pj_fijo/` (llevaba las capas viejas): el 94 hay que pintarlo entero de nuevo, no a trozos.
