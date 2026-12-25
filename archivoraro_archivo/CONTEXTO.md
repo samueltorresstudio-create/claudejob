@@ -1230,6 +1230,9 @@ Datos de esta versión:
 - **94 · El cañón flojo: TERMINADO SIN VOZ y entregado** (25-12), con los 14 arreglos hechos y mirados. Comprobador: 0 errores técnicos; los avisos de «subtítulo de color» son falsos (ahí no hay subtítulo). Para regenerar los fotogramas hace falta el JSON del primer render como segundo argumento (`video94.py frames fV_render1.json`), si no se repinta todo.
 - **ESTADO (25-12): 94, 95 y 96 ENTREGADOS sin voz, con clip, portada y textos (`textos/publicar_94/95/96_*.txt`).** Esperan: 1) su opinión de cada uno; 2) sus MP3 de ElevenLabs con los guiones `textos/guion_94/95/96_*.txt`. Con la voz: tiempos reales → repintar → sincronizar bocas y subtítulos → comprobador con la revisión completa → entregar.
 
+## Vídeos 97, 98 y 99 · TRINCHERAS (encargo del 25-12-2026)
+- El usuario, tras recibir el 94-96: «Piensa 10 que sea en una trinchera. Como los virales del canal. Piensa 10 súper buenas y haz el top 3, haz los vídeos enteros sin preguntarme nada. Hazlo sin errores, haz varias revisiones.» → 10 ideas de trinchera → crítico → top 3 → tres vídeos enteros sin voz, sin parar a enseñar bocetos y con DOS revisiones completas de cada uno.
+
 ## HERRAMIENTA · outliers de YouTube (24-12-2026)
 - El usuario pidió un script para detectar Shorts virales en otros canales → `archivoraro_archivo/herramientas/outlier_finder.py` (YouTube Data API v3; mediana por canal, CSV para Excel). Configuración arriba del archivo; instalación y clave, al final.
 - Probado solo con respuestas simuladas de la API (falta una clave real). Los canales puestos son las cuentas de referencia de este archivo; sus @ de YouTube están sin comprobar.
