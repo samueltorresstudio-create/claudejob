@@ -89,7 +89,11 @@ clic(V.T_MUE, .30); madera(V.T_MUE, .18); A(m.creak(.18), V.T_MUE + .06, .12)
 temblor(V.T_ESC1, 1.15, .16)
 for k in range(4): cuerda(V.T_ESC1 + .10 + k * .26, 196 * 2 ** (k * 3 / 12), .13); A(m.tone(98 * 2 ** (k * 3 / 12), .3, .02, .12), V.T_ESC1 + .10 + k * .26, .12)      # la madera que suena en los dientes
 # ---- 5: risas y paraguas ----
-carcajada(V.T_LLA - .4, 6, 205, .12); carcajada(V.T_LLA - .1, 5, 168, .09); aire(V.T_LLA + .22, .25, .12); tela(V.T_LLA + .38, .28, .25); carcajada(V.T_PO2 + .35, 4, 215, .07); carcajada(V.T_SAB + .15, 4, 180, .10)
+carcajada(V.T_LLA - .4, 6, 205, .12); carcajada(V.T_LLA - .1, 5, 168, .09); aire(V.T_LLA + .22, .25, .12); tela(V.T_LLA + .38, .28, .25); carcajada(V.T_PO2 - .15, 4, 180, .07); carcajada(V.T_SAB + .15, 3, 180, .08)
+# el del paraguas huele el palo (dos sorbidas), pierde el equilibrio y chapotea; el del flotador gira riéndose
+for w_ in (.28, .54): aire(V.T_PO2 + w_, .17, .12, 1400, 5200)
+fiu(V.T_SAB - .14, .22, 420, 900, .08, -.3); agua(V.T_SAB - .02, .26); gemido(V.T_SAB + .02, .28, 300, 440, .08); agua(V.T_SAB + .20, .20)
+aire(V.T_PO2 - .1, .7, .07, 200, 1400); aire(V.T_PO2 + .62, .7, .07, 200, 1400)
 clic(V.T_PA2 - .22, .11); disparo(V.T_PA2, .95); tela(V.T_PA2 + .015, .45, .25); boing(V.T_PA2 + .05, .12, 700, 240, .3); gemido(V.T_PA2 + .06, .2, 480, 640, .09); agua(V.T_PA2 + .20, .34)
 # ---- 6: el capitán ----
 aire(V.T_ENF - .25, .9, .30); cristal(V.T_ENF + .62, .06, 2093, .5); A(m.sweep(700, 420, .30, .2), V.T_ENF + .85, .06)      # sorbo de té

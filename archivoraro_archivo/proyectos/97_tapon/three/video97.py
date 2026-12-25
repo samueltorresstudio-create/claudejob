@@ -338,29 +338,38 @@ def sargento(t, s):
         return
     if t >= T_VER + .4 and t < C1: s.ch.append(actua("sg", t, [(-9, .1, dict(foot=[.98, -.95, 1.68], L=F(60, 200), R=F(60, 200), face="k_preocupado", m=[0, 0, 1], o=[("h", 4, 4, 3)]))], agua="A", moj=1.8))
 # ================= los burlones =================
+VU0, VU1 = T_PO2 - .30, T_PA2 - .06
+def vueltas(t): return 4 * pi * ss(VU0, VU1, t) if VU0 < t < VU1 else 0      # dos vueltas de risa en el flotador
 def flotx(t):   # el del flotador va a la deriva: siempre el mismo recorrido, sin saltos
+    if VU0 < t < VU1: a = vueltas(t); return [.92 - .15 * (1 - math.cos(a)), -.02 - .34 * math.sin(a)]
     if t < T_POP: return keys_([(-1, [-.74, -2.30]), (T0[1], [-.55, -2.05]), (T0[2] + .8, [-.86, -1.60]), (T_CLA, [.10, -1.95]), (T_LLA - .2, [.92, -.02]), (T_SUB - .4, [.90, .0]), (T_BAR - .2, [-.72, -1.25]), (C2, [.10, -1.9]), (T_POP, [.12, -1.8])], t)
     y = t - T_POP; u = min(1, y / SECA); a = 4.76 + 5.60 * u ** 1.5; r = keys_([(0, 2.55), (.55, 1.12), (SECA * .75, 1.0), (SECA, 1.20)], y); return [max(-.86, min(.84, r * math.cos(a))), .75 + r * math.sin(a) * .95]      # una vuelta entera al remolino y se queda varado detrás del agujero
 def burlones(t, s):
-    x, z = flotx(t); w = WA(t); fy = max(w, -.82); x2, z2 = keys_([(-1, [-.62, -3.2]), (T_CLA, [-.62, -3.0]), (T_LLA - .3, [-.62, -.55]), (T_SUB - .3, [-.62, -.55]), (T_SUB + .5, [-.30, -2.7]), (C2 - .5, [-.30, -2.7]), (C2, [-.80, -2.9])], t)
-    s.ob.append(dict(k="flotador", p=r3([x, fy + .035, z]), r=[round(.05 + .05 * math.sin(t * 2.2), 3), round(t * .4 if t < T_POP else t * .4 + 5 * (t - T_POP), 3), round(.04 * math.sin(t * 1.7), 3)])); s.b.append([round(x, 3), round(z, 3), .60, .60])
+    x, z = flotx(t); w = WA(t); fy = max(w, -.82); x2, z2 = keys_([(-1, [-.62, -3.2]), (T_CLA, [-.62, -3.0]), (T_LLA - .3, [-.62, -.55]), (T_SUB - .3, [-.62, -.55]), (T_SUB + .5, [-.30, -2.7]), (C2 - .5, [-.30, -2.7]), (C2, [-.80, -2.9])], t); x2 += .06 * ss(T_PO2 - .15, T_PO2 + .15, t) - .20 * ss(T_SAB - .14, T_SAB + .06, t) + .14 * ss(T_SAB + .20, T_PA2 - .04, t); des = hop(lin(T_SAB - .16, T_PA2 - .04, t))
+    s.ob.append(dict(k="flotador", p=r3([x, fy + .035, z]), r=[round(.05 + .05 * math.sin(t * 2.2), 3), round(t * .4 + vueltas(t) if t < T_POP else t * .4 + 5 * (t - T_POP), 3), round(.04 * math.sin(t * 1.7), 3)])); s.b.append([round(x, 3), round(z, 3), .60, .60])
     y = t - T_POP; sen = ss(SECA * .55, SECA * .9, y) if y > 0 else 0; f = [x, (fy - .84) * (1 - sen) - .93 * sen, z]
     K = [(-9, .1, dict(foot=f, L=[x - .42, fy + .30], R=[x + .42, fy + .30], face="k_contento", m=[-.2, .5, .5], o=[("h", 5, 0, 3)])), (T_PAM + .04, .06, dict(face="k_sorpresa", head=[0, 14, 0], squash=.08)), (T_PAM + .5, .2, dict(face="k_contento", head=[0, 0, 0], squash=0)), (T_AHO, .2, dict(face="k_carcajada", o=[("h", 5, 9, 17)])), (T_MUE, .2, dict(face="k_sorpresa", o=[])),
          (T_LLA - .35, .2, dict(face="k_carcajada", R=F(130, 60), L=[x - .44, fy + .34], lean=-5, o=[("h", 6, 10, 17), ("l", 2, .03, 17), ("R", 20, 40, 17)], m=[0, .3, .5])), (T_PA2 + .05, .06, dict(face="k_miedo", y=-.14, head=[0, 22, 0], L=F(110, -330), R=F(110, -330), o=[], squash=.08)), (T_SUB - .2, .3, dict(y=0, squash=0, head=[0, 0, 0], face="k_preocupado", L=[x - .42, fy + .30], R=[x + .42, fy + .30], m=[0, .4, 1])), (T_HUN + .2, .1, dict(face="k_sorpresa", head=[0, -10, 0])),
          (T_POP + .10, .1, dict(face="k_sorpresa", L=F(210, -300), R=F(210, -300), o=[("L", 40, 40, 17), ("R", 40, -40, 17)], m={"dir": [.3, .5]})), (T_POP + .7, .2, dict(face="k_miedo", o=[("L", 46, 50, 21), ("R", 46, -50, 21), ("h", 9, 4, 13)])), (T_POP + SECA * .85, .15, dict(face="k_sorpresa", L=F(120, 100), R=F(120, 100), o=[], squash=.08))]
     c = actua("f1", t, K, agua="A" if sen < .5 else None, rx=.35, sinOnda=1); 
     if sen > 0: c["legIK"] = dict(hip=[0, round(480 * sen)], L=[round(-190 * sen), round(-30 * sen)], R=[round(190 * sen), round(-30 * sen)], rotL=-20, rotR=20, kneeOut=.7)
+    if VU0 < t < VU1: a = vueltas(t); q = hop(lin(VU0, VU1, t)) ** .5; c["lean"] = round(c["lean"] + 13 * math.sin(a) * q, 2); c["head"] = [round(c["head"][0] + 26 * math.sin(a + .6) * q, 1), round(c["head"][1] - 10 * abs(math.sin(t * 17)) * q, 1), round(c["head"][2] + 9 * math.sin(a - .5) * q, 1)]
     if y > 0: c["lean"] = round(c["lean"] + 14 * math.sin(6.28 * y * 1.3) * (1 - sen), 2)
     if not (T_MAQ <= t < C1 or C2 <= t < T_CAMB): s.ch.append(c)
     # el del paraguas
-    f = cuerpo("f2", x2, z2); ab = .16 + .84 * back(lin(T_LLA + .02, T_LLA + .22, t), 2.2) if t < T_PA2 + .35 else 1 - .84 * ss(T_PA2 + .35, T_PA2 + .6, t); hy = keys_([(T_LLA - .5, .32), (T_LLA + .1, 1.00), (T_PA2, 1.03), (T_PA2 + .05, .94), (T_PA2 + .30, .30)], t); al = T_LLA - .5 < t < T_PA2 + .5; Rm = [x2 + .10, hy]
-    K = [(-9, .1, dict(foot=f, L=F(70, 180), R=[x2 + .34, .20] if not al else Rm, face="k_contento", m=[-.2, .5, .5])), (T_PAM + .05, .06, dict(face="k_miedo", y=-.18, head=[0, 18, 0])), (T_PAM + .6, .3, dict(face="k_preocupado", y=0, head=[0, 0, 0])), (T_AHO + .1, .2, dict(face="k_carcajada", o=[("h", 5, 9, 16)])), (T_CLA, .2, dict(face="k_sorpresa", o=[])), (T_LLA - .3, .2, dict(face="k_carcajada", L=F(160, 40), o=[("h", 5, 10, 16), ("L", 26, 30, 16)], m=[0, .3, .5])), (T_PO2 - .1, .2, dict(lean=-9, head=[-10, 8, -8], face="k_contento", L=[x2 - .16, .10], o=[("h", 4, 3, 11)])), 
+    f = cuerpo("f2", x2, z2); ab = .16 + .84 * back(lin(T_LLA + .02, T_LLA + .22, t), 2.2) if t < T_PA2 + .35 else 1 - .84 * ss(T_PA2 + .35, T_PA2 + .6, t); hy = keys_([(T_LLA - .5, .32), (T_LLA + .1, 1.00), (T_PA2, 1.03), (T_PA2 + .05, .94), (T_PA2 + .30, .30)], t); al = T_LLA - .5 < t < T_PA2 + .5; Rm = [x2 + (.21 if al else .10), hy]
+    K = [(-9, .1, dict(foot=f, L=F(70, 180), R=[x2 + .34, .20] if not al else Rm, face="k_contento", m=[-.2, .5, .5])), (T_PAM + .05, .06, dict(face="k_miedo", y=-.18, head=[0, 18, 0])), (T_PAM + .6, .3, dict(face="k_preocupado", y=0, head=[0, 0, 0])), (T_AHO + .1, .2, dict(face="k_carcajada", o=[("h", 5, 9, 16)])), (T_CLA, .2, dict(face="k_sorpresa", o=[])), (T_LLA - .3, .2, dict(face="k_carcajada", L=F(160, 40), o=[("h", 5, 10, 16), ("L", 26, 30, 16)], m=[0, .3, .5])), (T_PO2 - .15, .26, dict(lean=15, head=[18, 10, 12], face="k_chulo", L=[x2 - .16, .10], m=[.2, .4, .6], o=[("h", 3, 7, 26)])), (T_SAB - .16, .10, dict(face="k_sorpresa", head=[-14, -14, -10], lean=-17, L=F(200, -300), o=[("L", 40, 50, 24)])), (T_SAB + .10, .12, dict(face="k_miedo", lean=11, head=[10, -6, 8])), (T_SAB + .28, .14, dict(lean=-5, head=[-4, 0, -4])), (T_SAB + .44, .10, dict(lean=0, head=[0, 0, 0], L=[x2 - .16, .10], o=[], face="k_contento")), 
          (T_PA2 + .04, .05, dict(face="k_sorpresa", head=[0, -8, 6], lean=5, o=[])), (T_PA2 + .16, .10, dict(face="k_miedo", y=-.24, squash=.10, head=[0, 20, 0], L=F(110, -330))), (T_SUB - .3, .2, dict(y=0, squash=0, head=[0, 0, 0], face="k_preocupado", L=F(80, 160))), (T_POP + .1, .1, dict(face="k_sorpresa", L=F(200, -300), R=F(200, -300), o=[("L", 20, 30, 15), ("R", 20, -30, 15)])), (T_VA, .2, dict(face="k_contento", o=[]))]
-    k = "paraguasE" if t < T_PA2 else "paraguas"; o = dict(k=k, s=1.55, rr=round(6 * math.sin(t * 2) + (20 * golpe(t, T_PA2, 7, 24)), 1)); 
+    k = "paraguasE" if t < T_PA2 else "paraguas"; o = dict(k=k, s=1.55, rr=round(6 * math.sin(t * 2) + 26 * des * math.sin((t - T_SAB + .16) * 17) + (13 * golpe(t, T_PA2, 7, 24)), 1)); 
     if k == "paraguasE": o["ab"] = round(ab, 3)
     if t > T_PA2 + .38 or not al: o = dict(k="paraguasE", s=1.0, rr=round(12 + 4 * math.sin(t * 2), 1), ab=.18)
-    c = actua("f2", t, K, agua="A", oR=o, talk=habla(t, T_PO2, ult(4)))
+    izq = T_CLA + .5 < t < T_ENF + 1      # aquí lleva el paraguas en la otra mano: el palo no le cruza la cara
+    if izq:
+        esp = lambda q: [round(2 * x2 - q[0], 3), q[1]] if isinstance(q, list) else q; cam = {"L": "R", "R": "L"}
+        K = [(a, d, {cam.get(k_, k_): esp(w_) if k_ in cam else [(cam.get(e[0], e[0]), *e[1:]) for e in w_] if k_ == "o" else w_ for k_, w_ in D.items()}) for a, d, D in K]; o["rr"] = -o["rr"]
+    c = actua("f2", t, K, agua="A", **{"oL" if izq else "oR": o}, talk=habla(t, T_PO2, ult(4)))
     if not (T_MAQ <= t < C1 or C2 <= t < T_CAMB): s.ch.append(c)
+    salpica(s, T_SAB - .04, [x2 - .22, W0, z2 + .2], .22, .5, 14, 6, 31); salpica(s, T_SAB + .20, [x2 + .22, W0, z2 + .2], .18, .45, 12, 5, 32)
     if visto(t, T_PA2 + .04, T_PA2 + .7): moja(s, T_PA2 + .06, [x2 + .1, 1.45, -.45], 10, .9, .022, .04, 88)
 # ================= el capitán enemigo =================
 CA = [6.95, -4.86, -.80]
@@ -466,7 +475,7 @@ def final(t, s):
     if t < T_LLO - .55: return
     s.ob += [dict(k="brocal", p=[0, -.945, .75], s=1.0)] + [dict(k="charco", p=[x, -.943, z], s=q, r=[0, a, 0]) for x, z, q, a in CHAR_] + [dict(k="terr" if i % 3 else "terrG", p=p, s=round(.7 * (.8 + .5 * H(i, 5)), 2), r=[i, i * 2, 0]) for i, p in enumerate([[-.72, -.88, .45], [.72, -.88, .52], [-.45, -.88, 1.42], [.52, -.88, 1.40], [-.95, -.88, -.5], [1.0, -.88, -.9]])]
     # hilillos de lluvia que se van solos por el agujero
-    for j in range(5): a = j * 1.257 + .5; k = ss(T_LLO + .3 + .1 * j, T_LLO + 1.0 + .1 * j, t); s.fx.append(dict(t="agua", b=[r3([math.cos(a + .05 * math.sin(w * 9 + j)) * (.80 - .46 * w), -.915 - .20 * w * w * w, .75 + math.sin(a + .05 * math.sin(w * 9 + j)) * (.80 - .46 * w), .011 + .003 * math.sin(w * 14 - t * 16), 0, -1]) for w in (k * q / 70 for q in range(71))], col="#9db7bb", sb=1)) if k > .1 else None
+    if t > T_LLO + .3: s.ob.append(dict(k="regueros", p=[0, -.945, .75], s=1.0, t=round(t - T_LLO, 3), av=round(ss(T_LLO + .3, T_LLO + 1.5, t), 3), nd=1))
     SG = keys_([(T_QUI - .75, [1.0, -1.25]), (T_QUI - .06, [.58, -.12])], t); f = [SG[0], -.93, SG[1]]; PO = [-.62, -.93, .05]
     # la pala: la lleva el pocero cargada hacia el agujero; el sargento se la arranca
     kp = keys_([(T_LLO, [-.36, .24, 58]), (T_TAR - .15, [-.30, .34, 70]), (T_TAR + .30, [-.18, .26, -72]), (T_TAR + .75, [-.24, .30, -66]), (T_TAR + 1.05, [-.08, .30, -82]), (T_TAR + 1.35, [-.12, .28, -72]), (T_QUI - .05, [-.18, .26, -74])], t); R = kp[:2]; rr = kp[2]; q = t >= T_QUI
@@ -500,7 +509,7 @@ T_MAQ = T_VER + .34                                  # aquí el mundo pasa a ver
 T_CAMB = T_BRL + .02                                 # y aquí vuelve a verse entero
 def vuelo(A, B, C, t0, t1):      # arco por encima del terreno
     return lambda t: (lambda u: [((1 - u) ** 2) * a + 2 * u * (1 - u) * b + u * u * c for a, b, c in zip(A, B, C)])(ss(t0, t1, t))
-L5 = V7(-.02, 1.88, 4.55, .30, .60, -.8, 50); L6 = V7(6.72, -3.34, 3.20, 6.84, -3.84, -1.0, 46); L7 = V7(.0, 1.20, 4.70, .02, .56, -.2, 46)
+L5 = V7(-.06, 1.88, 4.62, .23, .58, -.8, 50); L6 = V7(6.72, -3.34, 3.20, 6.84, -3.84, -1.0, 46); L7 = V7(.0, 1.20, 4.70, .02, .56, -.2, 46)
 BAJO = V7(-.02, -2.75, 5.0, -.02, -3.12, 0, 40)
 def zambullida(t):   # del borde del remolino baja con el agua hasta la cámara de pólvora, vista en corte
     return keys_([(T_DIV, V7(0, 1.95, 3.9, 0, -.25, .4, 49)), (T_DIV + .26, V7(0, .55, 5.0, 0, -1.2, .4, 46)), (T_DIV + .62, BAJO), (T_ALC - .60, V7(-.04, -2.85, 4.5, -.04, -3.20, 0, 39))], t)
@@ -509,7 +518,7 @@ def en_tunel(t):   # de lado, corriendo con ellos y con la ola, hasta la boca de
     xo = OL(t); a = V7(-.04, -2.85, 4.5, -.04, -3.20, 0, 39); b = V7(xo + .80, tun(xo + .8) + 1.40, 6.9, xo + .80, tun(xo + .8) + 1.05, 0, 42); v = mix(a, b, ss(T_ALC - .60, T_ALC + .05, t))
     return mix(v, BV, ss(T_BOC - .22, T_BOC + .24, t))
 PL = [
- (-9, .1, dr(V7(-.62, .92, 3.25, .02, .52, -.9, 46), V7(-.30, 1.02, 3.45, .10, .56, -1.0, 46), 0, T_ALZ), 0),
+ (-9, .1, dr(V7(-.98, 1.84, 3.22, .16, .29, -.9, 48), V7(-.80, 1.92, 3.45, .22, .36, -1.0, 48), 0, T_ALZ), 0),
  (T_ALZ - .35, .85, dr(V7(-.12, 2.04, 3.95, .50, .92, -1.7, 49), V7(-.08, 2.00, 3.75, .49, .96, -1.7, 48), T_ALZ, T_MIR), 0),
  (T_MIR + .02, .55, dr(V7(-.05, .92, 3.35, -.02, .42, -.6, 42), V7(-.05, .92, 3.35, -.02, .42, -.6, 42), 0, 1), 0),
  (T0[1] - .10, .70, dr(V7(-.02, 1.10, 4.15, .08, .50, -.6, 45), V7(.04, 1.02, 3.85, .10, .50, -.6, 44), T0[1] + .4, T_HON), 0),
