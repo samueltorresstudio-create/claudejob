@@ -36,11 +36,17 @@ e = inclinación. **S** = sorpresa que no está en el texto. **L** = sale la lá
 | 34,3 | 14 | El capitán enemigo guarda los prismáticos y se dobla de risa |
 | 36,5 | 14 | Cierra el puño: el humo se corta y el motor calla |
 | 37,8 | 14 | **S** chasquido de dedos: mesa, té y sombrilla caen de golpe; entra el camarero |
-| 38,7 | – | CORTE. Verás: chorro recto, le riega sus propios zapatos |
-| 42,6 | – | Levanta la pistola: el arco pasa la valla |
+| 38,7 | – | CORTE. Verás: el chorro ya sale desde el primer fotograma y rebota en la valla; cámara entrando al niño |
+| 39,4 | – | Aprieta más: salpicón más gordo, el charco crece |
+| 40,1 | – | **S** el agua le vuelve y le moja los pies: salto y sacude el zapato |
+| 40,7 | – | «Recto»: disparo a tope contra la valla |
+| 41,8 | – | «Corto»: el chorro se queda sin fuerza y le riega los zapatos; mira la valla |
+| 42,6 | – | Levanta la pistola a tres tirones: valla, borde de la valla y por encima; se abre el plano y aparece el vecino |
 | 43,5 | – | Empapa al vecino, que leía: **S** el periódico se le deshace en las manos |
-| 44,7 | 14 | CORTE. El cañón sube y choca con su tope rojo: ¡clang!… y otra vez |
-| 47,8 | 17,5 | Taconazo del fontanero: sube el lado entero, y el cañón pasa por encima del acorazado |
+| 44,7 | 14 | CORTE. Cubierta en diagonal: fontanero, flaco, cañón entero, tope rojo y acorazado al fondo; la caña sube |
+| 45,6 | 14 | ¡Clang! golpe de cámara al tope rojo y vuelta |
+| 46,3 | 14 | ¡Clang! otra vez |
+| 47,8 | 17,5 | Taconazo: sube el lado entero y la boca pasa por encima del acorazado |
 | 49,1 | 17,5 | **L4** muy cerca: el dedo del capitán cabe justo en el hueco |
 | 50,7 | 19,3 | **S** crujido: medio dedo; se lo pilla y lo saca |
 | 52,6 | 21 | **L5** toca: ¡clin! Silencio |
@@ -55,8 +61,11 @@ e = inclinación. **S** = sorpresa que no está en el texto. **L** = sale la lá
 | 61,2 | 21 | ¡BUM! desde abajo: el acorazado se parte |
 | 62,6 | 21 | **S** el capitán enemigo cae al agua agarrado a la sombrilla; el camarero, con la bandeja intacta |
 | 63,5 | 21 | Vuelo de vuelta |
+| 65,1 | 21 | Una silla resbala por delante de los dos (la rueda sigue escondida) |
 | 65,2 | 21 | **L6** el capitán, colgado del pomo como una bandera |
-| 65,0 | 21 | Una taza, y a los 66,0 una silla, aún resbalan por el suelo |
-| 67,3 | 21 | «Ponlo recto»: **S** el fontanero le enseña la rueda… rota |
-| 68,5 | 21 | Él mira la rueda, mira a cámara |
-| 68,9 | 21 | Última sacudida: el barco cede otro poco |
+| 66,1 | 21 | Acercón al capitán, colgado del pomo; pasa una taza |
+| 67,2 | 21 | **S** «Ahora…»: el fontanero saca de detrás la rueda… rota; golpe de cámara |
+| 67,8 | 21 | «Ponlo recto»: se le cae otro trozo, que bota y resbala |
+| 68,6 | 21 | Los dos miran a cámara |
+| 68,9 | 25 | El barco cede de verdad: resbalan los dos y la rueda se escapa |
+| 69,2 | 25 | La rueda acaba girando abajo a la izquierda, como en el primer fotograma |

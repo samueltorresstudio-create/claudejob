@@ -158,8 +158,8 @@ def cede(u): return 0 if u < 0 else (u / .28) ** 1.8 if u < .28 else 1 + .15 * m
 def tiron(t, t0, A, k=2.4, w=7.5): u = t - t0; return A * math.exp(-k * u) * math.sin(w * u) if u > 0 else 0
 def esc(t):
     if C1 <= t < C2: return 0
-    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_FIN + .55, 2.6, 2.0, 5) + tiron(t, T_PIA + .18, -4.2, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
-def escs(t): return sum(esc(t + d) for d in (-.3, -.2, -.1, 0, .1, .2, .3)) / 7 - tiron(t, T_EXP, 1.5, 2.0, 6.5)      # suave: por aquí va la cámara
+    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_FIN + .55, 2.6, 2.0, 5) + 4.0 * cede(t - T_FIN - .52) + tiron(t, T_PIA + .18, -4.2, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
+def escs(t): return sum(esc(max(C2, t + d) if t >= C2 else min(C1 - .001, t + d) if t < C1 else t + d) for d in (-.3, -.2, -.1, 0, .1, .2, .3)) / 7 - tiron(t, T_EXP, 1.5, 2.0, 6.5)      # suave: por aquí va la cámara
 def hunde(t): return .03 * sum(cede(t - a) for a in (E1, E2, E3)) + .10 * abs(tiron(t, T_BUM, 1, 3, 6)) + .04 * tiron(t, T_EXP, 1, 2, 6)
 ES = 0; HU = 0
 def Be(x, y, z, e, h=0): c, s = math.cos(math.radians(e)), math.sin(math.radians(e)); return [x * c - y * s, x * s + y * c - h, z]
@@ -193,6 +193,12 @@ def giroY(d, sp=0):   # giro de Euler (XYZ) que lleva el eje y del proyectil a l
 def V7(*a): return list(a)
 def dr(a, b, t0, t1): return lambda t: mix(a(t) if callable(a) else a, b(t) if callable(b) else b, ss(t0, t1, t))
 def cb(x, y, z, lx, ly, lz, f): return lambda t: (lambda e: Be(x, y, z, e, hunde(t) * .6) + Be(lx, ly, lz, e, hunde(t) * .6) + [f])(escs(t))   # cámara que acompaña al barco (sin ladearse)
+def kc(*K):   # cámara por llaves: (instante, plano) con llegada suave
+    def f(t):
+        i = max([j for j, k in enumerate(K) if k[0] <= t] or [0]); a = K[i][1]; a = a(t) if callable(a) else a
+        if i + 1 >= len(K): return a
+        b = K[i + 1][1]; return mix(a, b(t) if callable(b) else b, ss(K[i][0], K[i + 1][0], t))
+    return f
 def rig(t): k = 0 if T_BUM + .3 < t < T_CAE else 1; return .022 * N(t * 1.2, 1) * k, .018 * N(t * 1.0, 5) * k
 def ang(v): d = [v[3] - v[0], v[4] - v[1], v[5] - v[2]]; return v[:3], math.atan2(d[0], -d[2]), math.atan2(d[1], math.hypot(d[0], d[2])), v[6]
 def funde(A, B, k, k2, largo=False):   # se mueve el sitio y gira la vista por el camino corto (nunca pasa por «mirar a sus pies»)
@@ -205,7 +211,9 @@ def monta(t):   # montada detrás de la bala
     C = [P[i] - d[i] * L - r[i] * .55 + (.75 + .35 * w if i == 1 else 0) for i in range(3)]; v = [d[0], d[1] - .30 * w, d[2]]; return C + [C[i] + v[i] * 10 + r[i] * .6 for i in range(3)] + [60 + 6 * lin(T_AP + .4, T_CAE, t)]
 K_CARA = en7((4.84, 6.80, 6.45), (4.68, 6.42, 3.0), 42); K_HOYO = en7((5.42, 7.75, 9.5), (5.45, 5.85, 1.0), 42); K_HOYO2 = en7((5.42, 7.95, 9.0), (5.45, 5.72, 1.0), 42)
 K_ENE3 = en7((4.62, 6.50, 6.6), (4.72, 6.18, 0), 40); K_ENE = en7((4.78, 6.45, 7.2), (4.80, 6.10, 0), 40); K_ENE2 = en7((5.50, 6.70, 9.1), (5.52, 6.05, 0), 40)
-K_MAR = [40.6, 1.6, -91.6, 47.5, -.9, -139, 49]; K_MAR2 = [40.7, 1.5, -92.3, 47.0, -1.1, -139, 47]
+K_MAR = [49.6, 1.7, -91.6, 56.6, 8.6, -139, 50]; K_MAR1 = [49.6, 1.6, -91.6, 56.5, -2.0, -139, 49]; K_MAR2 = [49.7, 1.5, -92.3, 56.0, -2.3, -139, 47]
+K_CAN = cb(-3.0, 5.6, 5.6, 1.92, 5.0, -.6, 52.5); K_CAN1 = cb(-2.9, 5.6, 5.2, 1.95, 5.05, -.6, 52); K_CAN2 = cb(-2.9, 5.5, 5.0, 2.0, 5.2, -.6, 52.5); K_CAN3 = cb(-2.5, 5.5, 4.4, 2.15, 5.3, -.8, 53); K_TOP = cb(1.35, 5.85, 2.3, 2.62, 5.42, -1.45, 46)      # cubierta en diagonal: los dos marineros, el cañón entero y el acorazado al fondo · golpe de cámara al tope rojo
+K_RUE = cb(-.58, 2.58, 3.2, -.56, 2.44, -3, 42)
 PL = [(-9, .1, dr(V7(-1.58, .06, 2.80, -1.00, -.02, -3, 48), V7(-1.64, .02, 2.45, -1.08, -.06, -3, 48), 0, T0[1] - .3)),
  (T0[1] - .50, .75, dr(V7(-1.96, -.05, 3.8, -1.96, -.10, -3, 45), V7(-2.07, -.08, 3.55, -2.06, -.10, -3, 45), T0[1], T_TU + .1)),
  (T0[2] - .62, .90, dr(cb(-.75, 2.62, 3.1, -.72, 2.60, -3, 44), cb(-.42, 2.66, 4.0, -.41, 2.58, -3, 46), T_PIN + .9, T_LAM1 - .2)),
@@ -216,15 +224,15 @@ PL = [(-9, .1, dr(V7(-1.58, .06, 2.80, -1.00, -.02, -3, 48), V7(-1.64, .02, 2.45
  (T0[6] - .62, .90, dr(cb(-.36, 2.72, 5.0, -.32, 2.48, -3, 44), cb(-1.20, 2.72, 4.9, -1.12, 2.48, -3, 44), E6 - .2, T_PIA + .1)),
  (T_LAM2 - .42, .80, dr(cb(.06, 2.68, 1.55, .06, 2.66, -3, 44), cb(.05, 2.68, 1.05, .05, 2.66, -3, 44), T_LAM2 + .3, T0[7] - .6)),
  (T0[7] - .60, 1.45, dr(dr(K_ENE, K_ENE3, T_GUA, T_SOL + .3), K_ENE2, T_PID - .45, T_MER + .2)),
- (C1, 0, dr([X2 - .07, 1.20, 7.25, X2 - .06, 1.02, -1, 38], [X2 - .03, 1.26, 7.0, X2 - .02, 1.14, -1, 38], T_COR + .2, T_MOJ)),
- (C2, 0, dr(cb(-.75, 5.65, 6.0, 2.0, 5.05, -10, 47), cb(-.65, 5.6, 5.5, 2.1, 5.15, -10, 47), C2, T0[10] - .6)),
+ (C1, 0, kc((C1, [X2 - .54, .98, 5.20, X2 - .50, .74, -1, 38]), (T_COR, [X2 - .53, .92, 4.75, X2 - .47, .70, -1, 38]), (T_COR + .35, [X2 - .53, .92, 4.7, X2 - .47, .70, -1, 38]), (T_LEV + .34, [X2 - .09, 1.22, 7.45, X2 - .08, 1.05, -1, 38]), (T_MOJ, [X2 - .07, 1.26, 7.3, X2 - .06, 1.12, -1, 38]))),
+ (C2, 0, kc((C2, K_CAN), (T_TOP1 - .02, K_CAN1), (T_TOP1 + .14, K_TOP), (T_TOP1 + .36, K_TOP), (T_TOP1 + .62, K_CAN1), (T_TOP2 - .06, K_CAN1), (T_TOP2 + .10, K_TOP), (T_TOP2 + .32, K_TOP), (T_TOP2 + .62, K_CAN1), (E7 - .1, K_CAN2), (T0[10] - .5, K_CAN3))),
  (T0[10] - .55, .85, dr(dr(cb(.11, 2.58, .78, .10, 2.70, -3, 44), cb(.13, 2.58, .66, .12, 2.70, -3, 44), T0[10] + .1, T_YLA - .3), cb(-.36, 2.50, -1.20, -.40, 2.50, -3, 44), T_YLA - .30, T_TOCA - .06)),
- (T_TOCA + .32, .62, dr(cb(1.42, 4.45, 5.6, 1.72, 4.08, -4, 48), cb(2.15, 5.3, 7.7, 2.50, 5.1, -4, 48), T_BUM - .24, T_BUM + .10)),
+ (T_TOCA + .32, .62, dr(cb(-2.3, 4.6, 5.6, 1.30, 4.08, -1.2, 37), cb(-2.6, 5.4, 6.9, 3.42, 5.2, -1.5, 60), T_BUM - .24, T_BUM + .02)),
  (T_BUM + .26, .55, monta),
  (T_DEJA - .52, .56, dr(K_CARA, K_CARA[:6] + [40], T_DEJA, T_CAE)),
  (T_CAE + .04, .50, dr(K_HOYO, K_HOYO2, T_MERI, T_BUM2)),
- (T_BUM2 + .02, .50, dr(K_MAR, K_MAR2, T_BUM2 + .8, T_V)),
- (T_V, 1.32, dr(cb(-.12, 2.80, 4.7, -.10, 2.62, -3, 42), cb(-.20, 2.80, 4.3, -.18, 2.62, -3, 42), T0[13] + .6, TOT))]
+ (T_BUM2 + .02, .38, kc((T_BUM2 + .50, K_MAR), (T_BUM2 + 1.12, K_MAR1), (T_V, K_MAR2))),
+ (T_V, 1.32, kc((T0[13] + .45, cb(-.12, 2.80, 4.7, -.10, 2.62, -3, 42)), (T_MUY - .12, cb(-.10, 2.78, 4.35, -.06, 2.62, -3, 42)), (T_MUY + .24, cb(.50, 2.80, 3.3, .60, 2.66, -3, 40)), (T_AHORA - .16, cb(.56, 2.80, 2.9, .66, 2.66, -3, 40)), (T_AHORA + .10, K_RUE), (T_PON + .55, cb(-.52, 2.58, 3.05, -.50, 2.44, -3, 42)), (T_FIN + .02, cb(-.52, 2.58, 2.95, -.50, 2.44, -3, 42)), (T_FIN + .36, cb(-.24, 2.74, 4.5, -.22, 2.55, -3, 42)), (T_FIN + .66, cb(-.26, 2.72, 4.45, -.24, 2.50, -3, 42)), (TOT - .10, cb(-.52, 2.44, 4.2, -.50, 2.02, -3, 42))))]
 SUBE = {T0[2] - .62: 0}
 GIRO = {T_BUM + .26: (0, 1), T_NUE - .10: (0, .9), T_DEJA - .52: (0, .85)}
 CTR = {T0[7] - .60: ([10, 4.6, 26], [40, 9.5, -42]), T_V: ([26, 7.5, -40], [13.5, 3.8, 11.0])}      # vuelos: curva de Bézier que rodea el barco (no lo atraviesa)
@@ -257,6 +265,8 @@ def despeja(s):   # nada delante de los ojos: gotas, astillas y trozos que pasar
         x, y, e = pyr(CAM, P); return min([1] + [lin(1.0, 1.35, math.hypot(x - X, y - Y) / (R_ + r * e)) for X, Y, R_, z in L if e > z * .97])
     for f in s.fx:
         if f["t"] == "agua": f["b"] = [[*b[:3], round(b[3] * u, 4), *b[4:]] for b in f["b"] for u in [k(b[:3], b[3] * 1.5)] if u > .05]
+    for c in s.ch:      # tazas, pasteles y notas sueltas: tampoco
+        if c.get("svgx") and c["svgx"]["k"] == "obj" and c["svgx"]["o"]["k"] in ("tazaE100", "pastel100", "nota100"): c["svgx"]["o"]["s"] = round(max(.001, c["svgx"]["o"]["s"] * k(c["foot"], .16)), 3)
     s.ob = [dict(o, s=round(o["s"] * u, 3)) if u < 1 else o for o in s.ob for u in [k(o["p"], .12) if o["k"].startswith(("astilla", "tabla", "gota", "terron")) else 1] if u > .05]
 def frame(i):
     global CAM, ES, HU, NT
