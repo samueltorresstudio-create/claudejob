@@ -1320,3 +1320,6 @@ Datos de esta versión:
 **102, 26-12-2026 (después de los bocetos v5):** «Nono, digo que crees un personaje que sea como el del vídeo y compares». Quería la copia lo más igual posible a los suyos, no los nuestros cambiados. Rehechas las cinco copias (`102_frontera/bocetos/estudio/cerca.jpg`, `recreados_todos.jpg`, `par_1..5.jpg`; código `three/estudio/recrea.js`): el cuerpo sube y se esconde detrás de la barbilla, tonos y cejas como los suyos, textura en el fondo. Son estudio, no se publican. Pendiente: que diga si nuestros personajes nuevos se dibujan con ese acabado.
 
 **102, 26-12-2026, escenarios:** «Analiza ahora los escenarios». Hecho: apartado 11 de `revision_rickscasa_fondo.md` y hoja `102_frontera/bocetos/estudio/escenarios_comparados.jpg`. NO se ha cambiado ningún escenario nuestro todavía. Propuesto: rehacer tres (casa partida, celda, noche de la frontera) con esas reglas y enseñar antes/ahora; se espera su «sí».
+
+
+**102, 26-12-2026: el usuario dice «Monta el vídeo de la frontera» = «SÍ» a la fase 2.** Se hace el vídeo ENTERO sin voz (falta su MP3), con los personajes `PJN=1 TRAZO=1` y los escenarios corregidos según el apartado 11. Encargo al día en `102_frontera/ENCARGO_FASE2.md` (añadido final). Reparto: decorador (escenarios) y animador a la vez; luego sonidista, render, comprobador y revisor.
