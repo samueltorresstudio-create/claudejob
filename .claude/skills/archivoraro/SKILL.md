@@ -57,6 +57,7 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 
 - `references/guion_estilo_virales.md` — **molde de guion de las cuentas de referencia** (@Celyxi, @JapanimationCLIPS, @Emuuexplains, la bomba): gancho paradójico en 2.ª persona, pista sembrada, hipótesis descartadas, «Verás» tardío, escalada, bucle. Úsalo para TODO guion nuevo.
 - `references/ref_arbol_ww1.md` — **vídeo de referencia favorito del usuario** (árbol falso de la 1.ª Guerra Mundial): gancho, ritmo de planos, ilustrar cada palabra, vistas en corte, caras y enfado, sonido. Úsalo para vídeos de guerra y como listón general.
+- `references/ideas_guardadas.md` — **ideas originales que el usuario pidió recordar**: leerlo SIEMPRE que pregunte cuál es la mejor idea, qué vídeo hacer o pida ideas.
 - `references/ideas.md` — fórmulas de gancho, estructura de serie y de vídeo suelto, duraciones, revisión de lógica, formato del guion para ElevenLabs.
 - `references/sound.md` — `audio.py`: API del mezclador, estructura de la banda sonora y recetas de efectos.
 - `references/nivel.md` — **lista para subir el nivel**: retención (primer fotograma con acción, nada quieto más de 3 s), enfoques, acting, partículas, historia sin desviarse, voz, sonido y publicación. Repásala con cada guion y cada montaje.
