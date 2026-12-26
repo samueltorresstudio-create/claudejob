@@ -1304,3 +1304,4 @@ Datos de esta versión:
 
 ### VÍDEO 102 «La frontera» (elegido; EN MARCHA desde el 26-12-2026)
 - El usuario: «Bueno. Por ahora haz la de la frontera. Analiza el del vídeo que te pasé. Y haz un buen gancho visual». Guion cerrado `textos/guion_102_frontera.txt`; plan, gancho y planos en `proyectos/102_frontera/FICHA.md`; encargo del decorado en `ENCARGO_FASE1.md`. Paso: fase 1 (decorado, reparto y bocetos). Se hace sin voz; falta su MP3. El segundo vídeo queda SIN decidir: tandas 67, 68 y 69 enseñadas, sin respuesta.
+- 102, 26-12: bocetos v1 enseñados (`proyectos/102_frontera/bocetos/102_bocetos_{1_gancho,2,3}.jpg`); el decorador arregla 10 fallos vistos por el director (F0 más dramático, raya más visible desde el cielo, brazos cruzados, platos, puerta de la cárcel…). ESPERA EL «SÍ» del usuario antes de animar.

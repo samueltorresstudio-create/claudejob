@@ -1,0 +1,117 @@
+# boc102.py — BOCETOS del 102 (La frontera): python3 boc102.py > stb.json; se pintan con boc.sh TALLER [nombres]. g1–g5 = gancho; 01–18 = un plano por frase.
+import json, math, random
+pi = math.pi; rad = math.radians
+def H_(i, s=0): return random.Random(i * 7919 + s * 104729).random()
+#      alto H, h del cuerpo, pierna  (chars102_2d.js)
+MD = dict(hm=(1.38, 850, 770), br=(1.38, 830, 760), gd=(1.40, 830, 680), gf=(1.36, 790, 850), ge=(1.42, 880, 680), pz=(1.38, 810, 720), al=(1.40, 880, 720), pa=(1.36, 780, 700), ma=(1.34, 800, 680), ni=(1.00, 580, 430))
+SUELO = {}   # alturas: las pone la página (HGT); aquí solo las que hacen falta para apuntar las manos
+def suelo(x, z):
+    if 26.5 < x < 33.5 and -5.2 < z < 0: return .36
+    if -64.4 < x < -55.6 and -5.4 < z < 0: return .30
+    if 301 < x < 306.2 and -7 < z < -2.1: return .04
+    return 0.
+def cam_(p, l, fov, roll=0):   # ejes de la cámara como en three.js
+    f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)); f = [v / n for v in f]
+    r = [-f[2], 0, f[0]]; n = math.hypot(r[0], r[2]); r = [v / n for v in r]; u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+    c, s = math.cos(rad(roll)), math.sin(rad(roll)); return p, f, [r[i] * c + u[i] * s for i in range(3)], [u[i] * c - r[i] * s for i in range(3)], 960 / math.tan(rad(fov) / 2)
+def pr(C, q):
+    p, f, r, u, k = cam_(*C); d = [q[i] - p[i] for i in range(3)]; z = sum(d[i] * f[i] for i in range(3)); return 540 + k * sum(d[i] * r[i] for i in range(3)) / z, 960 - k * sum(d[i] * u[i] for i in range(3)) / z, z
+F = lambda x, y, **k: dict(d=[round(x, 1), round(y, 1)], hand="fist", **k)
+def P3(foot): return foot if len(foot) == 3 else [foot[0], suelo(*foot), foot[1]]
+def mano(C, who, foot, q, lado, lean=0, hip=(0, 0), rot=0, flip=False, **k):   # la mano cae EXACTAMENTE en el punto q del mundo (se deshace perspectiva, inclinación, giro y lean)
+    H, h, pi_ = MD[who]; ft = P3(foot); a = pr(C, ft); b = pr(C, [ft[0], ft[1] + 1, ft[2]]); S = math.hypot(b[0] - a[0], b[1] - a[1]) * H / 1700; t = pr(C, q); _, _, r, u, _ = cam_(*C); g = math.degrees(math.atan2(r[1], u[1])) + rot
+    dx, dy = t[0] - a[0], t[1] - a[1]; c, s = math.cos(-rad(g)), math.sin(-rad(g)); X, Y = (dx * c - dy * s) / S, (dx * s + dy * c) / S
+    if flip: X = -X
+    X += 595; Y += 2100; X -= hip[0]; Y -= hip[1]; py = 2220 - pi_; c, s = math.cos(-rad(lean)), math.sin(-rad(lean)); x, y = X - 595, Y - py; X, Y = 595 + x * c - y * s, py + x * s + y * c
+    a_, b_ = 2294 - h - pi_, 2304 - h - pi_; return F(305 - X, Y - a_, **k) if lado == "L" else F(X - 888, Y - b_, **k)
+def M(who, dx, dy, lado, **k):   # mano a dx metros a la derecha y dy de alto respecto a los pies
+    H, h, pi_ = MD[who]; s = 1700 / H; X = 595 + dx * s; Y = 2100 - dy * s; return F(305 - X, Y - (2294 - h - pi_), **k) if lado == "L" else F(X - 888, Y - (2304 - h - pi_), **k)
+def PH(who, foot, face, L, R, **k):
+    d = dict(who=who, id=k.pop("id", who), foot=foot, face=face, pose=dict(L=L, R=R)); d.update(k); d.setdefault("zBias", .30); return d
+def sent(who, y=.50, sep=0, **k):   # sentado con el asiento a y metros: caderas bajas y pies en el suelo
+    H, h, pi_ = MD[who]; s = 1700 / H; return dict(hip=[0, round(pi_ - y * s)], L=[-30 - sep, 0], R=[30 + sep, 0], rotL=-8, rotR=8, kneeOut=.55, **k)
+def terr(p, n, r, sd, k="terron", s=1., up=1.):   # terrones volando desde el agujero
+    o = []
+    for i in range(n):
+        a = H_(i, sd) * 2 * pi; q = .25 + .75 * H_(i, sd + 1); o.append(dict(k="terronC" if i % 3 == 1 else k, p=[round(p[0] + math.cos(a) * r * q, 3), round(p[1] + up * (.15 + .95 * H_(i, sd + 2)) * r, 3), round(p[2] + abs(math.sin(a)) * r * q, 3)], s=round(s * (.55 + .9 * H_(i, sd + 3)), 2), r=[H_(i, sd + 4) * 6, H_(i, sd + 5) * 6, 0]))
+    return o
+S = []
+def E(name, C, hora, sub, chars, **k):
+    if k.pop('dentro', 0): [c.setdefault('dentro', 1) for c in chars]
+    p, l, fov = C[:3]; S.append(dict(name=name, p=p, l=l, fov=fov, roll=C[3] if len(C) > 3 else 0, hora=hora, sub=sub, chars=chars, t=k.pop("t", 2.0), **k))
+SG = [1.62, 0, -.75, -.14]; GD = [1.60, -.52]      # la silla y el guardia dormido (gf con dormido=1)
+def dormido(C, g=GD, **k):
+    ik = sent("gf"); return PH("gf", g, "k_chulo", M("gf", -.14, .66, "L", front=1), M("gf", .14, .66, "R", front=1), legIK=ik, dormido=1, head=[0, 12, 7], **dict(dict(id="gfd"), **k))
+# ---------------- GANCHO ----------------
+C = ([.44, .30, 4.70], [.44, 1.70, 0], 58, 4); f = [-.36, .52, -.16]; sp = [.05, .22, 0]; rz = .085
+at = lambda d: [sp[0] - math.sin(rz) * d, sp[1] + math.cos(rz) * d, .12]
+E("g1_F0", C, 23.5, "UN HOMBRE", [dormido(C), PH("hm", f, "k_esfuerzo", mano(C, "hm", f, at(.98), "L", -9, front=1), mano(C, "hm", f, at(1.42), "R", -9, front=1), lean=-9, air=.52, legIK=dict(hip=[0, 0], L=[-70, -60], R=[150, -170], rotL=-20, rotR=24, kneeOut=.8), zBias=0, libre=[at(.98) + [.13], at(1.42) + [.13]])],
+  raya=0, ini=0, suelto=dict(p=sp, r=[0, 0, rz]), agujeros=[[0, 0, 1.0]], silla=SG, farol=dict(p=[.82, 0, 1.0]), luna=[.02, .40, -1, 2.2], obj3=terr([0, .1, .1], 13, .8, 3, s=.8) + [dict(k="terron", p=[-.42, .52, 2.7], s=1.1, r=[1, 2, 0]), dict(k="terronC", p=[.98, 1.12, 2.9], s=1.0, r=[2, 1, 0]), dict(k="terron", p=[1.0, .40, 3.0], s=.9, r=[0, 2, 1])])
+C = ([.62, .16, 3.7], [.66, 1.34, 0], 64, -5); f = [.55, .10]; an = 1.12; d = [math.sin(an), math.cos(an)]; so = [.66, 1.24]; tip = [so[0] - d[0] * 1.75, so[1] - d[1] * 1.75, .02]; q = lambda k: [tip[0] + d[0] * k, tip[1] + d[1] * k, .15]
+E("g2_poste_al_hombro", C, 23.5, "MUEVE LA FRONTERA", [dormido(C), PH("hm", f, "k_chulo", mano(C, "hm", f, q(1.25), "L", 5, front=1), mano(C, "hm", f, q(2.30), "R", 5, front=1), lean=5, legIK=dict(hip=[0, 10], L=[-130, 0], R=[150, -110], rotL=0, rotR=-16, kneeOut=.5), zBias=0, libre=[q(1.25) + [.12], q(2.30) + [.12]])],
+  raya=1, desde=0, ola=0, ini=0, suelto=dict(p=tip, r=[0, 0, -an]), agujeros=[[0, 0, 1.0]], silla=SG, farol=dict(p=[-.45, 0, .8]), luna=[-.30, .56, -1, 1.7], obj3=terr([-.5, .3, .1], 6, .5, 9, s=.8))
+C = ([-.9, .75, 4.4], [.62, 2.15, -5], 62, 4); f = [.42, .10]
+E("g3_ola", C, 23.5, "MUEVE LA FRONTERA", [dormido(C), PH("hm", f, "k_chulo", M("hm", -.42, .70, "L"), mano(C, "hm", f, [1.0, 1.52, .12], "R", 4, front=1), lean=4, look=[.5, .2])],
+  raya=1, desde=0, ini=0, ola=.33, olaH=1.7, olaW=.30, olaR=48, agujeros=[[0, 0, 1.0], [0, -3, 1], [0, -6, 1], [0, -9, 1]], silla=SG, farol=dict(p=[-.35, 0, .9]), luna=[.0, .34, -1, 1.9], obj3=terr([1, .1, 0], 5, .5, 5, s=.8) + terr([.3, .3, -6], 8, .9, 6) + terr([.4, .4, -9], 6, .9, 7))
+C = ([-30, 62, 54], [5, 0, -52], 58, -6)
+E("g4_desde_el_cielo", C, 23.5, "DE SU PAÍS", [], raya=9, desde=-5, ola=.60, olaH=7, olaW=.30, olaR=210, gorda=4, niebla=3, solI=1.5, somR=140, luna=[.3, .5, -1, 1], agujeros=[])
+C = ([.40, .86, 2.75], [.52, .30, 0], 60, 3); f = [.34, -.55]; ik = dict(hip=[0, 400], L=[-150, 0], R=[150, 0], rotL=-10, rotR=10, kneeOut=.9)
+E("g5_un_metro", C, 23.5, "UN METRO", [PH("hm", f, "k_chulo", mano(C, "hm", f, [.02, .15, .05], "L", 6, (0, 400), front=1), mano(C, "hm", f, [.66, .10, .26], "R", 6, (0, 400), front=1), lean=6, legIK=ik, look=[-.2, .5], zBias=0, libre=[[.02, .15, .05, .10], [.66, .10, .26, .10]]), dormido(C, g=[1.72, -.95], id="gfd")],
+  raya=1, ini=0, agujeros=[[0, 0, .72]], regla=dict(p=[.0, .035, .30], rx=-1.25, abre=1), silla=[1.74, 0, -1.18, -.2], farol=dict(p=[1.30, 0, .45]), luna=[-.3, .36, -1, 1.7], obj3=[dict(k="tepe", p=[0, .04, .02], s=.95, r=[0, .5, 0])] + terr([0, -.05, .1], 6, .42, 12, s=.5, up=.25))
+# ---------------- FRASES ----------------
+# 2 · amanece: va a colgar la taza en el poste… que ya no está
+C = ([-.10, .95, 4.6], [.12, 1.42, 0], 51, -3); f = [-.50, .05]
+E("02_quien_mide_un_pais", C, 6.3, "¿QUIÉN MIDE UN PAÍS?", [PH("gf", f, "k_sorpresa", M("gf", -.42, .78, "L"), mano(C, "gf", f, [.02, 1.38, .1], "R", 3, front=1), lean=3, look=[.6, .3])], raya=1, ini=0, agujeros=[[0, 0, .9]], silla=SG, farol=dict(p=[1.25, 0, .9], i=0), obj3=[dict(k="taza", p=[.16, .84, .55], s=1.55, r=[.3, 0, -.7])], fx=[dict(t="agua", b=[[.28, 1.0, .55, .034, 1, 1], [.36, .86, .55, .026, 1, 0], [.22, .66, .55, .026, 0, -1], [.38, .68, .55, .018, 1, -1]], col="#7a4a2a")])
+# 3 · la vaca
+C = ([7.42, 1.05, 6.8], [7.42, 1.10, 0], 52, 3); f = [8.75, .75]
+E("03_vaca_pasaporte", C, 10.5, "UNA VACA", [dict(who="gf", svgx=dict(k="vaca102", cara="guapa"), id="vaca", foot=[6.62, -.05], H=1.95, zBias=.3, noCast=0), PH("gf", f, "k_chulo", M("gf", -.42, 1.10, "L", front=1), M("gf", .10, 1.02, "R", front=1), oL=dict(k="pasaporte102", s=1.25, sello=1), oR=dict(k="sello102", s=1.0), look=[-.5, .1])], raya=7, tumbada=1, ini=0, farol=dict(ver=0), luzD=[-.35, .7, .6], pos=dict(ventanilla=[10.3, 0, -1.5]))
+# 4 · la raya entra en la casa y parte la tarta
+C = ([29.75, .80, 4.6], [29.62, 1.32, -2.4], 58, -4)
+E("04_parte_una_casa", C, 18.2, "PARTE UNA CASA", [PH("pa", [28.32, -3.72], "k_sorpresa", M("pa", -.40, .95, "L"), M("pa", .36, .95, "R")), PH("ma", [29.60, -3.80], "k_sorpresa", M("ma", -.34, 1.05, "L", front=1), M("ma", .34, 1.05, "R", front=1)), PH("ni", [27.72, -3.70], "k_contento", M("ni", -.30, .98, "L"), M("ni", .30, .98, "R"), air=.36)], raya=29.9, ini=0, corte=0, lat=.03, latZ=-1, latF=1, farol=dict(ver=0), pos=dict(hojaC=[30.55, .36, .10]))
+# 5 · cenan a un lado; el baño, al otro, con barrera
+C = ([30.05, 1.55, 5.8], [29.98, 1.72, -2.6], 52, 3)
+E("05_el_banio_en_el_otro", C, 20.6, "EL BAÑO EN EL OTRO", [PH("pa", [29.42, -1.62], "k_preocupado", M("pa", -.12, .72, "L", front=1), M("pa", .12, .72, "R", front=1), look=[.6, 0], legIK=dict(hip=[0, 40], L=[50, 0], R=[-50, 0], kneeOut=-.5)), PH("ma", [28.62, -3.72], "k_chulo", M("ma", -.16, 1.0, "L", front=1), M("ma", .16, 1.0, "R", front=1), oR=dict(k="sopera102", s=.95, dx=0)), PH("ni", [27.92, -3.70], "k_contento", M("ni", -.30, .92, "L"), M("ni", .30, .92, "R"), air=.36), PH("gd", [31.55, -1.55], "k_orgullo", M("gd", .10, 1.02, "L", front=1), M("gd", -.10, .94, "R", front=1))], raya=29.9, dentro=1, ini=0, farol=dict(ver=0))
+# 6 · «¡que me hago pis!»
+C = ([31.68, 1.42, 2.35], [31.70, 1.40, -2], 53, -3)
+E("06_que_me_hago_pis", C, 20.6, "¡QUE ME HAGO PIS!", [PH("pa", [31.02, -.95], "k_miedo", M("pa", -.10, .70, "L", front=1), M("pa", .10, .66, "R", front=1), lean=5, look=[.5, -.1], legIK=dict(hip=[10, 60], L=[70, 0], R=[-60, -40], rotL=14, rotR=-14, kneeOut=-.7)), PH("gd", [32.30, -1.45], "k_chulo", M("gd", -.50, 1.12, "L", front=1), M("gd", .30, .86, "R", front=1), oL=dict(k="sello102", s=1.15), look=[-.4, .2])], raya=29.9, dentro=1, ini=0, wc=64, farol=dict(ver=0), hide=['escalon'])
+# 7 · el general se parte de risa
+C = ([44.85, 1.95, 2.0], [44.95, 1.30, -1.8], 56, 4)
+E("07_el_pais_camina", C, 17.5, "¿QUE EL PAÍS CAMINA?", [PH("ge", [45.45, -2.55], "k_carcajada", M("ge", -.46, 1.02, "L", front=1), M("ge", .50, .95, "R", front=1), lean=-5), PH("gf", [44.12, -2.15], "k_preocupado", M("gf", -.30, .92, "L"), M("gf", .30, 1.12, "R", front=1), oR=dict(k="libreta102", s=1.05), look=[.5, 0])], raya=39, ini=0, mapaRaya=.34, farol=dict(ver=0))
+# 8 · focos, perros y alambradas
+C = ([60.0, .95, 5.0], [60.55, 1.12, -1.5], 60, 4); f = [59.72, .10]; an = 1.10; d = [math.sin(an), math.cos(an)]; so = [59.86, 1.24]; tip = [so[0] - d[0] * 1.55, so[1] - d[1] * 1.55, .02]; q = lambda k: [tip[0] + d[0] * k, tip[1] + d[1] * k, .15]
+PE = lambda x, z, c, **k: dict(who="gf", svgx=dict(k="perro102", col=c), id="perro%d" % c, foot=[x, z], H=1.15, zBias=.3, **k)
+E("08_da_igual", C, 23.5, "DA IGUAL", [PH("hm", f, "k_chulo", mano(C, "hm", f, q(1.05), "L", 4, front=1), mano(C, "hm", f, q(2.10), "R", 4, front=1), lean=4, legIK=dict(hip=[0, 10], L=[-110, 0], R=[130, -120], rotL=0, rotR=-16, kneeOut=.5), zBias=0, libre=[q(1.05) + [.12], q(2.10) + [.12]]), PE(61.15, .75, 0), PE(61.6, -1.6, 1), PH("gf", [60.95, -4.2], "k_chulo", M("gf", -.3, .8, "L"), M("gf", .3, .8, "R"), nuca=1)], raya=61, desde=60, ola=0, ini=0, suelto=dict(p=tip, r=[0, 0, -an]), agujeros=[[60, 0, .9]], focos=[1, 1, 1], focosEn=[58.4, 13, -17], farol=dict(ver=0, i=0), luces=[dict(p=[60.2, 2.2, 1.3], i=8, d=7, c="#ffd394")], luna=[-.25, .5, -1, 1.3])
+# 9 · el mejor guardia, sentado encima
+C = ([99.75, .52, 4.1], [99.95, 1.30, 0], 54, -4); f = [100.0, .12]; ik = sent("gd", .50, 40)
+E("09_se_sienta_encima", C, 23.2, "ENCIMA DE LA RAYA", [PH("gd", f, "k_rabia", M("gd", .16, .82, "L", front=1), M("gd", -.16, .74, "R", front=1), legIK=ik, look=[0, .1]), PH("hm", [99.12, -.95], "k_chulo", M("hm", -.35, .85, "L"), M("hm", .34, .62, "R"), look=[.6, .3])], raya=100, tumbada=1, ini=0, silla2=[100.0, 0, -.05, 0], focos=[.7, 0, 0], focosEn=[100, 0, 0], farol=dict(p=[100.95, 0, .75]), luna=[.32, .50, -1, 2.0])
+# 10 · amanece en el extranjero, con silla y todo
+C = ([99.98, .80, 4.9], [100.0, 1.34, 0], 55, 3); f = [100.0, .12]
+E("10_en_el_extranjero", C, 7.2, "EN EL EXTRANJERO", [PH("gd", f, "k_orgullo", M("gd", .16, .82, "L", front=1), M("gd", -.16, .74, "R", front=1), legIK=ik), PH("pz", [99.12, -.28], "k_rabia", M("pz", -.34, 1.0, "L", front=1), M("pz", .40, .98, "R", front=1), oL=dict(k="esposas102", s=1.1), look=[.6, .1])], raya=101.05, ini=0, silla2=[100.0, 0, -.05, 0], farol=dict(ver=0))
+# 11 · nadie entiende nada; la regla olvidada en primer plano
+C = ([101.0, .82, 4.1], [101.02, .82, -.5], 60, -3)
+E("11_robar_un_metro", C, 16.5, "ROBAR UN METRO", [PH("gf", [100.12, -.55], "k_preocupado", M("gf", -.20, 1.42, "L", front=1), M("gf", .32, .80, "R"), look=[.5, .6]), PH("ge", [101.02, -1.15], "k_preocupado", M("ge", -.56, .92, "L", front=1), M("ge", .56, .92, "R", front=1), look=[.2, .6]), PH("gd", [102.05, -.70], "k_sorpresa", M("gd", -.52, .84, "L"), M("gd", .30, 1.30, "R", front=1), look=[-.6, .6])], raya=101.55, ini=1, regla=dict(p=[100.28, .05, .75], rx=-.9, ry=.06, abre=.90, s=1.25), farol=dict(ver=0), luzD=[-.45, .6, .6])
+# 12 · resulta que: trescientos metros entre el trigo
+C = ([271, 1.25, 2.2], [301, 4.2, -2.6], 58, 4)
+E("12_trescientos_metros", C, 21.9, "A TRESCIENTOS METROS", [], raya=100, farol=dict(ver=0), luna=[.95, .42, -.10, 1.5], somR=40, obj3=[dict(k='brillo', p=[300.6, 2.1, -4.25], s=3.4, o=.9), dict(k='brillo', p=[300.6, 2.1, -4.25], s=1.6, o=1)])
+C = ([297.9, 2.15, -5.0], [301.0, 2.10, -4.35], 50, -3); f = [301.95, .30, -4.22]
+E("12b_su_hermano", C, 21.9, "SU HERMANO", [PH("br", f, "k_triste", mano(C, "br", f, [301.0, 1.80, -4.68], "L", front=1), mano(C, "br", f, [301.0, 1.80, -3.82], "R", front=1), zBias=0, libre=[[301.0, 1.80, -4.68, .10], [301.0, 1.80, -3.82, .10]])], raya=100, farol=dict(ver=0), luces=[dict(p=[302.4, 2.9, -4.2], i=5, d=6, c="#ffd9a0")])
+# 13 · se despierta en otro país
+C = ([303.3, 1.30, .3], [303.2, 1.42, -4.6], 56, 3); f = [302.55, .04, -5.02]
+E("13_en_otro_pais", C, 6.6, "EN OTRO PAÍS", [PH("br", f, "k_sorpresa", M("br", -.36, .62, "L", front=1), M("br", .36, .62, "R", front=1), legIK=sent("br", .62), look=[.6, .5])], raya=304.35, celda=1, celdaL=0, farol=dict(ver=0), luces=[dict(p=[302.4, 2.6, -3.2], i=5, d=7, c="#ffdca0")], agujeros=[])
+# 14 · y allí no ha hecho nada
+C = ([303.5, 1.25, -.7], [303.55, 1.30, -5], 50, -3); f = [303.15, .04, -4.0]
+E("14_no_ha_hecho_nada", C, 6.9, "NO HA HECHO NADA", [PH("br", f, "k_chulo", M("br", -.12, .70, "L", front=1), M("br", .42, 1.12, "R", front=1), lean=3, look=[.6, .4])], raya=304.05, celda=1, celdaL=0, farol=dict(ver=0), luces=[dict(p=[302.6, 2.6, -2.6], i=5, d=7, c="#ffdca0")])
+# 15 · le abren la puerta y le devuelven el cinturón
+C = ([293.4, 1.15, -14.1], [300.6, 1.95, -14.15], 54, 3)
+E("15_le_piden_perdon", C, 10.5, "LE PIDEN PERDÓN", [PH("br", [299.6, -14.15], "k_contento", M("br", -.12, .70, "L", front=1), M("br", .44, 1.30, "R", front=1)), PH("al", [298.7, -15.12], "k_preocupado", M("al", -.14, .98, "L", front=1), M("al", .30, 1.0, "R", front=1), oR=dict(k="cojin102", s=1.25), sinhat=1, lean=6, look=[.5, .3]), PH("gf", [298.7, -13.25], "k_chulo", M("gf", -.16, .98, "L", front=1), M("gf", -.02, .72, "R", front=1), oL=dict(k="escoba102", s=1.0, r=14), look=[-.4, .5])], raya=304.35, puertaC=74, farol=dict(ver=0), luzD=[-.6, .62, .35])
+# 16 · el abrazo
+C = ([-60.2, 1.35, .7], [-60.5, 1.42, -4.2], 52, 0); a, z = [-60.98, -3.95], [-60.24, -4.05]
+E("16_juntos_en_casa", C, 18.4, "LOS DOS HERMANOS", [PH("br", z, "k_contento", M("br", -.62, 1.12, "L", front=1), M("br", .14, .72, "R", front=1), lean=-7, id="br"), PH("hm", a, "k_contento", M("hm", .22, 1.02, "L", front=1), M("hm", .60, 1.18, "R", front=1), lean=7)], raya=304.35, puertaH=78, farol=dict(ver=0))
+# 17 · ni un plato
+C = ([-61.0, 1.55, 2.8], [-60.2, 1.50, -3.5], 62, 3); f = [-61.72, .30, -2.72]
+E("17_ni_un_plato", C, 20.2, "NI UN PLATO", [PH("br", f, "k_contento", M("br", -.34, 1.30, "L"), M("br", .34, 1.30, "R"), legIK=dict(hip=[0, 250], L=[-10, -330], R=[70, -360], rotL=-20, rotR=20, kneeOut=.5), lean=-4, dentro=1, libre=[[-61.72, .8, -1.75, .32]]), PH("hm", [-58.45, -3.72], "k_rabia", M("hm", -.26, 1.12, "L", front=1), M("hm", .26, 1.10, "R", front=1), oL=dict(k="plato102", s=1.1), oR=dict(k="estropajo102", s=1.0), look=[-.6, 0], dentro=1)], raya=304.35, puertaH=0, farol=dict(ver=0))
+# 18 · hacia el otro lado (acaba en la misma postura que el F0)
+C = ([.32, .30, 4.85], [.32, 1.70, 0], 58, 4); f = [-.46, .02, -.10]; sp = [.03, -.38, 0]; rz = .10; at = lambda d: [sp[0] - math.sin(rz) * d, sp[1] + math.cos(rz) * d, .12]
+E("18_hacia_el_otro_lado", C, 23.5, "HACIA EL OTRO LADO", [dormido(C), PH("hm", f, "k_rabia", mano(C, "hm", f, at(1.62), "L", -13, front=1), mano(C, "hm", f, at(1.95), "R", -13, front=1), lean=-13, legIK=dict(hip=[0, 40], L=[-150, 0], R=[80, 0], rotL=0, rotR=0, kneeOut=.4), zBias=0, libre=[at(1.62) + [.12], at(1.95) + [.12]])],
+  raya=0, ini=0, suelto=dict(p=sp, r=[0, 0, rz]), agujeros=[[0, 0, 1.0]], silla=SG, farol=dict(p=[.82, 0, 1.0]), luna=[.02, .40, -1, 2.2], obj3=terr([0, .05, .1], 6, .5, 3, s=.7))
+if __name__ == "__main__": print(json.dumps(S))
