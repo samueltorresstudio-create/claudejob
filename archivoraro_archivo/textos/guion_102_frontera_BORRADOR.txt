@@ -1,0 +1,25 @@
+102 «LA FRONTERA» · BORRADOR 1 (26-12-2026) · idea elegida por el usuario («Vas a hacer la uno»); el vídeo empieza cuando dé el OK
+Molde: references/guion_estilo_absurdo.md, «La rareza de cada noche». Cámara: references/camara_rickscasa.md
+
+PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
+Cada noche, un hombre mueve la frontera de su país… un metro.
+La primera noche, nadie lo nota. ¿Quién mide un país?
+A la semana, una vaca necesita pasaporte.
+Al mes, la raya parte una casa por la mitad.
+[deadpan] La familia cena en un país… y tiene el baño en el otro.
+[serious] «¿Motivo del viaje?» [nervous] «¡Que me hago pis!»
+Los guardias avisan al general. Él mira el mapa… [laughs] y se parte de risa: «¿Que el país… camina?»
+Ponen focos, perros y alambradas. Da igual. Cada mañana, un metro más.
+[tense] Así que el mejor guardia se sienta encima de la raya, toda la noche.
+[deadpan] Amanece en el extranjero. Con silla y todo. Y lo detienen por no llevar papeles.
+Nadie entiende nada. ¿Quién querría robar… un metro?
+[serious] Resulta que su hermano está en la cárcel. A trescientos metros de la frontera.
+Trescientas noches después, el preso se despierta… en otro país.
+[excited] Y allí no ha hecho nada.
+Le abren la puerta, le piden perdón… y le devuelven el cinturón.
+Por fin, los dos hermanos juntos en casa.
+[deadpan] A la semana, el hermano no ha fregado ni un plato.
+Y esa noche… el hombre vuelve a salir. Hacia el otro lado.
+=====
+Bucle: «Hacia el otro lado» → «Cada noche, un hombre mueve la frontera…».
+Lógica: la frontera es una fila de postes a rayas con un cordón; él los arranca y los clava un metro más allá. Países inventados, sin banderas reales. No se dice por qué está preso el hermano: por algo tonto que se ve en una foto (robó una gallina).
