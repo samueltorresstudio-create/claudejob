@@ -115,4 +115,22 @@ E("17_ni_un_plato", C, 20.2, "NI UN PLATO", [PH("br", f, "k_contento", M("br", -
 C = ([.04, .22, 4.95], [.05, 1.76, 0], 64, 4); f = [-.62, .02, -.10]; sp = [.05, -.34, 0]; rz = .30; at = lambda d: [sp[0] - math.sin(rz) * d, sp[1] + math.cos(rz) * d, .12]
 E("18_hacia_el_otro_lado", C, 23.5, "HACIA EL OTRO LADO", [dormido(C), PH("hm", f, "k_esfuerzo", mano(C, "hm", f, at(1.45), "L", -24, front=1), mano(C, "hm", f, at(1.85), "R", -24, front=1), lean=-24, contra=.35, legIK=dict(hip=[-60, 60], L=[-250, 0], R=[190, 0], rotL=0, rotR=0, kneeOut=.3), zBias=0, libre=[at(1.45) + [.12], at(1.85) + [.12]])],
   raya=0, ini=0, suelto=dict(p=sp, r=[0, 0, rz]), agujeros=[[0, 0, 1.0]], silla=SG, farol=dict(p=[.75, 0, .9]), luna=[.06, .42, -1, 2.4], obj3=terr([.1, .05, .1], 9, .6, 3, s=.8))
+
+# posturas para los personajes nuevos (PJN=1): (escena, quién) → cambios; n = {bend, tilt, yaw…}
+PO = {
+ ("02_quien_mide_un_pais", "gf"): dict(lean=-6, face="k_susto", n=dict(bend=-30)), ("03_vaca_pasaporte", "gf"): dict(lean=-7, n=dict(bend=-60, tilt=-10)),
+ ("05_el_banio_en_el_otro", "gd"): dict(lean=-5), ("06_que_me_hago_pis", "pa"): dict(lean=9, n=dict(bend=60)), ("06_que_me_hago_pis", "gd"): dict(lean=-5, n=dict(bend=-50, tilt=-8)),
+ ("07_el_pais_camina", "ge"): dict(lean=9, n=dict(tilt=14)), ("07_el_pais_camina", "gf"): dict(pose=dict(L=M("gf", -.30, .92, "L"), R=M("gf", .50, 1.10, "R", front=1)), n=dict(bend=50, tilt=8)),
+ ("08_da_igual", "hm"): dict(n=dict(bend=40, tilt=-8)), ("09_se_sienta_encima", "hm"): dict(foot=[98.98, -.80], lean=5, n=dict(bend=10, tilt=8)), ("09_se_sienta_encima", "gd"): dict(lean=4, look=[.1, .1]),
+ ("10_en_el_extranjero", "pz"): dict(foot=[98.98, -.20], lean=4, n=dict(bend=30, tilt=6)), ("10_en_el_extranjero", "gd"): dict(lean=3, look=[.5, .4], n=dict(tilt=6)),
+ ("11_robar_un_metro", "gf"): dict(foot=[100.02, -.55], lean=-3, n=dict(bend=30, tilt=9)), ("11_robar_un_metro", "ge"): dict(face="k_duda", lean=-3, look=[-.6, .3]), ("11_robar_un_metro", "gd"): dict(foot=[102.16, -.70], lean=0, n=dict(tilt=-7)),
+ ("12b_su_hermano", "br"): dict(n=dict(tilt=-9, bend=-30)), ("14_no_ha_hecho_nada", "br"): dict(lean=-4, n=dict(bend=-50, tilt=9)), ("13_en_otro_pais", "br"): dict(lean=6, face="k_susto"),
+ ("15_le_piden_perdon", "al"): dict(lean=12, n=dict(bend=90, tilt=6)), ("15_le_piden_perdon", "gf"): dict(foot=[298.7, -13.05], look=[-.7, .3], pose=dict(L=M("gf", .30, .95, "L", front=1), R=M("gf", .34, .70, "R", front=1)), oL=dict(k="escoba102", s=.95, r=0, y=60)), ("16_juntos_en_casa", "hm"): dict(foot=[-61.06, -3.95], lean=5, n=dict(bend=10, tilt=9)), ("16_juntos_en_casa", "br"): dict(foot=[-60.12, -4.05], lean=-6, n=dict(bend=-10, tilt=-9)),
+ ("17_ni_un_plato", "hm"): dict(lean=-7, n=dict(bend=-70)), ("17_ni_un_plato", "br"): dict(face="k_carcajada"),
+ ("g2_poste_al_hombro", "hm"): dict(n=dict(bend=40, tilt=-10)), ("g3_ola", "hm"): dict(n=dict(bend=-40, tilt=-10)), ("g5_un_metro", "hm"): dict(n=dict(tilt=-12)) }
+import os
+if os.environ.get("PJN"):
+    for s_ in S:
+        for c in s_["chars"]:
+            if "svgx" not in c and not c.get("dormido"): c.update(PO.get((s_["name"], c["who"]), {}))
 if __name__ == "__main__": print(json.dumps(S))
