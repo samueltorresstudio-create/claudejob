@@ -4,6 +4,7 @@ Avisa por la salida de errores de saltos (> 0,35 m en un fotograma), de personaj
 import sys, os, json, math
 F = json.load(open(sys.argv[1])); sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../86_dormilon/three')]
 import encuadre86 as E, video98 as V
+MISMO = {'nd_1': 'nc_1', 'sg_14': 'sg_13'}   # la misma persona con otro dibujo o en otra escena seguida: mismo nombre
 W, H = 1080, 1920; out = []; TR = [V.C1, V.C2] + [a + d * q for a, d in V.VIAJES for q in (.25, .5, .8)]
 for i, s in enumerate(F):
     ch = []
@@ -11,7 +12,8 @@ for i, s in enumerate(F):
         if 'svgx' in c or 'foot' not in c: continue
         x, y, z = c['foot']; Hh = V.HH[c['who']]; a = E.proyecta(s['p'], s['l'], s['fov'], [x, y, z]); b = E.proyecta(s['p'], s['l'], s['fov'], [x, y + 1.1 * Hh, z]); bb = None; vis = False
         if a and b: h = abs(a[1] - b[1]); cx = (a[0] + b[0]) / 2; bb = [round(cx - .24 * h), round(min(a[1], b[1])), round(cx + .24 * h), round(max(a[1], b[1]))]; vis = bb[2] > 0 and bb[0] < W and bb[3] > 0 and bb[1] < H
-        po = json.dumps({q: c.get(q) for q in ('pose', 'head', 'lean', 'squash', 'face')}, sort_keys=True); ch.append(dict(id=c['id'], pie=[x, y, z], bb=bb, vis=vis, pose=po, extra=c['who'] in ('e2', 'e3', 'e4', 'e5') or c['id'] in ('mo_2', 'gl_2', 'fl_4'), v=c['pose']['L']['d'] + c['pose']['R']['d'] + [6 * (c.get('lean') or 0)] + [4 * q for q in (c.get('head') or [0, 0, 0])]))
+        if c['id'] == 'cn_1' and i / 30 > V.T_CIE + .11: vis = False   # el visor ya está cerrado: sigue dentro del tanque, no se le ve
+        po = json.dumps({q: c.get(q) for q in ('pose', 'head', 'lean', 'squash', 'face')}, sort_keys=True); ch.append(dict(id=MISMO.get(c['id'], c['id']), pie=[x, y, z], bb=bb, vis=vis, pose=po, extra=c['who'] in ('e2', 'e3', 'e4', 'e5') or c['id'] in ('mo_2', 'gl_2', 'fl_4'), v=c['pose']['L']['d'] + c['pose']['R']['d'] + [6 * (c.get('lean') or 0)] + [4 * q for q in (c.get('head') or [0, 0, 0])]))
     out.append(dict(t=round(i / 30, 4), ch=ch))
 sal = 0; qui = {}; vacio = sum(1 for f in out if not any(c['vis'] and c['bb'][3] - c['bb'][1] > 300 for c in f['ch']))
 for f, g in zip(out, out[1:]):
