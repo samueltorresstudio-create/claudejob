@@ -64,11 +64,13 @@ for k in range(9): glub(1.8 + .27 * k + rng.uniform(0, .12), .06)
 # ---- 2: el capitán ----
 fiu(V.T_CAE1 - .28, .28, 1200, 380, .20); splash(V.T_CAE1, .60, .8); boing(V.T_CAE1 + .06, .09, 420, 240, .3); plof(V.T_CAE1 + .42, .16)
 for a in (V.T_NOS, V.T_NOS + .3): paso(a, .10); glub(a + .1, .07)
-clic(V.T_TU, .10); A(m.creak(.35, 26, 16), V.T_TU, .26); A(m.creak(.25, 30, 20), V.T_AHO, .28); boing(V.T_AHO + .1, .08, 500, 330, .28); splash(V.T_BAL + .05, .22, .5)
+clic(V.T_TU, .10); A(m.creak(.35, 26, 16), V.T_TU, .26); A(m.creak(.25, 30, 20), V.T_AHO, .28); boing(V.T_AHO + .1, .08, 500, 330, .28); splash(V.T_BAL - .26, .22, .5); fiu(V.T_BAL - .16, .32, 500, 1100, .09); splash(V.T_BAL + .22, .20, .45)      # pesca la gorra, por fuera, y se la pone llena de agua
+madera(V.T_SAL + .20, .16); pasos(V.T_SAL + .22, V.T_ARRI, .09, .15)      # el fontanero suelta la rueda, salta a la escala y sube
 # ---- 3: la raya y la lámpara ----
 fiu(T0[2] - .5, .7, 420, 1300, .15); A(m.noise(.95, 700, 4200, .05, .5), V.T_PIN + .14, .17); A(m.sweep(520, 300, .9, .7), V.T_PIN + .14, .05)
 for k in range(4): plof(V.T_PIN + 1.0 + .16 * k, .06)
-pasos(V.T_PARE - .7, V.T_PARE, .19, .10); clic(V.T_LAM1, .12); chirria(V.T_LAM1, V.T_TOQ, .06); cristal(V.T_TOQ, .12, 2093); hierro(V.T_TOQ, .16, 900); boing(V.T_TOQ + .03, .09, 460, 280, .3); chirria(V.T_TOQ + .2, V.T_TOQ + .8, .05)
+pasos(V.T_PARE - .7, V.T_PARE, .19, .10); clic(V.T_LAM1, .12); chirria(V.T_LAM1, V.T_TOQ + .8, .07); fiu(V.T_TOQ - .02, .22, 700, 380, .07)      # se balancea y NO llega a tocar la raya
+pasos(V.T_CAN + .04, V.T_CAN + .90, .10, .12)      # los dos salen corriendo
 # ---- 4: la chimenea y el ¡plof! ----
 canon(V.T_CAN, .30); viento(V.T_CAN + .05, V.T_ARR, lambda t: 1900 - 1200 * lin(V.T_CAN, V.T_ARR, t), lambda t: .05 + .25 * lin(V.T_CAN, V.T_ARR, t) ** 2)
 hierro(V.T_ARR, .75, 160); canon(V.T_ARR, .55); crac(V.T_ARR, .5); tambor(V.T_ARR, .45); hierro(V.T_ARR + .12, .3, 260); casco(V.T_ARR + .1, 1.3); fiu(V.T_ARR + .1, .8, 500, 1100, .12); splash(V.T_ARR + 1.15, .4)
@@ -89,7 +91,7 @@ for k in range(5): glub(E4 + .5 + .12 * k, .13)
 # ---- 7: se va todo ----
 fiu(T0[6] - .5, .6, 400, 1100, .12); casco(E5, 1.4); A(m.noise(.45, 900, 5000, .1, .3), E5 + .12, .10); taza(E5 + .10, .10); taza(E5 + .95, .22); crac(E5 + .95, .16); pasos(E5 + .2, E6 + .3, .11, .12)
 for a, d in ((E5 + .12, .72), (E5 + .30, .80)): rueda(a, d, .16); madera(a + d, .45)
-hierro(E5 + .66, .16, 300); rueda(E5 + .62, .85, .14); hierro(E5 + 1.47, .40, 260); casco(E6, 1.5); rueda(E6 + .06, .72, .24); boing(E6 + .42, .14, 240, 520, .35); hierro(E6 + .78, .42, 200); boing(E6 + .80, .08, 420, 250, .3)
+hierro(E5 + .66, .16, 300); rueda(E5 + .62, .85, .14); hierro(E5 + 1.47, .40, 260); casco(E6, 1.5); rueda(E6 + .06, .72, .24); tela(E6 + .58, .30, .3); boing(E6 + .60, .14, 240, 520, .35); rueda(E6 + .02, .75, .05); taza(E6 + .80, .10); hierro(E6 + .78, .42, 200); boing(E6 + .80, .08, 420, 250, .3)
 rueda(V.T_PIA - .62, .75, .30)
 for k, n in enumerate((0, 5, 2, 8, 4, 11, 7, 1)): tecla(V.T_PIA - .55 + .085 * k, n, .15)
 c = V.T_PIA + .16; crac(c, .85); madera(c, .75); canon(c, .40); tambor(c, .5)
@@ -97,6 +99,8 @@ for n in (-12, -9, -6, -5, 1, 3, 6): tecla(c + rng.uniform(0, .02), n, .22)
 fiu(c + .1, .65, 1100, 320, .16); splash(c + .80, .9, 1.0)
 for k, n in enumerate((3, 0, -4)): tecla(c + 1.0 + .22 * k, n, .10 * .8 ** k)
 taza(c + .25, .08); rueda(c + .06, .45, .10); chirria(V.T_LAM2, V.T_LAM2 + .8, .07); casco(V.T_ACE - .1, .6); chirria(V.T_ACE + .2, V.T_ACE + .9, .06)
+for q in (V.T_LAM2 + .22, V.T_ACE + .02, V.T_ACE + .66): A(m.creak(.16, 26, 14), q, .16); terrones(q + .05, 6, .35, .10)
+for q in (V.T_LAM2 + 1.0, V.T_ACE + .97): plof(q, .10)      # la gota de pintura
 # ---- 8: el enemigo ----
 viento(T0[7] - .60, T0[7] + .75, lambda t: 500 + 700 * V.hop((t - T0[7] + .6) / 1.35), lambda t: .16 * V.hop((t - T0[7] + .6) / 1.35)); m.amb(m.bed_noise(40, 190, .3, .5), T0[7], V.T_MOT, .035)
 tela(V.T_GUA, .16, .25); clic(V.T_GUA + .3, .16); risa(V.T_HUN + .1, 262, .08); risa(V.T_SOL + .2, 294, .06); tela(V.T_PARM, .12, .2); A(m.sweep(95, 26, 1.0, .7), V.T_MOT, .30); psss(V.T_MOT + .1, .14, .7)
@@ -107,18 +111,20 @@ pasos(V.T_MER + .05, V.T_MER + .5, .13, .10)
 fiu(V.C1 - .10, .22, 600, 2300, .2)
 for a in (V.C1 + 2.3, V.C1 + 3.3): A(m.sweep(2300, 3000, .09, .05), a, .05); A(m.sweep(2600, 3200, .08, .05), a + .13, .045)
 agua_(V.C1 + .02, V.J_C, .12, 1200, 7000); agua_(V.J_C - .1, V.T_COR, .13, 1000, 6000); agua_(V.T_COR - .15, V.T_LEV - .05, .08, 500, 3200); agua_(V.T_LEV - .12, V.T_MOJ + .45, .15, 1300, 7500)      # el chorro, desde el primer fotograma
-plof(V.C1 + .10, .10); splash(V.J_B + .08, .26, .4); splash(V.J_C, .42, .5); boing(V.J_C + .02, .10, 520, 300, .3); plof(V.J_C + .36, .12); plof(V.J_C + .58, .10); splash(V.T_REC + .10, .34, .5); fiu(V.T_COR - .30, .45, 1000, 300, .10); boing(V.T_COR + .08, .10, 420, 240, .4)
+plof(V.C1 + .10, .10); splash(V.J_B + .30, .22, .4); splash(V.J_C, .42, .5); boing(V.J_C + .02, .10, 520, 300, .3); plof(V.J_C + .36, .12); plof(V.J_C + .58, .10); splash(V.T_REC + .34, .28, .5); splash(V.T_COR + .06, .36, .5); boing(V.T_COR + .08, .10, 420, 240, .4)
 for k in range(4): plof(V.T_COR + .16 + .13 * k, .08)
 for a, f in ((V.T_LEV - .06, 420), (V.T_LEV + .20, 560), (V.J2, 720)): fiu(a, .16, f, f * 1.5, .12); clic(a + .10, .08)
 splash(V.T_LEV + .08, .22, .35); splash(V.T_MOJ, .70, .8); plof(V.T_MOJ + .03, .25); tela(V.T_MOJ + .10, .18, .3)
 for k in range(6): plof(V.T_MOJ + .4 + .12 * k, .06)
 boing(V.T_VEC + .1, .07, 330, 230, .35)
 # ---- 10: el cañón no sube más; el taconazo ----
-fiu(V.C2 - .10, .22, 2100, 500, .2); A(m.creak(.6, 26, 34), V.C2 + .05, .24); hierro(V.T_TOP1 + .10, .62, 190); boing(V.T_TOP1 + .12, .08, 380, 230, .3); A(m.creak(.4, 26, 34), V.T_TOP2 - .4, .22); hierro(V.T_TOP2 + .03, .75, 170); tambor(V.T_TOP2 + .03, .3)
+fiu(V.C2 - .10, .22, 2100, 500, .2); A(m.creak(.6, 26, 34), V.C2 + .05, .24); hierro(V.T_TOP1 + .10, .62, 190); boing(V.T_TOP1 + .12, .08, 380, 230, .3); A(m.creak(.4, 26, 34), V.T_TOP2 - .4, .22); hierro(V.T_TOP2 + .03, .92, 160); tambor(V.T_TOP2 + .03, .45); hierro(V.T_TOP2 + .16, .16, 240)
 for a in (V.T_TOP2 + .74, V.T_TOP2 + 1.0): clic(a, .12)
 fiu(E7 - .3, .3, 400, 900, .10); madera(E7, .75); tambor(E7, .55); casco(E7 + .04, 1.9); pasos(E7 + .12, E7 + .75, .08, .14); splash(E7 + .85, .5); hierro(E7 + .5, .25, 120)
 # ---- 11: un dedo… medio dedo… toca. Y NADA ----
 fiu(T0[10] - .5, .6, 1200, 420, .13); chirria(T0[10], E8, .05); clic(V.T_UN, .08)
+for q in (V.T_UN - .02, V.T_UN + .42, V.T_UN + .78): A(m.creak(.14, 28, 14), q, .12); terrones(q + .05, 6, .35, .09)
+plof(V.T_UN + 1.22, .07)      # la gota de sudor
 for k in range(5): A(m.hit(62, 44, .2, .08), T0[10] + .15 + .62 * k, .22 + .05 * k)      # el corazón
 casco(E8, 1.4); plof(E8 + .24, .22); boing(E8 + .26, .10, 700, 1150, .3); chirria(V.T_YLA - .4, V.T_TOCA - .05, .07); A(m.creak(.5, 20, 12), V.T_YLA, .22)
 cristal(V.T_TOCA, .22, 2093); A(m.tone(1046, 1.1, .001, .5), V.T_TOCA, .05)      # tin… y silencio hasta el ¡BUM!
@@ -128,15 +134,16 @@ VI = lambda t: ss(c + .3, c + .6, t) * (1 - ss(V.T_AP - .55, V.T_AP - .12, t)); 
 viento(V.T_AP + .42, V.T_DEJA - .06, lambda t: 760 + 1050 * lin(V.T_AP + .4, V.T_DEJA, t) ** 1.6, lambda t: .03 + .38 * lin(V.T_AP + .4, V.T_DEJA, t) ** 2)
 # ---- 13: la cara, la merienda, el agujero ----
 for k in range(3): A(m.layer(m.noise(.06, 500, 2600, .004, .03), m.hit(210, 120, .05, .03)), V.T_DEJA - .06 + .13 * k * (k < 2), .12)
-taza(V.T_DEJA + .30, .05); viento(V.T_DEJA + .25, V.T_CAE, lambda t: 2300 - 1500 * lin(V.T_DEJA, V.T_CAE, t), lambda t: .02 + .36 * lin(V.T_DEJA + .25, V.T_CAE, t) ** 2.2)
+fiu(V.T_DEJA - .52, .34, 1100, 240, .26); plof(V.T_DEJA + .70, .06); [(taza(V.T_DEJA + q, .05 + .02 * k), plof(V.T_DEJA + q + .22, .06)) for k, q in enumerate((.62, .86, 1.06))]; viento(V.T_DEJA + .25, V.T_CAE, lambda t: 2300 - 1500 * lin(V.T_DEJA, V.T_CAE, t), lambda t: .02 + .36 * lin(V.T_DEJA + .25, V.T_CAE, t) ** 2.2)
 c = V.T_CAE; canon(c, .75); crac(c, .8); madera(c, .7); tambor(c, .6); splash(c + .02, .2, .4)
 for k in range(12): taza(c + .03 + .055 * k + rng.uniform(0, .05), .20 * .90 ** k)
 for k in range(5): madera(c + .5 + .1 * k + rng.uniform(0, .06), .16 * .8 ** k); 
 for k, q in enumerate((.42, .60, .74)): hierro(c + q, .14 * .7 ** k, 300 - 60 * k)      # la bala, bajando por los pisos de dentro
+rueda(V.T_MERI - .50, .62, .10); taza(V.T_MERI - .48, .06); taza(V.T_MERI + .50, .16)      # la taza rueda, se cuela… y «clin» allá abajo
 A(m.creak(.25, 22, 14), V.T_MERI + .30, .05)
 c = V.T_BUM2; canon(c, 1.0); A(m.hit(64, 22, 2.0, .9), c, 1.0); tambor(c, .8); hierro(c + .02, .55, 95); crac(c + .02, .7); A(m.noise(1.9, 50, 1300, .003, .6), c, .6); canon(c + .22, .5); hierro(c + .3, .35, 140)
 for k in range(10): madera(c + .3 + rng.uniform(0, 1.1), .10)
-A(m.layer(m.creak(1.6, 18, 7), m.sweep(120, 48, 1.6, 1.2) * .5), c + .35, .34); fiu(c + .25, .7, 1500, 420, .13); splash(c + 1.02, .65, .9); splash(c + 1.28, .40, .7); agua_(c + 1.2, V.T_V + .3, .10, 150, 1200)
+A(m.layer(m.creak(1.6, 18, 7), m.sweep(120, 48, 1.6, 1.2) * .5), c + .35, .34); fiu(c + .04, .42, 420, 1500, .16); fiu(c + .48, .46, 1500, 420, .15); tela(c + .28, .18, .3); splash(c + .94, .65, .9); splash(c + 1.21, .40, .7); agua_(c + 1.2, V.T_V + .3, .10, 150, 1200)
 for k in range(8): glub(c + 1.5 + .16 * k + rng.uniform(0, .08), .10)
 risa(V.T_EL + .1, 220, .05)
 # ---- 14: agarrado a la puerta ----
