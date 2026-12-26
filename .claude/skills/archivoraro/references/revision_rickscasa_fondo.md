@@ -59,3 +59,14 @@ Cinco vídeos mirados fotograma a fotograma (mina de oro, túnel al banco, aceit
 - [ ] ¿Se puede decir el color del sitio en una palabra? ¿Se repite con otro sitio?
 - [ ] ¿Hay sombra de borde duro y una luz con forma (ventana, lámpara, foco)?
 - [ ] ¿Quien habla ocupa al menos un cuarto del ancho?
+
+## 9. Lo aprendido al REDIBUJAR un personaje de cada vídeo (26-12-2026)
+El usuario pidió «recrea un personaje de cada vídeo que te pasé y compara». Solo estudio: esos personajes NO se usan en nuestros vídeos. Código `102_frontera/three/estudio/recrea.js`, hojas en `102_frontera/bocetos/estudio/`.
+- **Contorno desigual:** fino en el lado de la luz y unas 3 veces más gordo en el de la sombra y por debajo de la cabeza. El nuestro era igual por todos lados.
+- **Cabeza = casi un círculo** que se estrecha un poco hacia la barbilla; la parte de arriba la tapa el gorro o el pelo.
+- **Cara limpia:** sombra lila suave solo en una esquina de abajo. SIN franja gris bajo el gorro.
+- **Rasgos juntos y mucho blanco alrededor**; boca muy pequeña cuando la cara es seca.
+- **Gorro casi del ancho de la cabeza** (el nuestro sobresale más), con un par de rayitas de brillo.
+- **Ropa con brillo metálico** (claro-oscuro-claro) y detalles finos: solapas, bolsillos, costuras.
+- **Fondo con textura y luz** (madera, roca, manchas): es donde más lejos se queda un dibujo plano.
+- En `pjn.js`: `window.TRAZO=1` (o `ch.trazo`, y `ch.ls=-1` si la sombra va a la izquierda) enciende el contorno desigual y quita la franja gris. APAGADO hasta que el usuario diga «sí».
