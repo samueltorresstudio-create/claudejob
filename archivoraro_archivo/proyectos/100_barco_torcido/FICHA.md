@@ -1,7 +1,7 @@
 # 100 · EL BARCO TORCIDO
 - **Encargo (26-12-2026), palabras del usuario:** «Haz la del barco torcido. Con buenísimo gancho en el principio del vídeo y buenísima retención. Y mucha retención visualmente.» Va entero, SIN VOZ (el MP3 lo pasa él después).
 - **Guion v2 (cerrado, frases intocables):** `textos/guion_100_barco_torcido.txt` · **Taller:** `/tmp/claude-0/s/693420336761/scratchpad/t100`
-- **Paso:** 26-12, fase 1 (decorado y bocetos).
+- **Paso:** 26-12, fase 1 hecha y vista por el director (20 bocetos). En fase 2: animación y sonido (encargo: `ENCARGO_FASE2.md`).
 
 ## Puesta en escena (del director)
 **El barco, abierto como una casa de muñecas.** Corte transversal visto desde la popa: la cámara mira hacia -z y el barco se inclina girando sobre el eje z, así que en pantalla se tuerce de verdad. Formato vertical: barco ALTO y estrecho (unos 7-8 m de ancho y 10-11 de alto), con tres pisos a la vista:
