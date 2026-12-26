@@ -26,3 +26,9 @@ Hojas cada 0,5 s de todo el vídeo, y tiras de fotogramas seguidos en cada acci�
 Hasta 3 navegadores. Comandos de menos de 2 minutos o en segundo plano. SIN render entero, SIN git.
 ## Informe (máximo 300 palabras)
 Duración, segundos de los cortes y del momento especial, órdenes exactas de render y montaje, volumen medido y puntos flojos reales.
+## AÑADIDO 26-12 (queja del usuario al ver los bocetos: «los ojos los estás haciendo mal, ¿no?»). MANDA sobre lo anterior
+El director ya ha rehecho las caras: `personajes_v2/ojos_v6.js` (cejas y ojos en espejo, centrados; bocas limpias). Está puesto en `comp100.html`, en `poner.py`, y el monóculo y `ojos100.js` ajustados. NO deshagas nada de eso ni toques las caras.
+- Cabeza ladeada 8° como mucho respecto a la VERTICAL del mundo (no del barco), salvo un instante en un golpe: si no, los ojos parecen torcidos.
+- Capitán y vecino (bigote): no uses `k_carcajada`. Enemigo (monóculo): solo `k_contento`, `k_chulo`, `k_sorpresa`, `k_miedo`, `k_triste`, `k_orgullo`.
+- Nada delante de los ojos ni de las cejas. Antes de avisar, mira ampliada la cara de cada personaje en 20 momentos repartidos del vídeo.
+- 26-12 (2): el usuario: «el problema no es el bigote, son los ojos y la boca, que son como muy pequeños». El director ha AGRANDADO ojos, pupilas y bocas de todas las caras (`ojos_v6.js`, `pj_v4.js`, `ojos100.js`, `reparto100_v3.js`, `chars100_2d.js`; ya en el taller). No reduzcas nunca una cara. Si algún plano deja una cara de quien habla o reacciona por debajo de ~190 px de ancho de cabeza, acerca la cámara. Borra los `.h` y las pruebas pintadas antes del cambio.

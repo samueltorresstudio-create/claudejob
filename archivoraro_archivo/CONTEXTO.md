@@ -1282,3 +1282,4 @@ Datos de esta versión:
 ### VÍDEO 100 «El barco torcido» (elegido por el usuario el 26-12-2026)
 - «Haz la del barco torcido. Con buenísimo gancho en el principio del vídeo y buenísima retención. Y mucha retención visualmente.» Se hace entero y sin voz. Guion v2 cerrado con el crítico: `textos/guion_100_barco_torcido.txt`. Plan de planos y retención: `proyectos/100_barco_torcido/FICHA.md`. Paso: fase 1, decorado y bocetos.
 - 100, 26-12: el usuario vio los bocetos: «los ojos los estás haciendo mal, ¿no?». Tenía razón (cejas). Hecho `personajes_v2/ojos_v6.js`, obligatorio desde ahora; 94-99 aún llevan la v5. El 100 sigue en fase 2 (animación); se paró por el límite de uso y se retoma.
+- 100, 26-12: «los ojos y la boca son como muy pequeños» (capitán): agrandados en todas las caras (`ojos_v6.js`); hoja en `100_barco_torcido/bocetos/100_caras_antes_y_ahora.jpg`. La animación sigue.

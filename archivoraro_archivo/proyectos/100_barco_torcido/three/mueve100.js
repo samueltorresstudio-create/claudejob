@@ -13,6 +13,8 @@ const LADO = {}; for (const [n, f] of F.entries()) for (const c of f.chars) if (
 // la cubierta en cuesta: cada pie se apoya donde de verdad está el suelo (pend = grados del barco); va DESPUÉS de cuerpo para no perder el cambio de peso
 const LX = { ft: 118, cq: 58, mg: 122, mk: 62, cc: 108, ee: 118, kw: 56, np: 76, vz: 100 };
 for (const f of F) for (const c of f.chars) if (c.pend !== undefined) { const t = Math.tan(c.pend * Math.PI / 180), I = c.legIK = { hip: [0, 0], L: [0, 0], R: [0, 0], rotL: 0, rotR: 0, kneeOut: .3, ...(c.legIK || {}) }, r = x => Math.round(x * 10) / 10; if (Math.abs(t) > .001) { I.L = [I.L[0], r(I.L[1] + (LX[c.who] - I.L[0]) * t)]; I.R = [I.R[0], r(I.R[1] - (LX[c.who] + I.R[0]) * t)]; I.rotL = r((I.rotL || 0) - c.pend); I.rotR = r((I.rotR || 0) - c.pend); } delete c.pend; }
+// la cabeza, casi derecha respecto a la vertical del MUNDO (8° como mucho): ladeada, los ojos parecen torcidos. El cuerpo se inclina; el cuello lo corrige
+for (const f of F) for (const c of f.chars) if (c.pose) { const b = (c.rot || 0) + (c.lean || 0); if (Math.abs(c.rot || 0) > 120) continue; const h = c.head || [0, 0, 0], w = b + h[2], a = Math.abs(w), v = a < 4 ? w : Math.sign(w) * (4 + 4 * Math.tanh((a - 4) / 8)); c.head = [h[0], h[1], Math.round((v - b) * 100) / 100]; }
 codos(F);
 const manoM = (c, m) => { const k = HH[c.who] / 1700, I = c.legIK || {}, q = mundo(m, c.pose[m].d, c.lean || 0, I.hip || [0, 0], I.comba || 0); return [q[0] * k, (100 + LEGS[c.who] - q[1]) * k]; };   // la mano de verdad: metros a la derecha y de alto desde los pies
 // lo que va en la mano se coloca en la mano REAL (después de la inercia): en = {id, lado, d:[derecha, arriba, hacia la cámara] en metros, u: 0 suelto … 1 en la mano}
