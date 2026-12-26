@@ -1,4 +1,4 @@
-102 «LA FRONTERA» · BORRADOR 1 (26-12-2026) · idea elegida por el usuario («Vas a hacer la uno»); el vídeo empieza cuando dé el OK
+102 «LA FRONTERA» · GUION CERRADO (26-12-2026). El usuario: «Bueno. Por ahora haz la de la frontera… Y haz un buen gancho visual». Frases intocables.
 Molde: references/guion_estilo_absurdo.md, «La rareza de cada noche». Cámara: references/camara_rickscasa.md
 
 PARA ELEVENLABS («Stickmans», estabilidad «Natural»):

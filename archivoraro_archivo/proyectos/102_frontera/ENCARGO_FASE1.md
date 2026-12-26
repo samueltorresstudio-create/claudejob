@@ -1,0 +1,10 @@
+# Encargo de la fase 1 (decorador): escenario, reparto y bocetos del 102
+1. Lee `FICHA.md` entera, `.claude/agents/decorador.md`, `references/camara_rickscasa.md`, `references/reglas_75.md` y las quejas (secciones B, B2 y las del 24 al 26-12). Plantilla técnica: `proyectos/100_barco_torcido/three/` (es la más nueva: `sync.sh`, `boc.sh`, `ver.sh`, `scene100.js`, `escenario100.js`, `chars100_2d.js`, `reparto100_v3.js`, `ojos_v6.js`). No modifiques archivos de otros vídeos.
+2. Escribe `three/escenario102.js`, `scene102.js`, `extra102.js` si hace falta, `chars102_2d.js`, `reparto102_v3.js`, `comp102.html`, `boc102.py`, `sync.sh`, `boc.sh`, `ver.sh`, `stills.js` y lo necesario para pintar fotos sueltas.
+3. La frontera es un OBJETO ANIMABLE desde el principio: `estado.raya` (x de la línea), una ola de salto que recorre los postes (`ola` 0..1, altura y desfase por poste) y la cuerda con su latigazo; sigue el terreno, entra en la casa y cruza la mesa. Poste suelto que se arranca, se lleva al hombro y se clava, con agujero, terrones y regla plegable.
+4. `estado.hora` (0–24) mueve sol, luna, cielo, luz y ventanas de forma continua: noche → amanecer dentro del plano.
+5. Contornos: negro grueso solo en personajes; decorado con `inkDe` fino. De 3 a 5 cosas grandes por plano, nada menudo a cientos. El trigo de la carrera, sin contorno. Paisaje en todos los lados, también visto desde arriba (gancho).
+6. Bocetos (1080x1920): 18, uno o más por frase, y del gancho 5 aparte (F0, poste al hombro, ola de postes, vista aérea, regla en el suelo). Con subtítulo. Hoja del reparto con las caras ampliadas.
+7. Mira cada boceto a tamaño real y arregla: caras tapadas, ojos, pies que flotan, fondos vacíos, manos que no tocan el poste, enanos.
+Comandos de menos de 2 minutos o en segundo plano, como mucho 3 navegadores. Escribe el código en el repo desde el primer momento. SIN git, SIN `CONTEXTO.md`, SIN render del vídeo.
+Informe (máximo 300 palabras): rutas de las hojas, claves de `estado` y de personajes para el animador, orden para pintar, puntos flojos reales.
