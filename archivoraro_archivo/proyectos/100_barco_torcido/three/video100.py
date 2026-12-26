@@ -158,7 +158,7 @@ def cede(u): return 0 if u < 0 else (u / .28) ** 1.8 if u < .28 else 1 + .15 * m
 def tiron(t, t0, A, k=2.4, w=7.5): u = t - t0; return A * math.exp(-k * u) * math.sin(w * u) if u > 0 else 0
 def esc(t):
     if C1 <= t < C2: return 0
-    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_FIN + .55, 2.6, 2.0, 5) + 4.0 * cede(t - T_FIN - .52) + tiron(t, T_PIA + .18, -4.2, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
+    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_FIN + .55, 2.6, 2.0, 5) + 4.0 * cede(t - T_FIN - .52) + tiron(t, T_PIA + .18, .8, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
 def escs(t): return sum(esc(max(C2, t + d) if t >= C2 else min(C1 - .001, t + d) if t < C1 else t + d) for d in (-.3, -.2, -.1, 0, .1, .2, .3)) / 7 - tiron(t, T_EXP, 1.5, 2.0, 6.5)      # suave: por aquí va la cámara
 def hunde(t): return .03 * sum(cede(t - a) for a in (E1, E2, E3)) + .10 * abs(tiron(t, T_BUM, 1, 3, 6)) + .04 * tiron(t, T_EXP, 1, 2, 6)
 ES = 0; HU = 0
@@ -169,23 +169,30 @@ def EN(x, y, z): c, s = math.cos(.30), math.sin(.30); return [50 + x * c + z * s
 def agua(t): return keys([(0, -1.16), (T0[1], -1.00), (T0[2], -.96), (T0[5], -.92), (E4 + .5, -.88), (E6 + .5, -.76), (T0[9], -.66), (T0[10], -.56), (T_BUM, -.52)], t) + .10 * abs(tiron(t, T_EXP, 1, 1.6, 8)) + .03 * tiron(t, E4, 1, 2, 9)
 def lamp(t):   # balanceo de la lámpara (grados; negativo = hacia la raya): le da un toque el fontanero, y cada crujido la mueve
     v = sum(tiron(t, a + .05, 4.5, 2.2, 4.6) for a, g in ESC if a not in (E8, E9)); u = t - T_LAM1; v += tiron(t, T_ARR, 8, 1, 4) + tiron(t, T_PIA + .2, -9, 2.2, 4.6)
-    if u > 0: v += -40 * math.sin(3.75 * u) * math.exp(-.35 * u) if u < .42 else (-40 * math.exp(-.147) * math.exp(-1.6 * (u - .42)) * math.cos(4.4 * (u - .42)))
-    return v * (1 - ss(E7 + .8, T_UN + .2, t)) + 1.4 * tiron(t, E8, 1, 5, 12)
+    if u > 0: v += -13.5 * math.sin(3.75 * u) * math.exp(-.35 * u) if u < .42 else (-13.5 * math.exp(-.147) * math.exp(-1.6 * (u - .42)) * math.cos(4.4 * (u - .42)))
+    v += -6.5 * hop((t - T_ACE + .05) / .55) * math.exp(-max(0, t - T_ACE)) - 3 * hop((t - T_ACE - .62) / .4) if t < T0[7] else 0      # se acerca a la raya, a golpecitos
+    return v * (1 - ss(E7 + .8, T_UN + .2, t)) + 1.4 * tiron(t, E8, 1, 5, 12) + (.10 + .30 * lin(T_UN, E8, t)) * math.sin(t * 43) * visto(t, T_UN - .1, E8 + .2)
 def corre(d, Hh=1.3): return anda(d, 1.0, Hh)
 def bar(s, who, x, y, z, face, L, R, n=1, mi=None, **k):   # personaje EN EL BARCO: pies en la cubierta inclinada (la pendiente la pone mueve100.js, después de cuerpo)
     f = B(x, y, z); k.setdefault("pend", round(ES, 3)); k.setdefault("esc", round(ES, 2)); k.setdefault("noShadow", 1); s.ch.append(PH(who, f, face, L, R, n, mi, **k)); return f
-XR = -.612; YR = 3.62; ZR = -3.095     # la raya
+XR = -.612; YR = 3.40; ZR = -3.095     # la raya
 def LP(): a = math.radians(-ES + lamp(NT)); return [.15 + 1.30 * math.sin(a), 3.78 - 1.30 * math.cos(a), -2.88]    # borde de abajo de la lámpara, en el barco
 NT = 0
 RUE = [-1.55, -.72, -1.67, .62]; TUB = [-.39, -.72, -1.69]
 _BO = [-.54, .50]; BOQ = [[min(.27, _BO[0] + math.cos(i / 26 * 2 * pi) * r * 1.22), _BO[1] + math.sin(i / 26 * 2 * pi) * r * .98, -3.20] for i in range(26) for r in [(.66 if i % 2 else .57) * (1 + .08 * math.sin(i * 2.7) + .04 * math.sin(i * 5))]]
 # ---- la bala del momento especial ----
-MUZ = Be(1.95 + 3.0, 3.95 + .76 + .72, -2.05, 21); DIA = EN(5.5, 5.0, 2.75); HB = 46
+MUZ = Be(1.95 + 3.30, 3.95 + .76 + .76, -2.12, 21); DIA = EN(5.5, 5.0, 2.75); HB = 46
 def bq(t):
-    if t < T_AP: return .5 * eo((t - T_BUM) / (T_AP - T_BUM), 2.3)
+    if t < T_AP: return .5 * eo((t - T_BUM) / (T_AP - T_BUM), 2.3) * lin(T_BUM - .04, T_BUM + .66, t) ** 3.2      # sale de la boca del cañón despacio (se la ve) y pega el acelerón
     if t < T_AP + .30: return .5 + .012 * (t - T_AP) / .30
     return .512 + .488 * lin(T_AP + .30, T_CAE, t) ** 2.0
-def bp(q): return [MUZ[0] + (DIA[0] - MUZ[0]) * q, MUZ[1] + (DIA[1] - MUZ[1]) * q + 4 * HB * q * (1 - q), MUZ[2] + (DIA[2] - MUZ[2]) * q]
+T_SW = round((T_BUM + .70) * FPS) / FPS      # dentro de la nube (todo blanco): hasta aquí, el mundo está girado para que el acorazado quede a la DERECHA, en la línea del cañón
+D_AZ = math.radians(90 - 11.46) - math.atan2(DIA[0] - MUZ[0], MUZ[2] - DIA[2])
+def gira(P, s=1): c, n = math.cos(s * D_AZ), math.sin(s * D_AZ); x, z = P[0] - MUZ[0], P[2] - MUZ[2]; return [MUZ[0] + x * c - z * n, P[1], MUZ[2] + x * n + z * c]
+CANA = [math.cos(math.radians(34)) * math.cos(.20), math.sin(math.radians(34)), -math.cos(math.radians(34)) * math.sin(.20)]
+def bp0(q): return [MUZ[0] + (DIA[0] - MUZ[0]) * q, MUZ[1] + (DIA[1] - MUZ[1]) * q + 4 * HB * q * (1 - q), MUZ[2] + (DIA[2] - MUZ[2]) * q]
+def bp(q): P = gira(bp0(q)); P = mix([MUZ[i] + CANA[i] * 220 * q for i in range(3)], P, ss(.0, .11, q)); return P if NT < T_SW else gira(P, -1)      # primero recta, por donde apunta la caña; luego, su curva
+def SCR(c, sx, sy, z): p, f, r, u, k = base(c); return [p[i] + f[i] * z + r[i] * (sx - 540) * z / k - u[i] * (sy - 960) * z / k for i in range(3)]      # punto del mundo que cae en (sx, sy) de la pantalla, a z metros
 def bd(q): a, b = bp(q - .004), bp(q + .004); d = [b[i] - a[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in d)); return [v / n for v in d]
 def giroY(d, sp=0):   # giro de Euler (XYZ) que lleva el eje y del proyectil a la dirección d, girado sp sobre sí mismo
     u = d; a = [1, 0, 0] if abs(u[0]) < .9 else [0, 0, 1]; k = sum(p * q for p, q in zip(a, u)); x = [p - k * q for p, q in zip(a, u)]; n = math.sqrt(sum(v * v for v in x)); x = [v / n for v in x]; z = [x[1] * u[2] - x[2] * u[1], x[2] * u[0] - x[0] * u[2], x[0] * u[1] - x[1] * u[0]]
@@ -209,30 +216,31 @@ def en7(a, b, f): return EN(*a) + EN(*b) + [f]
 def monta(t):   # montada detrás de la bala
     q = bq(t); P = bp(q); d = bd(q); w = lin(T_AP - .5, T_AP + .1, t) * (1 - lin(T_AP + .35, T_AP + .9, t)); w = w * w * (3 - 2 * w); L = 3.7 + 1.2 * w; r = [-d[2], 0, d[0]]; n = math.hypot(*r[::2]); r = [v / n for v in r]
     C = [P[i] - d[i] * L - r[i] * .55 + (.75 + .35 * w if i == 1 else 0) for i in range(3)]; v = [d[0], d[1] - .30 * w, d[2]]; return C + [C[i] + v[i] * 10 + r[i] * .6 for i in range(3)] + [60 + 6 * lin(T_AP + .4, T_CAE, t)]
-K_CARA = en7((4.84, 6.80, 6.45), (4.68, 6.42, 3.0), 42); K_HOYO = en7((5.42, 7.75, 9.5), (5.45, 5.85, 1.0), 42); K_HOYO2 = en7((5.42, 7.95, 9.0), (5.45, 5.72, 1.0), 42)
+def mundo_sw(f): return lambda t: (lambda c: c if t < T_SW else gira(c[:3], -1) + gira(c[3:6], -1) + [c[6]])(f(t))
+K_CARA = en7((4.84, 6.80, 6.45), (4.68, 6.42, 3.0), 42); K_CARA2 = en7((4.86, 6.76, 6.05), (4.74, 6.42, 3.0), 38); K_HOYO = en7((5.48, 7.80, 10.3), (5.48, 5.85, 1.0), 42); K_HOYO2 = en7((5.48, 7.95, 9.2), (5.48, 5.72, 1.0), 42)
 K_ENE3 = en7((4.62, 6.50, 6.6), (4.72, 6.18, 0), 40); K_ENE = en7((4.78, 6.45, 7.2), (4.80, 6.10, 0), 40); K_ENE2 = en7((5.50, 6.70, 9.1), (5.52, 6.05, 0), 40)
 K_MAR = [49.6, 1.7, -91.6, 56.6, 8.6, -139, 50]; K_MAR1 = [49.6, 1.6, -91.6, 56.5, -2.0, -139, 49]; K_MAR2 = [49.7, 1.5, -92.3, 56.0, -2.3, -139, 47]
-K_CAN = cb(-3.0, 5.6, 5.6, 1.92, 5.0, -.6, 52.5); K_CAN1 = cb(-2.9, 5.6, 5.2, 1.95, 5.05, -.6, 52); K_CAN2 = cb(-2.9, 5.5, 5.0, 2.0, 5.2, -.6, 52.5); K_CAN3 = cb(-2.5, 5.5, 4.4, 2.15, 5.3, -.8, 53); K_TOP = cb(1.35, 5.85, 2.3, 2.62, 5.42, -1.45, 46)      # cubierta en diagonal: los dos marineros, el cañón entero y el acorazado al fondo · golpe de cámara al tope rojo
-K_RUE = cb(-.58, 2.58, 3.2, -.56, 2.44, -3, 42)
+K_CAN = cb(-3.0, 5.6, 5.6, 1.80, 5.0, -.6, 49); K_CAN1 = cb(-2.9, 5.6, 5.2, 1.80, 5.05, -.6, 46.5); K_CAN2 = cb(-2.9, 5.5, 5.0, 1.85, 5.2, -.6, 46.5); K_CAN3 = cb(-2.5, 5.5, 4.4, 2.05, 5.3, -.8, 50); K_TOP = cb(-.75, 5.70, 3.75, 2.05, 5.12, -1.03, 49)      # cubierta en diagonal: los dos marineros, el cañón entero y el acorazado al fondo · golpe de cámara al tope rojo
+K_RUE = cb(-.22, 2.72, 4.75, -.20, 2.56, -3, 42)
 PL = [(-9, .1, dr(V7(-1.58, .06, 2.80, -1.00, -.02, -3, 48), V7(-1.64, .02, 2.45, -1.08, -.06, -3, 48), 0, T0[1] - .3)),
  (T0[1] - .50, .75, dr(V7(-1.96, -.05, 3.8, -1.96, -.10, -3, 45), V7(-2.07, -.08, 3.55, -2.06, -.10, -3, 45), T0[1], T_TU + .1)),
  (T0[2] - .62, .90, dr(cb(-.75, 2.62, 3.1, -.72, 2.60, -3, 44), cb(-.42, 2.66, 4.0, -.41, 2.58, -3, 46), T_PIN + .9, T_LAM1 - .2)),
  (T0[3] - .52, .85, dr(cb(-1.30, 5.35, 6.2, -1.34, 5.35, -3, 46), cb(-1.32, 5.5, 6.0, -1.40, 5.60, -3, 47), T0[3] - .2, T_ARR + .5)),
  (T_NUE - .10, .80, dr(cb(-1.9, 6.25, 4.7, 9.5, .6, -40, 50), cb(-1.6, 6.25, 4.5, 10.5, .4, -40, 47), T_NUE + .4, T_NOLL + .4)),
- (T0[4] - .42, .85, dr(cb(-.46, 5.10, 5.9, -.44, 4.95, -3, 44), cb(-1.82, 5.10, 5.7, -1.78, 4.92, -3, 44), T_MAN - .2, E1)),
+ (T0[4] - .42, .85, dr(dr(cb(-.46, 5.10, 5.9, -.44, 4.95, -3, 44), cb(-1.82, 5.10, 5.7, -1.78, 4.92, -3, 44), T_MAN - .2, E1), cb(-1.82, 5.05, 5.15, -1.80, 4.86, -3, 44), E2 + .1, E3 + .1)),
  (T0[5] - .55, .95, dr(cb(-1.48, .22, 4.3, -1.45, .16, -3, 46), cb(-1.44, .12, 4.0, -1.42, .06, -3, 46), T0[5] + .3, T_AG)),
  (T0[6] - .62, .90, dr(cb(-.36, 2.72, 5.0, -.32, 2.48, -3, 44), cb(-1.20, 2.72, 4.9, -1.12, 2.48, -3, 44), E6 - .2, T_PIA + .1)),
- (T_LAM2 - .42, .80, dr(cb(.06, 2.68, 1.55, .06, 2.66, -3, 44), cb(.05, 2.68, 1.05, .05, 2.66, -3, 44), T_LAM2 + .3, T0[7] - .6)),
+ (T_LAM2 - .42, .80, kc((T_LAM2 + .30, cb(.06, 2.68, 1.55, .06, 2.66, -3, 44)), (T_ACE + .1, cb(.05, 2.68, 1.15, .04, 2.66, -3, 44)), (T0[7] - .55, cb(.04, 2.67, .92, .03, 2.66, -3, 44)))),
  (T0[7] - .60, 1.45, dr(dr(K_ENE, K_ENE3, T_GUA, T_SOL + .3), K_ENE2, T_PID - .45, T_MER + .2)),
- (C1, 0, kc((C1, [X2 - .54, .98, 5.20, X2 - .50, .74, -1, 38]), (T_COR, [X2 - .53, .92, 4.75, X2 - .47, .70, -1, 38]), (T_COR + .35, [X2 - .53, .92, 4.7, X2 - .47, .70, -1, 38]), (T_LEV + .34, [X2 - .09, 1.22, 7.45, X2 - .08, 1.05, -1, 38]), (T_MOJ, [X2 - .07, 1.26, 7.3, X2 - .06, 1.12, -1, 38]))),
- (C2, 0, kc((C2, K_CAN), (T_TOP1 - .02, K_CAN1), (T_TOP1 + .14, K_TOP), (T_TOP1 + .36, K_TOP), (T_TOP1 + .62, K_CAN1), (T_TOP2 - .06, K_CAN1), (T_TOP2 + .10, K_TOP), (T_TOP2 + .32, K_TOP), (T_TOP2 + .62, K_CAN1), (E7 - .1, K_CAN2), (T0[10] - .5, K_CAN3))),
- (T0[10] - .55, .85, dr(dr(cb(.11, 2.58, .78, .10, 2.70, -3, 44), cb(.13, 2.58, .66, .12, 2.70, -3, 44), T0[10] + .1, T_YLA - .3), cb(-.36, 2.50, -1.20, -.40, 2.50, -3, 44), T_YLA - .30, T_TOCA - .06)),
- (T_TOCA + .32, .62, dr(cb(-2.3, 4.6, 5.6, 1.30, 4.08, -1.2, 37), cb(-2.6, 5.4, 6.9, 3.42, 5.2, -1.5, 60), T_BUM - .24, T_BUM + .02)),
+ (C1, 0, kc((C1, [X2 - .74, 1.02, 7.25, X2 - .72, .72, -1, 38]), (T_REC, [X2 - .72, .98, 6.80, X2 - .69, .70, -1, 38]), (T_COR + .40, [X2 - .72, .96, 6.62, X2 - .69, .68, -1, 38]), (T_LEV + .34, [X2 - .30, 1.24, 8.55, X2 - .30, 1.05, -1, 38]), (T_MOJ, [X2 - .30, 1.27, 8.4, X2 - .30, 1.10, -1, 38]))),
+ (C2, 0, kc((C2, K_CAN), (T_TOP1 - .02, K_CAN1), (T_TOP1 + .14, K_TOP), (T_TOP1 + .36, K_TOP), (T_TOP1 + .62, K_CAN1), (E7 - .1, K_CAN2), (T0[10] - .5, K_CAN3))),
+ (T0[10] - .55, .85, dr(dr(cb(.11, 2.58, .78, .10, 2.70, -3, 44), cb(.13, 2.58, .42, .11, 2.68, -3, 44), T0[10] + .1, T_YLA - .3), cb(-.36, 2.50, -1.20, -.40, 2.50, -3, 44), T_YLA - .30, T_TOCA - .06)),
+ (T_TOCA + .32, .62, mundo_sw(dr(cb(-2.3, 4.42, 5.6, 1.30, 3.42, -1.2, 42), cb(-2.6, 5.4, 6.9, 3.42, 5.2, -1.5, 60), T_BUM - .24, T_BUM + .02))),
  (T_BUM + .26, .55, monta),
- (T_DEJA - .52, .56, dr(K_CARA, K_CARA[:6] + [40], T_DEJA, T_CAE)),
+ (T_DEJA - .52, .56, dr(K_CARA, K_CARA2, T_DEJA, T_CAE - .1)),
  (T_CAE + .04, .50, dr(K_HOYO, K_HOYO2, T_MERI, T_BUM2)),
- (T_BUM2 + .02, .38, kc((T_BUM2 + .50, K_MAR), (T_BUM2 + 1.12, K_MAR1), (T_V, K_MAR2))),
- (T_V, 1.32, kc((T0[13] + .45, cb(-.12, 2.80, 4.7, -.10, 2.62, -3, 42)), (T_MUY - .12, cb(-.10, 2.78, 4.35, -.06, 2.62, -3, 42)), (T_MUY + .24, cb(.50, 2.80, 3.3, .60, 2.66, -3, 40)), (T_AHORA - .16, cb(.56, 2.80, 2.9, .66, 2.66, -3, 40)), (T_AHORA + .10, K_RUE), (T_PON + .55, cb(-.52, 2.58, 3.05, -.50, 2.44, -3, 42)), (T_FIN + .02, cb(-.52, 2.58, 2.95, -.50, 2.44, -3, 42)), (T_FIN + .36, cb(-.24, 2.74, 4.5, -.22, 2.55, -3, 42)), (T_FIN + .66, cb(-.26, 2.72, 4.45, -.24, 2.50, -3, 42)), (TOT - .10, cb(-.52, 2.44, 4.2, -.50, 2.02, -3, 42))))]
+ (T_BUM2, .62, kc((T_BUM2 + .50, K_MAR), (T_BUM2 + 1.12, K_MAR1), (T_V, K_MAR2))),
+ (T_V, 1.32, kc((T0[13] + .45, cb(-.12, 2.80, 4.7, -.10, 2.62, -3, 42)), (T_MUY - .12, cb(-.10, 2.78, 4.35, -.06, 2.62, -3, 42)), (T_MUY + .24, cb(.50, 2.80, 3.3, .60, 2.66, -3, 40)), (T_AHORA - .16, cb(.56, 2.80, 2.9, .66, 2.66, -3, 40)), (T_AHORA + .10, K_RUE), (T_FIN + .02, cb(-.21, 2.72, 4.50, -.19, 2.56, -3, 42)), (T_FIN + .36, cb(-.24, 2.74, 4.5, -.22, 2.55, -3, 42)), (T_FIN + .66, cb(-.26, 2.72, 4.45, -.24, 2.50, -3, 42)), (TOT - .10, cb(-.52, 2.44, 4.2, -.50, 2.02, -3, 42))))]
 SUBE = {T0[2] - .62: 0}
 GIRO = {T_BUM + .26: (0, 1), T_NUE - .10: (0, .9), T_DEJA - .52: (0, .85)}
 CTR = {T0[7] - .60: ([10, 4.6, 26], [40, 9.5, -42]), T_V: ([26, 7.5, -40], [13.5, 3.8, 11.0])}      # vuelos: curva de Bézier que rodea el barco (no lo atraviesa)
@@ -255,6 +263,8 @@ def animo(t):
     if T_BUM + .5 < t < T_DEJA - .1: k = round(ss(T_BUM + .5, T_BUM + 1.1, t) * (1 - ss(T_AP + .3, T_DEJA - .1, t)), 3); return ["ocaso100", "cielo100", k] if 0 < k < 1 else "cielo100" if k == 1 else "ocaso100"
     k = round(ss(C2, T0[10], t), 3) if t >= C2 else 0
     return "tarde100" if k == 0 else "ocaso100" if k == 1 else ["tarde100", "ocaso100", k]
+def cabeza(c):   # centro de la cabeza en la pantalla y su radio
+    q = pyr(CAM, c["foot"]); S = q[2] * HH[c["who"]] / 1700; a = math.radians((c.get("rot") or 0) + (c.get("lean") or 0)); h = c.get("head") or [0, 0, 0]; Y = 1290 + LEGS[c["who"]] - h[1]; return q[0] + (h[0] * math.cos(a) + Y * math.sin(a)) * S, q[1] - (Y * math.cos(a) - h[0] * math.sin(a)) * S, 392 * S, 960 / math.tan(math.radians(CAM[6] / 2)) / q[2]
 def despeja(s):   # nada delante de los ojos: gotas, astillas y trozos que pasarían por delante de una cara se encogen hasta desaparecer
     L = []
     for c in s.ch:
@@ -264,10 +274,10 @@ def despeja(s):   # nada delante de los ojos: gotas, astillas y trozos que pasar
     def k(P, r):
         x, y, e = pyr(CAM, P); return min([1] + [lin(1.0, 1.35, math.hypot(x - X, y - Y) / (R_ + r * e)) for X, Y, R_, z in L if e > z * .97])
     for f in s.fx:
-        if f["t"] == "agua": f["b"] = [[*b[:3], round(b[3] * u, 4), *b[4:]] for b in f["b"] for u in [k(b[:3], b[3] * 1.5)] if u > .05]
+        if f["t"] == "agua": f["b"] = f["b"] if f.pop("cara", 0) else [[*b[:3], round(b[3] * u, 4), *b[4:]] for b in f["b"] for u in [k(b[:3], b[3] * 1.5)] if u > .05]
     for c in s.ch:      # tazas, pasteles y notas sueltas: tampoco
         if c.get("svgx") and c["svgx"]["k"] == "obj" and c["svgx"]["o"]["k"] in ("tazaE100", "pastel100", "nota100"): c["svgx"]["o"]["s"] = round(max(.001, c["svgx"]["o"]["s"] * k(c["foot"], .16)), 3)
-    s.ob = [dict(o, s=round(o["s"] * u, 3)) if u < 1 else o for o in s.ob for u in [k(o["p"], .12) if o["k"].startswith(("astilla", "tabla", "gota", "terron")) else 1] if u > .05]
+    s.ob = [dict(o, s=round(o["s"] * u, 3)) if u < 1 else o for o in s.ob for u in [k(o["p"], .12) if o["k"].startswith(("astilla", "tabla", "gota", "terron", "papel")) else 1] if u > .05]
 def frame(i):
     global CAM, ES, HU, NT
     t = i / FPS; NT = t; s = S(); s.i = i; s.t = t; s.ch, s.fx, s.bg, s.ob, s.hide, s.offs, s.rot, s.sc, s.pos = [], [], [], [], [], {}, {}, {}, {}; s.ex = {}; ES = esc(t); HU = hunde(t)
@@ -296,6 +306,7 @@ def suaviza(Fs):
             sal = [0] * 11
             for j in range(11):
                 res = v[j] - (e["v"][j] + e["vel"][j])
+                if j > 7 and c.get("vuelta"): sal[j] = v[j]; e["off"][j] = (0, 0, 1); e["vel"][j] = v[j] - e["v"][j]; continue      # el que vuela va pegado a la cámara: su sitio no se suaviza
                 if abs(res) > UMB[j]: o0, a0, m0 = e["off"][j]; rest = o0 * (1 - ss(0, m0, a0 + 1)) if o0 else 0; e["off"][j] = (rest - res, 0, 6 if abs(res) > 2 * UMB[j] else 4); n += 1
                 o, a, m = e["off"][j]; a += 1; sal[j] = v[j] + (o * (1 - ss(0, m, a)) if a < m and o else 0); e["off"][j] = (o, a, m) if a < m else (0, 0, 1)
                 e["vel"][j] = max(-UMB[j], min(UMB[j], v[j] - e["v"][j])) * .6 if abs(res) <= UMB[j] else 0
