@@ -151,14 +151,14 @@ C2 = T0[9] - .10; T_TOP1 = tw(9, "ya") - .02; T_TOP2 = tw(9, "más.") - .10; T_A
 T_UN = tw(10, "un") - .05; T_DEDO = tw(10, "dedo…"); E8 = tw(10, "medio") - .14; T_MEDIO = tw(10, "medio"); T_YLA = tw(10, "y"); E9 = tw(10, "toca") - .18; T_TOCA = E9 + .28; T_FINR = ult(10)
 T_BUM = T0[11] - .02; T_SUB = tw(11, "sube…"); T_SUB2 = tw(11, "sube…", 1); T_AP = T_SUB2 + .20; T_YEL = tw(11, "y"); T_DEJA = tw(11, "deja") - .05; T_MAS = tw(11, "masticar.")
 T_CAE = tw(12, "cae") + .02; T_MERI = tw(12, "merienda.", 0, True); T_BUM2 = tw(12, "Y") - .22; T_HUND = tw(12, "hunde…"); T_EL = tw(12, "él.")
-T_V = T0[13] - .95; T_PUE = tw(13, "puerta:"); T_MUY = tw(13, "«Muy"); T_AHORA = tw(13, "Ahora…"); T_PON = tw(13, "ponlo"); T_FIN = ult(13)
+T_V = T0[13] - .95 + .20; T_PUE = tw(13, "puerta:"); T_MUY = tw(13, "«Muy"); T_AHORA = tw(13, "Ahora…"); T_PON = tw(13, "ponlo"); T_FIN = ult(13)
 # ---- la inclinación: solo crece, a golpes (cruje, cede, se pasa y se asienta) ----
 ESC = [(E1, 1.5), (E2, 2.0), (E3, 2.5), (E4, 3.0), (E5, 2.5), (E6, 2.5), (E7, 3.5), (E8, 1.8), (E9, 1.7)]      # 0 → 1,5 → 3,5 → 6 → 9 → 11,5 → 14 → 17,5 → 19,3 → 21
 def cede(u): return 0 if u < 0 else (u / .28) ** 1.8 if u < .28 else 1 + .15 * math.exp(-(u - .28) * 5) * math.sin((u - .28) * 14)
 def tiron(t, t0, A, k=2.4, w=7.5): u = t - t0; return A * math.exp(-k * u) * math.sin(w * u) if u > 0 else 0
 def esc(t):
     if C1 <= t < C2: return 0
-    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_PIA + .18, -4.2, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
+    e = sum(g * cede(t - a) for a, g in ESC); return e + tiron(t, T_EXP, 5.5, 2.0, 6.5) + tiron(t, T_ARR, 1.6) + tiron(t, T_FIN + .55, 2.6, 2.0, 5) + tiron(t, T_PIA + .18, -4.2, 2.8, 6.5) + tiron(t, T_BUM, 3.0, 2.6, 7) + (tiron(t, T_RESP + .06, .8) if t > T_RESP else 0)
 def escs(t): return sum(esc(t + d) for d in (-.3, -.2, -.1, 0, .1, .2, .3)) / 7 - tiron(t, T_EXP, 1.5, 2.0, 6.5)      # suave: por aquí va la cámara
 def hunde(t): return .03 * sum(cede(t - a) for a in (E1, E2, E3)) + .10 * abs(tiron(t, T_BUM, 1, 3, 6)) + .04 * tiron(t, T_EXP, 1, 2, 6)
 ES = 0; HU = 0
@@ -203,28 +203,28 @@ def en7(a, b, f): return EN(*a) + EN(*b) + [f]
 def monta(t):   # montada detrás de la bala
     q = bq(t); P = bp(q); d = bd(q); w = lin(T_AP - .5, T_AP + .1, t) * (1 - lin(T_AP + .35, T_AP + .9, t)); w = w * w * (3 - 2 * w); L = 3.7 + 1.2 * w; r = [-d[2], 0, d[0]]; n = math.hypot(*r[::2]); r = [v / n for v in r]
     C = [P[i] - d[i] * L - r[i] * .55 + (.75 + .35 * w if i == 1 else 0) for i in range(3)]; v = [d[0], d[1] - .30 * w, d[2]]; return C + [C[i] + v[i] * 10 + r[i] * .6 for i in range(3)] + [60 + 6 * lin(T_AP + .4, T_CAE, t)]
-K_CARA = en7((4.98, 6.80, 6.35), (4.80, 6.42, 3.0), 42); K_HOYO = en7((5.47, 7.75, 9.5), (5.50, 5.85, 1.0), 42); K_HOYO2 = en7((5.47, 7.95, 9.0), (5.50, 5.72, 1.0), 42)
-K_ENE = en7((4.78, 6.45, 7.2), (4.80, 6.10, 0), 40); K_ENE2 = en7((5.42, 6.70, 8.6), (5.45, 6.05, 0), 40)
-K_MAR = [40.6, 1.6, -91.6, 47.5, 3.2, -139, 47]; K_MAR2 = [40.7, 1.5, -92.3, 47.0, 2.9, -139, 45]
+K_CARA = en7((4.84, 6.80, 6.45), (4.68, 6.42, 3.0), 42); K_HOYO = en7((5.42, 7.75, 9.5), (5.45, 5.85, 1.0), 42); K_HOYO2 = en7((5.42, 7.95, 9.0), (5.45, 5.72, 1.0), 42)
+K_ENE3 = en7((4.62, 6.50, 6.6), (4.72, 6.18, 0), 40); K_ENE = en7((4.78, 6.45, 7.2), (4.80, 6.10, 0), 40); K_ENE2 = en7((5.50, 6.70, 9.1), (5.52, 6.05, 0), 40)
+K_MAR = [40.6, 1.6, -91.6, 47.5, -.9, -139, 49]; K_MAR2 = [40.7, 1.5, -92.3, 47.0, -1.1, -139, 47]
 PL = [(-9, .1, dr(V7(-1.58, .06, 2.80, -1.00, -.02, -3, 48), V7(-1.64, .02, 2.45, -1.08, -.06, -3, 48), 0, T0[1] - .3)),
- (T0[1] - .50, .75, dr(V7(-1.86, -.05, 3.7, -1.86, -.10, -3, 45), V7(-1.90, -.08, 3.3, -1.88, -.10, -3, 45), T0[1], T0[2])),
+ (T0[1] - .50, .75, dr(V7(-1.96, -.05, 3.8, -1.96, -.10, -3, 45), V7(-2.07, -.08, 3.55, -2.06, -.10, -3, 45), T0[1], T_TU + .1)),
  (T0[2] - .62, .90, dr(cb(-.75, 2.62, 3.1, -.72, 2.60, -3, 44), cb(-.42, 2.66, 4.0, -.41, 2.58, -3, 46), T_PIN + .9, T_LAM1 - .2)),
  (T0[3] - .52, .85, dr(cb(-1.30, 5.35, 6.2, -1.34, 5.35, -3, 46), cb(-1.32, 5.5, 6.0, -1.40, 5.60, -3, 47), T0[3] - .2, T_ARR + .5)),
  (T_NUE - .10, .80, dr(cb(-1.9, 6.25, 4.7, 9.5, .6, -40, 50), cb(-1.6, 6.25, 4.5, 10.5, .4, -40, 47), T_NUE + .4, T_NOLL + .4)),
- (T0[4] - .42, .85, dr(cb(-.62, 5.10, 5.9, -.60, 4.95, -3, 44), cb(-1.82, 5.10, 5.7, -1.78, 4.92, -3, 44), T_MAN - .2, E1)),
+ (T0[4] - .42, .85, dr(cb(-.46, 5.10, 5.9, -.44, 4.95, -3, 44), cb(-1.82, 5.10, 5.7, -1.78, 4.92, -3, 44), T_MAN - .2, E1)),
  (T0[5] - .55, .95, dr(cb(-1.48, .22, 4.3, -1.45, .16, -3, 46), cb(-1.44, .12, 4.0, -1.42, .06, -3, 46), T0[5] + .3, T_AG)),
  (T0[6] - .62, .90, dr(cb(-.36, 2.72, 5.0, -.32, 2.48, -3, 44), cb(-1.20, 2.72, 4.9, -1.12, 2.48, -3, 44), E6 - .2, T_PIA + .1)),
  (T_LAM2 - .42, .80, dr(cb(.06, 2.68, 1.55, .06, 2.66, -3, 44), cb(.05, 2.68, 1.05, .05, 2.66, -3, 44), T_LAM2 + .3, T0[7] - .6)),
- (T0[7] - .60, 1.45, dr(K_ENE, K_ENE2, T_PID - .5, T_MER + .2)),
- (C1, 0, dr([X2 - .06, 1.20, 7.8, X2 - .05, 1.02, -1, 38], [X2 - .03, 1.24, 7.6, X2 - .02, 1.12, -1, 38], T_COR + .2, T_MOJ)),
- (C2, 0, dr(cb(-1.0, 5.75, 7.2, 2.5, 5.05, -10, 47), cb(-.8, 5.65, 6.6, 2.6, 5.15, -10, 47), C2, T0[10] - .6)),
- (T0[10] - .55, .85, dr(dr(cb(-.13, 2.44, .20, -.15, 2.42, -3, 44), cb(-.14, 2.45, -.05, -.17, 2.43, -3, 44), T0[10] + .1, T_YLA - .3), cb(-.36, 2.50, -1.20, -.40, 2.50, -3, 44), T_YLA - .30, T_TOCA - .06)),
- (T_TOCA + .32, .62, dr(cb(1.0, 3.9, 10.6, 1.9, 4.2, -4, 46), cb(1.3, 4.2, 11.4, 2.3, 4.9, -4, 46), T_BUM - .1, T_BUM + .5)),
+ (T0[7] - .60, 1.45, dr(dr(K_ENE, K_ENE3, T_GUA, T_SOL + .3), K_ENE2, T_PID - .45, T_MER + .2)),
+ (C1, 0, dr([X2 - .07, 1.20, 7.25, X2 - .06, 1.02, -1, 38], [X2 - .03, 1.26, 7.0, X2 - .02, 1.14, -1, 38], T_COR + .2, T_MOJ)),
+ (C2, 0, dr(cb(-.75, 5.65, 6.0, 2.0, 5.05, -10, 47), cb(-.65, 5.6, 5.5, 2.1, 5.15, -10, 47), C2, T0[10] - .6)),
+ (T0[10] - .55, .85, dr(dr(cb(.11, 2.58, .78, .10, 2.70, -3, 44), cb(.13, 2.58, .66, .12, 2.70, -3, 44), T0[10] + .1, T_YLA - .3), cb(-.36, 2.50, -1.20, -.40, 2.50, -3, 44), T_YLA - .30, T_TOCA - .06)),
+ (T_TOCA + .32, .62, dr(cb(1.42, 4.45, 5.6, 1.72, 4.08, -4, 48), cb(2.15, 5.3, 7.7, 2.50, 5.1, -4, 48), T_BUM - .24, T_BUM + .10)),
  (T_BUM + .26, .55, monta),
  (T_DEJA - .52, .56, dr(K_CARA, K_CARA[:6] + [40], T_DEJA, T_CAE)),
  (T_CAE + .04, .50, dr(K_HOYO, K_HOYO2, T_MERI, T_BUM2)),
  (T_BUM2 + .02, .50, dr(K_MAR, K_MAR2, T_BUM2 + .8, T_V)),
- (T_V, 1.45, dr(cb(-.20, 2.80, 4.6, -.18, 2.62, -3, 42), cb(-.32, 2.80, 4.1, -.30, 2.62, -3, 42), T0[13] + .6, TOT))]
+ (T_V, 1.32, dr(cb(-.12, 2.80, 4.7, -.10, 2.62, -3, 42), cb(-.20, 2.80, 4.3, -.18, 2.62, -3, 42), T0[13] + .6, TOT))]
 SUBE = {T0[2] - .62: 0}
 GIRO = {T_BUM + .26: (0, 1), T_NUE - .10: (0, .9), T_DEJA - .52: (0, .85)}
 CTR = {T0[7] - .60: ([10, 4.6, 26], [40, 9.5, -42]), T_V: ([26, 7.5, -40], [13.5, 3.8, 11.0])}      # vuelos: curva de Bézier que rodea el barco (no lo atraviesa)
@@ -247,6 +247,17 @@ def animo(t):
     if T_BUM + .5 < t < T_DEJA - .1: k = round(ss(T_BUM + .5, T_BUM + 1.1, t) * (1 - ss(T_AP + .3, T_DEJA - .1, t)), 3); return ["ocaso100", "cielo100", k] if 0 < k < 1 else "cielo100" if k == 1 else "ocaso100"
     k = round(ss(C2, T0[10], t), 3) if t >= C2 else 0
     return "tarde100" if k == 0 else "ocaso100" if k == 1 else ["tarde100", "ocaso100", k]
+def despeja(s):   # nada delante de los ojos: gotas, astillas y trozos que pasarían por delante de una cara se encogen hasta desaparecer
+    L = []
+    for c in s.ch:
+        if "pose" not in c or c.get("svgx") or c.get("nuca"): continue
+        q = pyr(CAM, c["foot"]); S = q[2] * HH[c["who"]] / 1700; a = math.radians((c.get("rot") or 0) + (c.get("lean") or 0)); h = c.get("head") or [0, 0, 0]; Y = 1290 + LEGS[c["who"]] - h[1]; L.append((q[0] + (h[0] * math.cos(a) + Y * math.sin(a)) * S, q[1] - (Y * math.cos(a) - h[0] * math.sin(a)) * S, 330 * S, q[2]))
+    if not L: return
+    def k(P, r):
+        x, y, e = pyr(CAM, P); return min([1] + [lin(1.0, 1.35, math.hypot(x - X, y - Y) / (R_ + r * e)) for X, Y, R_, z in L if e > z * .97])
+    for f in s.fx:
+        if f["t"] == "agua": f["b"] = [[*b[:3], round(b[3] * u, 4), *b[4:]] for b in f["b"] for u in [k(b[:3], b[3] * 1.5)] if u > .05]
+    s.ob = [dict(o, s=round(o["s"] * u, 3)) if u < 1 else o for o in s.ob for u in [k(o["p"], .12) if o["k"].startswith(("astilla", "tabla", "gota", "terron")) else 1] if u > .05]
 def frame(i):
     global CAM, ES, HU, NT
     t = i / FPS; NT = t; s = S(); s.i = i; s.t = t; s.ch, s.fx, s.bg, s.ob, s.hide, s.offs, s.rot, s.sc, s.pos = [], [], [], [], [], {}, {}, {}, {}; s.ex = {}; ES = esc(t); HU = hunde(t)
@@ -259,6 +270,7 @@ def frame(i):
         if visto(t, a + .1, a + d - .1) and a < T_BUM: s.fx.append(dict(t="zoomb", k=round((.20 if a in CTR else .12) * hop((t - a - .1) / (d - .2)), 3), x=540, y=880))
     for c in (C1, C2):
         if visto(t, c, c + .10): s.fx.append(dict(t="flash", a=round(.55 * (1 - (t - c) / .10), 2)))
+    despeja(s)
     o = dict(p=r3(p), l=r3(l), fov=round(f, 3), t=round(t, 4), mood=animo(t), chars=s.ch, fx=s.fx, bgfx=s.bg, obj3=s.ob, hide=s.hide, offs=s.offs, rot={k: r3(v) for k, v in s.rot.items()}, sc={k: r3(v) for k, v in s.sc.items()}, pos={k: r3(v) for k, v in s.pos.items()}, escora=round(ES, 3), hunde=round(HU, 4)); o.update({k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.ex.items()}); return o
 # ================= ningún cambio de postura en un solo fotograma =================
 UMB0 = [150] * 4 + [3.5] + [6] * 3 + [.16] * 3; UMBC = [250] * 4 + [12] + [10] * 3 + [.16] * 3   # con la actuación escrita (cad) los golpes rápidos son a propósito: solo se liman los saltos de verdad

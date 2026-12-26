@@ -16,6 +16,7 @@ for (const f of F) for (const c of f.chars) if (c.pend !== undefined) { const t 
 // la cabeza, casi derecha respecto a la vertical del MUNDO (8° como mucho): ladeada, los ojos parecen torcidos. El cuerpo se inclina; el cuello lo corrige
 for (const f of F) for (const c of f.chars) if (c.pose) { const b = (c.rot || 0) + (c.lean || 0); if (Math.abs(c.rot || 0) > 120) continue; const h = c.head || [0, 0, 0], w = b + h[2], a = Math.abs(w), v = a < 4 ? w : Math.sign(w) * (4 + 4 * Math.tanh((a - 4) / 8)); c.head = [h[0], h[1], Math.round((v - b) * 100) / 100]; }
 codos(F);
+for (const f of F) for (const c of f.chars) if (c.tras) { for (const k of ["L", "R"]) { c.pose[k] = { ...c.pose[k] }; delete c.pose[k].front; } delete c.tras; }   // colgado: los brazos pasan por detrás de la cabeza, nunca por delante de los ojos
 const manoM = (c, m) => { const k = HH[c.who] / 1700, I = c.legIK || {}, q = mundo(m, c.pose[m].d, c.lean || 0, I.hip || [0, 0], I.comba || 0); return [q[0] * k, (100 + LEGS[c.who] - q[1]) * k]; };   // la mano de verdad: metros a la derecha y de alto desde los pies
 // lo que va en la mano se coloca en la mano REAL (después de la inercia): en = {id, lado, d:[derecha, arriba, hacia la cámara] en metros, u: 0 suelto … 1 en la mano}
 for (const f of F) for (const e of [...(f.obj3 || []), ...f.chars]) if (e.en) { const q = e.en, c = f.chars.find(x => x.id === q.id); delete e.en; if (!c) continue; const h = manoM(c, q.lado), x = h[0] + q.d[0], y = h[1] + q.d[1];

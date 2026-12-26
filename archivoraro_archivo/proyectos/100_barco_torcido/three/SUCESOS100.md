@@ -44,6 +44,7 @@ e = inclinación. **S** = sorpresa que no está en el texto. **L** = sale la lá
 | 49,1 | 17,5 | **L4** muy cerca: el dedo del capitán cabe justo en el hueco |
 | 50,7 | 19,3 | **S** crujido: medio dedo; se lo pilla y lo saca |
 | 52,6 | 21 | **L5** toca: ¡clin! Silencio |
+| 53,1 | 21 | Silencio total: el capitán sale corriendo de debajo de la lámpara y se tapa los oídos; el fontanero, brazo en alto junto al cañón |
 | 54,2 | 21 | ¡BUM! el fogonazo aplasta el mar y el barco se echa atrás |
 | 54,6 | 21 | La cámara se engancha a la bala; atraviesa una nube |
 | 55,9 | 21 | Arriba: sin peso y sin sonido, los dos barcos como juguetes |
@@ -53,7 +54,9 @@ e = inclinación. **S** = sorpresa que no está en el texto. **L** = sale la lá
 | 60,1 | 21 | Un segundo de silencio: miran los dos dentro |
 | 61,2 | 21 | ¡BUM! desde abajo: el acorazado se parte |
 | 62,6 | 21 | **S** el capitán enemigo cae al agua agarrado a la sombrilla; el camarero, con la bandeja intacta |
-| 63,3 | 21 | Vuelo de vuelta |
+| 63,5 | 21 | Vuelo de vuelta |
 | 65,2 | 21 | **L6** el capitán, colgado del pomo como una bandera |
+| 65,0 | 21 | Una taza, y a los 66,0 una silla, aún resbalan por el suelo |
 | 67,3 | 21 | «Ponlo recto»: **S** el fontanero le enseña la rueda… rota |
 | 68,5 | 21 | Él mira la rueda, mira a cámara |
+| 68,9 | 21 | Última sacudida: el barco cede otro poco |
