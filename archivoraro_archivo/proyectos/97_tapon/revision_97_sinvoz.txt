@@ -1,3 +1,4 @@
+NOTA: plantilla copiada de un vídeo anterior; las marcas NO se han repasado punto por punto en este. Lo comprobado de verdad está en CONTEXTO.md.
 REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
 Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
 cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
