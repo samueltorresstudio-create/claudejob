@@ -128,9 +128,30 @@ PO = {
  ("15_le_piden_perdon", "al"): dict(lean=12, n=dict(bend=90, tilt=6)), ("15_le_piden_perdon", "gf"): dict(foot=[298.7, -13.05], look=[-.7, .3], pose=dict(L=M("gf", .30, .95, "L", front=1), R=M("gf", .34, .70, "R", front=1)), oL=dict(k="escoba102", s=.95, r=0, y=60)), ("16_juntos_en_casa", "hm"): dict(foot=[-61.06, -3.95], lean=5, n=dict(bend=10, tilt=9)), ("16_juntos_en_casa", "br"): dict(foot=[-60.12, -4.05], lean=-6, n=dict(bend=-10, tilt=-9)),
  ("17_ni_un_plato", "hm"): dict(lean=-7, n=dict(bend=-70)), ("17_ni_un_plato", "br"): dict(face="k_carcajada"),
  ("g2_poste_al_hombro", "hm"): dict(n=dict(bend=40, tilt=-10)), ("g3_ola", "hm"): dict(n=dict(bend=-40, tilt=-10)), ("g5_un_metro", "hm"): dict(n=dict(tilt=-12)) }
+# 26-12-2026 · mega revisión: más cerca (fov × k), caras nuevas, luz de ventana y sombras (solo con PJN=1)
+CERCA = {"02": .93, "03": .94, "04": .94, "05": .92, "06": .99, "07": .92, "08": .88, "09": .96, "10": .96, "11": .92, "13": .86, "15": .80, "16": .84, "17": .88, "g2": .92, "g3": .90, "g5": .92}
+MIRA = {"02": [.02, 1.40, 0], "04": [28.98, 1.42, -3.0], "05": [31.32, 1.62, -2.6], "07": [44.95, 1.36, -1.8], "09": [99.86, 1.32, 0], "10": [99.86, 1.34, 0], "17": [-60.42, 1.50, -3.5], "15": [300.6, 2.20, -14.35]}
+SITIO = {"04": [29.25, 1.15, 1.9], "05": [31.30, 1.35, 4.9]}   # cámara más metida (solo escenas sin manos agarradas a algo)
+PIES = {("05", "pa"): [30.42, -1.50], ("05", "gd"): [32.72, -1.55], ("17", "hm"): [-59.16, -3.45]}
+CARA = {("03", "gf"): "k_pillo", ("04", "pa"): "k_susto", ("04", "ma"): "k_sorpresa", ("06", "pa"): "k_panico", ("06", "gd"): "k_aburrido", ("07", "gf"): "k_panico", ("08", "hm"): "k_pillo", ("09", "hm"): "k_sospecha", ("10", "gd"): "k_orgullo", ("10", "pz"): "k_rabia", ("11", "gd"): "k_ido",
+        ("12", "br"): "k_llanto", ("12b", "br"): "k_pucheros", ("13", "br"): "k_susto", ("14", "br"): "k_pillo", ("15", "al"): "k_pucheros", ("15", "br"): "k_contento", ("15", "gf"): "k_guinio", ("16", "br"): "k_llanto", ("17", "hm"): "k_hierve", ("g2", "hm"): "k_pillo", ("g3", "hm"): "k_guinio", ("g5", "hm"): "k_chulo", ("05", "gd"): "k_orgullo", ("05", "pa"): "k_miedo"}
+V_CEL = dict(t="ventana", q=[[301.36, 2.75, -4.95], [301.36, 2.75, -3.55], [301.36, 1.45, -3.55], [301.36, 1.45, -4.95]], n=4, d=[1, -.80, .10], y=.09)
+V_CASA = dict(t="ventana", q=[[27.35, 2.86, -5.0], [28.65, 2.86, -5.0], [28.65, 1.72, -5.0], [27.35, 1.72, -5.0]], n=2, m=2, d=[.42, -.62, 1], y=.37, col="#ffd890")
+V_HER = dict(t="ventana", q=[[-58.3, 2.75, -5.0], [-56.7, 2.75, -5.0], [-56.7, 1.55, -5.0], [-58.3, 1.55, -5.0]], n=2, m=2, d=[-.62, -.62, 1], y=.31, col="#ffd890")
+LUZ = {"13": [V_CEL], "14": [V_CEL], "04": [V_CASA], "16": [V_HER], "17": [dict(V_HER, col="#ffb0d0", a2=.5)]}
+PARED = {("14", "br"): [150, -20, 1.08, .34], ("13", "br"): [120, -10, 1.10, .34], ("16", "br"): [90, -10, 1.06, .28], ("16", "hm"): [90, -10, 1.06, .28], ("17", "hm"): [60, -6, 1.05, .30], ("06", "gd"): [70, -8, 1.05, .30], ("06", "pa"): [70, -8, 1.05, .30], ("07", "ge"): [90, -30, 1.10, .34], ("07", "gf"): [-90, -30, 1.10, .34]}
+MEDIA = {("09", "hm"): [-.02, -20, 1]}
 import os
-if os.environ.get("PJN"):
-    for s_ in S:
-        for c in s_["chars"]:
-            if "svgx" not in c and not c.get("dormido"): c.update(PO.get((s_["name"], c["who"]), {}))
+def mejora(s_):
+    n = s_["name"].split("_")[0]; s_["fov"] = round(s_["fov"] * CERCA.get(n, 1), 2); s_["l"] = MIRA.get(n, s_["l"]); s_["p"] = SITIO.get(n, s_["p"])
+    for c in s_["chars"]:
+        if "svgx" in c or c.get("dormido"): continue
+        c.update(PO.get((s_["name"], c["who"]), {})); k = (n, c["who"]); c["face"] = CARA.get(k, c["face"])
+        if k in PIES: c["foot"] = PIES[k]
+        if k in PARED: c["pared"] = PARED[k]
+        if k in MEDIA: c["media"] = MEDIA[k]
+    if n in ("13", "14"): s_["luces"] = [dict(p=[303.2, 2.5, -2.4], i=13, d=9, c="#fff0c8")]; s_["hemiI"] = 1.35; s_["luzD"] = [-.75, .50, .30]
+    if n == "04": s_["hide"] = ["puertaC", "hojaC"]
+    if n in LUZ: s_["bgfx"] = LUZ[n]; s_["fx"] = (s_.get("fx") or []) + [dict(f, solo="haz", a1=.055) for f in LUZ[n]]
+if os.environ.get("PJN"): [mejora(s_) for s_ in S]
 if __name__ == "__main__": print(json.dumps(S))

@@ -45,12 +45,12 @@ const moonT=tex(1024,1024,(g,w,h)=>{const c=512,R=330;let q=g.createRadialGradie
  for(const [x,y,a,b] of [[-120,-60,96,74],[60,-150,70,52],[90,60,120,90],[-60,150,84,60],[190,-60,52,40],[-210,90,44,38],[10,10,40,30],[150,200,46,34],[-20,-240,40,26]]){g.fillStyle='rgba(186,194,206,.50)';g.beginPath();g.ellipse(c+x,c+y,a,b,.3,0,7);g.fill();g.fillStyle='rgba(166,176,196,.42)';g.beginPath();g.ellipse(c+x+a*.12,c+y+b*.16,a*.66,b*.6,.3,0,7);g.fill();}g.restore();});
 const moon=new THREE.Sprite(new THREE.SpriteMaterial({map:moonT,transparent:true,depthWrite:false,fog:false}));moon.renderOrder=-9;scene.add(moon);
 // ---------- la hora del día: claves que se mezclan ----------
-const nocheM={top:'#081236',mid:'#15328a',hor:'#3f74d0',sunL:'#9cc4ff',sunI:2.5,hemi:['#4668e8','#16285e',1.55],fog:['#2c54ae',30,430],glow:0,stars:1,cl:['#5a78c4',.55],n:1};
-const HORAS=[[0,nocheM],[4.7,nocheM],[5.7,{top:'#2f4a94',mid:'#9a86b8',hor:'#ffb27c',sunL:'#ffc89a',sunI:1.25,hemi:['#aeb0e0','#5a4a58',1.35],fog:['#c89aa0',30,400],glow:.55,stars:.15,cl:['#ffb8a4',.9],n:.35}],
- [6.8,{top:'#5a90d4',mid:'#b8cfe4',hor:'#ffdca0',sunL:'#ffe0ac',sunI:2.3,hemi:['#e2e6f4','#86744e',1.25],fog:['#f0d8ae',45,440],glow:.5,stars:0,cl:['#ffe8d0',1],n:0}],
- [10,{top:'#3f8bd8',mid:'#8fc6ec',hor:'#e6f0dc',sunL:'#fff2cc',sunI:2.35,hemi:['#dcecf8','#8c8c52',1.25],fog:['#d6e6d8',70,520],glow:.22,stars:0,cl:['#ffffff',1],n:0}],
- [16,{top:'#4a90cc',mid:'#a4cede',hor:'#fff0c0',sunL:'#ffe9b4',sunI:2.35,hemi:['#e6eef0','#927f4c',1.25],fog:['#ecdfb0',70,500],glow:.32,stars:0,cl:['#fff6e0',1],n:0}],
- [19,{top:'#42609c',mid:'#d89a90',hor:'#ffb464',sunL:'#ffbe78',sunI:2.2,hemi:['#f0d2c8','#80604c',1.2],fog:['#eaa878',45,430],glow:.6,stars:0,cl:['#ffc8a0',1],n:.1}],
+const nocheM={top:'#0a1466',mid:'#1a37d0',hor:'#4a86ff',sunL:'#a8ccff',sunI:2.9,hemi:['#4a66ff','#1c2f8a',1.75],fog:['#2a56d6',30,430],glow:0,stars:1,cl:['#5a78c4',.55],n:1};
+const HORAS=[[0,nocheM],[4.7,nocheM],[5.7,{top:'#3f62d8',mid:'#ff9fc0',hor:'#ffc46a',sunL:'#ffd0a0',sunI:1.7,hemi:['#c8c4ff','#7a6470',1.5],fog:['#c89aa0',30,400],glow:.55,stars:.15,cl:['#ffb8a4',.9],n:.35}],
+ [6.8,{top:'#3f86f0',mid:'#8fd0ff',hor:'#ffe6a0',sunL:'#ffe6b4',sunI:2.75,hemi:['#f0f0ff','#a08c60',1.4],fog:['#ffe4b8',55,470],glow:.5,stars:0,cl:['#ffe8d0',1],n:0}],
+ [10,{top:'#1f7cf0',mid:'#5cc0ff',hor:'#dff4ff',sunL:'#fff4d6',sunI:2.8,hemi:['#eef6ff','#a8a068',1.4],fog:['#d8f0ff',80,560],glow:.22,stars:0,cl:['#ffffff',1],n:0}],
+ [16,{top:'#2a86ee',mid:'#74c8ff',hor:'#fff2c0',sunL:'#ffeebe',sunI:2.8,hemi:['#f4f6ff','#a8935c',1.4],fog:['#f4ecc8',80,540],glow:.32,stars:0,cl:['#fff6e0',1],n:0}],
+ [19,{top:'#42609c',mid:'#d89a90',hor:'#ffb464',sunL:'#ffc88a',sunI:2.6,hemi:['#ffe4dc','#96745c',1.4],fog:['#eaa878',45,430],glow:.6,stars:0,cl:['#ffc8a0',1],n:.1}],
  [20.5,{top:'#142664',mid:'#3f4f9c',hor:'#d08a90',sunL:'#a8b4f0',sunI:1.5,hemi:['#7484d8','#2e2e58',1.4],fog:['#5a62a4',30,420],glow:.2,stars:.5,cl:['#9a86b8',.8],n:.75}],[21.8,nocheM],[24,nocheM]];
 const DIR=[[0,[-.25,.62,-.62]],[4.7,[-.3,.62,-.60]],[5.7,[.62,.34,.50]],[6.8,[.62,.42,.55]],[10,[.40,.74,.55]],[16,[-.48,.56,.62]],[19,[-.72,.36,.50]],[20.5,[-.5,.5,.2]],[21.8,[-.25,.62,-.62]],[24,[-.25,.62,-.62]]];
 let NIGHT=0;const SD=new THREE.Vector3();

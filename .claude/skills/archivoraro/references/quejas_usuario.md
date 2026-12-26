@@ -425,3 +425,5 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - **26-12-2026 · Ideas (tanda 62, 10 absurdas):** «No son originales ni entretienen». Eran chistes de una frase, sin pregunta ni nada en juego. Cada idea necesita un misterio que no se adivine y un final que use el plan contra él; enseñar 3 buenas, no 10.
   - Lo mismo con la boca AL HABLAR: se quedaba en un puntito (8-10 % de la cabeza). Agrandada en `personajes_v2/pj_v4.js` (`hablando`). Mirar siempre también las caras hablando (`talk`), no solo en reposo. Nada de rayas de papada bajo la boca: parecen una segunda boca.
 - **26-12-2026 · Ideas fuera de tema (la sombra, el «hola», la estatua):** «Pero esto q tiene q ver con robos, bombas, guerras… etc con lo q pedí antes». Todas las ideas, de esos temas y desde la primera frase.
+
+- **26-12-2026 · Personajes (mega revisión):** «sobre todo de las expresiones, porque las expresiones la verdad es que me importan bastante»; también cabeza, piernas, tamaños, colores, luz, sombras, accesorios y animaciones especiales. REGLA: pasar la lista de `revision_rickscasa_fondo.md` antes de enseñar nada.
