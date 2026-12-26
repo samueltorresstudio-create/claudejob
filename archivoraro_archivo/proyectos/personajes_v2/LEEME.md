@@ -95,3 +95,6 @@ Cuerpo entero realista (peso, impulso, tronco que se curva, péndulo de brazos).
 - **Sonido que saturaba (99):** `loudnorm` trabaja a 192 kHz y el limitador iba antes de bajar a 48 kHz: al pasar a AAC los tiros llegaban a +1,4 dB. En `montarNN.sh` va así: `loudnorm=…,aresample=48000,alimiter=limit=0.70:attack=2:release=60:level=disabled` y AAC a 256k. El pico queda en −2,8 dB.
 - **Ráfagas:** el fogonazo solo en la boca del cañón; la luz sobre la pared, suave y sin encender y apagar toda la imagen (parpadea; el comprobador lo da como «fotograma suelto roto»).
 
+## Boca que se monta en los ojos (26-12-2026, vídeo 97)
+Con `k_sorpresa` los ojos son grandes y todo lo que se dibuja a la altura de la boca (barba, bigote, dientes que muerden algo) se les sube encima. Es justo la queja «ojos mal dibujados». Arreglo: una copia de la cara solo para ese personaje, con los ojos algo más arriba y la boca más abajo (`97_tapon/three/barbudo97.js`: `cara`, `sorp` y `muerdeS`). Antes de pintar, hoja ampliada de cada personaje con barba, bigote o algo en la boca en TODAS sus caras. La huella del fotograma no nota estos cambios: borrar a mano los `.h` de esos tramos.
+
