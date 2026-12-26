@@ -1,0 +1,6 @@
+// solo para la portada: copia de las caras con ojos y boca más grandes (sufijo ~P)
+(() => { const pares = q => { const n = q.match(/-?[\d.]+/g).map(Number), P = []; for (let i = 0; i + 1 < n.length; i += 2) P.push([n[i], n[i + 1]]); return P; };
+  const lim = L => { const p = L.flat(), x = p.map(a => a[0]), y = p.map(a => a[1]); return { x: (Math.min(...x) + Math.max(...x)) / 2, y: (Math.min(...y) + Math.max(...y)) / 2, w: Math.max(...x) - Math.min(...x), y0: Math.min(...y), y1: Math.max(...y) }; };
+  const E = { k_chulo: [1.22, 1.5, 0], k_malvado: [1.32, 1.5, 16], k_sorpresa: [1.12, 1.25, 14], k_contento: [1.2, 1.35, 10], k_orgullo: [1.2, 1.3, 10], k_carcajada: [1.15, 1.2, 0], k_esfuerzo: [1.2, 1.3, 10] };
+  for (const [k, [e, b, dy]] of Object.entries(E)) { const S = CARAS_CALCO[k].split(/(?=M)/).filter(s => s.trim()).map(pares), abajo = P => lim([P]).y > 888, B = lim(S.filter(abajo)), A = lim(S.filter(P => !abajo(P)));
+    CARAS_CALCO[k + '~P'] = S.map(P => 'M' + P.map(([x, y]) => (abajo(P) ? [604 + (x - B.x) * b, B.y + dy + (y - B.y) * b] : [604 + (x - A.x) * e, A.y1 + (y - A.y1) * e]).map(v => v.toFixed(1)).join(',')).join('L') + 'Z').join(''); if (typeof CARAS_OK83 !== 'undefined') CARAS_OK83.push(k + '~P'); } })();
