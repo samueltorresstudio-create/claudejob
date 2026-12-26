@@ -2,6 +2,9 @@
 Vale para todos los vídeos nuevos. Los publicados no se tocan. A los que estaban sin publicar (89, 90, 91 y 92) se les pone en una versión aparte, sin borrar la aprobada. Del 93 al 96 decide el chat que los lleva.
 **OJO, 95 y 96:** llevan copiadas en su carpeta capas ANTERIORES a la v4 de los ojos (`pj_v3.js`, `pj_v4.js`, `pj_v5.js`, `mov_v2.js`). Antes de renderizar, volver a pasar `poner.py` para traer las nuevas y añadir `tope` en su reparto.
 
+## OJOS v6 (26-12-2026) · OBLIGATORIO en todo vídeo nuevo
+`ojos_v6.js`, justo después de `ojos_v5.js` (lo mete `poner.py`): cejas y ojos en espejo, centrados y sin tocarse, y bocas limpias. Hoja: `ojos_v6_antes_y_ahora.jpg`. Mirar cada reparto con `node caras_frente.js salida.jpg quien1,quien2 cara1,cara2` (copiarlo al taller; usa `comp100.html`: cambiar el nombre). Con bigote, evitar `k_carcajada` (roza los ojos). Los vídeos 94-99 siguen con la v5: ponérsela al meter la voz.
+
 ## OJOS v5 (25-12-2026, noche) · EN ESPERA DE SU VISTO BUENO
 El usuario, tras ver el 94, 95 y 96: «Los ojos siguen mal, son como mirar raros, mal dibujados y raros inclinados». Causa: los ojos de las caras base (`CARAS_CALCO`) estaban calcados a mano y los dos eran distintos (altura, inclinación, picos). La v4 solo arregló cómo se mueven.
 - `ojos_v5.js` (justo después de `caras82.js`; lo mete `poner.py`): los dos ojos iguales, a la misma altura, párpado recto, pupila centrada; solo en el enfado el párpado baja un poco hacia dentro, en espejo. Cejas en su sitio con el borde alisado; bocas sin tocar.
