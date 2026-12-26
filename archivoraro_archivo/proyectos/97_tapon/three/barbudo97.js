@@ -1,0 +1,21 @@
+// barbudo97.js — el minero de barba (m1): en TODAS sus caras, hueco limpio entre los ojos y la barba/boca, quieto, al parpadear y al cambiar de cara. Va el ÚLTIMO en comp97.html (después de pj_v5.js).
+// Hace una copia de cada cara con «~m1» en el nombre (la triste, «k_tristeb»: sin lágrima, que la barba la cortaba): cejas bajo el casco, ojos pegados a las cejas, y la boca más abajo, dentro de la barba. El bigote empieza siempre por debajo de los ojos.
+(() => {
+  const pares = q => { const n = q.match(/-?[\d.]+/g).map(Number), P = []; for (let i = 0; i + 1 < n.length; i += 2) P.push([n[i], n[i + 1]]); return P; };
+  const lim = L => { const p = L.flat(), x = p.map(a => a[0]), y = p.map(a => a[1]); return { x0: Math.min(...x), x1: Math.max(...x), y0: Math.min(...y), y1: Math.max(...y), x: (Math.min(...x) + Math.max(...x)) / 2, y: (Math.min(...y) + Math.max(...y)) / 2 }; };
+  const TOPE = 667, HUECO = 8, SUBE = 28, G = {};      // piel que se ve entre el ojo y el borde de la barba = HUECO + SUBE (la cara se pinta SUBE más arriba que lo que va encima)
+  function cara(f) { if (!f || !/^k_/.test(f) || f.includes('~') || !CARAS_CALCO[f]) return f; const k = (f === 'k_triste' ? 'k_tristeb' : f) + '~m1'; if (CARAS_CALCO[k]) return k;
+    const S = CARAS_CALCO[f].split(/(?=M)/).filter(s => s.trim()).map(pares), y = P => lim([P]).y, boca = S.filter(P => y(P) > 888), r = S.filter(P => y(P) <= 888).sort((a, b) => y(a) - y(b)), cej = r.slice(0, 2), ojos = r.slice(2);
+    const c = lim(cej), o = lim(ojos), b = lim(boca), dc = TOPE - c.y0, sep = Math.min(o.y0 - c.y1, 10), dO = c.y1 + dc + sep - o.y0, eb = o.y1 + dO;
+    const yb = Math.max(eb + HUECO, 900), h = b.y1 - b.y0, e = Math.min(1, 104 / h, 200 / (b.x1 - b.x0)), my = Math.max(yb + SUBE + 44 + h * e / 2, 1000);      // yb: borde de la barba bajo los ojos · my: centro de la boca
+    G[k] = { x: 596, y: my - SUBE, yb, w: (b.x1 - b.x0) * e / 2, h: h * e / 2 };
+    const mv = (P, dx, dy) => 'M' + P.map(p => (p[0] + dx).toFixed(1) + ',' + (p[1] + dy).toFixed(1)).join('L') + 'Z', cx = o.x;
+    CARAS_CALCO[k] = cej.map(P => mv(P, 0, dc)).join('') + ojos.map(P => mv(P, 0, dO)).join('') + boca.map(P => mv(P.map(p => [(p[0] - b.x) * e, (p[1] - b.y) * e]), 596, my)).join(''); if (typeof CARAS_OK83 !== 'undefined') CARAS_OK83.push(k); return k; }
+  const barba = f => { if (window.__NUCA) return ''; let g = G[f] || G[cara('k_malvado')]; const T = window.__CARA; if (T && !T.solo && T.u < 1 && G[T.de]) { const a = G[T.de], e = T.u * T.u * (3 - 2 * T.u), z = {}; for (const q in g) z[q] = a[q] + (g[q] - a[q]) * e; g = z; }
+    const { x, y, yb } = g, W = Math.max(80, g.w + 26), a = Math.max(30, g.h + 16), b = Math.max(34, g.h + 18);
+    return `<path fill-rule="evenodd" d="M232,880 C256,${yb + 34} 340,${yb + 50} ${x - 170},${yb + 26} C${x - 110},${yb - 2} ${x - 40},${yb - 4} ${x},${yb + 8} C${x + 40},${yb - 4} ${x + 110},${yb - 2} ${x + 170},${yb + 26} C840,${yb + 50} 924,${yb + 34} 948,880 C966,1040 870,1236 ${x},1262 C310,1236 214,1040 232,880Z M${x - W},${y} C${x - W},${y + b * 1.32} ${x + W},${y + b * 1.32} ${x + W},${y} C${x + W * .8},${y - a * 1.32} ${x - W * .8},${y - a * 1.32} ${x - W},${y}Z" fill="#c4622e" ${st97(14)} stroke-linejoin="round"/><path d="M330,1040 q30,50 80,76 M850,1040 q-30,50 -80,76 M${x - 60},${Math.min(1200, y + b + 62).toFixed(1)} q60,30 120,0" stroke="#8a3e18" stroke-width="11" fill="none" stroke-linecap="round"/>`; };
+  // los otros dos mineros: en la sorpresa, la boca un poco más abajo para que no roce los ojos
+  function sorp(f) { if (f !== 'k_sorpresa') return f; const k = 'k_sorpresa~mm'; if (!CARAS_CALCO[k]) { CARAS_CALCO[k] = CARAS_CALCO[f].split(/(?=M)/).filter(s => s.trim()).map(pares).map(P => { const d = lim([P]).y > 888 ? 26 : 0; return 'M' + P.map(p => p[0].toFixed(1) + ',' + (p[1] + d).toFixed(1)).join('L') + 'Z'; }).join(''); if (typeof CARAS_OK83 !== 'undefined') CARAS_OK83.push(k); } return k; }
+  window.barbaMin97b = barba;
+  const _p = PJ82; PJ82 = ch => { const h = { m1: cara, m2: sorp, m3: sorp }[ch.who]; if (!h || ch.svgx || ch.nuca) return _p(ch); const q = Object.assign({}, ch, { face: h(ch.face) }); if (ch.cara) q.cara = Object.assign({}, ch.cara, { de: h(ch.cara.de) }); return _p(q); };
+})();
