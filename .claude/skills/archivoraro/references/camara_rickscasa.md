@@ -25,3 +25,6 @@ NO copiar: su historia, su casa, el gato naranja, el padre con bate ni la mirill
 Arranca pegada a la raya y al poste que se clava. Sube y descubre el país. Desliza bajo la mesa siguiendo la raya hasta la puerta del baño. Entra en el mapa del general y sale en la raya de verdad. El guardia en la silla: noche → amanecer sin cortar. Con el «Resulta que», la cámara corre a ras de suelo los trescientos metros hasta el muro de la cárcel. Testigo: la vaca con pasaporte.
 ## Para el 103 «La abuela»
 Empieza en las agujas. Sigue la bufanda por el suelo hasta la puerta mientras cambian los días. Con el «Resulta que», la cámara baja por la grieta con la aguja, atraviesa el suelo y sale dentro de la caja fuerte. Testigo: la planta del banco.
+
+## El gancho de la referencia (0–2,5 s reales)
+Fotograma 0 con la acción empezada (ya está entrando por la ventana); tres sitios en 2,5 s, uno por palabra fuerte; silueta contra pared iluminada por la luna; cámara baja e inclinada; acaba pegada al objeto y a la medida. Aplicarlo en todos los ganchos.
