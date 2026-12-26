@@ -60,6 +60,7 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 - `references/ideas_guardadas.md` — **ideas originales que el usuario pidió recordar**: leerlo SIEMPRE que pregunte cuál es la mejor idea, qué vídeo hacer o pida ideas.
 - `references/guion_estilo_absurdo.md` — molde de guion para atracos, bombas y secuestros (sin «Verás»), sacado de la referencia del usuario.
 - `references/camara_rickscasa.md` — cámara de la referencia que el usuario quiere copiar (102 y 103).
+- `references/personajes_vs_rickscasa.md` — por qué los personajes de la referencia se ven mejor (cara blanca, tinta gorda, ropa lisa, postura).
 - `references/ideas.md` — fórmulas de gancho, estructura de serie y de vídeo suelto, duraciones, revisión de lógica, formato del guion para ElevenLabs.
 - `references/sound.md` — `audio.py`: API del mezclador, estructura de la banda sonora y recetas de efectos.
 - `references/nivel.md` — **lista para subir el nivel**: retención (primer fotograma con acción, nada quieto más de 3 s), enfoques, acting, partículas, historia sin desviarse, voz, sonido y publicación. Repásala con cada guion y cada montaje.
