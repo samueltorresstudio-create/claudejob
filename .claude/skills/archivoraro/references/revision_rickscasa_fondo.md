@@ -79,3 +79,26 @@ El usuario pidió «recrea un personaje de cada vídeo que te pasé y compara».
 - **Ojos justo en el centro del círculo**, boca a 0,4 del radio por debajo. Nosotros los teníamos más bajos.
 - **Rasgos casi centrados** (se corren como mucho un 5–6 % hacia donde mira).
 - Todo metido en `pjn.js` con `TRAZO=1` (junto al contorno del apartado 9). Pintar: `TRAZO=1 PJN=1 bash three/boc.sh TALLER`. Los `tilt` de las escenas se reducen solos (×0,22 tranquilo, ×0,6 cara fuerte).
+
+## 11. ESCENARIOS (el usuario, 26-12-2026: «Analiza ahora los escenarios»)
+139 fotogramas suyos (5 vídeos) contra nuestras 23 escenas v5 del 102. Hoja: `102_frontera/bocetos/estudio/escenarios_comparados.jpg`; medidor: `three/estudio/medir_escenarios.py`.
+
+| Medido | Suyo | Nuestro |
+|---|---|---|
+| Parte oscura del plano | 27 % | 14 % |
+| Luz de las esquinas frente al centro | 0,80 (esquinas más oscuras) | 1,06 (más claras) |
+| Detalle en la parte de arriba (techo, cielo) | 6 % | 2 % |
+| Parte del color que se llevan los dos tonos principales | 85 % | 79 % |
+
+1. **Cámara en esquina, no de frente:** se ven techo, dos paredes y suelo, con el suelo en diagonal. De frente solo cuando manda un objeto gigante (la cámara del banco).
+2. **Un color por sitio y el resto neutro** (celda rosa + suelo gris). Nosotros ponemos suelo, pared y techo de colores vivos a la vez.
+3. **La luz cae encima de los personajes:** sombra de ventana o barrotes que parte cara y cuerpo; el fondo lejano, más claro y con neblina.
+4. **Rincones oscuros:** la vista va al centro. El nuestro tiene el techo encendido y vacío (gran mancha amarilla).
+5. **Textura pintada** (roca, madera, manchas, grietas) y piezas pequeñas (tablas y ladrillo fino). Nuestros ladrillos son enormes.
+6. **Tres grosores de línea:** muy fina en el fondo, media-gorda en el objeto que importa (nevera, sofá), la más gorda en el personaje.
+7. **5–8 cosas de verdad por sitio**, varias con letras (calendario, teléfono, notas, caja «CANDLES», contador). Alguna es un chiste.
+8. **Un objeto gigante** junto a un personaje pequeño, y algo cortado muy cerca de cámara.
+9. **El suelo llega hasta abajo.** En varias escenas nuestras (casa, baño, hermanos, tienda) se ve el canto del decorado, como una maqueta: QUITARLO SIEMPRE.
+10. **El mismo sitio cambia de luz** (salón de día, de noche y al atardecer), y entre medias vistas raras: desde arriba, corte de la calle, primerísimo plano de un objeto.
+
+**Lista para cada escena:** ¿se ven dos paredes? ¿un color + neutro? ¿sombra encima de alguien? ¿esquinas más oscuras que el centro? ¿5 objetos? ¿algo gigante o muy cerca? ¿el suelo llega abajo?
