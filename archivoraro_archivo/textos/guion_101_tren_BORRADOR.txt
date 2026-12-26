@@ -1,0 +1,25 @@
+101 «EL TREN QUE NO SE MOVÍA» · BORRADOR 1 (26-12-2026) · espera el «sí» del usuario
+Estilo: references/guion_estilo_absurdo.md (vídeo de referencia que mandó el usuario). Sin «Verás».
+
+PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
+Un hombre secuestra un tren… y un pueblo entero sale corriendo con árboles en la mano.
+[deadpan] Él va tan tranquilo. Por la ventana pasa una vaca. Luego otra. Luego otra con sombrero.
+Es la misma vaca.
+[nervous] El revisor, sudando, le pide el billete. [angry] «¡Que lo estoy secuestrando!»
+[deadpan] «Ya… pero son doce euros.» Y los paga.
+Sube una señora con bocadillos. «¿Falta mucho para la frontera?»
+[deadpan] Ella mira por la ventana: «Lo que aguante mi marido.»
+Se hace de noche. A las doce de la mañana.
+Él llama a su madre: «Mamá, estoy lejísimos.» Y ella le contesta… sujetando una nube.
+[serious] Resulta que el tren lleva roto desde el martes.
+Pero él dijo: «Si se para… lo vuelo.» Y nadie se atrevió a decirle que no había arrancado.
+Así que unos mueven el vagón, otros corren con árboles… y el alcalde hace de montaña.
+[excited] Tres horas después: «¡La frontera!»
+Él baja de un salto… [deadpan] a la misma estación. Con treinta policías. Y la vaca.
+Se lo llevan, y solo pregunta: «¿Y vosotros cómo habéis llegado tan rápido?»
+[serious] Ahora duerme en una celda. Cada noche, el guardia le pasa un árbol por la ventana.
+[deadpan] Él sonríe: «Ya queda menos.»
+=====
+Bucle: el árbol de la celda empalma con el pueblo corriendo con árboles.
+Lógica: por qué no se lo dicen → amenazó con volar el tren si se paraba (lleva un botón rojo en la mano desde el primer fotograma). La noche = una manta enorme sobre el vagón. La vaca, el sombrero y la nube de cartón los llevan los vecinos.
+Se descubre poco a poco: el espectador ve a los vecinos desde el principio, pero no sabe POR QUÉ hasta «Resulta que».
