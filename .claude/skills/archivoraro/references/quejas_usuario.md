@@ -427,3 +427,4 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - **26-12-2026 · Ideas fuera de tema (la sombra, el «hola», la estatua):** «Pero esto q tiene q ver con robos, bombas, guerras… etc con lo q pedí antes». Todas las ideas, de esos temas y desde la primera frase.
 
 - **26-12-2026 · Personajes (mega revisión):** «sobre todo de las expresiones, porque las expresiones la verdad es que me importan bastante»; también cabeza, piernas, tamaños, colores, luz, sombras, accesorios y animaciones especiales. REGLA: pasar la lista de `revision_rickscasa_fondo.md` antes de enseñar nada.
+- **26-12-2026 · «Mira cómo están colocadas las cabezas»:** cabezas torcidas y sueltas del cuerpo. Tranquilo = recta, barbilla metida en el cuerpo, brazos desde debajo de la barbilla; ladear solo con cara fuerte. Ver `revision_rickscasa_fondo.md` apartado 10.

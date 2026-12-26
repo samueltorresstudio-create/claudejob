@@ -70,3 +70,12 @@ El usuario pidió «recrea un personaje de cada vídeo que te pasé y compara».
 - **Ropa con brillo metálico** (claro-oscuro-claro) y detalles finos: solapas, bolsillos, costuras.
 - **Fondo con textura y luz** (madera, roca, manchas): es donde más lejos se queda un dibujo plano.
 - En `pjn.js`: `window.TRAZO=1` (o `ch.trazo`, y `ch.ls=-1` si la sombra va a la izquierda) enciende el contorno desigual y quita la franja gris. APAGADO hasta que el usuario diga «sí».
+
+## 10. CÓMO VAN COLOCADAS LAS CABEZAS (el usuario, 26-12-2026: «Mira cómo están colocadas las cabezas»)
+- **Tranquilo = cabeza RECTA y centrada** sobre el cuerpo, aunque el cuerpo se incline. Solo se ladea en acción o con cara fuerte (susto, risa, rabia, pánico, llanto). Nosotros las llevábamos torcidas 6–14° en casi todas las escenas.
+- **Barbilla metida en el cuerpo:** sin cuello, la cabeza va por delante y tapa el borde de arriba del cuerpo.
+- **Hombros estrechos escondidos bajo la barbilla:** arriba el cuerpo mide como la mitad de la cabeza y se ensancha hacia abajo.
+- **Los brazos salen de debajo de la barbilla**, y uno pasa por delante del cuerpo.
+- **Ojos justo en el centro del círculo**, boca a 0,4 del radio por debajo. Nosotros los teníamos más bajos.
+- **Rasgos casi centrados** (se corren como mucho un 5–6 % hacia donde mira).
+- Todo metido en `pjn.js` con `TRAZO=1` (junto al contorno del apartado 9). Pintar: `TRAZO=1 PJN=1 bash three/boc.sh TALLER`. Los `tilt` de las escenas se reducen solos (×0,22 tranquilo, ×0,6 cara fuerte).

@@ -7,9 +7,9 @@ const K0 = '#15101a', FZ = '#17110f', st = w => `stroke="${K0}" stroke-width="${
 const R = 375, N = window.PJNC = {
   hm: { H: { sx: .96, sy: 1.04, k: -.07 }, B: [150, 205, 212, 650], leg: 900, lx: 76, c: '#f0862a', hat: 1.12, hr: -7 },
   br: { H: { sx: 1.0, sy: 1.02, k: .07 }, B: [140, 190, 226, 640], leg: 880, lx: 72, c: '#79bdf2', hat: 1.06, hr: 0 },
-  gd: { H: { sx: .98, sy: 1.14, k: .20, p: 2.7 }, B: [370, 350, 215, 660], leg: 800, lx: 100, c: '#2fa455', hat: 1.14, hr: 0 },
+  gd: { H: { sx: .98, sy: 1.14, k: .20, p: 2.7 }, B: [370, 350, 215, 660], B2: [235, 345, 300, 660], leg: 800, lx: 100, c: '#2fa455', hat: 1.14, hr: 0 },
   gf: { H: { sx: .90, sy: 1.10, k: -.10 }, B: [120, 136, 142, 600], leg: 960, lx: 56, c: '#2fa455', hat: 1.12, hr: 5 },
-  ge: { H: { sx: 1.05, sy: .98, k: .12 }, B: [230, 470, 400, 700], leg: 700, lx: 130, c: '#148050', hat: 1.12, hr: 0 },
+  ge: { H: { sx: 1.05, sy: .98, k: .12 }, B: [230, 470, 400, 700], B2: [215, 420, 430, 700], leg: 700, lx: 130, c: '#148050', hat: 1.12, hr: 0 },
   pz: { H: { sx: .98, sy: 1.04, k: .04, p: 2.3 }, B: [235, 250, 235, 650], leg: 820, lx: 84, c: '#2a5ce0', hat: 1.08, hr: 0 },
   al: { H: { sx: .90, sy: 1.14, k: -.10 }, B: [140, 205, 290, 700], leg: 800, lx: 80, c: '#4b3d80', hat: 1.10, hr: 4 },
   pa: { H: { sx: 1.02, sy: 1.0, k: .08 }, B: [165, 270, 315, 610], leg: 780, lx: 92, c: '#f04a34', hat: 1.03, hr: 0 },
@@ -86,11 +86,13 @@ const obj = (o, x, y) => o && typeof OBJ92 !== 'undefined' && OBJ92[o.k] ? `<g t
 const puno = (x, y) => `<g data-hand="1"><circle cx="${r1(x)}" cy="${r1(y)}" r="55" fill="${K0}"/></g><path d="M${r1(x - 24)},${r1(y + 4)} a25,25 0 1 1 30,22" fill="none" stroke="#6a5f78" stroke-width="9" stroke-linecap="round"/>`;
 // de una cara a otra: 3–4 fotogramas. Los ojos se cierran y se abren ya cambiados; cejas y ladeo van de un sitio a otro
 const lerp = (a, b, u) => a + (b - a) * u, mezcla = (A, B, u) => { const e = u < .5 ? A : B, k = u * u * (3 - 2 * u); return Object.assign({}, e, { c: [0, 1].map(i => [lerp(A.c[i][0], B.c[i][0], k), lerp(A.c[i][1], B.c[i][1], k)]), t: lerp(A.t || 0, B.t || 0, k), ab: Math.max(.10, Math.abs(1 - 2 * u)) }); };
-window.PJNdibuja = ch => { const w = ch.who, C = N[w], M0 = CAST82[w].medidas, id = 'n' + (ch.id || w), E = Object.assign({}, ch.faceFrom && ch.faceU < 1 ? mezcla(EX[ch.faceFrom] || EX.k_deadpan, EX[ch.face] || EX.k_deadpan, ch.faceU || 0) : EX[ch.face] || EX.k_deadpan, (ch.n || {}).ex), X = ch.n || {}, ik = ch.legIK || {}, lk = ch.look || [0, 0], sq = X.sq || 1, B = sq === 1 ? C.B : [C.B[0] / sq, C.B[1] / sq, C.B[2] / sq, C.B[3] * sq], h = B[3];
-  const TZ = ch.trazo ?? window.TRAZO, ls = ch.ls || 1, gordo = (d, x, y, w) => [0, .34, .67, 1].map(k => `<path d="${d}" transform="translate(${r1(x * k * ls)},${r1(y * k)})" fill="${K0}" ${st(w)}/>`).join('');
+window.PJNdibuja = ch => { const TZ = ch.trazo ?? window.TRAZO, w = ch.who, C = N[w], M0 = CAST82[w].medidas, id = 'n' + (ch.id || w), E = Object.assign({}, ch.faceFrom && ch.faceU < 1 ? mezcla(EX[ch.faceFrom] || EX.k_deadpan, EX[ch.face] || EX.k_deadpan, ch.faceU || 0) : EX[ch.face] || EX.k_deadpan, (ch.n || {}).ex), X = ch.n || {}, ik = ch.legIK || {}, lk = ch.look || [0, 0], sq = X.sq || 1, CB = TZ && C.B2 ? C.B2 : C.B, B = sq === 1 ? CB : [CB[0] / sq, CB[1] / sq, CB[2] / sq, CB[3] * sq], h = B[3];
+  const ls = ch.ls || 1, gordo = (d, x, y, w) => [0, .34, .67, 1].map(k => `<path d="${d}" transform="translate(${r1(x * k * ls)},${r1(y * k)})" fill="${K0}" ${st(w)}/>`).join('');
+  // COLOCACIÓN DE LA CABEZA (con TRAZO): tranquilo = recta y centrada; solo se ladea con caras fuertes. Ojos en el centro del círculo, boca a .4 del radio, barbilla metida en el cuello, brazos saliendo de debajo de la barbilla
+  const FUERTE = /carcajada|llanto|panico|susto|esfuerzo|burla|mareo|asco|hierve|rabia|maldad/.test(ch.face || ''), kt = TZ ? (FUERTE ? .6 : .22) : 1, oyB = TZ ? 14 : 62;
   const hip = ik.hip || [0, 0], alza = (C.leg - M0.pierna) * (1 - Math.min(1, Math.max(0, hip[1]) / 250)), hx = 595 + hip[0], hy = 2100 - M0.pierna + hip[1] - alza, lean = ch.lean || 0, py0 = 2220 - M0.pierna;
   const gir = (x, y, a, cx, cy) => { const c = Math.cos(rd(a)), s = Math.sin(rd(a)); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
-  const bend = X.bend ?? (lk[0] * 46 + (ch.dormido ? 60 : 0)), F = (x, y) => { const u = Math.max(0, -y / h), a = Math.atan(2 * bend * u / h); return [x * Math.cos(a) + bend * u * u, y + x * Math.sin(a)]; }, G = (x, y) => { const p = F(x, y); return gir(hx + p[0], hy + p[1], lean, hx, hy); };
+  const bend = (X.bend ?? (lk[0] * 46 + (ch.dormido ? 60 : 0))) * (TZ && !FUERTE ? .5 : 1), F = (x, y) => { const u = Math.max(0, -y / h), a = Math.atan(2 * bend * u / h); return [x * Math.cos(a) + bend * u * u, y + x * Math.sin(a)]; }, G = (x, y) => { const p = F(x, y); return gir(hx + p[0], hy + p[1], lean, hx, hy); };
   const mano = (p, l) => { const x = l < 0 ? 305 - p.d[0] : p.d[0] + 888, y = p.d[1] + (l < 0 ? 2294 : 2304) - M0.h - M0.pierna, q = gir(x, y, lean, 595, py0); return [q[0] + hip[0], q[1] + hip[1]]; };
   const md = (d, f) => d.replace(/(-?[\d.]+),(-?[\d.]+)/g, (m, x, y) => pt(f(+x, +y)));
   let s = `<defs><radialGradient id="${id}H" gradientUnits="userSpaceOnUse" ${ch.trazo ?? window.TRAZO ? `cx="${50 * (ch.ls || 1)}" cy="-70" r="455"><stop offset=".76" stop-color="#fff"/><stop offset=".92" stop-color="#e3defa"/><stop offset="1" stop-color="#c4bcf0"/>` : `cx="-70" cy="-60" r="470"><stop offset=".72" stop-color="#fff"/><stop offset=".90" stop-color="#e6e1f0"/><stop offset="1" stop-color="#c3bad6"/>`}</radialGradient><clipPath id="${id}cb"><path d="${cuerpoN(B, F)}"/></clipPath><clipPath id="${id}ch"><path d="${cabeza(C.H, w.charCodeAt(0))}"/></clipPath></defs>`;
@@ -98,23 +100,24 @@ window.PJNdibuja = ch => { const w = ch.who, C = N[w], M0 = CAST82[w].medidas, i
   const pie = (l, o, rot) => { const f = X[l < 0 ? 'fL' : 'fR'] || o || [0, 0], fx = 595 + l * C.lx * 1.15 + f[0], fy = 2100 - 25 + f[1], a = G(l * Math.min(C.lx * .8, B[2] * .5), -30), ko = ik.kneeOut ?? .14, k = hueso(a, [fx, fy], C.leg * .5, -l * Math.sign(ko || 1), 40 + Math.abs(ko) * 260), t = rd((rot || 0)); return miembro([a, k, [fx, fy], [fx + l * 72 * Math.cos(t), fy + 72 * Math.sin(t) * l]], 52); };
   s += pie(-1, ik.L, ik.rotL) + pie(1, ik.R, ik.rotR);
   // brazos
-  const P = ch.pose || {}, br = (l, p) => { if (!p) p = { d: [0, 0] }; const a = G(l * medio(B, .84) * (w === 'ge' ? 1.12 : .94), -h * (w === 'ge' ? .74 : .80)), b = mano(p, l), ln = Math.max(290, h * .46), e1 = hueso(a, b, ln, 1), e2 = hueso(a, b, ln, -1), cx = G(0, -h * .5)[0], sc = e => (e[0] - cx) * l * 1.0 + e[1] * .55, e = sc(e1) > sc(e2) ? e1 : e2; return miembro([a, e, b], 56) + obj(l < 0 ? ch.oL : ch.oR, b[0], b[1]) + puno(b[0], b[1]); };
+  const P = ch.pose || {}, br = (l, p) => { if (!p) p = { d: [0, 0] }; const a = TZ ? G(l * medio(B, .84) * .84, -h * (p.front ? .74 : .885)) : G(l * medio(B, .84) * (w === 'ge' ? 1.12 : .94), -h * (w === 'ge' ? .74 : .80)), b = mano(p, l), ln = Math.max(290, h * .46), e1 = hueso(a, b, ln, 1), e2 = hueso(a, b, ln, -1), cx = G(0, -h * .5)[0], sc = e => (e[0] - cx) * l * 1.0 + e[1] * .55, e = sc(e1) > sc(e2) ? e1 : e2; return miembro([a, e, b], 56) + obj(l < 0 ? ch.oL : ch.oR, b[0], b[1]) + puno(b[0], b[1]); };
   const cruz = () => { const W = medio(B, .5) * .86, y = -h * .50, q = (x, y) => G(x, y), A = (l, dy) => miembro([q(l * medio(B, .84) * .94, -h * .80), q(l * (W + 74), y + 30 + dy), q(-l * W * .56, y - 34 + dy)], 60); return A(1, 26) + A(-1, 0) + puno(...q(W * .60, y - 40)); };
-  const fr = l => { const p = P[l < 0 ? 'L' : 'R']; return p && p.front; };
-  if (!ch.cruz) for (const l of [-1, 1]) if (!fr(l)) s += br(l, P[l < 0 ? 'L' : 'R']);
+  const fr = l => { const p = P[l < 0 ? 'L' : 'R']; return p && p.front; }, auto = l => TZ && l < 0 && !fr(l);
+  if (!ch.cruz) for (const l of [-1, 1]) if (!fr(l) && !auto(l)) s += br(l, P[l < 0 ? 'L' : 'R']);
   // cuerpo
   const D = cuerpoN(B, F), q = { p: (d, a) => `<path d="${md(d, F)}" ${a}/>`, r: (x, y, a, g) => { const p = F(x, y), t = Math.atan(2 * bend * Math.max(0, -y / h) / h) * 57.3; return `<g transform="translate(${pt(p)}) rotate(${r1(a + t)})">${g}</g>`; }, c: (x, y, r, c) => { const p = F(x, y); return `<circle cx="${r1(p[0])}" cy="${r1(p[1])}" r="${r}" fill="${c}" ${st(10)}/>`; }, b: (y, c, alto) => q.p(alto ? `M-700,${y} L700,${y} L700,${y + alto} L-700,${y + alto}Z` : `M-700,${y} L700,${y} L700,80 L-700,80Z`, `fill="${c}" ${st(13)}`) };
   const band = (x, an, o) => { let a = [], b = []; for (let i = 0; i <= 8; i++) { const u = i / 8, W = medio(B, u); a.push(pt(F(W * x, -u * h))); b.push(pt(F(W * (x + an), -u * h))); } return `<path d="M${a.join(' L')} L${b.reverse().join(' L')}Z" ${o}/>`; };
   s += `<g transform="translate(${r1(hx)},${r1(hy)}) rotate(${lean})">${TZ ? gordo(D, 30, 30, 22) : `<path d="${D}" transform="translate(5,8)" fill="${K0}" ${st(38)}/>`}<path d="${D}" fill="${C.c}"/><g clip-path="url(#${id}cb)">${ch.nuca ? '' : ROPAN[w](q, h)}${band(.62, .5, 'fill="#120a2e" opacity=".22"')}${band(-.70, .26, 'fill="#fff" opacity=".26"')}<path d="${md(`M-420,${-h - 60} L420,${-h - 60} L420,${-h * .93} Q0,${-h * .74} -420,${-h * .93}Z`, F)}" fill="#120a2e" opacity=".28"/></g><path d="${D}" fill="none" ${st(TZ ? 22 : 30)}/></g>`;
+  if (!ch.cruz && auto(-1)) s += br(-1, P.L); // hombro por delante del cuerpo y por detrás de la barbilla
   // cabeza
-  const top = G(0, -h), hd = ch.head || [0, 0, 0], tilt = X.tilt ?? ((E.t || 0) + lk[0] * 5), ang = lean * .72 + Math.atan(2 * bend / h) * 40 + tilt + (hd[2] || 0), yaw = Math.max(-.42, Math.min(.42, X.yaw ?? lk[0] * .40)), py = (lk[1] || 0) * -34;
+  const top = G(0, -h), hd = ch.head || [0, 0, 0], tilt = X.tilt ?? ((E.t || 0) + lk[0] * 5), ang = (lean * .72 + Math.atan(2 * bend / h) * 40 + tilt) * kt + (hd[2] || 0), yaw = Math.max(-.42, Math.min(.42, X.yaw ?? lk[0] * .40)) * (TZ ? .5 : 1), py = (lk[1] || 0) * -34;
   const sp = x => { const RR = R * C.H.sx; return RR * Math.sin(yaw + Math.asin(Math.max(-1, Math.min(1, x / RR)))); }, es = x => .90 + .10 * Math.cos(yaw + Math.asin(x / R)) / Math.cos(Math.asin(x / R)) * 1;
   const gorro = CAST82[w].hat, HK = C.hat;
   let c = `${TZ ? gordo(cabeza(C.H, w.charCodeAt(0)), 46, 42, 24) : `<path d="${cabeza(C.H, w.charCodeAt(0))}" transform="translate(6,10)" fill="${K0}" ${st(42)}/>`}<path d="${cabeza(C.H, w.charCodeAt(0))}" fill="url(#${id}H)"/>`;
   window.__NUCA = !!ch.nuca; window.__DORM102 = 0; window.__SINS02 = ch.sinhat || 0; window.__NU = null;
   const calvo = w === 'pa' || w === 'br' || w === 'ma' || w === 'ni' || ch.sinhat;
   if (!ch.nuca && (E.s || E.z || E.q)) c += `<defs><linearGradient id="${id}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${E.s ? '#1c1030' : E.q ? '#ff3b2a' : '#4a6ad8'}" stop-opacity="${E.s ? .92 : .75}"/><stop offset="${E.s ? .52 : .46}" stop-color="${E.s ? '#2a1a48' : E.q ? '#ff5a3a' : '#6a8cf0'}" stop-opacity="${E.s ? .62 : .4}"/><stop offset="${E.q ? .95 : .62}" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#${id}ch)"><rect x="-460" y="-380" width="920" height="820" fill="url(#${id}S)"/>${E.z ? [-210, -160, -110, 120, 170, 220].map((x, i) => `<path d="M${x},-300 V${-30 - 30 * (i % 3)}" stroke="#3550b8" stroke-width="13" stroke-linecap="round" opacity=".7"/>`).join('') : ''}</g>`;
-  if (!ch.nuca) { const oy = 62 + py, ey = calvo ? -8 : 0, bk = BIG[w], my = (bk ? 238 : 218) + py * .8 + (w === 'gd' ? 30 : 0);
+  if (!ch.nuca) { const oy = oyB + py, ey = calvo ? -8 : 0, bk = BIG[w], my = (TZ ? (bk ? 182 : 158) : bk ? 238 : 218) + py * .8 + (w === 'gd' ? (TZ ? 8 : 30) : 0);
     if (!calvo && !TZ) c += `<g clip-path="url(#${id}ch)"><path transform="translate(${r1(yaw * 40)},0) rotate(${C.hr},0,-200)" d="M-520,-420 H520 V${-96 + (C.sh || 0)} Q0,${-186 + (C.sh || 0)} -520,${-96 + (C.sh || 0)}Z" fill="#8c80ac" opacity=".42"/></g>`;
     let f = ''; if (E.m) f += [-1, 1].map(l => `<ellipse cx="${r1(sp(l * 205))}" cy="${oy + 88}" rx="46" ry="26" fill="#ff8d8d" opacity=".55"/>`).join('');
     if (w === 'br') f += [...Array(34)].map((_, i) => { const a = (i * 137) % 360, x = Math.sin(i * 12.99) * 190, y = 236 + (i * 53 % 110) - Math.abs(x) * .32; return `<circle cx="${r1(sp(x))}" cy="${r1(y)}" r="5.5" fill="#6d6384"/>`; }).join('');
@@ -141,9 +144,9 @@ window.PJNdibuja = ch => { const w = ch.who, C = N[w], M0 = CAST82[w].medidas, i
   window.__DORM102 = ch.dormido || 0; let hat = gorro ? gorro(id) : ''; window.__DORM102 = 0; window.__SINS02 = 0; window.__NUCA = false;
   hat = hat.replace(/stroke-width="(1[1-8])"/g, (m, v) => `stroke-width="${Math.round(v * 1.65)}"`);
   c += `<g transform="translate(${r1(yaw * 40)},${ch.dormido ? 0 : -10}) rotate(${ch.dormido ? 0 : C.hr + (X.hr || 0)},0,-200) scale(${r1(C.H.sx * HK * 100) / 100},${HK}) translate(-590,-775)" transform-origin="0 0">${hat}</g>`;
-  const hsq = X.hs || 1, defs = s.slice(0, s.indexOf('</defs>') + 7), CAB = `<g transform="translate(${r1(top[0] + (hd[0] || 0))},${r1(top[1] + (hd[1] || 0) + 40)}) rotate(${r1(ang)}) scale(${r1(100 / hsq) / 100},${hsq}) translate(0,${r1(-R * C.H.sy * .92)})">${c}</g>`; if (ch.soloCab) return defs + CAB; s += CAB;
+  const hsq = X.hs || 1, defs = s.slice(0, s.indexOf('</defs>') + 7), CAB = `<g transform="translate(${r1(top[0] + (hd[0] || 0))},${r1(top[1] + (hd[1] || 0) + (TZ ? 62 : 40))}) rotate(${r1(ang)}) scale(${r1(100 / hsq) / 100},${hsq}) translate(0,${r1(-R * C.H.sy * .92)})">${c}</g>`; if (ch.soloCab) return defs + CAB; s += CAB;
   if (ch.cruz) s += cruz(); else for (const l of [-1, 1]) if (fr(l)) s += br(l, P[l < 0 ? 'L' : 'R']);
   return s; };
-if (/[?&]pjn/.test(location.search)) window.PJN = 1;
+if (/[?&]pjn/.test(location.search)) window.PJN = 1; if (/[?&]trazo/.test(location.search)) window.TRAZO = 1;
 const _p = PJ82; PJ82 = ch => (ch.pjn ?? window.PJN) && N[ch.who] && !ch.svg && !ch.svgx ? PJNdibuja(ch) : _p(ch);
 })();
