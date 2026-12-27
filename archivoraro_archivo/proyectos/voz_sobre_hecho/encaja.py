@@ -41,27 +41,38 @@ z0 = SIL[0][1] if SIL and SIL[0][0] < .03 else 0; z1 = SIL[-1][0] if SIL and SIL
 for k, (x, y) in CORTE.items(): INI[k] = y
 INI[0] = z0; FIN = [min(INI[k + 1], CORTE[k + 1][0]) if k + 1 in CORTE else INI[k + 1] for k in range(len(PAL) - 1)] + [z1]
 G = [0] + sorted(k for k in CORTE if re.search(r"[….,:»?!]$", PAL[k - 1][0]) and (PAL[k][1] != PAL[k - 1][1] or CORTE[k][1] - CORTE[k][0] > .07)) + [len(PAL)]
-o = np.zeros(int((TOT + 4) * SR)); W = []; fin = 0; vel = []; N = len(G) - 1
-DUR = [FIN[G[i + 1] - 1] + PB - max(0, INI[G[i]] - PA) for i in range(N)]; OBJ = [PAL[G[i]][2] - PA for i in range(N)]; GAP = [.0] + [G1 if PAL[G[i]][1] != PAL[G[i] - 1][1] else G2 for i in range(1, N)]
-# reparto: busca los inicios que menos se separan de los subtítulos sin pisar frases (programación dinámica en pasos de 10 ms, adelanto máx. ADEL)
-ADEL = float(os.environ.get("ADEL", .30)); T = np.arange(0, int(TOT * 100)); INF = 1e9; C = np.full((N, len(T)), INF); B = np.zeros((N, len(T)), int); dmin = [x / MAXT for x in DUR]
+# REPARTO (27-12-2026, el usuario: «Ajusta las pausas»): cada pausa busca parecerse a la que hizo él en su audio; la voz puede ir hasta HOLG s separada del subtítulo sin coste.
+# Los golpes (¡BUM!, ¡Pam!, clic…) van clavados a la imagen y el silencio de antes de un ¡BUM! es a propósito. Se elige a la vez inicio y velocidad de cada trozo.
+o = np.zeros(int((TOT + 4) * SR)); W = []; N = len(G) - 1; P_ = .02; HOLG = float(os.environ.get("HOLG", .16)); LIM = float(os.environ.get("LIM", .45)); PASO = .02; T = np.arange(0, TOT, PASO); INF = 1e9
+A0 = [INI[G[i]] for i in range(N)]; A1 = [FIN[G[i + 1] - 1] for i in range(N)]; OBJ = np.array([PAL[G[i]][2] for i in range(N)]); FOB = np.array([PAL[G[i + 1] - 1][3] for i in range(N)]); VS = np.round(np.arange(MINT, MAXT + .001, .01), 3)
+golpe = [bool(re.match(r"^¡(BUM|Pam|plof)", PAL[G[i]][0]) or PAL[G[i]][0].startswith("clic")) for i in range(N)]; bum = [PAL[G[i]][0].startswith("¡BUM") for i in range(N)]
+nat = [0] + [float(np.clip(A0[i] - A1[i - 1], .10 if PAL[G[i]][1] != PAL[G[i] - 1][1] else .06, .38)) for i in range(1, N)]
+des = lambda q, h: 14 * np.maximum(0, np.abs(q) - h) ** 2 + .15 * np.abs(q) + np.where(np.abs(q) > LIM, 60 * (np.abs(q) - LIM), 0)
+C = np.full((N, len(T)), INF); BT = np.zeros((N, len(T)), int); BV = np.zeros((N, len(T)), int); nv = len(VS)      # C[i][t] = mejor coste con el trozo i EMPEZANDO en t
+C[0] = des(T - OBJ[0], .05) + np.where(T < .05, 5, 0); GA = np.arange(int(round(.04 / PASO)), int(2.4 / PASO)); gs = GA * PASO
+for i in range(1, N):
+    gc = np.where(gs < nat[i], 9 * (nat[i] - gs) ** 2 / nat[i] ** 2 * .35, 5 * (gs - nat[i]) ** 2 + 1.2 * np.maximum(0, gs - nat[i] - .12))
+    if PAL[G[i]][1] == 0: gc = gc * 2.2      # la pausa del gancho no se aprieta
+    if bum[i]: gc = np.where(gs < .5, 3 * (.5 - gs), 0)
+    base = des(T - OBJ[i], .04 if golpe[i] else HOLG) * (3 if golpe[i] else 1)
+    for a, v in enumerate(VS):
+        L = (A1[i - 1] - A0[i - 1]) / v; nl = int(round(L / PASO)); fin_ = T + nl * PASO; cc = C[i - 1] + .22 * ((v - 1) / .06) ** 2 + .5 * des(fin_ - FOB[i - 1], HOLG + .08)
+        for x, g in enumerate(GA):
+            sh = nl + g; c = cc[:len(T) - sh] + gc[x] + base[sh:]; m = c < C[i][sh:]; C[i][sh:][m] = c[m]; BT[i][sh:][m] = np.arange(len(T) - sh)[m]; BV[i][sh:][m] = a
+best = min(((C[-1][k] + .22 * ((v - 1) / .06) ** 2, k, a) for a, v in enumerate(VS) for k in range(len(T)) if T[k] + (A1[-1] - A0[-1]) / v < TOT - .15)); assert best[0] < INF, "la voz no cabe"
+TS = [0] * N; VE = [0] * N; k = best[1]; VE[-1] = VS[best[2]]
+for i in range(N - 1, 0, -1): TS[i] = T[k]; VE[i - 1] = VS[BV[i][k]]; k = BT[i][k]
+TS[0] = T[k]; vel = VE; pau = []
 for i in range(N):
-    q = T / 100 - OBJ[i]; c = np.where(q < 0, 6 * q ** 2 + 1.2 * -q, 4 * q ** 2 + .8 * q) + np.where(q < -ADEL, INF, 0); c = np.where(T / 100 + dmin[i] > TOT - .15, INF, c)
-    if i == 0: C[0] = c; continue
-    ac = np.minimum.accumulate(C[i - 1]); ar = np.maximum.accumulate(np.where(C[i - 1] <= ac, T, 0)); sh = int(np.ceil((dmin[i - 1] + GAP[i]) * 100))
-    p = T - sh; C[i] = np.where(p >= 0, ac[np.maximum(p, 0)], INF) + c; B[i] = np.where(p >= 0, ar[np.maximum(p, 0)], 0)
-k = int(np.argmin(C[-1])); assert C[-1][k] < INF, "la voz no cabe ni acelerada"; TS = [0] * N
-for i in range(N - 1, -1, -1): TS[i] = k / 100; k = B[i][k]
-for i in range(N):
-    g0, g1 = G[i], G[i + 1]; s0 = max(0, INI[g0] - PA); s1 = FIN[g1 - 1] + PB; t = TS[i]; tope = (TS[i + 1] - GAP[i + 1] if i + 1 < N else TOT - .12) - t
-    quiere = PAL[g1 - 1][3] - PAL[g0][2] + PA + PB; v = min(MAXT, max(DUR[i] / tope, max(MINT, DUR[i] / max(.2, quiere)) if DUR[i] < quiere else min(1.0 if DUR[i] <= tope else MAXT, 9), MINT))
-    if DUR[i] > quiere: v = min(MAXT, max(v, DUR[i] / max(.2, quiere)))
-    x = lee(SR, "-af", f"atrim={s0:.3f}:{s1:.3f},asetpts=PTS-STARTPTS" + (f",rubberband=tempo={v:.4f}:pitchq=quality" if abs(v - 1) > .004 else "")).astype(float).copy(); x = x[:int((DUR[i] / v + .04) * SR)]; f = int(.008 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
-    i0 = int(t * SR); o[i0:i0 + len(x)] += x; vel.append(v)
-    W += [[round(t + (INI[k] - s0) / v, 3), round(t + (FIN[k] - s0) / v, 3), PAL[k][0], PAL[k][1]] for k in range(g0, g1)]
-    print(f"{PAL[g0][1] + 1:2d} {t:6.2f} ({t - OBJ[i]:+.2f}) x{v:.2f}  " + " ".join(p[0] for p in PAL[g0:g1]))
+    g0, g1 = G[i], G[i + 1]; v, t = VE[i], TS[i]; s0 = max(0, A0[i] - P_); s1 = min(D, A1[i] + P_ + .02)
+    x = lee(SR, "-af", f"atrim={s0:.3f}:{s1:.3f},asetpts=PTS-STARTPTS" + (f",rubberband=tempo={v:.4f}:pitchq=quality" if abs(v - 1) > .004 else "")).astype(float).copy(); x = x[:int(((s1 - s0) / v + .02) * SR)]; f = int(.008 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+    i0 = max(0, int((t - (A0[i] - s0) / v) * SR)); o[i0:i0 + len(x)] += x
+    W += [[round(t + (INI[k] - A0[i]) / v, 3), round(t + (FIN[k] - A0[i]) / v, 3), PAL[k][0], PAL[k][1]] for k in range(g0, g1)]
+    fa = TS[i - 1] + (A1[i - 1] - A0[i - 1]) / VE[i - 1] if i else 0; pau.append(t - fa)
+    print(f"{PAL[g0][1] + 1:2d} {t:6.2f} ({t - OBJ[i]:+.2f}) x{v:.2f} pausa {t - fa:.2f} (la suya {A0[i] - A1[i - 1] if i else 0:.2f})  " + " ".join(p[0] for p in PAL[g0:g1]))
 for k in range(len(W) - 1): W[k][1] = min(W[k][1], W[k + 1][0])
 json.dump(W, open(TW + "/wVoz.json", "w"), ensure_ascii=False); o *= .9 / np.abs(o).max(); o = o[:int(TOT * SR)]
 with wave.open(TW + "/voz.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((o * 32767).astype(np.int16).tobytes())
 q = np.array([W[k][0] - PAL[k][2] for k in range(len(W))]); mal = [(round(float(x), 2), PAL[k][0], round(PAL[k][2], 1)) for k, x in enumerate(q) if abs(x) > .35]
+print("pausas: menores de 0,08 s:", sum(x < .08 for x in pau[1:]), "· mayores de 0,5 s:", [(round(float(TS[i]), 1), round(float(pau[i]), 2)) for i in range(1, N) if pau[i] > .5])
 print(f"voz original {D:.2f} s · vídeo {TOT} s · acaba {W[-1][1]:.2f} · desfase con el subtítulo: medio {np.abs(q).mean():.2f}, peor {q[np.abs(q).argmax()]:+.2f} s · velocidad {min(vel):.2f}–{max(vel):.2f} · palabras a más de 0,35 s: {len(mal)}", mal[:25])
