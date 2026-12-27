@@ -386,6 +386,7 @@ if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     HA = np.interp(np.arange(N), np.arange(m) * h, hab); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); voz = np.tanh(voz / rv * .20)
     MUS *= (1 - .45 * HA)[:, None]; FX *= (1 - .60 * HA)[:, None]; AMB *= (1 - .3 * HA)[:, None]      # música −5 dB, efectos −8 dB bajo la voz
 MZ = FX * (.62 if voz is None else .55) + MUS * (1 if voz is None else .85) + AMB + (0 if voz is None else voz[:, None]); MZ = sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), MZ, axis=0)
+MZ = MZ - .38 * sosfilt(butter(1, 95, 'low', fs=SR, output='sos'), MZ, axis=0) + .55 * sosfilt(butter(1, 2200, 'high', fs=SR, output='sos'), MZ, axis=0)      # pensado para el altavoz del móvil: menos bombo y más chasquido (comparado con el 82)
 def lufs(x):      # BS.1770 con puertas
     def bi(b, a, y): from scipy.signal import lfilter; return lfilter(b, a, y, axis=0)
     y = bi([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x); y = bi([1, -2, 1], [1, -1.99004745483398, .99007225036621], y); n, s = int(.4 * SR), int(.1 * SR); c = np.cumsum(np.vstack([np.zeros(2), y ** 2]), 0); z = ((c[n::s] - c[:-n:s][:len(c[n::s])]) / n).sum(1); l = -.691 + 10 * np.log10(z + 1e-12); z1 = z[l > -70]; u = -.691 + 10 * np.log10(z1.mean()) - 10; return -.691 + 10 * np.log10(z[(l > u) & (l > -70)].mean())
