@@ -37,6 +37,7 @@ Antes de enseñar una idea tiene que cumplir las seis:
 5. **El motivo cabe en una frase que le da la vuelta a las palabras**: «Como no podía sacarlo de la cárcel… sacó la cárcel del país».
 6. **Remate de vida diaria** (los platos, la junta de vecinos) y bucle.
 Hacerlo al revés: empezar por la frase del punto 5.
+**La primera frase, siempre con la prueba de `ganchos_rickscasa.md`** (empieza por el verbo, objeto en la mano, dato raro, 5 s como mucho).
 
 # ⭐⭐ LOS CINCO GUIONES DE RICKSCLIPS MEDIDOS (27-12-2026, «analiza los guiones de los vídeos y monta el guion nuestro perfecto»)
 Mina con oro disparado, túnel de la cárcel al banco, cocinero y aceite, celda rosa, muebles movidos. Voz transcrita entera. Copiar la FORMA, nunca historias ni frases.

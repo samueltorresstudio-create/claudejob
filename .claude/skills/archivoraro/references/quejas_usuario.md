@@ -442,3 +442,4 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - 27-12-2026, ideas: «No me gusta del todo» (el ladrón que riega la planta del banco, tanda 71). No dijo por qué.
 - 27-12-2026, ideas: «Este no es el estilo de idea de cómo los vídeos q te pasé y como el de la frontera» («El puente»). REGLA (A, ideas): pasar toda idea por el FILTRO DE ESTILO de `guion_estilo_absurdo.md`: un hombre solo, acción tonta repetida, vecinos normales, motivo personal y una frase que da la vuelta a las palabras.
 - 27-12-2026, ideas: «Haces mucho de cada noche...» (tanda 74: cuatro de cinco con ese arranque o esa repetición). REGLA (A, ideas): variar el arranque y la forma; preferir UNA locura seguida, con prisa y peligro, que se cuenta de un tirón.
+- 27-12-2026, ganchos: mandó las primeras frases de 14 vídeos de RicksClips. REGLA (A, guion e ideas): pasar todo gancho por la prueba de `ganchos_rickscasa.md`.

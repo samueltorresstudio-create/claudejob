@@ -1,0 +1,38 @@
+# LA PRIMERA FRASE DE RICKSCLIPS · 14 vídeos medidos (27-12-2026)
+El usuario mandó una grabación pasando de un vídeo a otro: «Te voy a pasar un vídeo de la primera frase del canal viral». Leído de los subtítulos, palabra a palabra. Se copia la FORMA, no las historias. Los «me gusta» son los que se ven en pantalla; no se sabe cuánto lleva publicado cada uno, así que comparan solo a grandes rasgos.
+
+| Me gusta | Primera frase (traducida) | Tema |
+|---|---|---|
+| 638 mil | Serró huecos en la vía del tren cada 39 pies. | tren |
+| 361 mil | Echó aceite de cocina al mar… (cortada) | barco |
+| 257 mil | Pintaron la celda de rosa, y no de un rosa cualquiera. | cárcel |
+| 255 mil | Si plantas un árbol junto a una carretera vacía, los coches irán directos a él. | coches |
+| 246 mil | Deformó el bucle de la montaña rusa. | feria |
+| 187 mil | Cargó la escopeta con oro y la disparó contra las paredes de la mina. | mina, estafa |
+| 181 mil | Taladró 82 agujeros en la madera porque, colina abajo, un ejército viene directo a su fuerte. | guerra |
+| 159 mil | Apostó su… (cortada) | carreras, trampa |
+| 145 mil | Pegó un frenazo en la autopista y el de atrás se le empotró en el parachoques. | coches, estafa |
+| 34 mil | Hizo rodar la bomba hasta el campamento enemigo, pero se aseguró de que no explotara. | guerra |
+| 32 mil | Si todos los coches tuvieran un pincho en el volante, moriría menos gente. | coches |
+| 24 mil | Cavó un túnel bajo su celda, pero no llevaba a la libertad. | cárcel, banco |
+| 15 mil | Si tiras de la cadena en una nave espacial, volverás a la Tierra. | espacio |
+| 6,9 mil | Taló un árbol en el campo de batalla y puso uno falso en su sitio. | guerra |
+
+## Qué hacen
+1. **Empiezan por el VERBO.** 10 de 14: «He + verbo + objeto». Ni nombre, ni época, ni «un hombre», ni «cada noche». En español: «Atracó un banco…», sin sujeto.
+2. **Una sola acción física con un objeto que se reconoce** (sierra, escopeta, taladro, olla, brocha), y casi siempre parece que está estropeando algo suyo o haciendo lo contrario de lo que toca.
+3. **El dato raro va dentro de la frase:** cada 39 pies, 82 agujeros, no un rosa cualquiera, con oro.
+4. **NO preguntan «¿para qué?» en el gancho** ni avisan de que es raro. Lo piensa el espectador.
+5. **Una frase, 8–19 palabras, 3,3–5 s.** Y la segunda aprieta: un peligro («se baja del coche…») o «You see,» + la situación («dos compañías compiten…»).
+6. **La imagen hace EXACTAMENTE lo que dice la voz, a la vez.** Fotograma 0: el personaje ya tiene el objeto en la mano y está a medio gesto. Durante la frase la cámara hace un viaje seguido: persona → primer plano del objeto → resultado o vista enorme (el hoyo → el corte del suelo; el taladro → el valle con el ejército).
+7. **Suelen contar cosas con un porqué de verdad** (la vía se dilata, el aceite calma el mar, la mina «salada»). Lo de los muebles es la excepción inventada. Una idea nuestra inventada necesita un porqué igual de sólido.
+
+## Prueba del gancho (pasarla siempre)
+¿Empieza por el verbo? ¿Se ve el objeto en el fotograma 0? ¿Hay un número o dato raro? ¿Cabe en 5 s? ¿Se entiende sin sonido? Si falla una, se reescribe.
+
+## Los nuestros, pasados a esta forma
+- Dos euros: «Atracó un banco a punta de pistola… y solo se llevó dos euros.» Fotograma 0: la mano aparta una montaña de billetes y coge una moneda.
+- El taxímetro: «Le secuestraron el taxi a punta de pistola… y él puso el taxímetro.»
+- El bolígrafo: «Robó ochocientos bolígrafos de un banco… y no tocó el dinero.»
+- Los céntimos: «Pagó el rescate de su mujer con cien millones de monedas de un céntimo.»
+- La factura: «Colgó mil bombillas en un prado… la noche que venían a bombardear su pueblo.»
