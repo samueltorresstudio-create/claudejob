@@ -76,3 +76,73 @@ export function vida({scene,tex,OBJ,calca,enPared,G,VENT,coche,r7,r7a,grieta,rn}
  {const g=new THREE.BufferGeometry(),m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{a:{value:.2}},vertexShader:'attribute float u;varying float k;void main(){k=u;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float a;varying float k;void main(){gl_FragColor=vec4(vec3(1.,.93,.78)*a*(1.-k),1.);}'}),o=new THREE.Mesh(g,m);o.frustumCulled=false;o.visible=false;o.userData.sinFondo=1;o.renderOrder=6;o.name='haz';scene.add(o);
   G.ponHaz=(f,SD)=>{o.visible=!!f;if(!f)return;m.uniforms.a.value=f;const p=[],u=[],D=SD.clone().multiplyScalar(-6.6/Math.max(.3,Math.abs(SD.x))),q=[];for(const [z0,z1] of [[-8.36,-7.06],[-6.94,-5.64]])q.push([[1.16,z0],[1.16,z1]],[[2.58,z0],[2.58,z1]],[[1.16,z0],[2.58,z0]],[[1.16,z1],[2.58,z1]],[[1.16,z0],[2.58,z1]]);for(const [a,b] of q){const A=[33.3,...a],B=[33.3,...b],A2=[A[0]+D.x,A[1]+D.y,A[2]+D.z],B2=[B[0]+D.x,B[1]+D.y,B[2]+D.z];p.push(...A,...B,...B2,...A,...B2,...A2);u.push(0,0,1,0,1,1);}g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('u',new THREE.Float32BufferAttribute(u,1));};}
  return PRO;}
+
+// ================= LA OLA DE TINTA DE SELLO (estado.onda = {p, ry, s, h, d}) · 27-12-2026 =================
+// Mismo lenguaje que la raya: masa roja de tonos PLANOS con contorno gordo e irregular, lengüetas, goterones e hilos; nada de bolas ni espuma.
+// Origen = suelo, bajo la ventana; +x local = hacia fuera. La malla se recalcula con s, así que avanza sin saltos: s 0 = bulto que asoma por la ventana · .4 = toca el suelo · 1 = anillo de 3,5 m en el patio, más alto que los coches.
+// h estira el alto (0,03 = charco) · d corre la cresta hacia fuera. G.ondaY(a, s) = alto de la cresta en el ángulo a (para montar cosas encima).
+export function tinta({THREE,scene,tex,G}){
+ const PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},H=(i,k=0)=>{const q=Math.sin(i*127.1+k*311.7)*43758.5453;return q-Math.floor(q);};
+ const g=G.ondaG=new THREE.Group();scene.add(g);g.visible=false;
+ const OSC='#9c0c22',VIV='#e01a30',CLA='#ff5563',LUZ='#ffd3d2',LIN='#3a0512',A1=1.52;
+ // contorno: casco por detrás, con grueso que sube y baja como un pincel
+ const hull=new THREE.ShaderMaterial({side:THREE.BackSide,fog:false,uniforms:{k:{value:.0062}},vertexShader:'uniform float k;varying float w;void main(){vec4 q=modelMatrix*vec4(position,1.);float n=.5+.30*sin(q.x*2.3+q.z*1.7)+.20*sin(q.z*5.1-q.y*3.7);vec4 mv=modelViewMatrix*vec4(position,1.);vec3 m=normalize(normalMatrix*normal);mv.xyz+=m*(-mv.z)*k*(.65+.75*n);gl_Position=projectionMatrix*mv;}',fragmentShader:'void main(){gl_FragColor=vec4('+[0x2a,0x05,0x12].map(v=>(v/255).toFixed(3)).join(',')+',1.);}'});
+ const plano=t=>new THREE.MeshBasicMaterial({map:t,fog:false,side:THREE.DoubleSide});
+ const pinta=(m,geo,q=g)=>{const a=new THREE.Mesh(geo,m),b=new THREE.Mesh(geo,hull);a.frustumCulled=b.frustumCulled=false;a.castShadow=true;q.add(a,b);return a;};
+ // ---- pintura del anillo: x = ángulo, y = perfil (abajo del todo el pie de fuera, a media altura la punta, arriba el lomo de dentro)
+ const W=4096,HT=1536,yv=v=>HT*(1-v);
+ const borde=(c,f,x0=-20,x1=W+20)=>{c.beginPath();c.moveTo(x0,f(x0));for(let x=x0;x<=x1;x+=6)c.lineTo(x,f(x));};
+ // chorretones: bordes que bajan en lenguas redondas de largo desigual
+ const chorreo=(base,n,l0,l1,an,sem)=>{const L=[...Array(n)].map((_,i)=>[(i+.5+.7*(H(i,sem)-.5))/n*W,l0+(l1-l0)*Math.pow(H(i,sem+1),1.8),an*(.6+.8*H(i,sem+2))]);return x=>{let y=0;for(const [c,l,w] of L){const d=Math.abs(x-c)/w;if(d<1)y=Math.max(y,l*Math.pow(1-d*d*d*d,.5));}return base+8*Math.sin(x*.011+sem)+5*Math.sin(x*.037)+y;};};
+ const T=tex(W,HT,c=>{c.lineJoin=c.lineCap='round';c.fillStyle=VIV;c.fillRect(0,0,W,HT);
+  const lin=(f,lw)=>{c.strokeStyle=LIN;for(let x=0;x<W;x+=150){if(H(x,3)<.22)continue;c.lineWidth=lw*(.55+.8*H(x,5));borde(c,f,x,x+150);c.stroke();}};
+  // base oscura (cara de fuera): el vivo le cae encima en goterones
+  const b=chorreo(yv(.21),30,20,150,44,11);borde(c,b);c.lineTo(W,HT);c.lineTo(0,HT);c.fillStyle=OSC;c.fill();lin(b,9);
+  // cresta clara, chorreando sobre el cuerpo
+  const k=chorreo(yv(.455),40,10,215,30,23),k2=x=>yv(.60)-26*Math.sin(x*.013)-18*Math.sin(x*.031);borde(c,k);for(let x=W;x>=0;x-=8)c.lineTo(x,k2(x));c.closePath();c.fillStyle=CLA;c.fill();lin(k,7);
+  // golpes de luz sueltos en la cresta, como los de la raya
+  c.strokeStyle=LUZ;for(let i=0;i<30;i++){const x=(i+.2+.5*H(i,31))/30*W,y=yv(.50+.03*H(i,32)),l=34+90*H(i,33);c.lineWidth=11+9*H(i,34);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l*.5,y-14,x+l,y+4);c.stroke();}
+  // hilos oscuros que suben por el cuerpo y manchas sueltas
+  c.strokeStyle=OSC;for(let i=0;i<46;i++){const x=(i+H(i,41))/46*W,y=yv(.30+.05*H(i,42)),l=70+150*H(i,43);c.lineWidth=5+8*H(i,44);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+22,y-l*.5,x+8,y-l);c.stroke();}
+  // lomo de dentro: baja del todo a oscuro, con vetas largas
+  const d=x=>yv(.80)+60*Math.sin(x*.009+1)+34*Math.sin(x*.023);borde(c,d);c.lineTo(W,0);c.lineTo(0,0);c.closePath();c.fillStyle=OSC;c.fill();lin(d,7);
+  c.strokeStyle=CLA;for(let i=0;i<34;i++){const x=(i+H(i,51))/34*W,y=yv(.63+.03*H(i,52)),l=60+170*H(i,53);c.lineWidth=6+9*H(i,54);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x-16,y-l*.5,x+6,y-l);c.stroke();}},1);
+ T.wrapS=T.wrapT=THREE.ClampToEdgeWrapping;T.repeat.set(1,1);T.anisotropy=8;
+ // ---- malla del anillo
+ const PF=[[0,1.02,0],[.05,.90,.05],[.13,.62,.15],[.23,.42,.35],[.33,.36,.57],[.42,.47,.77],[.49,.53,.92],[.54,.40,1.0],[.60,.16,.95],[.70,-.22,.70],[.84,-.74,.30],[1,-1.30,0]],NA=300,NV=44;
+ const perf=v=>{let i=0;while(i<PF.length-2&&v>PF[i+1][0])i++;const [a,b]=[PF[i],PF[i+1]],u=(v-a[0])/(b[0]-a[0]),p=PF[Math.max(0,i-1)],n=PF[Math.min(PF.length-1,i+2)],c=j=>{const m0=(b[j]-p[j])/(b[0]-p[0])*(b[0]-a[0]),m1=(n[j]-a[j])/(n[0]-a[0])*(b[0]-a[0]),u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*b[j]+(u3-u2)*m1;};return [c(1),Math.max(0,c(2))];};
+ const LEN=[...Array(19)].map((_,i)=>[-1.42+i*.158+.05*(H(i,61)-.5),.20+.80*Math.pow(H(i,62),1.3),.034+.026*H(i,63),(H(i,64)-.5)*.16]);
+ // alto del anillo sin lengüetas: valle delante de la ventanilla (se ve al funcionario) y dos hombros altos
+ const alto=a=>1.38+1.15*ss(.14,.52,Math.abs(a+.20))-.55*ss(1.05,1.5,Math.abs(a))+.10*Math.sin(a*7.3+1);
+ const cre=s=>.30+.70*ss(0,.75,s)+.06*Math.max(0,s-1),R=s=>.12+3.12*s,sube=s=>1.12*(1-ss(.10,.46,s));
+ const len=a=>{let t=0,l=0;for(const [c,h,w,k] of LEN){const d=Math.abs(a-c)/w;if(d<3){const e=h*Math.exp(-Math.pow(d,1.45));if(e>t){t=e;l=k*e;}}}return [t,l];};
+ G.ondaY=(a,s=1)=>sube(s)+alto(a)*cre(s);
+ const pt=(a,v,s)=>{const [d,y]=perf(v),K=cre(s),al=alto(a)*K,[t,l]=len(a),w=Math.exp(-Math.pow((v-.525)/.062,2)),r=Math.max(.02,R(s)+d*al*.62+t*K*w*.42+.07*Math.sin(a*6.1)*K),b=a+l*w;
+  return [r*Math.cos(b),sube(s)*(1-.35*(v<.2?1:0)*0)+y*al+t*K*w*.95,r*Math.sin(b)*1.02];};
+ const geo=new THREE.BufferGeometry(),P=new Float32Array((NA+1)*(NV+1)*3),U=new Float32Array((NA+1)*(NV+1)*2),I=[];for(let i=0;i<=NA;i++)for(let j=0;j<=NV;j++){const n=i*(NV+1)+j;U[n*2]=i/NA;U[n*2+1]=j/NV;if(i<NA&&j<NV){const b=n+NV+1;I.push(n,n+1,b,b,n+1,b+1);}}
+ geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('uv',new THREE.BufferAttribute(U,2));geo.setIndex(I);
+ const cr=G.crestaG=new THREE.Group();g.add(cr);const anillo=pinta(plano(T),geo,cr);
+ // ---- chorro: de la ventana al anillo, como una lengua gorda
+ const TC=tex(1024,1024,(c,w,h)=>{c.lineCap='round';c.fillStyle=VIV;c.fillRect(0,0,w,h);for(let i=0;i<16;i++){const x=(i+.5)/16*w,o=i%3===0;c.strokeStyle=o?CLA:OSC;c.lineWidth=(o?20:12)*(.6+.8*H(i,71));c.beginPath();c.moveTo(x,h*(.05+.25*H(i,72)));c.bezierCurveTo(x+24,h*.4,x-24,h*.6,x+10,h*(.62+.33*H(i,73)));c.stroke();if(o){c.strokeStyle=LUZ;c.lineWidth=8;c.beginPath();c.moveTo(x-3,h*.42);c.lineTo(x+4,h*.56);c.stroke();}}},1);TC.wrapS=TC.wrapT=THREE.ClampToEdgeWrapping;TC.repeat.set(1,1);
+ const NL=30,NR=26,gc=new THREE.BufferGeometry(),PC=new Float32Array((NL+1)*(NR+1)*3),UC=new Float32Array((NL+1)*(NR+1)*2),IC=[];for(let i=0;i<=NL;i++)for(let j=0;j<=NR;j++){const n=i*(NR+1)+j;UC[n*2]=j/NR;UC[n*2+1]=1-i/NL;if(i<NL&&j<NR){const b=n+NR+1;IC.push(n,n+1,b,b,n+1,b+1);}}
+ gc.setAttribute('position',new THREE.BufferAttribute(PC,3));gc.setAttribute('uv',new THREE.BufferAttribute(UC,2));gc.setIndex(IC);pinta(plano(TC),gc);
+ // ---- charco: el rastro que deja el anillo por dentro y por delante
+ const gd=new THREE.BufferGeometry(),ND=120,PD=new Float32Array((ND+2)*3),ID=[];for(let i=0;i<ND;i++)ID.push(0,i+2,i+1);gd.setAttribute('position',new THREE.BufferAttribute(PD,3));gd.setIndex(ID);const char=new THREE.Mesh(gd,new THREE.MeshBasicMaterial({color:VIV,fog:false,side:THREE.DoubleSide}));char.frustumCulled=false;const gd2=gd.clone(),PD2=gd2.attributes.position.array,char2=new THREE.Mesh(gd2,new THREE.MeshBasicMaterial({color:LIN,fog:false,side:THREE.DoubleSide}));char2.frustumCulled=false;g.add(char2,char);
+ // salpicones sueltos en el asfalto, delante del anillo
+ const SP=[...Array(16)].map((_,i)=>{const a=-1.25+2.5*(i+.8*H(i,91))/16,k=.07+.24*Math.pow(H(i,92),2),q=new THREE.Group(),f=(c,z,y)=>{const S=new THREE.Shape();for(let j=0;j<=28;j++){const b=j/28*2*PI,r=k*z*(1+.16*Math.sin(b*3+i)+.10*Math.sin(b*5+i*2));S[j?'lineTo':'moveTo'](r*Math.cos(b)*1.35,r*Math.sin(b));}const m=new THREE.Mesh(new THREE.ShapeGeometry(S),new THREE.MeshBasicMaterial({color:c,fog:false}));m.rotation.x=-PI/2;m.position.y=y;q.add(m);};f(LIN,1+.028/k,.020);f(VIV,1,.026);f(CLA,.34,.032);q.children[2].position.x=-k*.35;q.rotation.y=-a;g.add(q);return {q,a,d:.35+1.25*H(i,93)};});
+ // ---- gotas grandes e hilos: salen de la punta de las lengüetas
+ const gg=new THREE.LatheGeometry(new THREE.CatmullRomCurve3([[0,-.52],[.22,-.45],[.33,-.22],[.30,.02],[.17,.30],[.07,.62],[0,.95]].map(([a,b])=>V(a,b,0))).getPoints(18).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y)),16);
+ const mV=new THREE.MeshBasicMaterial({color:VIV,fog:false}),mC=new THREE.MeshBasicMaterial({color:CLA,fog:false}),mL=new THREE.MeshBasicMaterial({color:LUZ,fog:false}),UP=V(0,-1,0);
+ G.gotaTinta=k=>{const q=new THREE.Group(),r=new THREE.Group();q.add(r);r.scale.setScalar(k);r.add(new THREE.Mesh(gg,mV),new THREE.Mesh(gg,hull));for(const [x,z] of [[-.13,.27],[.27,.13]]){const l=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),mL);l.scale.set(.8,1.9,.5);l.position.set(x,0,z);r.add(l);}return q;};   // la misma gota, suelta (obj3 'gotaR')
+ const GO=[];for(let i=0;i<46;i++){const L=LEN[(i*7)%LEN.length],q=new THREE.Group();pinta(i%3===0?mC:mV,gg,q);const l=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),mL);l.scale.set(.8,1.9,.5);l.position.set(-.13,.0,.27);q.add(l);const l2=l.clone();l2.position.set(.27,0,.13);q.add(l2);g.add(q);let an=L[0]+(H(i,81)-.5)*.13;if(Math.abs(an+.58)<.24)an-=.40;if(Math.abs(an-.30)<.20)an+=.36;/* hueco para el coche montado a la izquierda y para quien va montado en el hombro derecho */GO.push({q,a:an,t:L[1],v:(.25+2.6*Math.pow(H(i,82),1.3))*(Math.abs(an+.24)<.15?.25:1),el:.55+.75*H(i,83),k:.13+.30*Math.pow(H(i,84),2),st:.85+.75*H(i,85)});}
+ // hilos: tira fina que une la lengüeta con su gota
+ const HI=GO.filter((_,i)=>i%3===0).map(o=>{const n=12,m=7,q=new THREE.BufferGeometry(),p=new Float32Array((n+1)*m*3),I=[];for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m;I.push(a,b,a+m,a+m,b,b+m);}q.setAttribute('position',new THREE.BufferAttribute(p,3));q.setIndex(I);pinta(mC,q);return {o,q,p,n,m};});
+ const punta=(a,s,d0)=>{let b=null;for(const v of [.49,.525,.56]){const p=pt(a,v,s);if(!b||p[1]>b[1])b=p;}b[0]+=d0;return b;};
+ let ult='';
+ G.ponOnda=o=>{g.visible=!!o&&(o.s??1)>.012;if(!g.visible)return;const s=Math.max(.012,o.s??1),d0=o.d||0;g.position.set(...(o.p||[33.2,.02,-7]));g.rotation.y=o.ry??PI;g.scale.set(1,o.h??1,1);cr.position.x=d0;const cl=s+'|'+d0;if(cl===ult)return;ult=cl;
+  let n=0;for(let i=0;i<=NA;i++){const a=-A1+2*A1*i/NA;for(let j=0;j<=NV;j++){const p=pt(a,j/NV,s);P[n++]=p[0];P[n++]=p[1];P[n++]=p[2];}}geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
+  const K=cre(s),Rr=R(s),fx=Math.max(.15,Rr-.10+d0),fy=sube(s)+alto(-.20)*K*.62,an=1.02*Math.min(1,.35+s*1.6);n=0;for(let i=0;i<=NL;i++){const u=i/NL,x=-.55+(fx+.55)*u,y=1.36+(fy-1.36)*u*u+.42*Math.sin(u*PI)*ss(.05,.6,s),w=an*(1+.75*u*ss(.2,1,s)),e=.26+.12*u;for(let j=0;j<=NR;j++){const b=j/NR*2*PI,c=Math.cos(b),z=Math.sin(b);PC[n++]=x+z*e*.25;PC[n++]=y+z*e*(1+.10*Math.sin(c*9+u*7));PC[n++]=c*w*(1+.05*Math.sin(u*11));}}gc.attributes.position.needsUpdate=true;gc.computeVertexNormals();
+  const cq=ss(.30,.62,s),rd=(Rr+d0+alto(0)*K*.62+.10)*cq;for(const [Q,f,y] of [[PD,1,.030],[PD2,1.022,.022]]){Q[0]=0;Q[1]=y;Q[2]=0;for(let i=0;i<=ND;i++){const a=-PI/2+PI*i/ND,r=rd*f*(1+.05*Math.sin(a*9+1)+.045*Math.sin(a*17)+.03*Math.sin(a*31+2));Q[i*3+3]=r*Math.cos(a);Q[i*3+4]=y;Q[i*3+5]=r*Math.sin(a)*1.03;}}gd.attributes.position.needsUpdate=gd2.attributes.position.needsUpdate=true;char.visible=char2.visible=cq>.02;for(const {q,a,d} of SP){const z=ss(.35+.2*d,.75+.2*d,s),l=rd+d*z;q.visible=z>.02;q.position.set(l*Math.cos(a),0,l*Math.sin(a));q.scale.setScalar(Math.max(.02,z));}
+  for(const o of GO){const p=punta(o.a,s,d0),q=ss(.05,1,s),L=(.12+o.v)*q,cx=Math.cos(o.a)*Math.cos(o.el),cz=Math.sin(o.a)*Math.cos(o.el),y=Math.sin(o.el),P1=[p[0]+cx*L,p[1]+y*L-.10*L*L,p[2]+cz*L],k=o.k*(.35+.65*q),D=V(cx,y-.20*L,cz).normalize();o.p0=p;o.P1=P1;o.q.position.set(...P1);o.q.scale.set(k,k*o.st*1.15,k);o.q.quaternion.setFromUnitVectors(UP,D);o.D=D;}
+  for(const {o,q,p,n:N,m} of HI){const A=V(...o.p0).add(V(0,-.12,0)),B=V(...o.P1).addScaledVector(o.D,-o.q.scale.y*.6),M=A.clone().lerp(B,.55).add(V(0,.10*A.distanceTo(B),0)),c=new THREE.QuadraticBezierCurve3(A,M,B);let i=0;for(let k=0;k<=N;k++){const u=k/N,z=c.getPoint(u),T=c.getTangent(u),S=V(T.z,0,-T.x).normalize(),O=T.clone().cross(S),r=(.075*Math.pow(1-u,1.6)+.020+.035*Math.pow(u,6))*Math.min(1,.3+s);for(let j=0;j<m;j++){const b=j/m*2*PI,x=Math.cos(b)*r,y=Math.sin(b)*r;p[i++]=z.x+S.x*x+O.x*y;p[i++]=z.y+S.y*x+O.y*y;p[i++]=z.z+S.z*x+O.z*y;}}q.attributes.position.needsUpdate=true;q.computeVertexNormals();}};
+}

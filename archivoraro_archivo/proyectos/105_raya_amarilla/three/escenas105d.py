@@ -38,7 +38,7 @@ def cola(t, s):
     s.ex["relojO"] = reloj(t); h = T_TRE - .12; pa = [h + .22 * j for j in range(6)]; cg = T_ENT + .28; z = lambda L, k: [(a, L[(j + k) % len(L)]) for j, a in enumerate(pa)]      # tres horas en un segundo: cambian de postura a golpes
     # él
     if t < T_V10 + .3 or True:
-        fin = T_FAL - .10; K = [(T_V8, *P13["pi"]), (fin, *P13["pi"]), (fin + .55, *P14), (T_V9 - .05, *P14), (T_V9 + .4, *P15["pi"]), (T_V10 - .05, *P15["pi"]), (T_V10 + .1, P15["pi"][0] + 2.2, P15["pi"][1] + .6), (T_TRA - .05, P14[0] + 2.0, P14[1] + .5), (T_FCP - .06, *P14), (99, *P14)]
+        fin = T_FAL - .10; K = [(T_V8, *P13["pi"]), (fin, *P13["pi"]), (fin + .55, *P14), (T_V9 - .05, *P14), (T_V9 + .4, *P15["pi"]), (T_V10 - .05, *P15["pi"]), (T_V10 + .1, P14[0] + 2.3, P14[1] + .5), (T_V10 + .22, P14[0] + 2.0, P14[1] + .5), (T_TRA + .16, *P14), (T_SEL - .30, *P14), (T_SEL + .12, 34.7, -6.9), (99, 34.7, -6.9)]
         if t < T_SEL + .5:
             f, d, v, vx = camino(t, K); lg, w, b, k = anda("pi", d, v, vx, 150, 110); L, R = bra(w); mu = T_FCP - .02; Q = [36.12, 1.32, -8.62]; an = visto(t, T_TRA - .1, mu)
             c = pj(s, "pi", "piC", f, dict(c=[(0, "k_aburrido"), (h, "k_ido"), (h + .66, "k_alivio"), (T_TRE + 1.0, "k_aburrido"), (fin, "k_contento"), (T_FOT - .55, "k_deadpan"), (T_FOT + .05, "k_preocupado"), (T_V9 + .1, "k_ido"), (T_FIJ + .1, "k_susto"), (T_FIJ + .75, "k_ido"), (T_PEG - .1, "k_alivio"), (T_V10, "k_chulo"), (mu, "k_pillo")],
@@ -49,10 +49,10 @@ def cola(t, s):
             if visto(t, T_FIJ + .1, T_V10): c["n2"] = dict(ex=dict(g=1, o="oo"))
     if t >= T_FCP: s.ex["multaM"] = dict(p=[36.3, 1.26, -8.72], r=[0, round(.10 + .3 * golpe(t, T_FCP, 9, 20), 3), 0]); polvo(s, T_FCP, [36.2, 1.32, -8.6], .30, 5, 12, .35, "#eaf6f2")
     # la señora: no pierde detalle de la multa ni de la brocha
-    fs = P13["se"]; f, d, v, vx = camino(t, [(T_V8, *fs), (T_FAL + .1, *fs), (T_FAL + .7, *P15["se"]), (99, *P15["se"])]); lg, w, b, k = anda("se", d, v, vx, 130, 90)
+    fs = P13["se"]; f, d, v, vx = camino(t, [(T_V8, *fs), (T_FAL - .42, *fs), (T_FAL + .12, *P15["se"]), (99, *P15["se"])]); lg, w, b, k = anda("se", d, v, vx, 130, 90)
     if t < T_PEG + .7: pj(s, "se", "seC", f, dict(c=[(0, "k_sospecha"), (h, "k_duda"), (h + .66, "k_sospecha"), (T_TRE + 1.0, "k_pillo"), (T_FAL, "k_sospecha"), (cg, "k_sorpresa"), (T_FIJ + .9, "k_miedo")], L=[(0, (-.16, .98)), (cg, (-.10, 1.12))], R=[(0, (.3, .72))] + z([(.26, 1.24), (.36, .80), (.30, 1.10), (.40, .70)], 0) + [(T_TRE + 1.0, (.20, 1.26)), (T_FAL, (.3, .72)), (cg, (.34, 1.24))], le=[(0, 3)] + z([-5, 7, -3, 9], 1) + [(T_TRE + 1.0, 9), (T_FAL, 2), (cg, -7)], lk=[(0, (.8, -.3)), (h, (.7, .6)), (h + .44, (.8, -.5)), (T_TRE + 1.0, (.9, -.4)), (cg, (.7, .1))], ti=[(0, 5)] + z([-6, 8, -4, 7], 0) + [(T_TRE + 1.0, 9), (cg, -5)], be=[(0, 0), (T_TRE + 1.0, 20), (cg, -26)], imp=[(cg, .06)]), legs=lg if k > .08 else None, oL=O("bolso", .85))
     # el novio: se le va marchitando el ramo de esperar
-    fn = P13["no"]; f, d, v, vx = camino(t, [(T_V8, *fn), (T_FAL + .1, *fn), (T_FAL + .3, fn[0], fn[1]), (T_FAL + .9, *P15["no"]), (99, *P15["no"])]); lg, w, b, k = anda("no", d, v, vx, 150, 110)
+    fn = P13["no"]; f, d, v, vx = camino(t, [(T_V8, *fn), (T_FAL + .75, *fn), (T_FAL + .76, P15["no"][0] + .75, P15["no"][1] + .2), (T_ENT, P15["no"][0] + .75, P15["no"][1] + .2), (T_ENT + .5, *P15["no"]), (99, *P15["no"])]); lg, w, b, k = anda("no", d, v, vx, 150, 110)
     if t < T_PEG + .7: pj(s, "no", "noC", f, dict(c=[(0, "k_triste"), (h + .22, "k_aburrido"), (h + .7, "k_llanto"), (T_TRE + 1.2, "k_triste"), (cg, "k_sorpresa"), (T_FIJ + .9, "k_miedo")], L=[(0, (-.3, .8))] + z([(-.36, .92), (-.26, .70), (-.40, .80)], 0), R=[(0, (.15, .98)), (h + .2, (.18, .86)), (h + .7, (.26, .66)), (cg, (.20, .98))], le=[(0, -3)] + z([6, -7, 4, -5], 0) + [(cg, 6)], lk=[(0, (.3, -.6)), (h, (-.5, .3)), (h + .5, (.2, -.8)), (cg, (-.7, 0))], ti=[(0, 6)] + z([-9, 11, -6, 9], 1) + [(cg, 0)], be=[(0, 20), (h + .7, 44), (cg, -10)]), legs=lg if k > .08 else None, oR=O("ramo", .8, round(24 * ss(h, h + 1, t))))
     if t < T_V9 + .1: pj(s, "ba", "baC", P13["ba"], dict(c=[(0, "k_aburrido"), (h + .3, "k_ido"), (h + .9, "k_deadpan")], L=[(0, (-.30, .76)), (h + .3, (-.36, .90))], R=[(0, (.30, .76)), (h + .2, (.24, 1.1)), (h + .8, (.30, .72))], le=[(0, 0)] + z([-6, 5, -3, 11], 0), lk=[(0, (.5, 0)), (h, (-.4, .5)), (h + .6, (.4, -.4))], ti=[(0, 0)] + z([8, -7, 6, 14], 0), be=[(0, 0), (h + .8, 36)]))
 def funcionario(t, s):
@@ -82,7 +82,7 @@ def sellazo(t, s):
     e = s.ex; gp = T_PUM; u = t - gp
     if visto(t, T_SEL - .1, gp): q = ss(T_SEL, gp - .15, t); e["hemiI"] = round(e["hemiI"] * (1 - .42 * q), 3); e["vin"] = round(e["vin"] + (.80 - e["vin"]) * q, 3)      # silencio: se va la luz
     if visto(t, gp - .02, gp + .5):
-        vuelan(s, gp, [36.3, 1.34, -8.60], [0, 3.2, 3.6], 26, 71, 1.0, 4.2, .6, 9, .1, "gotaR"); polvo(s, gp, [36.3, 1.35, -8.5], 1.5, 12, 72, .5, "#ff5a68", .75)
+        vuelan(s, gp, [36.3, 1.34, -8.60], [0, 3.2, 3.6], 26, 71, 1.0, 4.2, .6, 9, .1, "gotaR"); polvo(s, gp, [36.3, 1.35, -8.5], .9, 7, 72, .4, "#ff5a68", .38)
     sacude(s, gp, 16, 34, .5); sacude(s, gp + .22, 12, 18, .6)
     if visto(t, gp + .10, T_ARR - .05):
         cr = back((u - .10) / .42, 1.3); fin = ss(T_LLA2 - .25, T_ARR - .15, t); o = dict(B["18"]["onda"]); k0 = o.get("s", 1); o.update(s=round(max(.03, k0 * (.10 + .90 * cr) * (1 + .05 * u)), 4), h=round(o.get("h", 1) * (1 + .10 * math.sin(u * 5)) * (1 - .97 * fin), 4), d=round(o.get("d", 0) - .7 * fin, 3)); e["onda"] = o
@@ -111,10 +111,10 @@ def sellazo(t, s):
     a, b = gp + .17, gp + .66
     if visto(t, a, T_V11):
         ca = b; vu = lin(a, b, t); A = [33.6, 1.6, -6.4]; hs = T_LLA2 - .05; fu_ = T_ARR - .34; ir = visto(t, fu_, 99); Z = [22.6, -8.0]
-        if t < fu_ + .7:
+        if t < fu_ + .44:
             if vu < 1: ft = arco(t, a, b, A, P3(F18), 1.1); lg = dict(hip=[0, 0], L=[-170, -150], R=[190, -110], rotL=-30, rotR=30, kneeOut=.7)
             else:
-                f, d, v, vx = camino(t, [(b, *F18), (b + .16, F18[0] - .14, F18[1]), (fu_, F18[0] - .14, F18[1]), (fu_ + .7, F18[0] + 1.6, F18[1] - 4.5)]); ft = f; lg, w, _b, k = anda("pi", d, v, vx, 190, 160); q = abs(golpe(t, b, 6, 13)); lg = lg if t > fu_ else dict(hip=[0, round(190 * q + 20)], L=[-60, 0], R=[60, 0], kneeOut=.6)
+                f, d, v, vx = camino(t, [(b, *F18), (b + .16, F18[0] - .14, F18[1]), (fu_, F18[0] - .14, F18[1]), (fu_ + .42, 25.3, -10.3), (fu_ + .9, 25.3, -10.3)]); ft = f; lg, w, _b, k = anda("pi", d, v, vx, 190, 160); q = abs(golpe(t, b, 6, 13)); lg = lg if t > fu_ else dict(hip=[0, round(190 * q + 20)], L=[-60, 0], R=[60, 0], kneeOut=.6)
             pj(s, "pi", "piV", ft, dict(c=[(0, "k_susto"), (b + .1, "k_sorpresa"), (b + .55, "k_ido"), (hs, "k_pillo"), (T_LLA2 + .30, "k_chulo")], L=[(0, (-.62, 1.50)), (b + .05, (-.50, .90)), (b + .3, (-.50, 1.30)), (b + .8, (-.40, .96)), (hs, (-.34, 1.62)), (hs + .3, (-.34, .80))], R=[(0, (.60, 1.60)), (b + .05, (.50, .80)), (b + .3, (.46, 1.42)), (b + .8, (.36, 1.0)), (hs, (.30, 1.66)), (hs + .3, (.34, .78))], le=[(0, 14), (b, -12), (b + .35, -6), (hs, 4), (fu_, 10)], lk=[(0, (.7, .5)), (b + .3, (.9, .6)), (b + .75, (.1, .95)), (hs - .3, (-.1, .9)), (hs + .08, (0, 0)), (T_LLA2 + .35, (.8, .1))], ti=[(0, -10), (b, 10), (b + .4, -8), (hs, 4)], be=[(0, -50), (b, 40), (b + .3, -24), (hs, 0)], imp=[(b, -.16), (hs, -.10)]), legs=lg, sinhat=1 if t < hs else None, sinpisa=1 if vu < 1 else None)
         if t < hs:      # el gorro de papel: sube, planea y le cae en la cabeza
             q = [F18[0] - .14, 0, F18[1] + .02]; y = kl(t, [(a, 2.6), (gp + .75, G18[1]), (gp + 1.4, G18[1] + .10), (hs, 1.98)]); x = kl(t, [(a, 32.6), (gp + .55, G18[0] + .5), (gp + 1.4, G18[0] + .1), (hs, q[0] + .02)]); s.ch.append(dict(hatOf="pi", id="gorro", foot=r3([x, y, kl(t, [(a, -6.3), (gp + .55, G18[2]), (hs, q[2])])]), rot=round(-34 * math.cos((t - gp) * 4.2) * (1 - ss(hs - .25, hs, t)) + 5, 1), H=1.45, zBias=.4))
@@ -126,24 +126,25 @@ def arrancan(t, s):
     if not visto(t, T_ARR - .60, T_MEM): return
     ap = T_V11 + .02; X = T_ARR + .62      # se apartan de un salto cuando sale
     for w, sg in (("me", 1), ("po", -1)):
-        f0 = P19[w]; f, d, v, vx = camino(t, [(0, *f0), (ap, *f0), (ap + .30, (28.45 if sg > 0 else 23.35), f0[1] + .3), (99, (28.45 if sg > 0 else 23.35), f0[1] + .3)]); air = .45 * hop((t - ap) / .30); lg = dict(hip=[0, 0], L=[-90, -90], R=[100, -80], kneeOut=.6) if air > .02 else None
+        f0 = P19[w]; f, d, v, vx = camino(t, [(0, f0[0] + 2.6 * sg, f0[1] + .3), (T_ARR + .04, f0[0] + 2.6 * sg, f0[1] + .3), (T_ARR + .50, *f0), (ap, *f0), (ap + .30, (28.45 if sg > 0 else 23.35), f0[1] + .3), (99, (28.45 if sg > 0 else 23.35), f0[1] + .3)]); air = .45 * hop((t - ap) / .30); lg = dict(hip=[0, 0], L=[-90, -90], R=[100, -80], kneeOut=.6) if air > .02 else (lambda q: q[0] if q[3] > .08 else None)(anda(w, d, v, vx, 180, 140))
         if w == "me":
             m = .10 * math.sin(t * 15); K = dict(c=[(0, "k_carcajada"), (X - .1, "k_contento"), (X + .3, "k_orgullo"), (ap, "k_guinio")], L=[(0, (-.50, 1.45 + m)), (X - .12, (-.40, 1.20)), (X, (-.66, .80)), (ap + .2, (-.40, 1.52))], R=[(0, (.50, 1.45 - m)), (X - .12, (.40, 1.10)), (X, (.24, 1.02)), (ap + .2, (.36, .86))], le=[(0, -4 + 20 * m), (X - .14, 7), (X, -27), (ap, 4)], lk=[(0, (-.6, .1)), (X, (-.6, -.4)), (ap + .1, (-.8, .1))], ti=[(0, 6), (X, -9), (ap, 7)], be=[(0, -16), (X, -36), (ap, 10)], imp=[(X, -.05), (ap + .3, -.08)]); k = dict(oR=O("llave", 1.0, 20))
         else: K = dict(c=[(0, "k_deadpan"), (T_ARR, "k_sorpresa"), (X - .1, "k_orgullo")], L=[(0, (-.36, .76)), (ap + .1, (-.44, 1.0)), (ap + .4, (-.34, .76))], R=[(0, (.36, .78)), (T_ARR, (.48, 1.1)), (X - .05, (.40, 1.80))], le=[(0, 2), (T_ARR, -7), (X, -3)], lk=[(0, (.4, .1)), (T_ARR, (.8, 0)), (X, (.4, 0)), (ap + .3, (.8, .1))], ti=[(0, 5), (T_ARR, -6), (X, 0)], be=[(0, 0), (T_ARR, -20), (X, -10)], imp=[(X, .06), (ap + .3, -.08)]); k = {}
         pj(s, w, w + "D", f, K, legs=lg, air=air, **k)
-    s.ex["cabina"] = 1; dentro(t, s, "piG", dict(c=[(0, "k_chulo"), (T_V11 + .3, "k_pillo"), (T_REU - .1, "k_chulo")], le=[(0, 0), (T_ARR + .82, 5), (T_V11, -4)], lk=[(0, (.1, 0)), (X, (.4, .1)), (T_V11 + .2, (0, 0)), (T_REU - .2, (-.8, .1))], ti=[(0, 0), (T_ARR + .82, 8), (T_V11 + .1, -5), (T_REU - .2, 5)], imp=[(T_ARR + .82, .05)]))
+    s.ex["cabina"] = 1
+    if t >= T_ARR + .10: dentro(t, s, "piG", dict(c=[(0, "k_chulo"), (T_V11 + .3, "k_pillo"), (T_REU - .1, "k_chulo")], le=[(0, 0), (T_ARR + .82, 5), (T_V11, -4)], lk=[(0, (.1, 0)), (X, (.4, .1)), (T_V11 + .2, (0, 0)), (T_REU - .2, (-.8, .1))], ti=[(0, 0), (T_ARR + .82, 8), (T_V11 + .1, -5), (T_REU - .2, 5)], imp=[(T_ARR + .82, .05)]))
     if t > T_V11 + .02: s.ex["espejo"] = dict(p=ESP(t), r=[0, 0, 0], s=ESs)
 ESs = .30
 def ESP(t): f = furgon_dep(t)["p"]; return r3([24.22, 2.26 + f[1], f[2] + 2.74])
 # ================= 11 · EL RECUERDO (dentro del retrovisor) =================
 PM = bf("20b", "pi"); CM = cb("20b")
-def cam_mem(t): a = [(T_MEM - 1.2, hac(CM, -.10, (.35, 0, 0))), (T_COC, hac(CM, .02, (.12, 0, 0))), (T_NPR + .2, hac(CM, .10, (.20, .0, 0), 0, 2)), (T_SOL, hac(CM, .13, (.10, 0, 0), 0, 2)), (T_PAG + .3, hac(CM, .36, (.10, -.05, .3), -2, -4)), (T_V12 + 1.2, hac(CM, .44, (.08, -.06, .3), -2, -4))]; return kl(t, a)
+def cam_mem(t): a = [(T_MEM - 1.2, hac(CM, -.10, (.35, 0, 0))), (T_COC, hac(CM, .02, (.12, 0, 0))), (T_NPR + .2, hac(CM, .10, (.20, .0, 0), 0, 2)), (T_SOL, hac(CM, .13, (.10, 0, 0), 0, 2)), (T_PAG + .3, hac(CM, .24, (-.05, .06, .3), 0, -4)), (T_V12 + 1.2, hac(CM, .32, (-.08, .06, .3), 0, -4))]; return kl(t, a)
 def recuerdo(t):
     global CAM
     CAM = cam_mem(t); s = S_(); s.t = t; s.i = round(t * FPS); s.ch, s.fx, s.bg, s.ob, s.ex, s.pos, s.rot, s.sc = [], [], [], [], {}, {}, {}, {}
     L = luz_de("20b"); s.ex.update({k: (round(v, 3) if not isinstance(v, list) else r3(v)) for k, v in L.items()}); s.ex["props"] = B["20b"].get("props") or []; s.ex["gobo"] = B["20b"].get("gobo") or []; s.ex["hide"] = B["13"].get("hide") or []; s.ex["furgon"] = dict(ver=0); s.ex["relojO"] = [11, round(5 + (t - T_MEM) * .4, 2)]
     pa = T_PAG - .05; id_ = T_PAG + .28; se = T_COC - .10; du = T_NPR + .05
-    pj(s, "pi", "piM", [PM[0] + .10 * ss(se, se + .25, t) - .06 * ss(pa - .2, pa, t), PM[1]], dict(c=[(0, "k_contento"), (se + .5, "k_carcajada"), (du + .55, "k_duda"), (T_SOL - .15, "k_ido"), (pa + .02, "k_sospecha"), (id_ + .1, "k_maldad"), (id_ + .75, "k_pillo")], L=[(0, (-.36, .80)), (se - .12, (-.24, 1.0)), (se, (-.66, 1.34)), (se + .30, (-.58, 1.22)), (se + .52, (-.68, 1.36)), (du + .3, (-.44, .96)), (T_SOL, (-.34, .76)), (id_, (-.12, 1.14))], R=[(0, (.32, .78)), (se, (.40, .92)), (du + .3, (.50, 1.16)), (T_SOL - .1, (.38, .96)), (pa - .12, (.40, 1.06)), (pa, anca([36.62, 1.46, -8.75])), (id_ - .05, (.36, .84))], le=[(0, 3), (se - .1, 6), (se, -9), (se + .5, -5), (du + .3, 4), (pa, 10), (id_, -3)], lk=[(0, (.6, .1)), (se - .08, (-.9, .1)), (se + .4, (.7, .1)), (du + .5, (.8, 0)), (T_SOL, (.6, -.3)), (pa + .1, (.7, -.2)), (id_, (.1, .5)), (id_ + .55, (0, 0))], ti=[(0, -4), (se, -9), (se + .4, 6), (du + .4, 11), (pa, 3), (id_, -8), (id_ + .55, 6)], be=[(0, 0), (se, -24), (du + .3, 14), (pa, 30), (id_, -10)], b=[(se + .05, se + .5)], imp=[(se, .05), (id_ + .1, .06)]), oR=O("billetes", .95) if visto(t, T_SOL + .10, pa + .06) else None)
+    pj(s, "pi", "piM", [PM[0] + .10 * ss(se, se + .25, t) - .06 * ss(pa - .2, pa, t), PM[1]], dict(c=[(0, "k_contento"), (se + .5, "k_carcajada"), (du + .55, "k_duda"), (T_SOL - .15, "k_ido"), (pa + .02, "k_sospecha"), (id_ + .1, "k_orgullo"), (id_ + .75, "k_pillo")], L=[(0, (-.36, .80)), (se - .12, (-.24, 1.0)), (se, (-.66, 1.34)), (se + .30, (-.58, 1.22)), (se + .52, (-.68, 1.36)), (du + .3, (-.44, .96)), (T_SOL, (-.34, .76)), (id_, (-.12, 1.14))], R=[(0, (.32, .78)), (se, (.40, .92)), (du + .3, (.50, 1.16)), (T_SOL - .1, (.38, .96)), (pa - .12, (.40, 1.06)), (pa, anca([36.62, 1.46, -8.75])), (id_ - .05, (.36, .84))], le=[(0, 3), (se - .1, 6), (se, -9), (se + .5, -5), (du + .3, 4), (pa, 10), (id_, -3)], lk=[(0, (.6, .1)), (se - .08, (-.9, .1)), (se + .4, (.7, .1)), (du + .5, (.8, 0)), (T_SOL, (.6, -.3)), (pa + .1, (.7, -.2)), (id_, (.1, .5)), (id_ + .55, (0, 0))], ti=[(0, -4), (se, -9), (se + .4, 6), (du + .4, 11), (pa, 3), (id_, -8), (id_ + .55, 6)], be=[(0, 0), (se, -24), (du + .3, 14), (pa, 30), (id_, -10)], b=[(se + .05, se + .5)], imp=[(se, .05), (id_ + .1, .06)]), oR=O("billetes", .95) if visto(t, T_SOL + .10, pa + .06) else None)
     o = visto(t, T_SOL - .15, pa + .1); g_ = .05 * math.sin((t - T_SOL) * 19) * o
     pj(s, "fu", "fuM", bch("20b", "fu")["foot"], dict(c=[(0, "k_aburrido"), (T_SOL - .1, "k_deadpan"), (pa + .1, "k_orgullo")], L=[(0, (-.30, .50)), (se + .2, (-.34, .62)), (du, (-.24, .50))], R=[(0, (.28, .52)), (du + .1, (.34, .72)), (T_SOL - .12, (.30 + g_, .66)), (pa + .06, (.10, .62))], le=[(0, 3), (du, -5), (T_SOL - .1, -9), (pa + .1, 4)], lk=[(0, (-.1, -.7)), (se + .3, (.2, -.7)), (du + .2, (-.2, -.6)), (pa + .06, (.1, -.6))], ti=[(0, 5), (du, -7), (T_SOL, 4), (pa + .1, -6)], b=[(du + .1, du + .5)]), zBias=.05, sinpisa=1, oL=O("boli", .9), legs=dict(hip=[0, 0], L=[0, 0], R=[0, 0], kneeOut=.4))
     return cierra(t, s, 0)
@@ -170,7 +171,7 @@ def cafe(t, s):
 # ================= 14 · LA SEÑORA =================
 def TF(p): q = TZ_([p[0], 0, p[-1]]); return [q[0], p[1], q[2]] if len(p) == 3 else [q[0], q[2]]
 def ENT(C, X, D): return EN(C, X, D)
-TIPF = TF(TIP0); PF_ = TF(F0P); CUB = bch("01", ob="cubo"); CUBF = TF([CUB["foot"][0], CUB["foot"][-1]]); PHF = [TIPF[0] + .25, TIPF[1] - .2]
+TIPF = TF(TIP0); PF_ = TF(F0P); CUB = bch("01", ob="cubo"); CUBF = TF([CUB["foot"][0], CUB["foot"][-1]]); RAYP = TF([0, 0]) + [RYZ]; UC = (12.59 + 3.76 - 3.86) / 23.8; RAYF = lambda t: kl(t, [(0, UC), (TOT - .40, UC), (TOT, U0)]); TC = [3.98, 0, 4.12]; PHF = [TIPF[0] + .25, TIPF[1] - .2]
 def senora(t, s):
     if t < T_V14 - .1: return
     m = T_MOJ; dp = T_BRC - .02; ap = TOT - .34; E0 = [PF_[0] + 2.6, PF_[1] - .9]; lle = T_SEN + .15; ag = ss(T_SEN + .35, T_SEN + .62, t); f, d, v, vx = camino(t, [(T_V14, *E0), (lle, *PF_), (99, *PF_)]); lg, w, b, k = anda("se", d, v, vx, 150, 100); lg = lmix(lg if k > .05 else dict(hip=[0, 14], L=[0, 0], R=[0, 0]), AGA, ag); cu = P3(CUBF)
@@ -178,20 +179,21 @@ def senora(t, s):
     if t > T_SEN + .22: polvo(s, T_SEN + .22, [cu[0], .05, cu[2] + .1], .3, 5, 150, .35); salpica(s, T_SEN + .22, [cu[0], .55, cu[2]], 7, 151, (0, 2.0, .3), 1.0, .4, .6)
     if t > T_V14 + .95: s.ch.append(ob("charcoF", "charco", TF([bch("01", ob="charco")["foot"][0], bch("01", ob="charco")["foot"][-1]]), bch("01", ob="charco")["H"])) if bch("01", ob="charco") else 0
     sac = T_SEN + .62      # S: del bolso diminuto sale la brocha gigante
-    up = [cu[0] - .06, cu[1] + 1.02, cu[2] + .05]; fnd = [cu[0] - .02, cu[1] + .42, cu[2]]; TP = P3(TIPF); E_ = HB / 1700
+    up = [cu[0] + .10, cu[1] + .80, cu[2] + .05]; fnd = [cu[0] - .02, cu[1] + .42, cu[2]]; TP = P3(TIPF); TQ = TF(TC); E_ = HB / 1700
     if t < sac: tip = None
     elif t < m: tip = mix([f[0] + .30, .55, f[1] + .12], up, back((t - sac) / .30, 1.2))
     elif t < dp + .1: tip = mix(up, fnd, eo((t - m) / .16)); tip[1] += .10 * math.sin((t - m - .16) * 17) * visto(t, m + .16, dp + .1) + .08
-    else: u = ss(dp + .1, ap, t); tip = mix([fnd[0], fnd[1] + .1, fnd[2]], TP, u); tip[1] += .85 * hop(u) ** .8
+    elif t < ap - .06: u = ss(dp + .1, ap - .06, t); tip = mix([fnd[0], fnd[1] + .1, fnd[2]], TQ, u); tip[1] += .32 * hop(u) ** .8
+    else: rr_ = rayaEn(RAYF(t))[0]; tip = P3(mix(TQ, TP, ss(ap - .06, TOT, t))); tip = P3(TF(rr_)) if False else tip
     K = dict(c=[(0, "k_chulo"), (T_SEN + .1, "k_sospecha"), (sac, "k_pillo"), (m, "k_contento"), (dp + .15, "k_pillo"), (ap - .05, "k_chulo")], L=[(0, (-.16, .98)), (sac - .12, (.24, .80))], R=[(0, (.36, .84)), (T_SEN + .2, (.32, .60)), (sac, (.34, .66)), (ap, (.34, .62))], le=[(0, -6), (T_SEN + .2, 5), (sac, -7), (m, 4), (dp + .1, -8), (ap, -5)], lk=[(0, (-.7, 0)), (T_SEN + .1, (.8, .1)), (T_SEN + .5, (-.8, .1)), (sac, (.3, -.2)), (m, (.3, -.7)), (dp + .12, (0, 0)), (ap - .06, (-.5, -.5))], ti=[(0, -5), (T_SEN + .1, 8), (T_SEN + .5, -8), (sac, 5), (dp, -7), (ap, 0)], be=[(0, -10), (sac, 16), (ap, 0)], imp=[(sac, .07), (m + .1, -.04)])
     if tip:
-        rt = RB if t >= ap else RB + 14 * hop(lin(dp, ap, t)) + (6 if t < dp else 0); sn, c = math.sin(rad(rt)) * 404 * E_, math.cos(rad(rt)) * 404 * E_; _, _, r, uu, _, _ = ejes(CAM); q = [tip[0] + r[0] * sn, tip[1] + c, tip[2] + r[2] * sn]; vv = [CAM[i] - q[i] for i in range(3)]; n = math.sqrt(sum(a * a for a in vv)); g = [q[i] + vv[i] / n * .22 for i in range(3)]; K["L"] = [(0, anca(q, 0, 1))]
+        rt = kl(t, [(sac, 34), (m, 30), (dp + .1, 24), (ap - .06, RB + 8), (TOT, RB)]); sn, c = math.sin(rad(rt)) * 404 * E_, math.cos(rad(rt)) * 404 * E_; _, _, r, uu, _, _ = ejes(CAM); q = [tip[0] + r[0] * sn, tip[1] + c, tip[2] + r[2] * sn]; vv = [CAM[i] - q[i] for i in range(3)]; n = math.sqrt(sum(a * a for a in vv)); g = [q[i] + vv[i] / n * .22 for i in range(3)]; K["L"] = [(0, anca(q, 0, 1))]
     c = pj(s, "se", "seF", f, K, legs=lg, oL=O("bolso", .85) if not tip else None, oR=O("bolso", .85) if tip else None, libre=[q + [.10]] if tip else None)
     if tip:
-        d_ = dict(goteo=1) if t < ap - .01 and t > m + .1 else dict(seca=1) if t <= m + .1 else dict(apoyo=1); den = visto(t, m - .02, dp + .16); s.ch.append(ob("brochaF", "brocha", tip, HB, rt, (0, 404), zBias=1.1 if not den else .2, **d_)); s.ch.append(ob("punoF", "puno", g, MD["se"][0] * .97, rt, zBias=.6, dir=-1))
+        d_ = dict(goteo=1) if t < ap - .07 and t > m + .1 else dict(seca=1) if t <= m + .1 else dict(apoyo=1); den = visto(t, m - .02, dp + .16); s.ch.append(ob("brochaF", "brocha", tip, HB, rt, (0, 404), zBias=1.1 if not den else .2, **d_)); s.ch.append(ob("punoF", "puno", g, MD["se"][0] * .97, rt, zBias=.6, dir=-1))
         for a in (m + .10, m + .30): salpica(s, a, [cu[0], .85, cu[2]], 7, 160 + int(a * 10) % 7, (0, 2.0, .3), 1.2, .42, .6)
         for j in range(5):
             a = dp + .14 + j * .08; salpica(s, a, [tip[0], tip[1], tip[2]], 1, 170 + j, (0, -.2, 0), .3, .5, .4)
-        salpica(s, ap, TP, 10, 180, (-.5, 2.0, .4), 1.6, .45, .5)
+        salpica(s, ap - .06, TQ, 10, 180, (-.5, 2.0, .4), 1.6, .45, .5)
     # al fondo, las luces naranjas de la grúa que ya viene
     x = kl(t, [(T_SEN + .4, 8.0), (TOT + .2, 15.6)]); s.ex["grua"] = dict(p=[round(x, 3), 0, 4.6], ry=0, giro=round(t * 9, 3), rueda=round(x / .42, 3), brazo=32, pata=0)
