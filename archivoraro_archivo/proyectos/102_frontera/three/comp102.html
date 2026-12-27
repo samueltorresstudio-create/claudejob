@@ -93,11 +93,20 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun,luz)=>{window.__CH=chars;window.__
   // --- lo que está delante lo tapa ---
   if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
    const LB=(ch.libre||[]).map(v=>{const c=proj(cam,v),r=proj(cam,[v[0],v[1]+v[3],v[2]]);return [c[0],c[1],(r[0]-c[0])**2+(r[1]-c[1])**2];});   // 100 · ch.libre=[[x,y,z,radio]…]: ahí el 3D de delante no lo tapa (manos que agarran la rueda, la puerta…)
-   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){if(LB.length){const xx=i%1080,yy=(i/1080)|0;if(LB.some(c=>(xx-c[0])**2+(yy-c[1])**2<c[2]))continue;}const k=Math.min(1,(fz-bias-d)/(ch.rampa||.12));q[j]=q[j]*(1-k);}}ox.putImageData(id,0,0);}
+   const A=window.AUDT?{semi:new Uint8Array(D.length),sobre:new Uint8Array(D.length),y:ch.foot[1]-(ch.air||0)+.22}:null,yW=A&&ALTO3(cam,D);
+   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){if(LB.length){const xx=i%1080,yy=(i/1080)|0;if(LB.some(c=>(xx-c[0])**2+(yy-c[1])**2<c[2]))continue;}const k=Math.min(1,(fz-bias-d)/(ch.rampa||.03));if(A&&q[j]>200&&k<.95&&yW(i)>A.y)A.semi[i]=1;q[j]=q[j]*(1-k);}else if(A&&q[j]>200&&d<fz-.04&&yW(i)>A.y)A.sobre[i]=1;}ox.putImageData(id,0,0);if(A)AUDITA(A,ch,D,fz);}
   X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)
 };
 </script><script>
+// ---------- MEDIDOR DE TRASPASOS (window.AUDT=1; lo usa traspasos.js) ----------
+// «sobre» = el personaje se pinta encima de un objeto que está MÁS CERCA que él; «semi» = se ve medio transparente contra un objeto. El suelo no cuenta.
+window.ALTO3=(cam,D)=>{const m=cam.m;
+ const cw=[0,1,2].map(r=>-(m[r*4]*m[12]+m[r*4+1]*m[13]+m[r*4+2]*m[14])),pt=(a,b,c)=>[0,1,2].map(r=>cw[r]+m[r*4]*a+m[r*4+1]*b+m[r*4+2]*c),c0=proj(cam,pt(0,0,-5)),fx=(proj(cam,pt(1,0,-5))[0]-c0[0])*5,fy=(c0[1]-proj(cam,pt(0,1,-5))[1])*5;
+ return i=>{const d=D[i],a=((i%1080)-c0[0])/fx*d,b=-(((i/1080)|0)-c0[1])/fy*d;return cw[1]+m[4]*a+m[5]*b-m[6]*d;};};
+window.AUDITA=(A,ch,D,fz)=>{for(const k of ['semi','sobre']){let n=0,x0=1e9,x1=-1,y0=1e9,y1=-1,dm=0;const M=A[k];for(let i=0;i<M.length;i++)if(M[i]){n++;const x=i%1080,y=(i/1080)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;dm+=fz-D[i];}if(n>250)(window.__TRAS=window.__TRAS||[]).push({id:ch.id,k,n,caja:[x0,y0,x1,y1],cerca:+(dm/n).toFixed(2)});}};
+</script>
+<script>
 // ---------- FX86: efectos 2D encima del fotograma (sin letras, sin iconos) ----------
 // tipos: mira (vista por la mira telescópica: todo negro salvo un círculo, con la cruz), prism (dos círculos de prismáticos),
 // chispa/brillo/estrella/fogonazo/polvo en un punto del mundo [x,y,z] o de pantalla px:[x,y]; bala (dorada con estela de p0 a p1); vapor (sobre la cabeza);

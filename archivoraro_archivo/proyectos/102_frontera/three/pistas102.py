@@ -15,6 +15,11 @@ for i, s in enumerate(F):
         h = math.hypot(a[0] - b[0], a[1] - b[1]); cx = (a[0] + b[0]) / 2; bb = [round(cx - .27 * h), round(a[1] - 1.45 * h), round(cx + .27 * h), round(a[1])]; vis = bb[2] > 0 and bb[0] < W and bb[3] > 0 and bb[1] < H
         v = [*c['pose']['L']['d'], *c['pose']['R']['d'], c.get('lean', 0) * 12, c.get('n', {}).get('bend', 0) * 2, c.get('n', {}).get('hr', 0) * 12]
         ch.append(dict(id=c['id'], pie=p, bb=bb, vis=vis, pose=json.dumps(v + [c['face']]), extra=False, v=v, cara=c['face'], h=h, cab=(cx, a[1] - 1.17 * h)))
+    # no se ve: la cámara barre (> 0,75 m por fotograma, imagen movida) o lo tapa del todo otro personaje que está delante
+    ba = i and math.dist(s['p'], F[i - 1]['p']) > .75
+    for c in ch:
+        b = c['bb']; de = [q['bb'] for q in ch if q is not c and q['h'] > c['h'] * 1.03]
+        if ba or any(q[0] - .05 * (q[2] - q[0]) <= b[0] and b[2] <= q[2] + .05 * (q[2] - q[0]) and q[1] <= b[1] + .02 * c['h'] for q in de): c['vis'] = False
     out.append(dict(t=round(i / 30, 4), ch=ch))
 def tramos(L):
     r = []

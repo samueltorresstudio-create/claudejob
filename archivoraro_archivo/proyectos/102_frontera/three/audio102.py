@@ -95,7 +95,7 @@ def pj2(s, who, id, foot, K, legs=None, air=0, **ex):
     AIRE.setdefault(id, []).append((s.t, air, V.P3(c['foot']))); _a[0] = None; return c
 V.anda, V.pj = anda2, pj2; [V.frame(i) for i in range(V.NF)]; V.anda, V.pj = _anda, _pj
 def suelo_de(P): x, z = P[0], P[-1]; return 'tarima' if (26.5 < x < 33.5 and z < .8) or x < -55 else 'piedra' if (x > 295 and z < 10) else 'hierba'
-PESO = dict(gd=1.5, ge=1.6, hm=1.0, gf=.8, pz=1.15, al=.9, pa=1.05, br=.9); npas = 0
+PESO = dict(gd=1.5, ge=1.6, hm=1.0, gf=.8, pz=1.15, al=.9, pa=1.05, br=.9); npas = 0; ULT = {}
 for id, L in LOG.items():
     for (t0, p0, v0, _), (t1, p1, v1, P) in zip(L, L[1:]):
         if t1 - t0 > .05 or abs(p1 - p0) > .6: continue
@@ -104,7 +104,9 @@ for id, L in LOG.items():
                 q = V.pr(V.cam_t(t1), P)
                 if fuera_de_plano(P, t1): continue
                 g = .085 * PESO.get(id.rstrip('0123456789dF'), 1) * min(1.5, max(.3, 4.2 / q[2])) * min(1.35, .75 + .12 * max(v0, v1)); g *= .33 if id == 'hm10' else .55 if id == 'hm' and V.T_IDA < t1 < V.T_V3 else 1      # de puntillas; y en «¿para qué?», casi nada
-                A(paso(suelo_de(P)), Q(t1), g * R(.75, 1.2), donde(t1, P), .10, n='paso ' + id); npas += 1
+                _p = paso(suelo_de(P)); _g = g * R(.75, 1.2)
+                if t1 - ULT.get(id, -9) < .13: continue      # nadie da más de 7 pasos por segundo: si no, suena a repiqueteo
+                ULT[id] = t1; A(_p, Q(t1), _g, donde(t1, P), .10, n='paso ' + id); npas += 1
 for id, L in AIRE.items():      # cada vez que alguien vuelve al suelo
     alto_ = 0
     for (t0, a0, _), (t1, a1, P) in zip(L, L[1:]):
@@ -358,6 +360,7 @@ musica(T.T_LAP + .06, T.T_TR0 - .02, 'grande', .9, n='pasan los días'); d = tM 
 for c, p in ((-24, 0), (-12, -.3), (-11, .3), (-5, 0), (-6, .4)): x = tt(d); pon(MUS, arco(NT(c), d, .5) * (.25 + .75 * x / d) * (.75 + .25 * np.sin(2 * pi * np.cumsum(curva([6, 9, 13], d)) / SR)), T.T_TR0, .060, p)
 EV.append((round(T.T_TR0, 2), 'MÚSICA cuerdas graves que aprietan hasta el mordisco', .8)); acorde(tM, (-24, -12, -11, -6, 0), .5, .07, bronce)
 musica(T.T_V13 + .52, T.T_OJO + .30, 'nana', .75, False, 0, n='la celda'); musica(T.T_OJO + .34, T.T_OTR - .12, 'puntillas', .8); musica(T.T_OTR + .20, T.T_GAL - .03, 'casa', .9, True); musica(T.T_ABR + .52, T.T_CIN + .64, 'pompa', .85, True, 5, n='le piden perdón'); musica(T.T_CIN + .68, T.T_V13H + .05, 'grande', .9, True, 5)
+A(boing(170, 260, .28, 9), T.T_DES + .12, .11, .2, .12, n='el guardia flaco salta de la silla'); A(cap(paso('hierba'), bar(140, 60, .12, .04)), T.T_DES + .46, .16, .2, .15, n='y cae detrás')
 musica(T.T_V13H + .10, T.T_SU2 - .06, 'tierna', .95, True, 0, n='es su hermano'); musica(T.T_SU2 + .02, T.T_V15 + .02, 'grande', 1.05, True, 0, n='sacó la cárcel del país'); musica(T.T_V15 + .08, T.T_PLT - .02, 'casa', .95, True, 2, n='ni un plato'); [pon(MUS, pizz(NT(c + 12), .4), T.T_PLT + .05 + .13 * k, .10, .2) for k, c in enumerate((0, 4, 7, 11))]; musica(T.T_PLO + .30, T.T_LUZ - .32, 'puntillas', .8)
 d = T.T_V18 - T.T_LUZ
 for c, p in ((-24, 0), (-17, .3), (-12, -.3), (1, .2)): x = tt(d); pon(MUS, arco(NT(c), d, .06) * (.6 + .4 * np.sin(2 * pi * np.cumsum(9 + 2 * np.sin(5 * x)) / SR)), T.T_LUZ + .03, .040 if c < 0 else .012, p)
@@ -386,6 +389,7 @@ if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     HA = np.interp(np.arange(N), np.arange(m) * h, hab); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); voz = np.tanh(voz / rv * .20)
     MUS *= (1 - .45 * HA)[:, None]; FX *= (1 - .60 * HA)[:, None]; AMB *= (1 - .3 * HA)[:, None]      # música −5 dB, efectos −8 dB bajo la voz
 MZ = FX * (.62 if voz is None else .55) + MUS * (1 if voz is None else .85) + AMB + (0 if voz is None else voz[:, None]); MZ = sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), MZ, axis=0)
+MZ = MZ - .38 * sosfilt(butter(1, 95, 'low', fs=SR, output='sos'), MZ, axis=0) + .55 * sosfilt(butter(1, 2200, 'high', fs=SR, output='sos'), MZ, axis=0)      # pensado para el altavoz del móvil: menos bombo y más chasquido (comparado con el 82)
 def lufs(x):      # BS.1770 con puertas
     def bi(b, a, y): from scipy.signal import lfilter; return lfilter(b, a, y, axis=0)
     y = bi([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x); y = bi([1, -2, 1], [1, -1.99004745483398, .99007225036621], y); n, s = int(.4 * SR), int(.1 * SR); c = np.cumsum(np.vstack([np.zeros(2), y ** 2]), 0); z = ((c[n::s] - c[:-n:s][:len(c[n::s])]) / n).sum(1); l = -.691 + 10 * np.log10(z + 1e-12); z1 = z[l > -70]; u = -.691 + 10 * np.log10(z1.mean()) - 10; return -.691 + 10 * np.log10(z[(l > u) & (l > -70)].mean())
