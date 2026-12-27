@@ -18,7 +18,7 @@ T_V13H = ini(13) - .22; T_ABH = tw(13, "hermano") + .10; T_SU2 = round((tw(14, "
 T_SW3 = T_V15 + .45
 T_PLT = tw(15, "ni") - .10; T_PLO = tw(15, "plato") + .14
 T_V18A = ini(16) - .42; T_LUZ = tw(16, "noche"); T_DEC = T_LUZ + .46; T_V18 = tw(16, "hombre") + .02; T_AGA = T_V18 + 1.02; T_TI1 = tw(16, "hacia") + .02; T_TI2 = tw(16, "otro") + .06; T_POP = TOT - .245
-SG = [1.62, 0, -.75, -.14]; G24 = 24.
+SG = [1.62, 0, -.75, -.14]; G24 = 24.; T_CU2 = T_NAR + .69      # hasta aquí la cuerda le pasa por delante; después, por detrás
 # ================= hora, luna y luz =================
 def _hora(t):
     if t < T_SW: return kl(t, [(0, 23.5), (T_IDA + .1, 23.5), (T_DES + .30, 29.4), (T_AND2, 30.3), (T_V3, 30.6), (T_V3 + .95, 34.4), (T_V4, 34.8), (T_V4 + 1.0, 42.0), (T_V5, 42.8), (T_V5 + .8, 44.4), (T_V7, 44.6), (T_V7 + .95, 41.5), (T_SW, 41.7)])
@@ -144,6 +144,7 @@ def mundo(t, s):
         e["celda"] = 1 if CAM[0] > 301.25 or t > T_V13 + 1.0 else 0
         if t > T_CEL - .35: k = ss(T_CEL - .35, T_CEL, t); e["celdaL"] = 0; e["luces"] = [dict(p=[303.2, 2.5, -2.4], i=round(13 * k, 2), d=9, c="#fff0c8")]; e["hemiI"] = round(1 + .35 * k, 3); s.bg += [dict(V_CEL, a2=.75 * k, a1=.12 * k)]; s.fx += [dict(V_CEL, solo="haz", a1=.055 * k)]
         if t > T_GAL: u = t - T_GAL; s.rot["foto_g"] = [0, 0, round(-.55 * (1 - math.exp(-u * 9) * math.cos(u * 16)), 4)]
+    if visto(t, T_SU2 - .24, T_SU2 + .50): e["zen"] = 1
     if visto(t, T_SW2, T_SU2): e["puertaC"] = round(128 * back(lin(T_ABR, T_ABR + .55, t), .9), 2)
     if t >= T_SW3 and t < T_V18 + .8:
         e["puertaH"] = 0; of = 1 - ss(T_LUZ - .04, T_LUZ + .06, t); e["lampara"] = round(max(.06, of * (1 if t < T_LUZ - .3 else [1, .3, 1, .5, 1, .4][int(t * 15) % 6])), 2) if t > T_LUZ - .3 else 1
@@ -209,7 +210,7 @@ def amanece(t, s):      # el del cubo se despierta con el poste pegado a la sill
         L=[(0, (-.42, 1.28)), (T_DES + .40, (-.24, .78)), (T_VE2 - .10, (-.46, 1.06)), (T_VE2 + .22, (-.26, .76)), (T_AND2, L), (T_PA1 - .20, anca([.99, 1.42 + .20 * pal, .02], 0) if False else (.30, 1.02 + .18 * pal)), (T_PA2 + .20, (-.26, .84)), (T_NAR, (-.46, 1.20)), (T_NAR + .36, (-.20, .80)), (T_NAR + .74, L)],
         R=[(0, (.42, 1.30)), (T_DES + .36, (.24, .98)), (T_DES + .74, (.13, 1.12)), (T_VE2, (.30, .98)), (T_VE2 + .34, (.13, 1.13)), (T_AND2 + .1, (.30, .98)), (T_PA2 + .16, (.12, 1.12)), (T_NAR - .02, (.46, 1.18)), (T_NAR + .36, (.36, .96)), (T_NAR + .92, (.13, 1.12))],
         le=[(0, -10), (T_DES + .4, 0), (T_VE2 - .1, -6), (T_VE2 + .3, 2), (T_PA1 - .16, -9), (T_PA2 + .2, 3), (T_NAR, 9), (T_NAR + .26, -10), (T_NAR + .44, 10), (T_NAR + .9, -4)], lk=[(0, (0, .4)), (T_DES + .5, (-.3, .3)), (T_VE2 - .1, (-.7, .5)), (T_VE2 + .28, (0, 0)), (T_AND2, (-.5, .1)), (T_PA1 - .16, (.5, .5)), (T_PA2 + .2, (-.5, .1)), (T_NAR, (-.1, -.3)), (T_NAR + .36, (-.4, .5)), (T_NAR + .8, (-.4, 0))],
-        ti=[(0, 0), (T_DES + .42, -6), (T_VE2 - .1, 8), (T_VE2 + .28, -5), (T_PA1, 6), (T_PA2, -6), (T_NAR + .02, -10), (T_NAR + .30, 8), (T_NAR + .8, -4)], be=[(0, -30), (T_DES + .4, 0), (T_VE2 - .1, -34), (T_VE2 + .3, 6), (T_PA1 - .16, -30), (T_NAR, 30), (T_NAR + .26, -30), (T_NAR + .42, 80), (T_NAR + .9, 0)], imp=[(T_DES + .05, .09), (T_PA2, -.04), (T_NAR + .02, -.07), (T_NAR + .30, .08)]), legs=legs, oR=dict(k="taza102", s=.85) if t > T_DES + .30 else None, zBias=0)
+        ti=[(0, 0), (T_DES + .42, -6), (T_VE2 - .1, 8), (T_VE2 + .28, -5), (T_PA1, 6), (T_PA2, -6), (T_NAR + .02, -10), (T_NAR + .30, 8), (T_NAR + .8, -4)], be=[(0, -30), (T_DES + .4, 0), (T_VE2 - .1, -34), (T_VE2 + .3, 6), (T_PA1 - .16, -30), (T_NAR, 30), (T_NAR + .26, -30), (T_NAR + .42, 80), (T_NAR + .9, 0)], imp=[(T_DES + .05, .09), (T_PA2, -.04), (T_NAR + .02, -.07), (T_NAR + .30, .08)]), legs=legs, oR=dict(k="taza102", s=.85) if t > T_DES + .30 else None, zBias=-.75 if visto(t, T_NAR - .12, T_CU2) else 1.2 if visto(t, T_CU2, T_NAR + 1.0) else 0, libre=[[foot[0], .12, foot[1], .52]] if visto(t, T_NAR - .12, T_CU2) else None)      # con la cuerda en la nariz, la cuerda entera va por delante
     gotas(s, T_NAR + .02, [foot[0] + .30, 1.30, -1.0], [.5, 2.2, .7], 12, 21, "#7a4a2a", .03, .5); sacude(s, T_NAR, 5, 7, .3); sacude(s, T_PA2, 2, 6, .25)
 # ================= 3 · LA VACA =================
 def vaca(t, s):

@@ -41,6 +41,8 @@ function cloudTex(){const K=[];for(let i=0;i<18;i++)K.push(rnd());return tex(102
 const CT=[cloudTex(),cloudTex(),cloudTex()],CLOUDS=[];
 for(let i=0;i<18;i++){const m=new THREE.SpriteMaterial({map:CT[i%3],transparent:true,depthWrite:false,fog:false});const s=new THREE.Sprite(m);const a=i/18*PI*2+(rnd()-.5)*.2,R=560+rnd()*160;
  s.position.set(Math.sin(a)*R,110+rnd()*210,-Math.cos(a)*R);const k=80+rnd()*80;s.scale.set(k*2.2,k,1);s.renderOrder=-8;scene.add(s);CLOUDS.push([s,s.position.clone()]);}
+// ZEN · nubes en lo alto para el barrido cielo → cielo de los 59 s (estado.zen=1): cuelgan de la cámara, así que a los dos lados del corte se ven en el mismo sitio y nunca queda un plano de cielo vacío
+const ZEN=[[-62,60,64,0],[70,-8,84,1],[-48,-84,72,2],[88,128,60,0],[-20,190,90,1],[36,-190,90,2]].map(([a,b,k,i])=>{const q=new THREE.Sprite(new THREE.SpriteMaterial({map:CT[i],transparent:true,depthWrite:false,fog:false})),d=new THREE.Vector3(.7,6.6,-.1).normalize(),r=d.clone().cross(new THREE.Vector3(0,1,0)).normalize(),u=r.clone().cross(d);q.userData.o=d.multiplyScalar(300).add(r.multiplyScalar(a)).add(u.multiplyScalar(b));q.scale.set(k*2.2,k,1);q.renderOrder=-8;q.visible=false;scene.add(q);return q;});
 // luna con cráteres (sprite; su tamaño y su sitio se mandan con estado.luna=[x,y,z,tamaño])
 const moonT=tex(1024,1024,(g,w,h)=>{const c=512,R=330;let q=g.createRadialGradient(c,c,R*.9,c,c,510);q.addColorStop(0,'rgba(214,232,255,.62)');q.addColorStop(.35,'rgba(150,190,255,.24)');q.addColorStop(1,'rgba(120,160,255,0)');g.fillStyle=q;g.fillRect(0,0,w,h);
  g.save();g.beginPath();g.arc(c,c,R,0,7);g.clip();q=g.createRadialGradient(c-90,c-110,40,c,c,R*1.05);q.addColorStop(0,'#fffdf0');q.addColorStop(.7,'#f3f0dc');q.addColorStop(1,'#cfd6e4');g.fillStyle=q;g.fillRect(0,0,w,h);
@@ -60,7 +62,7 @@ function hora(h,s){h=((h%24)+24)%24;let i=0;while(i<HORAS.length-2&&h>HORAS[i+1]
  skyU.top.value.copy(C(A.top,B.top));skyU.mid.value.copy(C(A.mid,B.mid));skyU.hor.value.copy(C(A.hor,B.hor));skyU.glow.value=L(A.glow,B.glow);skyU.stars.value=L(A.stars,B.stars);skyU.sunCol.value.copy(C(A.sunL,B.sunL));
  const u=(h-5.2)/14.6,an=u*PI;skyU.sunDir.value.set(...(s.sol||[Math.cos(an)*.9,Math.sin(an)*.75-.02,-.62])).normalize();skyU.sunSize.value=(u>-.02&&u<1.02)?.075:0;
  sun.color.copy(C(A.sunL,B.sunL));sun.intensity=L(A.sunI,B.sunI)*(s.solI??1);hemi.color.copy(C(A.hemi[0],B.hemi[0]));hemi.groundColor.copy(C(A.hemi[1],B.hemi[1]));hemi.intensity=L(A.hemi[2],B.hemi[2])*(s.hemiI??1);scene.fog=new THREE.Fog(C(A.fog[0],B.fog[0]),L(A.fog[1],B.fog[1])*(s.niebla||1),L(A.fog[2],B.fog[2])*(s.niebla||1));
- CLOUDS.forEach(([q])=>{q.material.color.copy(C(A.cl[0],B.cl[0]));q.material.opacity=L(A.cl[1],B.cl[1]);});NIGHT=L(A.n,B.n);window.__night=NIGHT;
+ CLOUDS.forEach(([q])=>{q.material.color.copy(C(A.cl[0],B.cl[0]));q.material.opacity=L(A.cl[1],B.cl[1]);});NIGHT=L(A.n,B.n);window.__night=NIGHT;for(const q of ZEN){q.visible=!!s.zen;if(s.zen){q.position.set(...s.p).add(q.userData.o);q.material.color.copy(C(A.cl[0],B.cl[0]));q.material.opacity=L(A.cl[1],B.cl[1]);}}
  // luna: sale por la izquierda a las 20 y se pone por la derecha a las 6; estado.luna la coloca a mano (dirección desde la cámara y tamaño)
  const hm=h<12?h+24:h,v=(hm-19.6)/10.8,vis=s.luna?1:(v>0&&v<1?1:0),lm=s.luna||[-.75+1.5*v,.12+.62*Math.sin(PI*Math.max(0,Math.min(1,v))),-1,1];moon.visible=vis>0&&NIGHT>.05;const LD=new THREE.Vector3(lm[0],lm[1],lm[2]).normalize();moon.position.copy(LD).multiplyScalar(760);moon.scale.setScalar(200*(lm[3]||1));moon.material.opacity=Math.min(1,NIGHT*1.4);skyU.lunaD.value.copy(LD);skyU.lunaG.value=moon.visible?.30*NIGHT:0;
  let j=0;while(j<DIR.length-2&&h>DIR[j+1][0])j++;const q=ss(DIR[j][0],DIR[j+1][0],h);SD.set(...DIR[j][1]).lerp(new THREE.Vector3(...DIR[j+1][1]),q);if(s.luna&&NIGHT>.5)SD.set(lm[0],Math.max(.55,lm[1]),lm[2]*.8);if(s.luzD)SD.set(...s.luzD);SD.normalize();}
@@ -117,10 +119,12 @@ window.SHOT=s=>{const t=s.t||0;hora(s.hora??22,s);{const zf=Math.min(1.25,Math.t
  sky.position.copy(cam.position);moon.position.add(cam.position);CLOUDS.forEach(([c,p0])=>{c.position.copy(p0).add(cam.position);c.position.y=p0.y+cam.position.y*.6;c.position.x+=t*1.2+((s.hora||0)*6);});
  {const q=s.somR||22,c=sun.shadow.camera;c.left=c.bottom=-q;c.right=c.top=q;c.updateProjectionMatrix();sun.position.copy(T).addScaledVector(SD,130);sun.target.position.copy(T);sun.target.updateMatrixWorld();}
  ondea(t);cam.updateMatrixWorld();let depth=null;
+ // primero el dibujo y DESPUÉS la profundidad: al revés, el primer fotograma de cada navegador salía con la cuerda vieja en la profundidad y el personaje se pintaba encima (27-12)
+ r.shadowMap.needsUpdate=true;r.render(scene,cam);vineta(s);const img=s.noimg?null:r.domElement.toDataURL('image/jpeg',.93);
  if(s.depth){const sp=[];scene.traverse(o=>{if(o.visible&&(o.isSprite||o===sky||o.userData.sinFondo)){o.visible=false;sp.push(o);}});r.setRenderTarget(DRT);const au=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;r.render(scene,cam);r.shadowMap.autoUpdate=au;r.setRenderTarget(null);DQ.material.uniforms.cn.value=cam.near;DQ.material.uniforms.cf.value=cam.far;r.render(DS,GC);depth=r.domElement.toDataURL('image/png');sp.forEach(o=>o.visible=true);}
- r.shadowMap.needsUpdate=true;r.render(scene,cam);vineta(s);P0.reverse().forEach(([o,q,p,e])=>{o.rotation.copy(q);o.position.copy(p);o.scale.copy(e);});HID.forEach(o=>o.visible=true);
+ P0.reverse().forEach(([o,q,p,e])=>{o.rotation.copy(q);o.position.copy(p);o.scale.copy(e);});HID.forEach(o=>o.visible=true);
  const luz={n:NIGHT,cielo:hemi.color.getHexString(),sol:sun.color.getHexString(),focos:POOL.filter(l=>l.intensity>0).map(l=>({p:l.position.toArray(),c:'#'+l.color.getHexString(),i:l.intensity,d:l.distance}))};
- return {img:s.noimg?null:r.domElement.toDataURL('image/jpeg',.93),depth,sun:SD.toArray(),luz,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
+ return {img,depth,sun:SD.toArray(),luz,cam:{m:cam.matrixWorldInverse.toArray(),pr:cam.projectionMatrix.toArray()}};};
 const DRT=new THREE.WebGLRenderTarget(W,H,{depthTexture:new THREE.DepthTexture(W,H,THREE.UnsignedIntType)});
 const GC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
 const DS=new THREE.Scene();const DQ=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{tD:{value:DRT.depthTexture},cn:{value:.05},cf:{value:1100}},
