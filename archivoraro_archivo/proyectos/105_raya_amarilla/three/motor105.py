@@ -53,6 +53,12 @@ class Mu:
         return s.x
 FM = dict(lkx=(6.5, .75), lky=(6.5, .75), ti=(5.2, .5), le=(3.5, .55), be=(3.7, .5), Lx=(4.7, .56), Ly=(4.4, .54), Rx=(4.9, .56), Ry=(4.6, .54), sq=(5, .5), hr=(2.6, .26), h0=(3.4, .6), h1=(3.4, .6), h2=(3.4, .6))
 VALE = ("k_chulo", "k_deadpan", "k_pillo", "k_sospecha", "k_preocupado", "k_rabia", "k_triste", "k_aburrido", "k_duda", "k_ido", "k_guinio", "k_sorpresa", "k_miedo")
+TORSO = {"pi": [850, 176.8, 850, 760, 850], "mu": [850, 277.3, 850, 680, 720], "gg": [860, 334.8, 860, 720, 780], "gl": [860, 129.3, 860, 900, 1000], "gr": [850, 207.4, 850, 720, 790], "in": [880, 201.1, 880, 740, 820], "po": [850, 256.7, 850, 750, 830], "fu": [470, 174.7, 520, 420, 420], "se": [850, 171.7, 850, 670, 720], "no": [850, 182.3, 850, 760, 840], "mo": [850, 193.9, 850, 730, 800], "me": [850, 190.6, 850, 740, 810], "ba": [850, 180.7, 850, 700, 770]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (pjn.js)
+def codo(c, a):   # las dos posturas posibles del codo, con la misma cuenta que pjn.js → cuánto gana la de fuera
+    B, m, h0, pi0, leg = TORSO[c["who"]]; X = c.get("n", {}); h = B * X.get("sq", 1); m = m / X.get("sq", 1); l = -1 if a == "L" else 1; hip = c["legIK"].get("hip", (0, 0)); alza = (leg - pi0) * (1 - min(1, max(0, hip[1]) / 250)); hx, hy = 595 + hip[0], 2100 - pi0 + hip[1] - alza; le = rad(c.get("lean", 0)); be = X.get("bend", 0) * .5; co, sn = math.cos(le), math.sin(le)
+    def G(x, y): u = max(0, -y / h); an = math.atan(2 * be * u / h); x, y = x * math.cos(an) + be * u * u, y + x * math.sin(an); return [hx + x * co - y * sn, hy + x * sn + y * co]
+    p = c["pose"][a]; s_ = G(l * m * .84, -h * (.74 if p.get("front") else .885)); x = 305 - p["d"][0] if l < 0 else p["d"][0] + 888; y = p["d"][1] + (2294 if l < 0 else 2304) - h0 - pi0; py = 2220 - pi0; b = [595 + (x - 595) * co - (y - py) * sn + hip[0], py + (x - 595) * sn + (y - py) * co + hip[1]]
+    L = max(290, h * .46); dx, dy = b[0] - s_[0], b[1] - s_[1]; d = max(1, math.hypot(dx, dy)); k = math.sqrt(max(0, max(L, d * .52) ** 2 - d * d / 4)); return 2 * k * (-dy * l + dx * .55) / d
 def muelles(Fs):
     Q = {}      # series por personaje; si falta un fotograma, empieza de cero
     for i, s in enumerate(Fs):
@@ -64,7 +70,7 @@ def muelles(Fs):
             if ser and i == ser[-1][-1][0] + 1: ser[-1].append((i, c))
             else: ser.append([(i, c)])
         for S_ in ser:
-            M = {k: Mu(*v) for k, v in FM.items()}; hv = max(c["_"].get("hv", 0) for _, c in S_); cv, de, n0, ub, wL, wR, ax, avx = None, None, -99, -30, 0, 0, None, 0; sd = sum(map(ord, id)) % 50; ang0 = None
+            M = {k: Mu(*v) for k, v in FM.items()}; cu = {}; hv = max(c["_"].get("hv", 0) for _, c in S_); cv, de, n0, ub, wL, wR, ax, avx = None, None, -99, -30, 0, 0, None, 0; sd = sum(map(ord, id)) % 50; ang0 = None
             for j, (i, c) in enumerate(S_):
                 d = c.pop("_"); t = i / FPS; who = c["who"]; fut = S_[min(len(S_) - 1, j + 3)][1].get("_", d)
                 an = lambda a, b, k=.15: a - k * (b - a)      # anticipación: justo antes de un gesto, un pelín al revés
@@ -94,6 +100,13 @@ def muelles(Fs):
                 c["pose"] = P
                 x = c["foot"][0]; vx = 0 if ax is None else (x - ax) * FPS; ax = x; acx = vx - avx; avx = vx; ang = le * .7 + ti * .6; va = 0 if ang0 is None else (ang - ang0) * FPS; ang0 = ang; hr = M["hr"](max(-24, min(24, -.085 * va - 1.6 * acx - .25 * lk[0] * 6)))
                 c["n"] = dict(bend=round(be, 1), tilt=round(ti, 2), hr=round(hr, 2), sq=round(max(.82, min(1.18, sq)), 4), **({"b": d["b"]} if d.get("b") else {})); c["n"].update(c.pop("n2", {}))
+            for a in "LR":      # el codo solo cambia de lado si de verdad toca, y tarda 8 fotogramas en pasar
+                V = [codo(c, a) for _, c in S_]; sg = 1 if V[0] > 0 else -1; u = lado = sg; O_ = []
+                for j, v in enumerate(V):
+                    w = sum(V[max(0, j - 2):j + 5]) / len(V[max(0, j - 2):j + 5])
+                    if w * lado < -150: lado = -lado
+                    u += max(-.25, min(.25, lado - u)); O_.append(u)
+                for (_, c), u in zip(S_, O_): c["pose"][a]["cu"] = round(ss(-1, 1, u), 3)
             for _, c in S_: c.pop("_qL", 0); c.pop("_qR", 0)
     return Fs
 # ---------- cámara ----------

@@ -5,7 +5,7 @@ import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import video105 as V; M = V
 F = json.load(open(sys.argv[1])); W, H = 1080, 1920; err = lambda *a: print(*a, file=sys.stderr); out = []; SUBY = 1410
-CORTES = [V.T_SW, V.T_SW2, V.T_SU2]
+CORTES = [V.T_MEM, V.T_V12]      # no son cortes de cámara: aquí el retrovisor llena la pantalla y se entra (y se sale) del recuerdo
 for i, s in enumerate(F):
     cam = list(s['p']) + list(s['l']) + [s['fov'], s['roll']]; ch = []
     for c in s['chars']:
