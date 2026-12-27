@@ -29,6 +29,7 @@ Se trabaja con el equipo de agentes (`equipo.md`). El clip de prueba y el del mo
 - De uno a tres diálogos cortos. Alguien con autoridad se ríe o no se entera.
 - Primero se VE el resultado imposible y después se explica, en una o dos frases, hacia el 75–85 %.
 - Remate de vida diaria que empalma con el principio. Sin epílogo.
+- **Final corto (dato de Studio, 27-12-2026):** en «El barbero» el enemigo cae en 0:62 y quedan 7 s de chiste: entre 0:63 y 0:66 la retención baja del 77 % al 61 %. «El dormilón» (3,4 M) acaba casi con el disparo y aguanta. Desde que se resuelve la historia hasta el último fotograma, 3 s como mucho; si el remate es largo, que el remate SEA la resolución.
 
 ## La imagen (nivel mínimo: «La frontera»)
 - Torsos largos y personajes grandes (medidas del 102 v8, `pjn.js`), sombras de cara suaves, animales con el mismo sistema.
