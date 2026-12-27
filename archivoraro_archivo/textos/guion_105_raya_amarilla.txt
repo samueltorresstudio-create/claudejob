@@ -1,5 +1,5 @@
 105 «LA RAYA AMARILLA» · GUION v2 (27-12-2026), con los arreglos del crítico. PENDIENTE DEL «SÍ» DEL USUARIO (se le enseña junto con los bocetos).
-201 palabras, unos 67 s a 3 palabras/s.
+200 palabras, unos 67 s a 3 palabras/s.
 
 PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
 Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
@@ -14,7 +14,7 @@ Allí, el de la brocha lleva tres horas de cola… y le falta una fotocopia.
 Él trae la fotocopia, le ponen un sello… [excited] y, como no tiene llaves, se lo arrancan ellos.
 [serious] Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
 Como no podía robar el furgón… pagó la multa.
-[deadpan] Para celebrarlo, aparca y entra a por un café: «Son dos minutos».
+[deadpan] Para celebrarlo, aparca y entra por un café: «Son dos minutos».
 Fuera, la señora que iba detrás en la cola… moja una brocha.
 =====
 Bucle: la señora moja la brocha junto a la rueda → «Pintó una raya amarilla alrededor de un furgón blindado…» (mismo encuadre).
@@ -45,7 +45,7 @@ FRASE A FRASE (a 3 palabras/s; se ajusta con su MP3)
    SE VE: Sin corte: la cámara entra en el retrovisor y dentro está el recuerdo: él, otro día, en la misma ventanilla, señalando su coche viejo; el funcionario ni mira, solo pone la mano para el dinero. Él se queda pensando.
 12. [56-59 s · 9 pal. · acaba al 88%] Como no podía robar el furgón… pagó la multa.
    SE VE: La cámara sale del retrovisor: de él cuelga la multa como un ambientador y AHORA se lee el sello rojo: PAGADO, 150 €. Detrás, las sacas de los ocho millones.
-13. [59-63 s · 12 pal. · acaba al 94%] [deadpan] Para celebrarlo, aparca y entra a por un café: «Son dos minutos».
+13. [59-63 s · 11 pal. · acaba al 94%] [deadpan] Para celebrarlo, aparca y entra por un café: «Son dos minutos».
    SE VE: Bar enfrente del depósito. Aparca torcido, enseña dos dedos IGUAL que el guardia y entra.
 14. [63-67 s · 12 pal. · acaba al 100%] Fuera, la señora que iba detrás en la cola… moja una brocha.
    SE VE: La señora, bolso en el codo, moja la brocha en el cubo y la apoya en el suelo junto a la rueda: MISMO encuadre que el fotograma 0. Al fondo asoman las luces de la grúa.
