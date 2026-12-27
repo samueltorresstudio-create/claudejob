@@ -50,3 +50,9 @@ for u in (-35,-45,-60):
             else: g.append([i,i])
     print(f'huecos por debajo de {u} dB:',[(round(a*.02,2),round((b-a+1)*.02,2)) for a,b in g if b-a>=(3 if u>-60 else 0)])
 print('LUFS por segundo:',' '.join(f'{int(k)}:{M[int(k*50):int(k*50)+50].mean():.0f}' for k in range(66)))
+
+from scipy.signal import butter as bt, sosfiltfilt as sf
+hp=sf(bt(4,300,'high',fs=SR,output='sos'),y,axis=0); c=np.cumsum(np.vstack([np.zeros(2),hp**2]),0); q=10*np.log10(((c[w::s]-c[:-w:s][:len(c[w::s])])/w).sum(1)+1e-12); L=[]
+for _ in range(8): i=int(np.argmax(q)); L.append((round(float(t[i]),2),round(float(q[i]),1))); q[max(0,i-30):i+30]=-99
+print('por encima de 300 Hz, momentos más fuertes (0,4 s):',L)
+f,p=welch(mus,SR,nperseg=8192); print('música por encima de 500 Hz: %.0f %%'%(100*p[f>=500].sum()/p.sum()))

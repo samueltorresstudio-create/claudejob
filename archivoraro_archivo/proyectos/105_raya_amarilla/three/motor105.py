@@ -100,12 +100,13 @@ def muelles(Fs):
                 c["pose"] = P
                 x = c["foot"][0]; vx = 0 if ax is None else (x - ax) * FPS; ax = x; acx = vx - avx; avx = vx; ang = le * .7 + ti * .6; va = 0 if ang0 is None else (ang - ang0) * FPS; ang0 = ang; hr = M["hr"](max(-24, min(24, -.085 * va - 1.6 * acx - .25 * lk[0] * 6)))
                 c["n"] = dict(bend=round(be, 1), tilt=round(ti, 2), hr=round(hr, 2), sq=round(max(.82, min(1.18, sq)), 4), **({"b": d["b"]} if d.get("b") else {})); c["n"].update(c.pop("n2", {}))
-            for a in "LR":      # el codo solo cambia de lado si de verdad toca, y tarda 8 fotogramas en pasar
-                V = [codo(c, a) for _, c in S_]; sg = 1 if V[0] > 0 else -1; u = lado = sg; O_ = []
+            for a in "LR":      # el codo solo cambia de lado si de verdad toca, y pasa despacio (unos 18 fotogramas, sin arranque brusco)
+                V = [codo(c, a) for _, c in S_]; lado = 1 if V[0] > 0 else -1; O_ = []
                 for j, v in enumerate(V):
                     w = sum(V[max(0, j - 2):j + 5]) / len(V[max(0, j - 2):j + 5])
                     if w * lado < -150: lado = -lado
-                    u += max(-.25, min(.25, lado - u)); O_.append(u)
+                    O_.append(lado)
+                for _k in (6, 4): O_ = [sum(O_[max(0, j - _k):j + _k + 1]) / len(O_[max(0, j - _k):j + _k + 1]) for j in range(len(O_))]
                 for (_, c), u in zip(S_, O_): c["pose"][a]["cu"] = round(ss(-1, 1, u), 3)
             for _, c in S_: c.pop("_qL", 0); c.pop("_qR", 0)
     return Fs
@@ -128,6 +129,8 @@ def camara(t, PL):   # PL = [(inicio, dura, plano(t), opciones)…]
         if o.get("log"): h0, h1 = max(.3, A[1]), max(.3, B[1]); kk = (math.exp(math.log(h0) + (math.log(h1) - math.log(h0)) * k) - h0) / (h1 - h0) if abs(h1 - h0) > .5 else k; k = kk      # subidas y picados: la altura cambia por proporción
         v = funde(A, B, k, sua(lin(g[0], g[1], u)), o.get("vu", 0))
         if "ctr" in o: c1, c2 = o["ctr"]; P = [(1 - k) ** 3 * A[m] + 3 * k * (1 - k) ** 2 * c1[m] + 3 * k * k * (1 - k) * c2[m] + k ** 3 * B[m] for m in range(3)]; v = P + [v[3 + m] - v[m] + P[m] for m in range(3)] + v[6:]
+        if "mira" in o:      # mientras viaja no pierde de vista un punto: (punto, entra del todo en u, empieza a soltarlo en u)
+            q, ue, us = o["mira"]; w = ss(0, ue, u) * (1 - ss(us, 1, u)); _, y0, p0, _, _ = ang(v); _, y1, p1, _, _ = ang(v[:3] + list(q) + v[6:]); y = y0 + ((y1 - y0 + pi) % (2 * pi) - pi) * w; e = p0 + (p1 - p0) * w; v[3:6] = [v[0] + math.sin(y) * math.cos(e) * 5, v[1] + math.sin(e) * 5, v[2] - math.cos(y) * math.cos(e) * 5]
         v[6] += o.get("fov", 0) * hop(u)
     return v
 # ---------- objetos ----------
