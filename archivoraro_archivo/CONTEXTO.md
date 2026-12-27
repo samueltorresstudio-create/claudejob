@@ -1344,3 +1344,5 @@ Datos de esta versión:
 **102, 27-12-2026:** «haz la vaca bien» → vaca rehecha entera (`chars102_2d.js`, hoja `bocetos/102_vaca.jpg`); masca una margarita, mueve oreja, cola y pata.
 
 **102, 27-12-2026:** perros rehechos como la vaca (el usuario: «Sí»; `bocetos/102_perros.jpg`). El usuario pidió que, si se acaba el uso, siga solo cuando se restablezca: hay una TAREA PROGRAMADA cada hora (minuto 33) que despierta la sesión y retoma lo parado; al entregar el vídeo hay que BORRARLA. En marcha: decorador (v10, `escenario102.js`/`scene102.js` guardados a medias) y sonidista (`audio102.py`).
+
+**⛔ 102 «LA FRONTERA», 27-12-2026 01:50 UTC: PASA A OTRO CHAT.** El usuario pidió «Haz un mensaje para otro chat que termine el vídeo». Todo lo que falta y en qué orden: `proyectos/102_frontera/TRASPASO_102.md` (manda sobre lo anterior). La tarea programada de cada hora se ha borrado para que no trabajen dos chats a la vez.

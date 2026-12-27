@@ -7,7 +7,7 @@ Sin soplidos en los movimientos de cámara (queja del 82) y sin golpecitos regul
 import json, math, os, sys, wave
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
-from scipy.ndimage import minimum_filter1d, uniform_filter1d
+from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import video102 as V
 OUT = sys.argv[1]; SR = 48000; TOT = V.TOT; COLA = 3.0; N = int(round(TOT * SR)); NB = N + int(COLA * SR); pi = math.pi
@@ -91,13 +91,12 @@ LOG, AIRE, _a = {}, {}, [None, 0]; _anda, _pj = V.anda, V.pj
 def anda2(who, d, v, vx, A=150, B=120): _a[0] = (who, d * .55 / (2 * A * V.MD[who][0] / 1700), v); return _anda(who, d, v, vx, A, B)
 def pj2(s, who, id, foot, K, legs=None, air=0, **ex):
     c = _pj(s, who, id, foot, K, legs=legs, air=air, **ex)
-    if _a[0] and _a[0][0] == who and legs is not None: LOG.setdefault(id, []).append((s.t, _a[0][1], _a[0][2], c['foot']))
-    AIRE.setdefault(id, []).append((s.t, air, c['foot'])); _a[0] = None; return c
+    if _a[0] and _a[0][0] == who and legs is not None: LOG.setdefault(id, []).append((s.t, _a[0][1], _a[0][2], V.P3(c['foot'])))
+    AIRE.setdefault(id, []).append((s.t, air, V.P3(c['foot']))); _a[0] = None; return c
 V.anda, V.pj = anda2, pj2; [V.frame(i) for i in range(V.NF)]; V.anda, V.pj = _anda, _pj
 def suelo_de(P): x, z = P[0], P[-1]; return 'tarima' if (26.5 < x < 33.5 and z < .8) or x < -55 else 'piedra' if (x > 295 and z < 10) else 'hierba'
 PESO = dict(gd=1.5, ge=1.6, hm=1.0, gf=.8, pz=1.15, al=.9, pa=1.05, br=.9); npas = 0
 for id, L in LOG.items():
-    if id in ('hmF',) : pass
     for (t0, p0, v0, _), (t1, p1, v1, P) in zip(L, L[1:]):
         if t1 - t0 > .05 or abs(p1 - p0) > .6: continue
         for k in (0, .5):
@@ -111,7 +110,7 @@ for id, L in AIRE.items():      # cada vez que alguien vuelve al suelo
     for (t0, a0, _), (t1, a1, P) in zip(L, L[1:]):
         if t1 - t0 > .05: alto_ = 0; continue
         alto_ = max(alto_, a0)
-        if a0 > .03 and a1 <= .012 and alto_ > .06 and id not in ('gd9', 'br16', 'hm', 'hmF', 'ni', 'br15', 'hm13'):
+        if a0 > .03 and a1 <= .012 and alto_ > .06 and id not in ('gd9', 'br16', 'hm', 'hmF', 'ni', 'br', 'br15', 'hm13', 'hm14', 'br14'):
             le = V.pr(V.cam_t(t1), P)[2]; A(cap(paso(suelo_de(P)), bar(130, 52, .16, .05)), Q(t1), min(.24, .10 + .5 * alto_) * min(1, 6 / le) * PESO.get(id.rstrip('0123456789'), 1), donde(t1, P), .12, n='cae ' + id); alto_ = 0
 def dias(a, d, n, g=.30, f=175, sube=14, P=None, nombre='la raya avanza', cre=0):      # la raya entera da n saltos: despega con un «pop» y cae con varios postes casi a la vez
     for k in range(n):
@@ -138,7 +137,7 @@ d = FIN_OLA - T0; A(retumbo(d, 32, 190, 1.3), T0, .46, 0, .1, n='ola: retumbo qu
 A(cap(tarde(zas(.16), 0)), FIN_OLA - .16, .20); A(chas(), FIN_OLA, .52, .15, .6, n='la raya cae como un látigo'); A(cap(bum(1.7, 90, 27, .45), clava(96)), FIN_OLA, .95, 0, .55, n='¡BUM!, el país entero encaja')
 for k in range(9): A(toc(R(120, 300)), FIN_OLA + R(.03, .30), .16 * R(.4, 1), R(-.8, .8), .4)
 w = Q(T.T_TAC)
-for k in range(4): A(cap(clic(1250 + 160 * k), mod(620 + 95 * k, MADERA, .08, .018)), w - .155 + (.055, .10, .155, 0)[k] * (k < 3) + (.155 if k == 3 else -.055 * (k < 3)), (.13, .15, .17, .34)[k], .1 * k, .1, n='la regla se abre: tac' if k == 3 else None)
+for k in range(4): A(cap(clic(1250 + 160 * k), mod(620 + 95 * k, MADERA, .08, .018)), w + (-.155, -.10, -.05, 0)[k], (.13, .15, .17, .34)[k], .1 * k, .1, n='la regla se abre: tac' if k == 3 else None)
 for a, g, f in ((T.T_PAL, .30, 150), (T.T_PAL + .24, .22, 185)): A(cap(rui(.12, 250, 2200, .002, .035), bar(f, 60, .13, .04)), Q(a), g, -.05, .06, n='palmadita al tepe')
 # ================= 2 · AMANECE =================
 for k in range(3): A(clic(1500 - 190 * k), T.T_IDA + .10 + (0, .07, .125)[k], .08, 0, .05, n='pliega la regla' if k == 0 else None)
@@ -374,7 +373,7 @@ FX += moja(SALA, eco(.42, 250, 6000, .006)) * 1.5 + moja(VALLE, eco(1.7, 160, 36
 def calla(X_, a, b, f=.012, k=0.): i, j, n = int(a * SR), int(b * SR), int(f * SR); X_[i:j] *= k; X_[i - n:i] *= np.linspace(1, k, n)[:, None]
 for X_ in (FX, MUS): calla(X_, *CORTE_)      # el vacío antes del mordisco
 for X_, q in ((MUS, .10), (FX, .30)): calla(X_, T.T_V10 + .55, T.T_LAP + (.04 if X_ is MUS else .0), q, 0. if X_ is MUS else .55)      # «¿para qué?»
-MUS *= .046; act = np.abs(FX).max(1); e = uniform_filter1d(np.maximum(0, minimum_filter1d(-minimum_filter1d(-act, int(.03 * SR)), 1)), int(.04 * SR)); MUS *= (1 - .55 * np.clip((e - .10) / .45, 0, 1))[:, None]      # la música se aparta de los golpes
+MUS *= .046; act = np.abs(FX).max(1); e = uniform_filter1d(maximum_filter1d(act, int(.03 * SR)), int(.04 * SR)); MUS *= (1 - .55 * np.clip((e - .10) / .45, 0, 1))[:, None]      # la música se aparta de los golpes
 def vuelta(X_): o = X_[:N].copy(); c = X_[N:]; o[:len(c)] += c * np.linspace(1, 0, len(c))[:, None] ** 2; return o      # lo que sigue sonando al acabar entra por el principio: el bucle no se corta
 FX, MUS, AMB = vuelta(FX), vuelta(MUS), AMB[:N]
 VZ, VJ = os.path.join(H, '../audio/voz102.wav'), os.path.join(H, 'voz102.json'); voz = None
@@ -382,7 +381,7 @@ if os.path.exists(VZ) != os.path.exists(VJ): sys.exit('FALTA una de las dos cosa
 if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     with wave.open(VZ) as w_: s_, c_ = w_.getframerate(), w_.getnchannels(); voz = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).reshape(-1, c_).mean(1) / 32768
     if s_ != SR: voz = resample_poly(voz, SR, s_)
-    voz = np.pad(voz[:N], (0, max(0, N - len(voz)))); h = SR // 100; m = N // h; en_ = np.sqrt((voz[:m * h].reshape(m, h) ** 2).mean(1)); on = (en_ > en_.max() * .03).astype(float); on = -minimum_filter1d(-on, 21); hab = np.zeros(m); z = 0
+    voz = np.pad(voz[:N], (0, max(0, N - len(voz)))); h = SR // 100; m = N // h; en_ = np.sqrt((voz[:m * h].reshape(m, h) ** 2).mean(1)); on = (en_ > en_.max() * .03).astype(float); on = maximum_filter1d(on, 21); hab = np.zeros(m); z = 0
     for k in range(m): z += (on[min(m - 1, k + 8)] - z) * (.24 if on[min(m - 1, k + 8)] > z else .05); hab[k] = z      # baja 80 ms antes de que hable y vuelve despacio
     HA = np.interp(np.arange(N), np.arange(m) * h, hab); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); voz = np.tanh(voz / rv * .20)
     MUS *= (1 - .45 * HA)[:, None]; FX *= (1 - .60 * HA)[:, None]; AMB *= (1 - .3 * HA)[:, None]      # música −5 dB, efectos −8 dB bajo la voz
@@ -395,10 +394,12 @@ def limita(x, te=.78):      # limitador con vista por delante: ni satura ni se n
     for v in gl: z = v if v < z else z + (v - z) * k; o.append(z)
     return x * np.array(o)[:, None], min(o)
 OBJ = -15. if voz is not None else -16.; gan = 10 ** ((OBJ - lufs(MZ)) / 20)
-for _ in range(4): Y, gr = limita(MZ * gan); gan *= 10 ** ((OBJ - lufs(Y)) / 20)
-Y, gr = limita(MZ * gan); f = int(.004 * SR); Y[-f:] *= np.linspace(1, 0, f)[:, None]
+blando = lambda x, k=.45, m=.95: np.where(np.abs(x) < k, x, np.sign(x) * (k + (m - k) * np.tanh((np.abs(x) - k) / (m - k))))      # los golpes se redondean un poco antes del limitador: más cuerpo y menos bombeo
+for _ in range(4): Y, gr = limita(blando(MZ * gan)); gan *= 10 ** ((OBJ - lufs(Y)) / 20)
+Y, gr = limita(blando(MZ * gan)); f = int(.004 * SR); Y[-f:] *= np.linspace(1, 0, f)[:, None]
 with wave.open(OUT, 'wb') as w_: w_.setnchannels(2); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((np.clip(Y, -1, 1) * 32767).astype(np.int16).tobytes())
 json.dump(sorted(EV), open(os.path.splitext(OUT)[0] + '.json', 'w'), ensure_ascii=False, indent=0)
+if os.environ.get('PISTAS'): np.savez_compressed(os.path.splitext(OUT)[0] + '_pistas.npz', fx=(FX * gan * .62).astype(np.float32), mus=(MUS * gan).astype(np.float32), amb=(AMB * gan).astype(np.float32))      # para medir
 dB = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f'{"CON" if voz is not None else "SIN"} VOZ · {N / SR:.2f} s · {lufs(Y):.1f} LUFS · pico {20 * math.log10(np.abs(Y).max()):.1f} dB · el limitador quita como mucho {-20 * math.log10(gr):.1f} dB · {npas} pasos · {len(EV)} sonidos')
 print('dB por medio segundo:', ' '.join(f'{dB(Y[int(k * SR / 2):int((k + 1) * SR / 2)]):.0f}' for k in range(int(TOT * 2))))
 if voz is not None: print('voz − fondo, por frase:', ' '.join(f'{l + 1}:{dB(voz[int(a * SR):int(b * SR)]) - dB(((MZ - voz[:, None]))[int(a * SR):int(b * SR)]):+.0f}' for l in range(len(V.LINES)) for a, b in [(V.T0[l], V.ult(l + 1))]))
