@@ -1,6 +1,7 @@
 // pinta105.js — pinta UN estado en la página de composición. s.mir = estado de lo que se ve en el espejo (se pinta antes y se pega dentro del marco).
 module.exports = async function pinta(p, q, s) {
   const uno = async s => {
+    const PJ = s.sil3 !== 0; if (PJ) { const L = await q.evaluate(async l => { window.__SIL = true; const o = []; for (const c of l) o.push(await SILU(c)); return o; }, s.chars || []); const ok = L.map((v, i) => v ? i : -1).filter(i => i >= 0); await p.evaluate(l => SILTEX(l), ok.map(i => L[i])); s = Object.assign({}, s, { sil: ok.map(i => { const c = s.chars[i]; return c.foot.length === 3 ? c.foot : { x: c.foot[0], z: c.foot[1], dy: (c.dy || 0) + (c.air || 0) }; }) }); } else await q.evaluate(() => { window.__SIL = false; });
     const d = await p.evaluate(s => { const r = window.SHOT(Object.assign({}, s, { mir: null, chars: [], depth: true })); r.feet = (s.chars || []).map(c => c.foot.length === 3 ? c.foot : [c.foot[0], window.HGT(c.foot[0], c.foot[1]) + (c.dy || 0) + (c.air || 0), c.foot[1]]); return r; }, s);
     const chars = (s.chars || []).map((c, k) => Object.assign({}, c, { foot: d.feet[k], id: c.id || ('p' + k) }));
     if (s.somP !== 0) for (const c of chars) if (c.somP !== 0 && !c.ob2) c.somI = await p.evaluate(f => window.SOMC(f), c.foot);
