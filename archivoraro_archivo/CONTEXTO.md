@@ -1340,3 +1340,5 @@ Datos de esta versión:
 **102, 27-12-2026:** queja: escenarios con pocos detalles y carteles feos (sobre todo «CÁRCEL»). Decorador rehaciendo decorados y carteles (hoja v10) mientras el animador sigue; no cambian personajes, cámaras ni posiciones.
 
 **102, 27-12-2026:** animación entera hecha (68,97 s, 2.069 fotogramas, 2 cortes; `three/SUCESOS102.md`, `render102.js`, `montar102.sh`). Queja «las sombras de la cara están mal» corregida (hoja `bocetos/estudio/sombras_cara.jpg`). Falta: decorados v10 → sonido → render entero (≈1 h con 2 navegadores) → comprobador → revisor → entrega.
+
+**102, 27-12-2026:** «haz la vaca bien» → vaca rehecha entera (`chars102_2d.js`, hoja `bocetos/102_vaca.jpg`); masca una margarita, mueve oreja, cola y pata.
