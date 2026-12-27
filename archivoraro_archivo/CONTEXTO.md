@@ -1334,3 +1334,5 @@ Datos de esta versión:
 
 
 **102, 27-12-2026:** «¿Los torsos son más pequeños? Compara con los del vídeo». Era verdad: barbilla → cadera = 0,90–1,02 del ancho de la cabeza en los suyos, 0,67–0,71 en los nuestros. Corregido en `pjn.js` (`ALTO`, `torso()`, solo con TRAZO; `TORSO0=1` = como antes): 0,94–0,98, un 6–8 % más anchos y bajo del cuerpo redondeado. `KP` baja a 1,12 porque ahora son más altos. Bocetos `v8_sueltos/`, hojas `102_v8_torsos.jpg` y `estudio/torsos.jpg` (código `three/estudio/torsos.js`). Sigue esperando el «sí» al guion v2 y el MP3.
+
+**102, 27-12-2026:** el usuario dice «Sí» al guion v2 y a los personajes v8 → ANIMANDO. Sin MP3 todavía: se monta con tiempos estimados y se reajusta cuando llegue la voz.
