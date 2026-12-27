@@ -1342,3 +1342,5 @@ Datos de esta versión:
 **102, 27-12-2026:** animación entera hecha (68,97 s, 2.069 fotogramas, 2 cortes; `three/SUCESOS102.md`, `render102.js`, `montar102.sh`). Queja «las sombras de la cara están mal» corregida (hoja `bocetos/estudio/sombras_cara.jpg`). Falta: decorados v10 → sonido → render entero (≈1 h con 2 navegadores) → comprobador → revisor → entrega.
 
 **102, 27-12-2026:** «haz la vaca bien» → vaca rehecha entera (`chars102_2d.js`, hoja `bocetos/102_vaca.jpg`); masca una margarita, mueve oreja, cola y pata.
+
+**102, 27-12-2026:** perros rehechos como la vaca (el usuario: «Sí»; `bocetos/102_perros.jpg`). El usuario pidió que, si se acaba el uso, siga solo cuando se restablezca: hay una TAREA PROGRAMADA cada hora (minuto 33) que despierta la sesión y retoma lo parado; al entregar el vídeo hay que BORRARLA. En marcha: decorador (v10, `escenario102.js`/`scene102.js` guardados a medias) y sonidista (`audio102.py`).
