@@ -316,8 +316,8 @@ def guardia(t, s):
         legs=lg, air=air, cruz=1 if cz else None, gobo=gob([foot[0], foot[-1]], [(-.9, -.02)], .42 * noche(t), .32, .1, 2.0, "#5a52d0") if noche(t) > .1 else None, oL=dict(k="esposas102", s=1.1) if t > T_DET else None)
     if llv: c["libre"] = [sq + [.13]]
     # el hombre, detrás: se asoma, tira de la cuerda como de un mantel y clava el poste al otro lado
-    if visto(t, T_NOC - .25, T_AMA + .1):
-        K = [(T_NOC - .25, 97.7, -.80), (T_NOC + .22, 98.98, -.80), (T_TUG - .12, 98.98, -.72), (T_TO9 - .06, 100.72, -.62), (T_TO9 + .10, 100.74, -.62), (T_AMA + .1, 97.9, -1.3)]; f, d, v, vx = camino(t, K); lg, w, b, k = anda("hm", d, v, vx, 185, 120); P = poste(t); L, R = bra(w, .22, .95, .16); hL, hR = [(0, L), (T_NOC + .2, (-.35, .85)), (T_TUG - .3, (-.10, .60)), (T_TO9 + .12, L)], [(0, R), (T_NOC + .2, (.18, 1.36)), (T_TUG - .3, (.20, .55)), (T_TO9 + .12, R)]
+    if visto(t, T_NOC - .25, T_AMA + .48):
+        K = [(T_NOC - .25, 97.7, -.80), (T_NOC + .22, 98.98, -.80), (T_TUG - .12, 98.98, -.72), (T_TO9 - .06, 100.72, -.62), (T_TO9 + .10, 100.74, -.62), (T_AMA + .48, 97.9, -1.3)]; f, d, v, vx = camino(t, K); lg, w, b, k = anda("hm", d, v, vx, 185, 120); P = poste(t); L, R = bra(w, .22, .95, .16); hL, hR = [(0, L), (T_NOC + .2, (-.35, .85)), (T_TUG - .3, (-.10, .60)), (T_TO9 + .12, L)], [(0, R), (T_NOC + .2, (.18, 1.36)), (T_TUG - .3, (.20, .55)), (T_TO9 + .12, R)]
         if P and t < T_TO9 + .12: hL, hR = anca(en_poste(*P, 1.5), 0), anca(en_poste(*P, 2.1), 0)
         pj(s, "hm", "hm9", f, dict(c=[(0, "k_sospecha"), (T_NOC + .55, "k_pillo"), (T_TUG - .20, "k_esfuerzo"), (T_TO9 + .06, "k_carcajada")], L=hL, R=hR, le=[(0, 9), (T_NOC + .22, 5), (T_TUG - .3, 14), (T_TUG, 10), (T_TO9 + .06, -8)], lk=[(0, (.8, .1)), (T_TUG - .3, (.7, -.7)), (T_TO9 + .1, (-.8, 0))], ti=[(0, 8), (T_NOC + .5, -7), (T_TUG, 7), (T_TO9 + .1, -7)], be=[(0, 20), (T_TUG - .3, 56), (T_TO9, 20)]), legs=lg if k > .05 else None, media=None and [-.02, -20, 1] if t < T_TUG - .3 else None)
     # la policía del otro país
