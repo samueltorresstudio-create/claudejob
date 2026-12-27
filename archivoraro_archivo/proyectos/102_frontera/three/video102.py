@@ -29,30 +29,28 @@ def kl(t, K):   # llaves con velocidad continua (Hermite monótono); valores sue
     i = max(j for j in range(n - 1) if T[j] <= t); h = T[i + 1] - T[i]; u = (t - T[i]) / h; return (2 * u ** 3 - 3 * u * u + 1) * X[i] + (u ** 3 - 2 * u * u + u) * h * m[i] + (3 * u * u - 2 * u ** 3) * X[i + 1] + (u ** 3 - u * u) * h * m[i + 1]
 r3 = lambda v: [round(x, 4) for x in v]
 # ================= guion: (texto, segundos, pausas tras la palabra n, hueco tras la frase) =================
-LINES = [
+LINES = [      # guion v2 (27-12-2026)
  ("Cada noche, un hombre mueve la frontera de su país… un metro.", 4.15, {8: .16}, .28),
- ("La primera noche, nadie lo nota. ¿Quién mide un país?", 3.1, {5: .32}, .30),
- ("A la semana, una vaca necesita pasaporte.", 2.45, {}, .34),
- ("Al mes, la raya parte una casa por la mitad.", 2.6, {}, .32),
- ("La familia cena en un país… y tiene el baño en el otro.", 3.3, {5: .15}, .28),
- ("«¿Motivo del viaje?» «¡Que me hago pis!»", 2.4, {2: .42}, .52),
- ("Los guardias avisan al general. Él mira el mapa… y se parte de risa: «¿Que el país… camina?»", 5.4, {4: .12, 8: .30, 13: .55}, .40),
- ("Ponen focos, perros y alambradas. Da igual. Cada mañana, un metro más.", 4.3, {4: .12, 6: .20}, .26),
- ("Así que el mejor guardia se sienta encima de la raya, toda la noche.", 3.7, {10: .08}, .55),
- ("Amanece en el extranjero. Con silla y todo. Y lo detienen por no llevar papeles.", 4.7, {3: .20, 7: .10}, .25),
- ("Nadie entiende nada. ¿Quién querría robar… un metro?", 2.9, {2: .10, 5: .12}, .34),
- ("Resulta que su hermano está en la cárcel. A trescientos metros de la frontera.", 4.2, {7: .16}, .25),
- ("Trescientas noches después, el preso se despierta… en otro país.", 3.7, {6: .20}, .24),
- ("Y allí no ha hecho nada.", 1.6, {}, .34),
- ("Le abren la puerta, le piden perdón… y le devuelven el cinturón.", 3.5, {6: .16}, .30),
- ("Por fin, los dos hermanos juntos en casa.", 2.3, {}, .30),
- ("A la semana, el hermano no ha fregado ni un plato.", 2.8, {}, .34),
- ("Y esa noche… el hombre vuelve a salir. Hacia el otro lado.", 3.6, {2: .34, 7: .22}, .10)]
+ ("La primera noche nadie lo nota, porque una frontera son cuatro palos y una cuerda.", 4.55, {5: .10}, .36),
+ ("Pero a la semana, una vaca necesita pasaporte.", 2.75, {}, .34),
+ ("Y al mes, la raya parte una casa: cenan en un país… y tienen el baño en el otro.", 5.1, {7: .26, 11: .16}, .26),
+ ("«¿Motivo del viaje?» «¡Que me hago pis!»", 2.4, {2: .42}, .50),
+ ("Los guardias avisan al general, que mira el mapa y se parte de risa: «¿Que el país… camina?»", 5.5, {4: .10, 13: .55}, .40),
+ ("Así que ponen focos, perros y alambradas, pero cada mañana, un metro más.", 4.25, {6: .14}, .26),
+ ("Entonces el mejor guardia se sienta encima toda la noche… y amanece en el extranjero, con silla y todo.", 5.6, {9: .52, 13: .30}, .22),
+ ("Lo detienen por no llevar papeles.", 2.1, {}, .55),
+ ("Pero… ¿para qué?", 1.15, {0: .28}, .62),
+ ("Trescientas noches después, la raya se traga una cárcel, y un preso se despierta en otro país… donde no ha hecho nada.", 6.7, {2: .15, 8: 1.05, 16: .34}, .52),
+ ("Lo sueltan, le piden perdón y le devuelven el cinturón.", 3.25, {}, .34),
+ ("Resulta que el hombre de la frontera es su hermano.", 2.75, {}, .34),
+ ("Como no podía sacarlo de la cárcel… sacó la cárcel del país.", 3.5, {6: .20}, .36),
+ ("Pero a la semana, su hermano no ha fregado ni un plato.", 3.2, {}, .34),
+ ("Y esa noche, el hombre vuelve a salir… hacia el otro lado.", 3.5, {2: .36, 7: .22}, .10)]
 def reparte(txt, t0, d, l, pa):
     ws = txt.split(); peso = [len(re.sub(r"\W", "", w)) ** .75 + 1.1 + (2.6 if w[-1] in "….:»" or w.endswith("!»") else 1.2 if w[-1] in ",?" else 0) for w in ws]; k = d / sum(peso); out = []; t = t0
     for j, (w, p) in enumerate(zip(ws, peso)): out.append([round(t, 3), round(t + p * k * .92, 3), w, l]); t += p * k + pa.get(j, 0)
     return out, t
-RITMO = .965      # 1 = más lento; con la voz de verdad no se usa
+RITMO = .955      # 1 = más lento; con la voz de verdad no se usa
 WORDS = []; T0 = []; t = .10
 AL = os.path.join(AQUI, "voz102.json")
 if os.path.exists(AL):

@@ -120,6 +120,32 @@ C = ([.04, .22, 4.95], [.05, 1.76, 0], 64, 4); f = [-.62, .02, -.10]; sp = [.05,
 E("18_hacia_el_otro_lado", C, 23.5, "HACIA EL OTRO LADO", [dormido(C), PH("hm", f, "k_esfuerzo", mano(C, "hm", f, at(1.45), "L", -24, front=1), mano(C, "hm", f, at(1.85), "R", -24, front=1), lean=-24, contra=.35, legIK=dict(hip=[-60, 60], L=[-250, 0], R=[190, 0], rotL=0, rotR=0, kneeOut=.3), zBias=0, libre=[at(1.45) + [.12], at(1.85) + [.12]])],
   raya=0, ini=0, suelto=dict(p=sp, r=[0, 0, rz]), agujeros=[[0, 0, 1.0]], silla=SG, farol=dict(p=[.75, 0, .9]), luna=[.06, .42, -1, 2.4], obj3=terr([.1, .05, .1], 9, .6, 3, s=.8))
 
+# ================= PLANOS NUEVOS DEL GUION v2 (27-12-2026): frases 10, 11, 13 y 14. Van tal cual: `mejora` no los toca (sus prefijos no están en las tablas) =================
+# 10 · «Pero… ¿para qué?»: por la senda del trigo (z=2.2), con el poste al hombro; al fondo, delante de la luna, la cárcel
+def al_hombro(f, an=.86, sube=1.40, atras=.06):   # poste al hombro mirando a +x: punta de abajo a la izquierda; q(k) = punto a k metros de la punta
+    d = [math.sin(an), math.cos(an)]; tip = [f[0] + atras, sube - d[1] * 1.55, f[1] + .10 - d[0] * 1.55]; return dict(p=tip, r=[an, 0, 0], ata=0), (lambda k: [tip[0] - .14, tip[1] + d[1] * k, tip[2] + d[0] * k])
+C = ([206.2, 1.18, 1.95], [210.0, 1.42, 1.66], 50, -3); f = [210.15, 2.06]; pt_, q = al_hombro(f); LN = [1, .16, -.135, 2.3]
+E("10b_para_que", C, 23.5, "¿PARA QUÉ?", [PH("hm", f, "k_pillo", M("hm", -.40, .74, "L"), mano(C, "hm", f, q(2.0), "R", 4, front=1), lean=4, look=[-.3, .1], n=dict(bend=30, tilt=-8), legIK=dict(hip=[0, 10], L=[-90, 0], R=[100, 0], rotL=0, rotR=0, kneeOut=.4), zBias=0, libre=[q(2.0) + [.13]])],
+  raya=199, suelto=pt_, agujeros=[], farol=dict(ver=0, i=0), luna=LN, somR=34, luces=[dict(p=[207.9, 2.3, 3.4], i=4, d=6, c="#a8ccff")])
+C2 = ([206.2, 1.18, 1.95], [210.0, 1.44, 1.66], 50, 2); f = [211.7, 2.16]; pt_, q = al_hombro(f, atras=-.30)
+E("10c_se_aleja", C2, 23.5, "PERO…", [PH("hm", f, "k_chulo", M("hm", -.40, .74, "L"), mano(C2, "hm", f, q(2.0), "R", 3, front=1), nuca=1, lean=3, legIK=dict(hip=[0, 10], L=[-60, -14], R=[80, 0], rotL=0, rotR=0, kneeOut=.4), zBias=0, libre=[q(2.0) + [.13]])],
+  raya=199, suelto=pt_, agujeros=[], farol=dict(ver=0, i=0), luna=LN, somR=34)
+# 11 · la raya se traga la cárcel (MOMENTO ESPECIAL 2): misma cámara de principio a fin, solo cambia `traga`
+C11 = ([266, 33, 58], [316.3, 6.5, -16], 57, 0)
+for n_, tr, sb_ in (("11b0", 0, "LA RAYA"), ("11b3", .3, "SE TRAGA"), ("11b6", .6, "SE TRAGA UNA CÁRCEL"), ("11b8", .945, "UNA CÁRCEL"), ("11b9", 1, "UNA CÁRCEL")):
+    E(n_ + "_traga_%03d" % round(tr * 100), C11, 23.0, sb_, [], raya=286, traga=tr, gorda=2.6, gordaP=1.5, brilloR=.45, somR=75, niebla=2.4, farol=dict(ver=0, i=0), luna=[.66, .03, -1, 1.8], rastro=[200, 298], hemiI=1.25, luzD=[-.75, .62, .45],
+      luces=[dict(p=[295.5, 3.4, -14.3], i=14, d=16, c="#ffc070"), dict(p=[318, 3, 2.5], i=12, d=16, c="#ffc070")], obj3=[dict(k="polvo", p=[300 + 34 * H_(i, 5), 1.9 + .8 * H_(i, 7), 1.6 + 1.6 * H_(i, 6)] if i % 2 else [297.6 - H_(i, 5), 1.9 + .8 * H_(i, 7), -30 + 31 * H_(i, 6)], s=3.6 + 1.8 * H_(i, 7), o=.42, c="#a9a0cc") for i in range(44)] if tr == .945 else [])
+# 13 · fuera, delante de la puerta grande, el hermano lo espera apoyado en el poste; lo ve; se abrazan
+C = ([291.75, 1.25, -14.30], [299.0, 1.70, -14.86], 50, 2); PC = [297.0, -.42, -15.83]; f = [296.75, -15.16]; g = [297.35, -13.98]
+E("13b_lo_espera", C, 16.6, "ES SU HERMANO", [PH("br", g, "k_sorpresa", M("br", -.40, 1.24, "L"), M("br", .20, .98, "R", front=1), lean=-5, look=[-.7, .1], n=dict(bend=-40)), PH("hm", f, "k_contento", mano(C, "hm", f, [PC[0] - .14, 1.50, PC[2] + .03], "L", -9, front=1), M("hm", .22, .78, "R", front=1), lean=-9, look=[.5, 0], n=dict(bend=-10, tilt=5), libre=[[PC[0] - .14, 1.50, PC[2] + .03, .13]])],
+  raya=337, puertaC=128, suelto=dict(p=PC, r=[-.03, 0, 0], ata=0), farol=dict(ver=0), agujeros=[])
+C = ([292.0, 1.32, -14.44], [299.0, 1.88, -15.0], 47, -2); f = [297.02, -14.98]; g = [297.10, -14.14]
+E("13c_abrazo", C, 16.8, "SU HERMANO", [PH("br", g, "k_llanto", M("br", -.95, 1.16, "L", front=1), M("br", -.06, .86, "R", front=1), lean=-7, n=dict(bend=-20, tilt=-8)), PH("hm", f, "k_contento", M("hm", .60, .84, "L", front=1), M("hm", .95, 1.06, "R", front=1), lean=7, n=dict(bend=20, tilt=8))],
+  raya=337, puertaC=128, suelto=dict(p=PC, r=[-.03, 0, 0], ata=0), farol=dict(ver=0), agujeros=[])
+# 14 · la cárcel entera, ya al otro lado
+C14 = ([293, 18.5, 75], [320.0, 1.0, -14], 55, 0); G14 = 1.4   # los hermanos, un 40 % más grandes aquí: a esa distancia no hay con qué compararlos
+E("14b_saco_la_carcel", C14, 17.6, "SACÓ LA CÁRCEL DEL PAÍS", [PH("br", [305.0, 42.6], "k_contento", M("br", -.30, .80, "L"), M("br", .44, 1.45, "R"), H=MD["br"][0] * G14), PH("hm", [303.8, 42.7], "k_contento", M("hm", -.42, 1.40, "L"), M("hm", .72, 1.08, "R", front=1), H=MD["hm"][0] * G14)], raya=337, gorda=2.0, gordaP=1.25, somR=75, niebla=2, farol=dict(ver=0), rastro=[60, 299])
+
 # posturas para los personajes nuevos (PJN=1): (escena, quién) → cambios; n = {bend, tilt, yaw…}
 PO = {
  ("02_quien_mide_un_pais", "gf"): dict(lean=-6, face="k_susto", n=dict(bend=-30)), ("03_vaca_pasaporte", "gf"): dict(lean=-7, n=dict(bend=-60, tilt=-10)),

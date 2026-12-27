@@ -75,3 +75,10 @@ Planos fuera: 11, 12, 12b y 16 viejos.
 - **Animador**: `video102.py`, `escenas102.py`, `motor102.py`, `render102.js`, `pistas102.py`, `SUCESOS102.md`, `fx102.js`, `comp102.html`. Empieza por lo que ya tiene escenario (1–9, 12, 15, 16) y deja 10, 11, 13 y 14 para cuando el decorador termine.
 - `pjn.js` no lo toca nadie: si hace falta algo, se pide al director.
 - Máximo 2 navegadores por agente (4 núcleos). Órdenes de menos de 1 minuto o partidas. Sin git, sin render entero.
+
+## 27-12-2026: planos nuevos 10, 11, 13 y 14 HECHOS (decorador). Bocetos `bocetos/v9_nuevos/`, cámaras y sitios en `boc102.py` (10b 10c 11b0 11b3 11b6 11b8 11b9 13b 13c 14b), claves en la cabecera de `escenario102.js` (`traga` 0..1, `tragaX` 337, `tragaH` 25, `labio`, `bote`, `rastro`).
+Decisiones del director:
+- Raya: tras la 11 queda en 337. En la celda (13→14) se ve la raya en 304 como en el boceto aprobado, pero SE DESLIZA por el suelo y sale por debajo del muro mientras él se despierta; así se ve que cambia de país. En la 12 (cinturón), 337.
+- Subir del abrazo (z −14) al prado (z 42) de la 14: los hermanos no cambian de tamaño ni de sitio a la vista. O la cámara los pierde un momento tras el muro o es uno de los dos cortes.
+- Árboles que desaparecen con `traga`/`rastro`: ese cambio, siempre fuera de cuadro o en un corte.
+- 11: subtítulo corto para no pisar los postes; polvo del bote con los efectos del animador.

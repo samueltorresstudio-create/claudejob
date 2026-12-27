@@ -1,5 +1,6 @@
 # motor102.py — (lo carga video102.py) medidas del reparto, manos, piernas, muelles y cámara.
-MD = dict(hm=(1.38, 850, 770), br=(1.38, 830, 760), gd=(1.40, 830, 680), gf=(1.36, 790, 850), ge=(1.42, 880, 680), pz=(1.38, 810, 720), al=(1.40, 880, 720), pa=(1.36, 780, 700), ma=(1.34, 800, 680), ni=(1.00, 580, 430))      # alto, h del cuerpo, pierna (como boc102.py)
+MD0 = dict(hm=(1.38, 850, 770), br=(1.38, 830, 760), gd=(1.40, 830, 680), gf=(1.36, 790, 850), ge=(1.42, 880, 680), pz=(1.38, 810, 720), al=(1.40, 880, 720), pa=(1.36, 780, 700), ma=(1.34, 800, 680), ni=(1.00, 580, 430))      # alto, h del cuerpo, pierna (como boc102.py)
+KP = 1.12; MD = {k: (round(v[0] * KP, 3), v[1], v[2]) for k, v in MD0.items()}      # la misma escala que boc102.py; MD0 = medida vieja, solo para las manos dadas en metros (libre)
 LX = dict(hm=76, br=72, gd=100, gf=56, ge=130, pz=84, al=80, pa=92, ma=86, ni=64); LEG = dict(hm=900, br=880, gd=800, gf=960, ge=700, pz=820, al=800, pa=780, ma=780, ni=470)      # pjn.js
 RAD = dict(hm=.96, br=1, gd=1.05, gf=1, ge=1.05, pz=1, al=1.02, pa=1, ma=1, ni=1)
 def suelo(x, z):
@@ -18,7 +19,7 @@ def mano(C, who, foot, q, lado, lean=0, hip=(0, 0), rot=0):   # la mano cae EXAC
     H_, h, pi_ = MD[who]; a = pr(C, foot); b = pr(C, [foot[0], foot[1] + 1, foot[2]]); S = math.hypot(b[0] - a[0], b[1] - a[1]) * H_ / 1700; t = pr(C, q); _, _, r, u, _, _ = ejes(C); g = math.degrees(math.atan2(r[1], u[1])) + rot
     dx, dy = t[0] - a[0], t[1] - a[1]; c, s = math.cos(-rad(g)), math.sin(-rad(g)); X, Y = (dx * c - dy * s) / S, (dx * s + dy * c) / S; X += 595; Y += 2100; X -= hip[0]; Y -= hip[1]; py = 2220 - pi_; c, s = math.cos(-rad(lean)), math.sin(-rad(lean)); x, y = X - 595, Y - py; X, Y = 595 + x * c - y * s, py + x * s + y * c
     return [305 - X, Y - (2294 - h - pi_)] if lado == "L" else [X - 888, Y - (2304 - h - pi_)]
-def libre(who, dx, dy, lado): H_, h, pi_ = MD[who]; s = 1700 / H_; X = 595 + dx * s; Y = 2100 - dy * s; return [305 - X, Y - (2294 - h - pi_)] if lado == "L" else [X - 888, Y - (2304 - h - pi_)]      # mano a dx metros a la derecha y dy de alto desde los pies
+def libre(who, dx, dy, lado): H_, h, pi_ = MD0[who]; s = 1700 / H_; X = 595 + dx * s; Y = 2100 - dy * s; return [305 - X, Y - (2294 - h - pi_)] if lado == "L" else [X - 888, Y - (2304 - h - pi_)]      # mano a dx metros a la derecha y dy de alto desde los pies
 def sent(who, y=.50, sep=0, **k): H_, h, pi_ = MD[who]; s = 1700 / H_; return dict(hip=[0, round(pi_ - y * s)], L=[-30 - sep, 0], R=[30 + sep, 0], rotL=-8, rotR=8, kneeOut=.55, **k)
 VO = ['habla', 'habla2', 'o', 'dientes', 'habla', 'raya', 'habla2', 'habla', 'o', 'habla2']
 CAM = None; NT = 0; NI = 0
@@ -38,7 +39,7 @@ def quieta(who, t, sd=0): w = N(t * 1.1, sd); return dict(hip=[round(16 * w, 1),
 def anca(P, i, w=1): return dict(q=[round(x, 4) for x in P], w=w)      # mano agarrada a un punto del mundo
 # ---------- un personaje: K = pistas por escalones; los muelles y el parpadeo los pone el motor ----------
 def pj(s, who, id, foot, K, legs=None, air=0, **ex):
-    t = s.t; g = lambda k, d=0: st(t, K[k]) if k in K else d; c = dict(who=who, id=id, foot=r3(foot), face=g("c", "k_chulo"), _=dict(L=g("L", (-.24, .72)), R=g("R", (.24, .72)), le=g("le"), lk=list(g("lk", (0, 0))), ti=g("ti"), be=g("be"), sq=g("sq", 1) + sum(a * golpe(t, b) for b, a in K.get("imp", [])), hv=K.get("hv", 0)))
+    t = s.t; g = lambda k, d=0: st(t, K[k]) if k in K else d; c = dict(who=who, id=id, H=MD[who][0], foot=r3(foot), face=g("c", "k_chulo"), _=dict(L=g("L", (-.24, .72)), R=g("R", (.24, .72)), le=g("le"), lk=list(g("lk", (0, 0))), ti=g("ti"), be=g("be"), sq=g("sq", 1) + sum(a * golpe(t, b) for b, a in K.get("imp", [])), hv=K.get("hv", 0)))
     if air: c["air"] = round(air, 4)
     c["legIK"] = legs or quieta(who, t, len(id) + ord(id[-1]))
     for a, b in K.get("b", []):
