@@ -3,19 +3,19 @@ Molde: guion_estilo_absurdo.md, «La rareza de cada noche». Guerra inventada, s
 
 PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
 Cada noche, un soldado se cuela en el campamento enemigo… y adelanta el reloj diez minutos.
-La primera noche nadie lo nota, porque en el ejército es la hora que diga el reloj.
-Pero a la semana desayunan a oscuras, y al mes el gallo canta a la hora de comer… [angry] así que el general lo arresta por llegar tarde.
+La primera noche nadie lo nota, porque allí es la hora que diga el reloj.
+Pero a la semana desayunan a oscuras, y al mes el gallo canta a la hora de comer… [angry] y el general lo arresta por llegar tarde.
 A los dos meses hacen gimnasia bajo la luna, con crema del sol.
 [nervous] «Mi general… es de noche.» [serious] «Son las diez de la mañana. Lo que está mal es el cielo.»
-Pero por si acaso, pone a su mejor guardia abrazado al reloj.
-[tense] Y esa noche, el soldado se le acerca por detrás: «Perdona, ¿qué hora tienes?» «Las tres.» «Pues yo, las tres y diez.»
+Por si acaso, pone a su mejor guardia abrazado al reloj.
+[tense] Y el soldado se le acerca: «¿Qué hora tienes?» «Las tres.» «Pues yo, las tres y diez.»
 [deadpan] Y el guardia lo adelanta él mismo… y le da las gracias.
 [curious] Pero… ¿para qué?
-Dos semanas después, a las doce del mediodía, cinco mil soldados roncan en pijama a pleno sol… [excited] y cuarenta se llevan los cañones de puntillas.
-[serious] Resulta que delante del campamento había un campo de minas: de día los veían llegar, y de noche no se veían las minas.
+Dos semanas después, a mediodía, cinco mil soldados roncan en pijama a pleno sol… [excited] y cuarenta se llevan los cañones de puntillas.
+[serious] Resulta que en medio había un campo de minas: de día los veían llegar, y de noche no se veían las minas.
 Así que hicieron que fuera de noche… a pleno sol.
-El soldado vuelve a casa con una medalla, y su mujer mira el reloj: [deadpan] «Llegas tarde.»
-Y esa noche, sin hacer ruido… le atrasa el de la cocina diez minutos.
+El soldado vuelve a casa, y su mujer mira el reloj: [deadpan] «Llegas tarde.»
+Y esa noche, sin hacer ruido… atrasa el de la cocina diez minutos.
 =====
 Bucle: el reloj de la cocina → «Cada noche, un soldado…».
 Cuentas: 10 min × 72 noches = 12 horas. Semana: 1 h 10; mes (30): 5 h, el gallo de las 7 canta a las 12; dos meses (60): 10 h, a medianoche el reloj marca las 10; día 72: a mediodía marca las 12 de la noche.
