@@ -145,6 +145,7 @@ window.PJNdibuja = ch => { const TZ = ch.trazo ?? window.TRAZO, w = ch.who, C = 
   else c += `<path d="${cabeza(C.H, w.charCodeAt(0))}" fill="none" ${st(TZ ? 20 : 33)}/>`;
   window.__DORM102 = ch.dormido || 0; let hat = gorro ? gorro(id) : ''; window.__DORM102 = 0; window.__SINS02 = 0; window.__NUCA = false;
   hat = hat.replace(/stroke-width="(1[1-8])"/g, (m, v) => `stroke-width="${Math.round(v * 1.65)}"`);
+  if (w === 'hm' && !ch.nuca && !ch.sinhat) c = `<g transform="translate(${r1(yaw * 40)},${ch.dormido ? 0 : -10}) rotate(${ch.dormido ? 0 : C.hr + (X.hr || 0)},0,-200) scale(${r1(C.H.sx * HK * 100) / 100},${HK}) translate(-590,-775)" transform-origin="0 0"><path d="M640,500 L925,525 L908,742 L700,800Z M540,500 L255,525 L272,742 L480,800Z" fill="${K0}"/></g>` + c;   // pelo por detrás de la cara: sin rendijas entre boina y patilla
   c += `<g transform="translate(${r1(yaw * 40)},${ch.dormido ? 0 : -10}) rotate(${ch.dormido ? 0 : C.hr + (X.hr || 0)},0,-200) scale(${r1(C.H.sx * HK * 100) / 100},${HK}) translate(-590,-775)" transform-origin="0 0">${hat}</g>`;
   const hsq = X.hs || 1, defs = s.slice(0, s.indexOf('</defs>') + 7), CAB = `<g transform="translate(${r1(top[0] + (hd[0] || 0))},${r1(top[1] + (hd[1] || 0) + (TZ ? 62 : 40))}) rotate(${r1(ang)}) scale(${r1(100 / hsq) / 100},${hsq}) translate(0,${r1(-R * C.H.sy * .92)})">${c}</g>`; if (ch.soloCab) return defs + CAB; s += CAB;
   if (ch.cruz) s += cruz(); else for (const l of [-1, 1]) if (fr(l)) s += br(l, P[l < 0 ? 'L' : 'R']);
