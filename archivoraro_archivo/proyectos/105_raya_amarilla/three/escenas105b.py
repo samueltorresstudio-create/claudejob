@@ -2,9 +2,9 @@
 _DIR = [[0, [-.25, .62, -.62]], [4.7, [-.3, .62, -.60]], [5.7, [.62, .34, .50]], [6.8, [.62, .42, .55]], [10, [.40, .74, .55]], [16, [-.48, .56, .62]], [19, [-.72, .36, .50]], [20.5, [-.5, .5, .2]], [21.8, [-.25, .62, -.62]], [24, [-.25, .62, -.62]]]
 def _tab(T, h): h %= 24; i = max(j for j in range(len(T) - 1) if T[j][0] <= h); k = ss(T[i][0], T[i + 1][0], h); return mix(T[i][1], T[i + 1][1], k)
 def nor3(v): n = math.sqrt(sum(x * x for x in v)); return [x / n for x in v]
-OFIC = ("13", "14", "15", "17", "20b")
+OFIC = ("13", "14", "15", "17", "20b"); OFL = dict(luzD=nor3([-.90, .50, .06]), hemiI=.78, solI=2.05, haz=.15)      # el sol entra por la ventana del patio y cruza la cola
 def luz_de(n):
-    s = B["01" if n in ("21", "22") else n]; q = s if (n not in OFIC or "luzD" in s) else dict(B["13"], hora=s["hora"]); h = s["hora"]; dia = ss(5.5, 8, h) * (1 - ss(18, 20.5, h)); return dict(hora=h, luzD=nor3(q.get("luzD") or _tab(_DIR, h)), hemiI=q.get("hemiI", 1), solI=q.get("solI", 1), niebla=q.get("niebla", 1), haz=q.get("haz", 0), vin=q.get("vin") if q.get("vin") is not None else (.74 if n in OFIC else .66 - .36 * dia))
+    s = B["01" if n in ("21", "22") else n]; q = s if (n not in OFIC or "luzD" in s) else dict(B["13"], hora=s["hora"]); h = s["hora"]; dia = ss(5.5, 8, h) * (1 - ss(18, 20.5, h)); return dict(dict(hora=h, luzD=nor3(q.get("luzD") or _tab(_DIR, h)), hemiI=q.get("hemiI", 1), solI=q.get("solI", 1), niebla=q.get("niebla", 1), haz=q.get("haz", 0), vin=q.get("vin") if q.get("vin") is not None else (.74 if n in OFIC else .66 - .36 * dia)), **(OFL if n in OFIC else {}))
 def emp(C, dp, dl_=(0, 0, 0), df=0, dr=0): return [C[0] + dp[0], C[1] + dp[1], C[2] + dp[2], C[3] + dl_[0], C[4] + dl_[1], C[5] + dl_[2], C[6] + df, C[7] + dr]
 def hac(C, k, dl_=(0, 0, 0), df=0, dr=0, y=0): l = [C[3 + i] + dl_[i] for i in range(3)]; return [C[i] + (l[i] - C[i]) * k + (y if i == 1 else 0) for i in range(3)] + l + [C[6] + df, C[7] + dr]      # se acerca (k>0) a lo que mira
 C1 = cb("01"); C1V = V8([-.42, .05, -.02], [-.42, .02, 0], 0, 0); f1c = lambda t: [a + b * t for a, b in zip(C1, C1V)]
@@ -97,6 +97,6 @@ def todos():
     muelles([F[i] if not (a <= i < b) else dict(chars=[]) for i in range(NF)]); ks = sorted(M); muelles([dict(chars=[]) for _ in range(ks[0])] + [M[i] for i in ks])
     lim = lambda f: {k: v for k, v in f.items() if k not in ("_cam", "sub")}
     for i in range(NF):
-        if F[i].get("espejo") and i in M: F[i]["mir"] = lim(M[i]); F[i]["mirC"] = [540, 960, 1080]
+        if F[i].get("espejo") and i in M: F[i]["mir"] = lim(M[i]); F[i]["mirC"] = [540, 960, 1080, round(1 - ss(a - 9, a - .5, i) if i < b else ss(b - .5, b + 8, i), 3)]
     for f in F: f.pop("_cam", None)
     return F

@@ -28,9 +28,10 @@ Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpres
 | 29.70 | 7 | Entran tres helicópteros con focos (se hace de noche) |
 | 30.65 | 7 | **S** un foco pasa justo por encima del furgón y sigue |
 | 31.72 | 7 | El policía de los prismáticos, con el furgón detrás |
+| 32.70 | 7 | Baja los prismáticos con la mano |
 | 33.52 | 8 | La cámara entra en la oficina |
 | 35.43 | 8 | **S** el reloj corre tres horas en un segundo; la cola cambia de postura a golpes, el novio llora, el ramo se marchita |
-| 36.72 | 8 | Le toca; el funcionario levanta el dedo sin mirar |
+| 36.72 | 8 | Le toca y apoya la multa en el mostrador; el funcionario levanta el dedo sin mirar |
 | 37.77 | 8 | Se desinfla |
 | 38.57 | 9 | Entra el policía; cola helada |
 | 39.66 | 9 | Cara a cara; goterón de sudor |
@@ -39,18 +40,19 @@ Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpres
 | 44.25 | 10 | Vuelve con la fotocopia en alto |
 | 45.37 | 10 | **ESP** baja la luz, el sello gigante tiembla en el aire, la sombra crece |
 | 46.15 | 10 | **ESP** PUM: ola de tinta por la ventana, los coches vuelan, él sale despedido, el novio surfea con el ramo |
+| 47.00 | 10 | **S** la cresta de tinta le cae encima, patina y casi se va al suelo; la ola baja y los coches caen girando |
 | 48.15 | 10 | **S** el gorro le cae en la cabeza y los coches caen aparcados |
 | 49.04 | 10 | Faros entre el polvo; **S** se cuadran, el mecánico se inclina y da una palmada en el capó |
 | 49.83 | 11 | Sale; la cámara se mete en el retrovisor |
 | 51.13 | 11 | El espejo llena la pantalla: el recuerdo |
-| 51.98 | 11 | Señala su coche; el funcionario ni mira |
-| 54.82 | 11 | Billetes al mostrador; se queda pensando |
+| 51.98 | 11 | Enseña las llaves de su coche (llavero con cochecito); el funcionario ni mira |
+| 54.82 | 11 | Saca el fajo del bolsillo y lo deja en el mostrador; se queda pensando |
 | 55.37 | 11 | Se le ocurre |
 | 55.87 | 12 | Se sale por el retrovisor de dentro: él conduciendo |
 | 58.23 | 12 | La multa, que colgaba del revés (en blanco), da la vuelta: PAGADO (se lee desde 58.4) |
 | 60.18 | 13 | Aparca torcido; el cartel se descuelga; salta de la cabina |
-| 61.88 | 13 | **S** los mismos dos dedos que el guardia; guiño y al bar |
+| 61.88 | 13 | Bajo el toldo del bar, con la pizarra del café; **S** los mismos dos dedos que el guardia; guiño y para dentro |
 | 63.46 | 14 | La señora deja el cubo y mira a los lados, media raya ya pintada |
-| 64.08 | 14 | **S** del bolsito saca la brocha gigante |
-| 65.44 | 14 | La moja |
+| 64.08 | 14 | **S** del bolsito sale la brocha gigante, subiendo del mango a las cerdas |
+| 65.44 | 14 | La mete en el cubo hasta la virola, remueve y la saca amarilla y goteando |
 | 66.63 | 14 | La planta: misma postura y mismo encuadre que el fotograma 0 (bucle) |

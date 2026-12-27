@@ -29,8 +29,8 @@ def camino(t, K):   # K = [(t, x, z)…] → sitio, distancia andada, velocidad 
         elif t > a: d += math.hypot(x - x0, .8 * (z - z0))
     x2, z2 = kl(t + .034, [(a, [b, c]) for a, b, c in K]); v = math.hypot(x2 - x, z2 - z) / .034; return [round(x, 4), round(z, 4)], d, v, (x2 - x) / .034
 def pie(p, A, B): p %= 1; return [A - 2 * A * p / .55, 0] if p < .55 else [-A + 2 * A * ss(0, 1, (p - .55) / .45), -B * math.sin(pi * (p - .55) / .45)]
-def anda(who, d, v, vx, A=150, B=120):   # piernas al andar o correr: el pie apoyado no resbala; las piernas se cruzan
-    esc = MD[who][0] / 1700; k = max(0, min(1, v / .45)); p = d * .55 / (2 * A * esc); s = 1 if vx >= 0 else -1; fr = min(1, .35 + abs(vx) / max(v, .01) * .65); q = LX[who] * 1.15 - 27
+def anda(who, d, v, vx, A=150, B=120, cru=1):   # piernas al andar o correr: el pie apoyado no resbala; las piernas se cruzan
+    esc = MD[who][0] / 1700; k = max(0, min(1, v / .45)); p = d * .55 / (2 * A * esc); s = 1 if vx >= 0 else -1; fr = min(1, .35 + abs(vx) / max(v, .01) * .65); q = (LX[who] * 1.15 - 27) * cru; fr *= .55 + .45 * cru
     a, b = pie(p, A, B), pie(p + .5, A, B); bo = abs(math.sin(p * 2 * pi)); w = math.sin(p * 2 * pi)
     return dict(hip=[0, round((22 - 26 * bo) * k, 1)], L=[round((s * a[0] * fr + q) * k, 1), round(a[1] * k, 1)], R=[round((s * b[0] * fr - q) * k, 1), round(b[1] * k, 1)], rotL=0, rotR=0, kneeOut=.22), w * s * k, bo * k, k
 def quieta(who, t, sd=0): w = N(t * 1.1, sd); return dict(hip=[round(16 * w, 1), round(12 + 8 * N(t * 1.7, sd + 4), 1)], L=[0, 0], R=[0, 0], rotL=0, rotR=0, kneeOut=.2)
