@@ -13,7 +13,7 @@ Cuando el usuario diga solo «empieza el vídeo de X» o «haz el guion de X», 
 1. **Guion** y texto listo para ElevenLabs, con el momento especial propuesto por nosotros. Esperar su «sí».
 2. **Bocetos**: personajes y escenas. Esperar su «sí».
 3. **Llega su MP3** → vídeo entero, revisado, con portada y textos.
-Se trabaja con el equipo de agentes (`equipo.md`). Los clips de prueba y del momento especial se le mandan por el camino, como siempre, sin parar el trabajo a esperar respuesta. Todo a GitHub en cada paso.
+Se trabaja con el equipo de agentes (`equipo.md`). El clip de prueba y el del momento especial siguen la regla de `SKILL.md` (se le enseñan y se espera su opinión), salvo que él diga que se haga entero. Todo a GitHub en cada paso.
 
 ## La historia
 - **Inventada**, sin problema: «no tienen que ser reales». Lo que tiene que aguantar es la lógica.
