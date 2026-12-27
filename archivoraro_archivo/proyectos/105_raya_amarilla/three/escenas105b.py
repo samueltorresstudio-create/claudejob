@@ -8,14 +8,14 @@ def luz_de(n):
 def emp(C, dp, dl_=(0, 0, 0), df=0, dr=0): return [C[0] + dp[0], C[1] + dp[1], C[2] + dp[2], C[3] + dl_[0], C[4] + dl_[1], C[5] + dl_[2], C[6] + df, C[7] + dr]
 def hac(C, k, dl_=(0, 0, 0), df=0, dr=0, y=0): l = [C[3 + i] + dl_[i] for i in range(3)]; return [C[i] + (l[i] - C[i]) * k + (y if i == 1 else 0) for i in range(3)] + l + [C[6] + df, C[7] + dr]      # se acerca (k>0) a lo que mira
 C1 = cb("01"); C1V = V8([-.42, .05, -.02], [-.42, .02, 0], 0, 0); f1c = lambda t: [a + b * t for a, b in zip(C1, C1V)]
-C2G = V8([-9.5, 5.8, 6.6], [-.6, .60, 2.35], 46, 0)      # la alta del gancho: desde detrás del furgón y con más teleobjetivo, para que él se vea grande y la raya siga rodeándolo
+C2G = V8([-9.5, 5.8, 6.6], [-.6, .60, 2.75], 46, 0)      # la alta del gancho: desde detrás del furgón y con más teleobjetivo, para que él se vea grande y la raya siga rodeándolo
 def planos():
     C2, C3 = cb("02"), cb("03")
-    P = [(-9, .1, f1c, dict(b="01")), (T_RUN - .26, .86, dl(C2G, emp(C2G, (.6, -.3, -.2), (-.7, -.1, -.5)), T_RUN + .4, T_CIE), dict(b="02", ctr=([2.6, 1.0, 9.0], [-6, 5.6, 9.4]))), (T_CIE + .02, .66, dl(C3, hac(C3, .07, (-.02, .14, 0), 0, -3), T_LLA, T_V2), dict(b="03"))]
+    P = [(-9, .1, f1c, dict(b="01")), (T_RUN - .26, .86, dl(C2G, emp(C2G, (.6, -.3, -.2), (-.7, -.1, -.95)), T_RUN + .4, T_CIE), dict(b="02", ctr=([2.6, 1.0, 9.0], [-6, 5.6, 9.4]))), (T_CIE + .02, .66, dl(C3, hac(C3, .07, (-.02, .14, 0), 0, -3), T_LLA, T_V2), dict(b="03"))]
     # ---------- 7 a 14 (las frases 2 a 6, en planosA) ----------
     P += planosA(); C11, C12, C13, C14, C15, C16, C17, C18, C19 = [cb(n) for n in ("11", "12", "13", "14", "15", "16", "17", "18", "19")]; C22 = cb("22")
     P += [(T_V7, 1.45, dl(emp(C11, (-1.2, .5, .6), (-1.2, .5, 0)), emp(C11, (.6, -.3, -.4), (.3, -.4, 0)), T_V7 + 1.1, T_NAD), dict(b="11", ctr=([1.6, 11.5, 8.4], [17, 17.0, 8.2]))), (T_NAD + .05, 1.15, dl(C12, hac(C12, .09, (-.02, .04, 0)), T_NAD + 1.0, T_V8), dict(b="12", ctr=([26.6, 8.0, 9.5], [26.2, 2.6, 6.5]))),
-     (T_V8, 1.35, dl(hac(C13, -.02), hac(C13, .10, (.15, 0, 0)), T_V8 + 1.0, T_FAL), dict(b="13", ctr=([23.4, 7.2, .4], [30.6, 1.0, -9.6]), mira=([36.1, 1.45, -7.6], .42, .9))), (T_FAL - .18, .72, dl(emp(C14, (0, 0, 0), (-.06, 0, 0)), hac(C14, .08, (-.24, .02, 0)), T_FAL + .4, T_V9), dict(b="14")),
+     (T_V8, 1.35, dl(hac(C13, -.02), hac(C13, .10, (.15, 0, 0)), T_V8 + 1.0, T_FAL), dict(b="13", ctr=([27.7, 3.5, -5.2], [28.6, 1.5, -8.2]), mira=([36.1, 1.45, -7.6], .55, .9))), (T_FAL - .18, .72, dl(emp(C14, (0, 0, 0), (-.06, 0, 0)), hac(C14, .08, (-.24, .02, 0)), T_FAL + .4, T_V9), dict(b="14")),
      (T_V9, .62, dl(C15, hac(C15, .07), T_V9 + .5, T_FIJ), dict(b="15")), (T_FIJ - .02, .55, dl(hac(C15, .15, (-.14, .10, 0), 0, -4), hac(C15, .23, (-.16, .12, 0), 0, -6), T_FIJ + .3, T_V16), dict(b="15")),
      (T_V16, .95, dl(hac(C16, .02), hac(C16, .13, (-.05, 0, .1)), T_V16 + .7, T_V10), dict(b="16", ctr=([32.6, 2.1, -7.2], [19.2, 5.6, -2.0]))), (T_V10, .92, dl(hac(C14, -.02), hac(C14, .10, (.0, 0, 0)), T_V10 + .8, T_SEL), dict(b="14", ctr=([20.0, 5.4, -2.6], [33.0, 2.1, -7.0]))),
      (T_SEL - .16, .52, dl(C17, hac(C17, .13, (0, .02, 0), 0, -2), T_SEL + .2, T_PUM), dict(b="17")), (T_PUM + .13, .56, dl(C18, hac(C18, -.05, (0, .2, 0), 0, 2), T_PUM + .5, T_ARR - .5), dict(b="18", ctr=([34.2, 1.8, -6.2], [28.6, 3.4, -5.4]))),
@@ -43,7 +43,7 @@ def ambiente(t):
     act = [(a, d, n) for a, d, n, _ in _LZ]; vis = set()
     for j, (a, d, n) in enumerate(act):
         fin = act[j + 1][0] + act[j + 1][1] if j + 1 < len(act) else 1e9
-        if a - .02 <= t < fin:
+        if (T_RUN + .22 if n == "03" and j < 4 else a - .02) <= t < fin:      # el cono y los papeles del 03 ya están cuando la cámara alta llega (si no, aparecen de golpe a la vista)
             for p in B[n].get("props") or []:
                 q = json.dumps(p, sort_keys=True)
                 if q not in vis: vis.add(q); pr_.append(p)

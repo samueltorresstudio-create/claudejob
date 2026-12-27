@@ -171,5 +171,5 @@ def subt(t):
     r = ''
     for i, c in enumerate(CH_):
         nx = CH_[i + 1] if i + 1 < len(CH_) else None
-        if t >= c[0] - .04 and (not nx or t < nx[0] - .04): r = '' if ((nx and nx[0] - c[1] > .7 and t > c[1] + .35) or (not nx and t > c[1] + .5)) else c[2]
+        if t >= c[0] - .04 and (not nx or t < nx[0] - .04): r = '' if ((nx and nx[0] - c[1] > .7 and t > c[1] + .35) or (nx and c[2].startswith('A LA GR') and t > c[1] + .06) or (not nx and t > c[1] + .5)) else c[2]
     return r

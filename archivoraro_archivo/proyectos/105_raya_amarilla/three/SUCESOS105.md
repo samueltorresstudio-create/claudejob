@@ -17,7 +17,7 @@ Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpres
 | 14.84 | 4 | Pregunta; los vecinos miran al suelo |
 | 16.43 | 4 | Una brocha en alto entra por la izquierda; **S** le cae un goterón en el casco |
 | 17.39 | 4 | Es él, con la brocha levantada |
-| 18.37 | 4 | Coge la multa, la dobla y se la guarda con dos palmaditas; la señora no pierde detalle |
+| 18.37 | 4 | Coge la multa, la dobla y se la guarda con dos palmaditas; la brocha cae al cubo; la señora no pierde detalle |
 | 18.81 | 5 | La grúa entra marcha atrás y se engancha |
 | 20.06 | 5 | Tirón: la grúa a dos ruedas, chispas, portón abierto y billetes; el gruista rebota |
 | 21.77 | 5 | Los guardias bajan riéndose |
@@ -40,14 +40,14 @@ Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpres
 | 45.37 | 10 | **ESP** baja la luz, el sello gigante tiembla en el aire, la sombra crece |
 | 46.15 | 10 | **ESP** PUM: ola de tinta por la ventana, los coches vuelan, él sale despedido, el novio surfea con el ramo |
 | 48.15 | 10 | **S** el gorro le cae en la cabeza y los coches caen aparcados |
-| 49.04 | 10 | Faros entre el polvo; **S** se cuadran, el mecánico le hace una reverencia |
+| 49.04 | 10 | Faros entre el polvo; **S** se cuadran, el mecánico se inclina y da una palmada en el capó |
 | 49.83 | 11 | Sale; la cámara se mete en el retrovisor |
 | 51.13 | 11 | El espejo llena la pantalla: el recuerdo |
 | 51.98 | 11 | Señala su coche; el funcionario ni mira |
 | 54.82 | 11 | Billetes al mostrador; se queda pensando |
 | 55.37 | 11 | Se le ocurre |
 | 55.87 | 12 | Se sale por el retrovisor de dentro: él conduciendo |
-| 58.62 | 12 | La multa balanceándose: PAGADO |
+| 58.23 | 12 | La multa, que colgaba del revés (en blanco), da la vuelta: PAGADO (se lee desde 58.4) |
 | 60.18 | 13 | Aparca torcido; el cartel se descuelga; salta de la cabina |
 | 61.88 | 13 | **S** los mismos dos dedos que el guardia; guiño y al bar |
 | 63.46 | 14 | La señora deja el cubo y mira a los lados, media raya ya pintada |
