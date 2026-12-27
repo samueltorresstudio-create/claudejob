@@ -6,4 +6,4 @@ cp $R/82_cabezas_carton/video/{page_q.html,caras82.js,chars82.js} $R/83_tanque_c
 cp $H/*.js $H/*.html $W/; cp $H/*.py $W/ 2>/dev/null || true
 cp $R/personajes_v2/{repartos_hoja.js,caras_frente.js,ojos_hoja.js,parpadeo_hoja.js} $W/; sed -i 's/comp100/comp102/' $W/caras_frente.js; python3 $R/personajes_v2/poner.py $W/comp102.html $W/reparto102_v3.js >/dev/null
 # personajes nuevos (pjn.js): siempre los últimos; se encienden con PJN=1
-grep -q 'pjn.js' $W/comp102.html || sed -i 's#</body>#<script src="pjn.js"></script></body>#' $W/comp102.html
+grep -q 'src="pjn.js"' $W/comp102.html || sed -i 's#</body>#<script src="pjn.js"></script></body>#' $W/comp102.html

@@ -35,3 +35,4 @@ Mira tiras de fotogramas SEGUIDOS de cada acción, no solo fotos sueltas. No lan
 Qué has hecho, tiempos de cada frase y de cada suceso (para el sonidista), segundos de los cortes y del momento especial, orden exacta de render y puntos flojos. No hagas commit ni toques `CONTEXTO.md`.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- **Sombras en la cara (27-12-2026, 102):** nada de sombras duras, moradas ni franjas sobre la cara; blanca, con un gris suave en el borde del lado del trazo gordo.

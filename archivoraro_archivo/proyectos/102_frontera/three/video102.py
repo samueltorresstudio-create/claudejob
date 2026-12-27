@@ -40,7 +40,7 @@ LINES = [      # guion v2 (27-12-2026)
  ("Entonces el mejor guardia se sienta encima toda la noche… y amanece en el extranjero, con silla y todo.", 5.6, {9: .52, 13: .30}, .22),
  ("Lo detienen por no llevar papeles.", 2.1, {}, .55),
  ("Pero… ¿para qué?", 1.15, {0: .28}, .62),
- ("Trescientas noches después, la raya se traga una cárcel, y un preso se despierta en otro país… donde no ha hecho nada.", 6.7, {2: .15, 8: 1.05, 16: .34}, .52),
+ ("Trescientas noches después, la raya se traga una cárcel, y un preso se despierta en otro país… donde no ha hecho nada.", 6.7, {2: .15, 8: 1.30, 16: .34}, .52),
  ("Lo sueltan, le piden perdón y le devuelven el cinturón.", 3.25, {}, .34),
  ("Resulta que el hombre de la frontera es su hermano.", 2.75, {}, .34),
  ("Como no podía sacarlo de la cárcel… sacó la cárcel del país.", 3.5, {6: .20}, .36),
