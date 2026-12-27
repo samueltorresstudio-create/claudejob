@@ -154,11 +154,18 @@ def recuerdo(t):
 # ================= 12 · PAGÓ LA MULTA =================
 C21L = (lambda F: [[F[0] - B["21"]["furgon"]["p"][0], F[1], F[2] - B["21"]["furgon"]["p"][2] + 1.75], [F[3] - B["21"]["furgon"]["p"][0], F[4], F[5] - B["21"]["furgon"]["p"][2] + 1.75], F[6], F[7]])(cb("21"))
 E21 = [2.06, 2.70, 1.75]; R21 = math.atan2(C21L[0][0] - E21[0], C21L[0][2] - E21[2]); T_ESP2 = T_V12 + .72
+def _rx(a): c, s = math.cos(a), math.sin(a); return [[1, 0, 0], [0, c, -s], [0, s, c]]
+def _ry(a): c, s = math.cos(a), math.sin(a); return [[c, 0, s], [0, 1, 0], [-s, 0, c]]
+def _mm(A, B): return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+def girado(a, b, q, o): M_ = _mm(_rx(a), _ry(b)); return [o[i] + sum(M_[i][j] * q[j] for j in range(3)) for i in range(3)]
+def papel(a, b, ry): m = _mm(_mm(_ry(ry), _mm(_rx(a), _ry(b))), [[0, 1, 0], [0, 0, 1], [1, 0, 0]]); y = math.asin(max(-1, min(1, m[0][2]))); return [math.atan2(-m[1][2], m[2][2]), y, math.atan2(-m[0][1], m[0][0])]      # la hoja (tumbada) puesta de pie y pegada a la multa
 def al_volante(t, s):
     if not visto(t, T_V12 - .02, T_BAJ + .02): return
     s.ex["cabina"] = 1; m = T_MU2 - .12; ri = .5 + .5 * math.sin(t * 15)
     dentro(t, s, "piH", dict(c=[(0, "k_deadpan"), (T_V12 + .7, "k_chulo"), (T_PM - .25, "k_guinio"), (m + .2, "k_pillo"), (T_V13 + .15, "k_contento")], le=[(0, -2), (T_COM + .6, 5), (T_PM - .3, -4), (T_APA + .12, 11)], lk=[(0, (.1, 0)), (T_COM + .3, (-.5, .1)), (T_COM + .9, (.3, 0)), (T_PM - .3, (0, 0)), (m, (.9, .3)), (m + .5, (.1, 0)), (T_V13, (.7, 0))], ti=[(0, 0), (T_COM + .3, -6), (T_COM + .9, 7), (T_PM - .3, -8), (m, 7), (T_V13, 0)], be=[(0, 0), (T_COM + .6, 20), (m, -14)], imp=[(T_PM - .25, .05), (T_APA + .12, -.10)]), zB=B["21"]["chars"][0].get("zBias", .16), vol=1); s.ex["furgon"]["vol"] = 0
-    x = furgon_dep(t); s.rot["multaR"] = [round(.10 * math.sin(t * 5.1) + .16 * golpe(t, T_MU2 - .05, 3, 9) + .5 * golpe(t, T_APA + .12, 2.5, 9), 4), 0, 0]
+    # la multa cuelga del revés (papel en blanco) y no se lee PAGADO hasta que la voz dice «pagó la multa»: ahí gira
+    a = .10 * math.sin(t * 5.1) + .16 * golpe(t, T_MU2 - .05, 3, 9) + .5 * golpe(t, T_APA + .12, 2.5, 9); u = lin(T_PM + .04, T_MU2 - .02, t); th = pi * back(u ** 1.7, 1.3) + .16 * math.sin(t * 3.7) * (1 - u); s.rot["multaR"] = [round(a, 4), round(th, 4), 0]
+    if th < 2.9: x = furgon_dep(t); s.ob.append(dict(k="hoja", p=Fv(t)(girado(a, th, [.0135, -.30, 0], [1.93, 2.64, 1.75])), r=papel(a, th, x["ry"]), s=1.55, fijo=1))
     if t < T_ESP2: F = Fv(t); s.ex["espejo"] = dict(p=F(E21), r=[0, round(R21, 4), 0], s=.26)
 # ================= 13 · UN CAFÉ =================
 T_BAJ = T_APA + .22; P22 = bf("22", "pi")

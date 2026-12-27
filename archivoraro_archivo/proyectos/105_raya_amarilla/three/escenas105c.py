@@ -68,6 +68,7 @@ def municipal(t, s):
     for a, h in HU: salpica(s, a, [h[0], .04, h[1]], 3, 280 + int(a * 7) % 40, (-.3, 1.3, .2), .9, .4, .4)
     if visto(t, tr, tr + .5): vuelan(s, tr, [f[0] + .1, 1.0, f[1] + .1], [.4, 2.2, .4], 4, 290, .4, 1.5, .5, 6, 0, "hoja")
 # ================= 4 · LEVANTA LA MANO =================
+BCAE = lambda u: arco(u, 0, 1, [P6["pi"][0] + .55, 1.55, P6["pi"][1] + .25], [CU6[0] - .02, CU6[1] + .50, CU6[2]], .25)      # de la mano al cubo
 def levanta(t, s):
     if visto(t, T_V4 - .10, T_V5 + .60):
         p = T_PRE + .35; m = T_MAN; q = [(0, (-.02, -.1))]; f = lambda w, a: camino(t, [(0, *a), (T_DOB + .1, *a), (T_DOB + .6, *a), (999, *a)])[0]
@@ -80,7 +81,7 @@ def levanta(t, s):
             da = T_DOB - .20; do = T_DOB + .16; gu = T_DOB + .55; pa = gu + .22
             c = pj(s, "pi", "piD", fp, dict(c=[(0, "k_chulo"), (m, "k_deadpan"), (T_DOB, "k_contento"), (do + .1, "k_orgullo"), (pa, "k_pillo")], L=[(0, (-.30, .76)), (m - .1, (-.40, .90)), (da - .1, (.10, 1.0)), (da, (.46, 1.06)), (do, (-.02, 1.02)), (gu, (-.10, .84)), (pa, (-.04, .72)), (pa + .14, (-.18, .84)), (pa + .28, (-.04, .72))], R=[(0, (.10, 1.86)), (m - .12, (.12, 1.70)), (m, (.14, 2.06)), (T_DOB - .06, (.44, 1.62)), (T_DOB + .08, (.42, 1.0)), (do, (.14, 1.04)), (gu, (.02, .82)), (pa, (.32, .76))], le=[(0, -5), (m, 6), (da, 8), (do, -4), (gu, 5), (pa, -5)], lk=[(0, (.8, 0)), (m + .2, (.6, 0)), (do, (.1, -.8)), (gu, (.1, -.9)), (pa, (0, 0)), (pa + .3, (-.6, .1))], ti=[(0, 5), (m, -7), (da, 6), (do, -6), (pa, 7)], be=[(0, 10), (m, -26), (do, 10), (pa, -14)], imp=[(m, .07), (pa, -.05), (pa + .28, -.05)]), legs=lg if k > .08 else None, oR=O("brocha", 1.1, 180, arriba=1) if t < T_DOB else O("multaD", .8) if do + .06 < t < gu + .06 else None, oL=O("multa", .66, -4) if visto(t, da + .02, do + .06) else None)
             if t < T_DOB: [salpica(s, T_BRO + .3 + j * .5, [fp[0] + .2, 2.4, fp[1] + .1], 2, 300 + j, (0, .1, .2), .3, .5, .6) for j in range(4)]
-    if visto(t, T_DOB - .02, T_V5 + 1.0): u = lin(T_DOB, T_DOB + .16, t); s.ex["brocha"] = dict(p=[CU6[0], round(.24 + 1.2 * (1 - u * u), 3), CU6[2] - .02], r=[0, .2, .3], s=.62); salpica(s, T_DOB + .16, [CU6[0], .6, CU6[2]], 9, 310, (0, 2.0, .3), 1.2, .5, .6)
+    if visto(t, T_DOB - .02, T_V5 + 1.0): u = lin(T_DOB, T_DOB + .20, t); w_ = 9 * golpe(t, T_DOB + .16, 6, 20); s.ch.append(ob("brochaC", "brocha", BCAE(u), HB * .56, 14 + 150 * (1 - u) + w_, (0, 404), zBias=.2 if u >= .6 else 1.1, goteo=1)); salpica(s, T_DOB + .16, [CU6[0], .6, CU6[2]], 9, 310, (0, 2.0, .3), 1.2, .5, .6)
 # ================= 5 · SOLO UN RECTÁNGULO =================
 def vacio(t, s):
     if visto(t, T_GUA - .5, T_V7 + .45):
