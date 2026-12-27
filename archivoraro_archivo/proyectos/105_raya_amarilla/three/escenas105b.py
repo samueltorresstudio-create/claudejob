@@ -4,7 +4,7 @@ def _tab(T, h): h %= 24; i = max(j for j in range(len(T) - 1) if T[j][0] <= h); 
 def nor3(v): n = math.sqrt(sum(x * x for x in v)); return [x / n for x in v]
 OFIC = ("13", "14", "15", "17", "20b")
 def luz_de(n):
-    s = B[n]; q = s if (n not in OFIC or "luzD" in s) else dict(B["13"], hora=s["hora"]); h = s["hora"]; dia = ss(5.5, 8, h) * (1 - ss(18, 20.5, h)); return dict(hora=h, luzD=nor3(q.get("luzD") or _tab(_DIR, h)), hemiI=q.get("hemiI", 1), solI=q.get("solI", 1), niebla=q.get("niebla", 1), haz=q.get("haz", 0), vin=q.get("vin") if q.get("vin") is not None else (.74 if n in OFIC else .66 - .36 * dia))
+    s = B["01" if n in ("21", "22") else n]; q = s if (n not in OFIC or "luzD" in s) else dict(B["13"], hora=s["hora"]); h = s["hora"]; dia = ss(5.5, 8, h) * (1 - ss(18, 20.5, h)); return dict(hora=h, luzD=nor3(q.get("luzD") or _tab(_DIR, h)), hemiI=q.get("hemiI", 1), solI=q.get("solI", 1), niebla=q.get("niebla", 1), haz=q.get("haz", 0), vin=q.get("vin") if q.get("vin") is not None else (.74 if n in OFIC else .66 - .36 * dia))
 def emp(C, dp, dl_=(0, 0, 0), df=0, dr=0): return [C[0] + dp[0], C[1] + dp[1], C[2] + dp[2], C[3] + dl_[0], C[4] + dl_[1], C[5] + dl_[2], C[6] + df, C[7] + dr]
 def hac(C, k, dl_=(0, 0, 0), df=0, dr=0, y=0): l = [C[3 + i] + dl_[i] for i in range(3)]; return [C[i] + (l[i] - C[i]) * k + (y if i == 1 else 0) for i in range(3)] + l + [C[6] + df, C[7] + dr]      # se acerca (k>0) a lo que mira
 C1 = cb("01"); C1V = V8([-.42, .05, -.02], [-.42, .02, 0], 0, 0); f1c = lambda t: [a + b * t for a, b in zip(C1, C1V)]
@@ -77,7 +77,7 @@ def aparta(s):      # nada suelto (gotas, hojas, billetes) pasa por delante de u
     for c in s.ch:
         if "who" in c: ft = P3(c["foot"]); z, x, y = pr_([ft[0], ft[1] + c["H"] * .76, ft[2]]); L.append((z, x / z, y / z, CARA_R.get(c["who"], .30) / z)) if z > .3 else 0
     for o in s.ob:
-        if o["k"] in ("gotaY", "gotaR", "hoja", "billete"):
+        if o["k"] in ("gotaY", "gotaR", "hoja", "billete") and not o.pop("fijo", 0):
             z, x, y = pr_(o["p"])
             if z > .1:
                 for a, X, Y, R in L:
