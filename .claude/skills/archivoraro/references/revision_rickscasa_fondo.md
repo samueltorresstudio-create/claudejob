@@ -102,3 +102,6 @@ El usuario pidió «recrea un personaje de cada vídeo que te pasé y compara».
 10. **El mismo sitio cambia de luz** (salón de día, de noche y al atardecer), y entre medias vistas raras: desde arriba, corte de la calle, primerísimo plano de un objeto.
 
 **Lista para cada escena:** ¿se ven dos paredes? ¿un color + neutro? ¿sombra encima de alguien? ¿esquinas más oscuras que el centro? ¿5 objetos? ¿algo gigante o muy cerca? ¿el suelo llega abajo?
+
+## 11 bis. TORSO (27-12-2026)
+Barbilla → cadera = 0,90–1,02 del ancho de la cabeza; ancho del torso 0,60 (delgados) a 1,0 (guardia). Bajo del cuerpo curvo. Hecho en `pjn.js` (`ALTO`).

@@ -1331,3 +1331,6 @@ Datos de esta versión:
 
 
 **102, 27-12-2026:** «Noto como que los personajes son pequeñitos». Hecho: todos un 18 % más grandes dentro del mundo (`KP=1.18` en `boc102.py`; puertas y muebles igual) y cámara más cerca y centrada en ellos (`ACERCA`, `MIRA_X`, `PIES`). Bocetos `v7_sueltos/`, hoja `102_v7_mas_grandes.jpg`. OJO al animar: `motor102.py` tiene su propia tabla `MD` con las medidas viejas; ponerle la misma escala. Sigue esperando el «sí» al guion v2 y el MP3.
+
+
+**102, 27-12-2026:** «¿Los torsos son más pequeños? Compara con los del vídeo». Era verdad: barbilla → cadera = 0,90–1,02 del ancho de la cabeza en los suyos, 0,67–0,71 en los nuestros. Corregido en `pjn.js` (`ALTO`, `torso()`, solo con TRAZO; `TORSO0=1` = como antes): 0,94–0,98, un 6–8 % más anchos y bajo del cuerpo redondeado. `KP` baja a 1,12 porque ahora son más altos. Bocetos `v8_sueltos/`, hojas `102_v8_torsos.jpg` y `estudio/torsos.jpg` (código `three/estudio/torsos.js`). Sigue esperando el «sí» al guion v2 y el MP3.
