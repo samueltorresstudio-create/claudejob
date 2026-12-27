@@ -44,3 +44,5 @@ Archivos nuevos `video102.py`, `escenas102.py`, `render102.js`, `pistas102.py`, 
 
 ## Sonidista
 Cuando el animador entregue los tiempos.
+
+## 27-12-2026: GUION v2 (manda). `textos/guion_102_frontera.txt`. No animar hasta el «sí» del usuario al guion. Planos que caen: 11, 12, 12b, 16. Nuevos: 2 («cuatro palos y una cuerda»: el guardia mira la raya tan tranquilo), 10 («¿para qué?»: el hombre se va con el poste, mirada a cámara), 11 (la raya se traga la cárcel: MOMENTO ESPECIAL 2, el muro pasa por encima de la cuerda), 13 (el hermano sale y el hombre lo espera con el poste al hombro), 14 (la cárcel entera, ya al otro lado).

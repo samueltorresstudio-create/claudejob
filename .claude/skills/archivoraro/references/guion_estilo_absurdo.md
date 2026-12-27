@@ -28,3 +28,22 @@ Por qué funciona:
 7. **Él GANA.** Sin violencia, sin armas, sin moraleja. Y empalma con el principio.
 Cómo inventar una: empezar por lo que quiere conseguir → buscar la acción más tonta y lenta que lo consiga → contarlo al revés.
 
+# ⭐⭐ LOS CINCO GUIONES DE RICKSCLIPS MEDIDOS (27-12-2026, «analiza los guiones de los vídeos y monta el guion nuestro perfecto»)
+Mina con oro disparado, túnel de la cárcel al banco, cocinero y aceite, celda rosa, muebles movidos. Voz transcrita entera. Copiar la FORMA, nunca historias ni frases.
+
+| | Los suyos | Nuestro 102 v1 | 102 v2 |
+|---|---|---|---|
+| Palabras por frase | 12–17 | 7 | 12 |
+| La explicación llega al | 71–87 % (4 de 5; el de la mina la da al 15 % y guarda otro giro para el final) | 63 % | 78 % |
+| Palabras después de la explicación | 32–69 | 73 | 46 |
+
+1. **Gancho = acción + algo que no cuadra** en una frase («cava un túnel… pero no da a la calle»). La segunda frase ya aprieta la rareza.
+2. **Frases LARGAS y encadenadas** con «pero», «así que», «entonces», «hasta que», «y para cuando»: cada una empuja a la siguiente. Nada de telegramas de 3–5 palabras seguidos (los nuestros sonaban a lista). Las muy cortas se guardan para el golpe: «Pero… ¿para qué?».
+3. **La pregunta del espectador la dice el narrador o un personaje** («¿estás haciendo sopa?», «¿para qué?»).
+4. **Alguien con autoridad se burla** con una frase entre comillas. 1–3 diálogos, nunca más.
+5. **Números y cosas concretas:** 15 minutos, 3 de la mañana, el último billete de 100. Nunca «mucho» ni «grande».
+6. **Peligro a la mitad** que parece hundir el plan (registro, abordaje, guardia con bate).
+7. **Primero se VE el resultado imposible y después se explica.** El colchón está vacío → «resulta que…». Nosotros lo hacíamos al revés: explicábamos (tiene un hermano preso) y luego enseñábamos.
+8. **Explicación en 1–2 frases** y con un giro de palabras: la acción tonta era el camino corto. Modelo propio: «Como no podía sacarlo de la cárcel… sacó la cárcel del país».
+9. **Se acaba enseguida:** una frase de remate y bucle. Sin epílogo (fuera «por fin juntos en casa»).
+

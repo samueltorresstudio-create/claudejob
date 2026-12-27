@@ -1323,3 +1323,5 @@ Datos de esta versión:
 
 
 **102, 26-12-2026: el usuario dice «Monta el vídeo de la frontera» = «SÍ» a la fase 2.** Se hace el vídeo ENTERO sin voz (falta su MP3), con los personajes `PJN=1 TRAZO=1` y los escenarios corregidos según el apartado 11. Encargo al día en `102_frontera/ENCARGO_FASE2.md` (añadido final). Reparto: decorador (escenarios) y animador a la vez; luego sonidista, render, comprobador y revisor.
+
+**102, 27-12-2026:** «Antes analiza los guiones de los vídeos y monta el guion nuestro perfecto». Animación PARADA (hay un principio hecho con el guion viejo: `three/{video102,escenas102,motor102}.py`, a medias). Análisis en `references/guion_estilo_absurdo.md` (final). Guion v2 en `textos/guion_102_frontera.txt`, enviado; ESPERA SU «SÍ» y su MP3. Cambios de planos con el v2: fuera 11 (robar un metro), 12/12b (a trescientos metros, su hermano) y 16 (juntos en casa); nuevos: «cuatro palos y una cuerda», «¿para qué?», la raya se traga la cárcel, y el hombre esperando fuera con el poste al hombro. El decorador sigue con los escenarios.
