@@ -33,8 +33,9 @@ def en(C, X, D):   # pies en el suelo: a D metros de la cámara (en horizontal) 
 def rayaX(x): return (12.59 + 3.76 - x) / 23.8   # avance de la raya para que la punta esté en esa x (lado de la cámara)
 def girar(v, r):   # Euler XYZ de three.js
     x, y, z = v; a, b, c = r; x, y = x * math.cos(c) - y * math.sin(c), x * math.sin(c) + y * math.cos(c); x, z = x * math.cos(b) + z * math.sin(b), -x * math.sin(b) + z * math.cos(b); return [x, y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)]
-MAN = dict(luzD=[.42, .88, .36])   # sol alto de la mañana: el furgón y la acera del banco quedan al sol
-OFI = dict(hemiI=1.35, vin=.55)
+MAN = dict(luzD=[.80, .80, .30], hemiI=.66, solI=1.3, niebla=2.2)   # sol alto de la mañana: el furgón y la acera del banco quedan al sol
+OFI = dict(luzD=[-.9, .165, .06], hemiI=.95, solI=1.7, vin=.34, haz=.07, hide=['banco', 'casas', 'letrasB', 'relojB', 'vent', 'acera0'])
+def gorro(p, rot, H=1.56): return dict(hatOf='pi', id='gorro', foot=p, rot=rot, H=H, zBias=.4)   # el gorro de papel volando
 def quieto(who, a=.34, y=.76): return M(who, -a, y, "L"), M(who, a, y, "R")
 def cabeza(C, c):   # centro y ancho de la cabeza en pantalla (tanto por ciento del cuadro)
     w = c["who"]; H = c["H"]; ft = P3(c["foot"]); lg, tor, sx = LEG[w]; hy = c.get("legIK", {}).get("hip", [0, 0])[1]; lg = lg if hy < 20 else MD[w][2] + (LEG[w][0] - MD[w][2]) * (1 - min(1, hy / 250)) - hy
@@ -42,8 +43,10 @@ def cabeza(C, c):   # centro y ancho de la cabeza en pantalla (tanto por ciento 
 AGA = dict(hip=[0, 330], L=[-150, 0], R=[150, 0], rotL=-10, rotR=10, kneeOut=.9)
 S = []
 def E(name, C, hora, sub, chars, **k):
-    p, l, fov = C[:3]; S.append(dict(name=name, p=p, l=l, fov=fov, roll=C[3] if len(C) > 3 else 0, hora=hora, sub=sub, chars=chars, t=k.pop("t", 2.0), **k))
-    print(name, '  '.join('%s %.0f%% (%d,%d)' % (c["who"], *(lambda a: (a[2], a[0], a[1]))(cabeza(C, c))) for c in chars if "svgx" not in c), file=sys.stderr)
+    p, l, fov = C[:3]
+    if "pisa" not in k: k["pisa"] = [[c["foot"][0], P3(c["foot"])[1], P3(c["foot"])[2], .34] for c in chars if "who" in c and not c.get("sinpisa")]
+    S.append(dict(name=name, p=p, l=l, fov=fov, roll=C[3] if len(C) > 3 else 0, hora=hora, sub=sub, chars=chars, t=k.pop("t", 2.0), **k))
+    print(name, '  '.join('%s %.0f%% (%d,%d)' % (c["who"], *(lambda a: (a[2], a[0], a[1]))(cabeza(C, c))) for c in chars if "who" in c), file=sys.stderr)
 O = lambda k, s=1, r=0, **x: dict(k=k + "105", s=s, r=r, **x)
 def gotas(p, n, r, sd, k="gotaY", s=1., up=1.):
     o = []
@@ -56,75 +59,87 @@ FD = dict(p=[26, .02, -9.6], ry=-pi / 2)
 def marco(P, ry):
     c, s = math.cos(ry), math.sin(ry); return lambda q: [round(P[0] + q[0] * c + (q[-1] - 1.75) * s, 3)] + ([q[1]] if len(q) == 3 else []) + [round(P[2] - q[0] * s + (q[-1] - 1.75) * c, 3)]
 # ---------------- 01 y 23: el mismo encuadre ----------------
-def gancho(T):
-    return (T([-1.05, .42, 5.95]), T([-.55, .62, 3.2]), 72, 3)
-BR = [.30, .0, .42]
-def agachado(C, who, cara, tip, ry=0, S_=1.75, X=705, D=2.62, **k):   # en cuclillas detrás de la raya, con la brocha gigante de verdad (3D) entre él y la lente
-    f = en(C, X, D); r = [BR[0], ry, BR[2]]; m = girar([0, .52 * S_, 0], r); q = [tip[i] + m[i] for i in range(3)]
-    return PH(who, f, cara, k.pop("L", mano(C, who, f, q, "L", -5, (0, 330), front=1)), k.pop("R", M(who, .34, .62, "R", front=1)), lean=-5, look=[-.5, -.5], legIK=AGA, **k), dict(p=tip, r=r, s=S_)
-C = gancho(lambda q: q); ch, b = agachado(C, "pi", "k_chulo", [-.92, .02, 4.22])
-E("01_F0", C, 9.5, "PINTÓ UNA RAYA", [ch], raya=rayaX(-.92), brocha=b, cubo=dict(p=[-1.55, 0, 4.72], s=.95, ry=.4), obj3=gotas([-1.1, .0, 4.6], 6, .30, 3, s=.36, up=.5), **MAN)
-C = ([-8.6, 7.6, 9.6], [-.2, .9, 1.3], 56, 0)
-E("02_raya_cerrada", C, 9.6, "ALREDEDOR DE UN FURGÓN BLINDADO", [PH("pi", [-4.9, 4.6], "k_chulo", M("pi", -.44, .62, "L"), M("pi", .3, .78, "R"), oL=O("brocha", 1.0, 8, goteo=1)), PH("se", [-6.2, -1.3], "k_sospecha", M("se", -.1, .95, "L", front=1), M("se", .3, .72, "R"), oL=O("bolso", .72)), PH("no", [5.2, -2.0], "k_preocupado", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), oR=O("ramo", .7)), PH("mo", [6.7, 3.0], "k_aburrido", *quieto("mo")), PH("gg", [-.75, -4.7], "k_contento", *quieto("gg")), PH("gl", [.85, -4.75], "k_deadpan", *quieto("gl"))], raya=1, cubo=dict(p=[-5.6, 0, 4.0]), pedestal=1)
-C = ([-3.75, 1.45, 7.0], [-2.1, 1.62, 3.0], 52, 2); f = [-2.95, 4.75]
-E("03_llama", C, 9.8, "Y LLAMÓ A LA GRÚA", [PH("pi", f, "k_chulo", M("pi", -.42, 1.12, "L", front=1), M("pi", .34, .74, "R"), tel=1, look=[.4, .2], head=[0, 0, 7], oL=O("brocha", .95, 10, goteo=1))], raya=1, cubo=dict(p=[-2.1, 0, 4.7]))
+def ryC(C): r = cam_(*C)[2]; return round(-math.atan2(r[2], r[0]), 3)   # giro para que algo del suelo quede de cara a la cámara
+def enZ(C, X, z):   # punto del suelo que cae en la columna X de la pantalla y a esa z
+    p, f, r, u, k = cam_(*C); q = (X - 540) / k; d = [f[0] + r[0] * q, f[2] + r[2] * q]; t = (z - p[2]) / d[1]; return [round(p[0] + d[0] * t, 3), round(z, 3)]
+def ob(k, foot, H, rot=0, pivot=(0, 0), **o):   # objeto dibujado suelto en el mundo (ob2 en comp105.html); H = metros de 1700 unidades
+    ex = {q: o.pop(q) for q in ("zBias", "noCast", "shOp", "libre", "id") if q in o}; return dict(ob2=dict(k=k + "105", **o), foot=P3(foot), H=H, rot=rot, pivot=list(pivot), somP=0, **dict(dict(id="o_%s_%d" % (k, random.randrange(10**6)), zBias=.5, noCast=True), **ex))
+def gancho():
+    return ([5.45, .52, 6.40], [1.35, .74, 0], 64, 2)
+def agachado(C, who, cara, tip, alto=1.30, rot=9, X=690, D=2.95, H=1.56, **k):   # en cuclillas detrás de la raya, con el puño rodeando el cuello de la brocha gigante. La brocha es el mismo dibujo que las demás
+    D = max(D, pr(C, [tip[0], 0, tip[1]])[2] + .22); f = en(C, X, D); E_ = alto / 666; _, _, r, u, _ = cam_(*C); s, c = math.sin(rad(rot)) * 404 * E_, math.cos(rad(rot)) * 404 * E_; q = [tip[0] + r[0] * s, .0 + c, tip[1] + r[2] * s]; p = C[0]; v = [p[i] - q[i] for i in range(3)]; n = math.sqrt(sum(a * a for a in v)); g = [q[i] + v[i] / n * .22 for i in range(3)]
+    return [PH(who, f, cara, mano(C, who, f, q, "L", -5, (0, 330), front=1), k.pop("R", M(who, .34, .62, "R", front=1)), lean=-5, look=[-.5, -.5], legIK=AGA, libre=[q + [.10]], **k), ob("brocha", tip, alto / 666 * 1700, rot, (0, 404), apoyo=1, zBias=1.1), dict(ob("puno", g, H * .97, rot, zBias=.6, dir=-1))]
+P_ = lambda k, x, z, ry=0, s=1, y=None: dict(k=k, p=[round(x, 3), round(suelo(x, z) + .004 if y is None else y, 3), round(z, 3)], ry=ry, s=s)
+def primera(C, who, cara, sub, name, extra, hora=9.5, **k):
+    tip = enZ(C, 285, 4.12); T3 = enZ(C, 925, 3.55)
+    ch = agachado(C, who, cara, tip) + [ob("cubo", T3, 2.35, 0, (0, 470), suelo=1, zBias=.3), ob("charco", en(C, 760, 1.30), 1.1)] + extra
+    f = P3(ch[0]["foot"]); E(name, C, hora, sub, ch, raya=rayaX(tip[0] + .05), gobo=[dict(k="rama", q=[f[0] - .15, .75, f[2]], s=.8, d=7, g=35), dict(k="rama", q=[f[0] + .7, 0, f[2] + 1.7], s=.9, d=8, g=-30)],
+      props=[P_("tapa", *en(C, 230, 1.42), .3, .62), P_("hoja", *en(C, 400, 1.18), 1, .9), P_("hoja", *en(C, 960, 1.62), 2.4, .9), P_("colilla", *en(C, 760, 1.55), .6, .9), P_("tique", *en(C, 560, 1.48), ryC(C) + .3, .9), P_("charcoA", *en(C, 900, 1.05), ryC(C), .3)], **MAN, **k)
+C = gancho()
+primera(C, "pi", "k_chulo", "PINTÓ UNA RAYA", "01_F0", [PH("se", en(C, 985, 8.3), "k_sospecha", M("se", -.1, .95, "L", front=1), M("se", .3, .72, "R"), oL=O("bolso", .72), look=[-.8, -.2])])
+C = ([-8.2, 7.2, 8.9], [.1, .1, 1.5], 58, 0)
+E("02_raya_cerrada", C, 9.6, "ALREDEDOR DE UN FURGÓN BLINDADO", [PH("pi", en(C, 250, 7.4), "k_chulo", M("pi", -.44, .62, "L"), M("pi", .3, .78, "R"), oL=O("brocha", 1.0, 8, goteo=1)), PH("se", en(C, 470, 13.9), "k_sospecha", M("se", -.1, .95, "L", front=1), M("se", .3, .72, "R"), oL=O("bolso", .72)), PH("no", [6.4, -1.0], "k_preocupado", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), oR=O("ramo", .7)), PH("gg", [-.75, -4.7], "k_contento", *quieto("gg")), PH("gl", [.85, -4.75], "k_deadpan", *quieto("gl")), PH("mo", en(C, 960, 8.6), "k_sorpresa", *quieto("mo"), look=[-.7, -.6])], raya=1, cubo=dict(p=[-4.9, 0, 5.0]), pedestal=1, **MAN)
+C = ([-3.75, 1.35, 7.2], [-2.0, 1.40, 3.0], 56, 2); f = en(C, 560, 2.95)
+E("03_llama", C, 9.8, "Y LLAMÓ A LA GRÚA", [PH("pi", f, "k_chulo", M("pi", -.50, 1.02, "L", front=1), M("pi", .34, .74, "R"), tel=1, look=[.4, .2], head=[0, 0, 7], oL=O("brocha", .95, 10, goteo=1))], raya=1, props=[P_("cubo", *en(C, 850, 2.1), .5, .8), P_("charco", *en(C, 560, 2.0), .5, .7)], **MAN)
 # ---------------- BANCO ----------------
-C = ([.35, 1.95, -.85], [.10, 2.42, -5], 54, 0); fg, fl = [-.80, -4.75], [1.0, -4.85]
-E("04_dos_minutos", C, 9.9, "SON DOS MINUTOS", [PH("gg", fg, "k_contento", M("gg", -.40, .82, "L"), M("gg", .02, 1.50, "R", front=1), look=[.3, .1], oR=O("dos", 1.05, 0)), PH("gl", fl, "k_deadpan", mano(C, "gl", fl, [.42, 2.16, -4.45], "L", 0), M("gl", .30, .86, "R"), oL=O("boli", .9), look=[-.4, -.5])], pedestal=[.08, .80, -4.62])
+C = ([.45, 2.05, .30], [.08, 2.10, -5], 58, 0); fg, fl = en(C, 235, 4.3), en(C, 850, 4.4); fg[1] = max(fg[1], -4.95); fl[1] = max(fl[1], -4.95)
+E("04_dos_minutos", C, 9.9, "SON DOS MINUTOS", [PH("gg", fg, "k_contento", M("gg", -.36, .82, "L"), M("gg", .56, 1.22, "R", front=1), look=[.3, .1], oR=O("dos", 1.25, 0)), PH("gl", fl, "k_deadpan", mano(C, "gl", fl, [.46, 2.02, -4.35], "L", 0), M("gl", .30, .86, "R"), oL=O("boli", .9), look=[-.4, -.5])], pedestal=[.10, .80, -4.55], **MAN)
 # ---------------- EL MUNICIPAL ----------------
-C = ([.05, .50, 7.0], [.30, 1.30, 3.0], 60, -3); f = [.05, 4.22]
-E("05_pisa", C, 10.1, "SI HAY RAYA, HAY MULTA", [PH("mu", f, "k_sospecha", M("mu", -.60, 1.02, "L", front=1), M("mu", .46, .92, "R", front=1), lean=26, look=[.5, -1], legIK=dict(hip=[-90, 70], L=[-100, 0], R=[120, 0]), botas=["#ffc800", "#ffc800"], oL=O("taco", .72), oR=O("boli", .8))], raya=1, huellas=[[-.75, 4.95, -1.35], [-1.35, 4.60, -1.35], [-1.95, 5.02, -1.3], [-2.55, 4.68, -1.35], [-3.2, 5.1, -1.3]], obj3=gotas([-.1, .0, 4.45], 11, .75, 8, s=.5, up=.5), **MAN)
-C = ([-.35, 1.62, 7.45], [.10, 1.66, 3], 58, 0); f = en(C, 285, 2.75); fm = en(C, 815, 3.15)
-E("06_levanta_la_mano", C, 10.2, "LEVANTA LA MANO", [PH("pi", f, "k_deadpan", M("pi", -.30, .72, "L"), M("pi", .47, 1.92, "R", front=1), look=[.6, 0], oR=O("brocha", 1.0, 180, arriba=1)), PH("mu", fm, "k_sorpresa", M("mu", -.30, 1.05, "L", front=1), M("mu", .42, .82, "R"), look=[-.8, .1], oL=O("multa", .66, -6)), PH("se", [-1.62, -1.6], "k_orgullo", M("se", -.1, .95, "L", front=1), M("se", .3, .72, "R"), oL=O("bolso", .72)), PH("no", [1.95, -1.9], "k_orgullo", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), oR=O("ramo", .7))], raya=1, furgon=dict(p=[0, 0, 1.75]), **MAN)
-C = ([-.9, 1.62, 7.3], [-1.0, 1.60, 3], 50, 0); f = [-.75, 5.2]; fs = [-1.80, 4.35]
-E("07_guarda_multa", C, 10.3, "LEVANTA LA MANO", [PH("pi", f, "k_orgullo", M("pi", -.40, .80, "L"), M("pi", .14, 1.12, "R", front=1), look=[.2, -.5], oR=O("multaD", .66)), PH("se", fs, "k_sospecha", M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72))], raya=1, cubo=dict(p=[.45, 0, 5.0]), brocha=dict(p=[.40, .30, 5.02], r=[0, .2, .35]))
+C = ([.35, .62, 6.9], [.28, .68, 3.0], 60, -3); f = [.62, 4.22]
+E("05_pisa", C, 10.1, "SI HAY RAYA, HAY MULTA", [PH("mu", f, "k_sospecha", M("mu", -.44, .86, "L", front=1), M("mu", .52, 1.02, "R", front=1), lean=-44, look=[-.4, -1], head=[-30, 60, -8], legIK=dict(hip=[60, 90], L=[-120, 0], R=[130, 0]), botas=["#ffc800", "#ffc800"], oL=O("taco", .72), oR=O("boli", .8))], raya=1, huellas=[[1.3, 4.95, 1.35], [1.75, 4.60, 1.35], [2.15, 5.02, 1.3], [.95, 5.35, .5], [.45, 5.6, .3], [.1, 5.25, .4]], props=[P_("charco", -.35, 4.75, 0, 1.0), P_("tapa", -.55, 5.45, 0, .8)], obj3=gotas([.6, .0, 4.45], 9, .6, 8, s=.42, up=.5), **MAN)
+C = ([-.30, .95, 7.45], [.02, 1.42, 3], 60, 0); f = en(C, 275, 2.95); fm = en(C, 835, 3.25)
+E("06_levanta_la_mano", C, 10.2, "LEVANTA LA MANO", [PH("pi", f, "k_deadpan", M("pi", -.26, .72, "L"), M("pi", .47, 1.92, "R", front=1), look=[.6, 0], oR=O("brocha", 1.0, 180, arriba=1)), PH("mu", fm, "k_sorpresa", M("mu", -.24, 1.02, "L", front=1), M("mu", .42, .82, "R"), look=[-.8, .1], oL=O("multa", .66, -6)),
+  PH("se", en(C, 505, 5.0), "k_deadpan", M("se", -.1, .95, "L", front=1), M("se", .3, .72, "R"), look=[-.7, -1], head=[-6, 24, -10], oL=O("bolso", .72)), PH("no", en(C, 55, 4.9), "k_preocupado", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), look=[-.6, -1], head=[-6, 24, -8], oR=O("ramo", .7))], raya=1, furgon=dict(p=[0, 0, 1.55]), props=[P_("cubo", -.10, 5.55, .6, .8), P_("charco", .35, 5.75, .6, .8), P_("charco", -.50, 5.7, 2, .6)], **MAN)
+C = ([-.9, 1.62, 7.5], [-1.0, 1.42, 3], 58, 0); f = en(C, 690, 2.75); fs = en(C, 235, 3.7)
+E("07_guarda_multa", C, 10.3, "LEVANTA LA MANO", [PH("pi", f, "k_orgullo", M("pi", -.40, .80, "L"), M("pi", .10, 1.06, "R", front=1), look=[.2, -.5], oR=O("multaD", .8)), PH("se", fs, "k_sospecha", M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72))], raya=1, cubo=dict(p=[-.15, 0, 5.35], s=.9), brocha=dict(p=[-.17, .27, 5.37], r=[0, .2, .30], s=1.1), props=[P_("charco", -.75, 5.6, .5, .7)], **MAN)
 # ---------------- EL TIRÓN ----------------
-C = ([-6.9, 1.15, 8.0], [1.85, 1.95, 1.5], 68, -3); fg = dict(p=[.6, 0, 1.75], morro=21, porton=.75, giroR=.12); gr = dict(p=[7.55, 0, 1.75], pata=25, brazo=49, engancha=1, giro=1.0)
-E("08_tiron", C, 10.6, "LA GRÚA SE LO LLEVA", [], raya=1, furgon=fg, grua=gr, hide=['casasS'],
-  obj3=polvo([[5.9, .3, 3.2, 1.7], [6.8, .3, 3.0, 1.4], [-2.2, .3, 3.3, 1.3], [-3.0, .3, 3.0, 1.5]]) + gotas([6.1, .1, 3.0], 22, 1.3, 4, "chispa", 1.6, 1.0) + gotas([-3.9, 1.0, 2.9], 24, 1.7, 12, "billete", 1.4, 1.3), **MAN)
+C = ([12.1, .95, 7.7], [6.0, 2.05, 1.5], 62, 4); fg = dict(p=[.6, 0, 1.75], morro=21, porton=.75, giroR=.12); gr = dict(p=[7.55, 0, 1.75], pata=27, brazo=50, engancha=1, giro=1.0); ca = [7.72, 3.02, 2.60]
+E("08_tiron", C, 10.6, "LA GRÚA SE LO LLEVA", [PH("gr", [ca[0], ca[1] - 1.80 * .92, ca[2]], "k_susto", M("gr", -.62, 1.52, "L", front=1), M("gr", .62, 1.60, "R", front=1), H=1.47, zBias=0, sinpalillo=1, sinpisa=1, noCast=1, lean=8, look=[-.5, -.3], libre=[ca + [.36]])], raya=1, furgon=fg, grua=gr, hide=['casasS'], props=[P_("cono", *en(C, 190, 2.3), .3), P_("tapa", *en(C, 760, 2.6)), P_("diario", *en(C, 560, 1.9), .6, .8)],
+  obj3=polvo([[5.9, .3, 3.2, 1.5], [4.9, .3, 3.2, 1.2]]) + gotas([6.0, .1, 3.0], 24, 1.3, 4, "chispa", 1.6, 1.0) + gotas([1.0, 3.4, 2.6], 16, 1.7, 12, "billete", 1.4, 1.0), **MAN)
 # ---------------- EL RECTÁNGULO ----------------
-C = ([-5.6, 3.1, 6.9], [-1.0, .72, 1.1], 62, 0); fg, fl = en(C, 320, 4.25), en(C, 760, 4.55)
-E("09_rectangulo", C, 10.8, "UN RECTÁNGULO AMARILLO", [PH("gg", fg, "k_susto", M("gg", -.52, 1.22, "L", front=1), M("gg", .50, 1.18, "R", front=1), look=[.5, -.6]), PH("gl", fl, "k_sorpresa", M("gl", -.36, .92, "L", front=1), M("gl", .36, .92, "R", front=1), look=[-.5, -.8], gafas=96)], raya=1, furgon=dict(ver=0), huellas=[[-3.4, 4.7, -1.2], [-4.0, 5.1, -1.2]], **MAN)
-C = ([.4, 1.72, 6.6], [.15, 1.50, 2], 54, 0); fi, fg = [.85, 4.6], [-1.0, 3.1]
-E("10_aqui_no", C, 11.0, "AQUÍ NO SE PUEDE APARCAR", [PH("in", fi, "k_deadpan", M("in", -.18, 1.10, "L", front=1), M("in", .24, 1.12, "R", front=1), look=[-.6, -.9], oL=O("libreta", .70), oR=O("lapiz", .7)), PH("gg", fg, "k_miedo", M("gg", -.40, .80, "L"), M("gg", .42, .70, "R", front=1), look=[.6, .1], legIK=dict(hip=[0, 40], L=[40, 0], R=[-40, 0], kneeOut=-.4))], raya=1, furgon=dict(ver=0))
+C = ([-5.3, 2.75, 6.6], [-1.15, .42, 1.72], 62, 0); fg, fl = en(C, 300, 3.95), en(C, 780, 4.15)
+E("09_rectangulo", C, 10.8, "UN RECTÁNGULO AMARILLO", [PH("gg", fg, "k_susto", M("gg", -.46, 1.22, "L", front=1), M("gg", .46, 1.18, "R", front=1), look=[.5, -.6]), PH("gl", fl, "k_sorpresa", M("gl", -.34, .92, "L", front=1), M("gl", .32, .92, "R", front=1), look=[-.5, -.8], gafas=96)], raya=1, furgon=dict(ver=0), huellas=[[-3.4, 4.7, -1.2], [-4.0, 5.1, -1.2]], gobo=[dict(k="farola", q=[P3(fl)[0] - .12, 1.1, P3(fl)[2]], d=6, g=0), dict(k="rama", q=[fg[0] - .5, .45, fg[1]], s=.9, d=6, g=25), dict(k="rama", q=[fg[0] - .9, 0, fg[1] + 1.3], s=1.2, d=7)],
+  props=[P_("charcoA", *en(C, 850, 2.55), ryC(C), .60), P_("hoja", *en(C, 160, 2.6), 1, 1.3), P_("hoja", *en(C, 640, 2.3), 2.6, 1.2), P_("colilla", *en(C, 480, 2.35), .7, 1.3), P_("papel", *en(C, 250, 2.9), .5, .9)], **MAN)
+C = ([.4, 1.72, 7.3], [.1, 1.20, 2], 58, 0); fi, fg = en(C, 760, 2.95), en(C, 235, 4.0)
+E("10_aqui_no", C, 11.0, "AQUÍ NO SE PUEDE APARCAR", [PH("in", fi, "k_deadpan", M("in", -.18, 1.10, "L", front=1), M("in", .24, 1.12, "R", front=1), look=[-.6, -.9], oL=O("libreta", .70), oR=O("lapiz", .7)), PH("gg", fg, "k_miedo", M("gg", -.40, .80, "L"), M("gg", .55, .48, "R", front=1), look=[.6, .1], legIK=dict(hip=[0, 40], L=[40, 0], R=[-40, 0], kneeOut=-.4))], raya=1, furgon=dict(ver=0), huellas=[[-.9, 4.95, -1.3], [-1.4, 4.6, -1.3], [-.4, 5.3, -1.2], [.1, 5.0, -1.2]], **MAN)
 # ---------------- CIELO Y DEPÓSITO ----------------
 E("11_helicopteros", ([26.6, 9.4, 12.6], [25.2, 8.4, -9], 66, 0), 20.0, "TRES HELICÓPTEROS", [], furgon=FD, helis=[dict(p=[21.6, 15.4, -8], ry=-.6, foco=[17.5, 8.6, -27], rad=2.0, s=1.15), dict(p=[28.6, 17.8, -13], ry=.35, foco=[35.5, 9.5, -27], rad=2.0, s=1.15), dict(p=[25.2, 12.6, -11], ry=2.7, foco=[21.4, .2, -14.6], rad=2.3)])
-C = ([25.75, 1.62, 3.4], [25.9, 1.85, -6], 60, 0); f = [24.62, -.75]
+C = ([25.75, 1.62, 3.4], [25.9, 1.85, -6], 60, 0); f = en(C, 260, 3.6)
 E("12_su_deposito", C, 17.0, "EN SU PROPIO DEPÓSITO", [PH("po", f, "k_deadpan", M("po", -.38, 1.72, "L", front=1), M("po", .38, 1.72, "R", front=1), prism=1, look=[-.2, .2])], furgon=FD)
 # ---------------- LA OFICINA ----------------
 FU = [36.3, .99, -9.80]
 def cola(C, cp="k_deadpan", cs="k_sospecha", **k):
-    a = lambda X, D: en(C, X, D); return [PH("pi", a(850, 3.45), cp, M("pi", -.36, .76, "L"), M("pi", .16, 1.02, "R", front=1), oR=O("multa", .60, 6), **k), PH("se", a(570, 3.75), cs, M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72)), PH("no", a(318, 4.35), "k_triste", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), oR=O("ramo", .7)), PH("ba", a(110, 4.75), "k_deadpan", *quieto("ba", .30))]
+    a = lambda X, D: en(C, X, D); return [PH("pi", a(870, 3.25), cp, M("pi", -.36, .76, "L"), M("pi", .16, 1.02, "R", front=1), oR=O("multa", .60, 6), **k), PH("se", a(560, 3.85), cs, M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72)), PH("no", a(300, 4.6), "k_triste", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), oR=O("ramo", .7)), PH("ba", a(95, 5.1), "k_deadpan", *quieto("ba", .30))]
 C = ([39.45, 1.80, -4.50], [36.1, 1.45, -7.6], 66, 0)
-E("13_cola", C, 17.2, "TRES HORAS DE COLA", cola(C, "k_aburrido"), furgon=FD, relojO=[5, 40], **OFI)
-C = ([37.55, 1.72, -5.35], [36.15, 1.78, -9.2], 50, 0); f = [35.45, -7.75]
+E("13_cola", C, 17.2, "TRES HORAS DE COLA", cola(C, "k_aburrido"), furgon=FD, relojO=[5, 40], props=[P_("fregona", *en(C, 1010, 2.15), -.9, .85), P_("silla", *en(C, 95, 2.55), 2.6, 1), P_("tique", *en(C, 300, 2.2), .4, 1.2), P_("tique", *en(C, 760, 2.0), 2, 1.2), P_("papel", *en(C, 480, 2.0), .8, 1), P_("papel", *en(C, 120, 2.8), 2.2, 1), P_("vaso", *en(C, 640, 2.15), 0, .8)], **OFI)
+C = ([37.55, 1.72, -5.35], [36.15, 1.78, -9.2], 56, 0); f = en(C, 215, 2.6)
 E("14_fotocopia", C, 17.3, "LE FALTA UNA FOTOCOPIA", [PH("fu", FU, "k_aburrido", M("fu", -.30, .46, "L", front=1), M("fu", .36, .98, "R", front=1), look=[.5, .3], oL=O("boli", .7), zBias=.05), PH("pi", f, "k_preocupado", M("pi", -.36, .76, "L"), M("pi", .30, 1.10, "R", front=1), look=[.7, .1], oR=O("multa", .60, 6))], furgon=FD)
-C = ([36.75, 1.72, -4.35], [36.35, 1.74, -8], 52, 0); fp, fo = [35.98, -6.95], [36.86, -6.95]
-E("15_lo_mira", C, 17.4, "LO MIRA FIJAMENTE", [PH("pi", fp, "k_ido", M("pi", -.36, .76, "L"), M("pi", -.10, .96, "R", front=1), lean=-7, look=[.9, 0], gotaA=1, n=dict(ex=dict(g=1, o='oo')), oR=O("multa", .55, -4)), PH("po", fo, "k_sospecha", M("po", -.10, .74, "L"), M("po", .40, .76, "R"), lean=-9, look=[-.95, 0]), PH("se", [34.75, -8.05], "k_sorpresa", M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72)), PH("no", [37.95, -8.10], "k_sorpresa", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), look=[-.7, 0], oR=O("ramo", .7))], furgon=FD)
+C = ([36.75, 1.72, -4.35], [36.35, 1.60, -8], 58, 0); fp, fo = en(C, 262, 2.95), en(C, 742, 2.95)
+E("15_lo_mira", C, 17.4, "LO MIRA FIJAMENTE", [PH("pi", fp, "k_ido", M("pi", -.36, .76, "L"), M("pi", -.10, .96, "R", front=1), lean=-7, look=[.9, 0], gotaA=1, n=dict(ex=dict(g=1, o='oo')), oR=O("multa", .55, -4)), PH("po", fo, "k_sospecha", M("po", -.10, .74, "L"), M("po", .40, .76, "R"), lean=-9, look=[-.95, 0]), PH("se", en(C, 60, 4.3), "k_sorpresa", M("se", -.16, .98, "L", front=1), M("se", .3, .72, "R"), look=[.7, 0], oL=O("bolso", .72)), PH("no", en(C, 1010, 4.4), "k_sorpresa", M("no", -.3, .8, "L"), M("no", .15, .98, "R", front=1), look=[-.7, 0], oR=O("ramo", .7))], furgon=FD)
 # ---------------- SE BUSCA ----------------
 C = ([21.75, 2.30, -9.0], [24.7, 1.78, -10.08], 62, 0); f = en(C, 850, 2.55)
-E("16_se_busca", C, 17.5, "EN EL FURGÓN", [PH("po", f, "k_orgullo", mano(C, "po", f, [24.58, 1.40, -10.16], "L", -4), M("po", .36, .78, "R"), lean=-4, look=[-.7, .1])], furgon=dict(FD, cartel=1))
+E("16_se_busca", C, 17.5, "EN EL FURGÓN", [PH("po", f, "k_orgullo", mano(C, "po", f, [24.58, 1.40, -10.16], "L", -4), M("po", .36, .78, "R"), lean=-4, look=[-.7, .1])], furgon=dict(FD, cartel=1), props=[P_("cono", *en(C, 190, 2.95), .3, .9), P_("diario", *en(C, 470, 2.6), 1.1, .9), P_("vaso", *en(C, 620, 2.6))])
 # ---------------- EL SELLAZO ----------------
 C = ([36.75, 1.52, -6.35], [36.28, 1.98, -9.2], 58, 0); st = [36.3, 2.42, -9.35]
 E("17_sello_aviso", C, 17.6, "LE PONEN UN SELLO", [PH("fu", FU, "k_esfuerzo", mano(C, "fu", FU, [36.03, 2.50, -9.35], "L"), mano(C, "fu", FU, [36.57, 2.50, -9.35], "R"), zBias=.05)], furgon=FD, sello=dict(p=st, r=[.12, 0, -.05], s=.95), multaM=dict(p=[36.3, 1.26, -8.72]), sombra=dict(p=[36.3, 1.285, -8.72], s=.55))
-C = ([24.0, 1.25, -4.1], [31, 2.35, -8.3], 76, -4)
-E("18_sello_golpe", C, 17.7, "UN SELLO", [], furgon=dict(p=[26, .7, -9.6], ry=-pi / 2, rz=.12, morro=10), onda=dict(p=[32.6, .03, -7.0], r=3.9, h=9.5), salto=[1.9, .9, .6, .6, 1.3, 1.5], barreraP=[30.2, 4.3, -5.6, .9, .3, .5], obj3=polvo([[33.0, 2.3, -7, 2.0], [32.6, 3.4, -6.4, 1.7], [32.4, 3.6, -8, 1.6]], "#f0b8b8", .7) + gotas([31.6, 1.8, -6.6], 34, 2.6, 21, "gotaR", 2.2, 1.2) + gotas([30.6, 2.2, -6.4], 12, 2.4, 31, "hoja", 1.6, 1.0))
+C = ([24.3, 2.55, -4.2], [32.0, 2.08, -7.3], 68, -3); f = en(C, 205, 3.05); fz = [33.42, 1.30, -7.62]
+E("18_sello_golpe", C, 16.6, "UN SELLO", [PH("fu", fz, "k_malvado", mano(C, "fu", fz, [33.0, 2.40, -6.46], "L"), mano(C, "fu", fz, [33.0, 2.36, -6.24], "R"), H=1.5, zBias=.05, sinpisa=1), PH("pi", f, "k_sorpresa", M("pi", -.50, 1.30, "L", front=1), M("pi", .46, 1.42, "R", front=1), lean=-9, look=[.9, 0], sinhat=1), gorro([f[0] + .3, 3.32, f[1] + .1], -34, 1.35)], furgon=dict(p=[20, .02, -15], ry=-pi / 2), onda=dict(s=1), sello=dict(p=[32.98, 1.16, -6.35], r=[0, -pi / 2, 0], s=1.2), vuelo=[[31.6, 5.5, -10.7, .3, -2.2, .45], [36.5, 8.3, -6.2, -.4, .5, -.35], 0, 0, [34.6, 5.5, -5.2, .4, -.7, .4], [33.4, 7.6, -9.2, .35, 2.9, .25]], barreraP=[28.4, 3.9, -3.6, -.6, .5, .4], obj3=gotas([30.0, 4.0, -7.8], 11, 2.8, 37, "hoja", 1.4, .8))
 def dentro(Fv, C, cara, **k):   # él al volante: la cabeza a la altura del parabrisas, las manos en el volante
-    f = Fv([1.42, 0, 2.23]); f[1] = .40; a, b = Fv([2.02, 1.98, 2.50]), Fv([2.02, 1.98, 1.965]); z = k.pop("zB", .0); return PH("pi", f, cara, mano(C, "pi", f, a, "L"), mano(C, "pi", f, b, "R"), zBias=z, **k)
-Fv = marco([26, .02, -7.2], -pi / 2)
-C = ([26.55, 1.35, -.55], [25.85, 1.85, -6], 60, 0); fm, fo = [28.0, -3.0], [24.75, -3.3]
-E("19_arrancan", C, 18.2, "SE LO ARRANCAN ELLOS", [dentro(Fv, C, "k_chulo", look=[.2, 0]), PH("me", fm, "k_contento", M("me", -.52, .86, "L", front=1), M("me", .22, 1.05, "R", front=1), lean=-20, look=[-.5, -.2], oR=O("llave", .6, 20)), PH("po", fo, "k_orgullo", M("po", -.36, .76, "L"), M("po", .36, 1.94, "R", front=1), look=[.4, 0])], furgon=dict(p=[26, .02, -7.2], ry=-pi / 2, faros=1, cartel=1), cabina=1, barrera=78, obj3=polvo([[24.6, .4, -5.0, 1.6], [27.6, .4, -5.2, 1.6], [26, .3, -4.4, 1.5], [23.8, .5, -7, 2], [28.2, .5, -7, 2]], "#e6d6d6", .55) + gotas([26, 1.2, -5], 6, 1.6, 41, "hoja", 1.1))
+    f = Fv([1.42, 0, 2.23]); f[1] = .40; a, b = Fv([2.05, 1.76, 2.50]), Fv([2.05, 1.76, 1.96]); z = k.pop("zB", .0); k.setdefault("libre", [a + [.075], b + [.075]]); k.setdefault("sinpisa", 1); return PH("pi", f, cara, mano(C, "pi", f, a, "L"), mano(C, "pi", f, b, "R"), zBias=z, **k)
+Fv = marco([26, .02, -7.2], -pi / 2); C = ([26.35, 1.75, 1.9], [26.05, 1.62, -6], 60, 0); fm, fo = en(C, 880, 3.7), en(C, 185, 3.8)
+E("19_arrancan", C, 18.2, "SE LO ARRANCAN ELLOS", [dentro(Fv, C, "k_chulo", look=[.2, 0]), PH("me", fm, "k_contento", M("me", -.52, .86, "L", front=1), M("me", .30, 1.05, "R", front=1), lean=-24, look=[-.5, -.2], oR=O("llave", .6, 20)), PH("po", fo, "k_orgullo", M("po", -.36, .76, "L"), M("po", .40, 1.80, "R", front=1), look=[.4, 0])], furgon=dict(p=[26, .02, -7.2], ry=-pi / 2, faros=.18, cartel=1), cabina=1, barrera=78, props=[P_("cono", *en(C, 300, 2.7), .3, .8), P_("charco", 0, 0)][:1], obj3=polvo([[24.6, .3, -4.6, 1.3], [27.6, .3, -4.6, 1.3], [23.4, .5, -7, 1.8], [28.6, .5, -7, 1.8]], "#e6d6d6", .5))
 # ---------------- EL RECUERDO ----------------
 C = ([26.5, 2.45, 6.6], [26.2, 2.42, -2], 50, 0)
 E("20_retrovisor", C, 18.5, "SOLO QUIÉN PAGABA", [], furgon=dict(ver=0), espejo=dict(p=[26.42, 2.42, 4.02], r=[0, .03, .035], s=.98))
-C = ([37.9, 1.72, -5.1], [35.85, 1.70, -8.9], 58, 0); f = [35.75, -7.35]
+C = ([37.9, 1.72, -5.1], [35.85, 1.70, -8.9], 58, 0); f = en(C, 270, 2.7)
 E("20b_recuerdo", C, 11.0, "", [PH("fu", FU, "k_aburrido", M("fu", -.34, .52, "L", front=1), M("fu", .46, .60, "R", front=1), look=[.4, .2], zBias=.05), PH("pi", f, "k_contento", M("pi", -.62, 1.30, "L", front=1), M("pi", .30, .78, "R"), look=[.6, .1])], furgon=dict(ver=0))
-Fv = marco([30, 0, 3.4], 0); C = (Fv([3.62, 2.34, 2.42]), Fv([1.4, 2.22, 1.92]), 58, 0)
+Fv = marco([30, 0, 3.4], 0); C = (Fv([3.62, 2.20, 2.42]), Fv([1.4, 2.06, 1.94]), 53, 0)
 E("21_pago_la_multa", C, 18.7, "PAGÓ LA MULTA", [dentro(Fv, C, "k_chulo", look=[.3, 0], zB=.16)], furgon=dict(p=[30, 0, 3.4], multa=1, multaS=1.12), cabina=1)
 # ---------------- EL CAFÉ Y LA SEÑORA ----------------
 PF, RY = [23.4, 0, 3.7], .13; T = marco(PF, RY)
-C = ([28.9, 1.60, 9.7], [24.2, 1.62, 6.6], 58, 0); f = [26.55, 8.35]
+C = ([28.9, 1.60, 9.7], [24.2, 1.42, 6.6], 58, 0); f = en(C, 430, 2.8)
 E("22_cafe", C, 19.0, "SON DOS MINUTOS", [PH("pi", f, "k_contento", M("pi", -.34, .76, "L"), M("pi", .40, 1.42, "R", front=1), look=[.2, .1], oR=O("dos", 1.05, 0))], furgon=dict(p=PF, ry=RY, multa=1, cartel=1, cartelA=-38))
-C = gancho(T); t3 = T([-1.02, .36, 4.15]); BR = [.05, .0, .12]; ch, b = agachado(C, "se", "k_pillo", t3, RY, 1.6, tel=1, R=M("se", .30, .80, "R", front=1), oR=O("bolso", .72))
-E("23_senora_brocha", C, 18.4, "MOJA UNA BROCHA", [ch], raya=0, brocha=b, cubo=dict(p=[t3[0], 0, t3[2]], s=1.25, ry=-1.2), furgon=dict(p=PF, ry=RY), grua=dict(p=[33.5, 0, 1.6], ry=pi, giro=.6), obj3=gotas([t3[0] - .2, .0, t3[2] + .3], 5, .35, 3, s=.36, up=.4), hemiI=1.5, vin=.5)
+# PENDIENTE (tras el visto bueno de 01): pasar 23 al encuadre nuevo con primera()
+if 0: C = gancho(T); t3 = T([-.86, .34, 4.20]); ch, br = agachado(C, "se", "k_pillo", t3, [.06, RY, .14], 1.45, tel=1, R=M("se", .30, .80, "R", front=1), oR=O("bolso", .72))
+if 0: E("23_senora_brocha", C, 18.0, "MOJA UNA BROCHA", [ch], raya=0, brocha=br, cubo=dict(p=[t3[0], 0, t3[2]], s=1.15, ry=-1.2), furgon=dict(p=PF, ry=RY), grua=dict(p=[33.5, 0, 1.6], ry=pi, giro=.6), props=[P_("vaso", *T([-.62, 4.95]), 0, .8), P_("diario", *T([-.55, 4.70]), .5, .7), P_("charco", *T([-1.1, 4.75]), .4, .8), P_("tapa", *T([-1.55, 4.95]))], hemiI=1.7, vin=.4, luzD=[.35, .8, .5])
 json.dump(S, sys.stdout)
