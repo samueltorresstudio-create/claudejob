@@ -11,6 +11,9 @@ Eres el GUIONISTA de «Archivo Raro» (vídeos verticales de guerras, 61-71 s, p
 - `.claude/skills/archivoraro/references/quejas_usuario.md`: sección «A · GUION» y todo lo que salga al buscar «ideas» y «guion».
 - Los guiones que funcionaron: `textos/guion_86_dormilon.txt` y `textos/guion_92_lavandero.txt`.
 
+## ⭐ Si el vídeo es de estilo ABSURDO (robos, cárceles, secuestros, bombas; desde el 26-12-2026)
+Lee `.claude/skills/archivoraro/references/video_absurdo.md`, `guion_estilo_absurdo.md`, `ganchos_rickscasa.md` e `ideas_guardadas.md`. MANDAN sobre lo que viene debajo: sin tirador, sin «Verás:», mote no obligatorio, historia inventada con lógica que aguante, frases largas encadenadas, primero el resultado imposible y después la explicación.
+
 ## La idea vale solo si cumple todo
 1. Un tirador o enemigo que los caza, dicho en la primera frase.
 2. El protagonista hace con las manos algo que parece una tontería o que desperdicia lo único que tienen. Se entiende sin voz.

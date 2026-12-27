@@ -11,6 +11,8 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 
 > **EQUIPO DE AGENTES (el usuario, 24-12-2026): en cada vídeo nuevo, desde el 94, trabaja el equipo de `.claude/agents/`** (guionista, critico, decorador, animador, sonidista, revisor, publicista) y este chat es el director. Quién hace cada paso y las normas: `references/equipo.md` (**leerlo siempre al empezar un vídeo**).
 
+> **⭐ ESTILO «ABSURDO» (el que pide desde el 26-12-2026: robos, atracos, cárceles, secuestros, bombas; «La frontera», «La raya amarilla»): lee `references/video_absurdo.md` y síguelo.** Ahí están los pasos, el guion, la imagen y las ideas. En esos vídeos manda sobre la fórmula del 80/82 y NO llevan «Verás». Si el usuario dice «empieza el vídeo de X», con eso basta: la idea está en `references/ideas_guardadas.md` o en la `FICHA.md` del proyecto.
+
 > **ORDEN DE TRABAJO (el usuario, 10-12-2026; efecto especial añadido el 15-12-2026):** guion (con el MOMENTO ESPECIAL marcado) → bocetos/fotos (con 3 fotos del efecto) → **CLIP DE PRUEBA de 8–10 s en movimiento** (gancho + una escena con personajes, CON subtítulos) para que apruebe el estilo de movimiento → **CLIP DEL EFECTO ESPECIAL** (solo ese momento, con sonido) para que lo apruebe → vídeo entero **SIN VOZ** con tiempos provisionales → al llegar el MP3, reajuste de tiempos y segundo render. **Render: en su PC (GPU) o aquí en la nube, según diga él en cada momento** — preguntarlo si no lo dice.
 
 > **⛔ EFECTO ESPECIAL EN CADA VÍDEO Y NADA NORMAL (el usuario, 15-12-2026: «no quiero que mis vídeos sean normales; quiero que sean entretenidos, con muchos efectos especiales y muy buenos visualmente, distintos y extravagantes»).** Referencia y catálogo: `archivoraro_archivo/referencias/ref_efectos_ricksclips/ANALISIS.md` (@RicksClips3000).
@@ -40,8 +42,8 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 
 | el usuario… | haces |
 |---|---|
-| escribe solo `/archivoraro` o pide ideas | 3 ideas **del nicho de guerras con la fórmula del 80/82** (gancho en plena acción, burla, enemigo, «Verás:», remate; 2–3 líneas cada una). Vídeo suelto de 60–70 s. Espera su elección. |
-| elige una idea o pide el guion | Guion para ElevenLabs (ver `references/ideas.md` y `references/nivel.md`) + resumen de 5 líneas + **el MOMENTO ESPECIAL** (qué efecto, en qué frase, capa por palabra) y las entradas extravagantes de los objetos clave. Revisa la lógica antes de darlo. Espera el audio. |
+| escribe solo `/archivoraro` o pide ideas | Lee `references/ideas_guardadas.md` y propón 3 ideas en el **estilo absurdo** (`references/video_absurdo.md`), inventadas, 2–3 líneas cada una; la fórmula de guerras del 80/82 con «Verás:», solo si la pide. Vídeo suelto de 60–70 s. Espera su elección. |
+| elige una idea o pide el guion | Guion para ElevenLabs (ver `references/video_absurdo.md`; en los de guerra del 80/82, `references/ideas.md` y `references/nivel.md`) + resumen de 5 líneas + **el MOMENTO ESPECIAL** (qué efecto, en qué frase, capa por palabra) y las entradas extravagantes de los objetos clave. Revisa la lógica antes de darlo. Espera el audio. |
 | pasa un MP3 | Resincroniza el vídeo con la voz (tiempos de cada frase), sonido, subtítulos, COMPROBADOR y entrega de los 3 archivos (ver «Montar un vídeo»). |
 | pide portada / descripción / título | `references/publishing.md`. Si pide «una buena portada» o es la de un monstruo o personaje → **póster dedicado** con `references/portadas.md`. |
 | señala un fallo de un vídeo | Arréglalo, re-renderiza solo el tramo afectado y vuelve a entregar. |
@@ -55,9 +57,11 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 - `references/movimiento.md` — **OBLIGATORIO: movimiento continuo y fluido (personajes 3D, idle, cámara que nunca para, escenario vivo y detallado)** con cifras medidas y el control `flow2.py` antes de entregar.
 - `references/estilo3d.md` — **ESTILO 3D (por defecto)**: motor `engine_3d/` (mundo three.js con contorno, noche con neones, personajes `stick.js` + `hair.js`, luz del sitio sobre los personajes, subtítulo de una palabra), reglas de personajes y ropa que pidió el usuario, cámara y montaje, velocidades. Ejemplo `example/gravedad_3d/`.
 
-- `references/guion_estilo_virales.md` — **molde de guion de las cuentas de referencia** (@Celyxi, @JapanimationCLIPS, @Emuuexplains, la bomba): gancho paradójico en 2.ª persona, pista sembrada, hipótesis descartadas, «Verás» tardío, escalada, bucle. Úsalo para TODO guion nuevo.
+- `references/guion_estilo_virales.md` — **molde de guion de las cuentas de referencia** (@Celyxi, @JapanimationCLIPS, @Emuuexplains, la bomba): gancho paradójico en 2.ª persona, pista sembrada, hipótesis descartadas, «Verás» tardío, escalada, bucle. Úsalo para los guiones de guerra con «Verás»; en el estilo absurdo manda `video_absurdo.md`.
 - `references/ref_arbol_ww1.md` — **vídeo de referencia favorito del usuario** (árbol falso de la 1.ª Guerra Mundial): gancho, ritmo de planos, ilustrar cada palabra, vistas en corte, caras y enfado, sonido. Úsalo para vídeos de guerra y como listón general.
 - `references/ideas_guardadas.md` — **ideas originales que el usuario pidió recordar**: leerlo SIEMPRE que pregunte cuál es la mejor idea, qué vídeo hacer o pida ideas.
+- `references/video_absurdo.md` — **cómo se empieza y se hace un vídeo de estilo absurdo, paso a paso.** Lo primero que se lee en estos vídeos.
+- `references/ganchos_rickscasa.md` — primeras frases medidas de la referencia y prueba del gancho.
 - `references/guion_estilo_absurdo.md` — molde de guion para atracos, bombas y secuestros (sin «Verás»), sacado de la referencia del usuario.
 - `references/camara_rickscasa.md` — cámara de la referencia que el usuario quiere copiar (102 y 103).
 - `references/personajes_vs_rickscasa.md` — por qué los personajes de la referencia se ven mejor (cara blanca, tinta gorda, ropa lisa, postura).

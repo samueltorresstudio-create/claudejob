@@ -1363,3 +1363,5 @@ Datos de esta versión:
 **95, 96 y 100, PAUSAS (27-12-2026, el usuario: «Ajusta las pausas»):** al clavar cada frase a su subtítulo las pausas salían desiguales. `encaja.py` ahora reparte las pausas para que se parezcan a las de su audio (la voz puede ir 0,2–0,4 s separada del subtítulo; los golpes, clavados). Ajustes usados: 95 `HOLG=.26 LIM=.5 MINT=.97 MAXT=1.10`; 96 `MINT=.94 MAXT=1.07`; 100 `MINT=.95 MAXT=1.07`. Vueltos a entregar con los mismos nombres; los anteriores no valen. Límite: el 95 tiene 74 s de voz para 67 s de vídeo, así que el principio (5–14 s) sigue algo seguido. REGLA: usar siempre este reparto.
 
 **IDEAS, 27-12-2026:** al usuario le gustan las diez inventadas de la tanda 78 (`references/ideas_guardadas.md`). La siguiente que quiere: «LA RAYA AMARILLA» (el furgón blindado y la grúa). Falta escribir el guion y que lo apruebe.
+
+**105 «LA RAYA AMARILLA», 27-12-2026:** SIN EMPEZAR, ficha creada (`proyectos/105_raya_amarilla/FICHA.md`). Lo siguiente: guion y esperar su «sí». Las normas de este estilo están ahora en la skill: `references/video_absurdo.md`.
