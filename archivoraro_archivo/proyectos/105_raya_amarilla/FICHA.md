@@ -9,10 +9,10 @@ Un hombre pinta una raya amarilla alrededor de un furgón blindado y llama a la 
 - **Gancho:** «Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.» Fotograma 0: la brocha en la mano, a media raya.
 - **Frase que da la vuelta:** «Como no podía robar el furgón… pagó la multa.»
 
-## Lógica que el guion tiene que dejar cerrada
+## Lógica (RESUELTA en el guion v2; ver «LÓGICA» al final de `textos/guion_105_raya_amarilla.txt`)
 1. Por qué el furgón está vacío: los guardias están dentro del banco, firmando.
 2. Por qué se lo lleva la grúa: hay raya amarilla, y el municipal solo mira la raya.
-3. **⚠ SIN RESOLVER: por qué en el depósito se lo dan a ÉL.** Es el punto flojo de la idea. Tiene que quedar claro y gracioso en una frase.
+3. Por qué se lo dan a ÉL: pidió él la multa, y en el depósito «nadie preguntó de quién era… solo quién pagaba».
 
 ## Pendiente de proponer
 Momento especial, reparto (personajes nuevos, no los del 102) y sitios (máximo 2 cortes).
@@ -28,13 +28,13 @@ Todo está a pocos metros: ese es el chiste (buscan el furgón por todas partes 
 | 1. Puerta del banco | fachada noble con columnas, escalones y reloj; el furgón aparcado delante; bordillo, papelera, farola, buzón, quiosco | piedra rosada + granate, mañana clara |
 | 2. Entrada del depósito, a la vuelta | verja, barrera, montón de coches con cepo; el furgón entre un coche de bodas y uno de helados, bien visible desde la calle | azul acero, tarde |
 | 3. Oficina del depósito, por dentro | ventanilla con cristal y agujero, cola con cinta, sillas, turnomatic, ficus seco, fotocopiadora, reloj; por la ventana SE VE el furgón | verde agua |
-| 4. Terraza del café, en la misma calle | mesa, silla, taza, toldo a rayas, camarero, otra calle al fondo | terracota y azul, atardecer |
+| 4. El bar, ENFRENTE del depósito | mesa, silla, taza, toldo a rayas, camarero, otra calle al fondo | terracota y azul, atardecer |
 
 ## Objetos clave
 - **El furgón blindado:** chapa gris verdosa con remaches, ventanillas pequeñas y gruesas, portón trasero con rueda de caja fuerte, ruedas gordas, retrovisores, matrícula inventada y rótulo pintado «TRANSPORTES MUY SEGUROS». Por dentro (portón abierto): sacas y fajos hasta el techo. Tiene que poder subirse a la grúa, mecerse y rodar.
 - **La raya:** pintura gorda, fresca, con brillo, goterones y borde irregular; se dibuja sola con un avance `raya` 0..1 alrededor del furgón. Cuando se lo llevan queda el rectángulo amarillo VACÍO en el asfalto: imagen fuerte.
 - **La grúa:** plataforma con brazo, gancho, cadena y luces naranjas; abollada y con personalidad.
-- **La multa:** papel rosa. Primero entera, luego rota en trozos en el suelo y al final pegada con celo (si el guion lo confirma).
+- **La multa:** papel rosa. Se la da el municipal en mano; NUNCA se rompe ni la ven los guardias. Al final cuelga del retrovisor con el sello PAGADO.
 - Cubo con goterones y brocha ancha.
 
 ## Reparto NUEVO (nada del 102: ni boina, ni quepis verde, ni casco azul de policía, ni bigotito + chaleco naranja)
@@ -42,9 +42,10 @@ Todo está a pocos metros: ese es el chiste (buscan el furgón por todas partes 
 - **El municipal:** casco blanco de guardia urbano, bigote de morsa, barriga, uniforme azul marino con correaje blanco, silbato y libreta.
 - **Guardia grande** (el que se indigna): mandíbula enorme, gorra gris de visera, chaleco antibalas. **Guardia largo:** altísimo y fino, gafas de sol, mismo uniforme con otra silueta.
 - **El de la grúa:** gorra de camionero ladeada, patillas, palillo, mono rojo ladrillo.
-- **La de la ventanilla:** pelo corto cardado lila, gafas de mariposa con cadenita, rebeca, sello en la mano.
+- **El funcionario minúsculo:** en un taburete tras el cristal, con un sello más grande que él. **El policía de los carteles**, uniforme distinto del municipal. **El mecánico del depósito** (el que arranca el furgón).
+- **LA SEÑORA DEL BOLSO (principal):** sale en la calle (frase 4), en la cola detrás de él (8) y al final con la brocha (14).
 - **El inspector:** sombrero y gabardina, libreta.
-- **La cola:** dos o tres distintos (una señora con bolsa de la compra, un novio de boda con el ramo, un chico con casco de moto). **Camarero** para el final.
+- **La cola:** dos o tres distintos (un novio de boda con el ramo, un chico con casco de moto). **Camarero** para el final.
 Adultos casi tan altos como las puertas; torso y cabeza con las medidas del 102 v8 (`pjn.js`, `PJN=1 TRAZO=1`). Sin mejillas rosadas.
 
 ## Carteles

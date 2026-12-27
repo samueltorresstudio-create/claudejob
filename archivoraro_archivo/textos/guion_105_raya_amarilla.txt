@@ -1,0 +1,69 @@
+105 «LA RAYA AMARILLA» · GUION v2 (27-12-2026), con los arreglos del crítico. PENDIENTE DEL «SÍ» DEL USUARIO (se le enseña junto con los bocetos).
+201 palabras, unos 67 s a 3 palabras/s.
+
+PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
+Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
+Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
+Pero cuando pregunta quién la paga… [deadpan] el de la brocha levanta la mano.
+La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.
+[serious] «¿Dónde lo habían dejado?» [nervous] «Aquí.» [deadpan] «Pues aquí no se puede aparcar.»
+La policía saca tres helicópteros, pero nadie mira en su propio depósito, entre los mal aparcados.
+Allí, el de la brocha lleva tres horas de cola… y le falta una fotocopia.
+[tense] Entra un policía, lo mira fijamente… [deadpan] y pega el cartel de «Se busca»… en el furgón.
+Él trae la fotocopia, le ponen un sello… [excited] y, como no tiene llaves, se lo arrancan ellos.
+[serious] Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
+Como no podía robar el furgón… pagó la multa.
+[deadpan] Para celebrarlo, aparca y entra a por un café: «Son dos minutos».
+Fuera, la señora que iba detrás en la cola… moja una brocha.
+=====
+Bucle: la señora moja la brocha junto a la rueda → «Pintó una raya amarilla alrededor de un furgón blindado…» (mismo encuadre).
+Todo inventado. Sin ciudad, banco ni policía reales. Nada enseña a abrir ni a forzar nada.
+
+FRASE A FRASE (a 3 palabras/s; se ajusta con su MP3)
+1. [0-5 s · 14 pal. · acaba al 7%] Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
+   SE VE: Igual que estaba: F0 con la brocha a media raya; la raya se cierra; en «llamó», teléfono al hombro sin soltar la brocha.
+2. [5-10 s · 15 pal. · acaba al 14%] Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+   SE VE: En la puerta del banco, dos guardias firman una pila de papeles sobre un pedestal; el grande enseña dos dedos y las llaves le asoman del bolsillo.
+3. [10-15 s · 15 pal. · acaba al 22%] El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
+   SE VE: ¡Chof! Bota entera en el amarillo y huellas detrás. Mira la raya con la nariz casi pegada; no levanta la vista al furgón, que le tapa el sol. Arranca la multa del taco.
+4. [15-19 s · 13 pal. · acaba al 28%] Pero cuando pregunta quién la paga… [deadpan] el de la brocha levanta la mano.
+   SE VE: Los de la calle miran al suelo; entra en cuadro una mano levantada con la brocha chorreando. Él dobla la multa con muchísimo cuidado, se la guarda y le da una palmadita. LA SEÑORA DEL BOLSO se queda mirándolo.
+5. [19-25 s · 17 pal. · acaba al 37%] La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.
+   SE VE: TIRÓN GRANDE (segundo efecto del vídeo): el gancho se tensa, la grúa levanta el morro del furgón y a ella se le despegan las ruedas; bota, se le entreabre el portón y se ven las sacas. Salen los guardias riéndose, dan un paso… y se quedan dentro del rectángulo vacío.
+6. [25-28 s · 11 pal. · acaba al 42%] [serious] «¿Dónde lo habían dejado?» [nervous] «Aquí.» [deadpan] «Pues aquí no se puede aparcar.»
+   SE VE: El inspector con libreta; el guardia señala el suelo con la mano temblando; el inspector baja la vista a la raya y niega con la cabeza.
+7. [28-34 s · 16 pal. · acaba al 50%] La policía saca tres helicópteros, pero nadie mira en su propio depósito, entre los mal aparcados.
+   SE VE: La cámara sube desde la raya: tres helicópteros con focos barren los tejados. Un foco pasa por encima del patio del depósito y sigue de largo. La cámara baja ahí: el blindado enorme entre un cochecito y una camioneta de melones.
+8. [34-39 s · 15 pal. · acaba al 58%] Allí, el de la brocha lleva tres horas de cola… y le falta una fotocopia.
+   SE VE: La cola, el reloj que corre, a uno le crece la barba. El funcionario minúsculo levanta el brazo sin mirarlo: falta un papel. Justo detrás de él, bien visible, LA SEÑORA DEL BOLSO, mirando la multa y la brocha.
+9. [39-44 s · 16 pal. · acaba al 66%] [tense] Entra un policía, lo mira fijamente… [deadpan] y pega el cartel de «Se busca»… en el furgón.
+   SE VE: La cola se congela. El policía le pega la cara a la suya; una gota de sudor. Pausa. Saca el cartel con la foto del furgón y lo pega, alisándolo bien, en el costado del propio furgón.
+10. [44-50 s · 17 pal. · acaba al 74%] Él trae la fotocopia, le ponen un sello… [excited] y, como no tiene llaves, se lo arrancan ellos.
+   SE VE: MOMENTO ESPECIAL (abajo). El mecánico del depósito, encantado, le arranca el furgón y le abre la puerta con una reverencia. Él sale conduciendo y el policía le hace el saludo militar.
+11. [50-56 s · 19 pal. · acaba al 84%] [serious] Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
+   SE VE: Sin corte: la cámara entra en el retrovisor y dentro está el recuerdo: él, otro día, en la misma ventanilla, señalando su coche viejo; el funcionario ni mira, solo pone la mano para el dinero. Él se queda pensando.
+12. [56-59 s · 9 pal. · acaba al 88%] Como no podía robar el furgón… pagó la multa.
+   SE VE: La cámara sale del retrovisor: de él cuelga la multa como un ambientador y AHORA se lee el sello rojo: PAGADO, 150 €. Detrás, las sacas de los ocho millones.
+13. [59-63 s · 12 pal. · acaba al 94%] [deadpan] Para celebrarlo, aparca y entra a por un café: «Son dos minutos».
+   SE VE: Bar enfrente del depósito. Aparca torcido, enseña dos dedos IGUAL que el guardia y entra.
+14. [63-67 s · 12 pal. · acaba al 100%] Fuera, la señora que iba detrás en la cola… moja una brocha.
+   SE VE: La señora, bolso en el codo, moja la brocha en el cubo y la apoya en el suelo junto a la rueda: MISMO encuadre que el fotograma 0. Al fondo asoman las luces de la grúa.
+
+MOMENTO ESPECIAL · «EL SELLAZO» (frase 10, 3-3,5 s). Lo enorme es la CONSECUENCIA, no el sello.
+- Aviso («trae la fotocopia»): el funcionario minúsculo, en su taburete, levanta con las dos manos un sello más grande que él.
+- Carga («le ponen»): silencio, la cola coge aire, la sombra del sello tapa la multa.
+- Golpe («un sello»): ¡PUM! Onda de tinta roja y polvo; la cámara sale disparada CON la onda por la ventanilla al patio.
+- Consecuencia («como no tiene llaves»): la onda levanta los coches uno detrás de otro, saltan alarmas y capós, la barrera sale volando.
+- Remate («se lo arrancan ellos»): se encienden los faros del furgón entre el polvo y sale. La palabra PAGADO no se lee hasta la frase 12.
+Segundo golpe, casi igual de grande: el tirón de la grúa (frase 5).
+
+SITIOS: A. Calle del banco (1-6), de ahí al cielo con los helicópteros (7). B. Depósito, por fuera y por dentro, con el bar enfrente (7-14). El recuerdo va dentro del retrovisor. Sin cortes, salvo el del bucle.
+
+LÓGICA, CONTESTADA DENTRO
+1. ¿Por qué no se sube y se va? Los guardias tienen las llaves en el bolsillo (2). Por eso necesita la grúa, y por eso se lo arrancan en el depósito (10).
+2. ¿Por qué se lo dan a ÉL? Porque pidió él la multa (4) y allí nadie pregunta de quién es, solo quién paga (11).
+3. ¿Por qué los guardias no van al depósito? Nunca ven la multa: la tiene él. Solo encuentran la raya (5).
+4. ¿Y la policía? Busca por el cielo; nadie mira en su propio depósito (7), y el que entra solo piensa en pegar su cartel (9).
+5. ¿Se sale con la suya? Dice lo mismo que los guardias, «Son dos minutos», y la señora le ha copiado el truco (13-14).
+«Robar» no se oye hasta la frase 12.
