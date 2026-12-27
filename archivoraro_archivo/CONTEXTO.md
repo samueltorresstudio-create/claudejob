@@ -1328,3 +1328,6 @@ Datos de esta versión:
 
 
 **102, 27-12-2026, escenarios HECHOS (v6):** `102_frontera/bocetos/102_v6_sitios.jpg` (enviada), `102_v6_escenarios.jpg` y `v6_sueltos/`. Zona oscura 14 % → 26 %, esquinas más oscuras que el centro (de día, viñeta suave). Interiores girados en esquina: cámaras en `ESQUINA` de `boc102.py`; `video102.py` (a medias) aún usa las viejas de frente. Con el guion v2 faltan escenarios para sus planos nuevos: la raya se traga la cárcel y el hombre esperando fuera. Carteles del mundo nuevos con texto (NO MOVER, VUELVA PRONTO, PLATOS «TÚ»): preguntar si gustan. Sigue ESPERANDO el «sí» al guion v2 y el MP3.
+
+
+**102, 27-12-2026:** «Noto como que los personajes son pequeñitos». Hecho: todos un 18 % más grandes dentro del mundo (`KP=1.18` en `boc102.py`; puertas y muebles igual) y cámara más cerca y centrada en ellos (`ACERCA`, `MIRA_X`, `PIES`). Bocetos `v7_sueltos/`, hoja `102_v7_mas_grandes.jpg`. OJO al animar: `motor102.py` tiene su propia tabla `MD` con las medidas viejas; ponerle la misma escala. Sigue esperando el «sí» al guion v2 y el MP3.

@@ -4,6 +4,8 @@ pi = math.pi; rad = math.radians
 def H_(i, s=0): return random.Random(i * 7919 + s * 104729).random()
 #      alto H, h del cuerpo, pierna  (chars102_2d.js)
 MD = dict(hm=(1.38, 850, 770), br=(1.38, 830, 760), gd=(1.40, 830, 680), gf=(1.36, 790, 850), ge=(1.42, 880, 680), pz=(1.38, 810, 720), al=(1.40, 880, 720), pa=(1.36, 780, 700), ma=(1.34, 800, 680), ni=(1.00, 580, 430))
+# 27-12-2026 · el usuario: «noto como que los personajes son pequeñitos». KP agranda a TODOS dentro del mundo (puertas y muebles igual). MD0 = medida vieja, solo para las manos dadas en metros con M(); mano() y sent() usan la nueva.
+KP = 1.18; MD0 = dict(MD); MD = {k: (round(v[0] * KP, 3), v[1], v[2]) for k, v in MD0.items()}
 SUELO = {}   # alturas: las pone la página (HGT); aquí solo las que hacen falta para apuntar las manos
 def suelo(x, z):
     if 26.5 < x < 33.5 and -5.2 < z < 0: return .36
@@ -25,9 +27,11 @@ def mano(C, who, foot, q, lado, lean=0, hip=(0, 0), rot=0, flip=False, **k):   #
     X += 595; Y += 2100; X -= hip[0]; Y -= hip[1]; py = 2220 - pi_; c, s = math.cos(-rad(lean)), math.sin(-rad(lean)); x, y = X - 595, Y - py; X, Y = 595 + x * c - y * s, py + x * s + y * c
     a_, b_ = 2294 - h - pi_, 2304 - h - pi_; return F(305 - X, Y - a_, **k) if lado == "L" else F(X - 888, Y - b_, **k)
 def M(who, dx, dy, lado, **k):   # mano a dx metros a la derecha y dy de alto respecto a los pies
-    H, h, pi_ = MD[who]; s = 1700 / H; X = 595 + dx * s; Y = 2100 - dy * s; return F(305 - X, Y - (2294 - h - pi_), **k) if lado == "L" else F(X - 888, Y - (2304 - h - pi_), **k)
+    H, h, pi_ = MD0[who]; s = 1700 / H; X = 595 + dx * s; Y = 2100 - dy * s; return F(305 - X, Y - (2294 - h - pi_), **k) if lado == "L" else F(X - 888, Y - (2304 - h - pi_), **k)
 def PH(who, foot, face, L, R, **k):
-    d = dict(who=who, id=k.pop("id", who), foot=foot, face=face, pose=dict(L=L, R=R)); d.update(k); d.setdefault("zBias", .30); return d
+    d = dict(who=who, id=k.pop("id", who), foot=foot, face=face, pose=dict(L=L, R=R)); d.update(k); d.setdefault("zBias", .30)
+    if who in MD: d.setdefault("H", MD[who][0])
+    return d
 def sent(who, y=.50, sep=0, **k):   # sentado con el asiento a y metros: caderas bajas y pies en el suelo
     H, h, pi_ = MD[who]; s = 1700 / H; return dict(hip=[0, round(pi_ - y * s)], L=[-30 - sep, 0], R=[30 + sep, 0], rotL=-8, rotR=8, kneeOut=.55, **k)
 def terr(p, n, r, sd, k="terron", s=1., up=1.):   # terrones volando desde el agujero
@@ -129,10 +133,10 @@ PO = {
  ("17_ni_un_plato", "hm"): dict(lean=-7, n=dict(bend=-70)), ("17_ni_un_plato", "br"): dict(face="k_carcajada"),
  ("g2_poste_al_hombro", "hm"): dict(n=dict(bend=40, tilt=-10)), ("g3_ola", "hm"): dict(n=dict(bend=-40, tilt=-10)), ("g5_un_metro", "hm"): dict(n=dict(tilt=-12)) }
 # 26-12-2026 · mega revisión: más cerca (fov × k), caras nuevas, luz de ventana y sombras (solo con PJN=1)
-CERCA = {"02": .93, "03": .94, "04": .94, "05": .92, "06": .99, "07": .92, "08": .88, "09": .96, "10": .96, "11": .92, "13": .86, "15": .80, "16": .84, "17": .88, "g2": .92, "g3": .90, "g5": .92}
+CERCA = {"02": .93, "03": .94, "04": .94, "05": .92, "06": .99, "07": .92, "08": .88, "09": .96, "10": .96, "11": .92, "13": .86, "15": .80, "16": .84, "17": .88, "g2": .92, "g3": .90, "g5": 1.0}
 MIRA = {"02": [.02, 1.40, 0], "04": [28.98, 1.42, -3.0], "05": [31.32, 1.62, -2.6], "07": [44.95, 1.36, -1.8], "09": [99.86, 1.32, 0], "10": [99.86, 1.34, 0], "17": [-60.42, 1.50, -3.5], "15": [300.6, 2.20, -14.35]}
 SITIO = {"04": [29.25, 1.15, 1.9], "05": [31.30, 1.35, 4.9]}   # cámara más metida (solo escenas sin manos agarradas a algo)
-PIES = {("05", "pa"): [30.42, -1.50], ("05", "gd"): [32.72, -1.55], ("17", "hm"): [-59.16, -3.45]}
+PIES = {("02", "gf"): [-.30, .05], ("03", "gf"): [8.42, .62], ("05", "pa"): [30.92, -1.40], ("05", "gd"): [32.86, -1.60], ("07", "ge"): [45.30, -2.55], ("07", "gf"): [44.22, -2.15], ("10", "pz"): [99.10, -.24], ("11", "gf"): [100.16, -.62], ("11", "gd"): [101.94, -.86], ("14", "br"): [303.42, .04, -4.0], ("15", "al"): [298.8, -14.92], ("15", "gf"): [298.8, -13.22], ("17", "hm"): [-59.72, -3.30]}
 CARA = {("03", "gf"): "k_pillo", ("04", "pa"): "k_susto", ("04", "ma"): "k_sorpresa", ("06", "pa"): "k_panico", ("06", "gd"): "k_aburrido", ("07", "gf"): "k_panico", ("08", "hm"): "k_pillo", ("09", "hm"): "k_sospecha", ("10", "gd"): "k_orgullo", ("10", "pz"): "k_rabia", ("11", "gd"): "k_ido",
         ("12", "br"): "k_llanto", ("12b", "br"): "k_pucheros", ("13", "br"): "k_susto", ("14", "br"): "k_pillo", ("15", "al"): "k_pucheros", ("15", "br"): "k_contento", ("15", "gf"): "k_guinio", ("16", "br"): "k_llanto", ("17", "hm"): "k_hierve", ("g2", "hm"): "k_pillo", ("g3", "hm"): "k_guinio", ("g5", "hm"): "k_chulo", ("05", "gd"): "k_orgullo", ("05", "pa"): "k_miedo"}
 V_CEL = dict(t="ventana", q=[[301.36, 2.75, -4.95], [301.36, 2.75, -3.55], [301.36, 1.45, -3.55], [301.36, 1.45, -4.95]], n=4, d=[1, -.80, .10], y=.09)
@@ -145,10 +149,14 @@ MEDIA = {("09", "hm"): [-.02, -20, 1]}
 ESQUINA = {"04": ([31.95, 1.32, 1.65], [28.98, 1.42, -3.35], 54), "05": ([33.05, 1.45, 4.6], [31.36, 1.60, -2.4], 54), "06": ([33.0, 1.42, 2.25], [31.66, 1.42, -1.3], 53),
   "07": ([46.2, 1.98, 1.85], [45.0, 1.42, -2.1], 55), "13": ([305.2, 1.42, .25], [302.55, 1.44, -4.75], 50), "14": ([305.3, 1.30, -.35], [303.45, 1.36, -5.1], 51),
   "15": ([292.3, 1.30, -11.95], [299.9, 2.25, -14.12], 49), "16": ([-58.5, 1.40, .55], [-60.72, 1.42, -4.4], 44), "17": ([-57.85, 1.50, 3.1], [-60.48, 1.42, -3.4], 49)}
+ACERCA = {"04": (.18, .90), "05": (.12, .97), "13": (.10, .95), "15": (.08, .93), "17": (.08, .95)}
+MIRA_X = {"03": -.06, "05": .34, "17": -.42}   # la mirada, a un lado, para que entren todos
 import os
 def mejora(s_):
     n = s_["name"].split("_")[0]; s_["fov"] = round(s_["fov"] * CERCA.get(n, 1), 2); s_["l"] = MIRA.get(n, s_["l"]); s_["p"] = SITIO.get(n, s_["p"])
     if n in ESQUINA: s_["p"], s_["l"], s_["fov"] = ESQUINA[n]
+    if n in MIRA_X: s_["l"] = [round(s_["l"][0] + MIRA_X[n], 3)] + list(s_["l"][1:])
+    if n in ACERCA: t, f_ = ACERCA[n]; s_["p"] = [round(a + (b - a) * t, 3) for a, b in zip(s_["p"], s_["l"])]; s_["fov"] = round(s_["fov"] * f_, 2)
     for c in s_["chars"]:
         if "svgx" in c or c.get("dormido"): continue
         c.update(PO.get((s_["name"], c["who"]), {})); k = (n, c["who"]); c["face"] = CARA.get(k, c["face"])

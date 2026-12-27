@@ -35,3 +35,4 @@ Rutas de las hojas, lista de personajes y objetos con sus claves para el animado
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - 25-12 (94-99): el reparto salió con enanos (piernas de 210-480) y el usuario lo notó. Todos los adultos con `pierna` ≥ 620 y el más bajo al 88 % del más alto; medirlo con `medir_reparto.js` antes de los bocetos.
 - (25-12, el usuario: «animaciones realistas y no tan robóticas») El cuerpo entero trabaja: capa `personajes_v2/cuerpo_v1.js`, gestos con preparación, peso y asentamiento; nadie quieto en una postura más de 0,7 s; piernas nunca en X.
+- 27-12 (102): personajes «pequeñitos» al abrir el plano para enseñar el sitio. Cabeza de quien habla ≥ 25 % del ancho (en grupo ≥ 20 %) y adultos casi tan altos como las puertas.
