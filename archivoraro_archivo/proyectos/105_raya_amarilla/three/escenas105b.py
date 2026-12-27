@@ -1,0 +1,84 @@
+# ================= MUNDO, CÁMARA Y FOTOGRAMA =================
+_DIR = [[0, [-.25, .62, -.62]], [4.7, [-.3, .62, -.60]], [5.7, [.62, .34, .50]], [6.8, [.62, .42, .55]], [10, [.40, .74, .55]], [16, [-.48, .56, .62]], [19, [-.72, .36, .50]], [20.5, [-.5, .5, .2]], [21.8, [-.25, .62, -.62]], [24, [-.25, .62, -.62]]]
+def _tab(T, h): h %= 24; i = max(j for j in range(len(T) - 1) if T[j][0] <= h); k = ss(T[i][0], T[i + 1][0], h); return mix(T[i][1], T[i + 1][1], k)
+def nor3(v): n = math.sqrt(sum(x * x for x in v)); return [x / n for x in v]
+OFIC = ("13", "14", "15", "17", "20b")
+def luz_de(n):
+    s = B[n]; q = s if (n not in OFIC or "luzD" in s) else dict(B["13"], hora=s["hora"]); h = s["hora"]; dia = ss(5.5, 8, h) * (1 - ss(18, 20.5, h)); return dict(hora=h, luzD=nor3(q.get("luzD") or _tab(_DIR, h)), hemiI=q.get("hemiI", 1), solI=q.get("solI", 1), niebla=q.get("niebla", 1), haz=q.get("haz", 0), vin=q.get("vin") if q.get("vin") is not None else (.74 if n in OFIC else .66 - .36 * dia))
+def emp(C, dp, dl_=(0, 0, 0), df=0, dr=0): return [C[0] + dp[0], C[1] + dp[1], C[2] + dp[2], C[3] + dl_[0], C[4] + dl_[1], C[5] + dl_[2], C[6] + df, C[7] + dr]
+def hac(C, k, dl_=(0, 0, 0), df=0, dr=0, y=0): l = [C[3 + i] + dl_[i] for i in range(3)]; return [C[i] + (l[i] - C[i]) * k + (y if i == 1 else 0) for i in range(3)] + l + [C[6] + df, C[7] + dr]      # se acerca (k>0) a lo que mira
+C1 = cb("01"); C1V = V8([-.42, .05, -.02], [-.42, .02, 0], 0, 0); f1c = lambda t: [a + b * t for a, b in zip(C1, C1V)]
+def planos():
+    C2, C3 = cb("02"), cb("03")
+    P = [(-9, .1, f1c, dict(b="01")), (T_RUN - .26, .86, dl(C2, emp(C2, (1.4, -.3, .2), (.5, 0, 0)), T_RUN + .4, T_CIE), dict(b="02", ctr=([2.6, 1.0, 9.0], [-5, 6.8, 10.0]))), (T_CIE + .02, .66, dl(C3, hac(C3, .14, (-.02, .10, 0), 0, -3), T_LLA, T_V2), dict(b="03"))]
+    # ---------- 7 a 14 (las frases 2 a 6, en planosA) ----------
+    P += planosA(); C11, C12, C13, C14, C15, C16, C17, C18, C19 = [cb(n) for n in ("11", "12", "13", "14", "15", "16", "17", "18", "19")]; C22 = cb("22")
+    P += [(T_V7, 1.45, dl(emp(C11, (-1.2, .5, .6), (-1.2, .5, 0)), emp(C11, (.6, -.3, -.4), (.3, -.4, 0)), T_V7 + 1.1, T_NAD), dict(b="11", ctr=([1.2, 11, 9.0], [15, 14.5, 14.0]))), (T_NAD + .05, 1.15, dl(C12, hac(C12, .09, (-.02, .04, 0)), T_NAD + 1.0, T_V8), dict(b="12", ctr=([26.6, 8.0, 9.5], [26.2, 2.6, 6.5]))),
+     (T_V8, 1.35, dl(hac(C13, -.02), hac(C13, .10, (.15, 0, 0)), T_V8 + 1.0, T_FAL), dict(b="13", ctr=([27.0, 2.9, -4.4], [36.2, 2.25, -4.75]), vu=1)), (T_FAL - .18, .72, dl(C14, hac(C14, .10, (.05, .02, 0)), T_FAL + .4, T_V9), dict(b="14")),
+     (T_V9, .62, dl(C15, hac(C15, .07), T_V9 + .5, T_FIJ), dict(b="15")), (T_FIJ - .02, .55, dl(hac(C15, .20, (.02, .10, 0), 0, -4), hac(C15, .30, (.02, .12, 0), 0, -6), T_FIJ + .3, T_V16), dict(b="15")),
+     (T_V16, .95, dl(hac(C16, .02), hac(C16, .13, (-.05, 0, .1)), T_V16 + .7, T_V10), dict(b="16", ctr=([32.6, 2.1, -7.2], [19.2, 5.6, -2.0]))), (T_V10, .92, dl(hac(C14, -.02), hac(C14, .10, (.0, 0, 0)), T_V10 + .8, T_SEL), dict(b="14", ctr=([20.0, 5.4, -2.6], [33.0, 2.1, -7.0]))),
+     (T_SEL - .16, .52, dl(C17, hac(C17, .13, (0, .02, 0), 0, -2), T_SEL + .2, T_PUM), dict(b="17")), (T_PUM + .045, .62, dl(C18, hac(C18, -.05, (0, .2, 0), 0, 2), T_PUM + .5, T_ARR - .5), dict(b="18", ctr=([34.2, 1.8, -6.2], [28.6, 3.4, -5.4]))),
+     (T_ARR - .52, .88, dl(emp(C19, (0, 0, .2)), hac(C19, .03), T_ARR + .2, T_V11), dict(b="19"))]
+    def esp(d0, d1, a, b): return lambda t: (lambda m, d: V8([m[0], m[1], m[2] + d], [m[0], m[1], m[2] - 4], 50, 0))(ESP(t), d0 + (d1 - d0) * ss(a, b, t))
+    P += [(T_V11 - .02, .80, esp(1.7, .36, T_V11 + .35, T_MEM - .02), dict(b="20", g=(0, .8)))]
+    def ret(t): F = Fv(t); n = [math.sin(R21), 0, math.cos(R21)]; m = F(E21); return V8([m[0] + n[0] * .34, m[1], m[2] + n[2] * .34], [m[0] - n[0], m[1], m[2] - n[2]], 53, 0)
+    def c21(k, dx=(0, 0, 0), df=0, dr=0): return lambda t: (lambda F: hac(V8(F(C21L[0]), F(C21L[1]), C21L[2], C21L[3]), k, dx, df, dr))(Fv(t))
+    def mz(a, b, t0, t1): return lambda t: mix(a(t), b(t), lin(t0, t1, t))
+    P += [(T_V12, 0, ret, dict(b="21")), (T_V12 + .10, .86, mz(c21(-.02), c21(.10, (0, .02, 0)), T_V12 + .7, T_PM), {}), (T_PM - .14, .62, mz(c21(.20, (.0, .24, -.42), -2, 4), c21(.30, (.0, .28, -.46), -2, 6), T_PM + .3, T_V13 + .2), {}),
+     (T_V13 + .16, 1.0, dl(C22, hac(C22, .10, (.06, 0, 0)), T_V13 + 1.0, T_V14), dict(b="22", ctr=None)), (T_V14, .86, lambda t: camF(min(0, t - TOT)), dict(b="23" if "23" in B else "22"))]
+    for p in P:
+        if p[3].get("ctr", 1) is None: p[3].pop("ctr")
+    return P
+def camF(u): c = f1c(u); a, b = TF(c[:3]), TF(c[3:6]); return a + b + c[6:]
+_PL = planos(); assert all(a[0] <= b[0] + 1e-6 for a, b in zip(_PL, _PL[1:])), [(round(a[0], 2), round(b[0], 2)) for a, b in zip(_PL, _PL[1:]) if a[0] > b[0]]
+_LZ = [(p[0], p[1], p[3]["b"], luz_de(p[3]["b"])) for p in _PL if p[3].get("b")]
+def cam_t(t):
+    v = camara(t, _PL); u = t if t < TOT / 2 else t - TOT; k = min(1, abs(u) / 1.0); return [v[0] + .014 * N(t * 1.3, 1) * k, v[1] + .010 * N(t * 1.1, 5) * k, v[2]] + [v[3] + .010 * N(t * 1.2, 7) * k, v[4] + .010 * N(t * .9, 9) * k, v[5]] + v[6:]
+def ambiente(t):
+    v = None; go = []; pr_ = []; nom = "01"
+    for j, (a, d, n, L) in enumerate(_LZ):
+        if a > t: break
+        k = ss(a, a + max(d, .01), t); v = dict(L) if v is None else {q: mix(v[q], L[q], k) for q in L}; nom = n if t > a + d * .5 else nom
+    act = [(a, d, n) for a, d, n, _ in _LZ]; vis = set()
+    for j, (a, d, n) in enumerate(act):
+        fin = act[j + 1][0] + act[j + 1][1] if j + 1 < len(act) else 1e9
+        if a - .02 <= t < fin:
+            for p in B[n].get("props") or []:
+                q = json.dumps(p, sort_keys=True)
+                if q not in vis: vis.add(q); pr_.append(p)
+            m = ss(a, a + d * .8, t) * (1 - ss(fin - .5, fin, t))
+            for g in B[n].get("gobo") or []:
+                if m > .02 and not any(g is x[0] for x in go): go.append((g, m))
+    return v, [dict(g, s=round(g.get("s", 1) * m, 3)) for g, m in go], pr_, nom
+def mundo(t, s):
+    v, go, pr_, nom = ambiente(t); e = s.ex; e.update(hora=round(v["hora"], 3), luzD=r3(nor3(v["luzD"])), hemiI=round(v["hemiI"], 3), solI=round(v["solI"], 3), niebla=round(v["niebla"], 3), vin=round(v["vin"], 3))
+    if v["haz"] > .005: e["haz"] = round(v["haz"], 3)
+    e["gobo"] = go; e["props"] = pr_; e["hide"] = ["cal1"]; e["raya"] = round(RAYA(t), 4) if t < T_CIE + .1 else 1
+    e["hide"] = e["hide"] + [h for h in (B[nom].get("hide") or []) if nom not in OFIC and h not in e["hide"]]
+    if CAM[0] > 33.2 and CAM[0] < 39.95 and -10.9 < CAM[2] < -4.1: e["hide"] = e["hide"] + (B["13"].get("hide") or [])
+    if t < T_V7 + .8: calleV(t, s)
+    else: e["furgon"] = furgon_dep(t)
+    if t > T_V13: e["rayaVer"] = 0
+class S_: pass
+def frame(i, t=None):
+    global CAM
+    t = i / FPS if t is None else t; s = S_(); s.t = t; s.i = i; s.ch, s.fx, s.bg, s.ob, s.ex, s.pos, s.rot, s.sc = [], [], [], [], {}, {}, {}, {}; CAM = cam_t(t); mundo(t, s)
+    for f in ESCENAS: f(t, s)
+    return cierra(t, s)
+ESCENAS = [pintor, corro] + ESCENASA + [cielo, vigia, cola, funcionario, policia, sellazo, arrancan, al_volante, cafe, senora]
+def cierra(t, s, blur=1):
+    vb = [a - b for a, b in zip(cam_t(t + .02), cam_t(t - .02))]; sp = math.hypot(*vb[:3]) / .04; al = max(1.2, CAM[1]); z = max(0, min(.16, (sp / (al + 4) - 2.2) * .016))
+    if z > .015 and blur: s.fx.append(dict(t="zoomb", k=round(z, 3), x=540, y=900))
+    c = CAM; o = dict(p=r3(c[:3]), l=r3(c[3:6]), fov=round(c[6], 3), roll=round(c[7], 3), t=round(t, 4), chars=s.ch, fx=s.fx, bgfx=s.bg, obj3=[dict(q, p=r3(q["p"]), r=r3(q["r"])) if "r" in q else dict(q, p=r3(q["p"])) for q in s.ob], pos=s.pos, rot=s.rot, sc=s.sc, _cam=list(c)); o.update(s.ex)
+    o["pisa"] = [[c["foot"][0], P3(c["foot"])[1], P3(c["foot"])[-1], .34] for c in s.ch if "who" in c and not c.get("sinpisa") and c.get("air", 0) < .3]; return o
+def todos():
+    F = [frame(i) for i in range(NF)]; a, b, c = round(T_MEM * FPS), round(T_V12 * FPS), round(T_ESP2 * FPS); i0 = round((T_V11 + .02) * FPS); M = {i: recuerdo(i / FPS) for i in range(i0, c + 5)}
+    for i in range(a, b): F[i] = M[i]      # lo que pasa DENTRO del espejo llena la pantalla
+    muelles([F[i] if not (a <= i < b) else dict(chars=[]) for i in range(NF)]); ks = sorted(M); muelles([dict(chars=[]) for _ in range(ks[0])] + [M[i] for i in ks])
+    lim = lambda f: {k: v for k, v in f.items() if k not in ("_cam", "sub")}
+    for i in range(NF):
+        if F[i].get("espejo") and i in M: F[i]["mir"] = lim(M[i]); F[i]["mirC"] = [540, 960, 1080]
+    for j in range(4):      # entra y sale del cristal con un fundido de 4 fotogramas dentro del mismo dibujo
+        F[a + j]["fun"] = dict(s=dict(lim(F[a - 1]), chars=[], fx=[]), a=round(1 - (j + 1) / 5, 3)); f = dict(lim(F[b])); f["mir"] = None; F[b + j]["fun"] = dict(s=dict(lim(M[b + j])), a=round(1 - (j + 1) / 5, 3))
+    for f in F: f.pop("_cam", None)
+    return F
