@@ -25,7 +25,7 @@ El usuario mandó una grabación pasando de un vídeo a otro: «Te voy a pasar u
 4. **NO preguntan «¿para qué?» en el gancho** ni avisan de que es raro. Lo piensa el espectador.
 5. **Una frase, 8–19 palabras, 3,3–5 s.** Y la segunda aprieta: un peligro («se baja del coche…») o «You see,» + la situación («dos compañías compiten…»).
 6. **La imagen hace EXACTAMENTE lo que dice la voz, a la vez.** Fotograma 0: el personaje ya tiene el objeto en la mano y está a medio gesto. Durante la frase la cámara hace un viaje seguido: persona → primer plano del objeto → resultado o vista enorme (el hoyo → el corte del suelo; el taladro → el valle con el ejército).
-7. **Suelen contar cosas con un porqué de verdad** (la vía se dilata, el aceite calma el mar, la mina «salada»). Lo de los muebles es la excepción inventada. Una idea nuestra inventada necesita un porqué igual de sólido.
+7. **Suelen contar cosas con un porqué de verdad** (la vía se dilata, el aceite calma el mar, la mina «salada»). Lo de los muebles es la excepción inventada. Una idea nuestra inventada necesita un porqué igual de sólido. **El usuario, 27-12-2026: «no tienen q ser reales»:** inventar es lo normal.
 
 ## Prueba del gancho (pasarla siempre)
 ¿Empieza por el verbo? ¿Se ve el objeto en el fotograma 0? ¿Hay un número o dato raro? ¿Cabe en 5 s? ¿Se entiende sin sonido? Si falla una, se reescribe.
