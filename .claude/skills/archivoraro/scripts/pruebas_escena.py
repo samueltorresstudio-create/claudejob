@@ -40,7 +40,7 @@ def pruebas(S):
                 else: r.append([i, i])
             for a, b in r:
                 if b - a + 1 >= minimo: out.append((a / FPS, b / FPS, nivel, tipo, txt.format(*k[1:], s=f'{(b - a + 1) / FPS:.1f}')))
-    prev = {}; tiene = []      # tiene[i] = {objeto: cuántos} a la vista en el fotograma i (manos, sueltos): si solo cambia de dueño, no es un fallo
+    VIS = []; prev = {}; tiene = []      # tiene[i] = {objeto: cuántos} a la vista en el fotograma i (manos, sueltos): si solo cambia de dueño, no es un fallo
     for s in S:
         n = {}
         for c in s['chars']:
@@ -101,7 +101,18 @@ def pruebas(S):
             for k, c in C.items():
                 b = B[k]
                 if 'ob2' in c and k not in prev and b and b[2] > 330 and 60 < b[0] < W - 60 and 0 < b[1] < H and 'puno' not in str(c['ob2']) and not ok(c, 'APARECE') and not (isinstance(c['ob2'], dict) and cambia_dueno(i, c['ob2'].get('k'))): pon(i, 'p', c['ob2'].get('k', k) if isinstance(c['ob2'], dict) else k)
+        # P10 DESTELLO: alguien se ve un solo fotograma (105, 28-12: el novio cruzaba la pantalla al recolocarlo «fuera de plano»)
+        VIS.append({k for k, c in gente.items() if B[k] and B[k][2] > 200 and -.10 * B[k][2] < B[k][0] < W + .10 * B[k][2] and B[k][1] - .75 * B[k][2] < H * .95 and B[k][1] > .15 * H})
+        if i > 1 and not barre:
+            for k in VIS[i - 1] - VIS[i] - VIS[i - 2]:
+                f0, f1 = (next((P3(c) for c in S[j]['chars'] if c.get('id') == k), None) for j in (i - 2, i - 1)); f2 = P3(gente[k]) if k in gente else None
+                if not f0 or not f2 or max(math.dist(f0, f1), math.dist(f1, f2)) > .3: pon(i - 1, 'd', k)
         prev = C
+    # P11 CÁMARA SUELTA: un corte que cae entre dos fotogramas deja UNO en otro sitio (105, 28-12: al cambiar los tiempos por la voz, un fotograma en la calle en mitad de «pagaba»)
+    dc = [0] + [math.dist(S[i]['p'], S[i - 1]['p']) for i in range(1, len(S))]
+    for i in range(2, len(S) - 2):
+        if min(dc[i], dc[i + 1]) > 2.5 and max(dc[i - 1], dc[i + 2]) < .4 * min(dc[i], dc[i + 1]): out.append((i / FPS, i / FPS, 'ERROR', 'CÁMARA', 'un fotograma suelto con la cámara en otro sitio: el corte cae entre dos fotogramas (usar ceil, no round)'))
+    cierra('ERROR', 'DESTELLO', '{0} se ve un solo fotograma: se le cambia de sitio a la vista; moverlo cuando no esté en plano y de una vez', 1, clave='d')
     cierra('ERROR', 'PIERNAS', '{0} está parado con las piernas en X {s} s: rodillas juntas o piernas abiertas, nunca trenzadas', 12, clave='x')
     cierra('ERROR', 'TRASPASA', '{0} está metido dentro de {1} {s} s sin ir sentado: que se asome a la ventanilla o que se aparte', 4, clave='v')
     cierra('ERROR', 'CÁMARA', 'la cámara se mete dentro de {0}: sale un fotograma negro o se ve el hueco por dentro', 1, clave='c')

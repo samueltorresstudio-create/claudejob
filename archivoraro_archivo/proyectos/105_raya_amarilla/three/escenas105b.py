@@ -132,7 +132,7 @@ def cierra(t, s, blur=1):
     c = CAM; o = dict(p=r3(c[:3]), l=r3(c[3:6]), fov=round(c[6], 3), roll=round(c[7], 3), t=round(t, 4), chars=s.ch, fx=s.fx, bgfx=s.bg, obj3=[dict(q, p=r3(q["p"]), r=r3(q["r"])) if "r" in q else dict(q, p=r3(q["p"])) for q in s.ob], pos=s.pos, rot=s.rot, sc=s.sc, _cam=list(c)); o.update(s.ex)
     o["pisa"] = [[c["foot"][0], P3(c["foot"])[1], P3(c["foot"])[-1], .34] for c in s.ch if "who" in c and not c.get("sinpisa") and c.get("air", 0) < .3]; return o
 def todos():
-    F = [frame(i) for i in range(NF)]; a, b, c = round(T_MEM * FPS), round(T_V12 * FPS), round(T_ESP2 * FPS); i0 = round((T_V11 + .02) * FPS); M = {i: recuerdo(i / FPS) for i in range(i0, c + 5)}
+    F = [frame(i) for i in range(NF)]; a, b, c = round(T_MEM * FPS), math.ceil(T_V12 * FPS - 1e-6), round(T_ESP2 * FPS); i0 = round((T_V11 + .02) * FPS); M = {i: recuerdo(i / FPS) for i in range(i0, c + 5)}
     for i in range(a, b): F[i] = M[i]      # lo que pasa DENTRO del espejo llena la pantalla
     muelles([F[i] if not (a <= i < b) else dict(chars=[]) for i in range(NF)]); ks = sorted(M); muelles([dict(chars=[]) for _ in range(ks[0])] + [M[i] for i in ks])
     lim = lambda f: {k: v for k, v in f.items() if k not in ("_cam", "sub")}

@@ -458,3 +458,5 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - 28-12-2026 (105): «¿No usas []?». Se le volvió a dar el guion sin etiquetas (ya pasó en el 87). Cuando pida EL GUION, se le da SIEMPRE la versión para ElevenLabs con 2–3 etiquetas, al principio de la línea.
 - 28-12-2026 (105): «Quita el slow». La última frase, solo con [deadpan], sin [slowly].
 - [ ] (105) «Cuando hablara un personaje directamente, el tono sea distinto»: corchete de tono en cada frase entre comillas del guion de ElevenLabs; no editar la voz por ordenador.
+- [x] (105, visto por el COMPROBADOR) El novio cruzaba la pantalla UN fotograma al recolocarlo en la cola: prueba nueva DESTELLO en `pruebas_escena.py`. Para cambiar a alguien de sitio, de una vez y con él fuera de plano, nunca en un tramo de centésimas.
+- [x] (105) Un fotograma suelto en la calle en mitad de «pagaba»: al recolocar los tiempos con la voz, el corte cayó entre dos fotogramas (`round` → `ceil`). Prueba nueva CÁMARA SUELTA en `pruebas_escena.py`. Tras meter la voz, mirar SIEMPRE todos los fotogramas de cortes y viajes de cámara.
