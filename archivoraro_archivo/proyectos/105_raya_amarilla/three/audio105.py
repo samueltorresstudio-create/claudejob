@@ -145,7 +145,11 @@ for id, L in AIRE.items():
 # ================= 1 · PINTÓ UNA RAYA =================
 raya_p = lambda t: (lambda p: [p[0], .1, p[1]])(V.rayaEn(V.RAYA(min(t, T.T_CIE)))[0]); d = T.T_CIE + .04; ve = muestras(lambda t: max(.05, (V.RAYA(t + .02) - V.RAYA(t - .02)) * 23.8 / .04), 0, d)
 r1 = T.T_RUN - .12; ponv(arrastre(ve[:int(r1 * 60)], r1, 260, 2600), 0, .30, muestras(lambda t: donde(t, raya_p(t)), 0, r1, 12), .08, 'la brocha gigante restriega el suelo'); ponv(arrastre(ve[int(r1 * 60):], d - r1, 420, 4200), r1, .34, muestras(lambda t: donde(t, raya_p(t)), r1, d, 12), .12, 'la raya sale disparada: cerdas a la carrera')
-A(cap(chof(.35, .7), tela(.1)), 0, .34, -.1, .08, n='brochazo'); A(ruido_gotas(7, .5), .06, .10, -.1); A(chof(.22, .4), Q(.55), .15, -.1, .06, n='segundo brochazo')
+ag = lambda t: t * T.T_RUN / 1.18 if t < 1.18 else T.T_RUN + (t - 1.18) * (T.T_CIE - T.T_RUN) / 1.64 if t < 2.82 else T.T_CIE + t - 2.82      # horas del gancho nuevo (SUCESOS105.md), pensadas con T_RUN 1,18 y T_CIE 2,82
+for t_, g_, d_, n_ in ((.22, .46, .26, 'brochazo fuerte: chof y arrastre'), (.57, .20, .12, 'brochazo corto'), (.84, .50, .24, 'tercer brochazo, el más fuerte')):
+    A(cap(chof(.30, .7), bar(130, 55, .14, .05) * .8, rui(d_, 380, 3200, .02, d_ * .5) * .9), ag(t_), g_, -.08, .08, n=n_); A(cap(tela(.10), muelles_() * .25), ag(t_) + d_ + .02, .07, -.08, .06); A(ruido_gotas(5, .25), ag(t_) + d_, .10, -.1)
+A(tela(.14, 300, 2400), ag(.07), .08, 0, .06, n='levanta la brocha'); A(tela(.14, 300, 2400), ag(.72), .08, 0, .06); A(cap(fiu(.26, 260, 900), ruido_gotas(5, .25)), ag(2.42), .16, 0, .1, n='la levanta por encima de la cabeza'); A(cap(chof(.4, .8), bar(120, 45, .20, .07)), ag(2.69), .44, 0, .15, n='brochazo final a dos manos')
+A(chirrido(.20, 1100, 760), ag(1.86), .13, -.1, .15, n='derrapa en la esquina'); A(cap(bar(260, 150, .08, .03), rui(.04, 900, 4500, .001, .012)), ag(3.11), .20, -.2, .1, n='planta el cono'); A(cap(hierro(300, .25, .05), gota(700) * .3), ag(3.17), .20, .25, .1, n='planta el cubo')
 A(cap(boing(210, 520, .24, 23) * .6, tela(.18), paso('acera')), Q(T.T_RUN), .30, 0, .1, n='sale corriendo')
 for j in range(7): q = T.T_RUN + .1 + (T.T_CIE - T.T_RUN - .4) * (j + R(-.35, .35)) / 7 + .06; A(ruido_gotas(3, .09), q, .06 * R(.5, 1), donde(q, raya_p(q)), .05)
 A(boca(curva([290, 470, 430], .22), A_, .22, .012, .2), T.T_RUN + .15, .06, .3, .12, n='susto de los que miran'); risa(T.T_RUN + .62, T.T_CIE - .20, 205, .075, .35, A_, .17, 'se parte el motorista (clarinete)')
