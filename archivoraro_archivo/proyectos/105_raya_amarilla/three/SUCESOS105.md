@@ -2,9 +2,16 @@
 Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpresa que no está en el texto. **ESP** = momento especial. No hay cortes de cámara: el único es el del bucle.
 | s | frase | lo nuevo |
 |---|---|---|
-| 0.00 | 1 | Ya agachado, arrastrando una brocha de un metro; cubo y charco a su lado; la señora mira |
-| 1.18 | 1 | Sale corriendo con la brocha como una escoba; la cámara sube por encima del furgón |
-| 2.82 | 1 | **S** derrapa y cierra el rectángulo; el furgón se mece; el motorista se parte |
+| 0.00 | 1 | Brocha de un metro apoyada, cubo a su lado; la señora mira |
+| 0.03 | 1 | Coge el mango a dos manos, levanta la brocha y carga el peso atrás |
+| 0.22 | 1 | **Brochazo 1 (fuerte)**: golpe al apoyar, arrastre hasta 0.44, frenazo 0.49 con rebote 0.54 |
+| 0.57 | 1 | **Brochazo 2 (corto)**: hasta 0.66, frenazo 0.70; levanta la brocha 0.72–0.82 |
+| 0.84 | 1 | **Brochazo 3 (fuerte)**: golpe al apoyar, arrastre hasta 1.03, frenazo 1.08 con rebote 1.13 |
+| 1.18 | 1 | Sale disparado empujando la brocha como un quitanieves, piernas en molinillo; la cámara va a su lado |
+| 1.86 | 1 | **S** derrapa en la esquina hasta 2.06 (golpe 1.92) y sigue por detrás |
+| 2.40 | 1 | Levanta la brocha por encima de la cabeza (arriba 2.47–2.60) |
+| 2.69 | 1 | **S** brochazo final a dos manos: golpe 2.69, cierra el rectángulo 2.82; la cámara se abre y se ve el furgón rodeado |
+| 2.94 | 1 | Al salir corriendo planta el cono (cae 3.11) y el cubo (cae 3.17) |
 | 3.28 | 1 | Teléfono a la oreja con la brocha goteando; guiño |
 | 4.27 | 2 | La cámara vuela por encima del furgón hasta la puerta del banco |
 | 5.02 | 2 | **S** el guardia largo firma como loco y vuelan las hojas |

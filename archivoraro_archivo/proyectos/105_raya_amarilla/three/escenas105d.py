@@ -178,6 +178,11 @@ def al_volante(t, s):
     if t < T_ESP2: F = Fv(t); s.ex["espejo"] = dict(p=F(E21), r=[0, round(R21, 4), 0], s=.26)
 # ================= 13 · UN CAFÉ =================
 T_BAJ = T_APA + .22; P22 = bf("22", "pi")
+def bar(t, s):      # toldo y pizarra: están en su sitio desde que la cámara sale hacia allí
+    if t < T_V13 + .16 or t > T_V14 + .75: return
+    C_ = cb("22"); p_, f_, r_, u_, k_, _ = ejes(C_); sb = .55 * (1 - ss(T_V13 + .55, T_V13 + 1.05, t)) + .55 * ss(T_V14 - .02, T_V14 + .30, t); D_ = 1.75; tp = [p_[i] + f_[i] * D_ + u_[i] * (960 - 85) / k_ * D_ + (sb + .012 * math.sin(t * 2.3) if i == 1 else 0) for i in range(3)]
+    if sb < .54: s.ch.append(ob("toldo", "toldo", tp, 1.45, 1.1 * math.sin(t * 1.9), zBias=1.5))
+    s.ch.append(ob("pizarra", "pizarra", EN(C_, 905, 3.05), 2.35, 0, (0, 470), zBias=.4))
 def cafe(t, s):
     if t < T_BAJ or t > T_V14 + .75: return
     F = Fv(t); A = F([1.42, 0, 3.35]); d2 = T_DO2; va = d2 + .62; salt = lin(T_BAJ, T_BAJ + .34, t)
@@ -185,9 +190,6 @@ def cafe(t, s):
     else:
         q = [A[0] + .3, A[2] + .9]; f, d, v, vx = camino(t, [(T_BAJ + .34, *q), (T_CAF + .02, *P22), (va, *P22), (va + .75, P22[0] + 2.1, P22[1] + 1.35), (va + 1.4, P22[0] + 4.4, P22[1] + 2.2)]); ft = f; lg, w, b, k = anda("pi", d, v, vx, 170, 130)
     L, R = bra(w, .28, .84); pj(s, "pi", "piB", ft, dict(c=[(0, "k_esfuerzo"), (T_BAJ + .34, "k_chulo"), (T_CAF, "k_contento"), (va, "k_guinio"), (va + .3, "k_chulo")], L=[(0, (-.54, 1.4)), (T_BAJ + .36, L), (T_CAF, (-.34, .76)), (va + .1, L)], R=[(0, (.54, 1.5)), (T_BAJ + .36, R), (d2 - .10, (.26, 1.0)), (d2, (.44, 1.50)), (d2 + .3, (.40, 1.40)), (va + .12, R)], le=[(0, 8), (T_BAJ + .34, -8), (T_CAF - .3, 6), (T_CAF, -4), (d2, 5), (va, 9)], lk=[(0, (.3, 0)), (T_BAJ + .5, (.6, 0)), (T_CAF, (.1, 0)), (d2 + .45, (-.7, .1)), (va, (.8, 0))], ti=[(0, 0), (T_BAJ + .34, 8), (T_CAF, -6), (d2, 7), (va, -4)], be=[(0, 0), (T_BAJ + .34, 40), (T_CAF, 0), (d2, -14)], b=[(d2 + .04, d2 + .56)], imp=[(T_BAJ + .34, -.12), (d2, .05)]), legs=lg if (k > .08 or salt < 1) else None, oR=O("dos", 1.05, 0) if visto(t, d2 - .05, va + .08) else None, sinpisa=1 if salt < 1 else None)
-    C_ = cb("22"); p_, f_, r_, u_, k_, _ = ejes(C_); sb = .55 * (1 - ss(T_V13 + .55, T_V13 + 1.05, t)) + .55 * ss(T_V14 - .02, T_V14 + .30, t); D_ = 1.75; tp = [p_[i] + f_[i] * D_ + u_[i] * (960 - 85) / k_ * D_ + (sb + .012 * math.sin(t * 2.3) if i == 1 else 0) for i in range(3)]
-    if sb < .54: s.ch.append(ob("toldo", "toldo", tp, 1.45, 1.1 * math.sin(t * 1.9), zBias=1.5))
-    s.ch.append(ob("pizarra", "pizarra", EN(C_, 905, 3.05), 2.35, 0, (0, 470), zBias=.4))
     polvo(s, T_BAJ + .34, [A[0] + .3, .05, A[2] + 1.0], .5, 6, 140, .5); pk = T_APA + .12
     for q in ([-1.95, 0, 3.0], [2.15, 0, 3.0]): g = F(q); polvo(s, pk - .1, [g[0], .15, g[2]], .9, 6, 141 + int(q[0]), .7)
 # ================= 14 · LA SEÑORA =================

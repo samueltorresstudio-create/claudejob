@@ -13,10 +13,10 @@ _gt = lambda t: rayaEn(U0 + G_S(max(0, t)) / 23.8)[0]
 def _seg(t): w = .16 * ss(0, .25, t); n = 13; L = [_gt(t + w * (k / (n - 1) * 2 - 1.25)) for k in range(n)]; return [sum(q[i] for q in L) / n for i in (0, 1)]      # la punta, con la mano floja del cámara
 _c0 = C1; _az0 = math.degrees(math.atan2(_c0[0] - TIP0[0], _c0[2] - TIP0[1])); _D0 = math.hypot(_c0[0] - TIP0[0], _c0[2] - TIP0[1]); _lk = [_c0[3 + i] - _c0[i] for i in range(3)]; _de0 = math.degrees(math.atan2(-_lk[0], -_lk[2])) - _az0; _pi0 = math.degrees(math.atan2(_lk[1], math.hypot(_lk[0], _lk[2])))
 G_C = [kg(*K) for K in (      # ángulo alrededor de la brocha · distancia · alto · desvío de la mirada · inclinación · fov · giro
-    [(0, _az0), (.45, 37), (1.03, 33), (1.70, 30), (1.90, 16), (2.15, -26), (2.50, -46), (2.95, -50)],
-    [(0, _D0), (.20, 3.15), (.44, 2.95), (.72, 3.10), (1.03, 2.95), (1.35, 3.75), (1.80, 3.9), (2.15, 4.7), (2.50, 5.9), (2.72, 6.5), (2.95, 8.6)],
-    [(0, _c0[1]), (.45, .62), (1.03, .72), (1.40, 1.25), (1.80, 1.55), (2.15, 3.0), (2.50, 4.6), (2.95, 6.4)],
-    [(0, _de0), (.17, -9.5), (.44, -6), (.62, -9), (.78, -15), (.88, -13), (1.03, -7.5), (1.16, -13), (1.42, -7), (1.85, -6), (2.2, -5), (2.95, -9)],
+    [(0, _az0), (.45, 37), (1.03, 33), (1.70, 30), (1.90, 16), (2.15, -14), (2.36, -28), (2.60, -45), (2.95, -50)],
+    [(0, _D0), (.20, 3.15), (.44, 2.95), (.72, 3.10), (1.03, 2.95), (1.35, 3.75), (1.80, 3.9), (2.15, 4.3), (2.50, 4.7), (2.64, 4.95), (2.78, 6.1), (2.90, 8.3), (3.02, 10.3)],
+    [(0, _c0[1]), (.45, .62), (1.03, .72), (1.40, 1.25), (1.80, 1.55), (2.15, 2.7), (2.50, 3.7), (2.68, 4.1), (2.99, 6.4)],
+    [(0, _de0), (.17, -9.5), (.44, -6), (.62, -9), (.78, -15), (.88, -13), (1.03, -7.5), (1.16, -13), (1.42, -7), (1.85, -6), (2.2, -6), (2.45, 0), (2.6, 0), (2.80, -1), (2.90, -8), (3.0, -15)],
     [(0, _pi0), (.30, -1.0), (1.03, -2.5), (1.40, -10), (1.80, -13), (2.15, -25), (2.50, -32), (2.95, -31)],
     [(0, _c0[6]), (.44, 61), (1.03, 60), (1.40, 60), (2.95, 52)],
     [(0, _c0[7]), (.20, 0), (.44, 4), (.60, 1), (.80, -1), (1.03, 5), (1.40, 2), (1.92, -4), (2.2, 0), (3, 0)])]
@@ -66,7 +66,9 @@ def ambiente(t):
                 if m > .02 and not any(g is x[0] for x in go): go.append((g, m))
     return v, [dict(g, s=round(g.get("s", 1) * m, 3)) for g, m in go], pr_, nom
 def mundo(t, s):
-    v, go, pr_, nom = ambiente(t); e = s.ex; e.update(hora=round(v["hora"], 3), luzD=r3(nor3(v["luzD"])), hemiI=round(v["hemiI"], 3), solI=round(v["solI"], 3), niebla=round(v["niebla"], 3), vin=round(v["vin"], 3))
+    v, go, pr_, nom = ambiente(t); e = s.ex
+    if T_RUN - .6 < t < T_CIE + .32: ac = T_CIE + .12; pr_ = [q if q["k"] != "cono" or abs(q["p"][0] + 4.256) > .02 else dict(q, p=arco(t, ac, ac + .17, [-4.40, .95, 2.30], q["p"], .35)) for q in pr_ if t > ac or q["k"] != "cono" or abs(q["p"][0] + 4.256) > .02]      # el cono lo planta él al salir corriendo: antes taparía la brocha en la esquina
+    e = s.ex; e.update(hora=round(v["hora"], 3), luzD=r3(nor3(v["luzD"])), hemiI=round(v["hemiI"], 3), solI=round(v["solI"], 3), niebla=round(v["niebla"], 3), vin=round(v["vin"], 3))
     if v["haz"] > .005: e["haz"] = round(v["haz"], 3)
     e["gobo"] = go; e["props"] = pr_; e["hide"] = ["cal1"]; e["raya"] = round(RAYA(t), 4) if t < T_CIE + .1 else 1
     e["hide"] = e["hide"] + [h for h in (B[nom].get("hide") or []) if nom not in OFIC and h not in e["hide"]]
@@ -85,14 +87,14 @@ def frame(i, t=None):
     t = i / FPS if t is None else t; s = S_(); s.t = t; s.i = i; s.ch, s.fx, s.bg, s.ob, s.ex, s.pos, s.rot, s.sc = [], [], [], [], {}, {}, {}, {}; CAM = cam_t(t); mundo(t, s)
     for f in ESCENAS: f(t, s)
     return cierra(t, s)
-ESCENAS = [pintor, corro] + ESCENASA + [cielo, vigia, cola, funcionario, policia, sellazo, arrancan, al_volante, cafe, senora]
+ESCENAS = [pintor, corro] + ESCENASA + [cielo, vigia, cola, funcionario, policia, sellazo, arrancan, al_volante, bar, cafe, senora]
 CARA_R = dict(pi=.34, mu=.36, fu=.24, gg=.44, no=.33)
 def aparta(s):      # nada suelto (gotas, hojas, billetes) pasa por delante de una cara: se encoge al acercarse
     p, f, r, u, k, _ = ejes(CAM); f = nor3(f); pr_ = lambda q: (lambda v: (sum(a * b for a, b in zip(v, f)), sum(a * b for a, b in zip(v, r)), sum(a * b for a, b in zip(v, u))))([q[i] - p[i] for i in range(3)]); L = []
     for c in s.ch:
         if "who" in c: ft = P3(c["foot"]); z, x, y = pr_([ft[0], ft[1] + c["H"] * 1.10, ft[2]]); L.append((z, x / z, y / z, CARA_R.get(c["who"], .30) / z)) if z > .3 else 0
     for o in s.ob:
-        if (o["k"] in ("gotaY", "gotaR", "hoja", "billete") or o["k"] == "gotaP" and s.t < T_CIE + .3) and not o.pop("fijo", 0):
+        if (o["k"] in ("gotaY", "gotaR", "hoja", "billete") or o["k"] in ("gotaP", "gotaF") and s.t < T_CIE + .3) and not o.pop("fijo", 0):
             z, x, y = pr_(o["p"])
             if z > .1:
                 for a, X, Y, R in L:
