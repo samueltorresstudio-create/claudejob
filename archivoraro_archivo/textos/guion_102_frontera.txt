@@ -21,3 +21,23 @@ Y esa noche, el hombre vuelve a salir… hacia el otro lado.
 =====
 Bucle: «hacia el otro lado» → «Cada noche, un hombre mueve la frontera…».
 Lógica: el preso cumple condena en el país vecino; al tragarse la raya la cárcel, pasa al país del hombre, donde no ha cometido nada. Al final él devuelve la frontera para devolver también al hermano. Países inventados.
+
+
+===== VERSIÓN LIMPIA PARA ELEVENLABS (28-12-2026, solo 3 etiquetas) =====
+Cada noche, un hombre mueve la frontera de su país… un metro.
+La primera noche nadie lo nota, porque una frontera son cuatro palos y una cuerda.
+Pero a la semana, una vaca necesita pasaporte.
+Y al mes, la raya parte una casa: cenan en un país… y tienen el baño en el otro.
+«¿Motivo del viaje?»
+[nervous] «¡Que me hago pis!»
+Los guardias avisan al general, que mira el mapa y se parte de risa: «¿Que el país… camina?»
+Así que ponen focos, perros y alambradas, pero cada mañana, un metro más.
+[tense] Entonces el mejor guardia se sienta encima toda la noche… y amanece en el extranjero, con silla y todo.
+Lo detienen por no llevar papeles.
+Pero… ¿para qué?
+Trescientas noches después, la raya se traga una cárcel, y un preso se despierta en otro país… donde no ha hecho nada.
+Lo sueltan, le piden perdón y le devuelven el cinturón.
+Resulta que el hombre de la frontera es su hermano.
+Como no podía sacarlo de la cárcel… sacó la cárcel del país.
+[deadpan] Pero a la semana, su hermano no ha fregado ni un plato.
+Y esa noche, el hombre vuelve a salir… hacia el otro lado.
