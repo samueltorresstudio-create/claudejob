@@ -185,6 +185,7 @@ A(boca(curva([240, 420, 380], .30), A_, .30, .01, .2), Q(T.T_SON + .42), .10, .3
 A(gota(1200), T.T_V13 - .16, .05, -.3, .6, n='gotea el grifo'); x_ = tt(.03)
 for j, q in enumerate((T.T_F14 + .06, )): [A(np.sin(2 * pi * 4500 * x_) * np.sin(pi * x_ / .03), q + .043 * k, .04, -.5, .25, n='un grillo' if k == 0 else None) for k in range(3)]
 A(cap(tela(.10), rui(.10, 1500, 5000, .02, .03) * .4), T.T_V13 + .16, .06, -.3, .1, n='se rasca la cabeza')
+for q in (-.16, -.04, .06, .16): A(cap(tela(.09), paso('baldosa') * .6), T.T_PU15 + q, .075, .4 * q / .16, .12, n='se giran todos a mirar la puerta' if q == -.16 else None)
 # ================= 15 · LA PARED SE CAE =================
 A(tela(.5, 180, 1600), T.T_SA15 - .10, .10, .3, .12, n='la pared se mueve: es tela'); A(boing(300, 420, .20, 14), T.T_IGU + .05, .06, -.1, .1, n='asoma la cabeza')
 a = T.T_CAE; d = 1.25; x = tt(d); A(nor(banda(rng.standard_normal(len(x)), 180, 2600)) * (x / d) ** .8 * np.clip((d - x) / .15, 0, 1), a, .24, .2, .15, n='la sábana cae despacio'); w = Q(a + 1.08); A(cap(tela(.45, 90, 1500), bar(105, 42, .30, .10)), w, .42, .2, .2, n='¡fluf!, al suelo'); A(rui(.9, 700, 5000, .10, .30), w + .08, .05, .2, .2, n='polvo')
