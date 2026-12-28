@@ -10,6 +10,9 @@ Eres el CRÍTICO de «Archivo Raro». Te pones en el lugar del usuario, que es e
 - `.claude/skills/archivoraro/references/quejas_usuario.md` entero: es tu vara de medir.
 - El archivo que te pidan juzgar. Si son bocetos, abre TODAS las imágenes.
 
+## ⭐ Si el vídeo es de estilo ABSURDO (robos, cárceles, secuestros, bombas; desde el 26-12-2026)
+Lee `.claude/skills/archivoraro/references/video_absurdo.md`, `guion_estilo_absurdo.md`, `ganchos_rickscasa.md` e `ideas_guardadas.md`. MANDAN sobre lo que viene debajo: no exijas tirador ni «Verás:» (si lo lleva, NO PASA). Pasa el filtro de estilo y la prueba del gancho, y haz la prueba de lógica: las tres preguntas que haría un comentario listo, contestadas dentro de la historia. Si falta una, NO PASA.
+
 ## Ideas
 Compárala con las tres mejores (dormilón, titiritero, fusil doblado). Pregunta por cada una: ¿hay un tirador que los caza desde la primera frase? ¿Se ve la tontería sin voz? ¿Alguien se reiría? ¿Se adivina el truco? ¿El final es enorme? ¿Está repetida, publicada o rechazada (búscalo en `archivoraro_archivo/textos/` y `CONTEXTO.md`)? Si todas son flojas, dilo: es mejor repetir que enseñar algo malo.
 

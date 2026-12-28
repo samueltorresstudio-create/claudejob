@@ -28,6 +28,17 @@ Por qué funciona:
 7. **Él GANA.** Sin violencia, sin armas, sin moraleja. Y empalma con el principio.
 Cómo inventar una: empezar por lo que quiere conseguir → buscar la acción más tonta y lenta que lo consiga → contarlo al revés.
 
+# ⛔ FILTRO DE ESTILO PARA IDEAS (27-12-2026, el usuario: «Este no es el estilo de idea de cómo los vídeos q te pasé y como el de la frontera», al rechazar «El puente»)
+Antes de enseñar una idea tiene que cumplir las seis:
+1. **UN hombre solo y corriente** contra algo enorme (un país, un banco, una cárcel). No un ejército, ni una batalla, ni una trampa de guerra.
+2. **Una acción tonta que en la primera frase no cuadra** («atraca un banco… y se lleva dos euros»). **⛔ NO empezar siempre por «Cada noche»** (27-12-2026: «Haces mucho de cada noche…»). De sus cinco vídeos solo UNO va así; los otros son una locura hecha de una vez, seguida de principio a fin. En una tanda, como mucho una de «cada noche», y no proponer más mientras las 73 y 74 estén sin hacer.
+3. **La sufren vecinos normales** en cosas de cada día (el baño, la puerta, la cola), y quien manda se ríe.
+4. **Motivo personal**: un hermano, una abuela, su casa. Nunca «ganar la batalla».
+5. **El motivo cabe en una frase que le da la vuelta a las palabras**: «Como no podía sacarlo de la cárcel… sacó la cárcel del país».
+6. **Remate de vida diaria** (los platos, la junta de vecinos) y bucle.
+Hacerlo al revés: empezar por la frase del punto 5.
+**La primera frase, siempre con la prueba de `ganchos_rickscasa.md`** (empieza por el verbo, objeto en la mano, dato raro, 5 s como mucho).
+
 # ⭐⭐ LOS CINCO GUIONES DE RICKSCLIPS MEDIDOS (27-12-2026, «analiza los guiones de los vídeos y monta el guion nuestro perfecto»)
 Mina con oro disparado, túnel de la cárcel al banco, cocinero y aceite, celda rosa, muebles movidos. Voz transcrita entera. Copiar la FORMA, nunca historias ni frases.
 

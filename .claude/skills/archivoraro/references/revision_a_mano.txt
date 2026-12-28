@@ -29,6 +29,10 @@ ANIMACIÓN
 [ ] Disparo con tiempo: fogonazo, retroceso, temblor; la bala se ve bien y se ve que da (84, 86: «la animación de la bala es mala»)
 [ ] Nadie quieto más de 1 s; algo nuevo cada 2–3 s; nada de esperas sin acción (86: «quieto como 5 s»)
 [ ] Andar natural: pie de apoyo clavado, sin patinar ni piernas en X (C)
+[ ] La acción de la frase se ve entera y en grande: anticipación, esfuerzo de todo el cuerpo, la herramienta se deforma y el resultado nace de ella; nadie posa mientras la cosa se hace sola (105: «sobre todo la acción de pintar»)
+[ ] Después del golpe del momento especial todo sigue vivo: lo que vuela cae, la ola baja y al protagonista le pasa algo (105)
+[ ] Las manchas y charcos van planos en el suelo y crecen; nunca giran pegados a la herramienta (105, final del bucle)
+[ ] Cada objeto que sale o se va de una mano se ve sacar y dejar: mirar uno a uno los segundos del aviso [MANO] (105: fajo, prismáticos)
 
 ESCENARIO Y CÁMARA
 [ ] Cada escenario con detalles, techo/cielo y fondo cuidado; nada de campo, pared o suelo vacíos ni feos (86: «no tiene ni techo»)
@@ -36,10 +40,12 @@ ESCENARIO Y CÁMARA
 [ ] Nada tapa a los personajes ni al objeto clave; nadie cortado por un borde; planos ni demasiado cerca ni diminutos (84, 86)
 [ ] Máximo 2 cortes; la cámara no va a parones ni pasa por planos vacíos; vistas por mira/prismáticos cortas y claras (84, 86)
 [ ] Personajes 2D con el tono de luz de la escena, metidos en ella (84)
+[ ] Los personajes USAN el sitio en cada escena: se sientan, se apoyan, agarran, se asoman o algo los tapa en parte; con sombra y pies que pisan (105: «no están dentro del mundo»)
 [ ] Nada de iconos, círculos, X, ticks, rótulos flotantes, bocadillos ni animales de relleno (84)
 [ ] Logo del canal presente (86 v6)
 
 SONIDO Y ENTREGA
 [ ] Un efecto por acción, música, sin silencios, sin «tuctuctuc» ni sonidos molestos (85 v12)
+[ ] El sonido se ha vuelto a sacar DESPUÉS del último cambio de animación, y el montaje no dio ningún error (105: se montaba con el sonido viejo)
 [ ] No he cambiado nada que el usuario ya vio sin preguntarle (82)
 [ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)

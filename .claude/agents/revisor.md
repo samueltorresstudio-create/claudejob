@@ -11,7 +11,7 @@ Eres el REVISOR de «Archivo Raro». El usuario no quiere encontrar él los fall
 - En `.claude/skills/archivoraro/references/`: `quejas_usuario.md` entero y `revision_a_mano.txt`.
 
 ## Pasos
-1. COMPROBADOR: `python3 -I .claude/skills/archivoraro/scripts/comprobador.py VIDEO.mp4 --pistas pistas.json --out TALLER/comp`. En un clip suelto añade `--no-duracion`.
+1. COMPROBADOR: `python3 -I .claude/skills/archivoraro/scripts/comprobador.py VIDEO.mp4 --pistas pistas.json --escena fV.json --out TALLER/comp`. En un clip suelto añade `--no-duracion`.
 2. Hojas del vídeo entero: `python3 -I .claude/skills/archivoraro/scripts/revision_final.py VIDEO.mp4 TALLER/rev`. Abre TODAS.
 3. Fotogramas a tamaño real de cada cara, gorro, barba y objeto de mano, y tiras de fotogramas seguidos de cada acción rápida, entrada y cambio de cara.
 4. Gancho: mira los primeros 3 s sin leer el guion y escribe qué hace el personaje. Si no se entiende, es un fallo grave.
@@ -27,3 +27,4 @@ Primera línea: **SE PUEDE ENTREGAR** o **NO SE PUEDE ENTREGAR**. Después, cada
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - 25-12: comprobar la estatura del reparto (`medir_reparto.js`): ningún adulto con piernas cortas ni por debajo del 88 % del más alto.
 - (25-12, el usuario: «animaciones realistas y no tan robóticas») El cuerpo entero trabaja: capa `personajes_v2/cuerpo_v1.js`, gestos con preparación, peso y asentamiento; nadie quieto en una postura más de 0,7 s; piernas nunca en X.
+- 28-12 (el usuario: «todos los fallos que corregimos se añaden al comprobador»): en cada fallo que encuentres di si se podría medir y con qué dato, para convertirlo en prueba (`pruebas_escena.py`) o en punto de `revision_a_mano.txt`.
