@@ -1416,3 +1416,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 12:33 UTC: 2.ª GRABACIÓN (la buena)** `audio/voz105_original2.mp3`, sin corchetes («queda bien») y con «Son SOLO dos minutos» en las dos frases (cambiado en guion, subtítulos y textos). Se usa entera: `voz105.py` la encaja en el ritmo ya pintado (`voz105_ritmo.json`) hasta el sello y desde ahí sigue su ritmo; solo se repintan 923 de 2.027 fotogramas. Vídeo de 67,6 s. Render + montaje + comprobador en marcha (`scratchpad/final/todo.sh`).
 
 **105, 28-12-2026, 13:10 UTC: ENTREGADO CON VOZ** (2.ª grabación, 67,6 s, −15,2 LUFS): `video/105_raya_amarilla_con_voz_{VER,SUBIR}.mp4` (el completo, 115 MB, fuera de git), portada y textos. Comprobador: 0 fallos técnicos; a mano quedan botas altas (sin respuesta del usuario), sonido sin escuchar y repaso uno a uno a tamaño real. Falta: su visto bueno.
+
+**105, 28-12-2026: APROBADO por el usuario («Está bien»).** Vídeo 105 cerrado. Pidió otra idea: propuesta **E1, EL DIBUJO** (tanda 79 en `ideas_guardadas.md`), sin respuesta. Siguiente vídeo (106): chat nuevo; pedir la voz ANTES del pintado final.

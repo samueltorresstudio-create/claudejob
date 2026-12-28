@@ -53,4 +53,4 @@ Objetos de su sitio, letra irregular, como mucho uno legible por plano: letras d
 
 **Estado (28-12-2026):** entregado sin voz, 67,03 s. Pendiente: voz y opinión.
 
-- 28-12-2026: entregado con voz (2.ª grabación, «Son solo dos minutos»). Pendiente del visto bueno.
+- 28-12-2026: entregado con voz (2.ª grabación, «Son solo dos minutos»). APROBADO: «Está bien».
