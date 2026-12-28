@@ -39,3 +39,4 @@ Qué has hecho, tiempos de cada frase y de cada suceso (para el sonidista), segu
 - **Personajes dentro del mundo (27-12-2026, 105):** «los personajes no están dentro del mundo». Al moverse cruzan sombras y pasan por detrás de cosas; lo que tocan responde (cinta que se tensa, polvo, huella, salpicadura, papel que vuela). Nadie actúa en medio de un suelo vacío sin tocar nada en más de 3 s.
 - 28-12-2026 (105): la acción de la frase, siempre en cuadro y con todo el cuerpo; nunca posar mientras el resultado aparece solo. Primero el gancho en movimiento, después el resto.
 - 28-12-2026: antes de cada render, `python3 .claude/skills/archivoraro/scripts/pruebas_escena.py fV.json` (0,3 s) sin ningún ERROR. Si te equivocas en algo que no detecta, se añade la prueba.
+- 28-12-2026 (105): el gancho es UNA acción clara y con calma. Nada de carreras ni cámara volando en los primeros 3 s; si no cabe, se quitan acciones, no se acelera.

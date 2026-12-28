@@ -96,6 +96,15 @@ def pruebas(S):
     cierra('ERROR', 'TRASPASA', '{0} está metido dentro de {1} {s} s sin ir sentado: que se asome a la ventanilla o que se aparte', 4, clave='v')
     cierra('ERROR', 'MANO', '{0} lleva {1} pegado a la cara {s} s y ninguna mano lo sujeta', 6, clave='m')
     cierra('ERROR', 'MANO', 'a {0} le desaparece {1} de golpe: que lo baje con la mano', 1, clave='mf')
+    # P8 PRISAS (105, 28-12: «el personaje se mueve súper rápido y la cámara igual; es raro y no engancha»: cámara 7,7 m/s, personaje 5,2 m/s y 6 acciones en 3 s)
+    n = min(len(S), int(3.2 * FPS)); q = {}
+    for i in range(1, n):
+        q.setdefault('cam', []).append(math.dist(S[i]['p'], S[i - 1]['p']) * FPS); A = {c['id']: c for c in S[i - 1]['chars'] if 'pose' in c}
+        for c in S[i]['chars']:
+            if c.get('id') in A: q.setdefault(c.get('who') or c['id'], []).append(math.dist(P3(c), P3(A[c['id']])) * FPS)
+    for k, L in q.items():
+        m = sum(L) / len(L)
+        if len(L) > 45 and m > (4 if k == 'cam' else 3): out.append((0, n / FPS, 'ERROR', 'PRISAS', f'en el gancho {"la cámara" if k == "cam" else k} va a {m:.1f} m/s de media (máximo {4 if k == "cam" else 3}): una sola acción, clara y con calma'))
     if mano: out.append((mano[0][0], mano[0][0], 'AVISO', 'MANO', 'objetos que entran o salen de una mano en un fotograma (¿se ve de dónde salen y dónde se quedan?): ' + ' · '.join(f'{t:.1f} s {o} {q} ({k})' for t, o, k, q in mano)))
     cierra('AVISO', 'SUBTÍTULOS', 'el subtítulo pisa la cara de {0} {s} s', 4, clave='s')
     cierra('ERROR', 'ACCIÓN', 'la herramienta ({0}) se sale de cuadro {s} s mientras {1} la usa: la acción que cuenta la frase tiene que verse', 6, 4, clave='h')

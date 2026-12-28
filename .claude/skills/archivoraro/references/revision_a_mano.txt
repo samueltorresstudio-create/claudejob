@@ -49,3 +49,4 @@ SONIDO Y ENTREGA
 [ ] El sonido se ha vuelto a sacar DESPUÉS del último cambio de animación, y el montaje no dio ningún error (105: se montaba con el sonido viejo)
 [ ] No he cambiado nada que el usuario ya vio sin preguntarle (82)
 [ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)
+[ ] Ritmo del gancho: una sola acción, se sigue sin esfuerzo, ni el personaje ni la cámara van con prisas (105: «se mueve súper rápido, es raro y no engancha»)
