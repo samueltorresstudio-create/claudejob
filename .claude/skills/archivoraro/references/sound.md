@@ -78,3 +78,4 @@ Música: pon la pista con `m.add(load(...), 0, .12)` y baja el `drone`; el ducki
 - **Voz siempre ajustada antes de pintar (usuario, 105: «ajusta la voz y sus pausas»):** igualar el volumen entre frases y poner las pausas a medida con la tabla PAUSA de `voz105.py`: 0,24 s entre frases, 0,15 s en comas, 0,4–0,7 s solo donde hay acción o remate.
 - **Cuando habla un personaje, otro tono (usuario, 105):** se pide con corchetes en ElevenLabs al principio de esa frase (o con otra voz), NUNCA retocando el tono por ordenador («siempre suena raro»). Ponerlo ya en el guion que se entrega.
 - (105) En ElevenLabs, `[cheerful]` y `[mischievously]` le suenan «muy mal» al usuario: no usarlos; para un personaje tranquilo o chulo, `[confident]`.
+- **Si llega otra grabación con el vídeo ya pintado:** encajar cada trozo donde empezaba (mínimos cuadrados en `voz105.py`, con `vozNNN_ritmo.json`) y repintar solo lo que cambia: en el 105, 923 fotogramas en vez de 2.027.

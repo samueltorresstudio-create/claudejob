@@ -1412,3 +1412,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 11:52 UTC:** prueba rápida con voz enviada; el usuario dice «Hazlo como decías tú»: seguir con el pintado bueno a los tiempos de la voz (en marcha en `scratchpad/tvoz`, luego montaje y comprobador solos) y entregar.
 
 **105, 12:05 UTC:** el usuario: «También en el mismo render ajusta la voz y sus pausas». `voz105.py` ahora iguala el volumen por trozos (5,3 → 1,9 dB) y pone cada pausa a medida (tabla PAUSA: 0,24 entre frases, 0,15 en comas, 0,4–0,7 solo en acción o chiste). 66,3 s, 1.989 fotogramas. Render definitivo relanzado en `scratchpad/tvoz`.
+
+**105, 12:33 UTC: 2.ª GRABACIÓN (la buena)** `audio/voz105_original2.mp3`, sin corchetes («queda bien») y con «Son SOLO dos minutos» en las dos frases (cambiado en guion, subtítulos y textos). Se usa entera: `voz105.py` la encaja en el ritmo ya pintado (`voz105_ritmo.json`) hasta el sello y desde ahí sigue su ritmo; solo se repintan 923 de 2.027 fotogramas. Vídeo de 67,6 s. Render + montaje + comprobador en marcha (`scratchpad/final/todo.sh`).

@@ -3,7 +3,7 @@
 
 PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
 Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
-Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+Los guardias están en el banco, con las llaves en el bolsillo: «Son solo dos minutos».
 El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
 Pero cuando pregunta quién la paga… [deadpan] el de la brocha levanta la mano.
 La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.
@@ -14,7 +14,7 @@ Allí, el de la brocha lleva tres horas de cola… y le falta una fotocopia.
 Él trae la fotocopia, le ponen un sello… [excited] y, como no tiene llaves, se lo arrancan ellos.
 [serious] Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
 Como no podía robar el furgón… pagó la multa.
-[deadpan] Para celebrarlo, aparca y entra por un café: «Son dos minutos».
+[deadpan] Para celebrarlo, aparca y entra por un café: «Son solo dos minutos».
 Fuera, la señora que iba detrás en la cola… moja una brocha.
 =====
 Bucle: la señora moja la brocha junto a la rueda → «Pintó una raya amarilla alrededor de un furgón blindado…» (mismo encuadre).
@@ -23,7 +23,7 @@ Todo inventado. Sin ciudad, banco ni policía reales. Nada enseña a abrir ni a 
 FRASE A FRASE (a 3 palabras/s; se ajusta con su MP3)
 1. [0-5 s · 14 pal. · acaba al 7%] Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
    SE VE: Igual que estaba: F0 con la brocha a media raya; la raya se cierra; en «llamó», teléfono al hombro sin soltar la brocha.
-2. [5-10 s · 15 pal. · acaba al 14%] Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+2. [5-10 s · 15 pal. · acaba al 14%] Los guardias están en el banco, con las llaves en el bolsillo: «Son solo dos minutos».
    SE VE: En la puerta del banco, dos guardias firman una pila de papeles sobre un pedestal; el grande enseña dos dedos y las llaves le asoman del bolsillo.
 3. [10-15 s · 15 pal. · acaba al 22%] El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
    SE VE: ¡Chof! Bota entera en el amarillo y huellas detrás. Mira la raya con la nariz casi pegada; no levanta la vista al furgón, que le tapa el sol. Arranca la multa del taco.
@@ -45,7 +45,7 @@ FRASE A FRASE (a 3 palabras/s; se ajusta con su MP3)
    SE VE: Sin corte: la cámara entra en el retrovisor y dentro está el recuerdo: él, otro día, en la misma ventanilla, señalando su coche viejo; el funcionario ni mira, solo pone la mano para el dinero. Él se queda pensando.
 12. [56-59 s · 9 pal. · acaba al 88%] Como no podía robar el furgón… pagó la multa.
    SE VE: La cámara sale del retrovisor: de él cuelga la multa como un ambientador y AHORA se lee el sello rojo: PAGADO, 150 €. Detrás, las sacas de los ocho millones.
-13. [59-63 s · 11 pal. · acaba al 94%] [deadpan] Para celebrarlo, aparca y entra por un café: «Son dos minutos».
+13. [59-63 s · 11 pal. · acaba al 94%] [deadpan] Para celebrarlo, aparca y entra por un café: «Son solo dos minutos».
    SE VE: Bar enfrente del depósito. Aparca torcido, enseña dos dedos IGUAL que el guardia y entra.
 14. [63-67 s · 12 pal. · acaba al 100%] Fuera, la señora que iba detrás en la cola… moja una brocha.
    SE VE: La señora, bolso en el codo, moja la brocha en el cubo y la apoya en el suelo junto a la rueda: MISMO encuadre que el fotograma 0. Al fondo asoman las luces de la grúa.
@@ -65,13 +65,13 @@ LÓGICA, CONTESTADA DENTRO
 2. ¿Por qué se lo dan a ÉL? Porque pidió él la multa (4) y allí nadie pregunta de quién es, solo quién paga (11).
 3. ¿Por qué los guardias no van al depósito? Nunca ven la multa: la tiene él. Solo encuentran la raya (5).
 4. ¿Y la policía? Busca por el cielo; nadie mira en su propio depósito (7), y el que entra solo piensa en pegar su cartel (9).
-5. ¿Se sale con la suya? Dice lo mismo que los guardias, «Son dos minutos», y la señora le ha copiado el truco (13-14).
+5. ¿Se sale con la suya? Dice lo mismo que los guardias, «Son solo dos minutos», y la señora le ha copiado el truco (13-14).
 «Robar» no se oye hasta la frase 12.
 
 
 === TEXTO PARA ELEVENLABS (v3, estabilidad «Natural») · 28-12-2026 · mismas palabras que los subtítulos del vídeo ===
 Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
-Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+Los guardias están en el banco, con las llaves en el bolsillo: «Son solo dos minutos».
 El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
 Pero cuando pregunta quién la paga… el de la brocha levanta la mano.
 La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.
@@ -82,14 +82,14 @@ Entra un policía, lo mira fijamente… y pega el cartel de «Se busca»… en e
 Él trae la fotocopia, le ponen un sello… y, como no tiene llaves, se lo arrancan ellos.
 Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
 Como no podía robar el furgón… pagó la multa.
-Para celebrarlo, aparca y entra por un café: «Son dos minutos».
+Para celebrarlo, aparca y entra por un café: «Son solo dos minutos».
 [deadpan] Fuera, la señora que iba detrás en la cola… moja una brocha.
 ===== FIN DEL TEXTO PARA GRABAR =====
 
 ===== FRASES DE LOS PERSONAJES (28-12-2026) =====
 El usuario quiere otro tono cuando habla un personaje, hecho con corchetes en ElevenLabs y NO editado por ordenador («siempre suena raro»). Se generan solo estas cinco y se meten en la voz ya grabada:
 
-[confident] Son dos minutos.
+[confident] Son solo dos minutos.
 
 [suspicious] ¿Dónde lo habían dejado?
 
@@ -97,14 +97,14 @@ El usuario quiere otro tono cuando habla un personaje, hecho con corchetes en El
 
 [deadpan] Pues aquí no se puede aparcar.
 
-[confident] Son dos minutos.
+[confident] Son solo dos minutos.
 
 ===== GUION ENTERO PARA ELEVENLABS CON TONO POR PERSONAJE (28-12-2026) =====
 Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
 
 Los guardias están en el banco, con las llaves en el bolsillo:
 
-[confident] «Son dos minutos».
+[confident] «Son solo dos minutos».
 
 [calm] El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
 
@@ -132,6 +132,6 @@ Como no podía robar el furgón… pagó la multa.
 
 Para celebrarlo, aparca y entra por un café:
 
-[confident] «Son dos minutos».
+[confident] «Son solo dos minutos».
 
 [deadpan] Fuera, la señora que iba detrás en la cola… moja una brocha.

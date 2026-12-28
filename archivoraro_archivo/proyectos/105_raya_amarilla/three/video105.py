@@ -31,7 +31,7 @@ r3 = lambda v: [round(x, 4) for x in v]
 # ================= guion: (texto, segundos, pausas tras la palabra n, hueco tras la frase) =================
 LINES = [      # guion v2 del 105
  ("Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.", 4.55, {8: .20}, .30),
- ("Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».", 4.85, {5: .08, 11: .22}, .34),
+ ("Los guardias están en el banco, con las llaves en el bolsillo: «Son solo dos minutos».", 4.85, {5: .08, 11: .22}, .34),
  ("El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.", 4.75, {5: .06, 9: .20}, .32),
  ("Pero cuando pregunta quién la paga… el de la brocha levanta la mano.", 4.05, {5: .55}, .95),
  ("La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.", 5.6, {8: .30}, .42),
@@ -42,7 +42,7 @@ LINES = [      # guion v2 del 105
  ("Él trae la fotocopia, le ponen un sello… y, como no tiene llaves, se lo arrancan ellos.", 5.0, {3: .14, 7: 1.10, 12: .20}, .42),
  ("Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.", 6.0, {14: .34}, .40),
  ("Como no podía robar el furgón… pagó la multa.", 2.85, {5: .34}, .46),
- ("Para celebrarlo, aparca y entra por un café: «Son dos minutos».", 3.35, {8: .20}, .32),
+ ("Para celebrarlo, aparca y entra por un café: «Son solo dos minutos».", 3.35, {8: .20}, .32),
  ("Fuera, la señora que iba detrás en la cola… moja una brocha.", 3.6, {8: .34}, .10)]
 def reparte(txt, t0, d, l, pa):
     ws = txt.split(); peso = [len(re.sub(r"\W", "", w)) ** .75 + 1.1 + (2.6 if w[-1] in "….:»" or w.endswith("!»") else 1.2 if w[-1] in ",?" else 0) for w in ws]; k = d / sum(peso); out = []; t = t0
