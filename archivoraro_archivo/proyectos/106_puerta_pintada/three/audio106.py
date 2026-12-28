@@ -146,7 +146,7 @@ risa(T.T_RIE, T.T_DET - .15, 122, .20, -.3, O_, .20, 'carcajada del guardia (tub
 w = Q(T.T_DOS + .30); A(cap(mod(92, (1, 1.6, 2.7), .5, .09), bar(110, 42, .3, .10), rui(.10, 200, 1400, .002, .03) * .5), w, .34, .1, .3, n='dos metros de piedra: golpe sordo'); A(cascote(5, .4, 700), w + .12, .05, .2, .2, n='caen chinitas')
 A(boing(240, 330, .22, 16), T.T_DOS + .75, .05, 0, .1, n='el gusano saluda')
 # ================= 3 · POMO, MIRILLA, FELPUDO, TIMBRE =================
-brocha(T.T_CUA + .02, T.T_SEM + .34, .20, muestras(lambda t: .15 + abs(math.cos((t - T.T_CUA) * 2 * pi * 1.05 + 1.2)), T.T_CUA, T.T_SEM + .34), [-.1, .05, -.1], 'rellena de verde, de lado a lado')
+brocha(T.T_CUA + .68, T.T_POM - .12, .20, muestras(lambda t: .15 + abs(math.sin((t - T.T_CUA - .72) * 2 * pi + .6)), T.T_CUA + .68, T.T_POM - .12), [-.1, .05, -.1], 'rellena de verde, de lado a lado')
 for q, f, nm in ((T.T_POM, 1175, 'pomo'), (T.T_MIR, 1319, 'mirilla'), (T.T_TIM, 1568, 'timbre')): A(cap(gota(f * .8), rui(.05, 800, 5000, .001, .012) * .4), Q(q + .02), .20, 0, .15, n='¡plop!, ' + nm); A(campana(f, .9, .22), Q(q + .06), .09, 0, .3)
 brocha(T.T_FEL - .10, T.T_FEL + .42, .18, muestras(lambda t: .4 + abs(math.sin((t - T.T_FEL) * 13)), T.T_FEL - .1, T.T_FEL + .42), [-.1, .1], 'pinta el felpudo')
 q = T.T_CON
