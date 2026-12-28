@@ -15,12 +15,21 @@ def f(q):
     r=b.busca(q)[1]; return [] if isinstance(r,str) else r
 qs=[(k,i,q) for k,v in C.items() for i in (0,1) for q in v[i]]
 with ThreadPoolExecutor(3) as ex: RR=list(ex.map(lambda x:f(x[2]),qs))
+import urllib.request
+def orig(x):      # YouTube traduce los títulos en los dos sentidos: el bueno es el de oembed
+    try: j=json.load(urllib.request.urlopen(urllib.request.Request('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+x,headers=b.UA),timeout=15)); return j['title']+' · '+j['author_name']
+    except Exception: return None
 for k in C:
-    for i,l in ((0,'EN'),(1,'ES')):
-        D={}
-        for (kk,ii,q),R in zip(qs,RR):
-            if kk==k and ii==i:
-                for t,v,d,x in R:
-                    if d=='Short' and ((len(ES.findall(t))>len(EN.findall(t)))==(i==1)): D.setdefault(x,(n(v),t))
-        print('##',k,l,len(D)); L=list(D.items())[:14]
-        for x,(v,t) in sorted(L,key=lambda z:-z[1][0])[:6]: print(f'   {v/1e3:9.1f}k {t[:85]} [{x}]')
+    D={}
+    for (kk,ii,q),R in zip(qs,RR):
+        if kk==k:
+            for t,v,d,x in R:
+                if d=='Short' and n(v)>=1500: D.setdefault(x,(n(v),t))
+    L=sorted(D.items(),key=lambda z:-z[1][0])[:45]
+    with ThreadPoolExecutor(6) as ex: T=list(ex.map(lambda z:orig(z[0]),L))
+    print('##',k)
+    for e in ('EN','ES'):
+        print('  ',e); c=0
+        for (x,(v,t)),o in zip(L,T):
+            u=o or t+' (título sin comprobar)'; es=len(ES.findall(u))>len(EN.findall(u))
+            if es==(e=='ES') and c<9: c+=1; print(f'     {v/1e3:9.1f}k {u[:100]} [{x}]')
