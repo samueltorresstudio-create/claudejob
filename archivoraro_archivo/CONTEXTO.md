@@ -1400,3 +1400,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 28-12-2026, 02:00 UTC:** segundo gancho (una sola acción tranquila) enviado: `video/105_clip_pintar_2.mp4`, ESPERANDO SU SÍ. Repintar con el sí: 0–166, 744, 769–807, 831 y 1780–1812. Sonido ya ajustado.
 
 **105, 28-12-2026, 02:10 UTC:** dijo SÍ al gancho tranquilo. Repintando 332 fotogramas y montando; después comprobador con `--pistas --escena --revision` y ENTREGA.
+
+**105, 28-12-2026, 09:55 UTC: ENTREGADO SIN VOZ** (67,03 s, `_VER`, `_SUBIR`, completo fuera de git por tamaño y clip del sellazo; portada y textos ya enviados). Comprobador: 0 errores técnicos; 6 puntos a mano sin marcar (`REVISION_2.txt`): voz (2), su opinión del sellazo, botas altas en el de la brocha/inspector/señora, sonido sin escuchar, repaso uno a uno a tamaño real. FALTA: su opinión, su MP3 de ElevenLabs (`three/voz105.json` recoloca todo, luego sonido y render de lo que cambie), si gusta la melodía y si se quita la frase 13 (recomendado dejarla). Siguiente vídeo: medir qué frena el render (27–31 fotogramas/min).

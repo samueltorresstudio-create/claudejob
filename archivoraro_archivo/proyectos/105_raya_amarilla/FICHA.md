@@ -50,3 +50,5 @@ Adultos casi tan altos como las puertas; torso y cabeza con las medidas del 102 
 
 ## Carteles
 Objetos de su sitio, letra irregular, como mucho uno legible por plano: letras de bronce del banco, chapa esmaltada del depósito, papel a mano pegado con celo en la ventanilla. Logo del canal en un sitio natural (cartel pegado en el quiosco o bandera del depósito).
+
+**Estado (28-12-2026):** entregado sin voz, 67,03 s. Pendiente: voz y opinión.

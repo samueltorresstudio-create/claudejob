@@ -87,6 +87,10 @@ CUT = set(i for i in range(1, NF) if dn[i] > 22)                      # cortes (
 for i in range(1, NF - 1):
     a, b, c = dn[i], dn[i + 1], d(i - 1, i + 1)
     if min(a, b) > 3.0 * max(c, 2.0) and min(a, b) > 8: err(tf(i), tf(i), 'IMAGEN', f'fotograma suelto roto (difiere {min(a, b):.0f} de sus vecinos)')
+# (28-12, 105) lo mismo con la cámara en marcha: el salto de entrada y el de salida son mucho mayores que los de alrededor (la cámara roza una pared o un techo)
+for i in range(2, NF - 2):
+    a, b, ve = dn[i], dn[i + 1], max(dn[i - 1], dn[i + 2], 3)
+    if min(a, b) > 2 * ve and min(a, b) > 20 and d(i - 1, i + 1) < .7 * min(a, b): err(tf(i), tf(i), 'IMAGEN', f'fotograma suelto roto (difiere {min(a, b):.0f} de sus vecinos): ¿la cámara atraviesa algo?')
 # relleno: un solo color ocupa casi toda la imagen y apenas hay bordes (cámara metida en un personaje o en una pared)
 q = (F[:, mask] // 32).astype(np.int32); code = q[..., 0] * 64 + q[..., 1] * 8 + q[..., 2]
 gy = np.abs(np.diff(Y, axis=1)).mean((1, 2)) + np.abs(np.diff(Y, axis=2)).mean((1, 2))

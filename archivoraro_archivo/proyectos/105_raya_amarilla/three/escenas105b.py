@@ -71,7 +71,8 @@ def camF(u): u = u if u > -.6 else -.6 + (u + .6) * .22; c = f1c(u); a, b = TF(c
 _PL = planos(); assert all(a[0] <= b[0] + 1e-6 for a, b in zip(_PL, _PL[1:])), [(round(a[0], 2), round(b[0], 2)) for a, b in zip(_PL, _PL[1:]) if a[0] > b[0]]
 _LZ = [(p[0], p[1], p[3]["b"], luz_de(p[3]["b"])) for p in _PL if p[3].get("b")]
 def cam_t(t):
-    v = camara(t, _PL); u = t if t < TOT / 2 else t - TOT; k = min(1, abs(u) / 1.0); return [v[0] + .014 * N(t * 1.3, 1) * k, v[1] + .010 * N(t * 1.1, 5) * k, v[2]] + [v[3] + .010 * N(t * 1.2, 7) * k, v[4] + .010 * N(t * .9, 9) * k, v[5]] + v[6:]
+    v = list(camara(t, _PL)); v[1] += .44 * math.exp(-((t - T_V2 - 1.00) / .10) ** 2)      # 28-12: libra el techo del furgón (f155–156: la cámara se metía dentro y salía un fotograma negro)
+    u = t if t < TOT / 2 else t - TOT; k = min(1, abs(u) / 1.0); return [v[0] + .014 * N(t * 1.3, 1) * k, v[1] + .010 * N(t * 1.1, 5) * k, v[2]] + [v[3] + .010 * N(t * 1.2, 7) * k, v[4] + .010 * N(t * .9, 9) * k, v[5]] + v[6:]
 def ambiente(t):
     v = None; go = []; pr_ = []; nom = "01"
     for j, (a, d, n, L) in enumerate(_LZ):

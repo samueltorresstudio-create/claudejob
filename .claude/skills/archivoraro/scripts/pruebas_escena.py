@@ -9,6 +9,8 @@ import sys, json, math
 FPS = 30; W, H = 1080, 1920; SUBY = 1410
 VEH = dict(furgon=(3.0, .85, 2.6), grua=(2.4, .95, 2.4))      # mitad del largo, mitad del ancho y alto, algo menores que el dibujo para no avisar por un roce
 
+VEH_CAM = dict(furgon=(3.2, 1.24, 3.08))
+
 def ejes(s):
     p, l = s['p'], s['l']; f = [l[i] - p[i] for i in range(3)]; n = math.hypot(*f) or 1; f = [a / n for a in f]
     r = [-f[2], 0, f[0]]; n = math.hypot(*r) or 1; r = [a / n for a in r]; u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
@@ -80,6 +82,14 @@ def pruebas(S):
                     if x != y and not (x and y) and base(x or y) not in GESTO and not cambia_dueno(i, x or y): mano.append((i / FPS, base(x or y), k, 'sale' if y else 'se va'))
             # P5 CARA BAJO EL SUBTÍTULO (varios vídeos)
             if s.get('sub') and b[2] > 400 and abs(b[1] - 1.17 * b[2] - SUBY) < .17 * b[2] + 45 and abs(b[0] - 540) < 420 and not barre: pon(i, 's', k)
+        # P9 LA CÁMARA SE METE EN UN VEHÍCULO (105, 28-12: un fotograma negro al rozar el techo del furgón). Dentro a propósito solo si alguien va sentado allí
+        for n, (hl, ha, al) in VEH_CAM.items():
+            v = s.get(n)
+            if not (isinstance(v, dict) and v.get('p')): continue
+            def en(q, m=0):
+                dx, dz = q[0] - v['p'][0], q[2] - v['p'][2]; ry = v.get('ry') or 0
+                return abs(dx * math.cos(ry) - dz * math.sin(ry)) < hl + m and abs(dx * math.sin(ry) + dz * math.cos(ry)) < ha + m and v['p'][1] - .3 < q[1] < v['p'][1] + al + m
+            if en(s['p']) and not any(en(P3(c), .3) for c in gente.values()): pon(i, 'c', 'el furgón' if n == 'furgon' else 'la grúa')
         # P6 LA HERRAMIENTA EN USO SE SALE DE CUADRO (105, gancho: «la acción de pintar es mejorable»; la brocha fuera justo al decir «pintó una raya»)
         for k, c in C.items():
             q = c.get('ob2')
@@ -94,6 +104,7 @@ def pruebas(S):
         prev = C
     cierra('ERROR', 'PIERNAS', '{0} está parado con las piernas en X {s} s: rodillas juntas o piernas abiertas, nunca trenzadas', 12, clave='x')
     cierra('ERROR', 'TRASPASA', '{0} está metido dentro de {1} {s} s sin ir sentado: que se asome a la ventanilla o que se aparte', 4, clave='v')
+    cierra('ERROR', 'CÁMARA', 'la cámara se mete dentro de {0}: sale un fotograma negro o se ve el hueco por dentro', 1, clave='c')
     cierra('ERROR', 'MANO', '{0} lleva {1} pegado a la cara {s} s y ninguna mano lo sujeta', 6, clave='m')
     cierra('ERROR', 'MANO', 'a {0} le desaparece {1} de golpe: que lo baje con la mano', 1, clave='mf')
     # P8 PRISAS (105, 28-12: «el personaje se mueve súper rápido y la cámara igual; es raro y no engancha»: cámara 7,7 m/s, personaje 5,2 m/s y 6 acciones en 3 s)
