@@ -1410,3 +1410,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 28-12-2026, 11:55 UTC: VOZ RECIBIDA** (`audio/voz105_original.mp3`, Rico, eleven v4, 65,9 s). Sin permiso para huggingface: los tiempos se sacan con `three/voz105.py` (espeak-ng + DTW, en local) → `voz105.wav` y `voz105.json`; aire extra tras «paga», antes de «La grúa», «fijamente…» y «sello…». Vídeo de 67,9 s (2.037 fotogramas), `pruebas_escena` 0 errores. Se repinta entero en `scratchpad/tvoz`; luego `montar105.sh` (saca los `_con_voz`), `pistas105`, comprobador y entrega.
 
 **105, 11:52 UTC:** prueba rápida con voz enviada; el usuario dice «Hazlo como decías tú»: seguir con el pintado bueno a los tiempos de la voz (en marcha en `scratchpad/tvoz`, luego montaje y comprobador solos) y entregar.
+
+**105, 12:05 UTC:** el usuario: «También en el mismo render ajusta la voz y sus pausas». `voz105.py` ahora iguala el volumen por trozos (5,3 → 1,9 dB) y pone cada pausa a medida (tabla PAUSA: 0,24 entre frases, 0,15 en comas, 0,4–0,7 solo en acción o chiste). 66,3 s, 1.989 fotogramas. Render definitivo relanzado en `scratchpad/tvoz`.
