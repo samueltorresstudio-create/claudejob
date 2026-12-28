@@ -1,6 +1,6 @@
 # escenas102.py — (lo carga video102.py) qué pasa en cada momento. Todos los tiempos salen de las palabras (tw): con la voz de verdad se recolocan solos.
 # ================= MOMENTOS =================
-T_CAE = .484; T_TOC = tw(1, "mueve") + .22; T_SKY = tw(1, "frontera") + .20; T_DIV = tw(1, "país") + .20; T_TAC = tw(1, "metro") + .04; T_PAL = T_TAC + .32
+T_CAE = .484; T_TOC = tw(1, "mueve") + .22; T_SKY = tw(1, "frontera") + (.10 if os.path.exists(AL) else .20); T_DIV = tw(1, "país") + (.27 if os.path.exists(AL) else .20); T_TAC = tw(1, "metro") + .04; T_PAL = T_TAC + .32
 T_IDA = ini(2) - .04; T_DES = tw(2, "noche") - .08; T_VE2 = tw(2, "nota") - .12; T_AND2 = tw(2, "porque"); T_PA1 = tw(2, "cuatro") + .10; T_PA2 = tw(2, "palos") + .04; T_NAR = tw(2, "cuerda") + .10
 T_V3 = ini(3) + .06; T_FOT = tw(3, "vaca") + .12; T_SEL = tw(3, "pasaporte") + .20
 T_V4 = ini(4) - .36; T_RAY = tw(4, "raya"); T_PAR = tw(4, "casa") + .04
