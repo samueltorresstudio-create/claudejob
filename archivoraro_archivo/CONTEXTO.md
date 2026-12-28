@@ -1396,3 +1396,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 28-12-2026, 01:20 UTC:** gancho rehecho y enviado (`video/105_clip_pintar.mp4`), ESPERANDO SU SÍ. Con el sí: `sync.sh` al taller, `video105.py frames sub > fV.json`, repintar 0–149, 744, 769–807, 831 y 1780–1812 (los demás `.h` se dan por buenos con `iguales.js`, porque cambió scene105.js), `montar105.sh`, comprobador con `--pistas --escena --revision` y entregar. El sonido ya está al día en `audio105.py`.
 
 **105, 28-12-2026, 01:30 UTC:** NO le gustó el clip del gancho: «súper rápido, raro, no engancha». El animador lo rehace con una sola acción tranquila (tres lados ya pintados, él pinta el último a paso normal). Clip nuevo: `scratchpad/clip_pintar2.mp4`; el sonido del gancho en `audio105.py` (función `ag`) habrá que ajustarlo a los tiempos nuevos.
+
+**105, 28-12-2026, 02:00 UTC:** segundo gancho (una sola acción tranquila) enviado: `video/105_clip_pintar_2.mp4`, ESPERANDO SU SÍ. Repintar con el sí: 0–166, 744, 769–807, 831 y 1780–1812. Sonido ya ajustado.
