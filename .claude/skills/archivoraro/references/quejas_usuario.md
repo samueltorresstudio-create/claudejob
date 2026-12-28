@@ -457,3 +457,4 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - 28-12-2026 (105, vídeo entregado): «La animación de el sello no me gusta. No la hagas con tanta explosión ni nada. Hazla mucho más básica». El sellazo (sello gigante, ola de tinta, coches volando) RECHAZADO: sello normal, un golpe, PAGADO.
 - 28-12-2026 (105): «¿No usas []?». Se le volvió a dar el guion sin etiquetas (ya pasó en el 87). Cuando pida EL GUION, se le da SIEMPRE la versión para ElevenLabs con 2–3 etiquetas, al principio de la línea.
 - 28-12-2026 (105): «Quita el slow». La última frase, solo con [deadpan], sin [slowly].
+- [ ] (105) «Cuando hablara un personaje directamente, el tono sea distinto»: corchete de tono en cada frase entre comillas del guion de ElevenLabs; no editar la voz por ordenador.

@@ -85,3 +85,16 @@ Como no podía robar el furgón… pagó la multa.
 Para celebrarlo, aparca y entra por un café: «Son dos minutos».
 [deadpan] Fuera, la señora que iba detrás en la cola… moja una brocha.
 ===== FIN DEL TEXTO PARA GRABAR =====
+
+===== FRASES DE LOS PERSONAJES (28-12-2026) =====
+El usuario quiere otro tono cuando habla un personaje, hecho con corchetes en ElevenLabs y NO editado por ordenador («siempre suena raro»). Se generan solo estas cinco y se meten en la voz ya grabada:
+
+[cheerful] Son dos minutos.
+
+[suspicious] ¿Dónde lo habían dejado?
+
+[nervous] Aquí.
+
+[deadpan] Pues aquí no se puede aparcar.
+
+[mischievously] Son dos minutos.
