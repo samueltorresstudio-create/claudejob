@@ -74,3 +74,4 @@ m.amb(load(os.path.join(WS,'sonidos','lluvia.wav'))[:N] if len(load(...))>=N els
 
 Música: pon la pista con `m.add(load(...), 0, .12)` y baja el `drone`; el ducking bajo la voz lo hace `finish`. Corta la música justo en `CUT`.
 - Tiempos de la voz SIN whisper (huggingface bloqueado): copiar `proyectos/105_raya_amarilla/three/voz105.py` (espeak-ng + librosa, 20 s): alinea trozo a trozo entre silencios; si un corte duda, comparar el «coste» de las dos opciones.
+- **ORDEN CON VOZ (105, 28-12-2026): pedir el MP3 de ElevenLabs ANTES del pintado final.** Bocetos y clips se aprueban sin voz; el render entero se lanza ya con `vozNNN.json`. En el 105 se pintó dos veces (casi 1 h más) porque la voz llegó después. Si el usuario quiere oírla ya: prueba rápida estirando los fotogramas pintados, avisando de que no es para subir.
