@@ -5,7 +5,7 @@ import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import video106 as V; M = V
 F = json.load(open(sys.argv[1])); W, H = 1080, 1920; err = lambda *a: print(*a, file=sys.stderr); out = []; SUBY = 1410
-CORTES = [V.T_MEM, V.T_V12]      # no son cortes de cámara: aquí el retrovisor llena la pantalla y se entra (y se sale) del recuerdo
+CORTES = V.CORTES
 for i, s in enumerate(F):
     cam = list(s['p']) + list(s['l']) + [s['fov'], s['roll']]; ch = []
     for c in s['chars']:
@@ -20,14 +20,10 @@ for i, s in enumerate(F):
     for c in ch:
         b = c['bb']; de = [q['bb'] for q in ch if q is not c and q['h'] > c['h'] * 1.03]
         if ba or any(q[0] - .05 * (q[2] - q[0]) <= b[0] and b[2] <= q[2] + .05 * (q[2] - q[0]) and q[1] <= b[1] + .02 * c['h'] for q in de): c['vis'] = False
-    # 28-12: tapado por el furgón (el rayo de la cámara a la cabeza atraviesa la caja): no se ve, así que ni aparece ni desaparece
-    v = s.get('furgon')
-    if isinstance(v, dict) and v.get('p'):
-        ry = v.get('ry') or 0; loc = lambda q: ((q[0] - v['p'][0]) * math.cos(ry) - (q[2] - v['p'][2]) * math.sin(ry), (q[0] - v['p'][0]) * math.sin(ry) + (q[2] - v['p'][2]) * math.cos(ry), q[1] - v['p'][1])
-        for c in ch:
-            A_, B_ = loc(s['p']), loc([c['pie'][0], c['pie'][1] + 1.3, c['pie'][2]])
-            pts = [[a_ + (b_ - a_) * k / 40 for a_, b_ in zip(A_, B_)] for k in range(1, 40)]
-            if not (abs(B_[0]) < 3.2 and abs(B_[1]) < 1.2) and any(abs(x) < 3.1 and abs(z) < 1.1 and .5 < y < 2.8 for x, z, y in pts): c['vis'] = False
+    # tapado por la sábana-pared (hasta que cae) o por la puerta de hierro
+    for c in ch:
+        if c['id'] == 'pr' and V.T_NOC < s['t'] < V.T_CAE + .8 and c['pie'][0] > 1.45: c['vis'] = False
+        if c['pie'][0] < -2.4 and c['pie'][0] > -10: c['vis'] = False
     out.append(dict(t=round(i / 30, 4), ch=ch))
 def tramos(L):
     r = []
