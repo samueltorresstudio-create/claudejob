@@ -1428,3 +1428,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **QUÉ PUBLICAR, 28-12-2026 (16:40 de Madrid):** preguntó «qué vídeo publico hoy». Recomendado el 105 LA RAYA AMARILLA (hoy) y el 102 LA FRONTERA el miércoles 30 a las 16:00. FALTA que confirme si los ha subido: preguntarlo antes de volver a proponerlos. Apuntar visitas cuando las diga.
 
 **GUERRAS O ESTILO NUEVO, 28-12-2026:** el usuario pregunta si se apartan los de guerra («no están subiendo visitas») y se pasa del todo al estilo de La raya amarilla y La frontera. Mi respuesta: aparcarlos, no borrarlos. No hacer guerras nuevas ni grabar más voces (89, 90, 93, 94, 97, 98, 99) de momento; 95 y 96, ya con voz, de reserva. Prueba: subir 105 y 102 y comparar a los 2 días con el 91 (68 mil) y el 92 (71 mil en 1 día). Ojo: los récords (86, 82, 80) son de guerra y del estilo nuevo aún no hay datos. FALTA su decisión.
+
+**DECIDIDO, 28-12-2026 («Vale»):** guerras aparcadas, 95 y 96 de reserva, y a comparar 105 y 102 a los dos días. Después pidió que le repitiera las ideas de bancos (las mismas, sin nuevas): J1, H1, H3, F1, G3, G4 y G10. Sin elegir todavía.
