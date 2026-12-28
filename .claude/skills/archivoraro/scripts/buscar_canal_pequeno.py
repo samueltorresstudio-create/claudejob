@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Shorts en inglés con MIN–MAX visitas (miles) de canales con MENOS de SUBS suscriptores (miles):
 #   python3 buscar_canal_pequeno.py 900 9000 300 "prison escape" "bank robber" …     (6–8 búsquedas por tanda; una página cada una; YouTube corta con 403 si se pagina o se corre)
-import sys,re,json,urllib.request,urllib.parse
+import sys,re,json,time,urllib.request,urllib.parse
+PAG=4 if '--shorts' in sys.argv else 1; SP='CAMSAhAJ' if '--shorts' in sys.argv else 'CAMSBBABGAE%3D' if '--vistas' in sys.argv else 'EgIQCQ%3D%3D'; sys.argv=[a for a in sys.argv if a not in ('--vistas','--shorts')]      # --vistas = cortos (menos de 4 min) ordenados por más vistos; es la vía que MÁS encuentra
 sys.path.insert(0,__file__.rsplit('/',1)[0] if '/' in __file__ else '.'); lo,hi,su=[float(x)*1e3 for x in sys.argv[1:4]]; Q=sys.argv[4:]; sys.argv=['x','--originales']
 import buscar_repes as b
 from concurrent.futures import ThreadPoolExecutor
@@ -14,11 +15,12 @@ def n(v):
 def busca(q):
     R=[]
     try:
-        h=get('https://www.youtube.com/results?hl=en&gl=US&sp=EgIQCQ%3D%3D&search_query='+urllib.parse.quote(q)); d=json.JSONDecoder().raw_decode(h,re.search(r'ytInitialData\s*=\s*(?=\{)',h).end())[0]
+        h=get('https://www.youtube.com/results?hl=en&gl=US&sp='+SP+'&search_query='+urllib.parse.quote(q)); d=json.JSONDecoder().raw_decode(h,re.search(r'ytInitialData\s*=\s*(?=\{)',h).end())[0]
         ver=re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"',h).group(1)
-        for p in range(1):
+        for p in range(PAG):      # --shorts = Shorts por popularidad, 4 páginas: los de millones salen en la 3.ª (máx. 5 búsquedas por tanda)
             b.anda(d,R); m=re.findall(r'"continuationCommand": ?\{"token": ?"([^"]+)"',json.dumps(d))
-            if not m or p==0: break
+            if not m or p==PAG-1: break
+            time.sleep(1)
             d=json.loads(get('https://www.youtube.com/youtubei/v1/search?prettyPrint=false',{'context':{'client':{'clientName':'WEB','clientVersion':ver,'hl':'en','gl':'US'}},'continuation':m[-1]}))
     except Exception as e: print('!!',q,repr(e)[:90])
     return R
