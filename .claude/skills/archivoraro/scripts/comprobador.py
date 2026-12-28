@@ -99,6 +99,9 @@ for i in range(NF):
     if tf(i) > DUR - 1.3: break
     dom = np.bincount(code[i], minlength=512).max() / code.shape[1]
     if dom > .62 and gy[i] < 6 and lum[i] > 25: relleno.append(tf(i))
+# (28-12, 105) un poste o una pared tapa la cámara UN fotograma al pasar: el detalle se hunde y vuelve
+for i in range(2, NF - 2):
+    if min(gy[i - 1], gy[i + 1]) > 15 and gy[i] < .45 * min(gy[i - 1], gy[i + 1]): err(tf(i), tf(i), 'IMAGEN', 'fotograma suelto tapado: la cámara pasa pegada a un poste, una pared o un techo')
 for t0, t1 in runs(relleno): avi(t0, t1, 'IMAGEN', 'plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)')
 # negro fuera del final, congelado
 neg = [tf(i) for i in range(NF) if lum[i] < 8 and tf(i) < DUR - 1.3]
