@@ -1,0 +1,72 @@
+106 «LA PUERTA PINTADA» · GUION v1 (28-12-2026). PENDIENTE DEL «SÍ» DEL USUARIO («Haz el de la puerta pintada»).
+200 palabras, unos 67 s a 3 palabras/s. Título: Pintó una puerta en su celda… y desapareció.
+
+=== TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
+Pintó una puerta en la pared de su celda… y pidió que no entraran sin llamar.
+
+El guardia se ríe, porque detrás solo hay dos metros de piedra… y cuarenta años de condena.
+
+Pero a la semana, la puerta ya tiene pomo, mirilla y felpudo… y al mes, hasta timbre.
+
+Al alcaide le hace tanta gracia que le regala la pintura, y él solo pide otra sábana:
+
+[calm] «Para no manchar.»
+
+Hasta que una mañana, el guardia se asoma… y la celda está vacía.
+
+Entran todos corriendo, y uno llama al timbre:
+
+[nervous] «No abre nadie.»
+
+Los perros huelen el felpudo, el alcaide mira por la mirilla… y alguien estornuda.
+
+«Salud.»
+
+Así que llaman a un cerrajero, que la mira un buen rato:
+
+[deadpan] «Está pintada. Son noventa euros.»
+
+Entonces… ¿por dónde ha salido?
+
+Por ningún sitio.
+
+Resulta que pintó dos cosas: la puerta, para que todos la miraran… y la sábana, igualita que la pared, con él detrás.
+
+Como no podía abrir la puerta de verdad… pintó una de mentira, y se la abrieron ellos.
+
+Y mientras discuten la factura, él sale… llevándole las herramientas al cerrajero.
+
+Pero al llegar a su casa, no encuentra las llaves.
+
+Así que saca el pincel.
+===== FIN DEL TEXTO PARA GRABAR =====
+
+ORIGEN: idea de «The Prisoner Who Painted a Door» (ZackClips99, 1,2 M, CL6H1IlZ3v8). Del original solo queda el truco (puerta pintada + sábana pintada). Nuestro: «no entraran sin llamar», la sábana pedida «para no manchar», «No abre nadie», la mirilla, el estornudo y «Salud», el cerrajero y su factura, el giro «se la abrieron ellos» y el final de las llaves. NO usar del original: gorra colgada en un gancho pintado, guardia que choca con la pared, colchón y suelo levantados, limpiarse los pies.
+Bucle: «saca el pincel» (delante de la pared de su casa) → «Pintó una puerta en la pared…», mismo encuadre.
+
+LO QUE SE VE
+1. F0: él, pincel en mano, a media raya de la puerta; se cierra el marco y levanta un dedo al guardia: antes, se llama.
+2. El guardia, carcajada; la cámara atraviesa la pared y se ven los dos metros de piedra maciza.
+3. La puerta crece sola: pomo, mirilla, felpudo, timbre. El calendario corre.
+4. El alcaide llega con un carro de botes; él señala la cama y pide otra sábana.
+5. Se tapa las rodillas con la sábana, como un pintor fino.
+6. El guardia abre la ventanilla: celda vacía. EN EL FONDO, a la derecha, un trozo de pared un poco distinto (pista para quien mire).
+7-8. Tropel de guardias; uno aprieta el timbre pintado, se mira el dedo manchado y espera.
+9. Perros en el felpudo, alcaide con el ojo en la mirilla. Estornudo: la pared del fondo se hincha un instante.
+10. «Salud», sin apartar el ojo.
+11-12. El cerrajero, lupa y maletín; pasa el dedo, lo enseña manchado y arranca la factura.
+13-14. Todos callados mirando la puerta. La cámara empieza a girar despacio hacia el otro lado.
+15. MOMENTO ESPECIAL.
+16. Detrás de todos, la puerta de verdad, abierta de par en par.
+17. Él pasa por detrás con la caja de herramientas y la gorra del cerrajero; el de la entrada le sujeta la reja.
+18-19. En su casa, se palpa los bolsillos; suspira; saca el pincel.
+
+MOMENTO ESPECIAL · «LA PARED SE CAE» (frase 15, 3-3,5 s)
+Aviso: la cámara gira de la puerta a la pared vacía. Carga: las piedras se ondulan como tela. Golpe: la cámara se pone de canto y la pared resulta ser una sábana. Consecuencia: cae entera, a cámara lenta, con polvo de pintura. Remate: él, de pie, tapándose la nariz.
+
+SITIOS: A. Celda y pasillo (1-17). B. Portal de su casa (18-19). Un corte, más el del bucle.
+
+LÓGICA, CONTESTADA DENTRO
+1. ¿De dónde saca la pintura y la sábana? Se las da el alcaide (4-5).
+2. ¿Cómo no lo ven? Todos miran la puerta; ese era el plan (15).
+3. ¿Cómo sale? La celda está abierta porque han entrado a buscarlo (16), y pasa por ayudante del cerrajero (17).
