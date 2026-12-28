@@ -31,8 +31,12 @@ with ThreadPoolExecutor(2) as ex:
 def o(i):
     try: j=json.loads(get('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+i,t=10)); return j['title'],j['author_url'].rsplit('/',1)[-1]
     except Exception: return None,'?'
-def subs(c):
-    try: h=get('https://www.youtube.com/'+c+'?hl=en&gl=US'); m=re.search(r'([\d.,]+ ?(?:K|M|thousand|million)?) subscribers',h); return n(m.group(1)) if m else -1
+def subs(c):      # OJO: la página trae también suscriptores de OTROS canales recomendados; solo vale el de la cabecera
+    N=r'([\d.,]+ ?(?:K|M|thousand|million)?) subscribers'
+    try:
+        h=get('https://www.youtube.com/'+c+'?hl=en&gl=US')
+        m=re.search(r'"accessibilityLabel":"'+N+r', [^"]{1,20}videos?"',h,re.I) or re.search(re.escape(c)+r'[^\w"]{1,6}'+N,h,re.I)
+        return n(m.group(1)) if m else -1
     except Exception: return -1
 with ThreadPoolExecutor(8) as ex: O=dict(zip(D,ex.map(o,D)))
 C=sorted({x[1] for x in O.values() if x[1]!='?'})

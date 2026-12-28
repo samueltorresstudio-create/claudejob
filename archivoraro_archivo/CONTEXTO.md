@@ -1440,3 +1440,4 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - 28-12-2026: tanda 90 propuesta (R1 LA FRUTA recomendada, R2 LA MONEDA, R3 EL HOTEL), a la espera de que elija.
 - 28-12-2026: NICHO ACTUAL dicho por el usuario: bancos, robos, cárceles y cosas tipo RicksClips, sacadas de canales en inglés poco conocidos (1–8 M). Tanda 91 propuesta (S1 EL METRO recomendada, S2 EL ARROZ), a la espera de que elija.
 - 28-12-2026: tanda 92 propuesta (T1 EL DORADO recomendada, T2 LA ÚLTIMA CENA), de Nathanooss (82 mil suscriptores). S1 EL METRO sigue disponible, pero The Outliners tiene 2 M de suscriptores. A la espera de que elija.
+- 28-12-2026: guardadas LAS MEJORES 10 (tanda 93, U1 LA PUERTA PINTADA recomendada, U2 EL DATÁFONO segunda). A la espera de que elija; guion en chat nuevo.
