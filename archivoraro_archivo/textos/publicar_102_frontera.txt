@@ -22,7 +22,7 @@ Si pudieras mover la frontera una sola noche, ¿qué te traerías a tu país y q
 
 PORTADA:
 Imagen: proyectos/102_frontera/video/portada_102.jpg
-Es la escena del segundo 42,2 (el hombre con el poste al hombro y la cárcel detrás), con la cámara recolocada y sin subtítulo: subirla como imagen. Si solo se puede elegir un fotograma, el más parecido es el del segundo 42,2.
+Es la escena del segundo 40,9 (el hombre con el poste al hombro y la cárcel detrás), con la cámara recolocada y sin subtítulo: subirla como imagen. Si solo se puede elegir un fotograma, el más parecido es el del segundo 40,9.
 
 === TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
 Cada noche, un hombre mueve la frontera de su país… un metro.
