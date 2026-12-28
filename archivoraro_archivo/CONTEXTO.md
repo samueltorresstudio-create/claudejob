@@ -1437,3 +1437,4 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - 28-12-2026: el entorno ya permite buscar en YouTube (títulos y visitas; no se ven los vídeos). TikTok abre, pero no deja buscar. N1 LA RENDIJA rechazada por estilo; recomendada M1 EL VALS, a la espera de que elija.
 - 28-12-2026: tanda 88 propuesta (P1 LA HORA REPETIDA recomendada, P2 EL PIJAMA, P3 LA DIETA), a la espera de que elija.
 - 28-12-2026: tanda 89 propuesta, de canales en inglés (Q1 LOS DOBLES recomendada, Q2 EL GORILA, Q3 LA ALCANTARILLA), a la espera de que elija.
+- 28-12-2026: tanda 90 propuesta (R1 LA FRUTA recomendada, R2 LA MONEDA, R3 EL HOTEL), a la espera de que elija.
