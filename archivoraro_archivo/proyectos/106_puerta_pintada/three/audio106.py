@@ -196,7 +196,7 @@ A(cap(tela(.12), clic(1500) * .3), Q(T.T_GOR), .12, .1, .08, n='le quita la gorr
 for q in (.42, .80, 1.1):
     if T.T_COG + q < T.T_V18: A(llaves(2, .08), T.T_COG + q, .05, -.3, .1)
 # ================= 18–19 · EN CASA =================
-for k in range(4): q = T.T_NOE - .75 + .30 * k; A(cap(rui(.10, 240, 1900, .002, .03), bar(165, 62, .10, .035)), Q(q), .15 * R(.8, 1.1), .2, .06, n='se palpa los bolsillos' if k == 0 else None)
+for k, q in enumerate((T.T_NOE - .75, T.T_NOE - .38, T.T_NOE + .22)): A(cap(rui(.10, 240, 1900, .002, .03), bar(165, 62, .10, .035)), Q(q), .15 * R(.8, 1.1), .2, .06, n='se palpa los bolsillos' if k == 0 else None)
 A(boca(curva([250, 210, 150], .34), U_, .34, .04, .4), Q(T.T_LLA + .04), .09, .2, .12, n='suspira: no hay llaves'); mu = T.T_SAC - .05; A(cap(fiu(.20, 420, 900), tela(.10) * .4), mu, .09, .1, .06, n='saca el pincel'); A(campana(1319, .9, .25), Q(mu + .16), .07, .1, .3)
 b = TOT; a = mu + .42
 if b - a > .15: brocha(a, b, .20, [.6, .8, .7], [-.1, -.1], 'empieza otra puerta: el mismo sonido del principio')
@@ -272,7 +272,7 @@ def musica(a, b, est, g=1., may=False, tr_=0, ori=None, bar0=0, n=None):      # 
     r = math.sqrt((O[i:j] ** 2).mean()) + 1e-9; MUS[:] += O * (g / r); EV.append((round(a, 2), f'MÚSICA «{est}»{" mayor" if may else ""} hasta {b:.2f}' + (f': {n}' if n else ''), g))
 def nota(f, w, g, d=1.2, ins=vibra, p=0): pon(MUS, ins(f, d), w, g, p)
 def acorde(w, L, d, g, ins=arco, a=.05): [pon(MUS, ins(NT(c), d) if ins is not arco else arco(NT(c), d, a), w, g, -.5 + i / max(1, len(L) - 1)) for i, c in enumerate(L)]
-def tenso(a, b, L, g, n, crece=1.5, tre=9):      # cuerdas que aprietan (temblor irregular)
+def tenso(a, b, L, g, n, crece=1.5, tre=2.2):      # cuerdas que aprietan (temblor irregular)
     d = b - a; x = tt(d); EV.append((round(a, 2), f'MÚSICA cuerdas tensas hasta {b:.2f}: {n}', g))
     for i, c in enumerate(L): pon(MUS, arco(NT(c), d, .08) * (.25 + .75 * (x / d) ** crece) * (.7 + .3 * np.sin(2 * pi * np.cumsum(tre + 2.5 * np.sin(4.3 * x + i)) / SR)), a, g, -.5 + i / max(1, len(L) - 1))
 def dos_min(w1, w2, n): nota(NT(19), w1, 3.0, 1.0); nota(NT(31), w1, .8, .8, celesta); nota(NT(14), w2, 3.0, 1.3); nota(NT(26), w2, .8, .9, celesta); EV.append((round(w1, 2), 'MÚSICA dos notas, «dos minutos»: ' + n, 1))
