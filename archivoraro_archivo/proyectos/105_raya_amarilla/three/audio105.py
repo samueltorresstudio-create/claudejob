@@ -348,7 +348,7 @@ nota(NT(-6), T.T_REC + .42, .75, .34, bronce); nota(NT(-7), T.T_REC + .80, .75, 
 musica(T.T_V8 + .40, T.T_TRE - .16, 'espera', .85, True, n='música de sala de espera')
 for k, c in enumerate(range(0, 25, 2)): nota(NT(c + 12), T.T_TRE - .12 + 1.12 * (k / 13) ** .85, .45 + .03 * k, .5, celesta, -.4 + .07 * k)
 musica(T.T_TRE + 1.12, T.T_FOT - .04, 'espera', .8, True, bar0=2); musica(T.T_FOT + .50, T.T_ENT - .03, 'espera', .7); tenso(T.T_ENT + .16, T.T_PEG - .10, (-12, -6, 0, 1, 12, 13), 1.15, 'el policía lo mira', .7); musica(T.T_PEG + .30, T.T_V10 - .06, 'marcha', .85, True, bar0=2, n='un cartel muy bien puesto'); musica(T.T_V10 - .02, T.T_PUM - .04, 'golpe', .85, n='la fotocopia')
-nota(NT(0), GP, .8, .8, pizz); nota(NT(12), GP, .6, .7, celesta); musica(T.T_PUM + .74, T.T_ARR - .10, 'golpe', .8, True, n='pagado'); musica(T.T_ARR + .06, T.T_V11 + .40, 'triunfo', 1.0, True, n='se lo arrancan ellos')
+nota(NT(0), GP, .8, .8, pizz); nota(NT(12), GP, .6, .7, celesta); musica(T.T_PUM + .14, T.T_ARR - .10, 'golpe', .8, True, n='pagado'); musica(T.T_ARR + .06, T.T_V11 + .40, 'triunfo', 1.0, True, n='se lo arrancan ellos')
 musica(T.T_V11 + .46, T.T_PAG - .12, 'recuerdo', .66, n='el recuerdo'); [nota(NT(c + 12), T.T_PAG + .24 + .055 * k, .6 + .06 * k, .9, celesta, -.3 + .12 * k) for k, c in enumerate((0, 4, 7, 9, 12, 16))]; EV.append((round(T.T_PAG + .24, 2), 'MÚSICA se le ocurre: celesta que sube', 1))
 musica(T.T_V12 + .10, PK - .06, 'triunfo', .85, True, n='al volante'); musica(T.T_BAJ + .36, T.T_DO2 - .08, 'golpe', .85, True, bar0=1, n='un café'); dos_min(Q(T.T_DO2), T.tw(13, 'minutos'), 'ahora las dice él')
 nb = math.ceil((TOT - T.T_V14) / (4 * B)); musica(T.T_V14 + .04, TOT, 'golpe', .95, ori=TOT - nb * 4 * B, bar0=-nb % 4, n='vuelve el tema del principio, a compás con el fotograma 0')
@@ -377,10 +377,10 @@ if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     for k in range(m): z += (on[min(m - 1, k + 8)] - z) * (.24 if on[min(m - 1, k + 8)] > z else .05); hab[k] = z      # baja 80 ms antes de que hable y vuelve despacio
     HA = np.interp(np.arange(N), np.arange(m) * h, hab); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); voz = np.tanh(voz / rv * .20)
     HF = HA.copy()
-    for q, d_, k_ in ((TI, .45, .45),): i, j = int((q - .02) * SR), int((q + d_) * SR); HF[i:j] *= k_      # los dos golpes grandes no se agachan: el sellazo cae en la pausa de «sello…»
+    for q, d_, k_ in ((TI, .22, .70),): i, j = int((q - .02) * SR), int((q + d_) * SR); HF[i:j] *= k_      # los dos golpes grandes no se agachan: el sellazo cae en la pausa de «sello…»
     MUS -= (.35 * HA)[:, None] * np.stack([banda(MUS[:, c], 1000, 3300, 1) for c in (0, 1)], 1)
     MUS *= (1 - .55 * HA)[:, None]; FX *= (1 - .66 * HF)[:, None]; AMB *= (1 - .3 * HA)[:, None]      # música −7 dB, efectos −9 dB bajo la voz
-MZ = FX * (.62 if voz is None else .55) + MUS * (1 if voz is None else .85) + AMB + (0 if voz is None else voz[:, None]); MZ = sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), MZ, axis=0)
+MZ = FX * (.62 if voz is None else .55) + MUS * (1 if voz is None else .85) + AMB * (1 if voz is None else 1.7) + (0 if voz is None else voz[:, None]); MZ = sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), MZ, axis=0)
 MZ = MZ - .38 * sosfilt(butter(1, 95, 'low', fs=SR, output='sos'), MZ, axis=0) + .55 * sosfilt(butter(1, 2200, 'high', fs=SR, output='sos'), MZ, axis=0)      # pensado para el altavoz del móvil: menos bombo y más chasquido (comparado con el 82)
 def lufs(x):      # BS.1770 con puertas
     def bi(b, a, y): from scipy.signal import lfilter; return lfilter(b, a, y, axis=0)
