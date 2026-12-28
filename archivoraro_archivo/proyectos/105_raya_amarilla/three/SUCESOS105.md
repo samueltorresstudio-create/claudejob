@@ -2,17 +2,13 @@
 Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpresa que no está en el texto. **ESP** = momento especial. No hay cortes de cámara: el único es el del bucle.
 | s | frase | lo nuevo |
 |---|---|---|
-| 0.00 | 1 | Brocha de un metro apoyada, cubo a su lado; la señora mira |
-| 0.03 | 1 | Coge el mango a dos manos, levanta la brocha y carga el peso atrás |
-| 0.22 | 1 | **Brochazo 1 (fuerte)**: golpe al apoyar, arrastre hasta 0.44, frenazo 0.49 con rebote 0.54 |
-| 0.57 | 1 | **Brochazo 2 (corto)**: hasta 0.66, frenazo 0.70; levanta la brocha 0.72–0.82 |
-| 0.84 | 1 | **Brochazo 3 (fuerte)**: golpe al apoyar, arrastre hasta 1.03, frenazo 1.08 con rebote 1.13 |
-| 1.18 | 1 | Sale disparado empujando la brocha como un quitanieves, piernas en molinillo; la cámara va a su lado |
-| 1.86 | 1 | **S** derrapa en la esquina hasta 2.06 (golpe 1.92) y sigue por detrás |
-| 2.40 | 1 | Levanta la brocha por encima de la cabeza (arriba 2.47–2.60) |
-| 2.69 | 1 | **S** brochazo final a dos manos: golpe 2.69, cierra el rectángulo 2.82; la cámara se abre y se ve el furgón rodeado |
-| 2.94 | 1 | Al salir corriendo planta el cono (cae 3.11) y el cubo (cae 3.17) |
-| 3.28 | 1 | Teléfono a la oreja con la brocha goteando; guiño |
+| 0.00 | 1 | Brocha de un metro apoyada, cubo a su lado; la señora mira. Los otros tres lados YA están pintados |
+| 0.03 | 1 | Coge el mango a dos manos y carga el peso atrás (hasta 0.27) |
+| 0.30 | 1 | UN brochazo largo con el cuerpo, hasta 0.95; se asienta 0.98. Cámara casi quieta |
+| 1.10 | 1 | Sigue la raya andando a paso normal, empujando la brocha, cara de pillo; la cámara se aparta y sube en una curva: se ve el furgón rodeado (lo más alto, 2.46) |
+| 2.70 | 1 | **S** levanta la brocha (2.48) y cierra el rectángulo con un toque (2.70); se para y sonríe |
+| 2.92 | 1 | Saca el teléfono del bolsillo (3.04) sin soltar la brocha |
+| 3.28 | 1 | Teléfono a la oreja, apoyado en la brocha; guiño. La cámara baja hacia él en la misma curva |
 | 4.27 | 2 | La cámara vuela por encima del furgón hasta la puerta del banco |
 | 5.02 | 2 | **S** el guardia largo firma como loco y vuelan las hojas |
 | 6.72 | 2 | El gordo enseña las llaves y se las guarda de un palmetazo |

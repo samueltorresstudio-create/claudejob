@@ -2,16 +2,8 @@
 P4 = {w: bf("04", w) for w in ("gg", "gl")}; P5 = bf("05", "mu"); P6 = {w: bf("06", w) for w in ("pi", "mu", "se")}; P6["no"] = [P6["se"][0] - 1.35, P6["se"][1] + .05]; P7 = dict(pi=[P6["pi"][0] + .10, P6["pi"][1] + .08], se=[P6["pi"][0] - .95, P6["pi"][1] - .42]); D7 = [P7["pi"][0] - bf("07", "pi")[0], P7["pi"][1] - bf("07", "pi")[1]]      # el encuadre 07, llevado al sitio donde está de pie
 SUELTO = lambda n, q: [c for c in B[n]["chars"] if c.get("ob2", {}).get("k") == q + "105"]
 def quietos(t, s):      # cubos y charcos: están en su sitio desde antes de que llegue la cámara
-    for n, a, b, qs in (("01", -9, T_RUN + .45, ("cubo", "charco")), ("03", T_RUN - .55, T_V2 + .9, ("cubo", "charco")), ("06", T_V4 - .3, T_V5 + 1.0, ("cubo", "charco"))):
-        if a <= t < b:
-            for q in qs:
-                for j, c in enumerate(SUELTO(n, q)):
-                    c = dict(c, id="q%s%s%d" % (n, q, j)); ac = T_CIE + .15
-                    if n == "03" and q == "cubo":      # el cubo también lo planta él al salir: antes taparía la brocha
-                        if t < ac: continue
-                        if t < ac + .20: c["foot"] = r3(arco(t, ac, ac + .20, [-4.55, .7, 2.6], P3(c["foot"]), .45)); c["H"] = round(c["H"] * mix(.35, 1, lin(ac, ac + .10, t)), 4)
-                    if n == "03" and q == "charco" and t < T_CIE: continue
-                    s.ch.append(c)
+    for n, a, b, qs in (("01", -9, T_V2 + .9, ("cubo", "charco")), ("06", T_V4 - .3, T_V5 + 1.0, ("cubo", "charco"))):
+        if a <= t < b: s.ch += [dict(c, id="q%s%s%d" % (n, q, j)) for q in qs for j, c in enumerate(SUELTO(n, q))]
 CU6 = P3(SUELTO("06", "cubo")[0]["foot"]) if SUELTO("06", "cubo") else [-1.3, 0, 5.6]; P9 = {w: bf("09", w) for w in ("gg", "gl")}; P10 = {w: bf("10", w) for w in ("in", "gg")}
 # ---------- el municipal: entra, pisa y va dejando el rastro ----------
 KM = [(T_V3 - .1, 5.6, 4.9), (T_PIS, 2.75, 4.14), (T_PIS + .30, 2.20, 4.42), (T_PIS + .70, 1.35, 4.72), (T_NAR - .02, *P5), (T_V4 + .1, *P5), (T_V4 + .75, *P6["mu"]), (T_DOB + .02, *P6["mu"]), (T_DOB + .55, P6["mu"][0] + 2.6, P6["mu"][1] - .5), (999, P6["mu"][0] + 2.6, P6["mu"][1] - .5)]
@@ -26,7 +18,7 @@ HU = _huellas()
 def gx(t): return kl(t, [(T_V5 - .2, 17.5), (T_V5 + .62, 6.95), (T_TIR - .12, 6.95), (T_TIR + .12, 7.55), (T_TIR + .35, 7.85), (T_TIR + .9, 9.6), (T_TIR + 1.5, 14.5), (T_TIR + 2.3, 27.0), (T_TIR + 3.2, 46)])
 def vx_(t): return 0 if t < T_TIR else kl(t, [(T_TIR, 0), (T_TIR + .16, .62), (T_TIR + .35, .90), (T_TIR + .9, 2.65), (T_TIR + 1.5, 7.55), (T_TIR + 2.3, 20.05), (T_TIR + 3.2, 39)])
 def calleV(t, s):
-    e = s.ex; mece = sum(.035 * golpe(t, a, 5, 15) for a in (T_RUN + .62, T_CIE - .5, T_CIE)); f = dict(p=[0, 0, 1.75], ry=0, rx=round(mece, 4))
+    e = s.ex; mece = sum(.035 * golpe(t, a, 5, 15) for a in ()); f = dict(p=[0, 0, 1.75], ry=0, rx=round(mece, 4))
     if visto(t, T_V2 + .3, T_V3 + .9): e["pedestal"] = B["04"].get("pedestal", 1)
     elif t < T_V2 + .3: e["pedestal"] = B["04"].get("pedestal", 1)
     if t > T_V5 - .2:
@@ -112,7 +104,7 @@ def vacio(t, s):
 ESCENASA = [quietos, guardias, municipal, levanta, vacio]
 def planosA():
     C4, C5, C6, C7_, C8, C9, C10 = [cb(n) for n in ("04", "05", "06", "07", "08", "09", "10")]; C7 = emp(C7_, (D7[0], 0, D7[1]), (D7[0], 0, D7[1])); BOT = V8([2.35, .34, 6.2], [2.45, .06, 4.0], 52, -4)
-    return [(T_V2, 1.28, dl(emp(C4, (-.05, .05, 0)), hac(C4, .06), T_V2 + 1.0, T_LLV), dict(b="04", ctr=([-2.6, 5.6, 4.4], [.5, 6.0, .35]), mira=([.15, 1.62, -4.0], .32, .62))), (T_LLV - .16, .62, dl(hac(C4, .17, (-.42, -.42, .5), -2, 3), hac(C4, .21, (-.44, -.44, .5), -2, 3), T_LLV + .4, T_DOS), dict(b="04")), (T_DOS - .16, .55, dl(hac(C4, .06, (-.12, .05, 0), 0, -2), hac(C4, .15, (-.14, .05, 0), 0, -3), T_DOS + .3, T_V3), dict(b="04")),
+    return [(T_V2, 1.28, dl(emp(C4, (-.05, .05, 0)), hac(C4, .06), T_V2 + 1.0, T_LLV), dict(b="04", ctr=([4.2, 7.6, 6.4], [1.0, 6.6, 1.4]), mira=([.15, 1.62, -4.0], .32, .62))), (T_LLV - .16, .62, dl(hac(C4, .17, (-.42, -.42, .5), -2, 3), hac(C4, .21, (-.44, -.44, .5), -2, 3), T_LLV + .4, T_DOS), dict(b="04")), (T_DOS - .16, .55, dl(hac(C4, .06, (-.12, .05, 0), 0, -2), hac(C4, .15, (-.14, .05, 0), 0, -3), T_DOS + .3, T_V3), dict(b="04")),
      (T_V3, T_PIS - T_V3 - .02, BOT, dict(b="05", ctr=([.5, 6.0, .3], [1.6, 4.8, 7.4]), mira=([.2, 1.50, -4.0], .20, .42))), (T_PIS + .14, 1.05, dl(C5, hac(C5, .06), T_NAR, T_HAY), dict(b="05")), (T_HAY - .30, .80, dl(hac(C5, .06, (.12, .14, 0), 0, 1), hac(C5, .10, (.52, .30, 0), 0, 2), T_HAY + .4, T_V4), dict(b="05")),
      (T_V4, .82, dl(C6, hac(C6, .08), T_V4 + .6, T_BRO), dict(b="06")), (T_MAN - .16, .50, dl(hac(C6, .03, (-.05, .10, 0), 0, 2), hac(C6, .10, (-.06, .12, 0), 0, 3), T_MAN + .3, T_DOB), dict(b="06")), (T_DOB - .04, .58, dl(C7, hac(C7, .12, (.1, .02, 0)), T_DOB + .4, T_V5 + .1), dict(b="07")),
      (T_V5 + .02, .92, dl(C8, hac(C8, -.05, (.6, 0, 0), 0, 1), T_V5 + .8, T_GUA), dict(b="08", ctr=([3.0, 1.3, 9.0], [9.0, 1.0, 9.2]))), (T_GUA - .52, 1.12, dl(C9, hac(C9, .06), T_GUA + .5, T_REC), dict(b="09", ctr=([8.0, 3.2, 8.8], [-2.0, 3.6, 9.0]))), (T_REC - .02, .55, dl(hac(C9, .12, (-1.0, .75, .9), 0, 3), hac(C9, .20, (-1.1, .80, 1.1), 0, 4), T_REC + .4, T_V6), dict(b="09")),
