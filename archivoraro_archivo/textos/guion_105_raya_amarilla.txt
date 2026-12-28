@@ -67,3 +67,21 @@ LÓGICA, CONTESTADA DENTRO
 4. ¿Y la policía? Busca por el cielo; nadie mira en su propio depósito (7), y el que entra solo piensa en pegar su cartel (9).
 5. ¿Se sale con la suya? Dice lo mismo que los guardias, «Son dos minutos», y la señora le ha copiado el truco (13-14).
 «Robar» no se oye hasta la frase 12.
+
+
+=== TEXTO PARA ELEVENLABS (v3, estabilidad «Natural») · 28-12-2026 · mismas palabras que los subtítulos del vídeo ===
+Pintó una raya amarilla alrededor de un furgón blindado… y llamó a la grúa.
+Los guardias están en el banco, con las llaves en el bolsillo: «Son dos minutos».
+El municipal pisa la pintura fresca y ni se entera: si hay raya, hay multa.
+Pero cuando pregunta quién la paga… el de la brocha levanta la mano.
+La grúa se lo lleva con ocho millones dentro, y los guardias solo encuentran un rectángulo amarillo.
+[deadpan] «¿Dónde lo habían dejado?» «Aquí.» «Pues aquí no se puede aparcar.»
+[sarcastic] La policía saca tres helicópteros, pero nadie mira en su propio depósito, entre los mal aparcados.
+Allí, el de la brocha lleva tres horas de cola… y le falta una fotocopia.
+Entra un policía, lo mira fijamente… y pega el cartel de «Se busca»… en el furgón.
+Él trae la fotocopia, le ponen un sello… y, como no tiene llaves, se lo arrancan ellos.
+Resulta que un día, al recoger su coche de la grúa, nadie preguntó de quién era… solo quién pagaba.
+Como no podía robar el furgón… pagó la multa.
+Para celebrarlo, aparca y entra por un café: «Son dos minutos».
+[deadpan] [slowly] Fuera, la señora que iba detrás en la cola… moja una brocha.
+===== FIN DEL TEXTO PARA GRABAR =====
