@@ -164,7 +164,7 @@ Numeración de entregas:
 - Datos desde el 25-10 (antes no hay). Visualizaciones 25-10 → 14-11: ≈220.000; pico el 13-11 (105.113 en un día), con 12-11 (34.418) y 14-11 (36.197). Otro pico menor el 28-10 (11.870: zombis en el avión + prehistoria).
 - Suscriptores: 90 (04-11) → 676 (17-11). Ganados 25-10→14-11: 492; perdidos: 80. Conversión ≈0,22 % (suscriptores por visualización).
 - Metricool no da todavía vídeo a vídeo (visualizaciones/retención salen vacías), ni fuentes de tráfico ni demografía; la lista de vídeos solo llega al 04-11.
-- Mejor hora (Europe/Madrid): martes–viernes a las 16:00 (pico miércoles y jueves); 2.ª franja 10:00; sábado y domingo rinden la mitad.
+- [ANTIGUO, ver «HORAS DE ACTIVIDAD» del 28-12-2026] Mejor hora (Europe/Madrid): martes–viernes a las 16:00 (pico miércoles y jueves); 2.ª franja 10:00; sábado y domingo rinden la mitad.
 
 ## Decisión del usuario (19-11-2026): todo el 3D con Blender
 A partir del próximo vídeo, **todo el 3D se hace con Blender** (no con three.js).
@@ -1430,3 +1430,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **GUERRAS O ESTILO NUEVO, 28-12-2026:** el usuario pregunta si se apartan los de guerra («no están subiendo visitas») y se pasa del todo al estilo de La raya amarilla y La frontera. Mi respuesta: aparcarlos, no borrarlos. No hacer guerras nuevas ni grabar más voces (89, 90, 93, 94, 97, 98, 99) de momento; 95 y 96, ya con voz, de reserva. Prueba: subir 105 y 102 y comparar a los 2 días con el 91 (68 mil) y el 92 (71 mil en 1 día). Ojo: los récords (86, 82, 80) son de guerra y del estilo nuevo aún no hay datos. FALTA su decisión.
 
 **DECIDIDO, 28-12-2026 («Vale»):** guerras aparcadas, 95 y 96 de reserva, y a comparar 105 y 102 a los dos días. Después pidió que le repitiera las ideas de bancos (las mismas, sin nuevas): J1, H1, H3, F1, G3, G4 y G10. Sin elegir todavía.
+
+**HORAS DE ACTIVIDAD (captura de YouTube Studio del usuario, 28-12-2026, hora de España, últimos 28 días). MANDA SOBRE «martes–viernes a las 16:00»:** máximo L y M 21–23 h · X 21–24 · J 20–24 · V 18–24 · S 17–24 · D 18–24; también de 0 a 1 (L, V) y de 0 a 2 (S, D). De 6 a 14 h, casi nadie. Publicar 1–2 h antes: L, M y X a las 20:00, J 19:00, V y D 17:00, S 16:00. El propio YouTube avisa de que la hora no afecta a largo plazo. Recomendado: 105 hoy lunes a las 20:00; 102 el miércoles a las 20:00.
