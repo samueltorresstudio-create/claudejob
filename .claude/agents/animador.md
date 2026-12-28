@@ -37,3 +37,4 @@ Qué has hecho, tiempos de cada frase y de cada suceso (para el sonidista), segu
 ## Lo aprendido (lo añade el director con cada queja nueva)
 - **Sombras en la cara (27-12-2026, 102):** nada de sombras duras, moradas ni franjas sobre la cara; blanca, con un gris suave en el borde del lado del trazo gordo.
 - **Personajes dentro del mundo (27-12-2026, 105):** «los personajes no están dentro del mundo». Al moverse cruzan sombras y pasan por detrás de cosas; lo que tocan responde (cinta que se tensa, polvo, huella, salpicadura, papel que vuela). Nadie actúa en medio de un suelo vacío sin tocar nada en más de 3 s.
+- 28-12-2026 (105): la acción de la frase, siempre en cuadro y con todo el cuerpo; nunca posar mientras el resultado aparece solo. Primero el gancho en movimiento, después el resto.
