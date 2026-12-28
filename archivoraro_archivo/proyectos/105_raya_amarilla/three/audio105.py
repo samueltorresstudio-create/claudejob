@@ -121,7 +121,7 @@ def risa(w, hasta, f, g, pan=0, voc=O_, ritmo=.19, n=None, bus=None):      # car
 def paso(sue): return dict(acera=lambda: cap(rui(.05, 700, 4200, .0008, .014), bar(R(150, 200), 78, .08, .025) * .9, rui(.10, 1200, 5000, .006, .03) * .22), baldosa=lambda: cap(rui(.03, 1200, 6500, .0005, .009), mod(R(420, 520), (1, 1.7, 2.9), .07, .016) * .35, bar(R(180, 230), 95, .07, .022) * .8), grava=lambda: cap(rui(R(.08, .12), 700, R(4200, 6500), .010, .032), rui(.05, 1800, 8000, .001, .012) * .5, bar(R(110, 140), 60, .09, .03) * .6))[sue]()
 # ================= 0 · lo que ya sabe la animación: pasos =================
 LOG, AIRE, _a = {}, {}, [None, 0]; _anda, _pj = V.anda, V.pj
-def anda2(who, d, v, vx, A=150, B=120): _a[0] = (who, d * .55 / (2 * A * V.MD[who][0] / 1700), v); return _anda(who, d, v, vx, A, B)
+def anda2(who, d, v, vx, A=150, B=120, cru=1): _a[0] = (who, d * .55 / (2 * A * V.MD[who][0] / 1700), v); return _anda(who, d, v, vx, A, B, cru)
 def pj2(s, who, id, foot, K, legs=None, air=0, **ex):
     c = _pj(s, who, id, foot, K, legs=legs, air=air, **ex)
     if _a[0] and _a[0][0] == who and legs is not None: LOG.setdefault(id, []).append((s.t, _a[0][1], _a[0][2], V.P3(c['foot'])))
@@ -244,6 +244,7 @@ A(ruido_gotas(60, 1.5, 260, 900), GP + .30, .24, -.1, .2, n='burbujas y goterone
 CA = [j for j, v in enumerate(V.V18) if v]; cae = {j: T.T_LLA2 - .22 + .13 * j + .30 for j in CA}; pj_ = {j: (-.45, .5, 0, 0, .3, -.15)[j % 6] for j in CA}
 for i_, j in enumerate(CA): q = T.T_PUM + .40 + .085 * j; A(cap(lamento(.55, 120 + 26 * i_, 230 + 40 * i_), hierro(170 + 40 * i_, .5, .10) * .5), q, .26, pj_[j], .3, n='despega un coche' if i_ == 0 else None)
 w = T.T_PUM + .24; A(boca(curva([300, 620, 700, 610, 660, 520], .85), U_, .85, .05, .06), w + .10, .10, -.4, .3, VALLE, n='¡uuuh!, el novio surfea (sordina)'); A(fiu(.42, 900, 320), T.T_PUM + .20, .10, .3, .2, n='él sale despedido por la ventana'); w = Q(T.T_PUM + .66); A(cap(paso('grava'), bar(140, 46, .26, .08) * 1.2, rui(.18, 300, 2200, .003, .05) * .6), w, .46, .05, .2, n='cae de pie')
+A(cap(chof(.8, 1.3) * .9, rui(.35, 200, 1800, .004, .12) * .6), Q(T.T_PUM + .85), .42, .05, .2, n='la cresta de tinta le cae encima'); A(fiu(.30, 520, 260), T.T_PUM + 1.05, .10, .05, .2, n='patina')
 for i_, j in enumerate(CA):      # cada coche se despierta con su alarma: resbalan de tono al volar y se callan al caer; solo una aguanta hasta que arranca el furgón
     q = T.T_PUM + .62 + .085 * j + .10 * i_; b = cae[j] if i_ else T.T_ARR - .20; d = b - q
     if d > .2: x = tt(d); y = alarma(d, i_ % 3) * np.interp(x, [0, .15, d * .5, d], [.3, 1, .7, .85]); ponv(y, q, (.105, .085, .070, .065)[i_ % 4], [pj_[j], pj_[j] * .3, pj_[j] * .8], .35, 'alarma de coche %d' % (i_ + 1))

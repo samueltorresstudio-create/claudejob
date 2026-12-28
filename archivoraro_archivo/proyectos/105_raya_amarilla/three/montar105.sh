@@ -1,6 +1,6 @@
 #!/bin/bash
 # bash montar105.sh TALLER [mudo] → fotogramas de TALLER/frames (ya llevan los subtítulos) + sonido → ../video/: completo, _SUBIR, _VER y el clip del momento especial. El WAV ya trae su volumen final: sin loudnorm
-set -e; W=$1; H=$(cd "$(dirname "$0")" && pwd); O=$H/../video; mkdir -p "$O"; V=sin_voz; [ -f "$H/voz105.json" ] && V=con_voz; N=105_raya_amarilla_$V; I="-framerate 30 -i $W/frames/f_%06d.jpg"
+set -e -o pipefail; W=$1; H=$(cd "$(dirname "$0")" && pwd); O=$H/../video; mkdir -p "$O"; V=sin_voz; [ -f "$H/voz105.json" ] && V=con_voz; N=105_raya_amarilla_$V; I="-framerate 30 -i $W/frames/f_%06d.jpg"
 if [ "$2" = mudo ]; then ffmpeg -v error -y $I -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -movflags +faststart "$O/105_raya_amarilla_mudo.mp4"; ls -la "$O"; exit; fi
 python3 "$H/audio105.py" "$W/V.wav" | sed -n 1p
 ffmpeg -v error -y $I -i "$W/V.wav" -c:v libx264 -preset medium -crf 18 -maxrate 14M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 256k -shortest -movflags +faststart "$O/$N.mp4"
