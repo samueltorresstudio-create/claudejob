@@ -229,26 +229,12 @@ w = Q(T.T_PEG + .06); A(cap(papel(2, .08), tela(.14)), w - .30, .09, -.1, .06, n
 q = w + .24
 while q < T.T_BUS + .05: d = R(.16, .27); A(rui(d, 700, R(3800, 5600), d * .45, d * .3), q, .085 * R(.7, 1.1), -.1 + R(-.1, .1), .08, n='lo alisa con la mano' if q < w + .3 else None); q += d + R(.05, .16)
 w = Q(T.T_ENF); A(cap(tela(.10), rui(.03, 900, 5000, .0006, .008), bar(170, 80, .08, .03)), w, .19, -.1, .1, n='saludo militar'); A(cap(paso('grava'), clic(700)), w + .05, .13, -.1, .12)
-# ================= 10 · EL SELLAZO (momento especial) =================
+# ================= 10 · EL SELLO (28-12-2026: sencillo, sin explosión) =================
 A(papel(4, .30), T.T_V10 + .05, .10, -.3, .08, n='vuelve con la fotocopia en alto'); w = Q(T.T_FCP); A(cap(rui(.07, 700, 5200, .0008, .014), mod(230, MADERA, .18, .045), bar(150, 66, .12, .04), papel(2, .04) * .5), w, .40, .1, .2, n='¡zas!, la fotocopia en el mostrador')
-su, GP = T.T_SEL - .02, Q(T.T_PUM); CORTE2 = (GP - .10, GP); L_ = GP - su
-A(cap(clic(520), bar(90, 40, .30, .10) * .8), Q(T.T_SEL), .16, 0, .3, SALA, n='se va la luz'); x = tt(L_); A(nor(banda(rng.standard_normal(len(x)), 350, 1700)) * np.sin(pi * np.clip(x / L_, 0, 1) * .62) ** 2, su, .060, 0, .3, SALA, n='toda la cola coge aire'); A(np.sin(2 * pi * np.cumsum(np.linspace(41, 58, len(x))) / SR) * (x / L_) ** 1.2 + .45 * np.sin(2 * pi * np.cumsum(np.linspace(123, 174, len(x))) / SR) * (x / L_) ** 1.6, su, .085, 0, 0, n='presión grave: la sombra crece')
-for q, f, g in ((.13, 150, .075), (.34, 118, .065), (.50, 138, .05)):
-    if q < L_ - .16: A(cap(crac(2, .05, f * 1.6), mod(f, MADERA, .25, .06) * .7), su + q, g, .1, .3, SALA, n='el sello gigante cruje en el aire' if q < .2 else None)
-A(cap(bum(3.0, 118, 21, .95) * 1.35, clava(70) * 1.1, chapa(58, 1.8, .40) * .8, mod(64, MADERA, 1.0, .30) * .9, rui(.35, 60, 700, .001, .16)), GP, 1.65, 0, .55, n='¡¡PUM!!, el sellazo')      # el golpe
-A(cap(rui(.16, 450, 9500, .0004, .055) * 1.2, tarde(crac(14, .22, 210), .01) * .7, tarde(chof(.8, 1.4), .03) * .9), GP, 1.15, 0, .4, n='revienta el mostrador y salta la tinta'); w = GP + .13; A(cap(cascote(20, .35, 1900), tarde(cascote(14, .8, 2600) * .5, .25)), w, .30, -.2, .3, n='revienta la ventana'); w = Q(T.T_PUM + .22); A(cap(bum(1.9, 84, 24, .60) * 1.2, chof(.9, 1.4) * .9, rui(.5, 120, 1500, .004, .20)), w, 1.02, -.1, .45, n='la onda sale al patio: segundo golpe')
-d = T.T_LLA2 - .05 - GP - .15; x = tt(d); y = rng.standard_normal(len(x)); OL = np.interp(x, [0, .16, .55, 1.0, d], [0, 1, .60, .26, 0]); A((nor(banda(y, 90, 620)) + .8 * nor(banda(y, 500, 2600)) * np.interp(x, [0, .3, 1, d], [.5, 1, .5, .2]) + .4 * nor(banda(y, 2600, 9000)) * np.interp(x, [0, .25, .7, d], [.3, 1, .3, 0])) * OL, GP + .15, .60, -.1, .25, n='ola de tinta')
-A(ruido_gotas(60, 1.5, 260, 900), GP + .30, .24, -.1, .2, n='burbujas y goterones de tinta'); A(papel(24, 1.3, 1100, 8000), GP + .30, .12, .1, .2, n='papeles por los aires')
-CA = [j for j, v in enumerate(V.V18) if v]; cae = {j: T.T_LLA2 - .22 + .13 * j + .30 for j in CA}; pj_ = {j: (-.45, .5, 0, 0, .3, -.15)[j % 6] for j in CA}
-for i_, j in enumerate(CA): q = T.T_PUM + .40 + .085 * j; A(cap(lamento(.55, 120 + 26 * i_, 230 + 40 * i_), hierro(170 + 40 * i_, .5, .10) * .5), q, .26, pj_[j], .3, n='despega un coche' if i_ == 0 else None)
-w = T.T_PUM + .24; A(boca(curva([300, 620, 700, 610, 660, 520], .85), U_, .85, .05, .06), w + .10, .10, -.4, .3, VALLE, n='¡uuuh!, el novio surfea (sordina)'); A(fiu(.42, 900, 320), T.T_PUM + .20, .10, .3, .2, n='él sale despedido por la ventana'); w = Q(T.T_PUM + .66); A(cap(paso('grava'), bar(140, 46, .26, .08) * 1.2, rui(.18, 300, 2200, .003, .05) * .6), w, .46, .05, .2, n='cae de pie')
-A(cap(chof(.8, 1.3) * .9, rui(.35, 200, 1800, .004, .12) * .6), Q(T.T_PUM + .85), .42, .05, .2, n='la cresta de tinta le cae encima'); A(fiu(.30, 520, 260), T.T_PUM + 1.05, .10, .05, .2, n='patina')
-for i_, j in enumerate(CA):      # cada coche se despierta con su alarma: resbalan de tono al volar y se callan al caer; solo una aguanta hasta que arranca el furgón
-    q = T.T_PUM + .62 + .085 * j + .10 * i_; b = cae[j] if i_ else T.T_ARR - .20; d = b - q
-    if d > .2: x = tt(d); y = alarma(d, i_ % 3) * np.interp(x, [0, .15, d * .5, d], [.3, 1, .7, .85]); ponv(y, q, (.105, .085, .070, .065)[i_ % 4], [pj_[j], pj_[j] * .3, pj_[j] * .8], .35, 'alarma de coche %d' % (i_ + 1))
-hs = T.T_LLA2 - .05; A(fiu(.45, 1500, 520), hs - .47, .07, 0, .1, n='el gorro planea'); A(cap(boing(480, 760, .16, 26) * .7, papel(1, .02) * .5, mod(1320, (1, 3.9), .25, .06) * .5), Q(hs), .30, 0, .15, n='¡plop!, el gorro le cae en la cabeza')
-for i_, j in enumerate(CA): w = Q(cae[j]); A(cap(chapa((88, 118, 71, 142)[i_ % 4], 1.0, (.18, .12, .26, .10)[i_ % 4]), cascote((4, 9, 3, 7)[i_ % 4], .16, (2400, 1700, 3100, 1300)[i_ % 4]) * (.22, .4, .2, .45)[i_ % 4]), w, (.62, .52, .60, .46)[i_ % 4], pj_[j], .32, n='un coche cae aparcado'); A(muelles_(), w + .13, .10, pj_[j], .12)
-w = Q(T.T_LLA2 + .30); A(cap(paso('grava'), bar(150, 60, .14, .05)), w, .16, -.5, .15, n='el novio aterriza con el ramo'); w = Q(T.T_ARR - .25); A(cap(hierro(300, .5, .10), mod(180, MADERA, .3, .07), bar(140, 55, .2, .06)), w, .24, .4, .25, n='la barrera vuelve a su sitio')
+su, GP = T.T_SEL - .02, Q(T.T_PUM); A(cap(mod(520, MADERA, .10, .02), tela(.08) * .6), su, .12, .3, .25, SALA, n='coge el sello'); A(tela(.22), su + .16, .06, .2, .2, SALA, n='lo levanta')
+A(cap(mod(170, MADERA, .30, .075), bar(170, 62, .16, .05), rui(.05, 600, 4800, .0006, .012) * .7, papel(1, .03) * .3), GP, .62, .15, .25, n='¡toc!, el sello'); A(chof(.14, .3), GP + .17, .07, .15, .15, SALA, n='se despega la tinta'); A(cap(mod(430, MADERA, .12, .025), bar(160, 90, .08, .02) * .5), GP + .62, .15, .35, .25, SALA, n='deja el sello en su sitio')
+A(papel(2, .14, 1300, 7500), GP + .60, .14, -.05, .12, n='coge la multa: PAGADO'); A(cap(campana(1568, .9, .25), tarde(campana(2093, .9, .25) * .8, .09)), Q(T.T_PUM + .74), .07, 0, .35, n='brillo: pagado'); w = T.T_LLA2 - .50; A(tela(.12), w, .09, -.2, .12, n='se palpa el bolsillo: no hay llaves'); A(tela(.10), w + .30, .07, -.2, .12)
+A(cap(hierro(300, .4, .10) * .6, chirrido(.30, 420, 560) * .25), T.T_ARR - .48, .14, .4, .25, n='sube la barrera')
 # ---- se lo arrancan ellos ----
 a = T.T_ARR - .20; x = tt(.24); A(nor(sum(np.sin(2 * pi * h * np.cumsum(82 * (1 + .25 * np.sin(2 * pi * 11 * x))) / SR) / h ** .5 for h in range(1, 12))) + .5 * nor(banda(rng.standard_normal(len(x)), 900, 4200)), a, .20, 0, .1, n='el motor de arranque')
 fz = lambda t: V.furgon_dep(t)['p']; vel = lambda t: math.dist(fz(t + .02), fz(t - .02)) / .04; w = Q(T.T_ARR); A(cap(bum(.9, 90, 38, .24), rui(.35, 140, 1500, .004, .12)), w, .62, 0, .25, n='¡BRRUM!, arranca el furgón')
@@ -285,7 +271,7 @@ suma(np.sin(2 * pi * 100 * X) + .7 * np.sin(2 * pi * 200 * X) + .35 * np.sin(2 *
 q = .1
 while q < TOT:
     i = min(nf - 1, int(q * 30))
-    if noc[i] < .4 and den[i] < .3 and not (T.T_TIR < q < T.T_TIR + 2 or T.T_PUM < q < T.T_ARR + .5):      # gorriones, que salen volando con los dos golpes
+    if noc[i] < .4 and den[i] < .3 and not (T.T_TIR < q < T.T_TIR + 2 ):      # gorriones, que salen volando con los dos golpes
         f = R(2600, 4300); p = R(-.8, .8)
         for k in range(rng.integers(2, 5)): y = np.sin(2 * pi * np.cumsum(np.linspace(f, f * R(1.1, 1.4), len(tt(.06)))) / SR) * np.sin(pi * tt(.06) / .06); pon(AMB, y, q + .085 * k + R(0, .02), .015 * alt[i] * R(.5, 1), p); f *= R(.92, 1.1)
     elif noc[i] >= .4 and den[i] < .3: y = np.sin(2 * pi * R(4200, 4900) * tt(.03)) * np.sin(pi * tt(.03) / .03); [pon(AMB, y, q + .043 * k, .010 * alt[i], R(-.7, .7)) for k in range(3)]
@@ -361,9 +347,8 @@ nota(NT(12), Q(T.T_MAN + .06), 2.2, 1.0, pizz); musica(T.T_DOB + .04, te - .02, 
 nota(NT(-6), T.T_REC + .42, .75, .34, bronce); nota(NT(-7), T.T_REC + .80, .75, .80, bronce); tenso(T.T_REC + .15, T.T_V6 - .02, (-12, -5), .35, 'el rectángulo vacío', .6); musica(T.T_V6 + .02, T.T_NOP - .04, 'sigilo', .75, bar0=2, n='el inspector'); musica(T.T_NOP + .46, T.T_V7 + .16, 'sigilo', .7); musica(T.T_V7 + .20, T.T_NAD + .02, 'fuga', .95, bar0=2, n='tres helicópteros'); musica(T.T_NAD + .60, T.T_V8 + .30, 'sigilo', .85, bar0=2, n='su propio depósito')
 musica(T.T_V8 + .40, T.T_TRE - .16, 'espera', .85, True, n='música de sala de espera')
 for k, c in enumerate(range(0, 25, 2)): nota(NT(c + 12), T.T_TRE - .12 + 1.12 * (k / 13) ** .85, .45 + .03 * k, .5, celesta, -.4 + .07 * k)
-musica(T.T_TRE + 1.12, T.T_FOT - .04, 'espera', .8, True, bar0=2); musica(T.T_FOT + .50, T.T_ENT - .03, 'espera', .7); tenso(T.T_ENT + .16, T.T_PEG - .10, (-12, -6, 0, 1, 12, 13), 1.15, 'el policía lo mira', .7); musica(T.T_PEG + .30, T.T_V10 - .06, 'marcha', .85, True, bar0=2, n='un cartel muy bien puesto'); musica(T.T_V10 - .02, T.T_SEL - .06, 'golpe', .85, n='la fotocopia')
-# el sellazo: sin música desde T_SEL hasta el golpe
-acorde(GP, (-24, -17, -12, 0, 6), .9, 2.2, bronce); fl = T.T_PUM + .80; musica(fl, T.T_LLA2 - .10, 'vals', .8, True, n='coches flotando: un vals'); musica(T.T_ARR + .06, T.T_V11 + .40, 'triunfo', 1.0, True, n='se lo arrancan ellos')
+musica(T.T_TRE + 1.12, T.T_FOT - .04, 'espera', .8, True, bar0=2); musica(T.T_FOT + .50, T.T_ENT - .03, 'espera', .7); tenso(T.T_ENT + .16, T.T_PEG - .10, (-12, -6, 0, 1, 12, 13), 1.15, 'el policía lo mira', .7); musica(T.T_PEG + .30, T.T_V10 - .06, 'marcha', .85, True, bar0=2, n='un cartel muy bien puesto'); musica(T.T_V10 - .02, T.T_PUM - .04, 'golpe', .85, n='la fotocopia')
+nota(NT(0), GP, .8, .8, pizz); nota(NT(12), GP, .6, .7, celesta); musica(T.T_PUM + .74, T.T_ARR - .10, 'golpe', .8, True, n='pagado'); musica(T.T_ARR + .06, T.T_V11 + .40, 'triunfo', 1.0, True, n='se lo arrancan ellos')
 musica(T.T_V11 + .46, T.T_PAG - .12, 'recuerdo', .66, n='el recuerdo'); [nota(NT(c + 12), T.T_PAG + .24 + .055 * k, .6 + .06 * k, .9, celesta, -.3 + .12 * k) for k, c in enumerate((0, 4, 7, 9, 12, 16))]; EV.append((round(T.T_PAG + .24, 2), 'MÚSICA se le ocurre: celesta que sube', 1))
 musica(T.T_V12 + .10, PK - .06, 'triunfo', .85, True, n='al volante'); musica(T.T_BAJ + .36, T.T_DO2 - .08, 'golpe', .85, True, bar0=1, n='un café'); dos_min(Q(T.T_DO2), T.tw(13, 'minutos'), 'ahora las dice él')
 nb = math.ceil((TOT - T.T_V14) / (4 * B)); musica(T.T_V14 + .04, TOT, 'golpe', .95, ori=TOT - nb * 4 * B, bar0=-nb % 4, n='vuelve el tema del principio, a compás con el fotograma 0')
@@ -378,8 +363,7 @@ me_ = np.interp(X, [T.T_MEM - .15, T.T_MEM + .10, T.T_V12 - .02, T.T_V12 + .12],
 for X_, m_ in ((FX, 1.5), (MUS, 1.15)): s_ = np.stack([banda(X_[:, c], 380, 2900) for c in (0, 1)], 1); s_ = s_ + .30 * moja(s_ * me_, eco(1.1, 300, 2600, .02)); X_ += (s_ * m_ - X_) * me_
 # ================= MEZCLA =================
 def calla(X_, a, b, f=.012, k=0.): i, j, n = int(a * SR), int(b * SR), int(f * SR); X_[i:j] *= k; X_[i - n:i] *= np.linspace(1, k, n)[:, None]
-for X_ in (FX, MUS, AMB): calla(X_, *CORTE1); calla(X_, *CORTE2)      # el vacío justo antes de los dos golpes
-calla(MUS, T.T_SEL - .02, GP, .05); calla(AMB, T.T_SEL + .05, CORTE2[0], .25, .35)      # el aire contenido
+for X_ in (FX, MUS, AMB): calla(X_, *CORTE1)      # el vacío justo antes del tirón
 MUS *= .046; r_ = math.sqrt((MUS ** 2).mean()); MUS += BRILLO * np.stack([banda(MUS[:, c], 650, 3800, 1) for c in (0, 1)], 1); MUS *= .95 * r_ / math.sqrt((MUS ** 2).mean())      # que mande la melodía también en el altavoz de un móvil (el hueco para la voz se abre solo cuando habla: más abajo)
 act = np.abs(FX).max(1); e = uniform_filter1d(maximum_filter1d(act, int(.03 * SR)), int(.04 * SR)); MUS *= (1 - .55 * np.clip((e - .10) / .45, 0, 1))[:, None]      # la música se aparta de los golpes
 def vuelta(X_): o = X_[:N].copy(); c = X_[N:]; o[:len(c)] += c * np.linspace(1, 0, len(c))[:, None] ** 2; return o      # lo que sigue sonando al acabar entra por el principio: el bucle no se corta
@@ -393,7 +377,7 @@ if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     for k in range(m): z += (on[min(m - 1, k + 8)] - z) * (.24 if on[min(m - 1, k + 8)] > z else .05); hab[k] = z      # baja 80 ms antes de que hable y vuelve despacio
     HA = np.interp(np.arange(N), np.arange(m) * h, hab); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); voz = np.tanh(voz / rv * .20)
     HF = HA.copy()
-    for q, d_, k_ in ((GP, 1.1, 0.), (TI, .45, .45)): i, j = int((q - .02) * SR), int((q + d_) * SR); HF[i:j] *= k_      # los dos golpes grandes no se agachan: el sellazo cae en la pausa de «sello…»
+    for q, d_, k_ in ((TI, .45, .45),): i, j = int((q - .02) * SR), int((q + d_) * SR); HF[i:j] *= k_      # los dos golpes grandes no se agachan: el sellazo cae en la pausa de «sello…»
     MUS -= (.35 * HA)[:, None] * np.stack([banda(MUS[:, c], 1000, 3300, 1) for c in (0, 1)], 1)
     MUS *= (1 - .55 * HA)[:, None]; FX *= (1 - .66 * HF)[:, None]; AMB *= (1 - .3 * HA)[:, None]      # música −7 dB, efectos −9 dB bajo la voz
 MZ = FX * (.62 if voz is None else .55) + MUS * (1 if voz is None else .85) + AMB + (0 if voz is None else voz[:, None]); MZ = sosfilt(butter(2, 28, 'high', fs=SR, output='sos'), MZ, axis=0)

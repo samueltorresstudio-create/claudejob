@@ -50,13 +50,13 @@ def fG(t):
 def planos():
     P = [(-9, .1, fG, dict(b="01"))]
     # ---------- 7 a 14 (las frases 2 a 6, en planosA) ----------
-    P += planosA(); C11, C12, C13, C14, C15, C16, C17, C18, C19 = [cb(n) for n in ("11", "12", "13", "14", "15", "16", "17", "18", "19")]; C22 = cb("22")
+    P += planosA(); C11, C12, C13, C14, C15, C16, C17, C18, C19 = [cb(n) for n in ("11", "12", "13", "14", "15", "16", "17", "18", "19")]; C22 = cb("22"); C14S = V8([37.55, 1.84, -5.55], [36.10, 1.46, -9.0], 50, 0)      # el sello: él, el mostrador y el funcionario, en el mismo plano
     P += [(T_V7, 1.45, dl(emp(C11, (-1.2, .5, .6), (-1.2, .5, 0)), emp(C11, (.6, -.3, -.4), (.3, -.4, 0)), T_V7 + 1.1, T_NAD), dict(b="11", ctr=([1.6, 11.5, 8.4], [17, 17.0, 8.2]))), (T_NAD + .05, 1.15, dl(C12, hac(C12, .09, (-.02, .04, 0)), T_NAD + 1.0, T_V8), dict(b="12", ctr=([26.6, 8.0, 9.5], [26.2, 2.6, 6.5]))),
      (T_V8, 1.35, dl(hac(C13, -.02), hac(C13, .10, (.15, 0, 0)), T_V8 + 1.0, T_FAL), dict(b="13", ctr=([27.7, 3.5, -5.2], [28.6, 1.5, -8.2]), mira=([36.1, 1.45, -7.6], .55, .9))), (T_FAL - .18, .72, dl(emp(C14, (0, 0, 0), (-.06, 0, 0)), hac(C14, .08, (-.24, .02, 0)), T_FAL + .4, T_V9), dict(b="14")),
      (T_V9, .62, dl(C15, hac(C15, .07), T_V9 + .5, T_FIJ), dict(b="15")), (T_FIJ - .02, .55, dl(hac(C15, .15, (-.14, .10, 0), 0, -4), hac(C15, .23, (-.16, .12, 0), 0, -6), T_FIJ + .3, T_V16), dict(b="15")),
      (T_V16, .95, dl(hac(C16, .02), hac(C16, .13, (-.05, 0, .1)), T_V16 + .7, T_V10), dict(b="16", ctr=([32.6, 2.1, -7.2], [19.2, 5.6, -2.0]))), (T_V10, .92, dl(hac(C14, -.02), hac(C14, .10, (.0, 0, 0)), T_V10 + .8, T_SEL), dict(b="14", ctr=([20.0, 5.4, -2.6], [33.0, 2.1, -7.0]))),
-     (T_SEL - .16, .52, dl(C17, hac(C17, .13, (0, .02, 0), 0, -2), T_SEL + .2, T_PUM), dict(b="17")), (T_PUM + .13, .56, dl(C18, hac(C18, -.05, (0, .2, 0), 0, 2), T_PUM + .5, T_ARR - .5), dict(b="18", ctr=([34.2, 1.8, -6.2], [28.6, 3.4, -5.4]))),
-     (T_ARR - .52, .88, dl(emp(C19, (0, 0, .2)), hac(C19, .03), T_ARR + .2, T_V11), dict(b="19"))]
+     (T_SEL - .30, .80, dl(C14S, hac(C14S, .035), T_SEL + .5, T_ARR - .5), {}),
+     (T_ARR - .62, 1.02, dl(emp(C19, (0, 0, .2)), hac(C19, .03), T_ARR + .4, T_V11), dict(b="19", ctr=([32.6, 2.1, -6.9], [28.8, 3.0, -4.6])))]
     def esp(d0, d1, a, b): return lambda t: (lambda m, d: V8([m[0], m[1], m[2] + d], [m[0], m[1], m[2] - 4], 50, 0))(ESP(t), d0 + (d1 - d0) * ss(a, b, t))
     P += [(T_V11 - .02, .80, esp(1.7, .36, T_V11 + .35, T_MEM - .02), dict(b="20", g=(0, .8)))]
     def ret(t): F = Fv(t); n = [math.sin(R21), 0, math.cos(R21)]; m = F(E21); return V8([m[0] + n[0] * .34, m[1], m[2] + n[2] * .34], [m[0] - n[0], m[1], m[2] - n[2]], 53, 0)
@@ -111,7 +111,7 @@ def frame(i, t=None):
     t = i / FPS if t is None else t; s = S_(); s.t = t; s.i = i; s.ch, s.fx, s.bg, s.ob, s.ex, s.pos, s.rot, s.sc = [], [], [], [], {}, {}, {}, {}; CAM = cam_t(t); mundo(t, s)
     for f in ESCENAS: f(t, s)
     return cierra(t, s)
-ESCENAS = [pintor, corro] + ESCENASA + [cielo, vigia, cola, funcionario, policia, sellazo, arrancan, al_volante, bar, cafe, senora]
+ESCENAS = [pintor, corro] + ESCENASA + [cielo, vigia, cola, funcionario, policia, patio, arrancan, al_volante, bar, cafe, senora]
 CARA_R = dict(pi=.34, mu=.36, fu=.24, gg=.44, no=.33)
 def aparta(s):      # nada suelto (gotas, hojas, billetes) pasa por delante de una cara: se encoge al acercarse
     p, f, r, u, k, _ = ejes(CAM); f = nor3(f); pr_ = lambda q: (lambda v: (sum(a * b for a, b in zip(v, f)), sum(a * b for a, b in zip(v, r)), sum(a * b for a, b in zip(v, u))))([q[i] - p[i] for i in range(3)]); L = []

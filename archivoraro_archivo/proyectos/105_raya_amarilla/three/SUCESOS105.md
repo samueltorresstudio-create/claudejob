@@ -41,10 +41,11 @@ Todo cuelga de las palabras: con `voz105.json` se recoloca solo. **S** = sorpres
 | 41.19 | 9 | La cámara sale por la ventana: cartel plantado en el furgón, lo alisa |
 | 42.96 | 9 | Saluda, orgulloso |
 | 44.25 | 10 | Vuelve con la fotocopia en alto |
-| 45.37 | 10 | **ESP** baja la luz, el sello gigante tiembla en el aire, la sombra crece |
-| 46.15 | 10 | **ESP** PUM: ola de tinta por la ventana, los coches vuelan, él sale despedido, el novio surfea con el ramo |
-| 47.00 | 10 | **S** la cresta de tinta le cae encima, patina y casi se va al suelo; la ola baja y los coches caen girando |
-| 48.15 | 10 | **S** el gorro le cae en la cabeza y los coches caen aparcados |
+| 45.35 | 10 | El funcionario coge un sello NORMAL del mostrador y lo levanta |
+| 46.15 | 10 | **S** ¡toc!: un golpe; PAGADO en la multa |
+| 46.77 | 10 | Deja el sello; él coge la multa y la enseña |
+| 47.63 | 10 | «Como no tiene llaves»: se palpa el bolsillo y enseña la mano vacía |
+| 48.42 | 10 | La cámara sale al patio; sube la barrera |
 | 49.04 | 10 | Faros entre el polvo; **S** se cuadran, el mecánico se inclina y da una palmada en el capó |
 | 49.83 | 11 | Sale; la cámara se mete en el retrovisor |
 | 51.13 | 11 | El espejo llena la pantalla: el recuerdo |
