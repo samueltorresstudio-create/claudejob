@@ -1418,3 +1418,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 28-12-2026, 13:10 UTC: ENTREGADO CON VOZ** (2.ª grabación, 67,6 s, −15,2 LUFS): `video/105_raya_amarilla_con_voz_{VER,SUBIR}.mp4` (el completo, 115 MB, fuera de git), portada y textos. Comprobador: 0 fallos técnicos; a mano quedan botas altas (sin respuesta del usuario), sonido sin escuchar y repaso uno a uno a tamaño real. Falta: su visto bueno.
 
 **105, 28-12-2026: APROBADO por el usuario («Está bien»).** Vídeo 105 cerrado. Pidió otra idea: propuesta **E1, EL DIBUJO** (tanda 79 en `ideas_guardadas.md`), sin respuesta. Siguiente vídeo (106): chat nuevo; pedir la voz ANTES del pintado final.
+
+**102 «LA FRONTERA», 28-12-2026, 13:35 UTC: VOZ PUESTA** (`audio/voz102_original.mp3`, Rico, 68,7 s). Sin tocar la animación (0 estados cambiados): `three/voz102.py` coloca cada trozo de voz sobre lo pintado, con pausas a medida y el volumen igualado; solo se recolocan los subtítulos (`voz102_subs.json`, 373 fotogramas). Repintado idéntico al entregado, comprobado en 12 fotogramas. Render + montaje + comprobador en marcha (`scratchpad/t102v`); luego entregar `_con_voz`.

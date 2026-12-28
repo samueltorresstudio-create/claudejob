@@ -379,7 +379,7 @@ for X_, q in ((MUS, .10), (FX, .30)): calla(X_, T.T_V10 + .55, T.T_LAP + (.04 if
 MUS *= .046; act = np.abs(FX).max(1); e = uniform_filter1d(maximum_filter1d(act, int(.03 * SR)), int(.04 * SR)); MUS *= (1 - .55 * np.clip((e - .10) / .45, 0, 1))[:, None]      # la música se aparta de los golpes
 def vuelta(X_): o = X_[:N].copy(); c = X_[N:]; o[:len(c)] += c * np.linspace(1, 0, len(c))[:, None] ** 2; return o      # lo que sigue sonando al acabar entra por el principio: el bucle no se corta
 FX, MUS, AMB = vuelta(FX), vuelta(MUS), AMB[:N]
-VZ, VJ = os.path.join(H, '../audio/voz102.wav'), os.path.join(H, 'voz102.json'); voz = None
+VZ, VJ = os.path.join(H, '../audio/voz102.wav'), next((q for q in (os.path.join(H, 'voz102_subs.json'), os.path.join(H, 'voz102.json')) if os.path.exists(q)), os.path.join(H, 'voz102.json')); voz = None
 if os.path.exists(VZ) != os.path.exists(VJ): sys.exit('FALTA una de las dos cosas de la voz: ../audio/voz102.wav y voz102.json salen juntas de voz102.py')
 if os.path.exists(VZ) and not os.environ.get('SINVOZ'):
     with wave.open(VZ) as w_: s_, c_ = w_.getframerate(), w_.getnchannels(); voz = np.frombuffer(w_.readframes(w_.getnframes()), np.int16).reshape(-1, c_).mean(1) / 32768

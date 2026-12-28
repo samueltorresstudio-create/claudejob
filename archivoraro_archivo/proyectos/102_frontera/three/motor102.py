@@ -146,8 +146,10 @@ _nr = lambda s: re.sub(r'[^a-z0-9ñ]', '', unicodedata.normalize('NFD', s.lower(
 def _fl():
     global _c
     if _c: CH_.append([_c[0][0], _c[-1][1], re.sub(r'[,.:;…]+$', '', ' '.join(w[2] for w in _c).replace('«', '').replace('»', '')).upper()]); _c = []
-for _i, _w in enumerate(WORDS):
-    _x = WORDS[_i + 1] if _i + 1 < len(WORDS) else None
+# con la voz puesta sobre el vídeo ya pintado, los subtítulos salen de voz102_subs.json y la animación no se mueve
+_WS = json.load(open(os.path.join(AQUI, 'voz102_subs.json'))) if os.path.exists(os.path.join(AQUI, 'voz102_subs.json')) and not os.environ.get('SINSUBS') else WORDS
+for _i, _w in enumerate(_WS):
+    _x = _WS[_i + 1] if _i + 1 < len(_WS) else None
     if _c and len(' '.join(x[2] for x in _c) + ' ' + _w[2]) > 17: _fl()
     _c.append(_w); _t = ' '.join(x[2] for x in _c); _co = len(_nr(_w[2])) <= 3 and not re.search(r'[,.:…?!»]$', _w[2])
     if (not _x or _x[3] != _w[3] or re.search(r'[.:…?!»]$', _w[2]) or (_w[2].endswith(',') and not _t.startswith('«')) or (not _co and (len(_c) >= 2 or len(_nr(_w[2])) >= 9)) or (_x and len(_nr(_x[2])) >= 9 and not _co) or len(_c) >= 3): _fl()
