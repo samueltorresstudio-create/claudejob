@@ -28,7 +28,7 @@ T_V6 = ini(6) - .32; T_AQU = tw(6, "aquí") - .05; T_NOS = tw(6, "pues"); T_NOP 
 T_V7 = ini(7) - .34; T_HEL = tw(7, "tres"); T_NAD = tw(7, "nadie") - .20; T_PRO = tw(7, "propio"); T_MAL = tw(7, "entre")
 T_V8 = ini(8) - .46; T_TRE = tw(8, "tres") - .05; T_FAL = tw(8, "y") - .22; T_FOT = tw(8, "fotocopia")
 T_V9 = ini(9) - .28; T_ENT = tw(9, "entra") - .10; T_FIJ = tw(9, "mira") - .04; T_PEG = tw(9, "pega"); T_BUS = tw(9, "busca"); T_ENF = tw(9, "en")
-T_V10 = ini(10) - .40; T_TRA = tw(10, "trae"); T_FCP = tw(10, "fotocopia") + .06; T_SEL = tw(10, "ponen") - .04; T_PUM = tw(10, "sello") + .30; T_LLA2 = tw(10, "llaves"); T_ARR = tw(10, "arrancan")
+T_V10 = ini(10) - .40; T_TRA = tw(10, "trae"); T_FCP = tw(10, "fotocopia") + .06; T_SEL = tw(10, "ponen") - .04; T_PUM = tw(10, "sello") + .16; T_LLA2 = tw(10, "llaves"); T_ARR = tw(10, "arrancan")
 T_V11 = ini(11) - .38; T_REU = tw(11, "un"); T_COC = tw(11, "coche"); T_NPR = tw(11, "nadie"); T_SOL = tw(11, "solo"); T_PAG = tw(11, "pagaba")
 T_V12 = ini(12) - .36; T_COM = ini(12); T_PM = tw(12, "pagó"); T_MU2 = tw(12, "multa")
 T_V13 = ini(13) - .34; T_APA = tw(13, "aparca"); T_CAF = tw(13, "café"); T_DO2 = tw(13, "dos") - .10
