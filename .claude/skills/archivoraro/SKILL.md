@@ -106,6 +106,14 @@ node engine_3d/pjT/audit_pjT.js <carpeta_video> <N> <WS>/comp<N>/audit<N>.json 0
 python3 -I scripts/comprobador.py <video>.mp4 --audit <WS>/comp<N>/audit<N>.json \
         [--aprobada audit_de_la_version_que_el_usuario_ya_vio.json] --out <WS>/comp<N>
 ```
+**⛔ CADA FALLO QUE SE CORRIGE ENTRA EN EL COMPROBADOR (el usuario, 28-12-2026: «todos los fallos que corregimos se añaden y actualizan al comprobador para hacerlo aún más preciso»).** Dé igual quién lo encuentre (él, el revisor o el director). En el mismo momento de arreglarlo:
+1. Si se puede medir, prueba nueva en `scripts/pruebas_escena.py` (datos de la escena) o `scripts/comprobador.py` (imagen y sonido), con el fallo real anotado.
+2. Calibrarla: tiene que saltar con la versión mala y callar con la arreglada (guardar el `fV.json` viejo antes de cambiar nada) y no dar falsas alarmas en 2–3 vídeos buenos.
+3. Si solo se ve a ojo, punto nuevo en `references/revision_a_mano.txt`.
+4. Una falsa alarma también se arregla: se afina la prueba, no se ignora ni se afloja para que pase.
+
+**Antes de renderizar** (0,3 s): `python3 scripts/pruebas_escena.py fV.json`. Con un ERROR no se lanza el render. Mira: piernas en X parado · metido dentro de un vehículo sin ir sentado · objeto pegado a la cara sin mano · herramienta en uso fuera de cuadro · objetos que aparecen ya puestos · objetos que entran o salen de la mano de golpe · subtítulo sobre una cara. En la entrega se pasa al comprobador con `--escena fV.json`.
+
 **Quejas del usuario como pruebas (15-12-2026, «cada queja que te di, añádela al comprobador»)**: duración fuera de 61–71 s = ERROR ·
 escena PARADA (≥ 1 s casi sin movimiento = ERROR; ≥ 2 s con muy poco = aviso) · media pantalla en NEGRO ≥ 2 s (mirilla, prismáticos) = ERROR ·
 hueco sin VOZ/subtítulo ≥ 1,8 s o final de > 2 s sin voz = ERROR · escenario POBRE (poco detalle ≥ 1,5 s) · sonido «tuctuctuc» (pulsos regulares) ·

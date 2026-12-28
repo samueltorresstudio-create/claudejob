@@ -30,6 +30,10 @@ Qué mira (ERROR = no se entrega; AVISO = míralo y decide):
           SONIDO+   silencios largos en mitad del vídeo
           ENTREGA+  falta el _SUBIR, pesa demasiado o es viejo · duración rara
 
+  (28-12) LUCES+  la luz cambia en un solo fotograma con la misma escena
+          --escena  piernas en X · dentro de un vehículo · objeto pegado a la cara sin mano · herramienta fuera de cuadro · objetos ya puestos · vídeo viejo
+          PISTAS+   salto = paso aislado, y aparecer solo cuenta si se ve la cabeza (menos falsas alarmas)
+
 Sale con código 1 si hay algún ERROR. Escribe informe.txt y hoja_fallos.jpg (fotogramas de cada fallo).
 """
 import sys, os, json, math, subprocess, argparse
@@ -37,7 +41,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--audit'); ap.add_argument('--aprobada'); ap.add_argument('--out')
-ap.add_argument('--sin-ligera', action='store_true'); ap.add_argument('--pistas'); ap.add_argument('--revision')
+ap.add_argument('--sin-ligera', action='store_true'); ap.add_argument('--pistas'); ap.add_argument('--revision'); ap.add_argument('--escena', help='fV.json del render (personajes PJN): pruebas_escena.py')
 ap.add_argument('--no-duracion', action='store_true', help='solo para bocetos/pruebas sueltas, nunca para el vídeo final'); A = ap.parse_args()
 V = A.video; OUT = A.out or os.path.join(os.path.dirname(os.path.abspath(V)), 'comprobador'); os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920; ERR, AVI = [], []   # (t0, t1, tipo, texto)
@@ -113,6 +117,12 @@ for i in range(1, NF - 1):
     if j > 10 and struct < j * .6: flick.append(tf(i))
 for t0, t1 in runs(flick): avi(t0, t1, 'LUCES', 'salto de luz sin corte (parpadeo); si no es un fogonazo buscado, es un fallo')
 
+# Q9 (28-12-2026, el usuario: «todos los fallos que corregimos se añaden al comprobador») LUZ QUE CAMBIA EN UN SOLO FOTOGRAMA con la misma
+# escena delante (105: al entrar y salir del recuerdo). Un corte cambia el dibujo; esto deja el dibujo y cambia la luz.
+def igual(i):
+    a, b = Y[i - 1][mask] - lum[i - 1], Y[i][mask] - lum[i]; return float((a * b).sum() / (math.sqrt((a * a).sum() * (b * b).sum()) + 1e-6))
+for i in range(2, NF - 2):
+    if abs(lum[i] - lum[i - 1]) > 12 and dn[i] > 3 * max(dn[i - 1], dn[i + 1], 2) and igual(i) > .55: err(tf(i), tf(i), 'LUCES', f'la luz cambia de golpe en un solo fotograma ({lum[i - 1]:.0f} → {lum[i]:.0f}) con la misma escena: que tarde 6–8 fotogramas')
 # ---------------------------------------------------------------- PRUEBAS NUEVAS (11-12-2026, el usuario: «añade al comprobador todo tipo de errores»)
 # SUELO: formas grandes grises, lisas y sombreadas en la mitad de abajo, más oscuras que la nieve/suelo de alrededor → algo que se
 # TRANSPARENTA a través del suelo (lección del 84: rocas/colinas gigantes que se veían a través de la nieve) o una sombra/forma rara.
@@ -249,20 +259,29 @@ if A.pistas:
             if any(seg_d(x, z, a, b) <= hw for a, b in zip(pts, pts[1:])): return True
         return False
     GP = {'pop': [], 'salto': [], 'pared': [], 'quieto': []}; prev = {}; quieto = {}
-    for fr in PI['frames']:
-        t = fr['t']; cur = {c['id']: c for c in fr['ch']}
+    # (28-12) SALTO = un paso AISLADO: correr, volar o ir en un coche da pasos largos en todos los fotogramas y no es un teletransporte (105: 7 falsas alarmas)
+    FR = PI['frames']; PIE = [{c['id']: c['pie'] for c in fr['ch'] if c.get('pie')} for fr in FR]
+    def paso_(i, k): return math.dist(PIE[i][k], PIE[i - 1][k]) if 0 < i < len(FR) and k in PIE[i] and k in PIE[i - 1] else None
+    # (28-12) APARECE solo cuenta si en ese sitio se VE una cabeza blanca: si lo tapa una pared, un furgón u otro personaje, no ha aparecido nada
+    def cabeza(i, b):
+        i = max(0, min(NF - 1, i)); h = b[3] - b[1]; cx = (b[0] + b[2]) / 2; cy = b[1] + .20 * h; q = .10 * h
+        x0, x1, y0, y1 = (int(max(0, v)) for v in ((cx - q) * sw / W, (cx + q) * sw / W + 1, (cy - q) * sh / H, (cy + q) * sh / H + 1)); z = F[i][y0:y1, x0:x1]
+        return z.size > 0 and float(((z.min(-1) > 165) & (z.max(-1) - z.min(-1) < 45)).mean()) > .30
+    for nf, fr in enumerate(PI['frames']):
+        t = fr['t']; iv = int(round(t * FPS)); cur = {c['id']: c for c in fr['ch']}
         for k, c in cur.items():
             o = prev.get(k); vis = c.get('vis', True)
-            if vis and not o and t > .05 and not en_corte(t) and c.get('bb') and not borde(c['bb']): GP['pop'].append((t, k, 'aparece'))
+            if vis and not o and t > .05 and not en_corte(t) and c.get('bb') and not borde(c['bb']) and cabeza(iv, c['bb']): GP['pop'].append((t, k, 'aparece'))
             if o and (vis or o.get('vis', True)) and c.get('pie') and o.get('pie') and not en_corte(t):
-                if math.dist(c['pie'], o['pie']) > PI.get('salto_max', .35): GP['salto'].append((t, k))
+                dd = math.dist(c['pie'], o['pie']); ve = [v for v in (paso_(nf - 1, k), paso_(nf + 1, k)) if v is not None]
+                if dd > PI.get('salto_max', .35) and dd > 2.5 * max(ve or [0]) + .15 and (c.get('bb') is None or cabeza(iv, c['bb']) or cabeza(iv - 1, o['bb'])): GP['salto'].append((t, k))
             if Z and vis and c.get('pie') and k in Z.get('quien', [k]) and not dentro_zona(c['pie']): GP['pared'].append((t, k))
             if vis and c.get('pose') is not None and c.get('bb') and (c['bb'][3] - c['bb'][1]) > .2 * H:
                 q = quieto.get(k)
                 if q and q[1] == c['pose'] and q[2] == c.get('pie'): GP['quieto'].append((t, k, bool(c.get('extra'))))
             quieto[k] = (t, c.get('pose'), c.get('pie'))
         for k, o in prev.items():
-            if k not in cur and o.get('vis', True) and not en_corte(t) and o.get('bb') and not borde(o['bb']): GP['pop'].append((t, k, 'desaparece'))
+            if k not in cur and o.get('vis', True) and not en_corte(t) and o.get('bb') and not borde(o['bb']) and cabeza(iv - 1, o['bb']): GP['pop'].append((t, k, 'desaparece'))
         prev = cur
     def repP(key, fn, minlen=0.0):
         by = {}
@@ -276,6 +295,15 @@ if A.pistas:
     repP('quieto', lambda a, b, k: (avi if k[1] else err)(a, b, 'QUIETO', f'{k[0]}{" (figurante)" if k[1] else ""} completamente quieto {b - a:.1f} s (máximo 1 s)'), minlen=1.0)
 else:
     avi(0, 0, 'PISTAS', 'sin --pistas: no se ha comprobado si alguien aparece de golpe, se teletransporta o atraviesa paredes')
+# Q10 PRUEBAS DE ESCENA (28-12-2026): piernas en X, dentro de un vehículo, objetos sin mano, herramienta fuera de cuadro, cosas que aparecen puestas
+if A.escena:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import pruebas_escena
+    SE = json.load(open(A.escena))
+    for a, b, nv, k, t in pruebas_escena.pruebas(SE): (err if nv == 'ERROR' else avi)(a, b, k, t)
+    if abs(len(SE) - NF) > 2: err(0, 0, 'ENTREGA', f'la escena tiene {len(SE)} fotogramas y el vídeo {NF}: no son la misma versión')
+    if os.path.getmtime(A.escena) > os.path.getmtime(V) + 1: err(0, 0, 'ENTREGA', 'la escena es más nueva que el vídeo: falta repintar o montar')
+else:
+    avi(0, 0, 'ESCENA', 'sin --escena fV.json: no se ha mirado piernas, manos, vehículos ni si la herramienta sale de cuadro')
 # Q8 REVISIÓN A MANO OBLIGATORIA: las quejas que un programa no puede ver. Sin --revision con TODO marcado [x] → ERROR.
 REV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'references', 'revision_a_mano.txt')
 items = [l.strip() for l in open(REV, encoding='utf-8') if l.strip().startswith('[ ]')]

@@ -37,7 +37,7 @@ def quieta(who, t, sd=0): w = N(t * 1.1, sd); return dict(hip=[round(16 * w, 1),
 def anca(P, i=0, w=1): return dict(q=[round(x, 4) for x in P], w=w)      # mano agarrada a un punto del mundo
 # ---------- un personaje: K = pistas por escalones; los muelles y el parpadeo los pone el motor ----------
 def pj(s, who, id, foot, K, legs=None, air=0, **ex):
-    t = s.t; g = lambda k, d=0: st(t, K[k]) if k in K else d; c = dict(who=who, id=id, H=MD[who][0], foot=r3(foot), face=g("c", "k_chulo"), _=dict(L=g("L", (-.24, .72)), R=g("R", (.24, .72)), le=g("le"), lk=list(g("lk", (0, 0))), ti=g("ti"), be=g("be"), sq=g("sq", 1) + sum(a * golpe(t, b) for b, a in K.get("imp", [])), hv=K.get("hv", 0), hd=list(g("hd", (0, 0, 0)))))
+    t = s.t; g = lambda k, d=0: st(t, K[k]) if k in K else d; c = dict(who=who, id=id, H=MD[who][0], foot=r3(foot), face=g("c", "k_chulo"), _=dict(L=g("L", (-.24, .72)), R=g("R", (.24, .72)), le=g("le"), lk=list(g("lk", (0, 0))), ti=g("ti"), be=g("be"), sq=g("sq", 1) + sum(a * golpe(t, b) for b, a in K.get("imp", [])), hv=K.get("hv", 0), rap=K.get("rap", 1), cu0=K.get("cu0", 0), hd=list(g("hd", (0, 0, 0)))))
     if air: c["air"] = round(air, 4)
     c["legIK"] = legs or quieta(who, t, len(id) + ord(id[-1]))
     for a, b in K.get("b", []):
@@ -70,9 +70,11 @@ def muelles(Fs):
             if ser and i == ser[-1][-1][0] + 1: ser[-1].append((i, c))
             else: ser.append([(i, c)])
         for S_ in ser:
-            M = {k: Mu(*v) for k, v in FM.items()}; cu = {}; hv = max(c["_"].get("hv", 0) for _, c in S_); cv, de, n0, ub, wL, wR, ax, avx = None, None, -99, -30, 0, 0, None, 0; sd = sum(map(ord, id)) % 50; ang0 = None
+            rap = S_[0][1]["_"].get("rap", 1); M = {k: Mu(v[0] * (rap if k in ("le", "be", "Lx", "Ly", "Rx", "Ry", "ti") else 1), v[1]) for k, v in FM.items()}; cu = {}; hv = max(c["_"].get("hv", 0) for _, c in S_); cv, de, n0, ub, wL, wR, ax, avx = None, None, -99, -30, 0, 0, None, 0; sd = sum(map(ord, id)) % 50; ang0 = None
             for j, (i, c) in enumerate(S_):
-                d = c.pop("_"); t = i / FPS; who = c["who"]; fut = S_[min(len(S_) - 1, j + 3)][1].get("_", d)
+                d = c.pop("_"); t = i / FPS
+                if d.get("cu0"): c["_cu0"] = d["cu0"]
+                t = i / FPS; who = c["who"]; fut = d if j == 0 and "rap" in d and d["rap"] > 1 else S_[min(len(S_) - 1, j + 3)][1].get("_", d)
                 an = lambda a, b, k=.15: a - k * (b - a)      # anticipación: justo antes de un gesto, un pelín al revés
                 if c["face"] != cv: de = cv; cv = c["face"]; n0 = i if de else -99
                 u = (i - n0 + 1) / 4
@@ -107,8 +109,9 @@ def muelles(Fs):
                     if w * lado < -150: lado = -lado
                     O_.append(lado)
                 for _k in (6, 4): O_ = [sum(O_[max(0, j - _k):j + _k + 1]) / len(O_[max(0, j - _k):j + _k + 1]) for j in range(len(O_))]
-                for (_, c), u in zip(S_, O_): c["pose"][a]["cu"] = round(ss(-1, 1, u), 3)
-            for _, c in S_: c.pop("_qL", 0); c.pop("_qR", 0)
+                _n = S_[0][1].get("_cu0", 0)
+                for j, ((_, c), u) in enumerate(zip(S_, O_)): c["pose"][a]["cu"] = round(ss(-1, 1, u) * (ss(0, _n, j) if _n else 1), 3)
+            for _, c in S_: c.pop("_qL", 0); c.pop("_cu0", 0); c.pop("_qR", 0)
     return Fs
 # ---------- cámara ----------
 def V8(p, l, f, r=0): return list(p) + list(l) + [f, r]

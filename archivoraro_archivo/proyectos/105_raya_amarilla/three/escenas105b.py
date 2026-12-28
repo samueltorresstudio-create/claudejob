@@ -9,9 +9,23 @@ def emp(C, dp, dl_=(0, 0, 0), df=0, dr=0): return [C[0] + dp[0], C[1] + dp[1], C
 def hac(C, k, dl_=(0, 0, 0), df=0, dr=0, y=0): l = [C[3 + i] + dl_[i] for i in range(3)]; return [C[i] + (l[i] - C[i]) * k + (y if i == 1 else 0) for i in range(3)] + l + [C[6] + df, C[7] + dr]      # se acerca (k>0) a lo que mira
 C1 = cb("01"); C1V = V8([-.42, .05, -.02], [-.42, .02, 0], 0, 0); f1c = lambda t: [a + b * t for a, b in zip(C1, C1V)]
 C2G = V8([-9.5, 5.8, 6.6], [-.6, .60, 2.75], 46, 0)      # la alta del gancho: desde detrás del furgón y con más teleobjetivo, para que él se vea grande y la raya siga rodeándolo
+_gt = lambda t: rayaEn(U0 + G_S(max(0, t)) / 23.8)[0]
+def _seg(t): w = .16 * ss(0, .25, t); n = 13; L = [_gt(t + w * (k / (n - 1) * 2 - 1.25)) for k in range(n)]; return [sum(q[i] for q in L) / n for i in (0, 1)]      # la punta, con la mano floja del cámara
+_c0 = C1; _az0 = math.degrees(math.atan2(_c0[0] - TIP0[0], _c0[2] - TIP0[1])); _D0 = math.hypot(_c0[0] - TIP0[0], _c0[2] - TIP0[1]); _lk = [_c0[3 + i] - _c0[i] for i in range(3)]; _de0 = math.degrees(math.atan2(-_lk[0], -_lk[2])) - _az0; _pi0 = math.degrees(math.atan2(_lk[1], math.hypot(_lk[0], _lk[2])))
+G_C = [kg(*K) for K in (      # ángulo alrededor de la brocha · distancia · alto · desvío de la mirada · inclinación · fov · giro
+    [(0, _az0), (.45, 37), (1.03, 33), (1.70, 30), (1.90, 16), (2.15, -26), (2.50, -46), (2.95, -50)],
+    [(0, _D0), (.20, 3.15), (.44, 2.95), (.72, 3.10), (1.03, 2.95), (1.35, 3.75), (1.80, 3.9), (2.15, 4.7), (2.50, 5.9), (2.72, 6.5), (2.95, 8.6)],
+    [(0, _c0[1]), (.45, .62), (1.03, .72), (1.40, 1.25), (1.80, 1.55), (2.15, 3.0), (2.50, 4.6), (2.95, 6.4)],
+    [(0, _de0), (.17, -9.5), (.44, -6), (.62, -9), (.78, -15), (.88, -13), (1.03, -7.5), (1.16, -13), (1.42, -7), (1.85, -6), (2.2, -5), (2.95, -9)],
+    [(0, _pi0), (.30, -1.0), (1.03, -2.5), (1.40, -10), (1.80, -13), (2.15, -25), (2.50, -32), (2.95, -31)],
+    [(0, _c0[6]), (.44, 61), (1.03, 60), (1.40, 60), (2.95, 52)],
+    [(0, _c0[7]), (.20, 0), (.44, 4), (.60, 1), (.80, -1), (1.03, 5), (1.40, 2), (1.92, -4), (2.2, 0), (3, 0)])]
+def fG(t):
+    if t <= 0: return f1c(t)
+    T = _seg(t); az, D, h, de, pi_, fv, ro = [k(t) for k in G_C]; a = rad(az); b = rad(az + de); p = [T[0] + D * math.sin(a), h, T[1] + D * math.cos(a)]; return V8(p, [p[0] - math.sin(b) * math.cos(rad(pi_)) * 5, p[1] + math.sin(rad(pi_)) * 5, p[2] - math.cos(b) * math.cos(rad(pi_)) * 5], fv, ro)
 def planos():
     C2, C3 = cb("02"), cb("03")
-    P = [(-9, .1, f1c, dict(b="01")), (T_RUN - .26, .86, dl(C2G, emp(C2G, (.6, -.3, -.2), (-.7, -.1, -.95)), T_RUN + .4, T_CIE), dict(b="02", ctr=([2.6, 1.0, 9.0], [-6, 5.6, 9.4]))), (T_CIE + .02, .66, dl(C3, hac(C3, .07, (-.02, .14, 0), 0, -3), T_LLA, T_V2), dict(b="03"))]
+    P = [(-9, .1, fG, dict(b="01")), (T_RUN - .26, .86, fG, dict(b="02")), (T_CIE + .02, .66, dl(C3, hac(C3, .07, (-.02, .14, 0), 0, -3), T_LLA, T_V2), dict(b="03"))]
     # ---------- 7 a 14 (las frases 2 a 6, en planosA) ----------
     P += planosA(); C11, C12, C13, C14, C15, C16, C17, C18, C19 = [cb(n) for n in ("11", "12", "13", "14", "15", "16", "17", "18", "19")]; C22 = cb("22")
     P += [(T_V7, 1.45, dl(emp(C11, (-1.2, .5, .6), (-1.2, .5, 0)), emp(C11, (.6, -.3, -.4), (.3, -.4, 0)), T_V7 + 1.1, T_NAD), dict(b="11", ctr=([1.6, 11.5, 8.4], [17, 17.0, 8.2]))), (T_NAD + .05, 1.15, dl(C12, hac(C12, .09, (-.02, .04, 0)), T_NAD + 1.0, T_V8), dict(b="12", ctr=([26.6, 8.0, 9.5], [26.2, 2.6, 6.5]))),
@@ -43,7 +57,7 @@ def ambiente(t):
     act = [(a, d, n) for a, d, n, _ in _LZ]; vis = set()
     for j, (a, d, n) in enumerate(act):
         fin = act[j + 1][0] + act[j + 1][1] if j + 1 < len(act) else 1e9
-        if (T_RUN + .22 if n == "03" and j < 4 else a - .02) <= t < fin:      # el cono y los papeles del 03 ya están cuando la cámara alta llega (si no, aparecen de golpe a la vista)
+        if (T_RUN - .55 if n == "03" and j < 4 else a - .02) <= t < fin:      # el cono y los papeles del 03 ya están cuando la cámara alta llega (si no, aparecen de golpe a la vista)
             for p in B[n].get("props") or []:
                 q = json.dumps(p, sort_keys=True)
                 if q not in vis: vis.add(q); pr_.append(p)
@@ -78,7 +92,7 @@ def aparta(s):      # nada suelto (gotas, hojas, billetes) pasa por delante de u
     for c in s.ch:
         if "who" in c: ft = P3(c["foot"]); z, x, y = pr_([ft[0], ft[1] + c["H"] * 1.10, ft[2]]); L.append((z, x / z, y / z, CARA_R.get(c["who"], .30) / z)) if z > .3 else 0
     for o in s.ob:
-        if o["k"] in ("gotaY", "gotaR", "hoja", "billete") and not o.pop("fijo", 0):
+        if (o["k"] in ("gotaY", "gotaR", "hoja", "billete") or o["k"] == "gotaP" and s.t < T_CIE + .3) and not o.pop("fijo", 0):
             z, x, y = pr_(o["p"])
             if z > .1:
                 for a, X, Y, R in L:

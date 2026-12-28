@@ -1387,3 +1387,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 **105, 28-12-2026:** se queja de que tarda más que nunca (ver `quejas_usuario.md`). Pendiente para el siguiente vídeo: medir qué frena el dibujo del taller del 105 (sin medir aún; candidatos: sombras de silueta de los personajes, 3 navegadores en vez de 4) antes de reutilizarlo.
 
 **105, 28-12-2026, 00:35 UTC:** render de la segunda tanda completo y montándose. El usuario vio los primeros 25 s y pide mejorar la acción de PINTAR del gancho (0–3 s). El animador la rehace y saca un clip de 3,5 s; se le enseña, y después se repinta solo ese trozo. Sin respuesta aún sobre la melodía.
+
+**Comprobador, 28-12-2026:** nuevo `scripts/pruebas_escena.py` (`--escena fV.json`) con 7 pruebas nacidas del 105, prueba de luz de un fotograma, y saltos y apariciones afinados. Calibrado con el 105 malo y el arreglado: encontró dos fallos que nadie había visto (piernas del guardia largo 25,7 s y toldo del bar 60,4 s), pasados al animador. Queda una falsa alarma conocida: `gg` a 9,93 s (lo tapa el furgón).

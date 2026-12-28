@@ -2,7 +2,7 @@
 P4 = {w: bf("04", w) for w in ("gg", "gl")}; P5 = bf("05", "mu"); P6 = {w: bf("06", w) for w in ("pi", "mu", "se")}; P6["no"] = [P6["se"][0] - 1.35, P6["se"][1] + .05]; P7 = dict(pi=[P6["pi"][0] + .10, P6["pi"][1] + .08], se=[P6["pi"][0] - .95, P6["pi"][1] - .42]); D7 = [P7["pi"][0] - bf("07", "pi")[0], P7["pi"][1] - bf("07", "pi")[1]]      # el encuadre 07, llevado al sitio donde está de pie
 SUELTO = lambda n, q: [c for c in B[n]["chars"] if c.get("ob2", {}).get("k") == q + "105"]
 def quietos(t, s):      # cubos y charcos: están en su sitio desde antes de que llegue la cámara
-    for n, a, b, qs in (("01", -9, T_RUN + .45, ("cubo", "charco")), ("03", T_RUN + .1, T_V2 + .9, ("cubo", "charco")), ("06", T_V4 - .3, T_V5 + 1.0, ("cubo", "charco"))):
+    for n, a, b, qs in (("01", -9, T_RUN + .45, ("cubo", "charco")), ("03", T_RUN - .55, T_V2 + .9, ("cubo", "charco")), ("06", T_V4 - .3, T_V5 + 1.0, ("cubo", "charco"))):
         if a <= t < b: s.ch += [dict(c, id="q%s%s%d" % (n, q, j)) for q in qs for j, c in enumerate(SUELTO(n, q))]
 CU6 = P3(SUELTO("06", "cubo")[0]["foot"]) if SUELTO("06", "cubo") else [-1.3, 0, 5.6]; P9 = {w: bf("09", w) for w in ("gg", "gl")}; P10 = {w: bf("10", w) for w in ("in", "gg")}
 # ---------- el municipal: entra, pisa y va dejando el rastro ----------
