@@ -34,20 +34,22 @@ def f01(C):
     return [per(C, 'la', [-.86, 0, 11.0], ('w', a), ('w', b), 'k_contento', (-.5, 0), lean=-7, legIK=lg, oL=NADA, oR=NADA, cad=-18, n=dict(tilt=-3))]
 plano('c_01_F0_carretilla', (.35, 1.45, 15.6), (-1.80, 1.6, 10.6), 52, f01, solE=0, hide=['cajeroRojo'], carretilla=dict(p=[-2.55, 0, 10.9], ry=-pi / 2, incl=22, rueda=.7), cajero=dict(en='carretilla', ry=1.57), camion=dict(p=[-2.02, -.14, 7.2], ry=0, tapa=.55), palotes=0)
 
-# 2 · de vuelta en su sitio: él abre y los fajos están en orden; ella le saca brillo
-def f02(C): return [per(C, 'la', [-.84, 0, .48], ('l', -.27, .74), ('w', [-.34, 1.50, .86]), 'k_contento', (.6, .1), oR=O('panuelo', 1.15, m=.5), lean=4, n=dict(tilt=5), cad=-10),
-    per(C, 'je', [.98, 0, .95], ('w', [.36, .84, .85]), ('l', .52, 1.22), 'k_susto', (-.8, .6), lean=-3, n=dict(tilt=-5))]
-plano('c_02_todo_en_orden', (.35, 1.45, 6.2), (.14, 1.25, .5), 49, f02, cajero=dict(puerta=.8), palotes=17)
+# 2 · de vuelta en su sitio: él abre y están todos los fajos. ELLA NO SE ENTERA NI ÉL LA VE: se va de espaldas por la acera con la carretilla vacía, detrás de él
+def f02(C):
+    P = [-9.1, 0, 1.25]; ry = -pi / 2 + .12; a, b = carro(P, ry, 22); lg = dict(hip=[0, 6], L=[-40, 0], R=[45, -70], rotL=0, rotR=20, kneeOut=.2)
+    return [per(C, 'la', [-7.85, 0, 1.12], ('l', -.30, .98, 'det'), ('l', .30, .98, 'det'), 'k_contento', nuca=1, legIK=lg, cad=10, n=dict(tilt=3)),
+        per(C, 'je', [-.98, 0, 1.18], ('l', -.60, 1.30), ('l', .50, 1.06), 'k_susto', (1, -.55), lean=6, n=dict(tilt=7))]
+plano('c_02_todo_en_orden', (3.05, 1.5, 2.3), (-.9, 1.30, .92), 60, f02, cajero=dict(puerta=.8, ry=.28), carretilla=dict(p=[-9.1, 0, 1.25], ry=-pi / 2 + .12, incl=22, rueda=.7), palotes=17)
 
 # 3 · «¿Dónde está el robo?»
-def f03(C): return [per(C, 'je', [-1.12, 0, .95], ('w', [-.42, 1.22, .9]), ('w', [-.36, .92, 1.0]), 'k_rabia', (.9, -.1), lean=5, n=dict(tilt=5)),
-    per(C, 'vi', [1.10, 0, 1.75], ('l', -.50, 1.16), ('l', .44, 1.12), 'k_deadpan', (-.3, 0), oR=O('bocadillo', .8, 8), n=dict(tilt=-7))]
-plano('c_03_donde_esta_el_robo', (1.75, 1.5, 6.6), (.08, 1.25, .9), 50, f03, cajero={}, palotes=17)
+def f03(C): return [per(C, 'je', [-1.10, 0, .95], ('w', [-.42, 1.22, .9]), ('w', [-.36, .92, 1.0]), 'k_rabia', (.9, -.1), lean=5, n=dict(tilt=5)),
+    per(C, 'vi', [1.28, 0, 1.55], ('l', -.56, 1.36), ('l', .56, 1.36), 'k_deadpan', (-.4, 0), oR=O('bocadillo', .8, 8), n=dict(tilt=-12))]
+plano('c_03_donde_esta_el_robo', (1.45, 1.35, 6.35), (.16, 1.42, .9), 46, f03, cajero={}, palotes=17)
 
 # 4 · el tirón, en dos momentos del mismo viaje de cámara: a) desde atrás, la cadena arranca la farola · b) por delante, ella al volante tan tranquila
 CP4 = [6.0, -.14, 6.7]; K4 = dict(palotes=17, farola=TIRON, camion=dict(p=CP4, ry=0, cola=12, tapa=.55), cadena=dict(caj=1, far=1, tramos=[['cajeroD', 'farola', .3], ['farola', 'camion', .01]]))
-def f04a(C): return [per(C, 'vi', [3.30, -.14, 8.25], ('l', -.50, 1.70), ('l', .36, 1.02), 'k_contento', (-.5, 0), oR=O('bocadillo', .8, 8), lean=-3, n=dict(tilt=-5))]
-plano('c_04a_la_cadena', (.9, 1.1, 12.0), (3.55, 1.95, 5.2), 58, f04a, **K4)
+def f04a(C): return [per(C, 'vi', [3.05, -.14, 8.25], ('l', -.50, 1.70), ('l', .36, 1.02), 'k_contento', (-.5, 0), oR=O('bocadillo', .8, 8), lean=-3, n=dict(tilt=-5))]
+plano('c_04a_la_cadena', (.9, 1.1, 12.0), (3.60, 2.0, 5.2), 54, f04a, **K4)
 def f04b(C): return [per(C, 'la', [7.15, 0, 7.0], ('w', [7.66, 1.36, 7.2]), ('w', [7.66, 1.30, 7.32]), 'k_chulo', (.4, 0), sinP=1, zBias=0, somP=0, oL=NADA, oR=NADA),
     per(C, 'vi', [6.60, -.14, 8.50], ('l', -.30, .96), ('l', .50, 1.62), 'k_contento', (.6, 0), oL=O('bocadillo', .8, -6), n=dict(tilt=5))]
 plano('c_04b_ella_al_volante', (9.35, 1.5, 11.1), (5.0, 1.75, 5.2), 59, f04b, **K4)
@@ -55,8 +57,8 @@ plano('c_04b_ella_al_volante', (9.35, 1.5, 11.1), (5.0, 1.75, 5.2), 59, f04b, **
 # 5 · garaje
 def f05(C):
     f = [26.65, 0, 16.78]; return [per(C, 'la', f, ('l', -.15, .84), ('l', .15, .84), 'k_chulo', (.2, -.7), oL=dict(k='punto108', s=1.15, x=150, y=-40, l=260), oR=NADA, legIK=sent('la', .52, 14), cad=6),
-        suelto('loc', 'localizador', [27.615, .93, 19.3], 1.5, 0, (0, 118), c=1, cable=1, luz=1)]
-plano('c_05_garaje', (27.1, 1.4, 12.1), (27.42, 1.12, 18), 49, f05, puertaG=1, cajero=dict(en='garaje'))
+        suelto('loc', 'localizador', [27.55, 1.18, 19.2], 2.7, 0, (0, 118), c=1, cable=1, luz=1)]
+plano('c_05_garaje', (27.1, 1.35, 12.4), (27.42, 1.22, 18), 45, f05, puertaG=1, cajero=dict(en='garaje'))
 
 # 6 · el baile
 def f06(C): return [per(C, 'je', [1.36, 0, 1.75], ('l', -.62, 1.62), ('l', .66, 1.48), 'k_carcajada', (0, 0), lean=-6, legIK=dict(hip=[-14, 0], L=[-30, -150], R=[10, 0], rotL=-22, rotR=0, kneeOut=.35), oR=O('movil', .85, 6, on=1), n=dict(tilt=8))]
@@ -75,13 +77,46 @@ def f08(C): return [per(C, 'vi', [-.03, .10, 1.72], ('l', -.26, .98), ('l', .22,
     per(C, 'je', [1.30, 0, 2.2], ('l', -.40, .74), ('l', .40, .74), 'k_deadpan', (-1, 0), lean=3)]
 plano('c_08_ocupado', (.15, 1.4, 7.1), (.60, 1.30, 1.6), 50, f08, ladrillos=1, banos=8, puertaB=1, palotes=19, final=1)
 
+# ---------- la multitud (multitud108.js): grupos de 4; el foot, en el centro de los suyos ----------
+COLA = 'h17 h14 h08 h01 af h23 h20 h11 h02 h22 h12 h16 ab h07 h21 h13 h10 h24 h15 tr h03 h06 h18 h04 h05 pa h19 h09'.split()
+def azar(i, s=0): v = math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - math.floor(v)
+def sy(z): return 0 if z < 4 or z > 10 else -.14
+def grupos(C, L, n=4, **k):      # L = [(quién, x, z, {claves}), …] ya en orden → grupos de n seguidos
+    r = ejes(C)[2]; q = math.hypot(r[0], r[2]); o = []
+    for j in range(0, len(L), n):
+        g = L[j:j + n]; fx = sum(a[1] for a in g) / len(g); fz = sum(a[2] for a in g) / len(g); fy = sy(fz)
+        o.append(dict(who='grupo', id=k.get('id', 'g') + str(j // n), foot=r3([fx, fy, fz]), modo=k.get('modo'), t=k.get('t', 1.3), eje=r3([r[0] / q, r[2] / q]), zBias=.3, mTono=.22, gente=[dict(who=a[0], p=r3([a[1] - fx, sy(a[2]) - fy, a[2] - fz]), **a[3]) for a in g]))
+    px = [CAB.get(a[0], (1.7, .6))[1] * ejes(C)[4] / pr(C, [a[1], 1.65, a[2]])[2] for a in L]; print('  %d personas, cabezas de %d a %d px' % (len(L), min(px), max(px)), file=sys.stderr); return o
+
+# 9 · llegan a la fila de baños, no hay paso, y se giran todos a la vez hacia la acera de enfrente
+def f09(C):
+    L = []; i = 0
+    for f in range(7):
+        n = 8 if f % 2 == 0 else 7
+        for j in range(n): L.append((COLA[i % 28], -7.0 + (j + (0 if n == 8 else .5)) * .98 + .16 * (azar(i, 1) - .5), 3.05 + f * .98 + .22 * (azar(i, 2) - .5), dict(look=[round(.5 * (azar(i, 3) - .5), 2), -.1]))); i += 1
+    return grupos(C, L, 4)
+plano('c_09_se_giran_todos', (-3.2, 7.4, 14.6), (-3.55, .75, 4.9), 44, f09, ladrillos=1, banos=8, palotes=19, final=1, solE=0, somR=26, enf=0)
+
+# 10a · diez euros o no hay bocadillo: el hincha del afro, con el billete ya en la mano, y todos los demás detrás
+def cola(C, x0, n, z=11.75, sep=.62, i0=0, esq=17.6, **k):      # sale del cajero rojo hacia +x y dobla la esquina de la bocacalle
+    L = []; i = i0; x = x0; zz = z
+    for j in range(n):
+        while COLA[i % 28] in k.get('sin', ()): i += 1
+        L.append((COLA[i % 28], x + .10 * (azar(j, 4) - .5), zz + .28 * (1 if j % 2 else -1) * (.6 + .4 * azar(j, 5)) * (1 if x < esq else .4), {})); i += 1
+        if x < esq: x += sep
+        else: zz += sep
+    return grupos(C, L, 4, modo='cola', id=k.get('id', 'q'))
+def f10a(C): return [per(C, 'af', [.98, 0, 11.75], ('l', -.40, 1.52), ('l', .50, 1.12), 'k_susto', (.7, .1), oR=O('billete', .9), lean=-3, buf=-.3, n=dict(tilt=5))] + cola(C, 1.95, 28, sin=('af',))
+plano('c_10a_diez_euros', (-1.35, 1.65, 7.4), (1.05, 1.55, 12.2), 50, f10a, cuenta=10, solE=1)
+def f10b(C): return cola(C, .85, 48)
+plano('c_10b_la_cola', (-3.0, 3.9, 7.6), (5.2, 1.25, 12.4), 54, f10b, cuenta=1480, solE=1, somR=30)
+
 # 11 · la dueña
 def f11(C, cp=(1.0, -.14, 8.5)): return [per(C, 'la', [cp[0] + 1.92, .24, 9.95], ('w', [cp[0] + 1.62, 1.26, 9.50]), ('l', .43, 1.24), 'k_contento', (.4, 0), oL=NADA, oR=O('llave', .95), lean=3, legIK=dict(hip=[0, 10], L=[-10, -40], R=[70, 215], rotL=0, rotR=6, kneeOut=.3), n=dict(tilt=4), cad=14)]
 plano('c_11_la_duena', (2.05, 1.45, 14.4), (2.55, 1.5, 9.4), 48, f11, solE=0, banos=8, ladrillos=1, final=1, camion=dict(p=[1.0, -.14, 8.5], ry=0, tapa=0))
 
 # 12 · «La señora que siempre nos lo devuelve»
-def f12(C): return [per(C, 'vi', [-1.55, 0, 3.55], ('l', -.36, .92), ('l', .60, 1.74), 'k_contento', (.4, 0), oL=O('bocadillo', .8, -6), n=dict(tilt=6)),
-    per(C, 'je', [-.15, 0, 3.6], ('l', -.34, .70), ('l', .34, .70), 'k_triste', (.2, -.4), lean=2, n=dict(tilt=4))]
-plano('c_12_el_saludo', (-.7, 1.4, 8.4), (-.78, 1.42, 3.4), 50, f12, ladrillos=1, banos=8, palotes=19, final=1)
-# 9 y 10 (la multitud) van en su sitio cuando estén los 24 hinchas de multitud108.js
+def f12(C): return [per(C, 'vi', [-1.62, 0, 3.55], ('l', -.36, .92), ('l', .56, 1.76), 'k_contento', (.4, 0), oL=O('bocadillo', .8, -6), n=dict(tilt=6)),
+    per(C, 'je', [-.22, 0, 3.6], ('l', -.34, .70), ('l', .34, .70), 'k_triste', (.2, -.4), lean=2, n=dict(tilt=4))]
+plano('c_12_el_saludo', (-.80, 1.4, 8.75), (-.82, 1.42, 3.4), 49, f12, ladrillos=1, banos=8, palotes=19, final=1)
 json.dump(ST, open(sys.argv[1] if len(sys.argv) > 1 else 'c.json', 'w'))

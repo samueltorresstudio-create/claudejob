@@ -17,3 +17,4 @@ Orden: guion (su «sí») → bocetos (su «sí») → su MP3 → vídeo entero.
 - El jefe NO ve nunca a la señora hasta el final (si no, se cae el remate). El vigilante sí, y la saluda siempre.
 - El 8.º baño cae sobre el cajero. El «10 €» del camión, medio tapado de barro hasta la escena 11.
 - Orden de trabajo de los bocetos: `ENCARGO_BOCETOS.md`. Cámaras y posturas de cada escena: `three/boc108.py`.
+- Jefe (`je`): no usar las caras `k_panico` ni `k_hierve` (la gota o las cejas le pisan los ojos). La multitud solo sabe andar de frente o de espaldas, no de lado.
