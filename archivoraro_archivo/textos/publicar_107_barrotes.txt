@@ -21,6 +21,7 @@ COMENTARIO PARA FIJAR:
 Veinte años por robar su propia gallina… ¿quién es aquí el ladrón, el preso o el alcaide?
 
 PORTADA:
-proyectos/107_barrotes/portada/portada_107.jpg (1080x1920, con el rótulo TIENE UN PLAN).
-No sale de un segundo del vídeo: es una foto hecha aparte con el motor y los personajes del 107 (portada/variantes.json, foto_portada.py y texto.py).
-Sin rótulo: portada/opciones/portada_107_sin_texto.jpg. Otras opciones: opciones/portada_107_b_contento.jpg y opciones/portada_107_c_dos_guardias.jpg
+proyectos/107_barrotes/portada/portada_107.jpg (1080x1920, sin rótulo): el preso delante guiñando, con la brocha en un barrote; el guardia de espaldas con las rayas y, detrás de él en el pasillo, el otro guardia a carcajadas sujetándose la barriga.
+No sale de un segundo del vídeo: es una foto hecha aparte con el motor y los personajes del 107.
+Se rehace desde portada/: foto_grande.py TALLER estados.json grande.json, three/stills.js (PJN=1 TRAZO=1). Antes, three/sync.sh TALLER.
+En portada/opciones/ quedan las anteriores, con rótulo y sin él.

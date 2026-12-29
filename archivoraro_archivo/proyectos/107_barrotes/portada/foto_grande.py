@@ -16,8 +16,8 @@ out=[]
 for name,v in json.load(open(sys.argv[3])).items():
     C=v['p']+v['l']+[v['fov'],0]; post=pr(C,[-1.5,1.0,0]); print(name,'barrote en pantalla',[round(n) for n in post[:3]],file=sys.stderr)
     a,b,c=v['pr'],v['g1'],v['g2']
-    ch=[per(C,'pr',*a['pos'],('p',*a['L']),('p',*a['R']),face=a['cara'],look=[.5,0],lean=3,oL=dict(k='bote107',s=.85),oR=dict(k='brocha107',s=.80,r=a.get('r',-104)),n=dict(tilt=6)),
+    ch=[per(C,'pr',*a['pos'],('p',*a['L']),('p',*a['R']),face=a['cara'],look=[.5,0],lean=3,oL=dict(k='bote107',s=.85),oR=dict(k='brocha107',s=a.get('s',.80),r=a.get('r',-104)),n=dict(tilt=6)),
         per(C,'g1',*b['pos'],('l',-.30,.52),('l',.40,.66),nuca=1,rayas=1,lean=-2),
-        per(C,'g2',*c['pos'],('l',-.36,.92),('p',*c['R']),face='k_carcajada',look=[.6,.3],lean=-4,n=dict(tilt=7,bend=-8),oR=dict(k='dedo107',s=.95,r=c.get('r',120)))]
+        per(C,'g2',*c['pos'],('l',-.13,.90),('l',.13,.94),face='k_carcajada',look=[-.4,.4],lean=c.get('lean',-5),n=dict(tilt=-7,bend=-8))]
     out.append(dict(name=name,t=0,hora=10,p=v['p'],l=v['l'],fov=v['fov'],luzD=[-.5,.78,-.42],hemiI=.96,solI=.95,niebla=3,vin=.55,calor=0,chars=ch))
 json.dump(out,open(sys.argv[2],'w'))
