@@ -18,3 +18,7 @@ Orden: guion (su «sí») → bocetos (su «sí») → su MP3 → vídeo entero.
 - El 8.º baño cae sobre el cajero. El «10 €» del camión, medio tapado de barro hasta la escena 11.
 - Orden de trabajo de los bocetos: `ENCARGO_BOCETOS.md`. Cámaras y posturas de cada escena: `three/boc108.py`.
 - Jefe (`je`): no usar las caras `k_panico` ni `k_hierve` (la gota o las cejas le pisan los ojos). La multitud solo sabe andar de frente o de espaldas, no de lado.
+
+## Bocetos, primera vuelta del crítico (NO PASA; en arreglo)
+Ahora: c_12 sin la señora ni el «10 €»; c_10a paga con billete (va tarjeta); c_09 sin giro y con gemelos (24 hinchas más, h25-h48); c_04a sin el cajero; c_04b sin volante; c_05 localizador en el aire y falta la c_05b (devuelto y cargado); barro que tape el número del «10 €»; c_11 mano rota y sin cajero rojo.
+Para la animación: el móvil del jefe no cambia de mano solo (c_06 → c_07a) ni desaparece; ver el cajero justo antes de que caiga el octavo baño; en «No falta dinero», la puerta abierta con los fajos; el vigilante, un gesto distinto cada vez (encogerse, parar el tráfico, saludar); sol más bajo o focos en 11 y 12; palotes 17, 18 y 19 contables; cajero recto en la 3 y girado 16° en la 2; la cámara viaja por la cola hasta la esquina; la 10b tarda 16-19 s por fotograma.

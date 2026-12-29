@@ -54,7 +54,7 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 
 ## Cajero rojo y garaje
 - `cuenta`: número del marcador (0…3000, de diez en diez). `rojoL`: brillo del letrero.
-- `puertaG` 0..1, `garLuz`. Cajero dentro: `cajero: {en: 'garaje'}` (28,25 · 17,5). Silla (26,65 · 17,05), alfombra (26,45 · 16,95), cesta (26,03 · 17,0), enchufe del localizador (27,62 · y .62 · 19,5).
+- `puertaG` 0..1, `garLuz`. Cajero dentro: `cajero: {en: 'garaje'}` (28,25 · 17,5). Silla (26,65 · 17,05), alfombra (26,45 · 16,95), cesta (26,03 · 17,0), enchufe del localizador (27,43 · y .62 · 19,5); localizador suelto en [27.655, 1.10, 19.2], H 3.2: las clavijas caen en el enchufe.
 
 ## Cámaras recomendadas (vertical, sin personajes)
 | Plano del guion | Foto | p | l | fov |
@@ -75,6 +75,11 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 | 10, cajero rojo | a_6 | −3.2, 1.65, 5.8 | 2, 1.9, 14 | 56 |
 | 10, rojo y principio de la cola | a_13 | −4.2, 3.3, 6 | 3.2, 1.6, 12.8 | 64 |
 | 10, la cola dobla la esquina | a_9 | 4.2, 2.6, 8.6 | 17, 1.6, 14 | 56 |
+| 9, 53 hinchas girados | c_09 | −3.2, 7.4, 14.6 | −3.55, .75, 4.9 | 44 |
+| 10, el susto de los 10 € | c_10a | −3.2, 3.1, 9.2 | .84, 1.62, 11.95 | 58 |
+| 10, la cola entera | c_10b | −6.4, 5.0, 5.8 | 3.85, 1.85, 11.9 | 59 |
+
+**Multitud** (`grupos` y `cola` en `boc108.py`): un `grupo` no puede tener más de 0,9 m de fondo hacia la cámara, o su lienzo corta las botas del que va delante; los más cercanos van solos (`suelto=`, en metros). La cola sale de x .8, z 11,75, separación .62, y dobla en x 20,4.
 
 **Con personajes: `three/boc108.py`** tiene, plano a plano, la cámara, los sitios, las posturas y los objetos de `bocetos/c_*.jpg`. Es el punto de partida del animador.
 
