@@ -1,8 +1,8 @@
-108 «EL MISMO CAJERO» · GUION v2 (29-12-2026), corregido tras el crítico. PENDIENTE DEL «SÍ» DEL USUARIO («Haz el del cajero. Mira el guion q tiene y sus animaciones»).
-199 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecisiete veces… y siempre lo devolvió.
+108 «EL MISMO CAJERO» · GUION v3 (29-12-2026), corregido tras el crítico. PENDIENTE DEL «SÍ» DEL USUARIO («Haz el del cajero. Mira el guion q tiene y sus animaciones»).
+199 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
-Robó el mismo cajero diecisiete veces… y siempre lo devolvió.
+Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 Es el único gratis del barrio, y antes de cada partido desaparece de un bar. El dueño sale a buscarlo… y al volver, ahí está, con los treinta mil euros dentro.
 
@@ -41,17 +41,17 @@ Y la policía, en la cola, asiente:
 
 ORIGEN: «The Thief Who Always Brought It Back» (Tinker & Boss, 325 mil, PkBXFM-UE_w, https://www.youtube.com/shorts/PkBXFM-UE_w). El usuario pide mirar su guion y sus animaciones, así que se sigue su ORDEN DE HECHOS.
 DEL ORIGINAL: roba el mismo cajero diecisiete veces y lo devuelve con todo el dinero; el dueño lo protege cada vez más; lo atornilla y lo empareda; un día cree que ha ganado; quien roba es dueña del cajero de enfrente, que cobra comisión; alguien que no se entera de nada suelta la última frase.
-NUESTRO: el bar junto al estadio y los días de partido; la policía («A usted le sobra tiempo»); lo devuelven con más tornillos y con pilas nuevas; la grúa que levanta la fachada; «¡Luego se la traigo!»; sin pared, el dueño ve la cola; «robaba la cola»; la ladrona es una señora educadísima; la policía le da la razón sin entender nada; las cifras (30.000, 10, 300 y 3.000 euros).
+NUESTRO: diecinueve veces en vez de diecisiete (lo pidió el usuario, 29-12-2026); el bar junto al estadio y los días de partido; la policía («A usted le sobra tiempo»); lo devuelven con más tornillos y con pilas nuevas; la grúa que levanta la fachada; «¡Luego se la traigo!»; sin pared, el dueño ve la cola; «robaba la cola»; la ladrona es una señora educadísima; la policía le da la razón sin entender nada; las cifras (30.000, 10, 300 y 3.000 euros).
 NO usar del original: cojera, muletas, escayola, uniforme con carpeta, casco de obra y chaleco, váteres portátiles, 9 dólares, 40.000, 14.400, mercadillo, localizador, guardia que ayuda a cargar, «ya tiene bien la pierna», camisa hawaiana y sombrero de paja.
-Bucle (sin voz): mientras la policía habla, la fachada baja del cielo y encaja en su sitio, con el dueño detrás y el cajero puesto (devolución 17: cumple el «siempre lo devolvió»). La pared tapa la pantalla → F0.
+Bucle (sin voz): mientras la policía habla, la fachada baja del cielo y encaja en su sitio, con el dueño detrás y el cajero puesto (devolución 19: cumple el «siempre lo devolvió»). La pared tapa la pantalla → F0.
 
 LO QUE SE VE (tiempos a 3 palabras/s; mandan los de su MP3)
 Una sola calle: el bar a un lado, el quiosco con el cajero rojo justo enfrente, el estadio al fondo y una grúa de obra altísima asomando desde el principio (PISTA).
 1. [0-3 s] F0: la ladrona ya va empujando el cajero en una carretilla, a paso de paseo; saluda a un vecino. Cámara a su lado. PISTAS: carretilla roja, como el cajero borroso de enfrente, y una pegatina redonda «10» medio tapada por la rueda.
-2. [3-13 s] La cámara la deja pasar y se queda en la puerta del bar: cartel «GRATIS» y el hueco vacío. Delante, su cola de siempre, desconcertada. Sale el dueño y echa a correr calle abajo; el sol cruza el cielo, ruge el estadio; vuelve por el otro lado sin aliento y el cajero ya está. Lo abre con su llave: los fajos, en orden. Los palotes de tiza de la fachada corren hasta catorce.
+2. [3-13 s] La cámara la deja pasar y se queda en la puerta del bar: cartel «GRATIS» y el hueco vacío. Delante, su cola de siempre, desconcertada. Sale el dueño y echa a correr calle abajo; el sol cruza el cielo, ruge el estadio; vuelve por el otro lado sin aliento y el cajero ya está. Lo abre con su llave: los fajos, en orden. Los palotes de tiza de la fachada corren hasta dieciséis.
 3. [13-18 s] La policía, apoyada en el cajero, mira dentro, mira fuera, y se guarda la libreta sin escribir nada.
-4. [18-22 s] El dueño aprieta cuatro tornillos con todo el cuerpo. Noche, día: ahora hay doce relucientes. Palote quince.
-5. [22-26 s] Le pone una sirena encima, enorme. Noche, día: la sirena sigue, con un lacito y las pilas viejas al lado, en una bolsita. La prueba y lo tira de espaldas. Palote dieciséis.
+4. [18-22 s] El dueño aprieta cuatro tornillos con todo el cuerpo. Noche, día: ahora hay doce relucientes. Palote diecisiete.
+5. [22-26 s] Le pone una sirena encima, enorme. Noche, día: la sirena sigue, con un lacito y las pilas viejas al lado, en una bolsita. La prueba y lo tira de espaldas. Palote dieciocho.
    CORTE 1.
 6. [26-34 s] Los ladrillos suben solos en filas alrededor del cajero, él cada vez más deprisa. Día de la final, bufandas, su cola delante del cajero emparedado. La cámara sube y entra por la ventana: él, en la cama con la bandeja, brinda con el café.
 7-8. [34-42 s] MOMENTO ESPECIAL. La policía mira la pared volando, oye «¡Luego se la traigo!», y se da por satisfecha.
@@ -80,8 +80,8 @@ PERSONAJES NUEVOS (ninguno de los vídeos 102 a 107 ni del original)
 
 LÓGICA, CONTESTADA DENTRO
 1. ¿Por qué lo devuelve y por qué no la detienen? Porque así no falta nada y la policía no ve ningún robo (3). El dinero nunca le interesó: quiere la cola (12). La fachada también la devuelve: lo dice ella (8) y se ve en el último instante (14).
-2. ¿Cómo no lo vio el dueño en dieciséis partidos? La cola solo cruza cuando falta su cajero, y entonces él está buscándolo por ahí (2). En la final está en casa y sin pared (9).
+2. ¿Cómo no lo vio el dueño en dieciocho partidos? La cola solo cruza cuando falta su cajero, y entonces él está buscándolo por ahí (2). En la final está en casa y sin pared (9).
 3. ¿Por qué paga la gente diez euros? El del bar era el único gratis (2), en el estadio solo aceptan efectivo y no queda otro (10).
-CUENTAS: 300 personas × 10 € = 3.000 € por partido. Dieciséis palotes antes de la final y, con ella, diecisiete robos.
+CUENTAS: 300 personas × 10 € = 3.000 € por partido. Dieciocho palotes antes de la final y, con ella, diecinueve robos.
 AVISO: comparte grúa y cola con el 105: no publicarlos seguidos.
 La palabra «cola» no se oye hasta que se cruza de acera, y «comisión», hasta la última. No se enseña cómo se abre ni se fuerza un cajero: el dueño abre el suyo con su llave.
