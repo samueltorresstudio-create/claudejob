@@ -54,7 +54,7 @@ def jefe_b(t, s):
     elif tb0 <= t < via:      # dos patadas en el sitio, una a cada lado, con su recogida
         q = kl(t, [(tb0, (0, 30, 0, 0, 0, 0, 0, 0)), (BT_b[0] + .05, (22, -6, -40, -150, 10, 0, -22, 0)), (BT_b[0] + .15, (0, 26, 0, 0, 0, 0, 0, 0)), (BT_b[1] + .05, (-22, -6, -10, 0, 44, -150, 0, 22)), (via, (0, 24, 0, 0, 0, 0, 0, 0))]); lg = dict(hip=q[:2], L=q[2:4], R=q[4:6], rotL=q[6], rotR=q[7], kneeOut=.32)
     else:
-        lg, w, _, k = anda("je", d, v, vx, 250 if t > G_b[0] else 190, 130); lg = lg if k > .08 else None
+        lg, w, _, k = anda("je", d, v, vx, 330 if t > G_b[0] else 310, 130); lg = lg if k > .08 else None
     if T_PAR_b - .30 < t < T_PAR_b + .05 and lg is None: lg = ago(60 * hop(lin(T_PAR_b - .30, T_PAR_b + .05, t)), sep=40)
     L, R = bra(w, .40, .80); cor = [(.62, 1.42), (.50, 1.66), (.66, 1.20)]; muro = anca([.92, 1.14, .84]); lad = anca([-.88, 1.10, .84]); lad2 = anca([-.86, 1.02, .86])
     cara = [(0, "k_esfuerzo"), (T_EMP_b, "k_pillo"), (T_PAR_b - .28, "k_esfuerzo"), (T_PAR_b + .06, "k_orgullo"), (T_DIA_b, "k_sorpresa"), (T_FIN_b + .05, "k_contento"), (T_CAJ_b, "k_sospecha"), (T_SIG_b + .10, "k_orgullo"), (T_AHI_b - .05, "k_chulo"), (T_V11_b - .06, "k_carcajada"), (BT_b[2], "k_contento"), (BT_b[3] + .20, "k_carcajada"), (BT_b[5], "k_orgullo"), (BT_b[6] - .05, "k_carcajada"), (G_b[0] - .30, "k_duda"), (G_b[0] + .02, "k_susto"), (G_b[1] - .25, "k_miedo"), (G_b[1] + .05, "k_susto"), (G_b[2] + .10, "k_esfuerzo"), (G_b[3], "k_susto"), (G_b[4] + .05, "k_miedo"), (G_b[6] - .12, "k_preocupado"), (G_b[7] - .34, "k_miedo"), (G_b[7], "k_susto"), (G_b[7] + .62, "k_ido"), (T_PUE_b + .20, "k_duda"), (T_PUE_b + .50, "k_sorpresa"), (T_USA_b + .12, "k_deadpan"), (T_CIE_b + .20, "k_triste")]
@@ -169,7 +169,7 @@ def afro_b(t, s):
         pj(s, "af", "af", [7.86, 0, 3.72], dict(rap=1.15, c=[(0, "k_contento"), (t0 + .42, "k_duda"), (T_EFE_b, "k_sorpresa"), (T_EFE_b + .32, "k_triste")], L=[(0, (-.30, .84)), (t0 + .30, (-.36, 1.24)), (T_EFE_b + .06, (-.44, 1.40)), (T_EFE_b + .40, (-.28, .72))], R=[(0, (.42, 1.44)), (t0 + .1, (.46, 1.30)), (T_EFE_b + .06, (.40, 1.06)), (T_EFE_b + .40, (.34, .92))],
             le=[(0, 4), (t0 + .4, -5), (T_EFE_b, -8), (T_EFE_b + .36, 5)], lk=[(0, (-.4, .3)), (t0 + .35, (-.9, .5)), (T_EFE_b + .30, (.6, -.7))], ti=[(0, -5), (t0 + .4, 7), (T_EFE_b, -4), (T_EFE_b + .35, 9)], be=[(0, -8), (T_EFE_b, -16), (T_EFE_b + .35, 20)], imp=[(t0 + .4, .05), (T_EFE_b, .07), (T_EFE_b + .38, -.06)]), oR=O("tarjeta", .95, 8), buf=round(.25 * math.sin(t * 2.2), 2))
     if visto(t, T_ENF_b + .40, T_COL_b + .5):      # el susto de los diez euros
-        se = T_V17_b + .02; K = [(T_V16_b - .5, 1.20, 11.05), (T_V16_b + .06, .70, 11.35), (se, .70, 11.35), (se + 1.7, -2.9, 8.6)]; f, lg, w, k = va("af", t, K, 170, 110); L, R = bra(w, .28, .86); ran = anca([.10, 1.12, 12.42]); f = [f[0], sy(f[1]), f[1]]
+        se = T_V17_b + .02; K = [(T_V16_b - .5, 1.20, 11.05), (T_V16_b + .06, .70, 11.35), (se, .70, 11.35), (se + 1.7, -2.9, 8.6)]; f, lg, w, k = va("af", t, K, 290, 110); L, R = bra(w, .28, .86); ran = anca([.10, 1.12, 12.42]); f = [f[0], sy(f[1]), f[1]]
         pj(s, "af", "af2", f, dict(rap=1.3, c=[(0, "k_contento"), (T_VE_b, "k_sorpresa"), (T_VE_b + .14, "k_susto"), (T_EU1_b - .02, "k_preocupado"), (T_PAG_b, "k_pucheros"), (T_F16_b + .1, "k_triste")], L=[(0, L), (T_V16_b + .1, (-.30, 1.02)), (T_VE_b + .05, (-.50, 1.50)), (T_EU1_b, (-.26, 1.20)), (T_PAG_b + .1, (-.30, .78)), (se + .1, L)], R=[(0, (.40, 1.30)), (T_V16_b + .15, (.46, 1.46)), (T_VE_b + .05, (.56, 1.20)), (T_EU1_b, (.34, 1.10)), (T_PAG_b - .04, ran), (T_PAG_b + .20, anca([.12, 1.06, 12.36])), (T_F16_b + .12, (.36, .84)), (se + .1, R)],
             le=[(0, 3), (T_VE_b - .1, 4), (T_VE_b + .08, -10), (T_EU1_b, 4), (T_PAG_b, 6), (se, 3)], lk=[(0, (.4, .1)), (T_VE_b - .06, (.8, 1)), (T_EU1_b, (.6, -.6)), (T_PAG_b, (.9, 0)), (T_F16_b + .15, (.1, -.6))], ti=[(0, 4), (T_VE_b, -8), (T_EU1_b, 6), (T_PAG_b, -4), (se, 8)], be=[(0, 0), (T_VE_b, -18), (T_EU1_b, 10), (T_PAG_b, 14), (se, 16)], imp=[(T_VE_b + .08, .10), (T_PAG_b, -.05)]), legs=lg, air=.12 * hop(lin(T_VE_b + .05, T_VE_b + .30, t)), oR=O("tarjeta", .95, 8) if t < T_PAG_b + .02 or t > T_PAG_b + .34 else None, buf=round(-.3 + .5 * golpe(t, T_VE_b + .1, 4, 12), 2))
 FB.append(afro_b)
@@ -181,7 +181,7 @@ def cuenta_b(t, s):
         if 0 < u < 3.6 and t < T_C2: x = 4.6 - 2.5 * u - .7 * j; s.ob.append(dict(k="bufanda" if j == 3 else "hoja", p=r3([x, .05 + .28 * abs(math.sin(u * 2.6 + j)), 9.4 + 1.6 * H(j, 3) - .6 * u]), r=[round(u * 3.1 + j, 2), round(u * 2 + j, 2), round(u * 2.3, 2)], s=.8))
 FB.append(cuenta_b)
 # ================= LA DUEÑA Y EL CAMIÓN DE SIEMPRE =================
-CMX_b = 4.18; CMF_b = 3.95; T_PARA_b = T_V18_b + .72
+CMX_b = 4.18; CMF_b = 3.95; T_PARA_b = T_V18_b + .66
 def camx_b(t): return kl(t, [(T_F17_b - .1, 19.0), (T_V18_b + .1, 10.6), (T_PARA_b, CMX_b), (99, CMX_b)])
 def camion_b(t, s):
     if t < T_F17_b - .1: return
@@ -192,9 +192,9 @@ def camion_b(t, s):
 FB.append(camion_b)
 def duena_b(t, s):
     if not visto(t, T_F17_b, T_C2): return
-    baja = T_PARA_b + .12; x = camx_b(t) - 1.12; K = [(baja, CMX_b - 1.12, 8.3), (baja + .36, CMX_b - 1.25, 9.80), (baja + 1.12, 1.10, 9.50), (baja + 1.52, 1.10, 7.70), (T_REL_b + .56, 2.00, 7.10), (99, 2.04, 7.10)]; T_LL = T_REL_b + .54
+    baja = T_PARA_b + .12; x = camx_b(t) - 1.12; K = [(baja, CMX_b - 1.12, 8.3), (baja + .36, CMX_b - 1.25, 9.80), (baja + 1.12, 1.16, 9.45), (baja + 1.62, 1.12, 7.85), (T_REL_b + .82, 1.90, 7.10), (99, 1.94, 7.10)]; T_LL = T_REL_b + .74
     if t < baja: f, lg, w, den = [x, 0, 8.3], None, 0, 1
-    else: f, lg, w, k = va("la", t, K, 210, 100); f = [f[0], lerp(0, -.14, ss(baja, baja + .4, t)), f[1]]; den = t < baja + .34
+    else: f, lg, w, k = va("la", t, K, 340, 90); f = [f[0], lerp(0, -.14, ss(baja, baja + .4, t)), f[1]]; den = t < baja + .34
     L, R = bra(w, .26, .88); vol = lambda q, y: anca([camx_b(t) - 1.57, y, 8.6 - q]); puer = anca([2.66, 1.24, 7.56])
     pj(s, "la", "la", f, dict(rap=1.15, c=[(0, "k_contento"), (T_PARA_b - .30, "k_chulo"), (baja + .5, "k_contento"), (T_REL_b, "k_pillo"), (T_LL + .10, "k_orgullo"), (T_CAM_b - .06, "k_contento"), (T_F18_b - .15, "k_guinio")],
         L=[(0, vol(.40, 1.42)), (T_PARA_b - .08, vol(.40, 1.36)), (baja, (-.24, 1.0)), (baja + .5, L), (T_LL - .1, (-.40, 1.30)), (T_LL + .08, puer), (T_CAM_b - .10, (-.42, 1.44)), (T_CAM_b + .06, puer), (T_CAM_b + .24, (-.42, 1.40)), (T_CAM_b + .40, puer)], R=[(0, vol(.14, 1.46)), (baja, (.30, 1.1)), (baja + .3, (.34, .98)), (baja + .6, R), (T_REL_b, (.42, 1.42)), (T_LL + .15, (.50, 1.24)), (T_CAM_b, (.44, 1.02)), (T_F18_b - .2, (.46, 1.30))],
@@ -211,13 +211,13 @@ def final_je_b(t, s):
         ti=[(0, -4), (T_V19_b + .3, 7), (T_RC_b, -5), (T_CO19_b, 5), (T_V20_b + .1, -5), (T_SAL_b, 7), (T_SEN_b, -5), (T_SIE_b, 10), (T_F21_b, 13)], be=[(0, 0), (T_V19_b + .4, 12), (T_CO19_b, -18), (T_SAL_b, 14), (T_SIE_b, 28), (T_F21_b, 34)], imp=[(T_CO19_b, .08), (T_SAL_b, -.05), (T_SIE_b, -.05), (T_F21_b - .1, -.04)]), legs=lg)
 def final_vi_b(t, s):
     if t < T_C2: return
-    K = [(T_V19_b, .62, 10.45), (T_CO19_b, .62, 10.45), (T_V20_b + .25, 1.23, 10.42), (99, 1.23, 10.42)]; f, lg, w, k = va("vi", t, K, 130, 80); on = lambda j: T_V20_b + .18 + .20 * j
+    K = [(T_V19_b, .62, 10.45), (T_CO19_b, .62, 10.45), (T_V20_b + .25, 1.23, 10.42), (99, 1.23, 10.42)]; f, lg, w, k = va("vi", t, K, 200, 90); on = lambda j: T_V20_b + .18 + .20 * j
     pj(s, "vi", "vi3", f, dict(rap=1.2, c=[(0, "k_deadpan"), (T_V20_b - .05, "k_contento"), (T_V21_b - .06, "k_sorpresa"), (T_JEF_b + .30, "k_contento"), (T_SEN_b, "k_orgullo"), (T_SIE_b - .05, "k_contento"), (T_F21_b + .04, "k_guinio")],
         L=[(0, (-.34, .84)), (on(0), (-.50, 1.72))] + [(on(j), (-.36 - .18 * (j % 2), 1.78 - .05 * (j % 2))) for j in range(1, 5)] + [(T_V21_b - .04, (-.36, 1.10)), (T_JEF_b, (-.46, 1.36)), (T_SEN_b - .1, (-.30, 1.00)), (T_SIE_b, (-.50, 1.22)), (T_DEV_b, (-.44, 1.48)), (T_F21_b, (-.34, .90))], R=[(0, (.24, 1.16)), (T_V20_b, (.30, .94)), (T_V21_b + .05, (.34, 1.24)), (T_JEF_b + .2, (.30, .98)), (T_SEN_b - .16, (.58, 1.40)), (T_SIE_b - .06, (.42, 1.10)), (T_DEV_b, (.56, 1.28)), (T_F21_b, (.36, 1.02))],
         le=[(0, 2), (T_V20_b, -4), (T_V21_b, 6), (T_SEN_b - .1, 7), (T_SIE_b, -4), (T_DEV_b, 5), (T_F21_b, 0)], lk=[(0, (.5, -.3)), (T_V20_b - .1, (.9, 0)), (T_V21_b - .05, (.7, -.1)), (T_JEF_b + .25, (0, 0)), (T_SEN_b - .1, (.8, 0)), (T_SIE_b, (0, 0)), (T_F21_b, (.6, 0))], ti=[(0, -5), (T_V20_b, 7), (T_V21_b, -6), (T_JEF_b + .2, 5), (T_SEN_b, -6), (T_SIE_b, 7), (T_DEV_b, -5), (T_F21_b, 8)], be=[(0, 6), (T_V20_b, -10), (T_V21_b, 8), (T_SIE_b, -8), (T_DEV_b, 10)], imp=[(T_V21_b, .05), (T_SEN_b, .05), (T_DEV_b, .05)], b=[(T_V21_b, W_b(21, "jefe", 0, True)), (W_b(21, "la"), T_F21_b)]), legs=lg, oR=O("bocadillo", .8, 6, mord=2))
 def final_la_b(t, s):
     if t < T_C2: return
-    K = [(T_C2 - .3, 4.75, 10.85), (T_DIN_b + .1, 3.34, 10.80), (T_F21_b - .10, 3.34, 10.80), (T_F21_b + .75, 3.72, 10.88)]; f, lg, w, k = va("la", t, K, 150, 90); L, R = bra(w, .26, .88); on = lambda j: T_SAL_b + .12 + .22 * j
+    K = [(T_C2 - .3, 4.75, 10.85), (T_DIN_b + .1, 3.34, 10.80), (T_F21_b - .10, 3.34, 10.80), (T_F21_b + .75, 3.72, 10.88)]; f, lg, w, k = va("la", t, K, 270, 90); L, R = bra(w, .26, .88); on = lambda j: T_SAL_b + .12 + .22 * j
     pj(s, "la", "la3", f, dict(rap=1.05, c=[(0, "k_contento"), (T_DIN_b, "k_pillo"), (T_CO19_b - .1, "k_orgullo"), (T_V20_b + .2, "k_sorpresa"), (T_SAL_b + .1, "k_contento"), (T_JEF_b, "k_chulo"), (T_SEN_b, "k_contento"), (T_DEV_b + .1, "k_guinio")],
         L=[(0, (-.18, 1.12)), (T_DIN_b, (-.34, 1.36)), (T_DIN_b + .42, (-.26, 1.18)), (T_CO19_b, (-.36, 1.02)), (on(0), (-.42, 1.72))] + [(on(j), (-.30 - .20 * (j % 2), 1.74)) for j in range(1, 4)] + [(T_JEF_b, (-.26, .98)), (T_SEN_b, (-.16, 1.18)), (T_DEV_b, (-.40, 1.60)), (T_F21_b + .1, L)], R=[(0, (.16, 1.10)), (T_DIN_b, (.42, 1.46)), (T_DIN_b + .45, (.32, 1.24)), (T_CO19_b, (.22, 1.06)), (T_SAL_b, (.30, .84)), (T_SEN_b, (.18, 1.14)), (T_DEV_b, (.32, .92))],
         le=[(0, 2), (T_DIN_b, -5), (T_CO19_b, 4), (T_SAL_b, -5), (T_SEN_b, 3), (T_DEV_b, -6)], lk=[(0, (0, -.7)), (T_DIN_b, (.4, .1)), (T_CO19_b, (0, -.6)), (T_V20_b + .15, (-.9, 0)), (T_SEN_b, (0, 0)), (T_SIE_b, (-.8, 0)), (T_F21_b, (.7, 0))], ti=[(0, 5), (T_DIN_b, -6), (T_CO19_b, 5), (T_SAL_b, -6), (T_JEF_b, 4), (T_SEN_b, -5), (T_DEV_b, 7)], be=[(0, 4), (T_DIN_b, -8), (T_SAL_b, 6), (T_DEV_b, -6)], imp=[(T_SAL_b + .1, .04), (T_SEN_b, -.03)]), legs=lg, oL=NADA, oR=O("fajo", .95, 0, abre=round(kl(t, [(T_C2, .15), (T_DIN_b, .95), (T_CO19_b, .5), (T_SAL_b, .1), (T_SEN_b, .8), (99, .6)]), 2)), cad=round(14 * math.sin(t * 4.4), 1))
