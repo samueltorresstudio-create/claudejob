@@ -1,5 +1,5 @@
 # 107 · LOS BARROTES
-**Estado (29-12-2026): guion v2 APROBADO. El usuario trae su MP3 en el chat nuevo y pide el vídeo montado entero.** No está hecho nada más: ni bocetos, ni escenario, ni código.
+**Estado (29-12-2026, chat de montaje): el MP3 TODAVÍA NO HA LLEGADO** (el usuario: «El mp3 no te lo he dado todavía»). Mientras tanto se hace lo que no depende de la voz: reparto, cárcel y objetos. Las escenas NO se animan hasta tener la voz, porque van a su ritmo. Motor del 106 ya copiado a `three/` con el nombre cambiado (sin sus datos de voz ni pistas).
 Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_archivo/textos/guion_107_barrotes.txt`.
 
 ## Qué ha pedido
@@ -29,3 +29,9 @@ Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_arch
 
 ## Entrega
 `_VER`, `_SUBIR` y completo, clip del momento especial, portada, título, descripción de YouTube, etiquetas, TikTok y comentario para fijar. Título: **Pintó los barrotes de su celda… y nadie volvió a tocarlos**. No publicarlo justo después del 106 (cárcel y pintura los dos).
+
+## Diseño decidido por el director (29-12-2026; el usuario aún no lo ha visto)
+- **Pintura = minio rojo anaranjado** (la imprimación de verdad para hierro). Es el color fuerte del vídeo y casi solo lo llevan la reja, los botes y las rayas. Pasillo frío: zócalo verde azulado gastado y pared clara; nada de la piedra beige del 106.
+- **Preso:** uniforme crema con rayas verticales del MISMO rojo; por eso las rayas en la espalda del guardia se leen como «parece un preso». Guardias de uniforme claro caqui verdoso, para que la raya cante.
+- **Guardia viejo:** capa (de ahí sale la gallina), farol, manojo de llaves. **Alcaide:** alto y ancho, traje y sombrero blancos impecables. **Gallina:** un rasgo fijo que se reconozca de lejos.
+- Logo del canal en la etiqueta del bote de pintura.
