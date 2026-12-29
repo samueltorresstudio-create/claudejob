@@ -6,7 +6,7 @@ Cortes de imagen: 53,83 y 56,10 (el recuerdo de la frase 15). Momento especial: 
 |---|---|---|
 | **1 · 0,08-4,96** | Pinta un barrote de arriba abajo | |
 | 0,00-2,95 | La brocha baja despacio por el barrote | brocha húmeda, un roce largo y continuo |
-| 3,1-4,9 | Vuelve a subir y repasa; mira a los que esperan detrás | roce más corto, goteo |
+| 3,2-4,9 | Repasa el mismo barrote de arriba abajo, pegado, sonriendo | otro roce largo y tranquilo, goteo |
 | **2 · 5,34-9,14** | El guardia se apoya | |
 | 5,4-6,0 | Pasos del guardia por el pasillo | botas |
 | 6,05 | Apoya la espalda en la reja | golpe blando, pegajoso, y reja que vibra |

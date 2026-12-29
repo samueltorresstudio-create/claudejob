@@ -26,3 +26,4 @@ Guárdalos en texto plano en `archivoraro_archivo/textos/publicar_NN_nombre.txt`
 Los textos en bloques separados, listos para copiar, la ruta de la portada y su segundo. No publiques nada, no hagas commit ni toques `CONTEXTO.md`.
 
 ## Lo aprendido (lo añade el director con cada queja nueva)
+- 107: la portada va SIN rótulo aunque el encargo pida texto; el comentario para fijar no destripa nada del final.

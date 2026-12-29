@@ -6,7 +6,7 @@ TÍTULO YOUTUBE:
 Pintó los barrotes de su celda… y nadie volvió a tocarlos
 
 DESCRIPCIÓN YOUTUBE:
-Un preso pinta los barrotes de su celda todas las mañanas. El primer guardia que se apoya se va con rayas en la espalda, y desde entonces nadie se acerca a la reja. Le han caído veinte años por robar una gallina… que era suya. Y por las noches se oye un ruidito. Historia de ficción.
+Le han caído veinte años por robar una gallina… que era suya, y ahora pinta los barrotes de su celda todas las mañanas. El primer guardia que se apoya se va con rayas en la espalda. Y por las noches se oye un ruidito. Historia de ficción.
 
 #shorts #animacion #historiasabsurdas #carcel #fuga #humor #ficcion #archivoraro
 
@@ -18,7 +18,9 @@ Pintó los barrotes de su celda… y nadie volvió a tocarlos
 #historiasabsurdas #animacion #carcel #fuga #humor #stickman #ficcion #archivoraro
 
 COMENTARIO PARA FIJAR:
-¿Tú qué habrías hecho en el sitio del guardia viejo: callarte o avisar al alcaide?
+Veinte años por robar su propia gallina… ¿quién es aquí el ladrón, el preso o el alcaide?
 
 PORTADA:
-Pendiente (se hace con el vídeo): proyectos/107_barrotes/portada/portada_107.jpg
+proyectos/107_barrotes/portada/portada_107.jpg (1080x1920, con el rótulo TIENE UN PLAN).
+No sale de un segundo del vídeo: es una foto hecha aparte con el motor y los personajes del 107 (portada/variantes.json, foto_portada.py y texto.py).
+Sin rótulo: portada/opciones/portada_107_sin_texto.jpg. Otras opciones: opciones/portada_107_b_contento.jpg y opciones/portada_107_c_dos_guardias.jpg
