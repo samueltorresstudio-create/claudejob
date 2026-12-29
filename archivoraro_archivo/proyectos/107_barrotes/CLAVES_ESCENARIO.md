@@ -72,3 +72,5 @@ Objetos de mano (`oL`/`oR`): `barrote107` {boca: 1 arriba · −1 abajo · 2 las
 
 - `limpio:1` en el preso: sin la mancha de pintura en la mejilla (OBLIGATORIO en el juicio: todavía no ha pintado nada).
 - La grieta ya no es un zigzag regular (parecía una costura): pasos desiguales. Mismas claves.
+
+- `lupa.tapa` 0..1 (nuevo): la pintura baja desde y=1.67 hasta y=1.02 y cierra el corte. Borde de la pintura en y = 1.67 − 0.65·tapa: ahí va la brocha.
