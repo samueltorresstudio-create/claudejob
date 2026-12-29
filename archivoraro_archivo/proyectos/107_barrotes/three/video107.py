@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# video107.py — VÍDEO ENTERO del 106 «La puerta pintada» (sin voz: tiempos calculados; con voz, voz107.json = [[ini, fin, palabra, línea]…] en esta carpeta).
+# video107.py — VÍDEO ENTERO del 107 «Los barrotes» (sin voz: tiempos calculados; con voz, voz107.json = [[ini, fin, palabra, línea]…] en esta carpeta).
 # python3 video107.py frames | words | plan | key "t1,t2,…" [sub] | rango "f0-f1/paso,…" [sub]
 # Toda la celda en una toma; un corte a su casa. escenas107.py = qué hace cada uno; aquí, el motor: guion, cámara, muelles.
 import json, math, sys, os, re, random
@@ -29,26 +29,26 @@ def kl(t, K):   # llaves con velocidad continua (Hermite monótono); valores sue
     i = max(j for j in range(n - 1) if T[j] <= t); h = T[i + 1] - T[i]; u = (t - T[i]) / h; return (2 * u ** 3 - 3 * u * u + 1) * X[i] + (u ** 3 - 2 * u * u + u) * h * m[i] + (3 * u * u - 2 * u ** 3) * X[i + 1] + (u ** 3 - u * u) * h * m[i + 1]
 r3 = lambda v: [round(x, 4) for x in v]
 # ================= guion: (texto, segundos, pausas tras la palabra n, hueco tras la frase) =================
-LINES = [      # guion v1 del 106
- ("Pintó una puerta en la pared de su celda… y pidió que no entraran sin llamar.", 4.85, {8: .30}, .30),
- ("El guardia se ríe, porque detrás solo hay dos metros de piedra… y cuarenta años de condena.", 5.0, {3: .10, 10: .30}, .30),
- ("Pero a la semana, la puerta ya tiene pomo, mirilla y felpudo… y al mes, hasta timbre.", 5.0, {3: .10, 11: .34, 14: .10}, .32),
- ("Al alcaide le hace tanta gracia que le regala la pintura, y él solo pide otra sábana:", 4.9, {10: .16}, .20),
- ("«Para no manchar.»", 1.05, {}, .46),
- ("Hasta que una mañana, el guardia se asoma… y la celda está vacía.", 4.0, {3: .14, 7: .36}, .34),
- ("Entran todos corriendo, y uno llama al timbre:", 2.55, {2: .10}, .34),
- ("«No abre nadie.»", 1.05, {}, .36),
- ("Los perros huelen el felpudo, el alcaide mira por la mirilla… y alguien estornuda.", 4.5, {4: .10, 10: .30}, .26),
- ("«Salud.»", .55, {}, .50),
- ("Así que llaman a un cerrajero, que la mira un buen rato:", 3.2, {5: .10}, .50),
- ("«Está pintada. Son noventa euros.»", 2.1, {1: .30}, .44),
- ("Entonces… ¿por dónde ha salido?", 1.75, {0: .26}, .36),
- ("Por ningún sitio.", 1.0, {}, .34),
- ("Resulta que pintó dos cosas: la puerta, para que todos la miraran… y la sábana, igualita que la pared, con él detrás.", 6.6, {4: .10, 6: .06, 11: .26, 14: .08, 18: .10}, .50),
- ("Como no podía abrir la puerta de verdad… pintó una de mentira, y se la abrieron ellos.", 4.95, {7: .30, 11: .10}, .34),
- ("Y mientras discuten la factura, él sale… llevándole las herramientas al cerrajero.", 4.4, {4: .08, 6: .30}, .34),
- ("Pero al llegar a su casa, no encuentra las llaves.", 2.9, {5: .10}, .34),
- ("Así que saca el pincel.", 1.5, {}, .10)]
+LINES = [      # guion v2 del 107, aprobado; si la voz dice otra cosa, manda la voz
+ ("Pintó los barrotes de su celda todas las mañanas… y nadie volvió a tocarlos.", 4.7, {8: .30}, .30),
+ ("Un guardia se apoya en la reja… y se va con rayas en la espalda:", 4.0, {6: .34}, .30),
+ ("«¿Cuántos años te han caído?»", 1.6, {}, .44),
+ ("Al preso, veinte, por robar una gallina… que era suya.", 3.4, {2: .10, 6: .34}, .28),
+ ("El alcaide se la quedó como prueba, y desayuna sus huevos.", 3.4, {6: .14}, .34),
+ ("Él sigue pintando, pero por las noches se oye un ruidito:", 3.3, {2: .12}, .50),
+ ("«Ratones», dice el guardia más viejo.", 2.2, {0: .14}, .34),
+ ("Hasta que el alcaide estira la mano hacia los barrotes… y el viejo lo para:", 4.4, {9: .36}, .26),
+ ("«Señor, que el traje es blanco.»", 1.9, {0: .12}, .44),
+ ("Y al año, el preso agarra un barrote… y lo parte como una galleta.", 4.2, {2: .12, 6: .50}, .60),
+ ("Porque cada noche rascaba el hierro con una cuchara, y cada mañana lo tapaba con pintura.", 5.0, {8: .16}, .28),
+ ("Como no podía abrir una reja de hierro… se hizo una de pintura.", 3.9, {7: .34}, .32),
+ ("Corre a la salida, pero esa puerta sí es de hierro… y detrás suenan unas llaves.", 4.7, {3: .14, 9: .40}, .34),
+ ("Es el viejo.", .8, {}, .28),
+ ("Aquel día, la pintura estaba seca.", 2.1, {1: .12}, .36),
+ ("Le abre, y le devuelve la gallina:", 2.1, {1: .16}, .30),
+ ("«El alcaide ya ha desayunado bastante.»", 2.2, {}, .40),
+ ("Por la mañana, el alcaide agarra la reja… y se queda con ella en la mano.", 4.2, {2: .12, 6: .40}, .36),
+ ("Y ese día, toda la cárcel pidió pintura.", 2.5, {2: .12}, .10)]
 def reparte(txt, t0, d, l, pa):
     ws = txt.split(); peso = [len(re.sub(r"\W", "", w)) ** .75 + 1.1 + (2.6 if w[-1] in "….:»" or w.endswith("!»") else 1.2 if w[-1] in ",?" else 0) for w in ws]; k = d / sum(peso); out = []; t = t0
     for j, (w, p) in enumerate(zip(ws, peso)): out.append([round(t, 3), round(t + p * k * .92, 3), w, l]); t += p * k + pa.get(j, 0)
