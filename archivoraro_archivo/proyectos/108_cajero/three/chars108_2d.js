@@ -143,14 +143,17 @@
     hj: { H: { sx: .94, sy: .94, k: .06 }, B: [120, 150, 160, 560], leg: 620, lx: 70, c: '#f0c24e', hat: 1.04, hr: 0, brow: '#8a5416' },
     tr: { H: { sx: .92, sy: 1.06, k: .0 }, B: [172, 186, 184, 860], leg: 860, lx: 66, c: '#33405f', hat: 1.04, hr: 0, brow: '#1f1c2c', piel: pinta, bota: BO } };
   window.PJN108 = { N, ROPA: ROPA8, ROPAT, BIG: {} };
+  window.T108 = { K0, st, NU, r1, VE, VEO, BL, V, L, bultos, caracol, oreja, tira, ojoCanal };      // piezas de dibujo que usa multitud108.js
   window.PJNEXT0 = { la: gafas, ab: x => [-1, 1].map(l => `<path d="M${r1(x.sp(l * 206))},${x.oy - 14} l${l * 34},-14 M${r1(x.sp(l * 208))},${x.oy + 14} l${l * 36},6" fill="none" stroke="#a49db4" stroke-width="11" stroke-linecap="round"/>`).join(''), vi: x => moflete(x) + pecas(x) };
 
   // ================= REPARTO =================  H = metros que miden 1700 unidades del dibujo
-  const en = (H, w) => ({ tipo: 'normal', equip: [], ropa: 'v108', pal: 'V108', H, medidas: { wt: 230, wm: 240, wb: 230, h: N[w].B[3], pierna: N[w].leg, lx: N[w].lx }, sleeve: '#888', brow: '#241814', faceTop: null, tope: 560, hat: GOR[w] });
+  const en = window.ALTA108 = (H, w, hat) => ({ tipo: 'normal', equip: [], ropa: 'v108', pal: 'V108', H, medidas: { wt: 230, wm: 240, wb: 230, h: N[w].B[3], pierna: N[w].leg, lx: N[w].lx }, sleeve: '#888', brow: '#241814', faceTop: null, tope: 560, hat: hat || GOR[w] });
   PAL82.V108 = ['#8a8494', '#7a7484', '#5c5668', '#20202c', '#a9a3b4', '#d8d3dc']; ROPA.v108 = () => '';
   const ALTO = { la: 1.46, je: 1.52, vi: 1.52, af: 1.42, ab: 1.46, pa: 1.48, hj: 1.0, tr: 1.46 };
   for (const w in N) CAST82[w] = en(ALTO[w], w);
   CAST82.gorraVi = { ...CAST82.vi };      // la gorra suelta (hatOf: 'gorraVi')
   // mano que cae en (dx, dy) metros desde los pies (dx a la derecha de la pantalla). lado 'L' (izquierda de la pantalla) o 'R'; delante = 1 por delante de la cabeza
   window.MANO108 = (w, lado, dx, dy, delante = 1) => { const K = CAST82[w], m = K.medidas, s = 1700 / K.H, X = 595 + dx * s, Y = 2100 - dy * s; return { d: lado === 'L' ? [305 - X, Y - (2294 - m.h - m.pierna)] : [X - 888, Y - (2304 - m.h - m.pierna)], hand: 'fist', front: delante }; };
+  // la multitud (h01…h24 y «grupo») va en su propio archivo; se carga justo aquí, antes de objetos108.js y de pjn.js
+  document.write('<script src="multitud108.js"></' + 'script>');
 })();

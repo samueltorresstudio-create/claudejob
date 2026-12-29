@@ -1,6 +1,6 @@
 # motor108.py — (lo carga video108.py; viene de motor102.py) medidas del reparto, manos, piernas, muelles y cámara.
-MD0 = dict(pr=(1.52, 800, 760), g1=(1.60, 860, 580), g2=(1.46, 820, 860), gv=(1.50, 860, 640), al=(1.62, 890, 670), ju=(1.52, 820, 620), p1=(1.58, 850, 560), p2=(1.48, 840, 820), p3=(1.50, 740, 540))      # alto, h del cuerpo, pierna: igual que chars108_2d.js
-MD = MD0; LX = dict(pr=74, g1=132, g2=58, gv=92, al=132, ju=96, p1=130, p2=60, p3=80)
+MD0 = dict(la=(1.46, 800, 890), je=(1.52, 800, 650), vi=(1.52, 800, 760), af=(1.42, 820, 880), ab=(1.46, 790, 700), pa=(1.48, 800, 760), tr=(1.46, 860, 860), hj=(1.0, 560, 620))      # alto, h del cuerpo, pierna: igual que chars108_2d.js (CLAVES_REPARTO.md)
+MD = MD0; LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 def suelo(x, z): return 0.
 def ejes(c):   # c = [px,py,pz,lx,ly,lz,fov,roll]
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)) or 1; f = [v / n for v in f]

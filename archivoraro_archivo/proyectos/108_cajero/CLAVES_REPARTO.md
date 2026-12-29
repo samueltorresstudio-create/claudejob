@@ -59,6 +59,61 @@ LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 - **Bufanda en alto con las dos manos:** `oL: {k: 'bufanda108', s, x: w/2, y: 0}` y la otra mano a `w·s·H/1700` metros.
 - Números dibujados a mano: `NUM108(texto, x, y, escala, color, grosor)` (0-9, € y %). Vale para el contador de 3.000 y los carteles.
 
+## LA MULTITUD (`three/multitud108.js`, 29-12-2026)
+24 hinchas, `h01`…`h24`, cada uno con su cuerpo, pelo o gorro, prenda, cara y lo que lleva en la mano. De frente y de espaldas (`nuca: 1`). Hojas: `b_multitud.jpg`, `b_multitud_espaldas.jpg`, `b_cola.jpg`; en la calle de verdad: `b_cola_calle.jpg` (44) y `b_entrada_calle.jpg` (50).
+
+**Uno suelto:** `{who: 'h07', id: 'x1', foot: [x, 0, z], modo: 'cola', t}`. Sin poner `pose` ni cara: ya trae las suyas (si se ponen `pose`, `face`, `look`, `oR`, `legIK`…, mandan esas).
+- `modo`: `'cola'` (cambia el peso, mira a los lados) · `'anda'` · `'anima'` (salta con los brazos arriba) · sin `modo`, quieto. `t` = segundos. Cada `id` va a su ritmo: que el `id` no cambie de un fotograma a otro.
+- `af`, `ab`, `pa` y `tr` también aceptan `modo`; sin él siguen como siempre.
+
+**Muchos a la vez: `grupo`.** Varios en una sola pasada, cada uno en su sitio según la cámara, con su sombra de contacto:
+```
+{who: 'grupo', id: 'g0', foot: [x, 0, z], modo: 'cola', t, gente: [{who: 'h08', p: [dx, 0, dz]}, {who: 'h01', p: [dx, 0, dz], nuca: 1, face: 'k_rabia'}, …]}
+```
+- `p` = metros desde el `foot` del grupo. Poner el `foot` en el centro de los suyos. `modo`, `t` y `nuca` del grupo valen para todos salvo que uno lleve el suyo.
+- De 3 a 5 por grupo, y que no ocupe más de 3,5 m de ancho (la sombra que echan en el suelo se recorta ahí) ni más de 1 m de fondo (se ordenan y se tapan con el 3D como si fueran uno). En la cola, de 4 en 4 seguidos; en la entrada, por filas.
+- `eje: [ax, az]` = hacia dónde queda la derecha de la cámara; solo hace falta en una foto suelta, para la sombra del suelo. En vídeo lo saca del fotograma anterior.
+- Quien tenga que hacer algo concreto o salir en primer plano, suelto; el resto, en grupos.
+- Tiempo medido por foto (con el escenario y sin la carga): 12 sueltos 10,4 s · 44 en grupos de 4, 10,4 s · 50 en 15 grupos de 3-4, 11,8 s. Por eso no hay versión sencilla aparte.
+
+**Orden de la cola:** `COLA108(i)` (en el navegador) = quién va en el puesto i; no se repite nadie en 28 puestos. La misma lista para `escenas108.py`:
+```python
+COLA = 'h17 h14 h08 h01 af h23 h20 h11 h02 h22 h12 h16 ab h07 h21 h13 h10 h24 h15 tr h03 h06 h18 h04 h05 pa h19 h09'.split()
+```
+Separación buena: 0,62 m a lo largo y ±0,28 m a los lados.
+
+| who | quién | H | calva (m) | en la mano |
+|---|---|---|---|---|
+| h01 | ancho, gorro de lana con pompón y barba negra | 1.5 | 1,88 | mano de goma |
+| h02 | alta, coleta rubia, sudadera azul y mochila | 1.43 | 1,99 | móvil |
+| h03 | mayor, cortinilla, gafas, jersey de rombos y bufanda | 1.49 | 1,87 | – |
+| h04 | embarazada, melena castaña, pelota en la barriga | 1.45 | 1,94 | entrada |
+| h05 | flaco, cresta verde, cazadora negra, cara pintada | 1.45 | 1,99 | bocina |
+| h06 | mayor, pañuelo verde y abrigo crudo | 1.49 | 1,85 | bandera |
+| h07 | forzudo rapado con bigote y bombo | 1.46 | 1,95 | maza |
+| h08 | flaca, trenzas pelirrojas y peto vaquero | 1.45 | 1,97 | banderín |
+| h09 | alto, rastas, perilla, camiseta blanca del 5 | 1.44 | 2,03 | bufanda |
+| h10 | mayor, media melena blanca, gafas, abrigo rosa y bolso | 1.49 | 1,85 | – |
+| h11 | ancho, chistera a rayas, barba pelirroja, cuadros | 1.5 | 1,88 | bocadillo |
+| h12 | alta, rizos rubios, vestido de lunares | 1.43 | 1,99 | – |
+| h13 | alto, chubasquero amarillo con capucha | 1.44 | 2,03 | móvil |
+| h14 | mayor, sombrero de pescador, bigote blanco, prismáticos | 1.49 | 1,87 | – |
+| h15 | ancha, dos moños, camiseta verde del 3 | 1.49 | 1,87 | bufanda |
+| h16 | flaco, pelo de punta, perilla, chándal y mochila | 1.45 | 1,99 | entrada |
+| h17 | alta, media melena azul, cazadora granate | 1.43 | 1,99 | – |
+| h18 | forzudo, gorra al revés, barba castaña, sudadera | 1.46 | 1,95 | bandera |
+| h19 | mayor, gorro de lana blanco, pelo blanco, chaleco | 1.49 | 1,85 | bocadillo |
+| h20 | alto, raya al lado, gafas, camisa azul | 1.44 | 2,03 | periódico |
+| h21 | flaca, melena negra con diadema, camiseta antigua | 1.45 | 1,97 | bocina |
+| h22 | ancho, cortinilla, barba gris, peto de trabajo | 1.5 | 1,88 | – |
+| h23 | ancha, coleta negra, chubasquero verde y bolso | 1.49 | 1,87 | móvil |
+| h24 | flaco, gorra verde al revés, pecas, jersey | 1.45 | 1,99 | mano de goma |
+
+Todos entre 1,85 y 2,03 m de calva (el más bajo, al 91 % del más alto) y con pierna ≥ 680.
+
+Objetos nuevos (`objetos108.js`): `bandera108` (`m` −1..1 ondea, `v: 1` blanca; lleva el ojo del canal), `bocina108`, `manaza108` (mano de goma abierta, `v: 1` blanca), `entrada108`, `maza108`.
+Añadir otro hincha: una línea en `LISTA` de `multitud108.js`. Cuerpos en `CUERPO`, cabezas en `PELO`, ropa en `PRENDA`, cara en `CARA`, complementos en `COMP`.
+
 ## CARRETILLA ROJA: quién la hace
 Está hecha en 2D, de lado, con la misma tinta que los guantes. **2D si la cámara va de lado (plano 1, la ladrona paseando el cajero); 3D del decorador A si la cámara gira más de ±25° o la carretilla va subida al camión.** Al escribir esto A no había dejado escrita la suya. Si se usan las dos: rojo `#cf4338`, brillo `#f58d7c`, goma `#3a3d4a`, y nunca en el mismo plano.
 - Mide 1700 unidades = H; con H 1.5 hace 1,04 m de alto de pie y la pala sale 0,28 m.
@@ -67,11 +122,12 @@ Está hecha en 2D, de lado, con la misma tinta que los guantes. **2D si la cáma
 - Empuñadura: `EMP108(gir)` en unidades del dibujo. Con H 1.5 y gir 24 queda 0,53 m detrás del eje y a 0,90 m del suelo. Ella, 1,0 m detrás del eje: L (.44, .90) y R (.49, .91), las dos con `{k: 'nada'}`. Comprobado sin cajero en `b_carretilla.jpg`; con el cajero 3D encima, NO probado.
 
 ## Cambios en pjn.js
-Fuera el reparto, la ropa y los bigotes del 107. Ganchos nuevos, que cada personaje usa desde `chars108_2d.js`: `bajo`, `gaf: 3`, `ojx`, `cejD`, `cy`, `ck`, `piel`, `tras`, `sobre`, `encima`, `carga`, `mano`, y `ch.sinP` (sin piernas). El resto del motor no cambia. `hoja_n.js` (hoja del 107) está sustituida por `hoja_b.js`.
+Fuera el reparto, la ropa y los bigotes del 107. Ganchos nuevos, que cada personaje usa desde `chars108_2d.js`: `bajo`, `gaf: 3`, `ojx`, `cejD`, `cy`, `ck`, `piel`, `tras`, `sobre`, `encima`, `carga`, `mano`, y `ch.sinP` (sin piernas). Al empezar `PJNdibuja`, `N[who].grupo` y `N[who].auto` (la multitud). El resto del motor no cambia. `hoja_n.js` (hoja del 107) está sustituida por `hoja_b.js`.
 
 ## Repintar
 ```
 bash three/sync.sh TALLER; cd TALLER
-for m in reparto caras objetos espaldas carretilla; do node hoja_b.js $m b_$m.jpg; done
+for m in reparto caras objetos espaldas carretilla multitud multitudN cola; do node hoja_b.js $m b_$m.jpg; done
+node hoja_b.js gestos g.jpg h02,h11      # esperar, andar y animar, de dos en dos
 node hoja_b.js ampliada x.jpg la,k_sorpresa,k_rabia,k_miedo      # caras muy ampliadas de uno
 ```

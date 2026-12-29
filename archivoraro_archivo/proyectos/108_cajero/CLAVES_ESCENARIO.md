@@ -48,8 +48,8 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 ## Los ocho baños
 - `lluvia`: reloj en baños. El baño i (0…7) toca suelo en i+1; su sombra sale desde i−1,6; polvo y adoquines hasta i+2,1. De 0 a 9,2 = toda la caída.
 - `banos: 8` = los ocho puestos. O uno a uno: `banos: [{x, y, z, rx, ry, rz, s, p, sombra, polvo, ver}, …]` (`p` = puerta 0..1, `s` = aplastarse).
-- `puertaB` 0..1: puerta del último. `ultimo` (7), `banosO` (orden de caída), `banosX` (mueve toda la fila).
-- Sitios: x = −3,675 + i·1,05, z 1,6. Vigilante sentado en el último: x 3,675, asiento y .62, z 1,42.
+- `puertaB` 0..1: puerta del último. `ultimo` (7), `banosO` (orden de caída), `banosX` (mueve toda la fila; **por defecto −3,675**, decidido por el director: el octavo cae sobre el cajero).
+- Sitios con esa fila: x = −7,35 + i·1,05, z 1,6 (el primero en −7,35, el octavo en 0). **Vigilante sentado en el octavo:** `foot` [−.03, .10, 1.72], `legIK` = `sent('vi', .50, 10)`, `noContacto: 1`; asiento a y .62. Así se le ven las piernas por delante del asiento (con z 1,42 quedaban tapadas).
 - Con baños se esconde sola la lona vertical de x 2,85, porque el baño que cae la atravesaba.
 
 ## Cajero rojo y garaje
@@ -67,24 +67,32 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 | 4, noche, farola nueva | a_8 | 5.0, 1.4, 10.4 | −2.75, 2.9, 0 | 61 |
 | 5, garaje | a_3 | 25.3, 1.6, 11 | 27.3, 1.15, 18 | 54 |
 | 6, emparedado | a_4 | 1.25, 1.5, 5.75 | .72, 1.55, 0 | 61 |
-| 7, aviso | a_5a | −7.4, 1.9, 6.4 | −1.9, 1.5, .6 | 60 |
-| 7, pico | a_5b | 4.5, .95, 8.6 | −1.3, 3.4, 1.4 | 66 |
-| 8, los ocho y la puerta | a_5c | 5.6, 1.0, 12.4 | .35, 2.6, 1.4 | 61 |
+| 7, aviso | a_5a | −3.9, 1.6, 6.9 | −6.0, 1.42, 1.9 | 56 |
+| 7, pico | a_5b | 2.2, 1.0, 8.2 | −2.9, 2.6, 1.5 | 66 |
+| 8, los ocho y la puerta | a_5c | 1.9, 1.0, 12.4 | −3.3, 2.6, 1.4 | 61 |
 | 9, gente llegando, desde arriba | a_12 | .5, 9.5, 15.5 | −4.2, 1.3, 1.2 | 52 |
 | 9, toda la calle | a_7 | −24, 28, 13 | 7, 0, 5 | 50 |
 | 10, cajero rojo | a_6 | −3.2, 1.65, 5.8 | 2, 1.9, 14 | 56 |
 | 10, rojo y principio de la cola | a_13 | −4.2, 3.3, 6 | 3.2, 1.6, 12.8 | 64 |
 | 10, la cola dobla la esquina | a_9 | 4.2, 2.6, 8.6 | 17, 1.6, 14 | 56 |
 
-Con personajes habrá que acercarse: la cabeza de quien habla, al menos un 25 % del ancho.
+**Con personajes: `three/boc108.py`** tiene, plano a plano, la cámara, los sitios, las posturas y los objetos de `bocetos/c_*.jpg`. Es el punto de partida del animador.
 
 ## Ojo
 - Las casas (o el estadio) del lado del sol no hacen sombra: es un truco para que la calle no quede a oscuras.
+- Al mirar desde la acera de enfrente hacia el estadio (cámara en z > 13), el cajero rojo queda de espaldas en medio: `hide: ['cajeroRojo']` si x está cerca de 0.
+- Ella al volante: de pie en [7.15, 0, 7.0] con el camión en [6, −.14, 6.7], `sinP: 1`, `zBias: 0`; se le ve la cabeza por la ventanilla.
 - Las letras pintadas (`letra`, `brocha`) no tienen las cifras 3 ni 5-9. Para números, `NUM108` del decorador B o el marcador.
 
 ## Repintar
 ```
 bash three/sync.sh TALLER; cp bocetos/a_estados.json TALLER/; cd TALLER
-PJN=1 TRAZO=1 node stills.js a_estados.json fotos                  # las 17, algo más de un minuto
+PJN=1 TRAZO=1 node stills.js a_estados.json fotos                  # las 16, algo más de un minuto
 PJN=1 TRAZO=1 node stills.js a_estados.json fotos a_4_emparedado   # solo una (≈20 s)
+```
+
+Con personajes (`c_*`):
+```
+cd TALLER; python3 boc108.py c.json; PJN=1 TRAZO=1 node stills.js c.json fotos          # todas (≈75 s)
+python3 boc108.py c.json c_04,c_08; PJN=1 TRAZO=1 node stills.js c.json fotos           # solo esas
 ```

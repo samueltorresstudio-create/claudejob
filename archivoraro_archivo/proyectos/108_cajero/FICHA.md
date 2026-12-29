@@ -1,5 +1,5 @@
 # 108 · EL MISMO CAJERO
-**Estado (29-12-2026): GUION v6 APROBADO («Ve haciendo bocetos»). BOCETOS EN MARCHA (reparto hecho, `bocetos/b_*`; retocando guantes de la señora y moño de la abuela; calle hecha, `bocetos/a_*`; el 8.º baño cae sobre el cajero; en marcha los bocetos con personajes `c_*` y la multitud). Falta su MP3.** Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
+**Estado (29-12-2026): GUION v6 APROBADO («Ve haciendo bocetos»). BOCETOS EN MARCHA (reparto hecho, `bocetos/b_*`; retocando guantes de la señora y moño de la abuela; calle hecha, `bocetos/a_*`; el 8.º baño cae sobre el cajero; 13 escenas con personajes `c_*` hechas y 24 hinchas `multitud108.js`; faltan las 3 de multitud (9, 10a, 10b) y corregir 2, 3, 5, 12 y la ceja del jefe en 7b y 7c). Falta su MP3.** Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
 Original: https://www.youtube.com/shorts/PkBXFM-UE_w · análisis de su guion y sus planos: `ORIGINAL.md`.
 Título propuesto (diecinueve, no diecisiete, por el usuario): **Robó el mismo cajero diecinueve veces… y siempre lo devolvió**.
 Motor de partida: `../107_barrotes/three`. Guion: `archivoraro_archivo/textos/guion_108_cajero.txt`.
@@ -12,3 +12,8 @@ Orden: guion (su «sí») → bocetos (su «sí») → su MP3 → vídeo entero.
 - 29-12-2026, sobre el guion v3 (bar, casa, cama, café, fachada volando): «¿Por qué no lo haces a la salida del estadio, como en una pared, y no dentro de un bar? Haz lo que sea como parecido al del vídeo en los escenarios, pero cambiándolo. En vez de que sea un mercado, sea un estadio… que no cambie tanto.» → MISMOS ESCENARIOS QUE EL ORIGINAL (`ORIGINAL.md`): calle, entrada, pared, camión, garaje, acera de enfrente. Tabla escena a escena en el guion. El decorador tiene que seguirla.
 - 29-12-2026, sobre el guion v5: «Ponle el localizador también. Pon también baños.» → localizador en vez de cámara y ocho baños en vez del portero hinchable (hacían lo mismo; se le ha dicho).
 - 29-12-2026, al ver el reparto: «En el vídeo del canal aparecen un montón de personajes a veces. En lo de la cola para la caja y para entrar.» → MULTITUD de verdad en dos planos: la gente llegando a la entrada (desde arriba, frase «En los puestos…») y la cola sin fin del cajero rojo («Trescientas personas en la cola»). 24 hinchas distintos por piezas (`h01`…`h24`) más los cuatro con nombre; 40-60 a la vez en pantalla. Al reparto no le ha puesto pegas.
+
+## Decisiones del director
+- El jefe NO ve nunca a la señora hasta el final (si no, se cae el remate). El vigilante sí, y la saluda siempre.
+- El 8.º baño cae sobre el cajero. El «10 €» del camión, medio tapado de barro hasta la escena 11.
+- Orden de trabajo de los bocetos: `ENCARGO_BOCETOS.md`. Cámaras y posturas de cada escena: `three/boc108.py`.
