@@ -1,5 +1,5 @@
 # 107 · LOS BARROTES
-**Estado (29-12-2026): MP3 RECIBIDO y ajustado** (`audio/voz107_original.mp3` → `voz107.wav`, 68,8 s, tiempos en `three/voz107.json`; coincide con el guion palabra por palabra). El guardia se ríe de verdad en 9,5-10,1 s: la carcajada se ve ahí. Plan plano a plano: `PLAN_ESCENAS.md`. Reparto y cárcel HECHOS y enviados al usuario (`bocetos/107_personajes_y_carcel.jpg`, `107_reparto.jpg`), sin respuesta todavía: se sigue sin esperar. En marcha a la vez: decorador fase 2 (juicio, despacho, puerta de la calle, rotura; claves en `CLAVES_ESCENARIO.md`) y animador (`three/escenas107.py`). Después: sonido, render, comprobador, revisor y entrega.
+**Estado (29-12-2026, 02:45 UTC): PINTÁNDOSE ENTERO.** Voz ajustada (68,8 s), animación cerrada (69,1 s, 2.073 fotogramas, 2 cortes), sonido hecho (`audio107.py`, −15 LUFS, sin escuchar), portada sin rótulo (`portada/portada_107.jpg`) y textos (`textos/publicar_107_barrotes.txt`) terminados. Falta: revisión, comprobador, montaje y entrega. Si la sesión se corta: `cd three; bash sync.sh TALLER; bash monta_todo.sh TALLER` lo rehace todo (render ≈40 min con 4 navegadores). Reparto y cárcel enviados al usuario, sin respuesta: se siguió sin esperar, como pidió.
 Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_archivo/textos/guion_107_barrotes.txt`.
 
 ## Qué ha pedido
