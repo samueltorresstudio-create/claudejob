@@ -129,7 +129,7 @@ def camara(t, PL):   # PL = [(inicio, dura, plano(t), opciones)…]
         v = funde(A, B, k, sua(lin(g[0], g[1], u)), o.get("vu", 0))
         if "ctr" in o: c1, c2 = o["ctr"]; P = [(1 - k) ** 3 * A[m] + 3 * k * (1 - k) ** 2 * c1[m] + 3 * k * k * (1 - k) * c2[m] + k ** 3 * B[m] for m in range(3)]; v = P + [v[3 + m] - v[m] + P[m] for m in range(3)] + v[6:]
         if "mira" in o:      # mientras viaja no pierde de vista un punto: (punto, entra del todo en u, empieza a soltarlo en u)
-            q, ue, us = o["mira"]; w = ss(0, ue, u) * (1 - ss(us, 1, u)); _, y0, p0, _, _ = ang(v); _, y1, p1, _, _ = ang(v[:3] + list(q) + v[6:]); y = y0 + ((y1 - y0 + pi) % (2 * pi) - pi) * w; e = p0 + (p1 - p0) * w; v[3:6] = [v[0] + math.sin(y) * math.cos(e) * 5, v[1] + math.sin(e) * 5, v[2] - math.cos(y) * math.cos(e) * 5]
+            q, ue, us, *u0 = o["mira"]; w = ss(u0[0] if u0 else 0, ue, u) * (1 - ss(us, 1, u)); _, y0, p0, _, _ = ang(v); _, y1, p1, _, _ = ang(v[:3] + list(q) + v[6:]); y = y0 + ((y1 - y0 + pi) % (2 * pi) - pi) * w; e = p0 + (p1 - p0) * w; v[3:6] = [v[0] + math.sin(y) * math.cos(e) * 5, v[1] + math.sin(e) * 5, v[2] - math.cos(y) * math.cos(e) * 5]
         v[6] += o.get("fov", 0) * hop(u)
     return v
 # ---------- objetos ----------

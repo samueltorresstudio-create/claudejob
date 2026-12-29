@@ -106,6 +106,9 @@ for t0, t1 in runs(relleno): avi(t0, t1, 'IMAGEN', 'plano «relleno»: casi todo
 # negro fuera del final, congelado
 neg = [tf(i) for i in range(NF) if lum[i] < 8 and tf(i) < DUR - 1.3]
 for t0, t1 in runs(neg): err(t0, t1, 'IMAGEN', 'imagen en negro fuera del final')
+# fotograma en blanco (107: la cámara rozaba el canto de una pared al cambiar de sala y nadie lo veía)
+_bl = (Y > 240).reshape(NF, -1).mean(1)
+for t0, t1 in runs([tf(i) for i in range(NF) if _bl[i] > .35 and (_bl[i] > 2 * np.median(_bl[max(0, i - 15):i + 16]) + .1)]): err(t0, t1, 'IMAGEN', 'fotograma casi en blanco: la cámara roza una pared o entra en ella')
 frz = [tf(i) for i in range(1, NF) if dn[i] < .05]
 for t0, t1 in runs(frz, 1.5 / FPS):
     if t1 - t0 >= 1.0: avi(t0, t1, 'IMAGEN', f'imagen congelada {t1 - t0:.1f} s (¿render atascado?)')
