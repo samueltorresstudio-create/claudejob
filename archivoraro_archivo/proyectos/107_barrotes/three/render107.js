@@ -1,4 +1,4 @@
-// render107.js — render del 106 por fotogramas. SIEMPRE con PJN y TRAZO (van puestos en la URL). Se lanza DENTRO del taller (o con WS=taller).
+// render107.js — render del 107 por fotogramas. SIEMPRE con PJN y TRAZO (van puestos en la URL). Se lanza DENTRO del taller (o con WS=taller).
 //   node render107.js prueba            → 3 fotogramas en prueba/ y el tiempo por fotograma
 //   node render107.js full [N]          → todos los fotogramas con N navegadores (2) en frames/; si se corta, se relanza igual y sigue donde iba
 //   node render107.js parte N K         → solo la parte K (0…N-1) de N: para repartir entre máquinas o sesiones
@@ -9,7 +9,7 @@ const E = process.env, D = E.WS || process.cwd(), mode = process.argv[2] || 'pru
 const ARGS = E.GPU === '1' ? ['--ignore-gpu-blocklist', '--enable-gpu', '--allow-file-access-from-files'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'];
 const url = f => 'file:///' + path.join(D, f).replace(/\\/g, '/').replace(/^\/+/, '');
 // la huella lleva también el código que dibuja: si cambia un decorado o un personaje, se repinta
-const COD = md5(['scene107.js', 'escenario107.js', 'comp107.html', 'pjn.js', 'fx107.js', 'chars107_2d.js', 'pinta107.js','objetos107.js','vida107.js','ayudas107.js'].map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'));
+const COD = md5(['scene107.js', 'escenario107.js', 'comp107.html', 'pjn.js', 'fx107.js', 'chars107_2d.js', 'pinta107.js','objetos107.js','vida107.js','ayudas107.js','salas107.js'].map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'));
 const S = JSON.parse(fs.readFileSync(path.join(D, E.FR || 'fV.json'), 'utf8')).map((s, i) => [s.idx ?? i, s]).filter(([i]) => i >= +(E.A ?? 0) && i <= +(E.B ?? 1e9)).filter((x, j) => j % +(E.K || 1) === +(E.I || 0));
 const fic = i => path.join(OUT, `f_${String(i).padStart(6, '0')}`), hu = s => md5(COD + JSON.stringify(s)), hecho = ([i, s]) => fs.existsSync(fic(i) + '.' + EXT) && fs.existsSync(fic(i) + '.h') && fs.readFileSync(fic(i) + '.h', 'utf8') === hu(s);
 async function pinta(list) {
