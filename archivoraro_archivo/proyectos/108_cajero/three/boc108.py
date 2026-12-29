@@ -1,6 +1,6 @@
 # boc108.py — BOCETOS CON PERSONAJES del 108 (bocetos/c_*): python3 boc108.py salida.json [nombre,nombre]; luego PJN=1 TRAZO=1 node stills.js salida.json carpeta
 # Un plano por escena de «LO QUE SE VE» del guion. Cámara, sitios y manos salen de motor108.py: ('w', punto) = la mano toca ese punto del mundo · ('l', dx, dy) = libre, en metros desde los pies.
-import json, math, sys, os; AQUI = os.path.dirname(os.path.abspath(__file__))
+import json, math, os, re, sys; AQUI = os.path.dirname(os.path.abspath(__file__))
 pi = math.pi; rad = math.radians; FPS = 30
 src = open(AQUI + '/motor108.py').read()
 def lin(a, b, t): return max(0, min(1, (t - a) / (b - a)))
@@ -65,7 +65,7 @@ def f05(C):
     f = [26.65, 0, 16.78]; return [per(C, 'la', f, ('l', -.15, .84), ('l', .15, .84), 'k_chulo', (.2, -.7), oL=dict(k='punto108', s=1.15, x=150, y=-40, l=260), oR=NADA, legIK=sent('la', .52, 14), cad=6),
         suelto('loc', 'localizador', [27.70, 1.11, 19.3], 2.7, 0, (0, 118), c=1, luz=1)]
 plano('c_05_garaje', (27.1, 1.35, 11.9), (27.45, 1.24, 18), 48, f05, puertaG=.60, garLuz=1, cargador=1, cajero=dict(en='garaje'))
-def f05b(C): return [per(C, 'je', [1.06, 0, 1.30], ('l', -.30, .62), ('l', .50, 1.22), 'k_susto', (-1, .5), lean=-9, legIK=dict(hip=[10, 26], L=[-40, 0], R=[60, 0], kneeOut=.5), oR=O('movil', .95, 6, on=1), gota=1, n=dict(tilt=-8)),
+def f05b(C): return [per(C, 'je', [1.06, 0, 1.30], ('l', -.30, .62), ('l', .50, 1.22), 'k_panico', (-1, .5), lean=-9, legIK=dict(hip=[10, 26], L=[-40, 0], R=[60, 0], kneeOut=.5), oR=O('movil', .95, 6, on=1), n=dict(tilt=-8)),
     suelto('loc', 'localizador', [-.02, 1.86, .52], 3.8, 0, (0, 118), c=1, lazo=1, bat=1, luz=0)]
 plano('c_05b_de_vuelta_cargado', (.55, 1.5, 5.6), (.52, 1.52, .8), 53, f05b, cajero={}, palotes=19)
 
@@ -87,7 +87,7 @@ def f08(C): return [per(C, 'vi', [-.03, .10, 1.72], ('l', -.25, .86), ('l', .23,
 plano('c_08_ocupado', (.15, 1.4, 7.1), (.60, 1.30, 1.6), 50, f08, ladrillos=1, banos=8, puertaB=1, palotes=19, final=1)
 
 # ---------- la multitud (multitud108.js): grupos de 4; el foot, en el centro de los suyos ----------
-COLA = 'h17 h29 h08 h01 h28 h37 af h31 h14 h30 h23 h35 h20 h26 h11 h47 h40 h22 h02 h27 h12 h33 h16 h44 ab h07 h34 h21 h46 h13 h41 h10 h25 h24 h39 h15 tr h36 h03 h38 h06 h43 h18 h45 h04 h32 h05 pa h42 h19 h48 h09'.split()
+COLA = re.findall(r"'(\w+)'", re.search(r'const ORD = \[(.*?)\];', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'multitud108.js')).read()).group(1))      # el mismo orden que COLA108(i) de multitud108.js
 for w, m in dict(h09=(1.44, 840, 880), h28=(1.43, 820, 880)).items(): MD[w] = MD0[w] = m      # medidas de los hinchas que hacen un gesto propio (CUERPO de multitud108.js)
 NC = len(COLA)
 def azar(i, s=0): v = math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - math.floor(v)
@@ -100,12 +100,12 @@ def grupos(C, L, n=4, **k):      # L = [(quién, x, z, {claves}), …] en orden 
         else: g.append(a)
     for j, g in enumerate(G):
         fx = sum(a[1] for a in g) / len(g); fz = sum(a[2] for a in g) / len(g); fy = sy(fz)
-        o.append(dict(who='grupo', id=k.get('id', 'g') + str(j), foot=r3([fx, fy, fz]), modo=k.get('modo'), t=k.get('t', 1.3), eje=r3([r[0] / q, r[2] / q]), zBias=.3, mTono=.22, gente=[dict(who=a[0], p=r3([a[1] - fx, sy(a[2]) - fy, a[2] - fz]), **a[3]) for a in g]))
+        o.append(dict(who='grupo', id=k.get('id', 'g') + str(j), foot=r3([fx, fy, fz]), modo=k.get('modo'), t=k.get('t', 1.3), eje=r3([r[0] / q, r[2] / q]), zBias=.3, mTono=.22, gente=[dict(dict(who=a[0], p=r3([a[1] - fx, sy(a[2]) - fy, a[2] - fz]), **(dict(oR=0) if a[0] == 'h01' else {})), **a[3]) for a in g]))
     px = [CAB.get(a[0], (1.7, .6))[1] * ejes(C)[4] / pr(C, [a[1], 1.65, a[2]])[2] for a in L]; print('  %d personas, cabezas de %d a %d px' % (len(L), min(px), max(px)), file=sys.stderr); return o
 
 # 9 · llegan a la fila de baños, no hay paso, y se giran hacia el cajero rojo: los de delante aún miran los baños, dos señalan, el letrero rojo asoma por detrás en primer término
 def f09(C):
-    L = []; i = 0; S = {(6, 2): 'h09', (6, 4): 'h28'}; G9 = [w for w in COLA if w not in S.values()]; ESP = {(0, 0), (0, 2), (0, 3), (0, 5), (0, 6), (1, 1), (1, 4), (1, 6), (2, 3)}
+    L = []; i = 0; S = {(6, 2): 'h09', (6, 4): 'h28'}; G9 = [w for w in COLA if w not in S.values()]; ESP = {(0, 0), (0, 1), (0, 2), (0, 3), (0, 5), (0, 6), (1, 1), (1, 4), (1, 6), (2, 3)}
     for f in range(7):
         n = 8 if f % 2 == 0 else 7
         for j in range(n):
@@ -127,7 +127,7 @@ def cola(C, x0, n, z=11.75, sep=.62, i0=0, esq=17.6, **k):      # sale del cajer
         if x < esq: x += sep
         else: zz += sep
     return grupos(C, L, 4, modo='cola', id=k.get('id', 'q'), suelto=k.get('suelto', 0))
-def f10a(C): return [per(C, 'af', [.66, 0, 11.40], ('l', -.34, 1.02), ('l', .50, 1.16), 'k_susto', (.7, .1), oR=O('tarjeta', 1.0), lean=-3, buf=-.3, n=dict(tilt=5))] + cola(C, 1.50, 28, z=11.5, gira=.85, suelto=6.4, sin=('af',))
+def f10a(C): return [per(C, 'af', [.66, 0, 11.40], ('l', -.34, 1.02), ('l', .50, 1.16), 'k_susto', (.7, .1), oR=O('tarjeta', .95, 8), lean=-3, buf=-.3, n=dict(tilt=5))] + cola(C, 1.50, 28, z=11.5, gira=.85, suelto=6.4, sin=('af',))
 plano('c_10a_diez_euros', (-3.5, 2.9, 8.7), (.34, 2.05, 11.6), 62, f10a, cuenta=10, solE=1)
 def f10b(C):      # uno ya está pagando, de espaldas a la calle, y siguen llegando: cuatro cruzan
     v = [dict(who=w, id='v%d' % i, foot=[x, -.14, z], modo='anda', t=t, nuca=1, zBias=.3, mTono=.22) for i, (w, x, z, t) in enumerate((('h14', -2.35, 8.25, .4), ('h32', -.95, 7.35, 1.1), ('h13', -.15, 8.55, 1.75), ('h05', 1.3, 8.0, 2.3)))]

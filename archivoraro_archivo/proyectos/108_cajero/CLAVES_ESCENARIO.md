@@ -38,7 +38,7 @@ Fotos: `bocetos/a_*.jpg`, todas juntas en `bocetos/a_hoja.jpg`. Estado y cámara
 ## Camión
 `camion: {p, ry, cola, morro, bota, rx, rz, giro, rueda, ruedaA, porton 0..1, tapa 0..1, faros, ver}`. Sin la clave, no hay camión.
 - `ry: 0` = mira a +x; `p` con y −.14. `cola` / `morro` = grados que se levanta de atrás / de delante.
-- `tapa`: barro sobre el «10 €» de la puerta (0 = entero, para el final; .5 al principio).
+- `tapa`: barro sobre el «10 €» de la puerta. **1 = número tapado, se ve solo el redondel rojo y dorado** (planos 1 y 4, para no destripar el final); 0 = limpio (11 y 12).
 - `rueda` = giro de todas, `ruedaA` = extra de las de atrás (patinan), `giro` = dirección.
 
 ## Carretilla (3D)
@@ -54,7 +54,7 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 
 ## Cajero rojo y garaje
 - `cuenta`: número del marcador (0…3000, de diez en diez). `rojoL`: brillo del letrero.
-- `puertaG` 0..1, `garLuz`. Cajero dentro: `cajero: {en: 'garaje'}` (28,25 · 17,5). Silla (26,65 · 17,05), alfombra (26,45 · 16,95), cesta (26,03 · 17,0), enchufe del localizador (27,43 · y .62 · 19,5); localizador suelto en [27.655, 1.10, 19.2], H 3.2: las clavijas caen en el enchufe.
+- `puertaG` 0..1, `garLuz`. Cajero dentro: `cajero: {en: 'garaje'}` (28,25 · 17,5). Silla (26,65 · 17,05), alfombra (26,45 · 16,95), cesta (26,03 · 17,0), enchufe del localizador (27,43 · y .62 · 19,5); balda (27,70 · y 1,11 · 19,4). `cargador: 1` = cable 3D enchufado, y el localizador suelto encima, sin `cable`: [27.70, 1.11, 19.3], H 2.7, pivot [0, 118]. `puertaG: .60` con `garLuz: 1` = persiana a medio bajar.
 
 ## Cámaras recomendadas (vertical, sin personajes)
 | Plano del guion | Foto | p | l | fov |
@@ -75,9 +75,13 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 | 10, cajero rojo | a_6 | −3.2, 1.65, 5.8 | 2, 1.9, 14 | 56 |
 | 10, rojo y principio de la cola | a_13 | −4.2, 3.3, 6 | 3.2, 1.6, 12.8 | 64 |
 | 10, la cola dobla la esquina | a_9 | 4.2, 2.6, 8.6 | 17, 1.6, 14 | 56 |
-| 9, 53 hinchas girados | c_09 | −3.2, 7.4, 14.6 | −3.55, .75, 4.9 | 44 |
-| 10, el susto de los 10 € | c_10a | −3.2, 3.1, 9.2 | .84, 1.62, 11.95 | 58 |
-| 10, la cola entera | c_10b | −6.4, 5.0, 5.8 | 3.85, 1.85, 11.9 | 59 |
+| 9, 52 hinchas girándose, letrero rojo asomando | c_09 | −.75, 6.9, 15.9 | −1.75, .85, 5.2 | 44 |
+| 10, el susto de los 10 € | c_10a | −3.5, 2.9, 8.7 | .34, 2.05, 11.6 | 62 |
+| 10, la cola entera | c_10b | −7.0, 5.0, 5.6 | 3.12, 1.85, 11.9 | 60 |
+| 4, cajero y farola a la vez | c_04a | 3.75, 1.25, 13.2 | 3.72, 1.95, 5 | 58 |
+| 5b, de vuelta y cargado | c_05b | .55, 1.5, 5.6 | .52, 1.52, .8 | 53 |
+| 11, la dueña y el cajero rojo | c_11 | 2.32, 1.5, 3.75 | 2.22, 1.72, 9 | 64 |
+| 12, los tres junto al camión | c_12 | 2.58, 1.5, 15.4 | 2.58, 1.95, 10 | 66 |
 
 **Multitud** (`grupos` y `cola` en `boc108.py`): un `grupo` no puede tener más de 0,9 m de fondo hacia la cámara, o su lienzo corta las botas del que va delante; los más cercanos van solos (`suelto=`, en metros). La cola sale de x .8, z 11,75, separación .62, y dobla en x 20,4.
 
@@ -86,7 +90,9 @@ Hay otra en 2D del decorador B (`carretilla108`). De lado, la suya; si la cámar
 ## Ojo
 - Las casas (o el estadio) del lado del sol no hacen sombra: es un truco para que la calle no quede a oscuras.
 - Al mirar desde la acera de enfrente hacia el estadio (cámara en z > 13), el cajero rojo queda de espaldas en medio: `hide: ['cajeroRojo']` si x está cerca de 0.
-- Ella al volante: de pie en [7.15, 0, 7.0] con el camión en [6, −.14, 6.7], `sinP: 1`, `zBias: 0`; se le ve la cabeza por la ventanilla.
+- Ella al volante: de pie en [7.12, 0, 7.0] con el camión en [6, −.14, 6.7] y `cola: 12`, `sinP: 1`, `zBias: 0`; manos en el volante: [7.80, 1.36, 6.86] y [7.80, 1.42, 7.18].
+- Planos 11 y 12: el camión está en el mismo sitio, [4.18, −.14, 8.6] con `ry: pi` (morro hacia el cajero rojo). En el 11 la cámara está en la acera del estadio; en el 12, en la de enfrente.
+- Cadena alrededor del cajero: `vuelta(y)` en `boc108.py`.
 - Las letras pintadas (`letra`, `brocha`) no tienen las cifras 3 ni 5-9. Para números, `NUM108` del decorador B o el marcador.
 
 ## Repintar
