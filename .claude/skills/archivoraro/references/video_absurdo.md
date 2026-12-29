@@ -15,6 +15,9 @@ Cuando el usuario diga solo «empieza el vídeo de X» o «haz el guion de X», 
 3. **Llega su MP3** → vídeo entero, revisado, con portada y textos.
 Se trabaja con el equipo de agentes (`equipo.md`). El clip de prueba y el del momento especial siguen la regla de `SKILL.md` (se le enseñan y se espera su opinión), salvo que él diga que se haga entero. Todo a GitHub en cada paso.
 
+## La entrega
+- **⛔ ENLACE DEL ORIGINAL (el usuario, 29-12-2026: «siempre que hagamos este tipo de vídeos, cuando me des el vídeo nuestro pon el enlace del original»):** en cada mensaje en que se le pase un vídeo nuestro basado en otro (también montajes a medias), poner el enlace completo del original: `https://www.youtube.com/shorts/ID`. El ID está en la línea ORIGEN del guion y en `ideas_guardadas.md`; al elegir una idea, apuntar siempre ahí su enlace.
+
 ## La historia
 - **Inventada**, sin problema: «no tienen que ser reales». Lo que tiene que aguantar es la lógica.
 - Un hombre solo y corriente contra algo enorme, con un motivo personal si la idea lo tiene.

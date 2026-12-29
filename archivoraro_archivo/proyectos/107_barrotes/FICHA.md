@@ -35,3 +35,5 @@ Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_arch
 - **Preso:** uniforme crema con rayas verticales del MISMO rojo; por eso las rayas en la espalda del guardia se leen como «parece un preso». Guardias de uniforme claro caqui verdoso, para que la raya cante.
 - **Guardia viejo:** capa (de ahí sale la gallina), farol, manojo de llaves. **Alcaide:** alto y ancho, traje y sombrero blancos impecables. **Gallina:** un rasgo fijo que se reconozca de lejos.
 - Logo del canal en la etiqueta del bote de pintura.
+
+Original en el que se basa: https://www.youtube.com/shorts/8S33JTpQq24 (Decktales1). Ponerlo en la entrega. 29-12: se le pasó el primer montaje antes del comprobador, a petición suya; sin opinión todavía.
