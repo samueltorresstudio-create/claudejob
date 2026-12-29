@@ -1,5 +1,17 @@
 # 108 · EL MISMO CAJERO
-**Estado (29-12-2026, 14:45 UTC): PINTÁNDOSE ENTERO.** MP3 recibido y ajustado (`audio/voz108.wav`, 70,1 s; vídeo de 70,67 s, 2.120 fotogramas); bocetos dados por buenos (mandó el MP3 sin poner pegas). Animación cerrada y mirada por el director en tiras: `three/escenas108_a.py` (0-34,63) y `escenas108_b.py` (34,63-70,67), cortes en 34,63 y 62,57, 0 errores en `pruebas_escena`. Portada (enviada, sin opinión) y textos hechos. Falta: sonido (`audio108.py`, en marcha), montaje, comprobador, revisor y entrega. Si la sesión se corta: `cd three; bash sync.sh TALLER; bash monta_todo.sh TALLER`. Plan: `PLAN_ESCENAS.md`; sonidos: `three/SUCESOS108_A.md` y `_B.md`. Calle `a_*`, reparto `b_*`, escenas `c_*`. Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
+**Estado (29-12-2026, 15:55 UTC): VÍDEO ENTERO MONTADO CON VOZ Y ENVIADO AL USUARIO (`video/108_cajero_con_voz_VER.mp4`) CON LA LISTA DE FALLOS: ESPERA QUE DECIDA CUÁLES SE ARREGLAN.** No arreglar nada antes. 70,67 s, 2.120 fotogramas, −15 LUFS (sin escuchar), cortes en 34,63 y 62,57. Bocetos dados por buenos porque mandó el MP3 sin poner pegas. Portada (enviada, sin opinión) y textos (`textos/publicar_108_cajero.txt`) hechos. Los fotogramas pintados están solo en la nube: si se cierra la sesión, `cd three; bash sync.sh TALLER; bash monta_todo.sh TALLER` lo rehace (≈1 h). Plan: `PLAN_ESCENAS.md`; sonidos: `three/SUCESOS108_A.md` y `_B.md`; revisión completa: `REVISION_CON_VOZ.txt`.
+
+## Fallos encontrados (numerados como en la lista que tiene el usuario)
+1. 52,90: un fotograma tapado, la cámara atraviesa una maceta (1587).
+2. 21,4-23,0: la cadena y el candado aparecen ya puestos en la farola (643-692).
+3. 59,2-59,9: ella sale del camión atravesando el volante y el parabrisas (1774-1800).
+4. 25,3: el cajero ya está en su sitio antes de que vuelva la farola (756-790).
+5. 16,4 y 19,6: el bocadillo le tapa el ojo al morder (489-497, 585-593).
+6. 46,4-48,2: el vigilante parece de pie en el baño, le asoma la gorra con la puerta cerrada y pone LIBRE (1393-1449).
+7. 56,1 y 57,5: el subtítulo pisa una cara (1678-1688, 1723-1730).
+8. 4,1-4,8: suelta la carretilla y le sigue sola (124-146).
+9. Pequeños: poste por delante 12,1 (362-364); cierra el cajero sin tocarlo 13,8 (410-417); giro en un fotograma 28,7 (857-866); piernas en X 38,1 · 42,5 · 44,2 · 44,5 · 60,6 · 61,0; móvil que sale sin bolsillo 28,6 · 30,8 · 37,2.
+
 Original: https://www.youtube.com/shorts/PkBXFM-UE_w · análisis de su guion y sus planos: `ORIGINAL.md`.
 Título propuesto (diecinueve, no diecisiete, por el usuario): **Robó el mismo cajero diecinueve veces… y siempre lo devolvió**.
 Motor de partida: `../107_barrotes/three`. Guion: `archivoraro_archivo/textos/guion_108_cajero.txt`.
