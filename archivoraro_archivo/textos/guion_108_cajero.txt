@@ -1,12 +1,12 @@
 108 «EL MISMO CAJERO» · GUION v5 (29-12-2026): MISMOS ESCENARIOS QUE EL ORIGINAL, EN UN ESTADIO. PENDIENTE DEL «SÍ» DEL USUARIO.
-206 palabras (sin contar corchetes), unos 71 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
+200 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
 Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 Está en la puerta de un estadio, es el único sin comisión, y antes de cada partido desaparece. Al acabar, vuelve… con los treinta mil euros dentro.
 
-El jefe del estadio está desesperado, pero el vigilante no ve el problema:
+El jefe está desesperado, pero el vigilante no ve el problema:
 
 [deadpan] «No falta dinero, no falta cajero… ¿Dónde está el robo?»
 
@@ -14,17 +14,17 @@ Así que el jefe lo encadena a una farola… y un camión se lleva las dos cosas
 
 Esconde una cámara dentro… y graba noventa minutos de un garaje a oscuras.
 
-Entonces lo empotra en la pared, con ladrillos, y el día de la final el cajero sigue ahí. El jefe se pone a bailar.
+Entonces lo empotra en la pared, y el día de la final el cajero sigue ahí. El jefe se pone a bailar.
 
 Hasta que algo empieza a inflarse.
 
-Un portero hinchable de diez metros, sentado justo delante del cajero. El vigilante ayudó a inflarlo.
+Un portero hinchable de diez metros, sentado delante del cajero. El vigilante ayudó a inflarlo.
 
 En los puestos solo aceptan efectivo… y el único cajero que queda está enfrente.
 
 Ese cobra diez euros. Trescientas personas en la cola, tres mil euros.
 
-Y al acabar el partido, la dueña viene a rellenarlo… en el camión de siempre.
+Al acabar el partido, la dueña viene a rellenarlo… en el camión de siempre.
 
 No robaba el dinero… robaba la cola.
 
