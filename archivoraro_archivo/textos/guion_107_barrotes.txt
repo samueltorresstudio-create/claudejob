@@ -1,15 +1,15 @@
 107 «LOS BARROTES» · GUION v1 (29-12-2026). PENDIENTE DEL «SÍ» DEL USUARIO («Haz el de los barrotes. Mira el guion suyo y básate»).
-206 palabras, unos 71 s al ritmo de la voz del 106. Título: Pintó los barrotes de su celda… y nadie se atrevió a tocarlos.
+199 palabras, unos 69 s al ritmo de la voz del 106. Título: Pintó los barrotes de su celda… y nadie se atrevió a tocarlos.
 (El título «…hasta que desaparecieron» se descarta: destripa la explicación.)
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
 Pintó los barrotes de su celda todas las mañanas… y nadie se atrevió a tocarlos.
 
-Los guardias se parten de risa, y uno le saca una silla:
+Los guardias se ríen, y uno le saca una silla:
 
 [laughing] «Ya que estás… dale una manita.»
 
-Le habían caído veinte años por robar una gallina… que era suya. El alcaide se la quedó como prueba, y desayuna huevos todos los días.
+Le cayeron veinte años por robar una gallina… que era suya. El alcaide se la quedó como prueba, y desayuna huevos cada día.
 
 Él pide otro bote y sigue pintando, pero por las noches se oye un ruidito:
 
@@ -25,7 +25,7 @@ Porque cada noche rascaba el hierro con una cuchara, y cada mañana lo tapaba co
 
 Como no podía abrir una reja de hierro… se hizo una de pintura.
 
-Corre hasta la salida, pero esa puerta sí es de hierro… y a su espalda suenan unas llaves.
+Corre a la salida, pero esa puerta sí es de hierro… y detrás suenan unas llaves.
 
 Es el viejo. Aquel día, la pintura estaba seca.
 
@@ -35,7 +35,7 @@ Le abre, y le devuelve la gallina:
 
 Por la mañana, el alcaide agarra la reja… y se queda con ella en la mano.
 
-Y al día siguiente, toda la cárcel pidió pintura.
+Y ese día, toda la cárcel pidió pintura.
 ===== FIN DEL TEXTO PARA GRABAR =====
 
 ORIGEN: «Why Did He Paint His Prison Bars Every Morning?» (Decktales1, 820 mil, 8S33JTpQq24). El usuario pide basarse en su guion, así que se sigue su ORDEN DE HECHOS.
@@ -56,11 +56,11 @@ LO QUE SE VE
 12. Carrera por el pasillo, choque contra la puerta de la calle (clonc). Sombra con un manojo de llaves.
 13. Vuelta al día del alcaide: el viejo pasa el dedo por el barrote, sale limpio, y se calla.
 14-15. Abre; saca la gallina de debajo de la capa.
-16. El alcaide, con la servilleta puesta y la sartén vacía, agarra la reja y se la lleva entera.
+16. El alcaide, con la servilleta puesta y la sartén vacía, agarra lo que queda de la reja y se le deshace en las manos.
 17. Travelling por el pasillo: una mano con un bote vacío sale de cada celda.
 
-MOMENTO ESPECIAL · «LA REJA SE DESHACE» (frase 9, 3 s)
-Aviso: agarra el barrote y suena a hueco. Carga: una grieta sube por la pintura. Golpe: ¡crac!, se parte y la grieta salta de barrote en barrote. Consecuencia: la reja entera se desmorona en trozos de pintura a cámara lenta, con polvo. Remate: él, en medio, con un trozo en la mano.
+MOMENTO ESPECIAL · «EL BARROTE DE GALLETA» (frase 9, 3 s)
+Aviso: agarra el barrote y suena a hueco. Carga: una grieta sube por la pintura. Golpe: ¡crac!, se parte en dos y la grieta salta a los barrotes de al lado. Consecuencia: caen tres, a cámara lenta, en trozos de pintura hueca con polvo, y queda un hueco de su tamaño. Remate: él, en medio, con un trozo en la mano. EL RESTO DE LA REJA SIGUE EN PIE: es la que agarra el alcaide en la frase 16.
 
 PERSONAJES NUEVOS (no repetir los del 106): preso, guardia viejo, dos guardias guasones, alcaide, gallina. Nada de puerta verde ni raya blanca y negra igual que en el 106.
 
