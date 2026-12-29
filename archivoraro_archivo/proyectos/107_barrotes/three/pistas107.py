@@ -9,7 +9,7 @@ CORTES = V.CORTES
 for i, s in enumerate(F):
     cam = list(s['p']) + list(s['l']) + [s['fov'], s['roll']]; ch = []
     for c in s['chars']:
-        if 'svgx' in c or 'pose' not in c: continue
+        if 'svgx' in c or 'pose' not in c or c.get('soloB'): continue      # soloB = capa con los brazos de un personaje que ya está en la lista: no es otro personaje
         p = M.P3(c['foot'], c.get('air', 0)); a = M.pr(cam, p); b = M.pr(cam, [p[0], p[1] + c['H'], p[2]])
         if a[2] < .2: continue
         h = math.hypot(a[0] - b[0], a[1] - b[1]); cx = (a[0] + b[0]) / 2; bb = [round(cx - .27 * h), round(a[1] - 1.45 * h), round(cx + .27 * h), round(a[1])]; vis = bb[2] > 0 and bb[0] < W and bb[3] > 0 and bb[1] < H

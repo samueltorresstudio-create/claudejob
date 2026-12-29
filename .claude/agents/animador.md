@@ -41,3 +41,4 @@ Qué has hecho, tiempos de cada frase y de cada suceso (para el sonidista), segu
 - 28-12-2026: antes de cada render, `python3 .claude/skills/archivoraro/scripts/pruebas_escena.py fV.json` (0,3 s) sin ningún ERROR. Si te equivocas en algo que no detecta, se añade la prueba.
 - 28-12-2026 (105): el gancho es UNA acción clara y con calma. Nada de carreras ni cámara volando en los primeros 3 s; si no cabe, se quitan acciones, no se acelera.
 - 28-12-2026 (105): el usuario rechazó el sellazo con ola de tinta y coches volando («mucho más básica»). El efecto grande solo si la frase lo pide y él ya ha visto el clip; una acción cotidiana (poner un sello) se cuenta sencilla: coger, levantar, un golpe, resultado a la vista.
+- 29-12-2026 (107): al abrazar algo, delante solo del codo a la mano (`encima(..., cod=.9)`): con el brazo entero delante, el hombro nacía de la cara de la gallina. Y al echar a andar desde agachado, `hunde()`: si no, se pone de pie en un fotograma.

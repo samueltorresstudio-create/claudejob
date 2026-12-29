@@ -109,6 +109,15 @@ def pruebas(S):
                 if not f0 or not f2 or max(math.dist(f0, f1), math.dist(f1, f2)) > .3: pon(i - 1, 'd', k)
         prev = C
     # P11 CÁMARA SUELTA: un corte que cae entre dos fotogramas deja UNO en otro sitio (105, 28-12: al cambiar los tiempos por la voz, un fotograma en la calle en mitad de «pagaba»)
+    # P12 DE PIE DE GOLPE: la cadera cambia mucho en un solo fotograma (107, 43,2 s: el preso pasaba de agachado a de pie)
+    hc = lambda c: ((c.get('legIK') or {}).get('hip') or [0, 0])[1]
+    for i in range(1, len(S)):
+        if math.dist(S[i]['p'], S[i - 1]['p']) > 1: continue
+        A = {c['id']: c for c in S[i - 1]['chars'] if 'pose' in c and c.get('id')}
+        for c in S[i]['chars']:
+            k = c.get('id')
+            if 'pose' in c and not c.get('soloB') and k in A and abs(hc(c) - hc(A[k])) > 100: pon(i, 'ag', k)
+    cierra('ERROR', 'SALTO', '{0} se agacha o se levanta en un solo fotograma: repartirlo en 6 o más', 1, clave='ag')
     dc = [0] + [math.dist(S[i]['p'], S[i - 1]['p']) for i in range(1, len(S))]
     for i in range(2, len(S) - 2):
         if min(dc[i], dc[i + 1]) > 2.5 and max(dc[i - 1], dc[i + 2]) < .4 * min(dc[i], dc[i + 1]): out.append((i / FPS, i / FPS, 'ERROR', 'CÁMARA', 'un fotograma suelto con la cámara en otro sitio: el corte cae entre dos fotogramas (usar ceil, no round)'))

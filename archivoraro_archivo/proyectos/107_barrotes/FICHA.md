@@ -37,3 +37,11 @@ Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_arch
 - Logo del canal en la etiqueta del bote de pintura.
 
 Original en el que se basa: https://www.youtube.com/shorts/8S33JTpQq24 (Decktales1). Ponerlo en la entrega. 29-12: se le pasó el primer montaje antes del comprobador, a petición suya; sin opinión todavía.
+
+## ESTADO: 107 MONTADO; enviado el vídeo de ver (29-12-2026). FALTA QUE EL USUARIO DECIDA qué se arregla, y mandarle _SUBIR, completo, clip, portada y textos
+- Pidió: «pásame los errores que detecte el comprobador y yo decido si lo arreglas o no». NO tocar nada hasta que conteste.
+- Error pendiente de su decisión: 21,80 s (f 653→654), el preso pasa de pie a agachado en un fotograma (`ag` en `f6_preso`; se arregla con `hunde()`).
+- Comprobador del vídeo: 0 errores técnicos; aparte, solo queda la lista a mano (22 puntos sin marcar, con su motivo, en REVISION_CON_VOZ.txt). Nadie ha escuchado el sonido ni visto el vídeo en movimiento.
+- Detalles que se dejaron (se le han dicho; no tocar sin que lo pida): 29,1-30,1 al viejo se le ve primero solo el brazo; 47,95 anochece deprisa; 3,2-4,9 guardia pequeño; 56,4 las llaves no apuntan a la cerradura.
+- `encima(..., cod=.9)` = delante solo del codo a la mano; `hunde()` = seguir agachado al echar a andar. `pistas107.py` ya no cuenta como personajes las capas de brazos (`soloB`).
+- El completo (110 MB) no cabe en GitHub: se rehace con `three/` (render + montar107.sh).

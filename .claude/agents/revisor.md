@@ -28,3 +28,4 @@ Primera línea: **SE PUEDE ENTREGAR** o **NO SE PUEDE ENTREGAR**. Después, cada
 - 25-12: comprobar la estatura del reparto (`medir_reparto.js`): ningún adulto con piernas cortas ni por debajo del 88 % del más alto.
 - (25-12, el usuario: «animaciones realistas y no tan robóticas») El cuerpo entero trabaja: capa `personajes_v2/cuerpo_v1.js`, gestos con preparación, peso y asentamiento; nadie quieto en una postura más de 0,7 s; piernas nunca en X.
 - 28-12 (el usuario: «todos los fallos que corregimos se añaden al comprobador»): en cada fallo que encuentres di si se podría medir y con qué dato, para convertirlo en prueba (`pruebas_escena.py`) o en punto de `revision_a_mano.txt`.
+- 29-12-2026 (107): mirar de dónde NACE cada brazo cuando alguien abraza algo, y los fotogramas en que alguien agachado empieza a andar (ya hay prueba, [SALTO]).
