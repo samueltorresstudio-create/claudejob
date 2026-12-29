@@ -60,7 +60,7 @@ LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 - Números dibujados a mano: `NUM108(texto, x, y, escala, color, grosor)` (0-9, € y %). Vale para el contador de 3.000 y los carteles.
 
 ## LA MULTITUD (`three/multitud108.js`, 29-12-2026)
-24 hinchas, `h01`…`h24`, cada uno con su cuerpo, pelo o gorro, prenda, cara y lo que lleva en la mano. De frente y de espaldas (`nuca: 1`). Hojas: `b_multitud.jpg`, `b_multitud_espaldas.jpg`, `b_cola.jpg`; en la calle de verdad: `b_cola_calle.jpg` (44) y `b_entrada_calle.jpg` (50).
+48 hinchas, `h01`…`h48`, cada uno con su cuerpo, pelo o gorro, prenda, cara y lo que lleva en la mano. De frente y de espaldas (`nuca: 1`). Hojas: `b_multitud.jpg` y `b_multitud_espaldas.jpg` (h01–h24), `b_multitud2.jpg` y `b_multitud2_espaldas.jpg` (h25–h48), `b_cola.jpg`; en la calle de verdad: `b_cola_calle.jpg` (44) y `b_entrada_calle.jpg` (50).
 
 **Uno suelto:** `{who: 'h07', id: 'x1', foot: [x, 0, z], modo: 'cola', t}`. Sin poner `pose` ni cara: ya trae las suyas (si se ponen `pose`, `face`, `look`, `oR`, `legIK`…, mandan esas).
 - `modo`: `'cola'` (cambia el peso, mira a los lados) · `'anda'` · `'anima'` (salta con los brazos arriba) · sin `modo`, quieto. `t` = segundos. Cada `id` va a su ritmo: que el `id` no cambie de un fotograma a otro.
@@ -76,9 +76,9 @@ LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 - Quien tenga que hacer algo concreto o salir en primer plano, suelto; el resto, en grupos.
 - Tiempo medido por foto (con el escenario y sin la carga): 12 sueltos 10,4 s · 44 en grupos de 4, 10,4 s · 50 en 15 grupos de 3-4, 11,8 s. Por eso no hay versión sencilla aparte.
 
-**Orden de la cola:** `COLA108(i)` (en el navegador) = quién va en el puesto i; no se repite nadie en 28 puestos. La misma lista para `escenas108.py`:
+**Orden de la cola:** `COLA108(i)` (en el navegador) = quién va en el puesto i; no se repite nadie en 52 puestos (del 53 en adelante vuelve a empezar). La misma lista para `escenas108.py`:
 ```python
-COLA = 'h17 h14 h08 h01 af h23 h20 h11 h02 h22 h12 h16 ab h07 h21 h13 h10 h24 h15 tr h03 h06 h18 h04 h05 pa h19 h09'.split()
+COLA = 'h17 h29 h08 h01 h46 h37 af h31 h14 h30 h23 h35 h20 h26 h11 h47 h40 h22 h02 h27 h12 h33 h16 h44 ab h07 h34 h21 h28 h13 h41 h10 h25 h24 h39 h15 tr h36 h03 h38 h06 h43 h18 h45 h04 h32 h05 pa h42 h19 h48 h09'.split()
 ```
 Separación buena: 0,62 m a lo largo y ±0,28 m a los lados.
 
@@ -108,10 +108,34 @@ Separación buena: 0,62 m a lo largo y ±0,28 m a los lados.
 | h22 | ancho, cortinilla, barba gris, peto de trabajo | 1.5 | 1,88 | – |
 | h23 | ancha, coleta negra, chubasquero verde y bolso | 1.49 | 1,87 | móvil |
 | h24 | flaco, gorra verde al revés, pecas, jersey | 1.45 | 1,99 | mano de goma |
+| h25 | larguirucho, turbante mostaza, barba negra, gabardina | 1.42 | 2,06 | vaso |
+| h26 | ancha, peluca verde de carnaval, camiseta marinera | 1.49 | 1,87 | globo blanco |
+| h27 | mayor, casco blanco con el ojo, bigote gris, mono azul | 1.49 | 1,87 | tarjeta azul |
+| h28 | alta, melena cobriza con flequillo, vestido mostaza, cámara | 1.43 | 1,99 | – |
+| h29 | forzudo calvo, perilla, camisa hawaiana | 1.46 | 1,95 | palomitas |
+| h30 | flaca, media melena negra con antenas de estrellas, plumas rojo | 1.45 | 1,97 | vaso rojo |
+| h31 | redondo, corona, barba rubia, camiseta blanca del 11 | 1.49 | 1,88 | cartel del corazón |
+| h32 | mayor, gorro granate de orejeras, gafas cuadradas, falda | 1.49 | 1,85 | maletín |
+| h33 | alto, tupé negro, bigote fino, polo crudo | 1.44 | 2,03 | móvil |
+| h34 | alta, trenza de lado, bebé en la mochila | 1.43 | 1,99 | – |
+| h35 | flaco, gorro de bufón, camiseta morada con rayo | 1.45 | 1,99 | bocina |
+| h36 | ancho, sombrero vaquero, bigote caído, tirantes | 1.5 | 1,88 | banderín |
+| h37 | mayor, pelo blanco, gafas cuadradas, polo verde, riñonera | 1.49 | 1,87 | tarjeta roja |
+| h38 | flaca, visera blanca y coleta castaña, camiseta verde del 6 | 1.45 | 1,97 | palomitas |
+| h39 | ancha, pelo corto granate, rayas rojas, bolso azul | 1.49 | 1,87 | – |
+| h40 | larguirucho, cascos de música, perilla, plumas azul | 1.42 | 2,06 | bufanda |
+| h41 | mayor, pelo corto blanco, camisa de flores rosa, collar de flores | 1.49 | 1,85 | – |
+| h42 | flaco, pelo de tazón rubio, gafas rojas, camiseta con sol | 1.45 | 1,99 | entrada |
+| h43 | forzudo, gorro mostaza con pompón, barba pelirroja, chubasquero gris | 1.46 | 1,95 | – |
+| h44 | ancha, boina roja, media melena castaña, gabardina azul verdosa | 1.49 | 1,87 | globo verde |
+| h45 | alto, pelo de punta, cara pintada, bandera de capa | 1.44 | 2,03 | – |
+| h46 | redondo, gorra roja al revés, barba gris, mono morado | 1.49 | 1,88 | bocadillo |
+| h47 | alta, melena rubia con diadema roja, falda azul | 1.43 | 1,99 | cartel de la estrella |
+| h48 | mayor calvo, barba blanca, gafas doradas, bandera de capa | 1.49 | 1,87 | – |
 
-Todos entre 1,85 y 2,03 m de calva (el más bajo, al 91 % del más alto) y con pierna ≥ 680.
+Todos entre 1,85 y 2,06 m de calva (el más bajo, al 90 % del más alto) y con pierna ≥ 680.
 
-Objetos nuevos (`objetos108.js`): `bandera108` (`m` −1..1 ondea, `v: 1` blanca; lleva el ojo del canal), `bocina108`, `manaza108` (mano de goma abierta, `v: 1` blanca), `entrada108`, `maza108`.
+Objetos nuevos (`objetos108.js`): `bandera108` (`m` −1..1 ondea, `v: 1` blanca; lleva el ojo del canal), `bocina108`, `manaza108` (mano de goma abierta, `v: 1` blanca), `entrada108`, `maza108`, `tarjeta108` (tarjeta de banco: azul; `v: 1` roja, `dorso: 1`; s .85 en la mano, 1.4 en primer plano), `vaso108` (`v: 1` rojo), `globo108` (`m` −1..1, `v: 1` blanco), `palomitas108`, `cartel108` (corazón; `v: 1` estrella).
 Añadir otro hincha: una línea en `LISTA` de `multitud108.js`. Cuerpos en `CUERPO`, cabezas en `PELO`, ropa en `PRENDA`, cara en `CARA`, complementos en `COMP`.
 
 ## CARRETILLA ROJA: quién la hace
@@ -127,7 +151,7 @@ Fuera el reparto, la ropa y los bigotes del 107. Ganchos nuevos, que cada person
 ## Repintar
 ```
 bash three/sync.sh TALLER; cd TALLER
-for m in reparto caras objetos espaldas carretilla multitud multitudN cola; do node hoja_b.js $m b_$m.jpg; done
+for m in reparto caras objetos espaldas carretilla multitud multitudN multitud2 multitud2N cola; do node hoja_b.js $m b_$m.jpg; done      # en bocetos/, las N se llaman _espaldas
 node hoja_b.js gestos g.jpg h02,h11      # esperar, andar y animar, de dos en dos
 node hoja_b.js ampliada x.jpg la,k_sorpresa,k_rabia,k_miedo      # caras muy ampliadas de uno
 ```
