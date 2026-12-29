@@ -153,10 +153,15 @@ def f7_viejo(t, s):
     if t < T_V8 + .4 and isinstance(h, tuple): s.ex["farol"] = dict(p=r3([f[0] + .1, 1.0, f[1] + .1]), i=round(1 - ss(T_V8 - .2, T_V8 + .35, t), 3))
     if t >= T_V8 + .32: s.ch.append(ob("farS", "farol", [-.02, 0, 1.42], 1.5 * .8, 0, (0, 386), apagado=1))      # lo ha dejado en el suelo
 # ================= FRASES 8-9: el alcaide y su traje blanco =================
+T_AL0 = 801 / 30; T_AL1 = 905 / 30; AL_K = []
 def f8_alcaide(t, s):
     if not visto(t, T_V8 - .75, T_V10 + 1.0): return
     a = T_V8 - .7; sale = T_F9 + .10; K = [(a, 4.4, 1.55), (T_EST - .75, -.10, 1.55), (T_EST + .02, -1.12, .34), (T_MA8 + .3, -1.12, .34), (T_BA8 + .3, -1.09, .34), (T_PAR + .02, -1.09, .34), (T_V9 + .15, -1.42, .36), (sale, -1.42, .36), (sale + 1.0, -4.8, 1.0)]
-    f, lg, w, k = va("al", t, K, 150, 80); L, R = bra(w, .40, .72); ace = kl(t, [(T_EST - .1, .52), (T_MA8 + .2, .22), (T_BA8 + .10, .11), (T_BA8 + .42, .075), (T_BA8 + .62, .060), (28.98, .115), (29.32, .058), (T_PAR, .055), (99, .055)]); tb = ss(T_BA8, T_BA8 + .4, t) * (t < T_PAR); toq = [BX[2] - .040 - ace + .006 * math.sin(t * 41) * tb, 1.22 - .05 * ace + .010 * math.sin(t * 53 + 1) * tb, .10]
+    f, lg, w, k = va("al", t, K, 150, 80)
+    if not AL_K: AL_K.extend((q / 30, *[kl(q / 30, [(z[0], z[m]) for z in K]) for m in (1, 2)]) for q in range(math.ceil(a * 30), 802))      # hasta el 801 entra igual
+    if 784.5 / 30 < t < T_AL1:
+        K2 = AL_K + [(T_AL0 + .62, -1.50, .34), (T_MA8 + .45, -1.50, .34), (T_BA8 + .3, -1.47, .34), (T_PAR + .10, -1.47, .34)]; f2, lg2, w2, k2 = va("al", t, K2, 150, 80); v_ = ss(T_PAR + .10, T_AL1, t); f = mix(f2, f, v_); lg = lg2 if t < T_PAR + .10 else lg; w = w2 if v_ < .5 else w
+    L, R = bra(w, .40, .72); ace = kl(t, [(T_EST - .1, .52), (T_MA8 + .2, .22), (T_BA8 + .10, .11), (T_BA8 + .42, .090), (T_BA8 + .62, .078), (28.98, .130), (29.32, .076), (T_PAR, .072), (99, .072)]); tb = ss(T_BA8, T_BA8 + .4, t) * (t < T_PAR); toq = [BX[2] - .040 - ace + .006 * math.sin(t * 41) * tb, 1.25 - .05 * ace + .010 * math.sin(t * 53 + 1) * tb, .10]
     de = visto(t, T_EST - .1, T_F9); s.mun = None
     if t > T_PAR - .5: s.mun = punta([BX[2] - .044 - .36 * ss(T_PAR + .02, T_PAR + .5, t) + .02 * math.sin(t * 9), 1.20 + .06 * ss(T_PAR, T_PAR + .4, t), .10], 268 - 40 * ss(T_PAR, T_PAR + .3, t), .85, "al", 186 + 70)["q"]
     dd = punta(toq, 268, .85, "al", 186) if t < T_PAR + .02 else punta([BX[2] - .044 - .36 * ss(T_PAR + .02, T_PAR + .5, t), 1.20 + .06 * ss(T_PAR, T_PAR + .4, t), .10], 268 - 40 * ss(T_PAR, T_PAR + .3, t), .85, "al", 186)
@@ -304,7 +309,7 @@ def f18(t, s):
     if t > T_DER:
         for j in range(5): polvo(s, T_DER + .45 + .22 * j, [-1.2 + .52 * j, .06, .20], .38, 7, 140 + j, 1.0, "#e6c9b4", .5)
 # ================= FRASE 19: toda la cárcel pide pintura =================
-CEL = [(3.2, "p1", 0, 0, 0), (6.4, "p2", .35, 0, 0), (9.6, "p3", 1.05, 0, 0), (12.8, "p1", 1.10, 0, 0)]
+CEL = [(3.2, "p1", 0, 0, 0), (6.4, "p2", .35, 0, 0), (9.6, "p3", .78, 0, 0), (12.8, "p1", 1.10, 0, 0)]
 def f19(t, s):
     if t < T_RE18: return
     for j, (x, c_, d, op, y0) in enumerate(CEL):      # op = celda de enfrente (z 2,6)
@@ -336,7 +341,7 @@ def RR(t): x = kl(t, [(T_F18, .95), (T_V19 + .5, 1.45), (T_PID, 4.6), (T_FIN + .
 def _pl():
     return [(0, 0, AA, {}), (T_F1 - .35, 1.35, BB, {}),
             (T_F3 - .30, 1.10, dl(C1, C2, T_V4 + .2, T_F4), {}), (T_F4 - .16, 1.66, dl(D1, D2, T_QUE, T_F5), dict(ctr=((-3.9, 1.5, -1.75), (-7.2, 1.5, -2.6)), g=(.02, .95), mira=((-8.9, 1.35, -3.1), .42, .70))), (T_HUE - .75, .95, dl(D3, D3, 0, 1), {}),
-            (T_F5 - .12, 1.75, dl(E1, E2, T_PIN, T_NOC), dict(ctr=((-9.4, 1.5, 1.6), (-6.3, 1.5, 2.0)), g=(.20, .80), mira=((-1.0, 1.24, -.55), .52, .64, .18))), (T_NOC - .15, 1.45, dl(F1, F2, T_RUI, T_F7), {}),
+            (T_F5 - .12, 1.75, dl(E1, E2, T_PIN, T_NOC), dict(ctr=((-9.4, 1.5, 1.6), (-6.3, 1.5, 2.0)), g=(0, .62), mira=((-1.0, 1.24, -.55), .45, .62))), (T_NOC - .15, 1.45, dl(F1, F2, T_RUI, T_F7), {}),
             (T_F7 - .15, 1.20, dl(G1, G1, 0, 1), {}), (T_EST - .15, 1.35, dl(G2, G2B, T_MA8 + .4, 29.3), {}), (T_PAR - .06, 1.10, dl(G3, G4, T_PAR, T_F9), {}),
             (T_F9 + .05, 1.25, dl(H1, H2, T_V10 + .4, T_CRAC), {}), (T_CRAC - .02, 1.05, dl(H3, H4, T_COM, T_REB), {}), (T_REB - .05, 1.15, dl(I1, I2, T_NO11, T_V12), {}),
             (T_F11 + .20, 1.25, dl(J1, J2, T_ABR, T_P12), {}), (T_F12 - .25, .90, KK, {}), (T_GOL - .10, .80, dl(L1, L2, T_GOL + .3, T_F14), {}),
@@ -344,7 +349,7 @@ def _pl():
             (T_F17 - .22, 1.10, QQ, {}), (T_AG18 - .20, 1.05, dl(Q1, Q2, T_RE18, T_F18), {}), (T_F18 - .10, 1.10, RR, {})]
 PLAN = _pl()
 # ================= LUZ Y REJA =================
-T_CO5 = 587.5 / 30
+T_CO5 = 576.5 / 30      # el tabique se esconde justo cuando la hoja morada de la puerta tapa todo el cuadro
 def luz(t, s):
     s.ex.update(luzD=[-.5, .78, -.42], hemiI=.92, solI=.92, niebla=3, vin=.5, calor=0)
     if visto(t, T_C1, T_C2): h = 10.
@@ -355,13 +360,10 @@ def luz(t, s):
 def estado(i):
     global CAM, NT
     class S: pass
-    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; s.barr = {}; s.mun = None; NT = t; v = camara(t, PLAN); m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v
+    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; s.barr = {}; s.mun = None; NT = t; v = camara(t, PLAN); b_ = ss(T_AL0, T_EST + .55, t) * (1 - ss(T_PAR + .08, T_AL1, t)); v = [x + b_ * y for x, y in zip(v, (-.31, 0, .12, -.31, 0, 0, 5, 0))]; d_ = -.17 * hop(lin(T_PAR - .30, T_AL1, t)) ** 2; v[0] += d_; v[3] += d_; m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v
     s.ex["pila"] = 2 if t < T_V6 else 7; luz(t, s)
     for f in (f1_preso, f1_guardias, f4_juicio, f5_despacho, f6_preso, f8_preso, f8_alcaide, f8_pista, f7_viejo, rejas, f10_preso, f13_preso, f13_viejo, puerta, f15, f18, f19): f(t, s)
     if visto(t, T_F1 - .4, T_F1 + 1.05) or visto(t, T_CO5, T_RUI + .1): s.ex["corte"] = 1
-    if visto(t, T_F5 - .3, T_CO5): s.ex.update(corte=0, corteF=0)
-    k_ = hop(lin(T_CO5 - .30, T_CO5 + .08, t))
-    if k_ > .01: s.ex.update(lamp=round(1 - .85 * k_, 3), vin=round(.5 + .5 * k_, 3), hemiI=round(s.ex["hemiI"] * (1 - .55 * k_), 3), solI=round(s.ex["solI"] * (1 - .55 * k_), 3))      # sombra del dintel al cruzar
     if s.barr: s.ex["barr"] = s.barr
     return dict(name=f"{i:05d}", t=round(t, 4), p=r3(v[:3]), l=r3(v[3:6]), fov=round(v[6], 3), roll=round(v[7], 3), chars=s.ch, obj3=s.ob, fx=s.fx, bgfx=s.bg, _cam=v, **s.ex)
 cam_t = lambda t: camara(max(0, min(t, TOT - .01)), PLAN)
