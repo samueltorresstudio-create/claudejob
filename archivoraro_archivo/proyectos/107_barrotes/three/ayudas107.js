@@ -47,21 +47,21 @@ export function ayudas({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,tex,blot,g
   cv1:{color:0xf0dcb4},cv2:{color:0xe2b890},cv3:{color:0xd4dcd4},reg:{color:0xeec04a},regO:{color:0xa87c24},hue:{color:0x2a1a10},hueB:{color:0x5e4028}});
  rnd.v(399117238);
  // rincones: dentro de cada sitio, el techo y las aristas se apagan (cajas x0,x1,y0,y1,z0,z1). Y manchas de mundo muy suaves en todo, para que nada sea liso
- const LISO=new Set(['rayA','rayB','vid','foc','inkR','raya','soga','bola','luz','fuera','pla','ven','cri','por']),RIN={value:1};G.RIN=RIN;
- const rincon=(m,n)=>{if(LISO.has(n))return m;m.onBeforeCompile=s=>{s.uniforms.uRin=RIN;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vQ;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ const LISO=new Set(['rayA','rayB','vid','foc','inkR','raya','soga','bola','luz','fuera','pla','ven','cri','por']),RIN={value:1,co:{value:0}};G.RIN=RIN;
+ const rincon=(m,n)=>{if(LISO.has(n))return m;m.onBeforeCompile=s=>{s.uniforms.uRin=RIN;s.uniforms.uCo=RIN.co;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vQ;').replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef USE_INSTANCING
 vQ=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
 #else
 vQ=(modelMatrix*vec4(position,1.)).xyz;
 #endif`);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec3 vQ;uniform float uRin;
+varying vec3 vQ;uniform float uRin,uCo;
 float h6(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n6(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h6(i),h6(i+vec2(1,0)),f.x),mix(h6(i+vec2(0,1)),h6(i+vec2(1,1)),f.x),f.y);}
 float rin(vec3 p,vec3 a,vec3 b){vec3 e=vec3(.06);if(any(lessThan(p,a-e))||any(greaterThan(p,b+e)))return 0.;vec3 l=max(p-a,0.),r=max(b-p,0.);float x=min(l.x,r.x),y=r.y,z=l.z;
  float o=.62*exp(-(x+z)*1.5)+.60*exp(-(y+z)*1.4)+.60*exp(-(y+x)*1.4)+.30*exp(-(l.y+z)*3.5)+.26*exp(-(l.y+x)*3.5);return min(.88,o+.46*smoothstep(1.2,.0,y));}`)
   .replace('#include <colorspace_fragment>',`#include <colorspace_fragment>
-{float o=rin(vQ,vec3(-40.,0.,-2.6),vec3(15.,3.3,2.7));
+{float o;if(uCo>.5||vQ.x>-1.6)o=rin(vQ,vec3(-40.,0.,-2.6),vec3(15.,3.3,2.7));else if(vQ.z>-.12)o=rin(vQ,vec3(-14.,0.,0.),vec3(40.,3.3,2.62));else if(vQ.x>-6.6)o=.7*rin(vQ,vec3(-6.5,0.,-4.8),vec3(-1.7,3.2,-.1));else o=.6*rin(vQ,vec3(-11.5,0.,-4.8),vec3(-6.7,3.2,-.1));
  gl_FragColor.rgb*=mix(vec3(1.),vec3(.30,.22,.26),o*uRin);vec2 w=vec2(vQ.x+vQ.z*.83,vQ.y+vQ.z*.31+vQ.x*.12);gl_FragColor.rgb*=.90+.10*n6(w*1.35)+.09*n6(w*4.7+3.);}`);};return m;};
  const TOON={},mat=m=>TOON[m]||(TOON[m]=rincon(new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},MAT[m]||(console.error('MAT?',m),{color:0xff00ff}))),m));G.TOON=TOON;
  function OBJ(name,ink=1,o={}){const by={};const put=(g,m)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);(by[m]=by[m]||[]).push(g);return A;};

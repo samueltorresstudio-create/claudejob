@@ -1,7 +1,7 @@
 # motor107.py — (lo carga video107.py; viene de motor102.py) medidas del reparto, manos, piernas, muelles y cámara.
-MD0 = dict(pr=(1.52, 800, 760), g1=(1.60, 860, 580), g2=(1.46, 820, 860), gv=(1.50, 860, 640), al=(1.62, 890, 670))      # alto, h del cuerpo, pierna: igual que chars107_2d.js
-MD = MD0; LX = dict(pr=74, g1=132, g2=58, gv=92, al=132)
-def suelo(x, z): return .16 if 58.55 < x < 60.15 and z < -2.15 else 0.
+MD0 = dict(pr=(1.52, 800, 760), g1=(1.60, 860, 580), g2=(1.46, 820, 860), gv=(1.50, 860, 640), al=(1.62, 890, 670), ju=(1.52, 820, 620), p1=(1.58, 850, 560), p2=(1.48, 840, 820), p3=(1.50, 740, 540))      # alto, h del cuerpo, pierna: igual que chars107_2d.js
+MD = MD0; LX = dict(pr=74, g1=132, g2=58, gv=92, al=132, ju=96, p1=130, p2=60, p3=80)
+def suelo(x, z): return 0.
 def ejes(c):   # c = [px,py,pz,lx,ly,lz,fov,roll]
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)) or 1; f = [v / n for v in f]
     r = [-f[2], 0, f[0]]; n = math.hypot(r[0], r[2]) or 1e-6; r = [v / n for v in r]; u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]; a = rad(c[7]); co, s = math.cos(a), math.sin(a)
@@ -48,7 +48,7 @@ class Mu:
         return s.x
 FM = dict(lkx=(6.5, .75), lky=(6.5, .75), ti=(5.2, .5), le=(3.5, .55), be=(3.7, .5), Lx=(4.7, .56), Ly=(4.4, .54), Rx=(4.9, .56), Ry=(4.6, .54), sq=(5, .5), hr=(2.6, .26), h0=(3.4, .6), h1=(3.4, .6), h2=(3.4, .6))
 VALE = ("k_chulo", "k_deadpan", "k_pillo", "k_sospecha", "k_preocupado", "k_rabia", "k_triste", "k_aburrido", "k_duda", "k_ido", "k_guinio", "k_sorpresa", "k_miedo")
-TORSO = {"pr": [800, 161.1, 800, 760, 840], "g1": [860, 340.1, 860, 580, 660], "g2": [820, 125.3, 820, 860, 940], "gv": [860, 206.0, 860, 640, 720], "al": [890, 279.5, 890, 670, 750]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (pjn.js)
+TORSO = {"pr": [800, 161.1, 800, 760, 840], "g1": [860, 340.1, 860, 580, 660], "g2": [820, 125.3, 820, 860, 940], "gv": [860, 206.0, 860, 640, 720], "al": [890, 279.5, 890, 670, 750], "ju": [820, 258.6, 820, 620, 700], "p1": [850, 324., 850, 560, 640], "p2": [840, 134.8, 840, 820, 900], "p3": [740, 182.5, 740, 540, 620]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (pjn.js)
 def codo(c, a):   # las dos posturas posibles del codo, con la misma cuenta que pjn.js → cuánto gana la de fuera
     B, m, h0, pi0, leg = TORSO[c["who"]]; X = c.get("n", {}); h = B * X.get("sq", 1); m = m / X.get("sq", 1); l = -1 if a == "L" else 1; hip = c["legIK"].get("hip", (0, 0)); alza = (leg - pi0) * (1 - min(1, max(0, hip[1]) / 250)); hx, hy = 595 + hip[0], 2100 - pi0 + hip[1] - alza; le = rad(c.get("lean", 0)); be = X.get("bend", 0) * .5; co, sn = math.cos(le), math.sin(le)
     def G(x, y): u = max(0, -y / h); an = math.atan(2 * be * u / h); x, y = x * math.cos(an) + be * u * u, y + x * math.sin(an); return [hx + x * co - y * sn, hy + x * sn + y * co]
@@ -147,9 +147,9 @@ def polvo(s, t0, P, r=.5, n=6, sd=3, d=.7, c="#cfc6d4", o=.5):
     if 0 <= y < d:
         u = y / d
         for j in range(n): a = j / n * 6.28 + H(j, sd); q = r * eo(u) * (.7 + .6 * H(j, sd + 1)); s.ob.append(dict(k="polvo", p=r3([P[0] + math.cos(a) * q, P[1] + .06 + .28 * u * (.5 + H(j, sd + 2)), P[2] + math.sin(a) * q * .6 + .05]), s=round(r * (.5 + 1.1 * eo(u)) * (.6 + .6 * H(j, sd + 3)), 2), o=round(o * (1 - u) ** 1.3, 2), c=c))
-def gotas(s, t0, P, V, n, sd, col, r=.03, vida=.6, g=9.8, disp=1.2):
+def gotas(s, t0, P, V, n, sd, col, r=.03, vida=.6, g=9.8, disp=1.2, tin='#5a1804'):
     y = s.t - t0
-    if 0 <= y < vida: s.fx.append(dict(t="agua", col=col, b=[[round(P[q] + ((V[q] + (H(j, sd + q) - .5) * disp * (2 if q != 1 else 1)) * y - (g / 2 * y * y if q == 1 else 0)), 3) for q in range(3)] + [round(r * (.5 + H(j, sd + 7)) * min(1, (vida - y) / .15), 4), round(V[0] + (H(j, sd) - .5) * disp * 2, 2), round(V[1] - g * y, 2)] for j in range(n)]))
+    if 0 <= y < vida: s.fx.append(dict(t="agua", col=col, tin=tin, b=[[round(P[q] + ((V[q] + (H(j, sd + q) - .5) * disp * (2 if q != 1 else 1)) * y - (g / 2 * y * y if q == 1 else 0)), 3) for q in range(3)] + [round(r * (.5 + H(j, sd + 7)) * min(1, (vida - y) / .15), 4), round(V[0] + (H(j, sd) - .5) * disp * 2, 2), round(V[1] - g * y, 2)] for j in range(n)]))
 def sacude(s, t0, dx, dy, d=.45):
     y = s.t - t0
     if 0 <= y < d: s.fx.append(dict(t="sacude", dx=round(dx * math.exp(-y * 9) * math.sin(s.i * 2.6), 1), dy=round(dy * math.exp(-y * 9) * math.sin(s.i * 3.7), 1), z=round(1.1 * math.exp(-y * 9) * max(abs(dx) / 540, abs(dy) / 960), 4)))
