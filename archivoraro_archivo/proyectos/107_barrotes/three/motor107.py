@@ -1,6 +1,6 @@
 # motor107.py — (lo carga video107.py; viene de motor102.py) medidas del reparto, manos, piernas, muelles y cámara.
-MD0 = dict(pr=(1.52, 850, 760), gu=(1.58, 830, 660), g2=(1.40, 830, 890), al=(1.46, 700, 490), ce=(1.54, 840, 690))      # alto, h del cuerpo, pierna: igual que chars107_2d.js
-MD = MD0; LX = dict(pr=74, gu=118, g2=56, al=94, ce=84)
+MD0 = dict(pr=(1.52, 800, 760), g1=(1.60, 860, 580), g2=(1.46, 820, 860), gv=(1.50, 860, 640), al=(1.62, 890, 670))      # alto, h del cuerpo, pierna: igual que chars107_2d.js
+MD = MD0; LX = dict(pr=74, g1=132, g2=58, gv=92, al=132)
 def suelo(x, z): return .16 if 58.55 < x < 60.15 and z < -2.15 else 0.
 def ejes(c):   # c = [px,py,pz,lx,ly,lz,fov,roll]
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)) or 1; f = [v / n for v in f]
@@ -48,7 +48,7 @@ class Mu:
         return s.x
 FM = dict(lkx=(6.5, .75), lky=(6.5, .75), ti=(5.2, .5), le=(3.5, .55), be=(3.7, .5), Lx=(4.7, .56), Ly=(4.4, .54), Rx=(4.9, .56), Ry=(4.6, .54), sq=(5, .5), hr=(2.6, .26), h0=(3.4, .6), h1=(3.4, .6), h2=(3.4, .6))
 VALE = ("k_chulo", "k_deadpan", "k_pillo", "k_sospecha", "k_preocupado", "k_rabia", "k_triste", "k_aburrido", "k_duda", "k_ido", "k_guinio", "k_sorpresa", "k_miedo")
-TORSO = {"pr": [850, 161.2, 850, 760, 850], "gu": [830, 286.2, 830, 660, 730], "g2": [830, 126.8, 830, 890, 990], "al": [700, 241.1, 700, 490, 560], "ce": [840, 202.4, 840, 690, 770]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (pjn.js)
+TORSO = {"pr": [800, 161.1, 800, 760, 840], "g1": [860, 340.1, 860, 580, 660], "g2": [820, 125.3, 820, 860, 940], "gv": [860, 206.0, 860, 640, 720], "al": [890, 279.5, 890, 670, 750]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (pjn.js)
 def codo(c, a):   # las dos posturas posibles del codo, con la misma cuenta que pjn.js → cuánto gana la de fuera
     B, m, h0, pi0, leg = TORSO[c["who"]]; X = c.get("n", {}); h = B * X.get("sq", 1); m = m / X.get("sq", 1); l = -1 if a == "L" else 1; hip = c["legIK"].get("hip", (0, 0)); alza = (leg - pi0) * (1 - min(1, max(0, hip[1]) / 250)); hx, hy = 595 + hip[0], 2100 - pi0 + hip[1] - alza; le = rad(c.get("lean", 0)); be = X.get("bend", 0) * .5; co, sn = math.cos(le), math.sin(le)
     def G(x, y): u = max(0, -y / h); an = math.atan(2 * be * u / h); x, y = x * math.cos(an) + be * u * u, y + x * math.sin(an); return [hx + x * co - y * sn, hy + x * sn + y * co]

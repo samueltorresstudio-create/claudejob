@@ -1,4 +1,4 @@
-// scene107.js — LA RAYA AMARILLA. Luz, cielo por hora del día (estado.hora 0–24), luna, contorno, bandera del canal, objetos sueltos (obj3) y SHOT/HGT. El mundo está en escenario107.js.
+// scene107.js — LOS BARROTES. Luz, cielo por hora del día (estado.hora 0–24), luna, contorno, bandera del canal, objetos sueltos (obj3) y SHOT/HGT. El mundo está en escenario107.js.
 import * as THREE from 'three';
 import {construir} from './escenario107.js';
 const W=1080,H=1920,PI=Math.PI;

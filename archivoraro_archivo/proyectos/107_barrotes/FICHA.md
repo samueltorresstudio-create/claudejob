@@ -1,5 +1,5 @@
 # 107 · LOS BARROTES
-**Estado (29-12-2026): MP3 RECIBIDO y ajustado** (`audio/voz107_original.mp3` → `voz107.wav`, 68,8 s, tiempos en `three/voz107.json`; coincide con el guion palabra por palabra). El guardia se ríe de verdad en 9,5-10,1 s: la carcajada se ve ahí. Plan plano a plano: `PLAN_ESCENAS.md`. En marcha: reparto y cárcel (decorador); después animación, sonido, render, comprobador y revisor.
+**Estado (29-12-2026): MP3 RECIBIDO y ajustado** (`audio/voz107_original.mp3` → `voz107.wav`, 68,8 s, tiempos en `three/voz107.json`; coincide con el guion palabra por palabra). El guardia se ríe de verdad en 9,5-10,1 s: la carcajada se ve ahí. Plan plano a plano: `PLAN_ESCENAS.md`. Reparto y cárcel HECHOS y enviados al usuario (`bocetos/107_personajes_y_carcel.jpg`, `107_reparto.jpg`), sin respuesta todavía: se sigue sin esperar. En marcha a la vez: decorador fase 2 (juicio, despacho, puerta de la calle, rotura; claves en `CLAVES_ESCENARIO.md`) y animador (`three/escenas107.py`). Después: sonido, render, comprobador, revisor y entrega.
 Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_archivo/textos/guion_107_barrotes.txt`.
 
 ## Qué ha pedido

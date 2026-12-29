@@ -1,6 +1,6 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
-// ayudas107.js — AYUDANTES del 106 (salen de escenario102.js): texturas pintadas, materiales con contorno fino (inkDe), constructor OBJ, letras irregulares y carteles con forma. El mundo está en escenario107.js.
+// ayudas107.js — AYUDANTES del 107 (salen de escenario102.js): texturas pintadas, materiales con contorno fino (inkDe), constructor OBJ, letras irregulares y carteles con forma. El mundo está en escenario107.js.
 export function ayudas({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,tex,blot,grain,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z),G={},PI=Math.PI,RAD=PI/180;G.BANDERAS=[];
  const maderaT=(c,v,rep=.7)=>tex(512,512,(g,w,h)=>{g.fillStyle=c[0];g.fillRect(0,0,w,h);grain(g,w,h,20,c.slice(1),false,v);},rep);
@@ -61,7 +61,7 @@ float n6(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h6(i)
 float rin(vec3 p,vec3 a,vec3 b){vec3 e=vec3(.06);if(any(lessThan(p,a-e))||any(greaterThan(p,b+e)))return 0.;vec3 l=max(p-a,0.),r=max(b-p,0.);float x=min(l.x,r.x),y=r.y,z=l.z;
  float o=.62*exp(-(x+z)*1.5)+.60*exp(-(y+z)*1.4)+.60*exp(-(y+x)*1.4)+.30*exp(-(l.y+z)*3.5)+.26*exp(-(l.y+x)*3.5);return min(.88,o+.46*smoothstep(1.2,.0,y));}`)
   .replace('#include <colorspace_fragment>',`#include <colorspace_fragment>
-{float o=rin(vQ,vec3(-2.3,0.,-3.2),vec3(2.5,3.1,40.));
+{float o=rin(vQ,vec3(-40.,0.,-2.6),vec3(15.,3.3,2.7));
  gl_FragColor.rgb*=mix(vec3(1.),vec3(.30,.22,.26),o*uRin);vec2 w=vec2(vQ.x+vQ.z*.83,vQ.y+vQ.z*.31+vQ.x*.12);gl_FragColor.rgb*=.90+.10*n6(w*1.35)+.09*n6(w*4.7+3.);}`);};return m;};
  const TOON={},mat=m=>TOON[m]||(TOON[m]=rincon(new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},MAT[m]||(console.error('MAT?',m),{color:0xff00ff}))),m));G.TOON=TOON;
  function OBJ(name,ink=1,o={}){const by={};const put=(g,m)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);(by[m]=by[m]||[]).push(g);return A;};
