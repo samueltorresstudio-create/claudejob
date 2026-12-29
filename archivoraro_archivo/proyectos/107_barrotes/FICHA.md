@@ -1,5 +1,5 @@
 # 107 · LOS BARROTES
-**Estado (29-12-2026, chat de montaje): el MP3 TODAVÍA NO HA LLEGADO** (el usuario: «El mp3 no te lo he dado todavía»). Mientras tanto se hace lo que no depende de la voz: reparto, cárcel y objetos. Las escenas NO se animan hasta tener la voz, porque van a su ritmo. Motor del 106 ya copiado a `three/` con el nombre cambiado (sin sus datos de voz ni pistas).
+**Estado (29-12-2026): MP3 RECIBIDO y ajustado** (`audio/voz107_original.mp3` → `voz107.wav`, 68,8 s, tiempos en `three/voz107.json`; coincide con el guion palabra por palabra). El guardia se ríe de verdad en 9,5-10,1 s: la carcajada se ve ahí. Plan plano a plano: `PLAN_ESCENAS.md`. En marcha: reparto y cárcel (decorador); después animación, sonido, render, comprobador y revisor.
 Guion, lo que se ve frase a frase, momento especial y lógica: `archivoraro_archivo/textos/guion_107_barrotes.txt`.
 
 ## Qué ha pedido

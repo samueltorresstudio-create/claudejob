@@ -7,7 +7,9 @@ import numpy as np, librosa
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; INI = .08; A_ = sys.argv[1:]
 MP3 = A_[0] if A_ else H + "/../audio/voz107_original.mp3"; GUI = A_[1] if len(A_) > 1 else H + "/video107.py"; SAL = A_[2] if len(A_) > 2 else None
 src = open(GUI).read(); LINES = eval(src[src.index("LINES = [") + 8:src.index("def reparte")].split("RITMO")[0]); PAL = [(w, l) for l, x in enumerate(LINES) for w in x[0].split()]
-PAUSA = {}      # (línea, palabra que abre el trozo): segundos. Lo que no esté aquí sale de pausa(); se rellena al oír la voz: .4-.7 solo en acción o remate
+PAUSA = {(0, "y"): .34, (1, "Un"): .38, (1, "y"): .40, (2, "«¿Cuántos"): .28, (3, "Al"): .32, (3, "que"): .34, (4, "El"): .28, (5, "Él"): .34, (6, "«Ratones»,"): .50, (7, "Hasta"): .30, (7, "y"): .38, (9, "Y"): .46, (9, "y"): .48, (10, "Porque"): .66, (11, "Como"): .36, (11, "se"): .34, (12, "Corre"): .36, (12, "y"): .46, (13, "Es"): .40, (14, "Aquel"): .32, (15, "Le"): .36, (16, "«El"): .38, (17, "Por"): .46, (17, "y"): .44, (18, "Y"): .36}
+RISA = {(2, "«¿Cuántos"): 9.98}      # ahí el trozo empieza con una carcajada (9,24-9,87): la palabra no entra hasta este segundo del original; el audio se deja entero
+# (línea, palabra que abre el trozo): segundos. Lo que no esté aquí sale de pausa(); se rellena al oír la voz: .4-.7 solo en acción o remate
 def pausa(i, nat):   # medidas aprobadas en el 105: .24 entre frases, .15 en comas; tras «…», un poco más; sin signo, la suya pero corta
     w, l = PAL[i]; q = PAL[i - 1][0]
     if (l, w) in PAUSA: return PAUSA[(l, w)]
@@ -59,7 +61,7 @@ if falta: print("OJO, cambio de frase sin silencio:", falta)
 S = [S[q] for q in sorted(cut)]; idx = [0] + [cut[q] for q in sorted(cut)] + [n]; TR = list(zip([t_ini] + [s[1] for s in S], [s[0] for s in S] + [fin])); print("CORTES", [(PAL[i][1], PAL[i][0]) for i in idx[1:-1]])
 R = []; mal = []
 for q, (t0, t1) in enumerate(TR):
-    P = PAL[idx[q]:idx[q + 1]]; x, ev, lim = dice([p[0] for p in P]); n0 = np.flatnonzero(np.abs(x) > .01); A0, A1 = n0[0], n0[-1]
+    t0 = RISA.get((PAL[idx[q]][1], PAL[idx[q]][0]), t0); P = PAL[idx[q]:idx[q + 1]]; x, ev, lim = dice([p[0] for p in P]); n0 = np.flatnonzero(np.abs(x) > .01); A0, A1 = n0[0], n0[-1]
     if len(ev) != len(P): mal.append((q, len(ev), len(P), lim))
     Me = mf(x[A0:A1], ES); Mv = mf(a[int(t0 * SR):int(t1 * SR)], SR); D, wp = librosa.sequence.dtw(Me, Mv, metric="cosine", step_sizes_sigma=np.array([[1, 1], [1, 2], [2, 1]]), weights_mul=np.array([1., 1.5, 1.5])); wp = wp[::-1]; f = lambda s: t0 + float(np.interp((s - A0 / ES) * 100, wp[:, 0], wp[:, 1])) / 100
     st = [t0] + [f(e) for e in ev[1:len(P)]]; st = [max(s, t0 + .05 * i) for i, s in enumerate(st)]
