@@ -27,7 +27,7 @@ def pie(p, A, B): p %= 1; return [A - 2 * A * p / .55, 0] if p < .55 else [-A + 
 def anda(who, d, v, vx, A=150, B=120, cru=1):   # piernas al andar o correr: el pie apoyado no resbala; las piernas se cruzan
     esc = MD[who][0] / 1700; k = max(0, min(1, v / .45)); p = d * .55 / (2 * A * esc); s = 1 if vx >= 0 else -1; fr = min(1, .35 + abs(vx) / max(v, .01) * .65); q = (LX[who] * 1.15 - 27) * cru; fr *= .55 + .45 * cru
     a, b = pie(p, A, B), pie(p + .5, A, B); bo = abs(math.sin(p * 2 * pi)); w = math.sin(p * 2 * pi)
-    xa, xb = (s * a[0] * fr + q) * k, (s * b[0] * fr - q) * k; o = max(0, (xa - xb) / 2 + 6) * max(0, min(1, (1.0 - v) / .4)); xa -= o; xb += o      # despacio (recolocarse) los pies no se trenzan
+    xa, xb = (s * a[0] * fr + q) * k, (s * b[0] * fr - q) * k; o = max(0, (xa - xb) / 2 + 6) * (1 if A < 250 else max(0, min(1, (1.0 - v) / .4))); xa -= o; xb += o      # despacio (recolocarse) los pies no se trenzan
     return dict(hip=[0, round((22 - 26 * bo) * k, 1)], L=[round(xa, 1), round(a[1] * k, 1)], R=[round(xb, 1), round(b[1] * k, 1)], rotL=0, rotR=0, kneeOut=.22), w * s * k, bo * k, k
 def quieta(who, t, sd=0): w = N(t * 1.1, sd); return dict(hip=[round(16 * w, 1), round(12 + 8 * N(t * 1.7, sd + 4), 1)], L=[0, 0], R=[0, 0], rotL=0, rotR=0, kneeOut=.2)
 def anca(P, i=0, w=1): return dict(q=[round(x, 4) for x in P], w=w)      # mano agarrada a un punto del mundo
