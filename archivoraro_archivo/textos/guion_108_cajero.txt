@@ -1,5 +1,5 @@
-108 «EL MISMO CAJERO» · GUION v5 (29-12-2026): MISMOS ESCENARIOS QUE EL ORIGINAL, EN UN ESTADIO. PENDIENTE DEL «SÍ» DEL USUARIO.
-200 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
+108 «EL MISMO CAJERO» · GUION v6 (29-12-2026): MISMOS ESCENARIOS QUE EL ORIGINAL, EN UN ESTADIO. PENDIENTE DEL «SÍ» DEL USUARIO.
+202 palabras (sin contar corchetes), unos 69 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
 Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
@@ -10,15 +10,15 @@ El jefe está desesperado, pero el vigilante no ve el problema:
 
 [deadpan] «No falta dinero, no falta cajero… ¿Dónde está el robo?»
 
-Así que el jefe lo encadena a una farola… y un camión se lleva las dos cosas. Eso sí, la farola vuelve con la bombilla nueva.
+Así que el jefe lo encadena a una farola… y un camión se lleva las dos cosas. La farola vuelve con la bombilla nueva.
 
-Esconde una cámara dentro… y graba noventa minutos de un garaje a oscuras.
+Le esconde un localizador, lo sigue hasta un garaje… y cuando llega, el cajero ya ha vuelto. Con el localizador cargado.
 
-Entonces lo empotra en la pared, y el día de la final el cajero sigue ahí. El jefe se pone a bailar.
+Entonces lo empotra en la pared, y el día de la final el cajero sigue ahí. El jefe baila.
 
-Hasta que algo empieza a inflarse.
+Hasta que empiezan a caer baños.
 
-Un portero hinchable de diez metros, sentado delante del cajero. El vigilante ayudó a inflarlo.
+Ocho baños portátiles en fila, delante del cajero. El vigilante ya está usando uno.
 
 En los puestos solo aceptan efectivo… y el único cajero que queda está enfrente.
 
@@ -40,15 +40,15 @@ ESCENA A ESCENA: LA SUYA → LA NUESTRA
 - Entrada del mercadillo con su cartel → entrada del estadio con su cartel y puestos de bufandas.
 - Cajero gratis en la acera → igual, junto a la pared del estadio, cartel «SIN COMISIÓN».
 - Lo atornilla a un bloque de hormigón y se llevan el bloque → lo encadena a una farola y se llevan la farola.
-- El guardia ayuda a cargarlo en la furgoneta → el vigilante para el tráfico para que salga el camión, y al final ayuda a inflar el portero.
-- Localizador dentro y garaje → cámara dentro y garaje.
+- El guardia ayuda a cargarlo en la furgoneta → el vigilante para el tráfico para que salga el camión.
+- Localizador dentro y garaje → igual (lo pide el usuario), pero el jefe va hasta el garaje, llega tarde y se lo han devuelto cargado.
 - Pared de ladrillo → pared de ladrillo del estadio.
 - Celebra con el móvil y el café → baila solo en la acera.
-- Seis váteres portátiles tapando el cajero → un portero hinchable de diez metros.
+- Seis váteres portátiles aparcados tapando el cajero → ocho baños que caen del cielo en fila (los pide el usuario).
 - Multitud desde arriba, cajero de enfrente con cartel de comisión, cola sin fin y contador → igual, con hinchas.
 - El dueño del otro cajero baja de la furgoneta → la dueña baja del camión.
 - Remate del guardia, que no se entera → remate del vigilante, que no se entera.
-NO usar: cojera, muletas, escayola, carpeta, casco de obra y chaleco, váteres, 9 dólares, 17, 40.000, 14.400, localizador, «ya tiene bien la pierna», camisa hawaiana y sombrero de paja.
+NO usar: cojera, muletas, escayola, carpeta, casco de obra y chaleco, 9 dólares, 17, 6 baños, 40.000, 14.400, «ya tiene bien la pierna», camisa hawaiana y sombrero de paja.
 Bucle: «siempre nos lo devuelve» → F0, ella con el cajero en la carretilla.
 
 En los puestos de bufandas y bocadillos, carteles «SOLO EFECTIVO» a la vista desde el principio.
@@ -59,22 +59,23 @@ Una sola calle: la pared del estadio con su entrada y puestos de bufandas a un l
 2. [3-12 s] El camión se va; el sol cruza el cielo, ruge el estadio, el camión vuelve y ella coloca el cajero en su marca y lo limpia con un pañuelo. El jefe abre: los fajos, en orden. Palotes de tiza en la pared, corriendo hasta diecisiete.
 3. [12-18 s] El jefe señala el cajero con las dos manos; el vigilante, con su bocadillo, mira dentro, mira fuera y se encoge de hombros.
 4. [18-25 s] Cadena gorda alrededor de la farola. El camión tira, se levanta de atrás y la farola sale de cuajo con un trozo de acera; el vigilante para el tráfico para que pase. Vuelta: la farola en su sitio, brillando el doble. Palote dieciocho.
-5. [25-30 s] La cámara sigue al camión y entra con él en el garaje: la imagen de la cámara es NEGRA (90:00 de nada, por eso el jefe no sabe quién es); solo el espectador la ve a ella un instante, haciendo punto al lado del cajero con una radio. Palote diecinueve.
+5. [25-31 s] El jefe mete un aparatito con luz roja y sigue el punto en el móvil. La cámara va con el camión y entra en el garaje: el cajero y ella al lado, haciendo punto, con el localizador enchufado a la pared. Sale el camión por una punta de la calle mientras el jefe llega corriendo por la otra: garaje vacío. Vuelve: el cajero en su sitio, el localizador con lacito y la batería al 100 %. Palote diecinueve.
    CORTE 1.
-6. [30-39 s] Los ladrillos se apilan solos alrededor del cajero. Día de la final, bufandas. El jefe da un golpecito al cajero: no se mueve. Baila.
-7-8. [39-47 s] MOMENTO ESPECIAL. El vigilante, con el pie en la bomba de aire, tan contento.
-9. [47-53 s] Vista desde arriba: la multitud rodea al portero, no hay por dónde pasar, y se gira entera hacia la acera de enfrente. La cámara baja con ella hasta el cajero rojo.
+6. [30-39 s] Los ladrillos se apilan solos alrededor del cajero. Día de la final, bufandas. El jefe mira el móvil: el punto no se ha movido. Baila en la acera.
+7-8. [39-47 s] MOMENTO ESPECIAL. Se abre la puerta del último baño: el vigilante, sentado con su bocadillo y el periódico. La cierra.
+9. [47-53 s] Vista desde arriba: la multitud llega a la fila de baños, no hay por dónde pasar, y se gira entera hacia la acera de enfrente. La cámara baja con ella hasta el cajero rojo.
 10. [53-58 s] Letrero redondo «10 €». Un hincha pone cara de susto y paga. La cola dobla la esquina; el contador sube de diez en diez hasta 3.000.
 11. [58-62 s] Llega el camión; en la puerta, el mismo «10 €» redondo, ya entero. Baja ella con la llave.
-12. [62-68 s] Jefe y vigilante, en el bordillo, a los pies del portero. El vigilante saluda; el jefe la mira, mira el camión, mira el letrero y se le cae la cara. Ella devuelve el saludo.
+12. [62-68 s] Jefe y vigilante, en el bordillo, delante de los baños. El vigilante saluda; el jefe la mira, mira el camión, mira el letrero y se le cae la cara. Ella devuelve el saludo.
    CORTE 2: el del bucle.
 
-MOMENTO ESPECIAL · «EL PORTERO GIGANTE» (frases «Hasta que…» y «Un portero…», 4 s)
-Aviso: el jefe baila y a su espalda una tela arrugada en el suelo da un respingo; pffff.
-Carga: sale un guante del tamaño de un coche, luego el otro; la sombra tapa al jefe, que deja de bailar poco a poco.
-Golpe: se hincha la cabeza de golpe, ¡pop!, y el portero entero se levanta por encima de la entrada, tambaleándose.
-Consecuencia: se sienta despacio en la acera, y el culo aplasta contra la pared justo el hueco del cajero. Rebotan los puestos y vuelan bufandas.
-Remate: el jefe, diminuto entre las dos botas, empuja la goma con un dedo y la goma lo empuja a él.
+MOMENTO ESPECIAL · «LLUEVEN BAÑOS» (de «Hasta que…» a «…en fila», 4 s)
+Aviso: el jefe baila; una sombra cuadrada aparece en el suelo a su espalda y crece.
+Carga: un silbido que baja; deja de bailar poco a poco y mira hacia arriba.
+Golpe: ¡PUM!, cae el primer baño azul de pie; y detrás, uno tras otro, en fila perfecta, como fichas, cada golpe más cerca: la cámara corre delante de ellos y tiembla con cada uno.
+Consecuencia: el octavo cae justo delante del cajero y lo tapa entero; saltan los adoquines y vuelan bufandas.
+Remate: silencio, una puerta chirría y se abre: el vigilante.
+Sin suciedad ni chistes de caca: lo gracioso es la fila perfecta y la calma del vigilante.
 
 PERSONAJES NUEVOS (ninguno de los vídeos 102 a 107 ni del original)
 - LADRONA: unos 55, delgada y muy tiesa, pelo gris cortado a lo paje, gafas de ojo de gato con cadenita; chaqueta de punto granate y guantes de fregar amarillos. Nunca corre ni suda.
@@ -85,7 +86,8 @@ PERSONAJES NUEVOS (ninguno de los vídeos 102 a 107 ni del original)
 LÓGICA, CONTESTADA DENTRO
 1. ¿Por qué lo devuelve y nadie la detiene? Porque así no falta nada: lo dice el vigilante (3). Lo que quiere es la cola (11).
 2. ¿Por qué paga la gente diez euros? El del estadio era el gratis, en los puestos solo aceptan efectivo y no queda otro (2 y 9).
-3. ¿Por qué no quitan el portero? Lo infló el propio vigilante, que cree que es de la final (8), y el partido empieza ya.
+3. ¿Por qué no la pilla con el localizador? Va al garaje, pero llega cuando el camión ya ha salido (5).
+4. ¿Por qué no quitan los baños? El vigilante está encantado y los hinchas ya los usan (8 y 9).
 CUENTAS: 300 personas × 10 € = 3.000 €. Diecinueve palotes antes de la final: ese día ya no puede llevárselo y lo tapa (en el original pasa igual).
 No se enseña cómo se abre ni se fuerza un cajero.
 AVISO: comparte cola con el 105: no publicarlos seguidos.
