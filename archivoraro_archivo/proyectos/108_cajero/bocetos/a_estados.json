@@ -1,0 +1,19 @@
+[
+{"name": "a_1_calle_entrada_cajero", "t": 0, "hora": 17.5, "p": [4.3, 1.4, 10.2], "l": [-3.15, 2.7, 0], "fov": 62, "palotes": 3, "chars": []},
+{"name": "a_2b_camion_de_lado", "t": 0, "hora": 17.5, "p": [5.3, 1.0, 16.4], "l": [5.75, 3.0, 5.0], "fov": 60, "palotes": 17, "farola": {"rz": -0.42, "cuajo": 0.8}, "camion": {"p": [6.5, -0.14, 6.7], "ry": 0.0, "cola": 12, "tapa": 0.55}, "cadena": {"caj": 1, "far": 1, "tramos": [["cajeroD", "farola", 0.3], ["farola", "camion", 0.01]]}, "chars": []},
+{"name": "a_2_camion_arranca_farola", "t": 0, "hora": 17.5, "p": [0.3, 1.0, 11.4], "l": [3.95, 2.25, 5.2], "fov": 60, "palotes": 17, "farola": {"rz": -0.42, "cuajo": 0.8}, "camion": {"p": [6.0, -0.14, 6.7], "ry": 0.0, "cola": 12, "tapa": 0.55}, "cadena": {"caj": 1, "far": 1, "tramos": [["cajeroD", "farola", 0.3], ["farola", "camion", 0.01]]}, "chars": []},
+{"name": "a_3_garaje_cajero_dentro", "t": 0, "hora": 17.5, "p": [25.3, 1.6, 11.0], "l": [27.3, 1.15, 18], "fov": 54, "puertaG": 1, "cajero": {"en": "garaje"}, "chars": []},
+{"name": "a_4_emparedado", "t": 0, "hora": 17.5, "p": [1.25, 1.5, 5.75], "l": [0.72, 1.55, 0], "fov": 61, "ladrillos": 1, "palotes": 19, "chars": []},
+{"name": "a_5a_banos_aviso", "t": 0, "hora": 17.5, "p": [-7.4, 1.9, 6.4], "l": [-1.9, 1.5, 0.6], "fov": 60, "ladrillos": 1, "lluvia": 0.25, "palotes": 19, "final": 1, "chars": []},
+{"name": "a_5b_banos_pico", "t": 0, "hora": 17.5, "p": [4.5, 0.95, 8.6], "l": [-1.3, 3.4, 1.4], "fov": 66, "ladrillos": 1, "lluvia": 4.74, "palotes": 19, "final": 1, "chars": [], "obj3": [{"k": "bufanda", "p": [1.9, 2.9, 4.2], "r": [1.35, 0.15, 0.5]}, {"k": "bufanda", "p": [-1.9, 3.7, 3.0], "r": [1.1, -0.5, -0.7]}]},
+{"name": "a_5c_banos_final", "t": 0, "hora": 17.5, "p": [5.6, 1.0, 12.4], "l": [0.35, 2.6, 1.4], "fov": 61, "ladrillos": 1, "banos": 8, "puertaB": 0.7, "palotes": 19, "final": 1, "chars": []},
+{"name": "a_5d_variante_ultimo_en_el_cajero", "t": 0, "hora": 17.5, "p": [4.4, 1.0, 8.8], "l": [-2.2, 3.1, 1.4], "fov": 66, "ladrillos": 1, "lluvia": 7.74, "banosX": -3.675, "palotes": 19, "final": 1, "chars": []},
+{"name": "a_6_cajero_rojo_cola_libre", "t": 0, "hora": 17.5, "p": [-3.2, 1.65, 5.8], "l": [2.0, 1.9, 14], "fov": 56, "cuenta": 0, "chars": []},
+{"name": "a_7_desde_arriba", "t": 0, "hora": 17.5, "p": [-24, 28, 13], "l": [7, 0, 5], "fov": 50, "somR": 56, "camion": {"p": [13, -0.14, 8.4], "tapa": 0.5}, "chars": []},
+{"name": "a_8_noche_focos", "t": 0, "hora": 22.5, "p": [5.0, 1.4, 10.4], "l": [-2.75, 2.9, 0], "fov": 61, "farola": {"luz": 2}, "palotes": 18, "chars": []},
+{"name": "a_9_cola_dobla_esquina", "t": 0, "hora": 17.5, "p": [4.2, 2.6, 8.6], "l": [17, 1.6, 14], "fov": 56, "chars": []},
+{"name": "a_10_cargado_en_el_camion", "t": 0, "hora": 17.5, "p": [-3.6, 1.6, 12.6], "l": [-5.1, 1.75, 7], "fov": 62, "camion": {"p": [-4.6, -0.14, 7.2], "tapa": 0}, "cajero": {"en": "camion"}, "farola": {"en": "camion"}, "chars": []},
+{"name": "a_11_hueco_vacio_y_palotes", "t": 0, "hora": 17.5, "p": [0.9, 1.5, 5.2], "l": [0.6, 1.35, 0.3], "fov": 56, "cajero": 0, "palotes": 16.5, "farola": {}, "chars": []},
+{"name": "a_12_entrada_desde_arriba", "t": 0, "hora": 17.5, "p": [0.5, 9.5, 15.5], "l": [-4.2, 1.3, 1.2], "fov": 52, "enf": 0, "palotes": 4, "chars": []},
+{"name": "a_13_cola_desde_el_rojo", "t": 0, "hora": 17.5, "p": [-4.2, 3.3, 6.0], "l": [3.2, 1.6, 12.8], "fov": 64, "cuenta": 0, "chars": [], "solE": 1}
+]

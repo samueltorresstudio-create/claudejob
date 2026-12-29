@@ -24,12 +24,12 @@ LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 
 ### Claves de cada uno
 - Todos: `nuca: 1` = de espaldas (para la multitud que se gira). Entero de frente o entero de espaldas, nunca a medias.
-- `la`: `cad` = balanceo de la cadenita (unidades, ±40). Guantes solos: siguen la dirección del antebrazo. No usar con ella `k_llanto`, `k_panico` ni gotas de sudor: nunca suda.
+- `la`: `cad` = balanceo de la cadenita (unidades, ±40). Guantes: siguen solos el antebrazo; manopla con pulgar si la mano va vacía y puño si lleva algo. Para cerrar el puño sin objeto (empujar la carretilla, segunda mano del punto): `oR: {k: 'nada'}`. No usar con ella `k_llanto`, `k_panico` ni gotas de sudor: nunca suda.
 - `je`: el abrigo baja 180 unidades por debajo de la cadera y tapa el muslo: en el baile, levantar el pie ≤ 160 o se ve la pierna salir del bajo.
 - `vi`: gorra suelta por el aire con `{hatOf: 'gorraVi'}` (sale con los rizos). Casi siempre con `oR: {k: 'bocadillo108', s: .8, r: 8}`.
 - `af`: `buf` −1..1 = hacia dónde se va la bufanda (viento o paso; ±.4 andando).
 - `pa`: `hija: { face, look, talk, blink, faceFrom, faceU, tilt, bote 0..1, R: [dx, dy], oR }`. `R` = su mano derecha desde su cadera (por defecto [500, −520], con el banderín); `oR: 0` se lo quita. Manos del padre en los tobillos de la niña: L (−.17, .98) y R (.17, .98).
-- `ab`: radio a la oreja con R (.43, 1.36) y `oR: {k: 'radio108', s: .8, r: -12, suena: 1}`.
+- `ab`: radio a la oreja con R (.43, 1.36) y `oR: {k: 'radio108', s: .8, r: -12}` (sin `suena`: las ondas le caen encima de la cara).
 - `tr`: el verde es la mitad izquierda de la pantalla.
 - Caras: las de `PJNEX` de pjn.js (k_contento, k_rabia, k_susto, k_duda, k_deadpan…). `k_malvado`, `k_dolor` y `k_guino` NO existen con PJN=1 (salen inexpresivas): usar `k_maldad`, `k_esfuerzo`, `k_guinio`.
 
@@ -55,7 +55,7 @@ LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
 | radio108, banderin108, maletin108, periodico108 | `suena: 1` / `m` / – / – | .8 |
 - Móvil, localizador y radio van subidos para que el puño no tape la pantalla. Sueltos en el mundo: `c: 1` (centrados).
 - Suelto en el mundo: `{ob2: {k: 'localizador108', c: 1, cable: 1}, foot: [x, y, z], H: .7, pivot: [0, 118], somP: 0}` (1700 unidades = H metros).
-- **Hacer punto:** `oL: {k: 'punto108', s: 1.15, x: 150, y: -40, l: 260}` con L (−.15, 1.0) y R (.15, 1.0). Va en `oL`, nunca en `oR`: así quedan los dos guantes por encima de las agujas.
+- **Hacer punto:** `oL: {k: 'punto108', s: 1.15, x: 150, y: -40, l: 260}` con L (−.15, 1.0), R (.15, 1.0) y `oR: {k: 'nada'}`. Va en `oL`, nunca en `oR`: así quedan los dos guantes por encima de las agujas.
 - **Bufanda en alto con las dos manos:** `oL: {k: 'bufanda108', s, x: w/2, y: 0}` y la otra mano a `w·s·H/1700` metros.
 - Números dibujados a mano: `NUM108(texto, x, y, escala, color, grosor)` (0-9, € y %). Vale para el contador de 3.000 y los carteles.
 
@@ -64,7 +64,7 @@ Está hecha en 2D, de lado, con la misma tinta que los guantes. **2D si la cáma
 - Mide 1700 unidades = H; con H 1.5 hace 1,04 m de alto de pie y la pala sale 0,28 m.
 - Dos capas para meter el cajero 3D en medio: `{ob2: {k: 'carretilla108', gir, capa: 'atras'}}` detrás y `{…, capa: 'alante', rue}` delante (rueda y pala). `gir` 24 = grados que se echa hacia quien empuja; el cajero 3D tiene que girar lo mismo. `rue` = giro de la rueda (avance en m ÷ .069 × 57,3).
 - 0,0 = eje de la rueda, que toca el suelo 78 unidades más abajo: `pivot: [0, 78]` y el `foot` en el suelo.
-- Empuñadura: `EMP108(gir)` en unidades del dibujo. Con H 1.5 y gir 24 queda 0,53 m detrás del eje y a 0,90 m del suelo. Ella, 1,0 m detrás del eje: L (.44, .90) y R (.49, .91). Comprobado sin cajero en `b_carretilla.jpg`; con el cajero 3D encima, NO probado.
+- Empuñadura: `EMP108(gir)` en unidades del dibujo. Con H 1.5 y gir 24 queda 0,53 m detrás del eje y a 0,90 m del suelo. Ella, 1,0 m detrás del eje: L (.44, .90) y R (.49, .91), las dos con `{k: 'nada'}`. Comprobado sin cajero en `b_carretilla.jpg`; con el cajero 3D encima, NO probado.
 
 ## Cambios en pjn.js
 Fuera el reparto, la ropa y los bigotes del 107. Ganchos nuevos, que cada personaje usa desde `chars108_2d.js`: `bajo`, `gaf: 3`, `ojx`, `cejD`, `cy`, `ck`, `piel`, `tras`, `sobre`, `encima`, `carga`, `mano`, y `ch.sinP` (sin piernas). El resto del motor no cambia. `hoja_n.js` (hoja del 107) está sustituida por `hoja_b.js`.

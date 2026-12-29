@@ -81,7 +81,7 @@
 
   // el puño cerrado: cuatro dedos por delante. Con color, el guante de la ladrona
   window.PUNO5 = (x, y, r = 0, k = 1, c = K, c2 = '#75698a', c3 = null) => { const d = 'M-46,-66 C-20,-76 34,-74 52,-60 C66,-48 64,-34 58,-30 C70,-22 70,-6 60,0 C70,8 68,24 58,30 C64,42 58,60 44,64 C16,74 -30,74 -50,62 C-70,40 -70,-44 -46,-66Z'; return `<g data-hand="1" transform="translate(${r1(+x)},${r1(+y)}) rotate(${r}) scale(${k},1)">${c3 ? `<path d="${d}" transform="translate(6,8)" fill="${K}" ${st(18)}/>` : ''}<path d="${d}" fill="${c}" stroke="${K}" stroke-width="${c3 ? 14 : 6}" stroke-linejoin="round"/>${L('M-20,-32 C4,-38 30,-38 52,-32 M-22,1 C4,-5 32,-5 54,0 M-20,33 C4,28 28,28 50,32', c2, 8)}${L('M-14,-56 C2,-60 18,-60 30,-56', c3 || c2, 8)}</g>`; };
-  // cómo rodea el puño cada cosa: grados que se gira el puño (0 = mango vertical, 90 = asa horizontal)
-  window.MANGO108 = { bocadillo108: 0, movil108: 0, localizador108: 0, cadena108: 0, llave108: 0, fajo108: 90, billete108: 90, bufanda108: 0, radio108: 0, banderin108: 0, maletin108: 90, panuelo108: 90, carretilla108: 90, periodico108: 0 };
+  // «nada» = puño cerrado sin objeto. Cómo rodea el puño cada cosa: grados que se gira el puño (0 = mango vertical, 90 = asa horizontal)
+  window.MANGO108 = { nada: 0, punto108: 0, bocadillo108: 0, movil108: 0, localizador108: 0, cadena108: 0, llave108: 0, fajo108: 90, billete108: 90, bufanda108: 0, radio108: 0, banderin108: 0, maletin108: 90, panuelo108: 90, carretilla108: 90, periodico108: 0 };
   window.PUNO108 = (o, x, y, l, c, c2, c3) => { if (!o || MANGO108[o.k] === undefined) return null; const a = MANGO108[o.k] + (o.r || 0); return PUNO5(x, y, a, MANGO108[o.k] ? 1 : -l, c, c2, c3); };
 })();
