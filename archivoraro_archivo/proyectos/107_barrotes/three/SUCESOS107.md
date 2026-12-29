@@ -19,9 +19,9 @@ Cortes de imagen: 53,83 y 56,10 (el recuerdo de la frase 15). Momento especial: 
 | **4 · 11,93-15,47** | Juicio | murmullo de sala |
 | 12,63 | Primer mazazo («veinte») | mazo |
 | 15,27 | Segundo mazazo; él llora («suya») | mazo |
-| 15,5-16,3 | La cámara pasa por el arco al despacho | paso de aire |
+| 15,4-16,3 | La cámara pasa por el arco al despacho y ve al alcaide sentado | paso de aire |
 | **5 · 15,75-18,97** | Gallina en el cojín, alcaide a la mesa | cacareo corto a 16,5 |
-| 18,47-19,0 | El huevo cae, se abre y se fríe | «ploc», cáscara y sartén |
+| 18,47-18,9 | La cámara se acerca a la sartén; el huevo cae (18,47), toca la sartén (18,77) y se fríe | «ploc», cáscara y sartén |
 | 19,0-19,7 | La cámara vuelve a la celda | paso de aire |
 | **6 · 19,31-22,77** | Sigue pintando y lanza botes vacíos | |
 | 19,83 · 20,37 · 20,91 | Lanza cada bote | silbido corto |
@@ -43,22 +43,28 @@ Cortes de imagen: 53,83 y 56,10 (el recuerdo de la frase 15). Momento especial: 
 | 36,68 | Mira el trozo que tiene en la mano | migas |
 | 37,51-38,23 | Todo vuelve atrás | sonido al revés |
 | **11 · 37,87-42,94** | De noche rasca con la cuchara | |
-| 38,5-40,4 | Rasca, caen limaduras | cuchara en hierro cada 0,34 s |
-| 41,0-43,3 | Es de día y lo tapa con pintura | brocha húmeda |
+| 38,55 · 38,87 · 39,23 · 39,52 · 39,90 · 40,13 · 40,41 | Siete pasadas de cuchara, desiguales; las más fuertes son la 4.ª y la 7.ª | cuchara contra hierro en cada una, más fuerte en la 4.ª y la 7.ª; limaduras |
+| 40,6-41,0 | Se agacha, deja la cuchara y sube con la brocha; se hace de día | ropa |
+| 41,05-43,22 | La brocha baja pegada al barrote y la pintura cierra el corte | un solo brochazo húmedo, largo |
 | **12 · 43,30-47,05** | 43,75-44,7 tira de la reja con las dos manos y no cede | esfuerzo, hierro |
-| 45,80 | Da un toque y la reja cae | crac y trozos huecos |
+| 45,80 | Da un toque y la reja cae; hasta aquí el barrote 2 se ve entero | crac y trozos huecos |
 | 46,3-47,0 | Sale por el hueco | pisa trozos |
 | **13 · 47,41-52,42** | 47,4-49,6 corre por el pasillo | pies descalzos |
 | 49,67 | Choca contra la puerta de la calle | CLONC de hierro, macizo |
 | 51,22-52,8 | Sombra con un manojo de llaves | llaves |
 | **14 · 52,82-53,57** | Entra el viejo en plano | llaves cerca |
-| **15 · 53,89-55,91** | Recuerdo: el viejo toca el barrote y el dedo sale limpio | dedo seco sobre pintura |
-| **16 · 56,27-58,15** | 56,63-57,5 se abre la puerta; entra el amanecer (cerrojo a 56,5) | cerrojo, bisagra pesada, pájaros |
+| 53,7 | Se cuelga las llaves al cinto | llaves, corto |
+| **15 · 53,89-55,91** | 53,9-54,9 el viejo pasa el dedo por el barrote | dedo seco sobre pintura |
+| 55,0-55,9 | Se mira el dedo, limpio; sorpresa (55,35) y lo entiende (55,7) | silencio |
+| **16 · 56,27-58,15** | 56,26 coge las llaves del cinto | llaves |
+| 56,5 | Llave en la cerradura | cerrojo |
+| 56,63-57,5 | Se abre la puerta; entra el amanecer | bisagra pesada, pájaros |
+| 57,04 | Se cuelga otra vez las llaves | llaves, corto |
 | 57,37 | Saca la gallina de la capa | tela y cacareo |
 | 57,7-58,10 | Se la entrega | plumas |
 | **17 · 58,53-60,70** | «El alcaide ya ha desayunado bastante» | cacareo seco a 59,5 |
 | 60,0-60,9 | El preso sale a la calle con la gallina | pasos |
-| **18 · 61,16-65,50** | 61,4-62,7 el alcaide viene con la sartén | zapatos |
+| **18 · 61,16-65,50** | 61,3-62,7 el alcaide viene con la sartén | zapatos |
 | 62,69 | Agarra la reja | agarre |
 | 64,16 | La reja se deshace entera | crac, trozos huecos y polvo hasta 65,6 |
 | **19 · 65,86-68,48** | Salen brazos con botes, celda a celda | asa de lata a 66,0 · 66,4 · 66,8 · 67,1 |

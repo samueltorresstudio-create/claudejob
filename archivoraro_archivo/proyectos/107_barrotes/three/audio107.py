@@ -131,7 +131,7 @@ def grieta(d, sube=1.3):      # crujido fino que va creciendo: chasquidos suelto
     while q < d - .02: u = q / d; L.append((q, cap(rui(.03, 1400 - 500 * u, R(5000, 10000), .0003, .004 + .006 * u), mod(R(900, 2300) * (1 - .35 * u), MADERA, .05, .007) * .5), R(.25, 1) * (.15 + .85 * u ** sube))); q += rng.exponential(1 / (14 + 60 * u)) + .003
     return cacho(L, d + .05)
 def galleta(gordo=1.): return cap(rui(.035, 900, 11000, .0002, .008) * 1.1, tarde(rui(.05, 700, 7000, .0003, .012), .016) * .75, tarde(crac(6, .09, 520), .010) * .7, mod(300, (1, 1.52, 2.05), .16, .028) * .7, bar(330, 95, .12, .035) * .7 * gordo)      # ¡crac! seco: dos chasquidos pegados y el tubo que se abre
-MEDIO = 1.15
+MEDIO = 1.0
 def macizo(d=2.2):      # hierro DE VERDAD: grande y grave, con un golpe metálico medio (parciales sin armonía, cola larga) para que en el móvil también se note
     gra = cap(bar(120, 47, .55, .16) * 1.1, nor(sum(mod(f, (1, 1.47, 2.09, 2.56, 3.9, 5.3), d, c, .78) * g for f, c, g in ((98, .75, 1), (151, .55, .9), (233, .50, 1.)))) * 1.15, bum(.7, 90, 36, .18) * .5); x = tt(d)
     med = nor(sum(g * np.sin(2 * pi * f * x + R(0, .6)) * np.exp(-x / c) for f, c, g in ((317, .85, 1.), (463, .72, .9), (618, .60, .62), (839, .46, .42), (1127, .34, .28), (1466, .24, .18)))) * np.minimum(1, x / .0006)
@@ -189,6 +189,8 @@ def vel(f, a, b): return np.abs(np.gradient(muestras(f, a, b))) + 1e-6
 fin = T.T_MAN + .62; p0 = en(.5, T.BX[0]); v = vel(T.trazo1, 0, fin); v = .35 + .65 * v / v.max(); brocha(0, fin, .27, v, [p0, p0], 'brocha espesa que baja por el barrote'); A(chof(.30, .3), .02, .07, p0, .12, n='la pintura chorrea')
 A(cap(pega(), chof(.16, .15) * .4), Q(fin + .02), .13, p0, .15, n='despega la brocha')
 for q, g in ((.92, .07), (2.06, .06), (2.98, .085), (3.62, .055), (4.36, .06), (5.06, .075)): A(gota(R(620, 1150)), q + R(-.05, .05), g, p0 + R(-.1, .1), .35, n='gotea' if q < 1 else None)
+REP = [(3.20, 1.50), (3.50, 1.44), (4.10, 1.16), (4.60, .98), (4.92, .90)]      # el repaso: la misma curva que «yr» en f1_preso (allí va escrita a mano; si cambia, cambiar aquí)
+v = vel(lambda t: T.kl(t, REP), 3.20, 4.94); v = .35 + .65 * v / v.max(); brocha(3.20, 4.94, .24, v, [p0, p0], 'repasa el barrote: otro roce largo y tranquilo')
 # ================= 2 · EL GUARDIA SE PEGA =================
 w = Q(T.T_APO); p = en(w, -.42); A(cap(chof(.26, .7), tela(.12) * .5, bar(130, 58, .14, .05) * .8), w, .34, p, .2, n='apoya la espalda: ¡chof!'); A(reja_vibra(), w + .02, .10, p, .3, n='la reja vibra'); fuerte(w, .12, .8)
 brocha(T.T_V2 + .85, T.T_POP - .40, .07, [.5, .9, .7, 1, .6], [en(w, T.BX[4])] * 2, 'él sigue pintando al lado')
@@ -206,7 +208,7 @@ w = Q(T.T_SUY + .20); A(mazo(), w, .42, p, .35, n='¡mazazo! final'); fuerte(w, 
 # ================= 5 · EL DESPACHO =================
 A(cacareo(1, 500, 0), T.T_QUE - .02, .07, .3, .15, n='la gallina, bajito'); A(cap(clic(1500) * .5, tela(.08)), T.T_PRU, .05, .3, .1, n='toca el cartelito'); A(tela(.20, 500, 4000), T.T_DES - .06, .05, -.3, .1, n='se frota las manos')
 A(cacareo(1, 470, 0), T.tw(5, 'prueba', 0, True) + .02, .30, .3, .18, n='aprieta: «coc»')
-pone = T.T_HUE - .22; cae = pone + .16; p = .3; A(cap(bar(300, 720, .07, .022, 2), rui(.03, 500, 2500, .001, .008) * .4), Q(pone), .20, p, .15, n='¡ploc!, pone el huevo'); w = Q(cae + .28)
+pone = T.T_HUE - .22; cae = pone + .16; p = .3; A(cap(bar(300, 720, .07, .022, 2), rui(.03, 500, 2500, .001, .008) * .4), Q(pone), .20, p, .15, n='¡ploc!, pone el huevo'); w = Q(cae + .30)
 A(cap(crac(3, .035, 1500), rui(.06, 300, 1500, .002, .02) * .6), w, .32, p, .12, n='el huevo se abre en la sartén'); fuerte(pone, .10, .6); fuerte(w, .10, .7); ponv(frie(T.T_V6 + .75 - w, [.5, 1, .9, .75, .8, .55, .25, 0]), w + .01, .26, [p, p, .1, -.4], .08, 'se fríe')
 # ================= 6 · SIGUE PINTANDO, BOTES, RAC RAC RAC =================
 for a, b, j in ((T.T_V6 - .20, T.T_PIN + .10, 1), (T.T_PIN + .50, T.T_NOC, 2)): brocha(a, b, .15, muestras(lambda t: .55 + .45 * math.sin(3.1 * t + 2 * math.sin(1.7 * t)), a, b), [en(b, T.BX[j])] * 2, 'pinta otro barrote')
@@ -232,9 +234,9 @@ A(rui(1.1, 500, 4200, .12, .40), C + .10, .055, 0, .25, n='polvo'); A(cap(crac(3
 A(cascara(1250, 3), T.T_F10 + .05, .15, -.35, .3, n='el último trocito')
 # ================= 11 · POR QUÉ: LA CUCHARA Y LA BROCHA =================
 p = en(T.T_RAS, T.BX[2])
-for k, (a, d_) in enumerate(T.RSC): q = T.T_RS0 + a; u = .13 + .25 * d_; A(cap(rasca(u, R(980, 1240)), tarde(rasca(.12, R(1250, 1450)) * .22, u + .02)), q, .16 + .62 * d_, p, .30, n='rasca el hierro con la cuchara (siete pasadas desiguales)' if k == 0 else None)      # baja con fuerza y vuelve floja, a la prisa que lleva la mano en la animación
+for k, (a, d_) in enumerate(T.RSC): q = T.T_RS0 + a; u = .13 + .25 * d_; A(cap(rasca(u, R(980, 1240)), tarde(rasca(.12, R(1250, 1450)) * .22, u + .02)), q, .06 + 1.15 * d_, p, .30, n='rasca el hierro con la cuchara (siete pasadas desiguales)' if k == 0 else None)      # baja con fuerza y vuelve floja, a la prisa que lleva la mano en la animación
 A(ruido_gotas(11, T.RSC[-1][0], 3400, 6000), T.T_RS0 + .2, .045, p, .2, n='limaduras')
-A(cap(chof(.18, .25), lata(900) * .22), T.T_CAD - .27, .15, p, .15, n='moja la brocha'); a, b = T.T_TP0, T.T_TP1; v = vel(T.tapa, a, b); v = .3 + .7 * v / v.max(); brocha(a, b, .22, v, [p, p], 'lo tapa con pintura')
+A(tela(.22), T.T_CAD - .38, .07, p, .1, n='se agacha'); A(cap(clic(1500), mod(1500, HIERRO, .15, .03) * .5), T.T_CAD - .24, .08, p, .2, n='deja la cuchara'); A(cap(chof(.18, .25), lata(900) * .22), T.T_CAD - .16, .15, p, .15, n='moja la brocha'); a, b = T.T_TP0, T.T_TP1; v = vel(T.tapa, a, b); v = .3 + .7 * v / v.max(); brocha(a, b, .22, v, [p, p], 'lo tapa con pintura')
 for q in (.75, 1.33, 2.10): A(gota(R(600, 1050)), a + q, .06, p + R(-.1, .1), .3, n='gotea' if q < 1 else None)
 A(cap(lata(820) * .6, tela(.06)), T.T_V12 + .06, .08, p, .15, n='deja la brocha en el bote')
 # ================= 12 · SE HIZO UNA DE PINTURA =================
@@ -244,7 +246,7 @@ w = Q(T.T_ROT); A(hueco(420, .03), w - .12, .20, 0, .25, n='un toque'); A(cap(ga
 for d_, f, g in ((.58, 700, .26), (.74, 520, .24), (.93, 850, .20)): A(cascara(f, 3), w + d_ * .8, g, R(-.4, .4), .28, n='trozos huecos al suelo' if d_ == .58 else None)
 for q in (.74, 1.12): A(pisa_trozos(), w + q, .13, 0, .15, n='pisa los trozos' if q < 1 else None)
 # ================= 13 · CLONC =================
-G = Q(T.T_GOL); A(tela(.25), T.T_F12 + .02, .06, 0, .1, n='sale corriendo'); A(macizo(), G, 1.0, -.15, .50, n='¡CLONC!, hierro de verdad'); A(cap(bar(150, 60, .16, .05), rui(.09, 200, 1500, .002, .03)), G, .40, -.1, .1); fuerte(G - .01, .16, .15); fuerte(G + .12, .50, 1.)      # el golpe entra entero y la cola se agacha del todo para dejar libre «hierro»; luego vuelve
+G = Q(T.T_GOL); A(tela(.25), T.T_F12 + .02, .06, 0, .1, n='sale corriendo'); y = macizo(); h1 = T.tw(13, 'hierro', 0, True) - G; agu = sosfilt(butter(2, 250, 'high', fs=SR, output='sos'), y); y = y - agu + agu * np.interp(tt(2.2)[:len(y)], [0, .06, .12, h1, h1 + .10], [1, 1, .42, .42, 1]); A(y, G, .80, -.15, .50, n='¡CLONC!, hierro de verdad'); A(cap(bar(150, 60, .16, .05), rui(.09, 200, 1500, .002, .03)), G, .40, -.1, .1); fuerte(G - .01, .16, .15); fuerte(G + .12, .50, 1.)      # el golpe entra entero y la cola se agacha del todo (lo agudo, más) para dejar libre «hierro»; luego vuelve
 A(boing(250, 170, .30, 13), G + .52, .05, 0, .12, n='se tambalea'); a = T.T_SUE
 for q, n_, d_, g in ((a, 4, .16, .20), (a + .31, 6, .26, .17), (a + .74, 3, .12, .14), (T.T_F13 + .03, 9, .28, .30)): A(cap(llaves(n_, d_), asa(3, d_) * .3), q, g, .35, .45, n='suenan unas llaves' if q == a else 'las llaves, más cerca' if n_ == 9 else None)
 fuerte(a, .20, .4); fuerte(a + .31, .20, .6)
@@ -254,7 +256,7 @@ w = T.T_V14 + .20; A(cap(llaves(7, .22), asa(3, .2) * .3), w, .20, .3, .25, n='e
 for k, (a, b) in enumerate(((T.T_C1 + .22, T.T_C1 + .58), (T.T_C1 + .72, T.T_P15 + .18))): x = tt(b - a); y = nor(banda(rng.standard_normal(len(x)), 1500, 6200)) * (.5 + .5 * np.abs(nor(banda(rng.standard_normal(len(x)), 12, 50)))); A((y + chirrido(b - a, 1250, 1500)[:len(y)] * .25) * np.clip(np.sin(pi * x / x[-1]), 0, 1) ** .5, a, .16, -.1, .12, n='el dedo pasa por la pintura: seca' if k == 0 else None)
 A(rui(.10, 1800, 6000, .03, .02), T.T_SEC - .18, .06, -.1, .1, n='se frota el dedo: limpio')
 # ================= 16–17 · LE ABRE =================
-A(llaves(3, .10), T.T_LL2, .10, -.2, .2, n='se cuelga las llaves'); A(cap(clic(700), llaves(2, .06) * .5, hierro(380, .2, .04) * .6), T.T_LL1 + .05, .20, -.3, .3, n='mete la llave'); w = Q(T.T_AB16 + .10); A(cap(hierro(120, .7, .16), hierro(260, .3, .06) * .6, clic(480) * .8, bar(140, 52, .16, .05), tarde(clic(620) * .5, .07)), w, .55, -.3, .45, n='¡clac!, cerrojo'); fuerte(w, .09, .6)
+A(llaves(3, .10), T.T_LL2, .10, -.2, .2, n='se cuelga las llaves'); A(cap(clic(700), llaves(2, .06) * .5, hierro(380, .2, .04) * .6), Q(T.T_LL1), .20, -.3, .3, n='coge las llaves'); w = Q(T.T_AB16 + .04); A(cap(hierro(120, .7, .16), hierro(260, .3, .06) * .6, clic(480) * .8, bar(140, 52, .16, .05), tarde(clic(620) * .5, .07)), w, .55, -.3, .45, n='¡clac!, cerrojo'); fuerte(w, .09, .6)
 a = T.T_AB16 + .16; ponv(bisagra(.95), a, .30, [-.35, -.15], .35, 'la puerta pesada se abre'); A(cap(bar(95, 45, .3, .1), hierro(105, .6, .14) * .4), Q(a + .92), .22, -.3, .4, n='la hoja llega al tope')
 A(tela(.24, 200, 2600), T.T_DEV - .04, .08, .25, .1, n='abre la capa'); A(cacareo(1, 480, 0), T.T_G16 - .30, .07, .25, .12, n='algo cacarea ahí dentro'); e = T.T_DEV + .95; A(plumas(.30, 6), e - .22, .10, .05, .1, n='plumas'); A(cacareo(2, 520, 1), T.T_F16 + .03, .36, 0, .2, n='la gallina, contenta: «co-co-cooc»')
 A(tela(.18), e + .04, .06, 0, .1, n='la abraza'); A(cacareo(1, 450, 1), T.T_F17 + .05, .20, -.4, .18, VALLE, n='cacareo seco, ya desde la calle')
