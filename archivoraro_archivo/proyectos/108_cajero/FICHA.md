@@ -1,5 +1,5 @@
 # 108 · EL MISMO CAJERO
-**Estado (29-12-2026): GUION v6 APROBADO. BOCETOS TERMINADOS Y ENSEÑADOS (17 escenas, `bocetos/c_usuario_1..3.jpg`, numeradas): FALTA SU «SÍ» Y SU MP3** (→ `audio/voz108_original.mp3`). Calle `a_*`, reparto `b_*`, escenas `c_*`, 48 hinchas en `multitud108.js`. Después: sonidista (tiempos) → animador → render → revisor. Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
+**Estado (29-12-2026): GUION v6 APROBADO. BOCETOS TERMINADOS Y ENSEÑADOS (17 escenas, `bocetos/c_usuario_1..3.jpg`, numeradas): MP3 RECIBIDO (`audio/voz108_original.mp3`, 29-12-2026) sin poner pegas a los bocetos v3 → se dan por buenos. HACIENDO EL VÍDEO ENTERO.** Calle `a_*`, reparto `b_*`, escenas `c_*`, 48 hinchas en `multitud108.js`. Después: sonidista (tiempos) → animador → render → revisor. Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
 Original: https://www.youtube.com/shorts/PkBXFM-UE_w · análisis de su guion y sus planos: `ORIGINAL.md`.
 Título propuesto (diecinueve, no diecisiete, por el usuario): **Robó el mismo cajero diecinueve veces… y siempre lo devolvió**.
 Motor de partida: `../107_barrotes/three`. Guion: `archivoraro_archivo/textos/guion_108_cajero.txt`.
