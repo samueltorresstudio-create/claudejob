@@ -7,8 +7,8 @@ import numpy as np, librosa
 H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; INI = .08; A_ = sys.argv[1:]
 MP3 = A_[0] if A_ else H + "/../audio/voz108_original.mp3"; GUI = A_[1] if len(A_) > 1 else H + "/video108.py"; SAL = A_[2] if len(A_) > 2 else None
 src = open(GUI).read(); LINES = eval(src[src.index("LINES = [") + 8:src.index("def reparte")].split("RITMO")[0]); PAL = [(w, l) for l, x in enumerate(LINES) for w in x[0].split()]
-PAUSA = {(0, "y"): .34, (1, "Un"): .38, (1, "y"): .40, (2, "«¿Cuántos"): .28, (3, "Al"): .32, (3, "que"): .34, (4, "El"): .28, (5, "Él"): .34, (6, "«Ratones»,"): .50, (7, "Hasta"): .30, (7, "y"): .38, (9, "Y"): .46, (9, "y"): .48, (10, "Porque"): .66, (11, "Como"): .36, (11, "se"): .34, (12, "Corre"): .36, (12, "y"): .46, (13, "Es"): .40, (14, "Aquel"): .32, (15, "Le"): .36, (16, "«El"): .38, (17, "Por"): .46, (17, "y"): .44, (18, "Y"): .36}
-RISA = {(2, "«¿Cuántos"): 9.98}      # ahí el trozo empieza con una carcajada (9,24-9,87): la palabra no entra hasta este segundo del original; el audio se deja entero
+PAUSA = {(0, "y"): .34, (4, "«No"): .38, (4, "¿Dónde"): .36, (5, "y"): .40, (6, "La"): .36, (7, "y"): .36, (8, "Con"): .36, (9, "Entonces"): .34, (10, "El"): .34, (11, "Hasta"): .50, (12, "Ocho"): .55, (13, "El"): .42, (14, "En"): .34, (15, "Ese"): .30, (16, "tres"): .20, (17, "Al"): .34, (18, "No"): .42, (18, "robaba"): .40, (19, "El"): .34, (20, "«¡Mire,"): .40}
+RISA = {}      # ahí el trozo empieza con una carcajada (9,24-9,87): la palabra no entra hasta este segundo del original; el audio se deja entero
 # (línea, palabra que abre el trozo): segundos. Lo que no esté aquí sale de pausa(); se rellena al oír la voz: .4-.7 solo en acción o remate
 def pausa(i, nat):   # medidas aprobadas en el 105: .24 entre frases, .15 en comas; tras «…», un poco más; sin signo, la suya pero corta
     w, l = PAL[i]; q = PAL[i - 1][0]

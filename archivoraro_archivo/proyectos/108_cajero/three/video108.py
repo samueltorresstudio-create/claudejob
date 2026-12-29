@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# video108.py — VÍDEO ENTERO del 108 «Los barrotes» (sin voz: tiempos calculados; con voz, voz108.json = [[ini, fin, palabra, línea]…] en esta carpeta).
+# video108.py — VÍDEO ENTERO del 108 «El mismo cajero» (sin voz: tiempos calculados; con voz, voz108.json = [[ini, fin, palabra, línea]…] en esta carpeta).
 # python3 video108.py frames | words | plan | key "t1,t2,…" [sub] | rango "f0-f1/paso,…" [sub]
-# Toda la celda en una toma; un corte a su casa. escenas108.py = qué hace cada uno; aquí, el motor: guion, cámara, muelles.
+# Una sola calle y dos cortes. escenas108.py + escenas108_a.py + escenas108_b.py = qué hace cada uno; aquí, el motor: guion, cámara, muelles.
 import json, math, sys, os, re, random
 FPS = 30; pi = math.pi; rad = math.radians; AQUI = os.path.dirname(os.path.abspath(__file__))
 def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))) if b != a else float(x >= a); return t * t * (3 - 2 * t)
@@ -29,26 +29,28 @@ def kl(t, K):   # llaves con velocidad continua (Hermite monótono); valores sue
     i = max(j for j in range(n - 1) if T[j] <= t); h = T[i + 1] - T[i]; u = (t - T[i]) / h; return (2 * u ** 3 - 3 * u * u + 1) * X[i] + (u ** 3 - 2 * u * u + u) * h * m[i] + (3 * u * u - 2 * u ** 3) * X[i + 1] + (u ** 3 - u * u) * h * m[i + 1]
 r3 = lambda v: [round(x, 4) for x in v]
 # ================= guion: (texto, segundos, pausas tras la palabra n, hueco tras la frase) =================
-LINES = [      # guion v2 del 108, aprobado; si la voz dice otra cosa, manda la voz
- ("Pintó los barrotes de su celda todas las mañanas… y nadie volvió a tocarlos.", 4.7, {8: .30}, .30),
- ("Un guardia se apoya en la reja… y se va con rayas en la espalda:", 4.0, {6: .34}, .30),
- ("«¿Cuántos años te han caído?»", 1.6, {}, .44),
- ("Al preso, veinte, por robar una gallina… que era suya.", 3.4, {2: .10, 6: .34}, .28),
- ("El alcaide se la quedó como prueba, y desayuna sus huevos.", 3.4, {6: .14}, .34),
- ("Él sigue pintando, pero por las noches se oye un ruidito:", 3.3, {2: .12}, .50),
- ("«Ratones», dice el guardia más viejo.", 2.2, {0: .14}, .34),
- ("Hasta que el alcaide estira la mano hacia los barrotes… y el viejo lo para:", 4.4, {9: .36}, .26),
- ("«Señor, que el traje es blanco.»", 1.9, {0: .12}, .44),
- ("Y al año, el preso agarra un barrote… y lo parte como una galleta.", 4.2, {2: .12, 6: .50}, .60),
- ("Porque cada noche rascaba el hierro con una cuchara, y cada mañana lo tapaba con pintura.", 5.0, {8: .16}, .28),
- ("Como no podía abrir una reja de hierro… se hizo una de pintura.", 3.9, {7: .34}, .32),
- ("Corre a la salida, pero esa puerta sí es de hierro… y detrás suenan unas llaves.", 4.7, {3: .14, 9: .40}, .34),
- ("Es el viejo.", .8, {}, .28),
- ("Aquel día, la pintura estaba seca.", 2.1, {1: .12}, .36),
- ("Le abre, y le devuelve la gallina:", 2.1, {1: .16}, .30),
- ("«El alcaide ya ha desayunado bastante.»", 2.2, {}, .40),
- ("Por la mañana, el alcaide agarra la reja… y se queda con ella en la mano.", 4.2, {2: .12, 6: .40}, .36),
- ("Y ese día, toda la cárcel pidió pintura.", 2.5, {2: .12}, .10)]
+LINES = [      # guion v6 del 108, aprobado; con su MP3 mandan los tiempos de voz108.json
+ ("Robó el mismo cajero diecinueve veces… y siempre lo devolvió.", 3.3, {}, .30),
+ ("Está en la puerta de un estadio, es el único sin comisión, y antes de cada partido desaparece.", 6.0, {}, .30),
+ ("Al acabar, vuelve… con los treinta mil euros dentro.", 3.0, {}, .30),
+ ("El jefe está desesperado, pero el vigilante no ve el problema:", 3.7, {}, .30),
+ ("«No falta dinero, no falta cajero… ¿Dónde está el robo?»", 3.3, {}, .30),
+ ("El jefe lo encadena a una farola… y un camión se lleva las dos cosas.", 5.0, {}, .30),
+ ("La farola vuelve con la bombilla nueva.", 2.3, {}, .30),
+ ("Le esconde un localizador, lo sigue hasta un garaje… y cuando llega, el cajero ya ha vuelto.", 5.7, {}, .30),
+ ("Con el localizador cargado.", 1.3, {}, .30),
+ ("Entonces lo empotra en la pared, y el día de la final el cajero sigue ahí.", 5.3, {}, .30),
+ ("El jefe baila.", 1.0, {}, .30),
+ ("Hasta que empiezan a caer baños.", 2.0, {}, .30),
+ ("Ocho baños portátiles en fila, delante del cajero.", 2.7, {}, .30),
+ ("El vigilante ya está usando uno.", 2.0, {}, .30),
+ ("En los puestos solo aceptan efectivo… y el único cajero que queda está enfrente.", 4.7, {}, .30),
+ ("Ese cobra diez euros.", 1.3, {}, .30),
+ ("Trescientas personas en la cola, tres mil euros.", 2.7, {}, .30),
+ ("Al acabar el partido, la dueña viene a rellenarlo… en el camión de siempre.", 4.7, {}, .30),
+ ("No robaba el dinero… robaba la cola.", 2.3, {}, .30),
+ ("El vigilante la saluda:", 1.3, {}, .30),
+ ("«¡Mire, jefe! La señora que siempre nos lo devuelve.»", 3.0, {}, .30)]
 def reparte(txt, t0, d, l, pa):
     ws = txt.split(); peso = [len(re.sub(r"\W", "", w)) ** .75 + 1.1 + (2.6 if w[-1] in "….:»" or w.endswith("!»") else 1.2 if w[-1] in ",?" else 0) for w in ws]; k = d / sum(peso); out = []; t = t0
     for j, (w, p) in enumerate(zip(ws, peso)): out.append([round(t, 3), round(t + p * k * .92, 3), w, l]); t += p * k + pa.get(j, 0)
