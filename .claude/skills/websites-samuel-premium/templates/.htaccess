@@ -1,0 +1,77 @@
+# =============================================================
+# Server rules for Hostinger (Apache or LiteSpeed).
+# Netlify and Cloudflare Pages ignore this file and read _headers,
+# which carries the same headers. Ship both.
+#
+# Per site, change only the Content-Security-Policy line:
+#   __INLINE_SCRIPT_HASH__  the sha256 of the inline safety-net script
+#                           (node templates/preflight.mjs <site> prints it)
+#   frame-src               the embeds the facades may load, or 'none'
+#   form-action             'none' without a form, else the form endpoint
+# Rules and reasons: references/security-privacy.md, section 6.
+# =============================================================
+
+# No folder listings
+Options -Indexes
+
+# Our own error page, and no server details on error pages
+ErrorDocument 404 /404.html
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Everything over HTTPS (the second condition prevents a loop behind a proxy)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Hidden files (.git, .env...) out of reach, except .well-known
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+  # Things that must never be served, even if uploaded by mistake
+  RewriteRule \.(zip|rar|7z|bak|old|orig|log|sql|py|md|psd|ai|env|ini)$ - [F,NC,L]
+</IfModule>
+
+<FilesMatch "^(\.htaccess|\.htpasswd|_headers)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-__INLINE_SCRIPT_HASH__'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddCharset utf-8 .html .css .js
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# Caching. HTML always fresh. CSS, JS and video carry ?v= in every
+# reference, so a month is safe: a changed file gets a new address.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType video/webm "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>

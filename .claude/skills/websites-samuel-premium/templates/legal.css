@@ -1,0 +1,147 @@
+/* =============================================================
+   Legal pages (legal notice, privacy, cookies) and the 404 page.
+   Copy to assets/legal.css, then per site:
+     1. paste the site's own @font-face rules (latin subset only)
+     2. set the :root tokens from the design package palette
+   Everything else is proven as is. Rules and reasons:
+   references/security-privacy.md, section 5.
+   ============================================================= */
+
+/* 1. @font-face rules for the display, body and mono faces go here */
+
+:root{
+  /* 2. From the design package. Text colours must reach 4.5:1 on --canvas. */
+  --canvas:#f4ede2;       /* page background, never pure white */
+  --panel:#fffaf3;        /* cards, tables, the dialog */
+  --ink:#17120d;          /* headings and strong text */
+  --ink-soft:#33291f;     /* body text */
+  --ink-mute:#6d5d4a;     /* labels, secondary text */
+  --accent:#a3641f;       /* links and the primary button (text-safe on --canvas) */
+  --accent-hover:#86500f;
+  --accent-soft:#b5722c;  /* borders and markers only, never text */
+  --accent-muted:rgba(181,114,44,.26);
+  --line:rgba(23,18,13,.13);
+  --line-soft:rgba(23,18,13,.07);
+  --line-strong:rgba(23,18,13,.34);
+  --on-accent:#fff6ea;    /* text on the accent button */
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.25,.46,.45,.94);--ease-out:cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--sans);font-size:17px;line-height:1.68;color:var(--ink-soft);background:var(--canvas);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3{text-wrap:balance;font-weight:500;color:var(--ink)}
+p,li{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.skip-link{position:fixed;top:-100px;left:1rem;padding:.7rem 1.2rem;background:var(--ink);color:var(--canvas);z-index:99;border-radius:4px;text-decoration:none;transition:top .3s var(--ease-out)}
+.skip-link:focus{top:1rem}
+
+/* Top bar: logo home, and a way back */
+.lg-bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--canvas) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.lg-bar-in{max-width:1120px;margin:0 auto;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.lg-logo img{height:26px;width:auto}
+.lg-back{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:var(--mono);font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.lg-back:hover{color:var(--accent)}
+.lg-back svg{width:16px;height:16px}
+
+/* minmax(0,1fr) and min-width:0 below are what stop a wide table from
+   stretching the whole page sideways on a phone */
+.lg{max-width:1120px;margin:0 auto;padding:clamp(2.5rem,7vw,5rem) 1.25rem 4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
+@media (min-width:920px){.lg{grid-template-columns:15rem minmax(0,1fr);gap:4.5rem;padding-inline:2.5rem}}
+.lg-kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:1rem}
+.lg-title{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.008em;margin-bottom:1rem}
+.lg-date{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--ink-mute)}
+.lg-intro{font-size:1.12rem;color:var(--ink);margin:1.8rem 0 0;max-width:62ch}
+
+/* The three pages as a side menu on desktop, pill buttons on a phone */
+.lg-nav{align-self:start}
+@media (min-width:920px){.lg-nav{position:sticky;top:6.5rem}}
+.lg-nav p{font-family:var(--mono);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:.8rem}
+.lg-nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+@media (min-width:920px){.lg-nav ul{flex-direction:column;gap:.15rem}}
+.lg-nav a{display:flex;align-items:center;min-height:44px;padding:.35rem .9rem;border:1px solid var(--line);border-radius:2px;color:var(--ink-soft);text-decoration:none;font-size:.95rem;transition:border-color .3s var(--ease),color .3s var(--ease),background-color .3s var(--ease)}
+@media (min-width:920px){.lg-nav a{border-color:transparent;border-left:2px solid var(--line-soft);border-radius:0}}
+.lg-nav a:hover{color:var(--accent)}
+.lg-nav a[aria-current="page"]{color:var(--ink);border-color:var(--accent-soft);background:var(--panel)}
+@media (min-width:920px){.lg-nav a[aria-current="page"]{background:none;border-left-color:var(--accent)}}
+.lg-toc{margin-top:2rem;display:none}
+@media (min-width:920px){.lg-toc{display:block}}
+.lg-toc a{min-height:36px;font-size:.88rem;color:var(--ink-mute)}
+
+.lg-body{max-width:68ch;min-width:0}
+.lg-body section{padding-top:2.4rem;margin-top:2.4rem;border-top:1px solid var(--line-soft);scroll-margin-top:5.5rem}
+.lg-body section:first-of-type{margin-top:2.6rem}
+.lg-body h2{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.12;margin-bottom:1rem;display:flex;align-items:baseline;gap:.8rem}
+.lg-n{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--accent);flex:none}
+.lg-body h3{font-family:var(--sans);font-size:1rem;font-weight:500;margin:1.5rem 0 .4rem}
+.lg-body p{margin-bottom:1rem}
+.lg-body ul{padding-left:1.2rem;margin-bottom:1rem}
+.lg-body li{margin-bottom:.45rem}
+.lg-body li::marker{color:var(--accent-soft)}
+.lg-body strong{font-weight:500;color:var(--ink)}
+
+/* The owner's identity card */
+.lg-card{background:var(--panel);border:1px solid var(--line-soft);padding:1.3rem 1.4rem;margin:1.2rem 0 1.4rem}
+.lg-card dl{display:grid;grid-template-columns:1fr;gap:.2rem 1.4rem}
+@media (min-width:600px){.lg-card dl{grid-template-columns:auto 1fr}}
+.lg-card dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);padding-top:.25rem}
+.lg-card dd{margin:0 0 .6rem;color:var(--ink)}
+
+.lg-table-wrap{overflow-x:auto;margin:1rem 0 1.4rem;border:1px solid var(--line-soft);background:var(--panel)}
+.lg-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.lg-table th,.lg-table td{text-align:left;vertical-align:top;padding:.75rem .9rem;border-bottom:1px solid var(--line-soft)}
+.lg-table th{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--ink-mute);background:var(--canvas)}
+.lg-table tr:last-child td{border-bottom:0}
+
+/* Data only the owner can give. Loud on purpose; zero of these may ship. */
+.fill{background:rgba(255,179,0,.22);color:var(--ink);padding:.05em .35em;border-radius:2px;outline:1px dashed var(--accent-soft)}
+
+.lg-actions{margin-top:2rem}
+.lg-status{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin:1.2rem 0 1.4rem;padding:1.1rem 1.3rem;background:var(--panel);border:1px solid var(--accent-muted)}
+.lg-status p{margin:0;flex:1 1 18rem;color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;font-size:.95rem;font-weight:500;letter-spacing:.01em;padding:.8rem 1.4rem;border-radius:2px;white-space:nowrap;text-decoration:none;transition:background-color .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.btn-sm{padding:.66rem 1.15rem;font-size:.88rem}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn-outline{border:1px solid var(--line-strong);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink);background:var(--ink);color:var(--canvas)}
+
+.lg-foot{border-top:1px solid var(--line-soft);padding:2rem 1.25rem 2.4rem}
+.lg-foot-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;justify-content:space-between;font-size:.88rem;color:var(--ink-mute)}
+@media (min-width:920px){.lg-foot-in{padding-inline:1.25rem}}
+.lg-foot nav{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.lg-foot a,.lg-foot button{color:var(--ink-mute);text-decoration:none;min-height:44px;padding:0;display:inline-flex;align-items:center}
+.lg-foot a:hover,.lg-foot button:hover{color:var(--accent)}
+
+/* The "Cookie settings" dialog, built by consent.js. The same rules go
+   into the home page's inline CSS. margin:auto re-centres it after the
+   global margin reset. */
+.consent{margin:auto;width:min(92vw,30rem);max-height:88vh;padding:1.8rem 1.7rem 1.6rem;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--ink-soft);box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.consent::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.consent-kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:.5rem}
+.consent-title{font-family:var(--serif);font-weight:500;font-size:2rem;color:var(--ink);margin-bottom:.7rem}
+.consent-lead{font-size:.97rem;margin-bottom:1.2rem}
+.consent-row{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1rem 0;border-block:1px solid var(--line-soft)}
+.consent-row-text{display:flex;flex-direction:column;gap:.25rem;cursor:pointer}
+.consent-row-text b{font-weight:500;color:var(--ink)}
+.consent-row-text small{font-size:.85rem;line-height:1.45;color:var(--ink-mute)}
+.consent-switch{position:relative;flex:none;width:52px;height:30px}
+.consent-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.consent-knob{position:absolute;inset:0;border-radius:99px;background:rgba(0,0,0,.22);transition:background-color .3s var(--ease)}
+.consent-knob::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .3s var(--ease-out)}
+.consent-switch input:checked+.consent-knob{background:var(--accent)}
+.consent-switch input:checked+.consent-knob::after{transform:translateX(22px)}
+.consent-switch input:focus-visible+.consent-knob{outline:2px solid var(--accent);outline-offset:3px}
+.consent-note{font-size:.85rem;color:var(--ink-mute);margin:1rem 0 1.3rem}
+.consent-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms!important}}
