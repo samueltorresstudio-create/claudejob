@@ -1,4 +1,6 @@
 # 108 · EL MISMO CAJERO
+**29-12-2026, ÚLTIMO: el usuario lo ve «normalito» y NO quiere cambios («no lo cambies ya», «para el próximo te lo dije»). SE QUEDA COMO ESTÁ, no arreglar la lista de fallos salvo que lo pida. Lo de los planos muy cerrados es norma para el siguiente vídeo (`quejas_usuario.md`).**
+
 **Estado (29-12-2026, 15:55 UTC): VÍDEO ENTERO MONTADO CON VOZ Y ENVIADO AL USUARIO (`video/108_cajero_con_voz_VER.mp4`) CON LA LISTA DE FALLOS: ESPERA QUE DECIDA CUÁLES SE ARREGLAN.** No arreglar nada antes. 70,67 s, 2.120 fotogramas, −15 LUFS (sin escuchar), cortes en 34,63 y 62,57. Bocetos dados por buenos porque mandó el MP3 sin poner pegas. Portada (enviada, sin opinión) y textos (`textos/publicar_108_cajero.txt`) hechos. Los fotogramas pintados están solo en la nube: si se cierra la sesión, `cd three; bash sync.sh TALLER; bash monta_todo.sh TALLER` lo rehace (≈1 h). Plan: `PLAN_ESCENAS.md`; sonidos: `three/SUCESOS108_A.md` y `_B.md`; revisión completa: `REVISION_CON_VOZ.txt`.
 
 ## Fallos encontrados (numerados como en la lista que tiene el usuario)
