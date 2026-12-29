@@ -289,3 +289,11 @@ Filtro nuevo: monigote 2D de cabeza blanca redonda + gancho «Hizo + acción rar
 - Otros de Tinkerandboss: billetes cortados por la mitad contra los bandidos [MnrI92NtlPs] 52 mil; quitó su puerta de casa y los ladrones se llevaron la casa del vecino [NoHhol107nw] 55 mil; óxido en el coche nuevo, 15 M; wifi en la fachada, 9,6 M.
 - **CANALES BUENOS PARA VOLVER (mismo dibujo y mismos ganchos): @Tinkerandboss, @Decktales1.** Competencia en español con el mismo tipo de historias: RARO Y CIERTO, Raul Clips, Un Minuto de Porqués («El preso que pidió una celda más grande», 1,9 M).
 - **Cómo se encontraron:** canales que copian a RicksClips → sus otras historias → el original. Y `buscar_canal_pequeno.py --shorts` con «why he painted his», «the thief who always».
+
+## Repaso para el 108 (29-12-2026) · enseñadas con enlace, sin respuesta todavía
+Los enlaces abren todos. Dibujo e historia mirados con `gancho_y_dibujo.py` (Gemini, puede fallar en detalles); español, con `buscar_a_fondo.py`.
+- **W2 EL MISMO CAJERO (recomendada)**: https://www.youtube.com/shorts/PkBXFM-UE_w · título original «The Thief Who Always Brought It Back». Monigotes de cara blanca, como los nuestros. En el original el ladrón DEVUELVE el cajero cada lunes y al final pone seis váteres portátiles delante; el dueño del cajero de enfrente hace 14.400 dólares en un día. Español: ninguno igual visto (6 búsquedas más); gancho parecido, otra historia: «Robó el mismo banco 47 veces y siempre se llevó 1 dólar», 5,9 M · Plot Twist Diario [87BxukWMl28]. Título propuesto: «Robó el mismo cajero diecisiete veces… y siempre lo devolvió». No copiar cojera, váteres ni comisión de 9.
+- **U4 EL DORADO**: https://www.youtube.com/shorts/zi3lVpTItGw · monigotes con CABEZAS DE FOTO (todo Nathanooss es así, también U6). Español, parecido NUEVO: «Se hizo estatua de ORO para robar… ¡pero terminó ATRAPADA para siempre!», 949 mil · Samhith Toons [RRrf3xg8W70] (sin ver). Título propuesto: «Se pintó de oro para robar un museo… y lo robaron a él».
+- **U5 EL REHÉN**: https://www.youtube.com/shorts/VnUQ0t2efo8 · 2D de cabeza grande, casi todo diálogo.
+- **U2 EL DATÁFONO**: https://www.youtube.com/shorts/73TI7ghyWMY · 24 s, fondo de Minecraft y un chiste leído, sin historia: habría que inventarla casi entera.
+- **U6 LA ÚLTIMA CENA**: https://www.youtube.com/shorts/bIRODdByGSo
