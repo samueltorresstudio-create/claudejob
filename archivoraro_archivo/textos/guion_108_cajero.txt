@@ -1,5 +1,5 @@
 108 «EL MISMO CAJERO» · GUION v6 (29-12-2026): MISMOS ESCENARIOS QUE EL ORIGINAL, EN UN ESTADIO. PENDIENTE DEL «SÍ» DEL USUARIO.
-202 palabras (sin contar corchetes), unos 69 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
+200 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
 Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
@@ -10,7 +10,7 @@ El jefe está desesperado, pero el vigilante no ve el problema:
 
 [deadpan] «No falta dinero, no falta cajero… ¿Dónde está el robo?»
 
-Así que el jefe lo encadena a una farola… y un camión se lleva las dos cosas. La farola vuelve con la bombilla nueva.
+El jefe lo encadena a una farola… y un camión se lleva las dos cosas. La farola vuelve con la bombilla nueva.
 
 Le esconde un localizador, lo sigue hasta un garaje… y cuando llega, el cajero ya ha vuelto. Con el localizador cargado.
 
