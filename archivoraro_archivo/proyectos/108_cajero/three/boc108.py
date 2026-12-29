@@ -42,9 +42,9 @@ def f02(C):
 plano('c_02_todo_en_orden', (3.05, 1.5, 2.3), (-.9, 1.30, .92), 60, f02, cajero=dict(puerta=.8, ry=.28), carretilla=dict(p=[-9.70, 0, 1.05], ry=-pi / 2 - .098, incl=44, rueda=.7), palotes=17)
 
 # 3 · «¿Dónde está el robo?»
-def f03(C): return [per(C, 'je', [-1.02, 0, .95], ('w', [-.42, 1.22, .9]), ('w', [-.36, .92, 1.0]), 'k_rabia', (.9, -.1), lean=5, n=dict(tilt=5)),
+def f03(C): return [per(C, 'je', [-1.16, 0, .95], ('w', [-.50, 1.22, .9]), ('w', [-.47, .92, 1.0]), 'k_rabia', (.9, -.1), lean=5, n=dict(tilt=5)),
     per(C, 'vi', [1.02, 0, 1.45], ('l', -.45, 1.42), ('l', .36, 1.42), 'k_deadpan', (-.4, 0), oR=O('bocadillo', .8, 8), n=dict(tilt=-12))]
-plano('c_03_donde_esta_el_robo', (.32, 1.35, 6.35), (.07, 1.58, .9), 57, f03, cajero={}, palotes=17)
+plano('c_03_donde_esta_el_robo', (.25, 1.35, 6.35), (0, 1.58, .9), 57, f03, cajero={}, palotes=17)
 
 # 4 · el tirón, en dos momentos del mismo viaje de cámara: a) la cadena se lleva el CAJERO y la FAROLA a la vez y el vigilante para el tráfico con la mano de goma · b) por delante, ella agarrada al volante
 def giraC(P, ry, rz, q):      # punto local del cajero → mundo
