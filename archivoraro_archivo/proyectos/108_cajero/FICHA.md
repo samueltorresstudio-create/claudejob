@@ -1,5 +1,5 @@
 # 108 · EL MISMO CAJERO
-**Estado (29-12-2026): GUION v6 APROBADO («Ve haciendo bocetos»). BOCETOS EN MARCHA. Falta su MP3.** Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
+**Estado (29-12-2026): GUION v6 APROBADO («Ve haciendo bocetos»). BOCETOS EN MARCHA (reparto hecho, `bocetos/b_*`; retocando guantes de la señora y moño de la abuela; calle en marcha). Falta su MP3.** Elegida por el usuario: «Haz el del cajero. Mira el guion q tiene y sus animaciones».
 Original: https://www.youtube.com/shorts/PkBXFM-UE_w · análisis de su guion y sus planos: `ORIGINAL.md`.
 Título propuesto (diecinueve, no diecisiete, por el usuario): **Robó el mismo cajero diecinueve veces… y siempre lo devolvió**.
 Motor de partida: `../107_barrotes/three`. Guion: `archivoraro_archivo/textos/guion_108_cajero.txt`.
