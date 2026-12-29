@@ -130,7 +130,7 @@ export function salas(E,Y,G,{mundo,L,cap,T3,PIN}){
  G.estadoS=(s,{t=0,night=0,cam})=>{const co=G.corteV;for(const n of ['sala','muroI','placas','arco'])G[n].visible=!co;for(const h of G.pJ)h.visible=!co;
   abre(G.pJ,PJU,s.puertaJ,cam);abre(G.pD,PDE,s.puertaD,cam);const c=s.calle||0;G.puertaC.rotation.y=c*1.85;G.entraS.material.opacity=.62*ss(0,.8,c);G.entraS.scale.y=.25+.75*ss(0,.8,c);G.entraS.visible=c>.01;
   const v=s.sombraV,g=G.somV;g.visible=!!(v&&v.op>.01);if(g.visible){const k=(v.k??1)*.84;g.position.set(XCA+.215,0,v.z??ZCA);g.scale.set(k,k,1);g.userData.a.material.opacity=g.userData.b.material.opacity=.80*v.op;g.userData.k.rotation.z=(v.m||0)*PI/180;}
-  const d=s.desp||{},h=d.huevo??1,fu=d.fuego??1;G.llama.visible=fu>.02;G.llama.scale.set(1,fu*(1+.18*Math.sin(t*19)),1);G.sartG.visible=d.sarten!==0;G.servM.visible=d.serv!==0;
+  const d=s.desp||{},h=d.huevo??1,fu=d.fuego??1;G.llama.visible=fu>.02;G.llama.scale.set(1.5,fu*.33*(1+.18*Math.sin(t*19)),1.5)/* no pasan del culo de la sartén */;G.sartG.visible=d.sarten!==0;G.servM.visible=d.serv!==0;
   G.huevoE.visible=h>.001&&h<.30;if(G.huevoE.visible){const u=h/.30;G.huevoE.position.set(-7.80,1.44-.50*u*u,-3.36+.16*u);G.huevoE.rotation.set(.3+1.5*u,0,.5*u);}
   const ab=ss(.29,.45,h),fr=ss(.5,1,h);G.huevoF.visible=h>=.30;const e=.25+.75*ab+.10*Math.sin(ab*PI);G.huevoF.scale.set(e,.5+.5*ab+.5*Math.sin(ab*PI),e);const U=G.huevoF.userData;U.bo.scale.setScalar(.94+.06*fr);U.bu.forEach((b,i)=>{const q=Math.max(0,Math.sin(t*9+i*1.9))*ss(.45,.6,h);b.scale.setScalar(.01+q*(.7+.5*((i*3)%4)/3));});};
  return G;}
