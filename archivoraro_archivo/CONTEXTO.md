@@ -1493,3 +1493,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **30-12-2026, noche: pide 10 en INGLÉS.** Cuatro rondas (unas 460 búsquedas, 105.000 vídeos de unos 4.500 canales). Cumplen todo 2: EN1 el policía que escondió la señal (recomendada) y EN2 el que apagó el motor; EN3 y EN4 son de guerra, sin delito (en `ideas_guardadas.md`). PENDIENTE: que elija para el 110; antes del guion, ver el original entero y repetir copias.
 
 - **30-12-2026, noche: EN1 a EN4 no encajan** (corrige la línea anterior: ninguna cumplía todo). Hoy, cero ideas válidas en inglés. PENDIENTE: idea del 110.
+
+- **30-12-2026, noche: «Inventa 10».** Enseñadas IV1 a IV10 (en `ideas_guardadas.md`), recomendada IV1 el banco de madera. PENDIENTE: que elija para el 110; antes del guion, repetir copias a fondo.
