@@ -1,5 +1,5 @@
 # 109 · EL CAMIÓN DE PATATAS (idea AH1; la carpeta se sigue llamando 109_garbanzos)
-**Estado (30-12-2026): el usuario mandó «Haz el vídeo, mira su guion y cómo lo presenta en vídeo» → se hace ENTERO sin parar en bocetos. Guion v3 (helado y maleta en vez de café y baúl: el original lleva café y cofre). Voz PROVISIONAL (TTS) para los tiempos; falta su MP3. Ver ORIGINAL.md, ENCARGO_BOCETOS.md y PLAN_ESCENAS.md.**
+**Estado (30-12-2026): guion v6 con visto bueno del usuario salvo pega nueva; escenario, camión, carga y reparto HECHOS y mirados (reparto enviado al usuario). Animación en marcha: tres animadores, `ENCARGO_ANIMACION.md`. Voz PROVISIONAL; falta su MP3.**
 Original: https://www.youtube.com/shorts/u6CeN9218iQ (2 M). Copia en español de 3.500 visitas: https://www.youtube.com/shorts/uQXSYyi5kjA
 Guion, planos, reparto y lógica: `archivoraro_archivo/textos/guion_109_garbanzos.txt`.
 Norma del usuario para este vídeo: planos MÁS ABIERTOS (personaje, objeto y sitio enteros; ≈40 % del alto); los cortes no son el problema (máx. 2).
