@@ -1,0 +1,26 @@
+108 · EL MISMO CAJERO — títulos y descripciones (29-12-2026)
+Historia inventada. No presentarla como un hecho real. No publicarlo justo después del 105.
+Pegar SIN FORMATO (Ctrl+Mayús+V en ordenador; en el móvil, mantener pulsado → «Pegar como texto sin formato»).
+
+TÍTULO YOUTUBE:
+Robó el mismo cajero diecinueve veces… y siempre lo devolvió
+
+DESCRIPCIÓN YOUTUBE:
+Antes de cada partido, el único cajero sin comisión del estadio desaparece, y al acabar vuelve con todo el dinero dentro. El jefe lo encadena, lo vigila y hasta lo empareda, pero su vigilante no ve dónde está el robo. Historia de ficción.
+
+#shorts #animacion #historiasabsurdas #robo #cajero #humor #ficcion #archivoraro
+
+ETIQUETAS YOUTUBE:
+el mismo cajero, robó el mismo cajero, cajero automático, robo de un cajero, ladrona de cajeros, cajero sin comisión, estadio, día de partido, la final, vigilante, plan absurdo, robo ingenioso, ingenio, historias absurdas, historias de robos, historia animada, animación en español, corto animado, humor absurdo, stickman, ficción, archivo raro, archivoraro, shorts
+
+TIKTOK:
+Robó el mismo cajero diecinueve veces… y siempre lo devolvió
+#historiasabsurdas #animacion #robo #cajero #humor #stickman #ficcion #archivoraro
+
+COMENTARIO PARA FIJAR:
+Se lo lleva, no toca ni un billete y lo devuelve: ¿qué gana ella? Apuesta antes de ver el final.
+
+PORTADA:
+proyectos/108_cajero/portada/portada_108.jpg (1080x1920, sin rótulo): la señora guiñando mientras se lleva el cajero en la carretilla y, detrás, el vigilante saludándola tan contento con su bocadillo, delante del estadio.
+No sale de un segundo del vídeo: es una foto hecha aparte con el motor y los personajes del 108.
+Se rehace con portada/portada108.py (instrucciones en su primera línea); estado en portada/estado.json.

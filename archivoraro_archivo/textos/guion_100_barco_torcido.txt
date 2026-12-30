@@ -1,0 +1,39 @@
+VÍDEO 100 · EL BARCO TORCIDO · guerra en el mar, años 40 · guion v2 (26-12-2026), con los arreglos del crítico
+Base real: el acorazado USS Texas, junio de 1944, inundó a propósito un costado para inclinarse y que sus cañones llegaran más lejos (https://www.nationalww2museum.org/war/articles/uss-texas-battery-hamburg-1944). Personajes, duelo, lámpara y final: INVENTADOS. Sin países ni banderas reales.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este marinero llena de agua su propio barco… con un acorazado disparándoles.
+[angry] Su capitán, con el agua por las rodillas: «¿Nos hundes tú… para ahorrarles las balas?»
+Él pinta una raya en la pared: «Cuando la lámpara toque la raya… disparad.»
+Un cañonazo les arranca la chimenea. Los nuestros responden… ¡plof! No llegan.
+Y él, a lo suyo. Manda a toda la tripulación a la misma barandilla… y al cocinero, con la olla.
+[sarcastic] Ya le llaman «el fontanero». «Fontanero, ¡que entra agua!»
+El barco se tuerce. Se va el piano… y la lámpara se acerca a la raya.
+Enfrente, el capitán enemigo guarda los prismáticos: «¡Se hunden solos!» Para los motores… y pide la merienda.
+[serious] Verás: con una pistola de agua, si apuntas recto, te quedas corto. Si la levantas… mojas al vecino.
+Nuestros cañones ya no se levantan más. Así que el fontanero… levanta ese lado del barco.
+[tense] Falta un dedo… medio dedo… y la lámpara toca la raya.
+[excited] ¡BUM! La bala sube… sube… y el capitán enemigo deja de masticar.
+Le cae en toda la merienda. Y ahora el que se hunde… es él.
+[deadpan] Y el nuestro, agarrado a la puerta: «Muy bien, fontanero. Ahora… ponlo recto.»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL (4 s): «toca la raya… ¡BUM!… sube… merienda»: silencio, la lámpara roza la raya; fogonazo que aplasta el mar alrededor; la cámara sale MONTADA detrás del proyectil, atraviesa la nube, se ve la curva del mar y los dos barcos como juguetes, y cae en picado hacia la taza del capitán.
+LÓGICA: se inunda el costado CONTRARIO al enemigo: ese lado baja y el que mira al enemigo sube, con los cañones. La tripulación y la olla, en la barandilla que baja. La lámpara cuelga siempre recta: la que se mueve es la pared con la raya. El gigante para los motores: blanco quieto. El barco no se hunde: solo se llena un costado, cerrado con puertas de hierro.
+Tope de inclinación: unos 20-24°, sin volcar. Se ve la puerta de hierro cerrada y seco el otro lado: por eso no se hunde. Mar en calma.
+
+--------------- v1 (descartada) ---------------
+Este marinero mete el mar en su propio barco… con un gigante disparándoles.
+[angry] Su capitán, con el agua por las rodillas: «¿Nos hundes tú… para ahorrarles las balas?»
+Él pinta una raya en la pared: «Cuando la lámpara toque la raya… disparad.»
+Fuera, el gigante dispara desde tan lejos que nadie le llega.
+Los nuestros lo intentan… ¡plof! Ni a mitad de camino.
+Y se pone más raro. Manda a toda la tripulación a la misma barandilla… y al cocinero, con la olla.
+[sarcastic] Ya le llaman «el fontanero». «Fontanero, ¡que se sale!»
+El barco se tuerce… y la lámpara se acerca a la raya.
+Enfrente, el capitán enemigo se parte de risa: «¡Se hunden solos!» Para los motores… y pide la merienda.
+[serious] Verás: con una manguera, si apuntas recto, riegas tu jardín. Si la levantas… riegas al vecino.
+Y esos cañones ya no suben más. Así que el fontanero… ha levantado el barco.
+[tense] Todo cruje. Falta un dedo… medio dedo… y la lámpara toca la raya.
+[excited] ¡BUM! La bala sube… sube… y el capitán enemigo deja de masticar.
+Le cae en toda la merienda.
+[deadpan] Y el nuestro, de pie en la pared: «Muy bien, fontanero. Ahora… ponlo recto.»

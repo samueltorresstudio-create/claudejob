@@ -1,0 +1,67 @@
+91 · EL BARBERO — guion v1 (23-12-2026). Inventada, verosímil. Plantilla: 86 (3,4 M) y 82 (3,1 M). Idea: tanda 47, nº 1.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural».
+204 palabras, unos 69 s a 2,97 palabras/s; «Verás:» al 62 %.
+Pedido del usuario: «Hazlo muy animado, con una animación especial que parezca de anime: una acción súper emocionante. Muchos efectos especiales».
+
+PARA ELEVENLABS (v1):
+Este soldado se ata el fusil a la espalda, apuntando hacia atrás… y se pone a afeitarse, con un francotirador cazándolos.
+[angry] Su sargento le tira la toalla a la cara: «¡Nos están cazando… y tú poniéndote guapo!»
+Él ni se gira: «No me hagas reír, que me corto.»
+Y se pone más raro. Se sienta de espaldas al enemigo… y mueve un espejito, milímetro a milímetro.
+Luego se ata el gatillo a la muñeca con una cuerda… y se afeita solo media cara.
+[sarcastic] Los demás ya le llaman «el barbero». «Oye, barbero, ¿me cortas las puntas?»
+Mientras, en la colina, el francotirador solo se asoma cuando nadie le mira.
+Y hoy tiene delante una nuca. El disparo más fácil de su guerra.
+Y ese es su error.
+Verás: es como el retrovisor del coche.
+Miras hacia delante… y ves lo que tienes detrás.
+El barbero no mira su barba. Mira la colina.
+[tense] Y en el espejo, entre la espuma… asoma una cabeza.
+¡Fogonazo! El barbero inclina el cuello… y la bala le pasa rozando.
+Tan cerca… que le afeita la otra mitad.
+Él sonríe, tira de la cuerda… y su espalda ruge.
+[deadpan] El sargento le quita el sillón, muy serio: «A mí… las patillas.»
+
+===== FIN DEL TEXTO PARA GRABAR =====
+
+RESUMEN
+1. Un soldado se ata el fusil a la espalda, apuntando hacia atrás, y se afeita mientras un francotirador los caza.
+2. El sargento le grita, los demás se ríen: «el barbero». Se ata el gatillo a la muñeca y se afeita solo media cara.
+3. El francotirador solo se asoma cuando nadie le mira. Ve una nuca y se confía.
+4. Verás: retrovisor del coche. En el espejo no mira la barba, mira la colina.
+5. Duelo: la bala enemiga le afeita la otra media cara, él dispara por la espalda y el sargento pide turno.
+
+SITIO (decorado NUEVO, no el del 86): trinchera que cruza la calle de un pueblo en ruinas, delante de una BARBERÍA destrozada (letrero «BARBERÍA», poste de
+rayas torcido, peines, frascos, palangana, toallas). El soldado usa el SILLÓN DE BARBERO de verdad, que gira. Detrás, a lo lejos, la colina con un molino roto: ahí está el
+francotirador. Asiento alto: por encima de los sacos se le ven la nuca y el cañón. Atardecer dorado. Colores naturales. Sin bandos.
+REPARTO NUEVO: barbero (flaco, tranquilo), sargento de patillas enormes (se pagan en el remate), francotirador enemigo, 2 soldados que se burlan, 2 extras trabajando.
+CORTES (máx. 2): ir al coche y volver. A la colina se va con la cámara, sin corte.
+
+PLANOS (cada 1–2 s algo nuevo)
+ 1 Fotograma 0: tensa la correa del fusil de un tirón; ¡ping!, una bala parte el frasco de colonia de al lado; él se echa espuma. 2 Toallazo en la cara; al sargento le sale humo de
+ las orejas; detrás, un casco en un palo sale volando de un tiro. 3 Se quita la toalla con un dedo; navaja que brilla. 4 El sillón entra rodando entre escombros y él cae sentado; en el
+ espejo pasan cielo, molino, colina, y encaja la punta del fusil con la colina. 5 Nudo en la muñeca; pasada de navaja, la espuma vuela y le cae a un extra. 6 Se burlan con un peine
+ gigante de la tienda; uno se sienta y el sillón lo escupe. 7 La cámara cruza el campo hasta el molino: se esconde cada vez que alguien mira (tres intentos rápidos, gag). 8 Ve la nuca
+ por la mira, se cruje los dedos. 9 Zoom a la mira. 10 CORTE a un coche por una carretera. 11 En el retrovisor, un camión enorme acercándose. 12 VUELTA por el espejo: del retrovisor al
+ espejito; en él, la colina. 13–16 MOMENTO ANIME. 17 Humo, silencio, sargento con toalla al cuello.
+
+MOMENTO ESPECIAL «ANIME» · frases 13–16 · unos 9–10 s · capa a capa
+ · «asoma una cabeza»: todo se frena. Las gotas de espuma se quedan flotando; el sonido baja a un latido; primer plano de los ojos en el espejo; el reflejo del sol recorre la navaja.
+ · «¡Fogonazo!»: destello en el molino, golpe de zoom triple (molino → espejo → ojos). La bala sale con aros de aire, cámara pegada a ella, el campo pasa a rayas; levanta un surco de
+   polvo y parte en dos una hoja que cae.
+ · «inclina el cuello»: cámara lenta extrema. La cámara da la vuelta completa alrededor del sillón mientras la bala entra en el plano; estela de luz; el cuello se dobla a tiempo.
+ · «le pasa rozando»: la bala le recorre la mejilla y va levantando la espuma como una ola; la cara queda limpia detrás de ella.
+ · «le afeita la otra mitad»: la espuma cae al suelo en una pieza, ¡plof! La bala sigue y corta el poste de rayas, que cae despacio. Medio segundo de silencio total.
+ · «sonríe, tira de la cuerda»: la cuerda se tensa y vibra, el polvo del suelo sube, los frascos tiemblan, el viento le levanta el pañuelo como una capa.
+ · «su espalda ruge»: fogonazo enorme con forma de alas detrás de él, onda de choque que barre la calle y levanta las toallas; el retroceso hace GIRAR EL SILLÓN como una peonza y la
+   espuma sale en espiral. La cámara se va con la bala, cruza su propio surco y llega al molino: destello, el fusil del enemigo vuela girando, las aspas echan a girar a toda
+   velocidad y él baja enganchado a una, dando vueltas (cómico, sin sangre).
+ · Final: el sillón frena solo, clac, mirando a cámara. Cara perfecta. El poste de rayas termina de caer detrás. Una gota de espuma le cae en la nariz al sargento.
+ Reglas: personajes SIEMPRE con su dibujo de siempre (el anime es la cámara, la luz, la velocidad y los efectos, no la cara). Nada de iconos, letras ni estrellitas. Sin colores saturados
+ fuera de los destellos. Subtítulos blancos.
+
+OJO AL PRODUCIR
+ · La espuma es como una barba: tiene que ir unida a la boca y dibujar su propia boca (fallo del 85). Tres estados: entera, media, ninguna.
+ · El fusil a la espalda no puede atravesar el sillón (respaldo bajo) ni al sargento cuando se acerca. En el fotograma 0 se tiene que entender que apunta hacia ATRÁS.
+ · En el espejo se tiene que ver bien la colina en vertical y en el móvil: espejo grande, con marco.
+ · El sillón gira DESPUÉS de que salga la bala.

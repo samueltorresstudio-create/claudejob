@@ -1,0 +1,5 @@
+// node giros.js escena.json → mide cada giro: cuánto se mueve la pupila y la cara por fotograma y si coincide con un cambio de cara. Pasarlo ANTES de renderizar.
+const F=JSON.parse(require('fs').readFileSync(process.argv[2])),T={},V={};for(const f of F)for(const c of f.chars||[])if(c.mira){const w=c.id||c.who;if(c.nueva)V[w]=(V[w]||0)+1;const q=V[w]>1?w+'·'+V[w]:w;(T[q]=T[q]||[]).push([c.head[0]+36*c.mira[0],36*c.mira[0]+32*c.ojos[0],!!(c.cara&&!c.cara.solo),!!(c.cara&&c.cara.solo),!!c.gira,c.head[2]])}
+let mal=0;for(const[w,P]of Object.entries(T)){let a=[0,0],b=[0,0],k=0,s=0,g=[];for(let i=1;i<P.length;i++){const x=Math.abs(P[i][0]-P[i-1][0]),y=Math.abs(P[i][1]-P[i-1][1]);if(x>a[0])a=[x,i];if(y>b[0])b=[y,i];if(P[i][4]&&P[i][2])k++;if(P[i][4]&&P[i][3])s++;if(P[i][4]&&!P[i-1][4])g.push(i)}
+const j=g.slice(1).map((v,i)=>v-g[i]).filter(v=>v<20).length;if(k||s||a[0]>13||b[0]>30||j)mal++;console.log(w,'cara',a[0].toFixed(1)+' (f'+a[1]+')','pupila',b[0].toFixed(1)+' (f'+b[1]+')','giros',g.join(','),'| con cambio de cara:',k,'| con parpadeo:',s,'| giros seguidos:',j)}
+console.log(mal?mal+' personajes por revisar':'todos los giros bien');

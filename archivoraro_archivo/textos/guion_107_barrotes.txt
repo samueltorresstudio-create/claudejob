@@ -1,0 +1,71 @@
+107 «LOS BARROTES» · GUION v2 (29-12-2026), APROBADO («Vale», con la silla y la frase del viejo cambiadas). FALTA SU MP3 («Haz el de los barrotes. Mira el guion suyo y básate»).
+198 palabras, unos 68 s al ritmo de la voz del 106. Título: Pintó los barrotes de su celda… y nadie volvió a tocarlos.
+(El título «…hasta que desaparecieron» se descarta: destripa la explicación.)
+
+=== TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
+Pintó los barrotes de su celda todas las mañanas… y nadie volvió a tocarlos.
+
+Un guardia se apoya en la reja… y se va con rayas en la espalda:
+
+[laughing] «¿Cuántos años te han caído?»
+
+Al preso, veinte, por robar una gallina… que era suya. El alcaide se la quedó como prueba, y desayuna sus huevos.
+
+Él sigue pintando, pero por las noches se oye un ruidito:
+
+[calm] «Ratones», dice el guardia más viejo.
+
+Hasta que el alcaide estira la mano hacia los barrotes… y el viejo lo para:
+
+[nervous] «Señor, que el traje es blanco.»
+
+Y al año, el preso agarra un barrote… y lo parte como una galleta.
+
+Porque cada noche rascaba el hierro con una cuchara, y cada mañana lo tapaba con pintura.
+
+Como no podía abrir una reja de hierro… se hizo una de pintura.
+
+Corre a la salida, pero esa puerta sí es de hierro… y detrás suenan unas llaves.
+
+Es el viejo. Aquel día, la pintura estaba seca.
+
+Le abre, y le devuelve la gallina:
+
+[deadpan] «El alcaide ya ha desayunado bastante.»
+
+Por la mañana, el alcaide agarra la reja… y se queda con ella en la mano.
+
+Y ese día, toda la cárcel pidió pintura.
+===== FIN DEL TEXTO PARA GRABAR =====
+
+ORIGEN: «Why Did He Paint His Prison Bars Every Morning?» (Decktales1, 820 mil, 8S33JTpQq24, https://www.youtube.com/shorts/8S33JTpQq24). El usuario pide basarse en su guion, así que se sigue su ORDEN DE HECHOS.
+DEL ORIGINAL: pinta cada mañana; los guardias se ríen; el alcaide va a tocar y el guardia viejo lo para; al año solo queda pintura; la salida es de hierro de verdad; el viejo lo sabía (pintura seca) y le abre; el alcaide rompe la reja; otro preso pide pintura.
+NUESTRO: el guardia que se va con las rayas en la espalda y el otro que le pregunta cuántos años le han caído; «el traje es blanco»; la gallina que era suya y el alcaide guarda «como prueba» para comerse los huevos (en el original, un pan para su hija); «Ratones»; la cuchara; la explicación se guarda hasta después de que rompa el barrote (en el original se cuenta en el segundo 8); «se hizo una de pintura»; «ya ha desayunado bastante»; pide pintura TODA la cárcel.
+NO usar del original: la silla pintada, «pintura fresca», el pan, la hija, el colín, «decora su jaula», «¿alguien lo sabía?» «No, señor», barrotes amarillos.
+Bucle: toda la cárcel con brochas → él con la brocha en el barrote, mismo encuadre.
+
+LO QUE SE VE
+1. F0: él, brocha en mano, bajando por un barrote; la pintura chorrea y brilla.
+2-3. PRIMER DÍA (la reja aún es de hierro y aguanta). Carcajada de los guardias; uno se apoya de espaldas en la reja, se despega con un tirón pegajoso y se va: lleva las rayas en la espalda, como un preso. El otro se lo señala. Desde ahí, todos pasan de lado para no rozarla.
+4. Juicio visto y no visto: él abrazado a su gallina, el mazo; la gallina en el despacho del alcaide con un cartelito de prueba colgado, y un huevo que cae en la sartén.
+5. Pasan los botes vacíos, la pila crece; luz fuera: rac, rac, rac.
+6. El guardia viejo, farol en mano, mira la celda y contesta sin girarse.
+7-8. El alcaide, blanco impecable, dedo a un milímetro del barrote; el viejo le sujeta la muñeca. PISTA: el bote está cerrado y la brocha, tiesa.
+9. MOMENTO ESPECIAL.
+10-11. Vuelta atrás: el hierro adelgaza noche a noche y la pintura engorda; al final, un tubo hueco de pintura.
+12. Carrera por el pasillo, choque contra la puerta de la calle (clonc). Sombra con un manojo de llaves.
+13. Vuelta al día del alcaide: el viejo pasa el dedo por el barrote, sale limpio, y se calla.
+14-15. Abre; saca la gallina de debajo de la capa.
+16. El alcaide, con la servilleta puesta y la sartén vacía, agarra lo que queda de la reja y se le deshace en las manos.
+17. Travelling por el pasillo: una mano con un bote vacío sale de cada celda.
+
+MOMENTO ESPECIAL · «EL BARROTE DE GALLETA» (frase 9, 3 s)
+Aviso: agarra el barrote y suena a hueco. Carga: una grieta sube por la pintura. Golpe: ¡crac!, se parte en dos y la grieta salta a los barrotes de al lado. Consecuencia: caen tres, a cámara lenta, en trozos de pintura hueca con polvo, y queda un hueco de su tamaño. Remate: él, en medio, con un trozo en la mano. EL RESTO DE LA REJA SIGUE EN PIE: es la que agarra el alcaide en la frase 16.
+
+PERSONAJES NUEVOS (no repetir los del 106): preso, guardia viejo, dos guardias guasones, alcaide, gallina. Nada de puerta verde ni raya blanca y negra igual que en el 106.
+
+LÓGICA, CONTESTADA DENTRO
+1. ¿Cómo no se dan cuenta? El primero que se apoyó salió manchado y nadie volvió a tocarla (1-3); al alcaide lo para el viejo (7-8).
+2. ¿Por qué le ayuda el viejo? La gallina era suya; la condena es injusta (4 y 15).
+3. ¿Cómo sale a la calle? El viejo tiene la llave de la salida (12-14).
+AVISO: cárcel y pintura, como el 106: no publicarlos seguidos.

@@ -1,0 +1,74 @@
+REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
+Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
+cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
+Si un punto falla, se arregla antes de entregar. Origen de cada punto entre paréntesis (detalle en quejas_usuario.md).
+
+GUION Y VOZ
+[x] Gancho: el protagonista haciendo lo absurdo en el fotograma 0; la idea se entiende en una línea (84, 86)
+    -> f0 agachado con la brocha en la raya; se entiende. Pero la brocha se sale de cuadro de 0,5 a 1,0 s (f15-f31).
+[ ] Lo que dice cada frase SE VE a la vez, y quien se nombra sale en ese momento (86 v7)
+    -> FALLA: «su coche» (52,0 s) no se ve; el bar de «entra por un café» (61-62,8 s) no sale; «moja» (65,6-66,3 s) sin meter la brocha en el cubo.
+[ ] Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)
+    -> SIN COMPROBAR: no hay voz todavía.
+[ ] El final se entiende: la última escena tiene voz y cierra la historia, sin bucle (86: «la última escena no la entiendo»)
+    -> La imagen se entiende y enlaza muy bien con f0; falta la voz y arreglar la mancha torcida (66,67-66,93 s).
+
+EFECTOS ESPECIALES (15-12-2026: «no quiero que mis vídeos sean normales»)
+[x] Hay un MOMENTO ESPECIAL de 2–4 s con una capa por palabra (aviso, carga, golpe, consecuencia), física creíble y reacción física (ref_efectos_ricksclips)
+    -> 46,2-48,8 s, con aviso, carga, golpe y consecuencia. Pega: ola y coches casi parados 46,9-48,1 s.
+[ ] El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hecho)
+    -> SIN COMPROBAR: no me consta que el usuario haya visto el clip del sellazo.
+[ ] Nada aparece ya puesto: los objetos clave entran de forma extravagante (semilla → árbol al instante) y hay efectos pequeños en todo el vídeo
+    -> FALLA: brocha de la señora de golpe (f1923), charco en el suelo (f1906), él en el asiento (f1475), fajo (f1648).
+
+PERSONAJES
+[ ] Accesorios bien puestos en TODOS los fotogramas: gorros, cascos, gafas, bigotes, barbas (85, 86: «el bigote está raro»)
+    -> FALLA: gorra del gruista comida por la cabina (f591-f628); prismáticos sin manos y desaparecen (f981); móvil pegado a la cara sin mano (f106-f137).
+[x] Barbas: una sola pieza con la cabeza, con su propia boca dentro, sin bugs al hablar ni al cambiar de cara (85 v6–v14)
+    -> Viejo de la cola y bigote del municipal, bien en los fotogramas mirados.
+[x] Caras permitidas, sin coloretes, sorpresa original; cara que encaja con lo que pasa (84, 85)
+    -> Sin coloretes; las caras encajan.
+[ ] Manos = bolas sin dedos; objetos al tamaño real y sujetos con una mano que se ve (84, 85)
+    -> FALLA: móvil y prismáticos sin sujetar. El gesto de «dos» lleva dos dedos a propósito (guion) y un cerco claro.
+[ ] Botas altas negras en todos; pies en el suelo, ni flotando ni hundidos (85)
+    -> El de la brocha, el inspector y la señora no llevan bota alta; no sé si está aprobado así. Los pies del gruista, bajo el chasis (f593-f624).
+[x] Poses naturales (risa, caída, tumbado): nada de muñeco rígido ni gesto robótico o repetido (84, 85, 86)
+    -> Pegas: brazo derecho en ángulo recto quieto 52,0-54,8 s.
+
+ANIMACIÓN
+[ ] Nadie atraviesa nada: cuerdas/cordones, paredes, trincheras, vehículos, otros personajes (86: «el cordón se traspasa», 85: tanque)
+    -> FALLA GRAVE: el gruista atraviesa la cabina (f591-f628, 19,7-20,9 s).
+[ ] Nadie aparece de golpe ni atraviesa una pared al entrar: entra andando por un borde o desde detrás de algo (86 v13)
+    -> FALLA GRAVE: de pie ante el furgón (f1474) a sentado dentro (f1475), 49,17 s.
+[ ] Extras y figurantes sin bugs en los momentos de acción (patadas, disparos, carreras) (86 v12)
+    -> FALLA: el gruista, en plena acción.
+[x] Disparo con tiempo: fogonazo, retroceso, temblor; la bala se ve bien y se ve que da (84, 86: «la animación de la bala es mala»)
+    -> No procede: no hay disparos.
+[ ] Nadie quieto más de 1 s; algo nuevo cada 2–3 s; nada de esperas sin acción (86: «quieto como 5 s»)
+    -> FALLA: señora casi quieta con la brocha 64,3-65,4 s; él ante la ola 47,0-48,0 s.
+[ ] Andar natural: pie de apoyo clavado, sin patinar ni piernas en X (C)
+    -> FALLA: gordo con las piernas trenzadas en X, parado, 25,2-28,8 s.
+
+ESCENARIO Y CÁMARA
+[x] Cada escenario con detalles, techo/cielo y fondo cuidado; nada de campo, pared o suelo vacíos ni feos (86: «no tiene ni techo»)
+    -> Pega: cabina lavada y papel en blanco 56,2-58,3 s.
+[x] Objetos clave modelados de verdad y alambradas realistas (86 bocetos)
+    -> Furgón, grúa, sello, brocha y cubo, bien. Gotas de pintura de 10,3-11,0 s: bolas con aristas.
+[ ] Nada tapa a los personajes ni al objeto clave; nadie cortado por un borde; planos ni demasiado cerca ni diminutos (84, 86)
+    -> FALLA: la multa tapa la cara de la señora 15,0-16,5 s; el brazo cruza la cara del policía f1239-f1243.
+[x] Máximo 2 cortes; la cámara no va a parones ni pasa por planos vacíos; vistas por mira/prismáticos cortas y claras (84, 86)
+    -> Sin cortes aparte del bucle. Planos vacíos de paso muy cortos (f748-f751, f1886-f1893).
+[ ] Personajes 2D con el tono de luz de la escena, metidos en ella (84)
+    -> En la calle, sí; en la oficina no hay sombra con dirección; y saltos de luz en f1534 y f1676.
+[x] Nada de iconos, círculos, X, ticks, rótulos flotantes, bocadillos ni animales de relleno (84)
+    -> Nada; gotas de sudor y lágrimas son de la cara.
+[x] Logo del canal presente (86 v6)
+    -> Bandera del depósito, 30-32 s y final.
+
+SONIDO Y ENTREGA
+[ ] Un efecto por acción, música, sin silencios, sin «tuctuctuc» ni sonidos molestos (85 v12)
+    -> SIN COMPROBAR de oído. Medido: sin silencios, -16,1 LUFS, pico -1,7 dBFS.
+[ ] No he cambiado nada que el usuario ya vio sin preguntarle (82)
+    -> SIN COMPROBAR: no he comparado con los bocetos aprobados.
+[ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)
+    -> PARCIAL: todo a 3 fps; seguido 0-4,4, 9,9-11,2, 41 y 45,1-51,3 s; el resto de acciones, cada 1-3 fotogramas; tamaño grande solo en unos 35 fotogramas.

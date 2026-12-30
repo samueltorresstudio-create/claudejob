@@ -1,0 +1,25 @@
+103 «LA ABUELA QUE HACE PUNTO» · BORRADOR 1 (26-12-2026) · segunda idea; espera el OK del usuario
+Molde: references/guion_estilo_absurdo.md, «La rareza de cada noche». Cámara: references/camara_rickscasa.md
+
+PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
+Cada día, una abuela entra en un banco… y se pone a hacer punto.
+No saca dinero. No mete dinero. Solo teje.
+El primer día, el director la mira mal. El segundo, le lleva un cojín.
+A la semana, la bufanda llega al suelo. Al mes, a la puerta.
+[sarcastic] «¿Para quién es, señora?» [deadpan] «Para mi nieto. Es muy alto.»
+[tense] Hasta que una noche cuentan la caja fuerte… y falta dinero.
+La puerta está cerrada. No hay ni una huella.
+Ponen cámaras, láseres y seis guardias. Y cada día falta un poco más.
+[angry] La policía registra al director, al cajero… y a la planta.
+[deadpan] A la abuela solo le piden una cosa: que levante los pies.
+Al guardia nuevo le toca sujetarle la lana.
+Un día guarda las agujas: «Terminada.»
+Mide noventa metros. Entre seis guardias se la llevan al taxi.
+[serious] Resulta que su silla estaba justo encima de la caja fuerte.
+Metía la aguja por una grieta del suelo… y pescaba un billete. Uno en cada vuelta.
+El director le dice adiós llorando, con una bufanda de regalo.
+[deadpan] La única… que solo es de lana.
+Al día siguiente, en el banco de enfrente… alguien pide una silla.
+=====
+Bucle: la silla del banco de enfrente → «Cada día, una abuela entra en un banco…».
+Lógica: la caja fuerte está en el sótano, debajo de su silla; la grieta se ve desde el primer plano, debajo del cojín, sin señalarla. Al barrer, el hombre de la limpieza pasa la escoba por encima.

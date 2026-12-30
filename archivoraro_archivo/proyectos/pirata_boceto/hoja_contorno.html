@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;font-family:Inter,sans-serif}</style></head><body><svg id="s" width="2160" height="1920" viewBox="0 0 2160 1920"></svg>
+<script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="pirata2d.js"></script>
+<script>
+// simula lo que hace pj(): escala s del personaje en pantalla y factor de contorno f = OL_PX/(20·s), limitado a [.22, 1.6]
+const OL_PX=6, ff=s=>Math.min(1.6,Math.max(.22,OL_PX/(20*s)));
+const pj=(x,y,s,face,nuevo,id,dark)=>{ const f=nuevo?ff(s)*(dark?.55:1):1; window.OLK=f; const svg=olFix(pirata2dLuz({face,id}),f,dark&&nuevo?'#3a2c5a':null); window.OLK=1;
+  return `<g transform="translate(${x-595*s},${y-2100*s}) scale(${s})">${svg}</g>`; };
+const bg=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+const lab=(x,y,t)=>`<text x="${x}" y="${y}" font-size="38" font-weight="800" fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke">${t}</text>`;
+let h='';
+// fila 1: primer plano (s grande) · fila 2: plano general (s pequeño) · columnas: antes / ahora / ahora en escena oscura
+[['antes',0,0,'#3aa8e0'],['ahora',1,0,'#3aa8e0'],['ahora · bodega oscura',1,1,'#2a1a14']].forEach(([t,n,d,c],i)=>{
+  const X=i*720; h+=bg(X,0,720,960,c)+bg(X,960,720,960,c==='#3aa8e0'?'#9a6232':'#3a2418');
+  h+=`<svg x="${X}" y="0" width="720" height="960" viewBox="${X} 0 720 960">${pj(X+360,1330,.62,'confiado',n,'a'+i,d)}</svg>`;
+  h+=[0,1,2].map(k=>pj(X+170+k*190,1780,.27,['confiado','risa','platos'][k],n,'b'+i+k,d)).join('');
+  h+=lab(X+20,60,t)+lab(X+20,1020,'plano general');});
+document.getElementById('s').innerHTML=h;
+</script></body></html>

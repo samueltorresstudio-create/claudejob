@@ -1,0 +1,37 @@
+84 · EL HELADERO (francotirador que come nieve) — guion v2 (10-12-2026, comparación de la chimenea elegida por el usuario). Inventada. Plantilla: 82.
+Voz: ElevenLabs «Stickmans», estabilidad «Natural». 200 palabras ≈ 67 s a 2,97 palabras/s.
+
+PARA ELEVENLABS (v2):
+Este francotirador se llena la boca de nieve cada vez que va a apuntar, a veinte bajo cero.
+[angry] Su compañero le da una colleja: «¿Hay un francotirador ahí fuera cazándonos… y tú merendando nieve?»
+Él ni contesta. Traga, coge otro puñado… y vuelve a mirar la colina.
+Y se pone más raro. Se pasa horas sin moverse, mirando una sola roca.
+Desde ese día, todos le llaman «el heladero».
+«Oye, heladero, ¿hoy de qué sabor?»
+Mientras, al otro lado, el francotirador enemigo está tumbado bajo la nieve, blanco sobre blanco. Nadie le ve. Él lo ve todo.
+Solo tiene que esperar a que alguien asome… y respirar tranquilo.
+Y ese es justo su error.
+Verás: con este frío, cada vez que respiras te sale humo, como a una chimenea.
+Y desde lejos, igual que sabes qué casa tiene gente por el humo del tejado… se sabe dónde hay alguien respirando.
+Con la boca llena de nieve, el aliento del heladero sale frío… y no echa humo.
+Así que el heladero espera… espera… y detrás de la roca sube una nubecita blanca.
+[deadpan] Su compañero le quita el fusil, se mete un puñado de nieve en la boca… y dispara.
+
+RESUMEN (5 líneas):
+1. Gancho: un francotirador se llena la boca de nieve antes de apuntar; su compañero le da una colleja y se burla.
+2. Él ni contesta y mira horas una sola roca; todos le llaman «el heladero».
+3. Punto de vista enemigo: francotirador blanco sobre blanco bajo la nieve, invisible, esperando.
+4. Verás: con frío el aliento hace nube (como el humo de una chimenea) y delata; con nieve en la boca no sale.
+5. Detrás de la roca sube una nubecita; su compañero le quita el fusil, se mete nieve en la boca y dispara.
+
+Sitios: escondite en las ruinas de una granja en la tierra de nadie nevada (los dos tumbados bajo sábanas blancas tras un muro roto) + roca del francotirador enemigo → 2 cortes (ir al enemigo y volver).
+quejas_usuario.md (A) pasada: 200 palabras, fórmula completa, gancho en frase completa sin resultado ni fecha ni país,
+«Verás:» al ~60 %, cada frase dibujable con personajes, remata el que se burlaba.
+
+PEDIDO DEL USUARIO (10-12-2026) · LA MEGA FLECHA
+En «…detrás de la roca sube una nubecita blanca»: una FLECHA ENORME (roja con contorno de tinta grueso, estilo cómic) cae del cielo
+y se clava al lado de la roca señalando al francotirador enemigo, con rebote al clavarse (anticipación → impacto → vibra → se asienta)
+y un efecto de sonido cómico. «Quedaría divertido.»
+Reglas (estilo3d.md «Flechas en pantalla»): anclada al punto 3D de la roca/nube (proyectada, se mueve con la cámara), punta hacia
+el francotirador, curva limpia, dentro del encuadre. La función `arrow()` está en `antiguo/proyectos/64_palomas/scenes_p.js`.
+Se ve primero en las fotos y en el clip de prueba.

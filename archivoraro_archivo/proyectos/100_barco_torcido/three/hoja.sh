@@ -1,0 +1,3 @@
+#!/bin/bash
+# bash hoja.sh TALLER → parte boc/ en hojas de 5 columnas: b1.jpg, b2.jpg…
+cd $1; ffmpeg -loglevel error -y -pattern_type glob -i 'boc/*.jpg' -vf "scale=400:-2,tile=5x2" b%d.jpg; ls boc | nl

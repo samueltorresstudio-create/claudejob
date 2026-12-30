@@ -12,12 +12,14 @@ Esta es la portada **rápida**, hecha a partir de un fotograma. Para «una buena
 
 ## Textos
 
+**NUNCA EMOJIS** (22-12-2026, el usuario: «Nunca emojis»): ni en título, ni en descripción, ni en TikTok, ni en el comentario fijado. Aunque los ejemplos antiguos los lleven.
+
 Guárdalos en `<WS>/entregas/titulos_y_descripciones.txt` y dalos también en el chat dentro de bloques de código separados, listos para copiar (el usuario lo pide así).
 
-- **Título de YouTube**: gancho + emoji + «(Parte N)» en series. **Nunca hashtags en el título.**
+- **Título de YouTube**: gancho + «(Parte N)» en series. **Nunca hashtags ni emojis en el título.**
 - **Descripción de YouTube**: 2–3 frases que vendan el giro sin destriparlo, luego hashtags (`#shorts` + temáticos).
 - **Etiquetas de YouTube** (el usuario las pide): una línea separada por comas, máx. 500 caracteres. Orden: tema exacto → «quién inventó / origen de…» → personaje/lugar/año → categoría (historia, curiosidades, datos curiosos) → canal (archivo raro, archivoraro) → shorts. Sin #.
-- **TikTok**: **corta, una línea y poco** (el usuario lo pide así): el gancho en una frase + 1 emoji como mucho, y debajo 5–8 hashtags. Nada de párrafos ni listas de reglas.
+- **TikTok**: **corta, una línea y poco** (el usuario lo pide así): el gancho en una frase, sin emojis, y debajo 5–8 hashtags. Nada de párrafos ni listas de reglas.
 
 ## Comentario fijado y constancia
 

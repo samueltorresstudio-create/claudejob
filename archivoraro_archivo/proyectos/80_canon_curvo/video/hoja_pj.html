@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#c8a070}</style></head><body><svg id="s" width="2400" height="1100" viewBox="0 0 5950 2600"></svg>
+<script src="tendero2d.js"></script><script src="pjt.js"></script><script src="models.js"></script><script src="acting.js"></script><script src="models80.js"></script>
+<script>const L=[['soldado2d','serio'],['sargento2d','enfado'],['soldadoB2d','sorpresa'],['soldadoC2d','risa'],['ametrallador2d','confiado']];
+document.getElementById('s').innerHTML=L.map(([f,c],i)=>`<g transform="translate(${i*1190},250)">${window[f]({face:c,id:f+i})}</g>`).join('');</script></body></html>
+<script>const P=['rifle','rifle5','rifleCurvo','cascoPaloAgujero'];document.getElementById('s').innerHTML+=P.map((k,i)=>`<g transform="translate(${700+i*1300},2350)">${ACT.PROP[k](1)}</g>`).join('');document.getElementById('s').setAttribute('viewBox','0 0 5950 2700');</script>

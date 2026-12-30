@@ -73,3 +73,10 @@ m.amb(load(os.path.join(WS,'sonidos','lluvia.wav'))[:N] if len(load(...))>=N els
 ```
 
 Música: pon la pista con `m.add(load(...), 0, .12)` y baja el `drone`; el ducking bajo la voz lo hace `finish`. Corta la música justo en `CUT`.
+- Tiempos de la voz SIN whisper (huggingface bloqueado): copiar `proyectos/105_raya_amarilla/three/voz105.py` (espeak-ng + librosa, 20 s): alinea trozo a trozo entre silencios; si un corte duda, comparar el «coste» de las dos opciones.
+- **ORDEN CON VOZ (105, 28-12-2026): pedir el MP3 de ElevenLabs ANTES del pintado final.** Bocetos y clips se aprueban sin voz; el render entero se lanza ya con `vozNNN.json`. En el 105 se pintó dos veces (casi 1 h más) porque la voz llegó después. Si el usuario quiere oírla ya: prueba rápida estirando los fotogramas pintados, avisando de que no es para subir.
+- **Voz siempre ajustada antes de pintar (usuario, 105: «ajusta la voz y sus pausas»):** igualar el volumen entre frases y poner las pausas a medida con la tabla PAUSA de `voz105.py`: 0,24 s entre frases, 0,15 s en comas, 0,4–0,7 s solo donde hay acción o remate.
+- **Cuando habla un personaje, otro tono (usuario, 105):** se pide con corchetes en ElevenLabs al principio de esa frase (o con otra voz), NUNCA retocando el tono por ordenador («siempre suena raro»). Ponerlo ya en el guion que se entrega.
+- (105) En ElevenLabs, `[cheerful]` y `[mischievously]` le suenan «muy mal» al usuario: no usarlos; para un personaje tranquilo o chulo, `[confident]`.
+- **Si llega otra grabación con el vídeo ya pintado:** encajar cada trozo donde empezaba (mínimos cuadrados en `voz105.py`, con `vozNNN_ritmo.json`) y repintar solo lo que cambia: en el 105, 923 fotogramas en vez de 2.027.
+- **Poner voz a un vídeo YA pintado sin tocar lo visual:** `scripts/alinear_voz.py` (5 s, sin descargar nada) + una copia de `102_frontera/three/voz102_encima.py`: coloca la voz sobre los tiempos pintados y guarda los subtítulos en `vozNNN_subs.json` (NO `vozNNN.json`, que mueve toda la animación).

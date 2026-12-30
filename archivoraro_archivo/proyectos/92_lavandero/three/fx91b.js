@@ -1,0 +1,13 @@
+// fx91b.js — añadidos del vídeo entero: objetos sueltos, toalla/babero/melena por estado, retrovisor rectangular, cristales, taza de humo.
+{ const _pj = PJ82; PJ82 = function (ch) { if (ch.svgx) return SVGX[ch.svgx.k](ch.svgx); window.__TOA = ch.toa; window.__TOW = ch.tow || 0; window.__BABERO = ch.babero; window.__MEL = ch.mel; window.__PEI = ch.pei; window.__BRO = ch.bro; window.__PALO = ch.palo; window.__SINCASCO = ch.sincasco; const r = _pj(ch); window.__TOA = null; window.__BABERO = 0; return r; }; }
+window.__fx91 = window.FX;
+window.FX = (cam, list, ctx) => { const C = document.getElementById('C'), X = ctx || C.getContext('2d'), P = p => proj(cam, p), zv = p => -(cam.m[2] * p[0] + cam.m[6] * p[1] + cam.m[10] * p[2] + cam.m[14]), esc = p => { const z = zv(p); return z > .05 ? cam.pr[5] * 960 / z : 0; };
+  for (const f of list || []) {
+    // retrovisor: c centro, r mitad del ancho (vector), u mitad del alto (vector)
+    if (f.t === 'espejoR') { if (!window.__MIR || zv(f.c) < .05) continue; X.save(); const c = P(f.c), a = P(f.c.map((v, i) => v + f.r[i])), b = P(f.c.map((v, i) => v + f.u[i])), ar = Math.hypot(...f.u) / Math.hypot(...f.r), R = f.rd ?? .16;
+      X.transform(a[0] - c[0], a[1] - c[1], (c[0] - b[0]) / ar, (c[1] - b[1]) / ar, c[0], c[1]); X.beginPath(); X.roundRect(-1, -ar, 2, 2 * ar, R); X.save(); X.clip(); const h = 1080 * ar; X.drawImage(window.__MIR, 0, 960 - h / 2 + (f.dy || 0), 1080, h, -1, -ar, 2, 2 * ar);
+      X.fillStyle = 'rgba(255,255,255,.14)'; for (const [x, w] of [[-.9, .2], [-.6, .07]]) { X.beginPath(); X.moveTo(x, ar * 1.1); X.lineTo(x + ar * 1.6, -ar * 1.1); X.lineTo(x + ar * 1.6 + w, -ar * 1.1); X.lineTo(x + w, ar * 1.1); X.fill(); } X.restore(); X.beginPath(); X.roundRect(-1, -ar, 2, 2 * ar, R); X.lineWidth = .028; X.strokeStyle = '#2a1a14'; X.stroke(); X.restore(); continue; }
+    // cristales: p centro, u 0..1, n trozos, s velocidad
+    if (f.t === 'cristal') { const c = P(f.p), k = esc(f.p); X.save(); X.lineJoin = 'round'; for (let i = 0; i < (f.n || 22); i++) { const h = Math.sin(i * 77.7) * 999, q = h - Math.floor(h), an = i / (f.n || 22) * 6.28 + q, v = (.5 + 1.6 * q) * (f.s || 1), x = c[0] + Math.cos(an) * v * f.u * k, y = c[1] + (Math.sin(an) * v * f.u - .5 * f.u + 2.2 * f.u * f.u) * k, r = k * (.018 + .034 * q) * (1 - .5 * f.u);
+        X.save(); X.translate(x, y); X.rotate(i + f.u * (12 - 24 * q)); X.beginPath(); X.moveTo(-r, r * .7); X.lineTo(r * .2, -r * 1.2); X.lineTo(r, r * .5); X.closePath(); X.fillStyle = i % 3 ? (f.col || '#bfe0d2') : '#ffffff'; X.fill(); X.lineWidth = Math.max(2, r * .16); X.strokeStyle = '#2a1a14'; X.stroke(); X.restore(); } X.restore(); continue; }
+    window.__fx91(cam, [f], ctx); } };

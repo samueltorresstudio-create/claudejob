@@ -1,0 +1,92 @@
+REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
+Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
+cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
+Si un punto falla, se arregla antes de entregar. Origen de cada punto entre paréntesis (detalle en quejas_usuario.md).
+
+GUION Y VOZ
+[x] Gancho: el protagonista haciendo lo absurdo en el fotograma 0; la idea se entiende en una línea (84, 86)
+      -> 0,0 s: ella empuja el cajero en la carretilla y sonríe; se entiende sin leer nada.
+[ ] Lo que dice cada frase SE VE a la vez, y quien se nombra sale en ese momento (86 v7)
+      -> FALLA 25,3 s: el cajero ya está de vuelta antes de que lo diga la voz.
+[ ] Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)
+      -> NO COMPROBADO: no puedo escuchar.
+[x] El final se entiende: la última escena tiene voz y cierra la historia, sin bucle (86: «la última escena no la entiendo»)
+      -> Tiene voz y cierra; ella se va por la derecha.
+
+EFECTOS ESPECIALES (15-12-2026: «no quiero que mis vídeos sean normales»)
+[ ] Hay un MOMENTO ESPECIAL de 2–4 s con una capa por palabra (aviso, carga, golpe, consecuencia), física creíble y reacción física (ref_efectos_ricksclips)
+      -> Visto y bien en imagen (ocho baños, polvo, sombra, reacción); la potencia del golpe en sonido, sin oír.
+[ ] El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hecho)
+      -> NO ME CONSTA que haya visto el clip.
+[ ] Nada aparece ya puesto: los objetos clave entran de forma extravagante (semilla → árbol al instante) y hay efectos pequeños en todo el vídeo
+      -> FALLA 21,43-21,73 s: la cadena y el candado de la farola aparecen de golpe.
+
+PERSONAJES
+[ ] Accesorios bien puestos en TODOS los fotogramas: gorros, cascos, gafas, bigotes, barbas (85, 86: «el bigote está raro»)
+      -> No he mirado todos los fotogramas a tamaño real; en los ampliados, bien.
+[x] Barbas: una sola pieza con la cabeza, con su propia boca dentro, sin bugs al hablar ni al cambiar de cara (85 v6–v14)
+      -> No hay personajes principales con barba; las de la multitud, solo miradas en pequeño.
+[ ] Caras permitidas, sin coloretes, sorpresa original; cara que encaja con lo que pasa (84, 85)
+      -> No he cotejado la lista de caras; sin coloretes a la vista.
+[ ] Manos = bolas sin dedos; objetos al tamaño real y sujetos con una mano que se ve (84, 85)
+      -> FALLA: bocadillo delante del ojo (16,33 y 19,53 s); carretilla sin agarrar (4,13-4,8 s). La mano de goma del vigilante lleva dedos (es un objeto).
+[ ] Botas altas negras en todos; pies en el suelo, ni flotando ni hundidos (85)
+      -> El del afro y la abuela llevan botines gris claro.
+[ ] Poses naturales (risa, caída, tumbado): nada de muñeco rígido ni gesto robótico o repetido (84, 85, 86)
+      -> FALLA 46,9-48,2 s: el vigilante del baño parece de pie.
+
+ANIMACIÓN
+[ ] Nadie atraviesa nada: cuerdas/cordones, paredes, trincheras, vehículos, otros personajes (86: «el cordón se traspasa», 85: tanque)
+      -> FALLA 59,2-59,7 s: la dueña atraviesa el volante y el parabrisas.
+[ ] Nadie aparece de golpe ni atraviesa una pared al entrar: entra andando por un borde o desde detrás de algo (86 v13)
+      -> Personas, bien; el jefe cambia de cara a espaldas en un fotograma en 28,73 s.
+[ ] Extras y figurantes sin bugs en los momentos de acción (patadas, disparos, carreras) (86 v12)
+      -> Multitud mirada en hojas, no uno por uno.
+[ ] Disparo con tiempo: fogonazo, retroceso, temblor; la bala se ve bien y se ve que da (84, 86: «la animación de la bala es mala»)
+      -> NO PROCEDE: no hay disparos.
+[ ] Nadie quieto más de 1 s; algo nuevo cada 2–3 s; nada de esperas sin acción (86: «quieto como 5 s»)
+      -> La dueña aguanta la postura de 63,8 a 65,4 s.
+[ ] Andar natural: pie de apoyo clavado, sin patinar ni piernas en X (C)
+      -> FALLA: piernas en X en 38,1; 42,5; 44,2; 44,5; 60,6; 61,0 s.
+[ ] La acción de la frase se ve entera y en grande: anticipación, esfuerzo de todo el cuerpo, la herramienta se deforma y el resultado nace de ella; nadie posa mientras la cosa se hace sola (105: «sobre todo la acción de pintar»)
+      -> FALLA «lo encadena»: la cadena no se ve enrollar.
+[ ] Después del golpe del momento especial todo sigue vivo: lo que vuela cae, la ola baja y al protagonista le pasa algo (105)
+      -> Bien en imagen, salvo que la bufanda flota despacio 45,9-46,5 s.
+[x] Las manchas y charcos van planos en el suelo y crecen; nunca giran pegados a la herramienta (105, final del bucle)
+      -> Charcos planos en el suelo.
+[ ] Cada objeto que sale o se va de una mano se ve sacar y dejar: mirar uno a uno los segundos del aviso [MANO] (105: fajo, prismáticos)
+      -> Mirados los siete: el móvil sale y se va de golpe (28,57; 30,80; 37,17 s).
+
+ESCENARIO Y CÁMARA
+[ ] Cada escenario con detalles, techo/cielo y fondo cuidado; nada de campo, pared o suelo vacíos ni feos (86: «no tiene ni techo»)
+      -> Bien en general; no he ampliado todos los planos.
+[ ] Objetos clave modelados de verdad y alambradas realistas (86 bocetos)
+      -> Bien; no hay alambradas.
+[ ] Nada tapa a los personajes ni al objeto clave; nadie cortado por un borde; planos ni demasiado cerca ni diminutos (84, 86)
+      -> FALLA: poste delante del jefe (12,07-12,10 s) y subtítulo en la cara (56,0-56,2 y 57,4-57,6 s).
+[ ] Máximo 2 cortes; la cámara no va a parones ni pasa por planos vacíos; vistas por mira/prismáticos cortas y claras (84, 86)
+      -> Dos cortes (34,63 y 62,57 s), pero FALLA el fotograma tapado de 52,90 s.
+[ ] Personajes 2D con el tono de luz de la escena, metidos en ella (84)
+      -> A la vista bien; sin medir.
+[ ] Los personajes USAN el sitio en cada escena: se sientan, se apoyan, agarran, se asoman o algo los tapa en parte; con sombra y pies que pisan (105: «no están dentro del mundo»)
+      -> FALLAN las manos en la carretilla y en la puerta del cajero (13,7-13,9 s).
+[x] Nada de iconos, círculos, X, ticks, rótulos flotantes, bocadillos ni animales de relleno (84)
+      -> Solo carteles que están dentro de la calle.
+[x] Logo del canal presente (86 v6)
+      -> Bandera ARCHIVO RARO y chapas del vigilante.
+
+SONIDO Y ENTREGA
+[ ] Un efecto por acción, música, sin silencios, sin «tuctuctuc» ni sonidos molestos (85 v12)
+      -> NO COMPROBADO de oído. Medido: -15 LUFS, pico -2,9 dB, sin silencios de más de 0,15 s.
+[ ] El sonido se ha vuelto a sacar DESPUÉS del último cambio de animación, y el montaje no dio ningún error (105: se montaba con el sonido viejo)
+      -> NO COMPROBADO.
+[ ] No he cambiado nada que el usuario ya vio sin preguntarle (82)
+      -> NO COMPROBADO: no he comparado con los 17 bocetos.
+[ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)
+      -> Mirado cada 5 fotogramas entero y cada 2-3 en casi todo; no los 2.120 uno a uno.
+[x] Ritmo del gancho: una sola acción, se sigue sin esfuerzo, ni el personaje ni la cámara van con prisas (105: «se mueve súper rápido, es raro y no engancha»)
+      -> Una sola acción tranquila hasta 2,3 s; de 2,7 a 3,4 s el cajero llena la pantalla.
+[ ] Después de cambiar una cámara, mirar TODOS los fotogramas del trozo, también los de los viajes rápidos: uno solo puede salir negro si roza un techo o una pared (105, 5,2 s)
+      -> FALLA 52,90 s (fotograma 1587).
+[ ] Personajes que tocan el borde de la pantalla: sin franja vertical de otro tono (107: la sombra y el filo de luz se cortaban con el cuadro; arreglado con CORRE en comp107.html, partir de ese archivo)
+      -> No se ve franja en las hojas; sin ampliar todos.

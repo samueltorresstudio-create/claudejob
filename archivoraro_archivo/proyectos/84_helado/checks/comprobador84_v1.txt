@@ -1,0 +1,14 @@
+COMPROBADOR · 84_el_heladero.mp4 · 68.86 s · 1080x1920 · 30 fps · 61 MB · ligera: 84_el_heladero_VER.mp4
+0 ERRORES · 2 AVISOS
+
+ERRORES (no se entrega así):
+
+AVISOS (míralos uno a uno):
+   51.37         s  [IMAGEN] plano «relleno»: casi todo de un color y sin detalle (¿cámara dentro de algo?, ¿plano vacío?)
+   51.57         s  [LUCES] salto de luz sin corte (parpadeo); si no es un fogonazo buscado, es un fallo
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas

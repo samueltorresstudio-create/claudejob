@@ -1,0 +1,22 @@
+VÍDEO 96 · EL REGALO · selva · guion v2 (24-12-2026), con los arreglos del crítico
+Base real: Proyecto Eldest Son (Vietnam, 1967-69): se dejaba munición saboteada, una bala entre muchas buenas, para que el fusil del enemigo reventara. Personajes, regalo a un francotirador y final: INVENTADO. Sin países.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Este soldado le regala una caja de balas… al francotirador que los está cazando.
+[angry] Su sargento lo agarra del casco: «¡Nos caza uno a uno… y tú le traes munición!»
+Él ni se inmuta: «Es que dispara muy poco.»
+Y se pone más raro. Se pasa la noche sacándoles brillo… y deja la caja en el camino, como si se le hubiera caído.
+[sarcastic] El sargento ya le llama «el Rey Mago»: «¿Y a mí qué me has traído?»
+En lo alto de un árbol, el francotirador sube la caja con una cuerda… y no se lo cree. Cien balas de las suyas, gratis.
+El Rey Mago asoma un casco con un palo. ¡Pam! «Esa no era.»
+Asoma la cafetera. ¡Pam! «Esa tampoco.»
+[serious] El francotirador sonríe… y recarga.
+Verás: es como una caja de bombones. Todos parecen iguales… hasta que muerdes el que lleva picante.
+Y a una de esas cien balas… le cambió la pólvora por explosivo.
+[tense] El francotirador apunta al sargento… contiene la respiración… y aprieta el gatillo.
+[excited] ¡BUM! El fusil se le abre como un plátano.
+Baja del árbol rama a rama… y aterriza a los pies del sargento, con la cara negra.
+[deadpan] El sargento lo mira: «Justo lo que había pedido.»
+===== FIN DEL TEXTO PARA GRABAR =====
+MOMENTO ESPECIAL: «aprieta… ¡BUM!… rama a rama»: la cámara entra por el fusil hasta la bala que brilla, el cañón se pela en tiras como un plátano, onda que arranca las hojas del árbol y caída rama a rama con la cámara bajando a su lado.
+LÓGICA: la caja se deja en el camino, como caída de un carro; son balas del enemigo, capturadas, así que valen para su fusil. Se fía porque la caja parece caída de una mochila, no un regalo. No falla: dispara a lo que asoma, y él le hace gastar balas a propósito hasta que salga la mala.

@@ -1,0 +1,95 @@
+108 «EL MISMO CAJERO» · GUION v6 (29-12-2026): MISMOS ESCENARIOS QUE EL ORIGINAL, EN UN ESTADIO. APROBADO («Ve haciendo bocetos»). FALTA SU MP3.
+200 palabras (sin contar corchetes), unos 68 s al ritmo de la voz del 106. Título: Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
+
+=== TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
+Robó el mismo cajero diecinueve veces… y siempre lo devolvió.
+
+Está en la puerta de un estadio, es el único sin comisión, y antes de cada partido desaparece. Al acabar, vuelve… con los treinta mil euros dentro.
+
+El jefe está desesperado, pero el vigilante no ve el problema:
+
+[deadpan] «No falta dinero, no falta cajero… ¿Dónde está el robo?»
+
+El jefe lo encadena a una farola… y un camión se lleva las dos cosas. La farola vuelve con la bombilla nueva.
+
+Le esconde un localizador, lo sigue hasta un garaje… y cuando llega, el cajero ya ha vuelto. Con el localizador cargado.
+
+Entonces lo empotra en la pared, y el día de la final el cajero sigue ahí. El jefe baila.
+
+Hasta que empiezan a caer baños.
+
+Ocho baños portátiles en fila, delante del cajero. El vigilante ya está usando uno.
+
+En los puestos solo aceptan efectivo… y el único cajero que queda está enfrente.
+
+Ese cobra diez euros. Trescientas personas en la cola, tres mil euros.
+
+Al acabar el partido, la dueña viene a rellenarlo… en el camión de siempre.
+
+No robaba el dinero… robaba la cola.
+
+El vigilante la saluda:
+
+[cheerful] «¡Mire, jefe! La señora que siempre nos lo devuelve.»
+===== FIN DEL TEXTO PARA GRABAR =====
+
+ORIGEN: «The Thief Who Always Brought It Back» (Tinker & Boss, 325 mil, PkBXFM-UE_w, https://www.youtube.com/shorts/PkBXFM-UE_w).
+LO QUE PIDE EL USUARIO (29-12-2026): «Haz lo que sea como parecido al del vídeo en los escenarios y tal, pero cambiándolo. En vez de que sea un mercado, sea un estadio… que sea parecido, que no cambie tanto.» El cajero, en la calle, contra una pared. Nada de bar, casa, cama ni café (v1–v3, rechazadas por eso).
+
+ESCENA A ESCENA: LA SUYA → LA NUESTRA
+- Entrada del mercadillo con su cartel → entrada del estadio con su cartel y puestos de bufandas.
+- Cajero gratis en la acera → igual, junto a la pared del estadio, cartel «SIN COMISIÓN».
+- Lo atornilla a un bloque de hormigón y se llevan el bloque → lo encadena a una farola y se llevan la farola.
+- El guardia ayuda a cargarlo en la furgoneta → el vigilante para el tráfico para que salga el camión.
+- Localizador dentro y garaje → igual (lo pide el usuario), pero el jefe va hasta el garaje, llega tarde y se lo han devuelto cargado.
+- Pared de ladrillo → pared de ladrillo del estadio.
+- Celebra con el móvil y el café → baila solo en la acera.
+- Seis váteres portátiles aparcados tapando el cajero → ocho baños que caen del cielo en fila (los pide el usuario).
+- Multitud desde arriba, cajero de enfrente con cartel de comisión, cola sin fin y contador → igual, con hinchas.
+- El dueño del otro cajero baja de la furgoneta → la dueña baja del camión.
+- Remate del guardia, que no se entera → remate del vigilante, que no se entera.
+NO usar: cojera, muletas, escayola, carpeta, casco de obra y chaleco, 9 dólares, 17, 6 baños, 40.000, 14.400, «ya tiene bien la pierna», camisa hawaiana y sombrero de paja.
+Bucle: «siempre nos lo devuelve» → F0, ella con el cajero en la carretilla.
+
+En los puestos de bufandas y bocadillos, carteles «SOLO EFECTIVO» a la vista desde el principio.
+
+MULTITUD (lo pide el usuario): en los planos 9 y 10, 40-60 personas a la vez y todas distintas; también gente entrando al estadio al fondo en los planos 2, 6 y 12.
+
+LO QUE SE VE (tiempos a 3 palabras/s; mandan los de su MP3)
+Una sola calle: la pared del estadio con su entrada y puestos de bufandas a un lado; enfrente, el cajero rojo en la pared de un edificio; a la vuelta, el garaje. Sin ningún interior, salvo el garaje.
+1. [0-3 s] F0: ella ya va empujando el cajero en una carretilla por la acera, a paso de paseo. Cámara a su lado. PISTA: su camión tiene en la puerta un «10 €» redondo, medio tapado.
+2. [3-12 s] El camión se va; el sol cruza el cielo, ruge el estadio, el camión vuelve y ella coloca el cajero en su marca y lo limpia con un pañuelo. El jefe abre: los fajos, en orden. Palotes de tiza en la pared, corriendo hasta diecisiete.
+3. [12-18 s] El jefe señala el cajero con las dos manos; el vigilante, con su bocadillo, mira dentro, mira fuera y se encoge de hombros.
+4. [18-25 s] Cadena gorda alrededor de la farola. El camión tira, se levanta de atrás y la farola sale de cuajo con un trozo de acera; el vigilante para el tráfico para que pase. Vuelta: la farola en su sitio, brillando el doble. Palote dieciocho.
+5. [25-31 s] El jefe mete un aparatito con luz roja y sigue el punto en el móvil. La cámara va con el camión y entra en el garaje: el cajero y ella al lado, haciendo punto, con el localizador enchufado a la pared. Sale el camión por una punta de la calle mientras el jefe llega corriendo por la otra: garaje vacío. Vuelve: el cajero en su sitio, el localizador con lacito y la batería al 100 %. Palote diecinueve.
+   CORTE 1.
+6. [30-39 s] Los ladrillos se apilan solos alrededor del cajero. Día de la final, bufandas. El jefe mira el móvil: el punto no se ha movido. Baila en la acera.
+7-8. [39-47 s] MOMENTO ESPECIAL. Se abre la puerta del último baño: el vigilante, sentado con su bocadillo y el periódico. La cierra.
+9. [47-53 s] Vista desde arriba: la multitud llega a la fila de baños, no hay por dónde pasar, y se gira entera hacia la acera de enfrente. La cámara baja con ella hasta el cajero rojo.
+10. [53-58 s] Letrero redondo «10 €». Un hincha pone cara de susto y paga. La cola dobla la esquina; el contador sube de diez en diez hasta 3.000.
+11. [58-62 s] Llega el camión; en la puerta, el mismo «10 €» redondo, ya entero. Baja ella con la llave.
+12. [62-68 s] Jefe y vigilante, en el bordillo, delante de los baños. El vigilante saluda; el jefe la mira, mira el camión, mira el letrero y se le cae la cara. Ella devuelve el saludo.
+   CORTE 2: el del bucle.
+
+MOMENTO ESPECIAL · «LLUEVEN BAÑOS» (de «Hasta que…» a «…en fila», 4 s)
+Aviso: el jefe baila; una sombra cuadrada aparece en el suelo a su espalda y crece.
+Carga: un silbido que baja; deja de bailar poco a poco y mira hacia arriba.
+Golpe: ¡PUM!, cae el primer baño azul de pie; y detrás, uno tras otro, en fila perfecta, como fichas, cada golpe más cerca: la cámara corre delante de ellos y tiembla con cada uno.
+Consecuencia: el octavo cae justo delante del cajero y lo tapa entero; saltan los adoquines y vuelan bufandas.
+Remate: silencio, una puerta chirría y se abre: el vigilante.
+Sin suciedad ni chistes de caca: lo gracioso es la fila perfecta y la calma del vigilante.
+
+PERSONAJES NUEVOS (ninguno de los vídeos 102 a 107 ni del original)
+- LADRONA: unos 55, delgada y muy tiesa, pelo gris cortado a lo paje, gafas de ojo de gato con cadenita; chaqueta de punto granate y guantes de fregar amarillos. Nunca corre ni suda.
+- JEFE DEL ESTADIO: unos 60, bajito y ancho como un barril, calvo con dos matas de pelo blanco a los lados, cejas negras enormes; abrigo largo color camel y corbata verde.
+- VIGILANTE: unos 25, mofletudo, pelo rizado pelirrojo que se le sale de una gorra pequeña, uniforme gris y siempre un bocadillo en la mano.
+- HINCHAS: chico de pelo afro con bufanda verde y blanca hasta las rodillas, abuela en chándal con la radio en la oreja, padre con su hija a hombros, hombre trajeado con la cara pintada. Equipo inventado.
+
+LÓGICA, CONTESTADA DENTRO
+1. ¿Por qué lo devuelve y nadie la detiene? Porque así no falta nada: lo dice el vigilante (3). Lo que quiere es la cola (11).
+2. ¿Por qué paga la gente diez euros? El del estadio era el gratis, en los puestos solo aceptan efectivo y no queda otro (2 y 9).
+3. ¿Por qué no la pilla con el localizador? Va al garaje, pero llega cuando el camión ya ha salido (5).
+4. ¿Por qué no quitan los baños? El vigilante está encantado y los hinchas ya los usan (8 y 9).
+CUENTAS: 300 personas × 10 € = 3.000 €. Diecinueve palotes antes de la final: ese día ya no puede llevárselo y lo tapa (en el original pasa igual).
+No se enseña cómo se abre ni se fuerza un cajero.
+AVISO: comparte cola con el 105: no publicarlos seguidos.

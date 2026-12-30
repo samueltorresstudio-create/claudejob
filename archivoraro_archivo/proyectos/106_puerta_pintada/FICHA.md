@@ -1,0 +1,2 @@
+# 106 · LA PUERTA PINTADA
+Estado (28-12-2026, noche): TERMINADO CON LA VOZ y enviado al usuario para su visto bueno (69,8 s). Vídeos en `video/`, portada en `portada/portada_106.jpg`, textos en `archivoraro_archivo/textos/publicar_106_puerta_pintada.txt`, revisión en `REVISION_CON_VOZ.txt` (lo que queda sin marcar está explicado allí). Para rehacerlo tras un cambio: `cd three; bash sync.sh TALLER; bash monta_todo.sh TALLER` (repinta solo lo que cambia, monta y pasa el comprobador). Guion: `archivoraro_archivo/textos/guion_106_puerta_pintada.txt`.

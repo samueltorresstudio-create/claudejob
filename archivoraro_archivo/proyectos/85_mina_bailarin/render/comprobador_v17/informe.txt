@@ -1,0 +1,17 @@
+COMPROBADOR · 85_bailarin_v17.mp4 · 68.53 s · 1080x1920 · 30 fps · 118 MB
+1 ERRORES · 3 AVISOS
+
+ERRORES (no se entrega así):
+    0.00         s  [A MANO] 2 quejas sin revisar a mano, p. ej.: El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hec
+
+AVISOS (míralos uno a uno):
+   27.50– 29.50 s  [SONIDO] sonido con pulsos regulares («tuctuctuc»): motores y cadenas = retumbo continuo, sin golpecitos
+   51.70– 51.97 s  [IMAGEN] mancha negra maciza en escena clara (¿textura que falta? ¿agujero en el decorado?)
+   67.67– 68.50 s  [SUBTÍTULOS] subtítulo de color: la regla es subtítulos BLANCOS
+
+A MANO (lo que el programa no puede saber):
+  · ¿lo que dice la voz se ve a la vez? (cada palabra fuerte, literal)
+  · ¿la historia tiene lógica? quién ve a quién, dónde está cada objeto, que no se contradiga
+  · ¿he cambiado algo que el usuario ya había visto y no pidió cambiar? → preguntar con antes/después
+  · revision_final.py: mira TODAS las hojas
+  · en cada hoja mira el SUELO y el CIELO: formas fantasma, cosas que se transparentan o flotan, agujeros, dibujos sueltos

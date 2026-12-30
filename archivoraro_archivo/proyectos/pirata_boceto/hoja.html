@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#d8b48a;font-family:Inter,sans-serif}</style></head><body><svg id="s" width="2400" height="1250" viewBox="0 0 4800 2500"></svg>
+<script>const V='../80_canon_curvo/video/';</script>
+<script src="../80_canon_curvo/video/tendero2d.js"></script><script src="../80_canon_curvo/video/pjt.js"></script><script src="../80_canon_curvo/video/models.js"></script><script src="../80_canon_curvo/video/acting.js"></script><script src="../80_canon_curvo/video/models80.js"></script><script src="pirata2d.js"></script>
+<script>const L=[['confiado','tranquilo'],['enfadado','enfadado'],['risa','risa'],['platos','susto']];
+document.getElementById('s').innerHTML=L.map(([f,t],i)=>`<g transform="translate(${i*1190},120)">${pirata2d({face:f,id:'p'+i})}</g><text x="${i*1190+595}" y="2440" text-anchor="middle" font-size="90" font-weight="800" fill="#2a1a10">${t}</text>`).join('');</script></body></html>
