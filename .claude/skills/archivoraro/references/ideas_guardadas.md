@@ -23,6 +23,7 @@ Pedido por el usuario el 30-12-2026: «En cada búsqueda ve guardando las mejore
 7. **El preso del jabón** (AG2) · 1 M [ZId3NDYGhg0].
 8. **La casa de colores** (AF3) · 745 mil [51rXQTYcWrc] · repite pintura.
 9. **La celda rosa** (AF4) · 1,4 M [Q5Fc1puPBHQ] · repite cárcel y pintura.
+10. **El ladrón de gasolina (LE PUSO UN EMBUDO)** (radar del 30-12-2026) · 724 mil, 19 veces lo normal de su canal [kqYyYJOALz8, https://www.youtube.com/shorts/kqYyYJOALz8]. Original: el vecino le roba gasolina y él llena el bidón con mezcla que avería el coche. NUESTRA: a un churrero le roban gasóleo de la furgoneta cada noche; en vez de candado, le pone al ladrón un embudo, una linterna y un cartel de «por aquí»; el depósito está lleno de aceite de freír churros; el coche del ladrón funciona, pero echa olor a churros y medio pueblo lo sigue en fila con el chocolate, hasta la puerta del garaje con todo lo robado. Copias en español: una igual con mil visitas [6A0gRb0Budc] y un relato largo parecido con 215 mil [udU1D4pqlhw]. Sin respuesta del usuario.
 - EN ESPERA de llegar a 500 mil: **Arrancó los postes del banco** (AH3) · 473.666 visitas el 30-12-2026 [9RAOG4Szx0o]. Volver a mirar las visitas en cada búsqueda.
 
 ## Orden de recomendación

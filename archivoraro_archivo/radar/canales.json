@@ -1,0 +1,919 @@
+{
+"@Tinkerandboss": {
+"id": "UC9M82javOH7F0o6YpWTCqaw",
+"nombre": "Tinker & Boss",
+"vistos": 7,
+"mediana": 35413,
+"enc": 9
+},
+"@Nathanooss": {
+"id": "UCrndlopk52qyhIbGclmEJoA",
+"nombre": "Nathanos",
+"vistos": 5,
+"mediana": 30291,
+"enc": 8
+},
+"@TheOutliners.": {
+"id": "UCiw3ocywxXvFGk8bp5Dq3Jw",
+"nombre": "The Outliners ",
+"vistos": 4,
+"mediana": 27666,
+"enc": 2
+},
+"@elplottwistdiario": {
+"id": "UCdKMy733VVrgtt46J1CBEXQ",
+"nombre": "Plot Twist Diario",
+"vistos": 4,
+"mediana": 774217,
+"enc": 7.5
+},
+"@littleandyClips": {
+"id": "UC0e_PRaSnyc8s84uRNE20UQ",
+"nombre": "Little Andy Clips",
+"vistos": 3,
+"mediana": 24288,
+"enc": 9
+},
+"@Celyxi": {
+"id": "UCEEj9ClIGDi20ejICdVHxuA",
+"nombre": "Celyxi",
+"vistos": 3,
+"mediana": 56819,
+"enc": 6
+},
+"@ancientzapp": {
+"id": "UCfPcvUCHd0n9uLVGVCP55Yg",
+"nombre": "zapp",
+"vistos": 3,
+"mediana": 51043,
+"enc": 2.0
+},
+"@pascal.explains": {
+"id": "UCSJHlD0-4LFBrX0L2D_IPmw",
+"nombre": "PASCAL",
+"vistos": 3,
+"mediana": 2007,
+"enc": 8
+},
+"@SimpyWTF": {
+"id": "UC7T2zn-Eqn5Jt5Ql5VKd54A",
+"nombre": "Simpy",
+"vistos": 2,
+"mediana": 701617,
+"enc": 4
+},
+"@whatnowdarry": {
+"id": "UCQUZA7F8HWnlWYIEiaTcIeg",
+"nombre": "What Now, Darry",
+"vistos": 2,
+"mediana": 946733,
+"enc": 8
+},
+"@Decktales1": {
+"id": "UCOsf4i2H9UjtnKdFo_kJnJw",
+"nombre": "Deck Tales",
+"vistos": 2,
+"mediana": 29444,
+"enc": 9
+},
+"@SoYouBuildIt": {
+"id": "UCIZKEDw_MUZLoqV-7a_k5bA",
+"nombre": "So You Build It!",
+"vistos": 2,
+"mediana": 177656,
+"enc": 7.5
+},
+"@SomeCrazyThingzz": {
+"id": "UC1l6QnJQp7ZNOQSzpVNzoFQ",
+"nombre": "Some Crazy Thingzz",
+"vistos": 2,
+"mediana": 5311,
+"enc": 2
+},
+"@Lumiveils": {
+"id": "UC2h3806SM2tCQL8MR5QQNAQ",
+"nombre": "Lumiveils",
+"vistos": 2,
+"mediana": 30032,
+"enc": 7
+},
+"@ThinkNiverse-y4u": {
+"id": "UCNYiSyBa16dH5wgnpEF2InA",
+"nombre": "ThinkNiverse ",
+"vistos": 2,
+"mediana": 1477,
+"enc": 8
+},
+"@Scribble.animations": {
+"id": "UCGy0t5Z7Jw2FyWXg4zFOiBA",
+"nombre": "Scribble animation",
+"vistos": 2,
+"mediana": 18814,
+"enc": 3
+},
+"@TheCuriousDean": {
+"id": "UCTK3HyTSQEGc50zddi3YO-g",
+"nombre": "The Curious Dean",
+"vistos": 2,
+"mediana": 38558,
+"enc": 9.5
+},
+"@JONCLIPS-z2e": {
+"id": "UCH9Tc9F_v8KVk5d_u8fluHw",
+"nombre": "JON CLIPS",
+"vistos": 2,
+"mediana": 1178,
+"enc": 8
+},
+"@itsKarl3d": {
+"id": "UCRGh2EDNjacIxIpuCbmM4rw",
+"nombre": "Karl3d",
+"vistos": 2,
+"mediana": 105563,
+"enc": 1
+},
+"@onca_yt": {
+"id": "UCN-58a5JhmWDJjCsfcw7YZQ",
+"nombre": "onca",
+"vistos": 2,
+"mediana": 4985508,
+"enc": 0
+},
+"@elchicoazulshorts": {
+"id": "UCQ2xbE0g54A9W2XkDMsZm8A",
+"nombre": "El Chico Azul",
+"vistos": 2,
+"mediana": 270930,
+"enc": 7.5
+},
+"@HumanOddityClub": {
+"id": "UC2Wm44IXg_Gydppfc9RzfQg",
+"nombre": "Clip Chief ",
+"vistos": 2,
+"mediana": 16251,
+"enc": 7
+},
+"@Econ-q2t": {
+"id": "UCEsrYPpiXkmdio8EERIEyIg",
+"nombre": "ECON",
+"vistos": 2,
+"mediana": 52390,
+"enc": 8
+},
+"@Instant_Stories_yt": {
+"id": "UCzzvJm-Xj754yrsRNf86eJg",
+"nombre": "Instant Stories",
+"vistos": 1,
+"mediana": 55114,
+"enc": 9
+},
+"@abreloymira": {
+"id": "UCGL3NOy86BmzIC7TAlhYHgw",
+"nombre": "Abrelo y mira",
+"vistos": 1,
+"mediana": 34797,
+"enc": 2
+},
+"@HeHadOnePlan": {
+"id": "UCvYmonwo3ymf4E3u8xfrr0w",
+"nombre": "He had one plan",
+"vistos": 1,
+"mediana": 1487,
+"enc": 9
+},
+"@CrimenesEnLaSombra-s2d": {
+"id": "UC9k8wlK9Hqr8jlJoMdUiNDA",
+"nombre": "Crimenes En La Sombra",
+"vistos": 1,
+"mediana": 4520,
+"enc": 9
+},
+"@TheStoryBehind8": {
+"id": "UCuRI2bH1O26ybni68kNrOww",
+"nombre": "TheStoryBehind",
+"vistos": 1,
+"mediana": 31739,
+"enc": 9.5
+},
+"@3AMBloxStory": {
+"id": "UC8saFnB9l2MINXdew3ryJxw",
+"nombre": "Blox Lore",
+"vistos": 1,
+"mediana": 2988,
+"enc": 3
+},
+"@historiaslocasok": {
+"id": "UC_Gvb6hVEh6vDNK9VTXONJg",
+"nombre": "Historias Locas",
+"vistos": 1,
+"mediana": 3586,
+"enc": 9
+},
+"@itstalehouse": {
+"id": "UCpKyuDDqCgYYRE-eazUNrnA",
+"nombre": "Talehouse",
+"vistos": 1,
+"mediana": 1701,
+"enc": 9
+},
+"@CartoonBunkers": {
+"id": "UCFPIp6Fq757KyiWQ9CPsFRw",
+"nombre": "Desi Cartoon Bunkers",
+"vistos": 1,
+"mediana": 7090,
+"enc": 8
+},
+"@PepardoBlox": {
+"id": "UCeZYsPplW8a9e0knxyMOE_A",
+"nombre": "SoyPepardo",
+"vistos": 1,
+"mediana": 12537,
+"enc": 7
+},
+"@Amination22": {
+"id": "UC2Mt15x_VYEsjO0-Tcg4Dkw",
+"nombre": "Ami-Nation",
+"vistos": 1,
+"mediana": 12693,
+"enc": 7
+},
+"@RAROYCIERTO": {
+"id": "UCUxgwzt00ZGo9m3paBQbhIA",
+"nombre": "RARO Y CIERTO",
+"vistos": 1,
+"mediana": 32441,
+"enc": 8
+},
+"@YosherYaps": {
+"id": "UCqFr4VDMIU1uY57Dl9lpaTg",
+"nombre": "YosherYaps",
+"vistos": 1,
+"mediana": 43698,
+"enc": 0
+},
+"@andyyjiang": {
+"id": "UCVrEHNmwOcTM85daIG6PSVg",
+"nombre": "Andy Jiang",
+"vistos": 1,
+"mediana": 2578895,
+"enc": 0
+},
+"@Curion-x6x": {
+"id": "UCAZqC5fnIL-hEzjgrOQ_76g",
+"nombre": "Curion",
+"vistos": 1,
+"mediana": 3923,
+"enc": 10
+},
+"@DanielShortClips": {
+"id": "UCF7RW_Fnr6rvccwhyzKDv6w",
+"nombre": "Daniel",
+"vistos": 1,
+"mediana": 19906,
+"enc": 10
+},
+"@WillyWorksStory": {
+"id": "UCp9ILQOO12adPCGOu1dMfyA",
+"nombre": "Built to Surprise",
+"vistos": 1,
+"mediana": 16318,
+"enc": 9
+},
+"@lenibuii9703": {
+"id": "UCPFFBaSmKsLoUBNT9LFUKXA",
+"nombre": "leni Buii",
+"vistos": 1,
+"mediana": 121,
+"enc": 0
+},
+"@DimeStoreAdventures": {
+"id": "UCUMQFUkgaEE68_ujIdW2wAw",
+"nombre": "Dime Store Adventures",
+"vistos": 1,
+"mediana": 127763,
+"enc": 1
+},
+"@ZackClips99": {
+"id": "UCPSLmB1yVhc0jbI3Xn6M2tg",
+"nombre": "Zack Clips",
+"vistos": 1,
+"mediana": 3865,
+"enc": 10
+},
+"@CortexGiro": {
+"id": "UCFn-StYsZdUj2qwKsDwOqdg",
+"nombre": "CortexGiro",
+"vistos": 1,
+"mediana": 25042,
+"enc": 0
+},
+"@CifrasAbsurdas": {
+"id": "UCXEnVGxQy0CB-Cz8DZ-q7Iw",
+"nombre": "Cifras Absurdas",
+"vistos": 1,
+"mediana": 155986,
+"enc": 9
+},
+"@Curio_Venture": {
+"id": "UCTcSz_vmDij8clG-8e6iFzg",
+"nombre": "CurioVenture",
+"vistos": 1,
+"mediana": 79122,
+"enc": 9
+},
+"@Garfisho": {
+"id": "UC4kCwjrqjCnHvxqOaOlFg-w",
+"nombre": "Garfisho",
+"vistos": 1,
+"mediana": 57079,
+"enc": 2
+},
+"@elunoporciento_diario": {
+"id": "UCyX-AJYXDgBmRf18qbUiWnA",
+"nombre": "El 1% Diario",
+"vistos": 1,
+"mediana": 6660,
+"enc": 9
+},
+"@Weferenews": {
+"id": "UCdA8BFOLIbylIO054F6FHcw",
+"nombre": "Wefere news",
+"vistos": 1,
+"mediana": 26178,
+"enc": 0
+},
+"@esbozomental": {
+"id": "UCMxspCQ7KWFjtjo-eL0lqvw",
+"nombre": "Esbozo Mental",
+"vistos": 1,
+"mediana": 31089,
+"enc": 8
+},
+"@BackwardsEngineered": {
+"id": "UCCjSOXJJF2JWPZ0GoNrdJXg",
+"nombre": "Backwards Engineered",
+"vistos": 1,
+"mediana": 27868,
+"enc": 10
+},
+"@NolanstoriesTV": {
+"id": "UCrL2Z4RrZSLN0KgdQJOXX0w",
+"nombre": "Nolan stories",
+"vistos": 1,
+"mediana": 14095,
+"enc": 3
+},
+"@AnarkyWTF": {
+"id": "UCwSsgY_x0f5sFS22Tv5CaUg",
+"nombre": "Anarky",
+"vistos": 1,
+"mediana": 786,
+"enc": 5
+},
+"@the.livingpast": {
+"id": "UCTe_a5s7a27nK5e7IWiUz8A",
+"nombre": "The Living Past",
+"vistos": 1,
+"mediana": 22211,
+"enc": 9
+},
+"@Espa%C3%B1olUniversoLabz": {
+"id": "UCaNSYve20H-Re24eHIZV4lg",
+"nombre": "Español Universo Labz",
+"vistos": 1,
+"mediana": 1921045,
+"enc": 0
+},
+"@WeirdLittleFactsydk": {
+"id": "UCtzJISwMNR43vnaUJu_VVfw",
+"nombre": "Weird Little Facts",
+"vistos": 1,
+"mediana": 54105,
+"enc": 8
+},
+"@JaJaShowTV": {
+"id": "UCG7NC4fm6NUS6m_6FQrgbBQ",
+"nombre": "JaJa Show",
+"vistos": 1,
+"mediana": 158168,
+"enc": 8
+},
+"@Antxeu": {
+"id": "UC-_b9iMbS2xObqXO2VMUkBg",
+"nombre": "Antxeu",
+"vistos": 1,
+"mediana": 40191,
+"enc": 1
+},
+"@trama_Espa%C3%B1a": {
+"id": "UCw3w0HBTeifm_dk4K9H5aUQ",
+"nombre": "TRAMA",
+"vistos": 1,
+"mediana": 1104,
+"enc": 3
+},
+"@VityToons": {
+"id": "UCLghB-5GPmjrySiH9HviiiA",
+"nombre": "Samhith Toons",
+"vistos": 1,
+"mediana": 67374,
+"enc": 7
+},
+"@Pel%C3%ADculasPasion": {
+"id": "UCmRph9i1Z4OAst8yaCUlmZg",
+"nombre": "PelículasPasion",
+"vistos": 1,
+"mediana": 232874,
+"enc": 4
+},
+"@CuentacuentosReal": {
+"id": "UC4v8tdph-KNHh9CCdZGxT5Q",
+"nombre": "Cuentacuentos",
+"vistos": 1,
+"mediana": 15280,
+"enc": 2
+},
+"@KindSoulTv-d2o": {
+"id": "UC3YPbn1sa3E7yRwutPdIZPA",
+"nombre": "LUD blox",
+"vistos": 1,
+"mediana": 47302,
+"enc": 6
+},
+"@Motiontoonsanimation": {
+"id": "UCqijvcjptPPXqtyRe6a2ydg",
+"nombre": "Motion toons animation",
+"vistos": 1,
+"mediana": 29656,
+"enc": 2
+},
+"@elchicofacto": {
+"id": "UCYCk7FbbD6bTMJ6_tJxQ81g",
+"nombre": "El Chico Facto",
+"vistos": 1,
+"mediana": 2241843,
+"enc": 0
+},
+"@Hechos-k6r": {
+"id": "UC4NNSFhal7FpnhLgf0y-LyA",
+"nombre": "Temel gerçekler",
+"vistos": 1,
+"mediana": 3434,
+"enc": 7
+},
+"@NicosYTStories": {
+"id": "UCMAy-kAVqNtPlHblauBzTpQ",
+"nombre": "Nico's Stories",
+"vistos": 1,
+"mediana": 24110,
+"enc": 10
+},
+"@giangiu2482": {
+"id": "UCGuCMGJCTqK55Foyrp6ogFQ",
+"nombre": "GiaNGiu",
+"vistos": 1,
+"mediana": 543278,
+"enc": 8
+},
+"@HeresThePicture": {
+"id": "UCh7iGfu1gNSTv4DZQ7ApFbA",
+"nombre": "Here's The Picture",
+"vistos": 1,
+"mediana": 19683,
+"enc": 4
+},
+"@CurioMorph7": {
+"id": "UCXtWvETiLf-JNjAvW4H459Q",
+"nombre": "Curio Morph",
+"vistos": 1,
+"mediana": 2412,
+"enc": 10
+},
+"@pedrotellsyou": {
+"id": "UC0C7_KH1SS3pkEp_TNryZTQ",
+"nombre": "Pedro Tells You",
+"vistos": 1,
+"mediana": 3417,
+"enc": 10
+},
+"@Drawn_To_Trouble": {
+"id": "UCPmbGBKA12jtEDcUyk5EQ9w",
+"nombre": "Drawn To Trouble",
+"vistos": 1,
+"mediana": 5384,
+"enc": 10
+},
+"@OddsyW": {
+"id": "UC__kp0Lietlnv-x4Q_c5aUw",
+"nombre": "Oddsy",
+"vistos": 1,
+"mediana": 9313,
+"enc": 10
+},
+"@bubbaooh": {
+"id": "UCyf7U6hQnzOGeQFWqCdYELQ",
+"nombre": "Bubbaooh",
+"vistos": 1,
+"mediana": 27656,
+"enc": 10
+},
+"@Ludwigflim-tu9wt": {
+"id": "UCn7Bk-venPy96W40GHdyGAw",
+"nombre": "Ludwig flim",
+"vistos": 1,
+"mediana": 29550,
+"enc": 2
+},
+"@aihistoricalmovies-c7w": {
+"id": "UCp94-oB8PEKNGLVqkeytq-w",
+"nombre": "Ai history",
+"vistos": 1,
+"mediana": 28237,
+"enc": 7
+},
+"@ArnyGtwist": {
+"id": "UCRzMwvpldQ_26TPtJSqsLuQ",
+"nombre": "ArnyG twist",
+"vistos": 1,
+"mediana": 18728,
+"enc": 10
+},
+"@OBRAIMPOSIBLE-h5h": {
+"id": "UC0T_gRevPPxie8kY7mITXHg",
+"nombre": "OBRA IMPOSIBLE",
+"vistos": 1,
+"mediana": 1088,
+"enc": 8
+},
+"@eltiodelchandal": {
+"id": "UCHOV-4hitU8TY5eIKT-Otbg",
+"nombre": "El tío del chándal",
+"vistos": 1,
+"mediana": 1183,
+"enc": 8
+},
+"@FootnotesAnimated": {
+"id": "UCGL4av4Y9VghwHhXiq5ZRlg",
+"nombre": "Footnotes Animated",
+"vistos": 1,
+"mediana": 19953,
+"enc": 10
+},
+"@MiraM%C3%A1s-1": {
+"id": "UCNWnNYeheSaeIVDozG23egg",
+"nombre": "MiraMás",
+"vistos": 1,
+"mediana": 41141,
+"enc": 3
+},
+"@PisterPlus": {
+"id": "UCfH37ZEyoUgEhDzEoQR9mYA",
+"nombre": "Pister Plus",
+"vistos": 1,
+"mediana": 516,
+"enc": 5
+},
+"@NoPuedeSer135": {
+"id": "UC7J-SuEuCHS8oBVmAVr3fFg",
+"nombre": "No Puede Ser",
+"vistos": 1,
+"mediana": 1086,
+"enc": 8
+},
+"@CzerwonySzaliczek": {
+"id": "UCLufjlBZDoQG_F_GN57O2qQ",
+"nombre": "Czerwony Szalik",
+"vistos": 1,
+"mediana": 75018,
+"enc": 2
+},
+"@RexoRants01": {
+"id": "UCuI5XRWFC1upLqfhmddvhAQ",
+"nombre": "RexoRants",
+"vistos": 1,
+"mediana": 512,
+"enc": 6
+},
+"@ithinkitsgeorge": {
+"id": "UCqhGz70ZPsTDggoHRSx1sTg",
+"nombre": "i think it's george",
+"vistos": 1,
+"mediana": 27641,
+"enc": 10
+},
+"@Kosherklementine": {
+"id": "UCvIa-X7hJGnoODDMqEKeSJg",
+"nombre": "KosherKlementine",
+"vistos": 1,
+"mediana": 27645,
+"enc": 10
+},
+"@LazarusClips21": {
+"id": "UChh1LbCSCxLy76mzKwa4vqw",
+"nombre": "Lazarus Clips",
+"vistos": 1,
+"mediana": 1256,
+"enc": 6
+},
+"@AnimoAcid3D": {
+"id": "UCTCc8nLwgOicq7KxVjXnlvQ",
+"nombre": "AnimoAcid",
+"vistos": 1,
+"mediana": 1813,
+"enc": 10
+},
+"@Pastpointx": {
+"id": "UC2RCW3VQZ77tTalQhr29_2Q",
+"nombre": "Past Point",
+"vistos": 1,
+"mediana": 250440,
+"enc": 0
+},
+"@ocurrelatos": {
+"id": "UCH-yD3XH2exuNXRUGOCV_rg",
+"nombre": "ocurrelatos",
+"vistos": 1,
+"mediana": 1562,
+"enc": 10
+},
+"@nextperspective1": {
+"id": "UCOaiGhvQkUMblUqTKd1mjxw",
+"nombre": "Next Perspective",
+"vistos": 1,
+"mediana": 2459,
+"enc": 3
+},
+"@openbulb": {
+"id": "UCTmIhrneDQIYz3sgbXijKxA",
+"nombre": "Openbulb",
+"vistos": 1,
+"mediana": 6262,
+"enc": 10
+},
+"@Dextold": {
+"id": "UCQZpog6LbLA9IBY465vhvVg",
+"nombre": "DEX Told",
+"vistos": 1,
+"mediana": 21433,
+"enc": 10
+},
+"@DarkDocsMatthewCox": {
+"id": "UC6_zGzPij21q37ucETmQGIQ",
+"nombre": "Dark Docs | Matthew Cox ",
+"vistos": 1,
+"mediana": 1969,
+"enc": 6
+},
+"@JussClips777": {
+"id": "UCZyhSZO57EYB1WVgjrqxUSA",
+"nombre": "JussClips777",
+"vistos": 1,
+"mediana": 20992,
+"enc": 8.5
+},
+"@JustHistoryEnglish": {
+"id": "UCdPTwDxUVYTzg7MJcPlYhLA",
+"nombre": "Just History",
+"vistos": 1,
+"mediana": 5367,
+"enc": 8
+},
+"@FlashC%C3%A1psulasIA": {
+"id": "UCvi2kjSrrnVG6D_rAWH8qVA",
+"nombre": "FlashCápsulasIA",
+"vistos": 1,
+"mediana": 2030,
+"enc": 6
+},
+"@CineScope-pm4ve": {
+"id": "UCTjWa1DsYJOfK2ayDScSrnA",
+"nombre": "CineScope",
+"vistos": 1,
+"mediana": 117639,
+"enc": 1
+},
+"@TwistClipsz": {
+"id": "UCZKqlVArLaxmoBaNcRZR19w",
+"nombre": "TwistClips",
+"vistos": 1,
+"mediana": 2809,
+"enc": 10
+},
+"@STICK-O-MANIA-13": {
+"id": "UCfgbqt_8QUXF3QxjGf_x41Q",
+"nombre": "STICK-O-MANIA",
+"vistos": 1,
+"mediana": 1897,
+"enc": 8
+},
+"@toriko01": {
+"id": "UCQrkyKzf4a_4vpE5JUn_GfA",
+"nombre": "Toriko",
+"vistos": 1,
+"mediana": 66926,
+"enc": 0
+},
+"@GhipsXs": {
+"id": "UCsSCsVXw-L_HWbIpkUep1Mw",
+"nombre": "GhipsX",
+"vistos": 1,
+"mediana": 2038,
+"enc": 5
+},
+"@Doomproofs": {
+"id": "UChwMLDfhUX0LCGh8AcPhx8Q",
+"nombre": "LeoToons",
+"vistos": 1,
+"mediana": 1480,
+"enc": 10
+},
+"@yorewick": {
+"id": "UCkLpZHgn6rMT_H81hD9dq8A",
+"nombre": "Yorewick",
+"vistos": 1,
+"mediana": 39490,
+"enc": 8
+},
+"@VibhuRajThakur": {
+"id": "UCsbKbdfU8tOk9Y-Hy4T3vXg",
+"nombre": "Vibhu Raj Thakur",
+"vistos": 1,
+"mediana": 1539,
+"enc": 0
+},
+"@Tribus-del-Mundo": {
+"id": "UCP5xT8UfXBe39Z7FIVf0uAQ",
+"nombre": "Tribus del Mundo",
+"vistos": 1,
+"mediana": 28199,
+"enc": 0
+},
+"@ProfeRulos": {
+"id": "UC0PwJU_NnZa7AXLiJ8GsVYQ",
+"nombre": "Profe Rulos",
+"vistos": 1,
+"mediana": 2494,
+"enc": 0
+},
+"@Absurdopoliscity": {
+"id": "UChJWwuB5VGpzF1xW5g0DwQg",
+"nombre": "Absurdopolis",
+"vistos": 1,
+"mediana": 31520,
+"enc": 8
+},
+"@WowMundo-n2d": {
+"id": "UCFaITHR_f8cBLi4kjKIw5LA",
+"nombre": "WowMundo",
+"vistos": 1,
+"mediana": 11545,
+"enc": 0
+},
+"@NobodySurvivesThiss": {
+"id": "UCWL8rXF3BmEJk2R5Q1rwh5A",
+"nombre": "Nobody Survives This",
+"vistos": 1,
+"mediana": 1614,
+"enc": 6
+},
+"@ARCHIVOINSOLITO_COL": {
+"id": "UCdk6xTPHOnOCToJ_mq039Nw",
+"nombre": "ARCHIVO INSÓLITO",
+"vistos": 1,
+"mediana": 1990,
+"enc": 0
+},
+"@bumbachii": {
+"id": "UC7QS5Q5Oe9j9IZEhKUJAVcg",
+"nombre": "bumbachi",
+"vistos": 1,
+"mediana": 5819,
+"enc": 9
+},
+"@mitosendibujos": {
+"id": "UCp20H_eBs4a1EaBVOUoTr7Q",
+"nombre": "Mitos en Dibujos",
+"vistos": 1,
+"mediana": 5844,
+"enc": 10
+},
+"@Talevo099": {
+"id": "UCY_Lqfhhy4FFG0ywScHVRJw",
+"nombre": "Talevo",
+"vistos": 1,
+"mediana": 1258,
+"enc": 8
+},
+"@Shadezoy": {
+"id": "UCyGhXVJmOTNGHT8vCMCphGA",
+"nombre": "Shadezoy",
+"vistos": 1,
+"mediana": 5320,
+"enc": 2
+},
+"@cardogjones": {
+"id": "UCjU7AreEw9dXtCBc1uOpaTg",
+"nombre": "cardogjones",
+"vistos": 1,
+"mediana": 504143,
+"enc": 0
+},
+"@eljeebsesp": {
+"id": "UC_Dz1SL9Orvc-8yj3IcB0oA",
+"nombre": "El Jeebs Esp",
+"vistos": 1,
+"mediana": 20361,
+"enc": 0
+},
+"@inspireandthrivest": {
+"id": "UC6moTIk7KGq55Eq1o6XwyDg",
+"nombre": "Inspire & Thrive Studio",
+"vistos": 1,
+"mediana": 2142,
+"enc": 0
+},
+"@pouffiy": {
+"id": "UCo_GGddqxIHKGP6xakFJ93w",
+"nombre": "Pouffiy",
+"vistos": 1,
+"mediana": 4555,
+"enc": 5
+},
+"@DailyExplainerrr": {
+"id": "UC5-tcSw5dLO1uVn_aSqoSiw",
+"nombre": "The Daily Explainer",
+"vistos": 1,
+"mediana": 1523,
+"enc": 3
+},
+"@entreraros": {
+"id": "UC2U2_0q7IW14oG8Gy7aub-A",
+"nombre": "EntreRaros",
+"vistos": 1,
+"mediana": 7956,
+"enc": 2
+},
+"@JoshOCaoimh": {
+"id": "UC_CFuCap4cQHUCuw57D3n0g",
+"nombre": "Josh O'Caoimh",
+"vistos": 1,
+"mediana": 210,
+"enc": 0
+},
+"@comicronn": {
+"id": "UCQPGu_MulBh57KL6fXq3Dkw",
+"nombre": "Comicron",
+"vistos": 3,
+"mediana": 217163,
+"enc": 0
+},
+"@Toromation": {
+"id": "UC00y6ac52enEGKrvVSaZfKA",
+"nombre": "Toromation",
+"vistos": 2,
+"mediana": 1275176,
+"enc": 0
+},
+"@Neexory": {
+"id": "UCm_Zptf-74H5EDOTKlJgAqA",
+"nombre": "Nexory",
+"vistos": 1,
+"mediana": 31443,
+"enc": 0
+},
+"@Giangiu-Eng": {
+"id": "UC94qZ5Z2Hmp7WzAgrtYkgOQ",
+"nombre": "GianGiu-Eng",
+"vistos": 1,
+"mediana": 52134,
+"enc": 7
+},
+"@RaulClips2100": {
+"id": "UCBx2WKzgcfL_TNIrDYi-RxA",
+"nombre": "Raul Clips",
+"vistos": 1,
+"mediana": 4383,
+"enc": 0
+},
+"@Heistlyshorts": {
+"id": "UCblvP8P0UOetwBESxV3icVA",
+"nombre": "Hoaxly",
+"vistos": 1,
+"mediana": 28774,
+"enc": 7
+},
+"@Reveliqs": {
+"id": "UC6svHtq4mRxpH_CiOtsqC_A",
+"nombre": "REVELIQS",
+"vistos": 1,
+"mediana": 9918,
+"enc": 9
+},
+"@mr_nino": {
+"id": "UC4CFjPkcTwUwLqA5a22c_tA",
+"nombre": "Mr Nino",
+"vistos": 1,
+"mediana": 2686,
+"enc": 2
+}
+}
