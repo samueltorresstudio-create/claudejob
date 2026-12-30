@@ -59,11 +59,14 @@ while q:
 print("silencios", k, "· sin palabra:", [round(S[q][0], 2) for q in range(k) if q not in cut]); falta = [f"{PAL[i - 1][0]} | {PAL[i][0]}" for i in range(1, n) if PAL[i][1] != PAL[i - 1][1] and i not in cut.values()]
 if falta: print("OJO, cambio de frase sin silencio:", falta)
 S = [S[q] for q in sorted(cut)]; idx = [0] + [cut[q] for q in sorted(cut)] + [n]; TR = list(zip([t_ini] + [s[1] for s in S], [s[0] for s in S] + [fin])); print("CORTES", [(PAL[i][1], PAL[i][0]) for i in idx[1:-1]])
+def casa(A, B):      # trozo mucho más corto o más largo que el de espeak: pasos libres en vez de reventar
+    try: return librosa.sequence.dtw(A, B, metric="cosine", step_sizes_sigma=np.array([[1, 1], [1, 2], [2, 1]]), weights_mul=np.array([1., 1.5, 1.5]))
+    except librosa.exceptions.ParameterError: print("OJO, trozo con duración rara:", A.shape[1], "frente a", B.shape[1]); return librosa.sequence.dtw(A, B, metric="cosine")
 R = []; mal = []
 for q, (t0, t1) in enumerate(TR):
     t0 = RISA.get((PAL[idx[q]][1], PAL[idx[q]][0]), t0); P = PAL[idx[q]:idx[q + 1]]; x, ev, lim = dice([p[0] for p in P]); n0 = np.flatnonzero(np.abs(x) > .01); A0, A1 = n0[0], n0[-1]
     if len(ev) != len(P): mal.append((q, len(ev), len(P), lim))
-    Me = mf(x[A0:A1], ES); Mv = mf(a[int(t0 * SR):int(t1 * SR)], SR); D, wp = librosa.sequence.dtw(Me, Mv, metric="cosine", step_sizes_sigma=np.array([[1, 1], [1, 2], [2, 1]]), weights_mul=np.array([1., 1.5, 1.5])); wp = wp[::-1]; f = lambda s: t0 + float(np.interp((s - A0 / ES) * 100, wp[:, 0], wp[:, 1])) / 100
+    Me = mf(x[A0:A1], ES); Mv = mf(a[int(t0 * SR):int(t1 * SR)], SR); D, wp = casa(Me, Mv); wp = wp[::-1]; f = lambda s: t0 + float(np.interp((s - A0 / ES) * 100, wp[:, 0], wp[:, 1])) / 100
     st = [t0] + [f(e) for e in ev[1:len(P)]]; st = [max(s, t0 + .05 * i) for i, s in enumerate(st)]
     print(f"{q:2d} {t0:6.2f}-{t1:6.2f} voz {t1 - t0:.2f} espeak {(A1 - A0) / ES:.2f} coste {D[-1, -1] / len(wp):.2f}", " ".join(f"{s:.2f}·{p[0]}" for s, p in zip(st, P)))
     for i, p in enumerate(P): R.append([st[i], st[i + 1] if i + 1 < len(P) else t1, p[0], p[1], q])

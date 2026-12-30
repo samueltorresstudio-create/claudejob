@@ -10,3 +10,4 @@ Dijo de la idea: «La primera está bien.»
 29 búsquedas en YouTube España y Latinoamérica más varias en la web, y abiertos los 8 títulos sospechosos: SOLO UNA copia en español, uQXSYyi5kjA (3.500 visitas). Otras lenguas: francés 0E6DKN3Hfs0, ruso _y-LT4ra2gs, inglés ROE7NTds4cQ y CS62g264TA8. TikTok, Facebook e Instagram por dentro no se pueden mirar, ni si el original lleva doblaje automático. Repetir la búsqueda el día antes de publicar.
 - 30-12-2026, el usuario: «Haz el guion lógico. O di algo que se pueda llevar en un camión» → PATATAS sueltas en vez de garbanzos.
 - 30-12-2026: «Sí» a «que ya las saca él» y a quitar «Ha venido por la autovía vacía» → guion v5 APROBADO. Falta su MP3.
+- 30-12-2026: «Hazlo de solo hombres. No hagas una mujer» → sargento hombre, abuelo en vez de abuela. Guion v6.
