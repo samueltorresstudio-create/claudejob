@@ -14,7 +14,9 @@ FILTRO: inventadas, nada de casos reales conocidos; gancho con una imagen absurd
 
 
 ## ⛏️ 20 MINAS REVISADAS, 8 GUARDADAS (30-12-2026, noche) · «Busca 20 minas de oro y guarda las mejores»
-Método: coger el TRUCO absurdo de un Short con 500 mil o más, de cualquier tema, y llevarlo a guerra, cárcel o atraco. Orden de recomendación. Enseñadas; a la espera de que elija.
+**⛔⛔ TANDA ENTERA RECHAZADA, 30-12-2026: «Tú me estás dando vídeos q no tienen nada q ver con nuestro nicho. Antes no hacías eso».** NO volver a coger un viral de otro tema y «llevarlo» a la guerra o a la cárcel: el vídeo ORIGINAL tiene que ser ya de cárceles, robos, atracos, policías, contrabando, secuestros, bombas o guerra. No proponer G1–G8 (la única excepción es MO2, el peaje, porque la guardó él).
+**ORIGINALES DEL NICHO que quedan libres tras repasar 79 (títulos de más de 500 mil en `hondo.json`):** AC1/MO1 la ducha fría, 6,2 M [UH1mZkzueCw] · AD2 la furgoneta, 1,7 M [vbks_mrAU44] · AG2 el preso del jabón, 1 M [ZId3NDYGhg0] · AF2 la pistola vacía, 960 mil [ueDNtxIwkXg]. Copias buscadas otra vez el 30-12: ninguna con la misma historia por título. El resto: hecho, rechazado o ya en español (la gota de cristal y la cámara del rey, 253 mil [eBm-4UHCp_I]; herrero y tambor; los dos papeles).
+Método que NO vale (se deja escrito para no repetirlo): coger el truco de un Short de cualquier tema.
 **OJO, ANTES DEL GUION:** los originales NO se han visto enteros (Gemini sin cupo y YouTube pidiendo «no soy un robot»): solo título, descripción y 3 fotogramas; el único visto por Gemini es G2. Falta ver el vídeo, medir su duración y buscar copias otra vez. Las visitas son redondeadas, del buscador de YouTube (30-12). Copias: 2 búsquedas por idea en YouTube en español; TikTok no se puede buscar.
 **⛔ EL USUARIO, 30-12-2026, sobre G1: «No tienen nada que ver. Es de un examen y un chico copiando».** El original tiene que contar LO MISMO que la nuestra: misma acción visible y mismo desenlace; se cambia el sitio, no la historia. Si solo se parece «la lógica», las visitas del original no dicen nada de la nuestra.
 - **SÍ se parecen al original:** G2 (pinta una raya y le siguen), G4 (vende lo mismo y siempre vuelve), G5 (un mando que no está conectado a nada).
@@ -40,7 +42,7 @@ Enseñadas; a la espera de que elija para el 110. Son originales ya vistos en ta
 
 ## 🏆 LAS MEJORES (se actualiza tras CADA búsqueda; orden de más a menos)
 Pedido por el usuario el 30-12-2026: «En cada búsqueda ve guardando las mejores». Aquí solo las que cumplen: tontería visible que PODRÍA PASAR DE VERDAD + delito + 500 mil o más. Al hacer una o rechazarla, quitarla de aquí.
-0. **⭐ LAS 8 NUEVAS (G1–G8), en el apartado de arriba** · de ellas solo valen G2, G4 y G5: las demás no se parecen a su original (queja del usuario, 30-12).
+0. **G1–G8: RECHAZADAS** (el original no era del nicho). Libres y del nicho: AC1, AD2, AG2 y AF2.
 1. **[ELEGIDA PARA EL 109]** **El policía que dejó escapar al contrabandista** (AH1) · 2 M [u6CeN9218iQ] · OJO: ya hay copia en español de 3.500 visitas [uQXSYyi5kjA].
 2. **[YA EN ESPAÑOL con 995 mil: H2qJtGI5Jl0]** Los cinco del collarín (Z1) · 2,1 M [JC9CtZB3VGA] · guardada por él; avisado el 30-12.
 3. **Las duchas frías** (AC1) · 6,1 M [UH1mZkzueCw] · guardada por él.
