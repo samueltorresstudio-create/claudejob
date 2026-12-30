@@ -5,3 +5,6 @@ Guion, planos, reparto y lógica: `archivoraro_archivo/textos/guion_109_garbanzo
 Norma del usuario para este vídeo: planos MÁS ABIERTOS (personaje, objeto y sitio enteros; ≈40 % del alto); los cortes no son el problema (máx. 2).
 La parte de arriba de la carga NO se ve hasta que ella levanta el dedo.
 Dijo de la idea: «La primera está bien.»
+
+## ¿Está en español? (30-12-2026, el usuario: «No hay más en español. ¿Seguro?»)
+29 búsquedas en YouTube España y Latinoamérica más varias en la web, y abiertos los 8 títulos sospechosos: SOLO UNA copia en español, uQXSYyi5kjA (3.500 visitas). Otras lenguas: francés 0E6DKN3Hfs0, ruso _y-LT4ra2gs, inglés ROE7NTds4cQ y CS62g264TA8. TikTok, Facebook e Instagram por dentro no se pueden mirar, ni si el original lleva doblaje automático. Repetir la búsqueda el día antes de publicar.
