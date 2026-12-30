@@ -1,4 +1,4 @@
-109 «EL CAMIÓN DE GARBANZOS» · GUION v2 (30-12-2026), pasado por el crítico. SIN APROBAR TODAVÍA.
+109 «EL CAMIÓN DE GARBANZOS» · GUION v3 (30-12-2026). El usuario mandó hacer el vídeo con el v2 («Haz el vídeo, mira su guion y cómo lo presenta»). v3 = café → helado y baúl → maleta roja, porque el policía del original lleva un café y su caja es un cofre (visto en sus fotogramas).
 Título: Dejó escapar al ladrón… sabiendo dónde llevaba las joyas.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
@@ -8,7 +8,7 @@ Su compañero ya tiene la pala en la mano:
 
 [shouting] «¡Sargento, que se va!»
 
-Y ella, soplando el café:
+Y ella, con su helado:
 
 [calm] «Tranquilo… que me las trae él.»
 
@@ -22,15 +22,15 @@ Un pastor le señala el camión, y él saluda. Una abuela le señala el camión,
 
 Lo señala hasta un cura en bicicleta… y el ladrón ya se cree famoso.
 
-Pero al final del camino está la sargento. Ha venido por la autovía vacía, y el café sigue caliente.
+Pero al final del camino está la sargento. Ha venido por la autovía vacía, y el helado ni se ha derretido.
 
 Él la reta a registrarlo entero, y ella solo levanta un dedo.
 
-El baúl está arriba del todo.
+La maleta está arriba del todo.
 
-[shocked] «¡Pero si lo puse abajo!»
+[shocked] «¡Pero si la puse abajo!»
 
-Y era verdad. Pero en cada bache, los garbanzos se colaban por debajo del baúl… y lo iban subiendo. Cuanto más corría, más lo desenterraba.
+Y era verdad. Pero en cada bache, los garbanzos se colaban por debajo de la maleta… y la iban subiendo. Cuanto más corría, más la desenterraba.
 
 «¿Arreglamos ya los baches, sargento?»
 
@@ -38,21 +38,21 @@ Y era verdad. Pero en cada bache, los garbanzos se colaban por debajo del baúl�
 ===== FIN DEL TEXTO PARA GRABAR =====
 
 ORIGEN: «Why This Smuggler's Perfect Plan Failed» (Reveliqs, 2 M, u6CeN9218iQ, https://www.youtube.com/shorts/u6CeN9218iQ). Copia en español de 3.500 visitas: uQXSYyi5kjA (no copiar sus frases).
-LO QUE CAMBIA: grava → garbanzos; caja de relojes → baúl de joyas; policía con bigote → sargento con café; añadidos la gente que señala el camión y el remate de los baches.
+LO QUE CAMBIA: grava → garbanzos; caja de relojes → maleta de joyas; policía con bigote → sargento con helado; añadidos la gente que señala el camión y el remate de los baches.
 MISMOS SITIOS Y ORDEN: control de carretera → camión que se va → camino de baches → final del camino → dentro de la carga.
 
 LO QUE SE VE (planos ABIERTOS: personaje ≈40 % del alto, objeto y sitio enteros; máx. 2 cortes)
-1. F0: la sargento ya levanta la barrera con una mano y sujeta el café con la otra; el camión entero, cargado de garbanzos, arranca a su lado. En 2 s la carga se vuelve transparente y se ve el baúl en el fondo.
-2. El compañero corre detrás con la pala y se agarra al parachoques; ella sopla el café.
+1. F0: la sargento ya levanta la barrera con una mano y sujeta el helado con la otra; el camión entero, cargado de garbanzos, arranca a su lado. En 2 s la carga se vuelve transparente y se ve la maleta en el fondo.
+2. El compañero corre detrás con la pala y se agarra al parachoques; ella sopla el helado.
 3. La fila de conos ya está puesta en la autovía: ella cierra el hueco con el último; el camión (de caja fija, nunca volquete) gira hacia el camino viejo.
 4. Camino larguísimo con cientos de baches; el camión salta, saltan garbanzos. En ningún plano se ve la parte de arriba de la carga hasta el final (cámara baja o de frente): solo se ve a la gente señalar.
 5. Pastor con ovejas, abuela tendiendo junto al camino, cura en bicicleta (todo en el camino, sin pueblo): cada uno señala HACIA ARRIBA con más cara de susto. Él saluda, beso, reverencia por la ventanilla.
-6. Final del camino: coche patrulla, silla plegable, café humeando. Él baja con los brazos abiertos. Ella levanta un dedo; la cámara sube por el camión y descubre el baúl arriba, brillando.
-7. MOMENTO ESPECIAL (4 s): la cámara entra en la carga, partida por la mitad como una pecera; el viaje se repite a toda velocidad, y con cada bache los garbanzos se cuelan debajo y el baúl sube un escalón, hasta que asoma entero por arriba. Sin salto de ballena ni lluvia (recuerda al sellazo rechazado).
+6. Final del camino: coche patrulla, silla plegable, helado humeando. Él baja con los brazos abiertos. Ella levanta un dedo; la cámara sube por el camión y descubre la maleta arriba, brillando.
+7. MOMENTO ESPECIAL (4 s): la cámara entra en la carga, partida por la mitad como una pecera; el viaje se repite a toda velocidad, y con cada bache los garbanzos se cuelan debajo y la maleta sube un escalón, hasta que asoma entero por arriba. Sin salto de ballena ni lluvia (recuerda al sellazo rechazado).
 8. El compañero, con la pala al hombro, pregunta; ella mira el camino; al fondo aparece otro camión sospechoso y ella ya va a la barrera (bucle con F0).
 
 PERSONAJES NUEVOS
-- SARGENTO: unos 60, bajita y redonda, moño blanco, gafas de leer colgadas, taza de café siempre en la mano. Nunca corre.
+- SARGENTO: unos 60, bajita y redonda, moño blanco, gafas de leer colgadas, taza de helado siempre en la mano. Nunca corre.
 - COMPAÑERO: unos 22, altísimo y flaco, gorra que le tapa las cejas, pala más grande que él.
 - LADRÓN: unos 40, patillas, diente de oro, camisa de flores abierta; se cree guapísimo.
 - Pastor, abuela y cura.
