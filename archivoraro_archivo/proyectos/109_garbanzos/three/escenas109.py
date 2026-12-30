@@ -16,7 +16,7 @@ def vaiv(t, a, b, F, d=.55, i=0): n = max(1, int(round((b - a) / d))); return [(
 def punta(q, r, s=.74, who="pr", L=402, pie=None):      # la herramienta toca q con la punta: dónde va la mano (r = giro del dibujo en grados)
     _, _, R_, U_, _, _ = ejes(CAM); l = L * s * MD[who][0] / 1700 * (pr(CAM, q)[2] / pr(CAM, [pie[0], 1.2, pie[-1]])[2] if pie else 1); a = rad(r); return anca([q[j] - l * (-math.sin(a) * R_[j] - math.cos(a) * U_[j]) for j in range(3)])
 NADA = dict(k="nada")
-CAB = dict(la=(1.74, .57), je=(1.56, .71), vi=(1.66, .66), af=(1.70, .54), ab=(1.55, .62), pa=(1.62, .61), tr=(1.76, .59))
+CAB = dict(sa=(1.44, .70), co=(1.82, .49), la=(1.64, .60), pt=(1.58, .61), ab=(1.58, .57), cu=(1.58, .64))
 # ---------- sacado de boc109.py: carretilla, objetos sueltos, cadena y multitud ----------
 def carro(p, ry, inc):      # carretilla 3D: dónde quedan los dos puños (local ±.27, 1,565, −.79, girando sobre el eje)
     a = rad(inc); y = .20 + 1.365 * math.cos(a) - .29 * math.sin(a); z = -.50 - 1.365 * math.sin(a) - .29 * math.cos(a); return [[p[0] + s * .27 * math.cos(ry) + z * math.sin(ry), p[1] + y, p[2] - s * .27 * math.sin(ry) + z * math.cos(ry)] for s in (1, -1)]

@@ -1,6 +1,6 @@
 # motor109.py — (lo carga video109.py; viene de motor102.py) medidas del reparto, manos, piernas, muelles y cámara.
-MD0 = dict(la=(1.46, 800, 890), je=(1.52, 800, 650), vi=(1.52, 800, 760), af=(1.42, 820, 880), ab=(1.46, 790, 700), pa=(1.48, 800, 760), tr=(1.46, 860, 860), hj=(1.0, 560, 620))      # alto, h del cuerpo, pierna: igual que chars109_2d.js (CLAVES_REPARTO.md)
-MD = MD0; LX = dict(la=60, je=128, vi=88, af=60, ab=84, pa=90, tr=66, hj=70)
+MD0 = dict(sa=(1.55, 700, 620), co=(1.39, 830, 900), la=(1.46, 820, 800), pt=(1.48, 800, 730), ab=(1.53, 790, 760), cu=(1.47, 820, 730))      # alto, h del cuerpo, pierna: igual que chars109_2d.js (CLAVES_REPARTO.md)
+MD = MD0; LX = dict(sa=112, co=54, la=82, pt=92, ab=66, cu=84)
 def suelo(x, z): return 0.
 def ejes(c):   # c = [px,py,pz,lx,ly,lz,fov,roll]
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)) or 1; f = [v / n for v in f]
@@ -48,8 +48,8 @@ class Mu:
         for _ in range(4): h = dt / 4; s.v += (s.w * s.w * (T - s.x) - 2 * s.z * s.w * s.v) * h; s.x += s.v * h
         return s.x
 FM = dict(lkx=(6.5, .75), lky=(6.5, .75), ti=(5.2, .5), le=(3.5, .55), be=(3.7, .5), Lx=(4.7, .56), Ly=(4.4, .54), Rx=(4.9, .56), Ry=(4.6, .54), sq=(5, .5), hr=(2.6, .26), h0=(3.4, .6), h1=(3.4, .6), h2=(3.4, .6))
-VALE = ("k_chulo", "k_deadpan", "k_pillo", "k_sospecha", "k_preocupado", "k_rabia", "k_triste", "k_aburrido", "k_duda", "k_ido", "k_guinio", "k_sorpresa", "k_miedo")
-TORSO = {"la": [800, 127.5, 800, 890, 890], "je": [800, 332.1, 800, 650, 650], "vi": [800, 191.0, 800, 760, 760], "af": [820, 143.2, 820, 880, 880], "ab": [790, 177.5, 790, 700, 700], "pa": [800, 200.8, 800, 760, 760], "tr": [860, 173.9, 860, 860, 860], "hj": [560, 124.0, 560, 620, 620]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (chars109_2d.js)
+VALE = ("k_chulo", "k_deadpan", "k_pillo", "k_sospecha", "k_preocupado", "k_rabia", "k_triste", "k_aburrido", "k_duda", "k_ido", "k_guinio", "k_sorpresa", "k_miedo", "k_tranquila", "k_pille", "k_guapo", "k_histerico", "k_admira", "k_pasmo", "k_espanto")
+TORSO = {"sa": [700, 253.0, 700, 620, 620], "co": [830, 132.3, 830, 900, 900], "la": [820, 227.3, 820, 800, 800], "pt": [800, 220.2, 800, 730, 730], "ab": [790, 150.3, 790, 760, 760], "cu": [820, 217.1, 820, 730, 730]}      # alto del torso, medio ancho en el hombro, h, pierna y pierna dibujada (chars109_2d.js)
 def codo(c, a):   # las dos posturas posibles del codo, con la misma cuenta que pjn.js → cuánto gana la de fuera
     B, m, h0, pi0, leg = TORSO[c["who"]]; X = c.get("n", {}); h = B * X.get("sq", 1); m = m / X.get("sq", 1); l = -1 if a == "L" else 1; hip = c["legIK"].get("hip", (0, 0)); alza = (leg - pi0) * (1 - min(1, max(0, hip[1]) / 250)); hx, hy = 595 + hip[0], 2100 - pi0 + hip[1] - alza; le = rad(c.get("lean", 0)); be = X.get("bend", 0) * .5; co, sn = math.cos(le), math.sin(le)
     def G(x, y): u = max(0, -y / h); an = math.atan(2 * be * u / h); x, y = x * math.cos(an) + be * u * u, y + x * math.sin(an); return [hx + x * co - y * sn, hy + x * sn + y * co]
