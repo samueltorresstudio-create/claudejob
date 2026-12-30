@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# video109.py — VÍDEO ENTERO del 109 «El camión de garbanzos» (sin voz: tiempos calculados; con voz, voz109.json = [[ini, fin, palabra, línea]…] en esta carpeta).
+# video109.py — VÍDEO ENTERO del 109 «El camión de patatas» (sin voz: tiempos calculados; con voz, voz109.json = [[ini, fin, palabra, línea]…] en esta carpeta).
 # python3 video109.py frames | words | plan | key "t1,t2,…" [sub] | rango "f0-f1/paso,…" [sub]
-# Una sola calle y dos cortes. escenas109.py + escenas109_a.py + escenas109_b.py = qué hace cada uno; aquí, el motor: guion, cámara, muelles.
+# Una sola calle y dos cortes. escenas109.py + escenas109_a/_b/_c.py = qué hace cada uno; aquí, el motor: guion, cámara, muelles.
 import json, math, sys, os, re, random
 FPS = 30; pi = math.pi; rad = math.radians; AQUI = os.path.dirname(os.path.abspath(__file__))
 def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))) if b != a else float(x >= a); return t * t * (3 - 2 * t)
@@ -30,7 +30,7 @@ def kl(t, K):   # llaves con velocidad continua (Hermite monótono); valores sue
 r3 = lambda v: [round(x, 4) for x in v]
 # ================= guion: (texto, segundos, pausas tras la palabra n, hueco tras la frase) =================
 LINES = [      # guion v3 del 109; la voz de ahora es PROVISIONAL (TTS): al llegar su MP3 se vuelve a pasar voz109.py
- ("Dejó escapar al ladrón… sabiendo que llevaba las joyas bajo diez mil kilos de garbanzos.", 5.9, {}, .30),
+ ("Dejó escapar al ladrón… sabiendo que llevaba las joyas bajo diez mil kilos de patatas.", 5.9, {}, .30),
  ("Su compañero ya tiene la pala en la mano:", 2.7, {}, .30),
  ("«¡Sargento, que se va!»", 1.5, {}, .30),
  ("Y ella, con su helado:", 1.5, {}, .30),
@@ -48,7 +48,7 @@ LINES = [      # guion v3 del 109; la voz de ahora es PROVISIONAL (TTS): al lleg
  ("La maleta está arriba del todo.", 2.1, {}, .30),
  ("«¡Pero si la puse abajo!»", 1.7, {}, .30),
  ("Y era verdad.", 1.0, {}, .30),
- ("Pero en cada bache, los garbanzos se colaban por debajo de la maleta… y la iban subiendo.", 5.9, {}, .30),
+ ("Pero en cada bache, las patatas se colaban por debajo de la maleta… y la iban subiendo.", 5.9, {}, .30),
  ("Cuanto más corría, más la desenterraba.", 2.6, {}, .30),
  ("«¿Arreglamos ya los baches, sargento?»", 2.5, {}, .30),
  ("«Ni hablar. Son mis mejores agentes.»", 2.5, {}, .30)]

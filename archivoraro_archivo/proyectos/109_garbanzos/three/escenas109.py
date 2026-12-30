@@ -23,46 +23,26 @@ def carro(p, ry, inc):      # carretilla 3D: dónde quedan los dos puños (local
 def suelto(id, k, foot, H, rot=0, pivot=(0, 0), zb=.3, **o): return dict(ob2=dict(k=k + '109', **o), id='o_' + id, foot=r3(P3(foot)), H=H, rot=rot, pivot=list(pivot), somP=0, zBias=zb, noCast=1)
 def giraC(P, ry, rz, q):      # punto local del cajero → mundo
     x, y, z = q; a, b = x * math.cos(rz) - y * math.sin(rz), x * math.sin(rz) + y * math.cos(rz); return r3([P[0] + a * math.cos(ry) + z * math.sin(ry), P[1] + b, P[2] - a * math.sin(ry) + z * math.cos(ry)])
-COLA = re.findall(r"'(\w+)'", re.search(r'const ORD = \[(.*?)\];', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'multitud109.js')).read()).group(1))      # el mismo orden que COLA109(i) de multitud109.js
-for w, m in dict(h09=(1.44, 840, 880), h28=(1.43, 820, 880)).items(): MD[w] = MD0[w] = m      # medidas de los hinchas que hacen un gesto propio (CUERPO de multitud109.js)
-NC = len(COLA)
-def azar(i, s=0): v = math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - math.floor(v)
-def sy(z): return 0 if z < 4 or z > 10 else -.14
-def grupos(C, L, n=4, **k):      # L = [(quién, x, z, {claves}), …] en orden → grupos de n seguidos como mucho y con menos de .9 m de fondo hacia la cámara (con más, el lienzo del grupo corta las botas del primero)
-    r = ejes(C)[2]; q = math.hypot(r[0], r[2]); fo = lambda a: pr(C, [a[1], 0, a[2]])[2]; o = []; G = [[]]
-    for a in L:
-        g = G[-1]; f = [fo(b) for b in g + [a]]
-        if g and (len(g) == n or max(f) - min(f) > k.get('fondo', .9) or fo(g[0]) < k.get('suelto', 0)): G.append([a])
-        else: g.append(a)
-    for j, g in enumerate(G):
-        fx = sum(a[1] for a in g) / len(g); fz = sum(a[2] for a in g) / len(g); fy = sy(fz)
-        o.append(dict(who='grupo', id=k.get('id', 'g') + str(j), foot=r3([fx, fy, fz]), modo=k.get('modo'), t=k.get('t', 1.3), eje=r3([r[0] / q, r[2] / q]), zBias=.3, mTono=.22, gente=[dict(dict(who=a[0], p=r3([a[1] - fx, sy(a[2]) - fy, a[2] - fz]), **(dict(oR=0) if a[0] == 'h01' else {})), **a[3]) for a in g]))
-    return o
-
-def cola(C, x0, n, z=11.75, sep=.62, i0=0, esq=17.6, **k):      # sale del cajero rojo hacia +x y dobla la esquina de la bocacalle
-    L = []; i = i0; x = x0; zz = z
-    for j in range(n):
-        while COLA[i % NC] in k.get('sin', ()): i += 1
-        L.append((COLA[i % NC], x + .10 * (azar(j, 4) - .5), zz + k.get('gira', 0) * min(1, j / 6) - k.get('curva', 0) * math.sin(pi * min(1, x / esq)) + .28 * (1 if j % 2 else -1) * (.6 + .4 * azar(j, 5)) * (1 if x < esq else .4), {})); i += 1
-        if x < esq: x += sep
-        else: zz += sep
-    return grupos(C, L, 4, modo='cola', id=k.get('id', 'q'), suelto=k.get('suelto', 0))
 # ================= CORTES Y MOMENTO ESPECIAL =================
-T_C1 = round((ini(10) - .10) * FPS) / FPS      # corte 1: del cajero devuelto y cargado a los ladrillos
-CORTES = [T_C1]      # escenas109_b.py puede añadir UNO más (CORTES.append); el del bucle no cuenta aquí
-T_ESP0, T_ESP1 = ini(11) + .1, ult(14) + .1      # clip del momento especial: del baile al vigilante en el baño
-FA, PLA, FB, PLB = [], [], [], []
-for _f in ("escenas109_a.py", "escenas109_b.py"):
+fot = lambda x: round(x * FPS) / FPS
+T_C1 = fot(ini(9) - .10)       # corte 1: del control al camino de baches
+T_C2 = fot(ini(18) - .10)      # corte 2: del ladrón espantado al viaje repetido por dentro
+CORTES = [T_C1, T_C2]          # ni uno más
+T_ESP0, T_ESP1 = T_C2, ult(20) + .15      # clip del momento especial
+FA, PLA, FB, PLB, FC, PLC = [], [], [], [], [], []
+for _f in ("escenas109_a.py", "escenas109_b.py", "escenas109_c.py"):
     if os.path.exists(os.path.join(AQUI, _f)): exec(open(os.path.join(AQUI, _f)).read())
-_z = V8((4.3, 1.4, 10.2), (-3.15, 2.7, 0), 62)      # plano de relleno mientras una mitad no está hecha
+_z = V8((4.0, 3.2, 14.0), (3.0, 1.2, 0), 60)      # plano de relleno mientras una parte no está hecha
 if not PLA: PLA = [(0, 0, lambda t: _z, {})]
 if not PLB: PLB = [(T_C1, 0, lambda t: _z, {})]
+if not PLC: PLC = [(T_C2, 0, lambda t: _z, {})]
+parte = lambda t: (FA, PLA) if t < T_C1 - 1e-6 else (FB, PLB) if t < T_C2 - 1e-6 else (FC, PLC)
 def estado(i):
     global CAM, NT
     class S: pass
-    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; NT = t; A_ = t < T_C1 - 1e-6; v = list(camara(t, PLA if A_ else PLB)); m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v
-    s.ex["hora"] = 17.5      # solE siempre a mano en cada escena; s.ex = claves del escenario (cajero, camion, palotes…)
-    for f in (FA if A_ else FB): f(t, s)
+    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; NT = t; F_, PL_ = parte(t); v = list(camara(t, PL_)); m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v
+          # solE siempre a mano; s.ex = claves del escenario (camion, barrera, conos, patrulla, carga…)
+    for f in F_: f(t, s)
     return dict(name=f"{i:05d}", t=round(t, 4), p=r3(v[:3]), l=r3(v[3:6]), fov=round(v[6], 3), roll=round(v[7], 3), chars=s.ch, obj3=s.ob, fx=s.fx, bgfx=s.bg, _cam=v, **s.ex)
-cam_t = lambda t: camara(max(0, min(t, TOT - .01)), PLA if t < T_C1 - 1e-6 else PLB)
+cam_t = lambda t: camara(max(0, min(t, TOT - .01)), parte(t)[1])
 def todos(): F = muelles([estado(i) for i in range(NF)]); [f.pop("_cam") for f in F]; return F

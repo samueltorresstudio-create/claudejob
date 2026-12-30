@@ -1,4 +1,4 @@
-# 109 · EL CAMIÓN DE GARBANZOS (idea AH1)
+# 109 · EL CAMIÓN DE PATATAS (idea AH1; la carpeta se sigue llamando 109_garbanzos)
 **Estado (30-12-2026): el usuario mandó «Haz el vídeo, mira su guion y cómo lo presenta en vídeo» → se hace ENTERO sin parar en bocetos. Guion v3 (helado y maleta en vez de café y baúl: el original lleva café y cofre). Voz PROVISIONAL (TTS) para los tiempos; falta su MP3. Ver ORIGINAL.md, ENCARGO_BOCETOS.md y PLAN_ESCENAS.md.**
 Original: https://www.youtube.com/shorts/u6CeN9218iQ (2 M). Copia en español de 3.500 visitas: https://www.youtube.com/shorts/uQXSYyi5kjA
 Guion, planos, reparto y lógica: `archivoraro_archivo/textos/guion_109_garbanzos.txt`.
@@ -8,3 +8,4 @@ Dijo de la idea: «La primera está bien.»
 
 ## ¿Está en español? (30-12-2026, el usuario: «No hay más en español. ¿Seguro?»)
 29 búsquedas en YouTube España y Latinoamérica más varias en la web, y abiertos los 8 títulos sospechosos: SOLO UNA copia en español, uQXSYyi5kjA (3.500 visitas). Otras lenguas: francés 0E6DKN3Hfs0, ruso _y-LT4ra2gs, inglés ROE7NTds4cQ y CS62g264TA8. TikTok, Facebook e Instagram por dentro no se pueden mirar, ni si el original lleva doblaje automático. Repetir la búsqueda el día antes de publicar.
+- 30-12-2026, el usuario: «Haz el guion lógico. O di algo que se pueda llevar en un camión» → PATATAS sueltas en vez de garbanzos.
