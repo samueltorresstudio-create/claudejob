@@ -33,3 +33,7 @@ Buscar en YouTube ordenando por visitas (parámetro sp) devolvió 0: no usarlo.
 **Antes de enseñar nada:** `grep` del objeto clave en CONTEXTO.md, `quejas_usuario.md` y `textos/ideas*`: el 30-12 cuatro de las mejores ya estaban hechas, vistas o rechazadas.
 
 **⛔ REGLA (30-12-2026):** solo se enseñan originales que YA son del nicho (cárcel, robo, atraco, policía, contrabando, secuestro, bomba, guerra o espías). No trasladar virales de otros temas. Si no hay, se dice que hoy no hay.
+
+**Dos avisos (30-12-2026):**
+- Con Gemini sin cupo, `mirar` dice «0 encajan por título» y vacía `candidatos.json`: NO significa que no haya nada. Repasar los títulos de `datos.json` a mano.
+- Buscar también en ruso, hindi, portugués, alemán, francés, polaco e italiano: él solo pide que no esté en ESPAÑOL. Así salió J1. Comprobar siempre el idioma del canal: YouTube traduce los títulos.
