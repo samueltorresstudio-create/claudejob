@@ -509,3 +509,4 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 3. Ningún encuadre dura más de 3-4 s: la cámara viaja a otro sitio o entra algo nuevo.
 4. Nada de dos personajes parados hablando antes del segundo 12; si hay diálogo, 3 o 4 palabras y con algo pasando.
 5. Al terminar, sacar un fotograma por segundo del 0 al 12 y compararlo con el 107: si dos seguidos parecen el mismo, se cambia.
+- **30-12-2026, ideas basadas en un viral:** «La primera que dices tú no tiene nada que ver. Es de un examen y un chico copiando» (le enseñé un soldado que falla cien disparos como versión de un examen con un cero). REGLA: la nuestra tiene que contar la misma acción visible que el original, y mejor si el original ya es de guerra, cárcel o atraco. Prueba: si él abre el enlace, ¿reconoce nuestra historia en 5 segundos? Si no, no se enseña con las visitas de ese vídeo.
