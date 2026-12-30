@@ -11,3 +11,4 @@ Dijo de la idea: «La primera está bien.»
 - 30-12-2026, el usuario: «Haz el guion lógico. O di algo que se pueda llevar en un camión» → PATATAS sueltas en vez de garbanzos.
 - 30-12-2026: «Sí» a «que ya las saca él» y a quitar «Ha venido por la autovía vacía» → guion v5 APROBADO. Falta su MP3.
 - 30-12-2026: «Hazlo de solo hombres. No hagas una mujer» → sargento hombre, abuelo en vez de abuela. Guion v6.
+- 30-12-2026: acabado nuevo, dos fotos de prueba (`bocetos/look_1_dialogo.jpg`, `look_2_carga.jpg`) enviadas: ESPERA SU «SÍ» para pasarlo a todo. Código en `three_acabado/` (del taller tLook; aún no en `three/`). Fallos por arreglar en el paso 2: sombra dura en la frente del sargento (parece una gorra), capó grisáceo, tierra muy naranja, roderas poco marcadas, encina de pinceladas, pueblo pálido, y que la maleta NO asome en el diálogo de la frase 15.
