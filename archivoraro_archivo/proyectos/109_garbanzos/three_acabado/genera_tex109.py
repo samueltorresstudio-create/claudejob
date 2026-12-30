@@ -23,8 +23,8 @@ def cantos(h, w, n, r0, r1, irr=.25):      # piedrecitas: altura (0..1) y qué p
     return H, ID
 def tierra():
     n = 1024; a, b, c = ruido(n, n, 3, 1.1), ruido(n, n, 14, .8), banda(n, n, 60, 160); g, idg = cantos(n, n, 900, 2, 7); p, idp = cantos(n, n, 26, 5, 12); t = .5 * a + .3 * b + .2 * c
-    col = rampa(t, (0, '#85522c'), (.35, '#ae7340'), (.6, '#c98f58'), (1, '#e2b581')); col *= (.90 + .20 * c)[..., None]
-    q = R.random(901)[idg]; col = mez(col, rampa(q, (0, '#8a5a34'), (.5, '#d3a570'), (1, '#efd3a6')), (g > .05) * .85); q = R.random(61)[idp]; col = mez(col, rampa(q, (0, '#b9a48c'), (.5, '#dccab0'), (1, '#f2e6d2')) * (.75 + .25 * p[..., None]), (p > .04) * 1.)
+    col = rampa(t, (0, '#6f5231'), (.35, '#a07c4c'), (.6, '#c2a06a'), (1, '#e4cb9a')); col *= (.90 + .20 * c)[..., None]
+    q = R.random(901)[idg]; col = mez(col, rampa(q, (0, '#7d5e3c'), (.5, '#ccaa78'), (1, '#efdcb6')), (g > .05) * .85); q = R.random(61)[idp]; col = mez(col, rampa(q, (0, '#b9a48c'), (.5, '#dccab0'), (1, '#f2e6d2')) * (.75 + .25 * p[..., None]), (p > .04) * 1.)
     s = np.clip(ndi.shift(np.maximum(g * .5, p), (5, -5), mode='wrap') - np.maximum(g * .5, p) - .05, 0, 1); col *= (1 - .45 * ss(0, .3, s))[..., None]
     h = .9 * a + .5 * b + .10 * c + .28 * g + 1.0 * p; guarda('tierra', col); guarda('tierra_n', normales(h * 7, 1.6), 84)
 def hierba():
@@ -70,8 +70,16 @@ def hojas(n, cols, N, lg, an, rmax, sep=1.):      # racimo de hojas con su nervi
         d.polygon(P + Q, fill=C(.86)); d.polygon(P + [f(0, 0)], fill=C(1.14)); d.line([f(0, 0), f(l * .95, 0)], fill=C(1.35), width=max(2, int(S / 400)))
     b = np.asarray(im.resize((512, 512), Image.LANCZOS), float) / 255; al = b[..., 3]; rgb = b[..., :3]; m = al > .4; ix = ndi.distance_transform_edt(~m, return_distances=False, return_indices=True); rgb = rgb[ix[0], ix[1]]; guarda(n, np.dstack([rgb, al]), 88)
 def olivo(): hojas('olivo', ['#4d6b3a', '#6f8f4c', '#90ad68', '#b6c98e', '#d3dcb4'], 620, .085, .27, .41)
-def encina(): hojas('encina', ['#23511a', '#357420', '#4f9426', '#74b434', '#a4d050'], 620, .070, .54, .42)
-def vid(): hojas('vid', ['#2b5c18', '#418020', '#62a42c', '#8cc440'], 150, .14, .85, .38)
+def encina(): hojas('encina', ['#1f4a18', '#2f6a1e', '#478a24', '#69a830', '#97c64a'], 400, .098, .60, .40)
+def vid():      # hoja de parra: cinco lóbulos con dientes y sus nervios
+    S = 1536; im = Image.new('RGBA', (S, S), (43, 92, 24, 0)); cols = ['#255516', '#387a1e', '#579c2a', '#7fbb3c']; L = sorted([(R.random() ** .6 * .36, R.random() * 6.283) for _ in range(46)], key=lambda q: -q[0]); LO = [(0, 1.), (1.0, .86), (-1.0, .86), (2.05, .62), (-2.05, .62)]
+    for i, (r, a) in enumerate(L):
+        x, y = S / 2 + r * S * math.cos(a), S / 2 + r * S * math.sin(a); t = a + R.normal() * .7; l = S * (.095 + .055 * R.random()); k = i / len(L); c = hexa(cols[min(3, int(k * 3.2 + R.random()))]) * (.66 + .42 * k); C = lambda q: tuple(int(max(0, min(1, v * q)) * 255) for v in c) + (255,); d = ImageDraw.Draw(im); P = []
+        for j in range(91):
+            f = -math.pi + j / 90 * 2 * math.pi; q = max(h * math.exp(-((f - g) / .40) ** 2) for g, h in LO); q = .40 + .62 * q; q *= 1 + .06 * (1 if j % 4 < 2 else -1); q *= .35 + .65 * min(1, (math.pi - abs(f)) / .5); P.append((x + l * q * math.cos(f + t), y + l * q * math.sin(f + t)))
+        d.polygon([(u + l * .07, v + l * .09) for u, v in P], fill=tuple(int(v * 255 * .42) for v in c) + (255,)); d.polygon(P[45:] + [P[0], (x, y)], fill=C(.90)); d.polygon(P[:46] + [(x, y)], fill=C(1.12))
+        for g, h in LO: d.line([(x, y), (x + l * h * .9 * math.cos(g + t), y + l * h * .9 * math.sin(g + t))], fill=C(1.42), width=5)
+    b = np.asarray(im.resize((512, 512), Image.LANCZOS), float) / 255; al = b[..., 3]; rgb = b[..., :3]; ix = ndi.distance_transform_edt(al <= .4, return_distances=False, return_indices=True); guarda('vid', np.dstack([rgb[ix[0], ix[1]], al]), 88)
 def girasol():
     S = 1024; im = Image.new('RGBA', (S, S), (240, 170, 10, 0)); d = ImageDraw.Draw(im); c = S / 2
     for ca, (n, l, w, cs) in enumerate([(26, .47, .085, ['#e08a08', '#f0a010']), (24, .43, .080, ['#ffb812', '#ffc928']), (20, .36, .070, ['#ffd23a', '#ffc21c'])]):

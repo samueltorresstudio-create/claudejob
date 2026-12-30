@@ -88,12 +88,13 @@ st = [X, rng.normal(0, .2, (N, 2)), rng.uniform(0, 6.28, N), np.zeros(N), np.arr
 corre(st, 2.4, am=1.2, IT=8, fija=True); corre(st, 1.0, am=8, IT=12, fija=True)
 sup = lambda X: [round(float(max([X[i, 1] + R[i] for i in range(N) if abs(X[i, 0] - x) < .15] or [0])), 2) for x in np.linspace(-1.9, 1.9, 9)]
 print('lleno, solape mm', round(1000 * solape(st[0], st[2], R, C, st[4]), 2), 'superficie', sup(st[0]), flush=True)
-FR = [(st[0].copy(), st[2].copy(), st[4].copy())]; ESC = [.095, .105, .11, .12, .12, .125, .125, .13, .13, .125, .115, .10]; y0 = H / 2
-TS, TA = .23, .12      # el golpe levanta la maleta en TS segundos y la aguanta en el aire TA (las de los lados ruedan debajo); luego cae sola
+FR = [(st[0].copy(), st[2].copy(), st[4].copy())]; ESC = [.095, .10, .105, .11, .115, .115, .115, .115, .115, .115, .11, .08]; y0 = H / 2      # al final queda ENCIMA del montón, con más de media maleta por fuera de las tablas
+TS = .23; TAk = lambda k: .12 + .016 * k      # el golpe levanta la maleta en TS segundos y la aguanta en el aire TA (las de los lados ruedan debajo); luego cae sola
 def sacude(s, J, k, seed):
+    TA = TAk(k)
     r = np.random.default_rng(seed); X, V, A, O, S, SV = s; h = X[:, 1] / 1.6; F = min(1.2, .85 + .03 * k); lado = r.choice([-1, 1])
     V[:, 1] += F * (.70 + .45 * h) + r.normal(0, .12, N); V[:, 0] += r.normal(0, .16, N) - .42 * X[:, 0] * np.clip(h, 0, 1.2) ** 2; O += r.normal(0, 2.5, N)
-    y0, x0, a0 = S[1], S[0], S[2]; a1 = lado * .035; enc = []; q = (np.abs(X[:, 0]) > .5) & (np.abs(X[:, 0]) < 1.15) & (X[:, 1] < y0 + .1); V[q, 0] -= .8 * np.sign(X[q, 0])
+    y0, x0, a0 = S[1], S[0], S[2]; a1 = lado * .035; enc = []; q = (np.abs(X[:, 0]) > .5) & (np.abs(X[:, 0]) < 1.15) & (X[:, 1] < y0 + .1); V[q, 0] -= (.8 + .07 * k) * np.sign(X[q, 0])
     if k > 6: q = (np.abs(X[:, 0] - x0) < W / 2 + .05) & (X[:, 1] > y0 + H / 2 - .02); V[q, 0] += (.9 + .12 * (k - 6)) * np.sign(X[q, 0] - x0 + 1e-6); O[q] -= 9 * np.sign(X[q, 0] - x0 + 1e-6)      # las que van encima ruedan hacia los lados: la maleta se queda limpia
     for i in range(int(round(NF / FPS / DT))):
         t = (i + 1) * DT
@@ -105,14 +106,14 @@ def sacude(s, J, k, seed):
     return enc[:20] + [enc[int(round(q)) - 1] for q in np.linspace(20, len(enc), 9)[1:]]
 t0 = time.time()
 for k in range(NS):
-    lo, hi, mejor = ESC[k], ESC[k] + .20, None
+    ob = (sum(ESC[:k + 1]) - (y0 - H / 2)) * (1 if k < 9 else 1); ob = min(ob, .19); lo, hi, mejor = ob, ob + .30, None      # lo que falte de una sacudida se recupera en la siguiente
     for q in range(8):
-        J = (lo + hi) / 2; s = copia(st); g = sacude(s, J, k, 100 * k + q % 2); sube = s[4][1] - y0; nota = abs(sube - ESC[k]) + .25 * max(0, abs(s[4][2]) - .10) + .05 * abs(s[4][0])
+        J = (lo + hi) / 2; s = copia(st); g = sacude(s, J, k, 100 * k + q % 2); sube = s[4][1] - y0; nota = abs(sube - ob) + (.6 if k == NS - 1 else .25) * max(0, abs(s[4][2]) - (.05 if k == NS - 1 else .10)) + .05 * abs(s[4][0])
         if mejor is None or nota < mejor[0]: mejor = (nota, s, g, J, sube)
-        if abs(sube - ESC[k]) < .014 and abs(s[4][2]) < .13: break
-        if sube < ESC[k]: lo = J
+        if abs(sube - ob) < .014 and abs(s[4][2]) < (.07 if k == NS - 1 else .13): break
+        if sube < ob: lo = J
         else: hi = J
-        if hi - lo < .02: lo, hi = ESC[k], ESC[k] + .20 + .02 * q
+        if hi - lo < .02: lo, hi = ob, ob + .30 + .02 * q
     nota, s2, g, J, sube = mejor; b0, c0 = st[0], st[4]; st = s2; X = st[0]; den = lambda Z, S: (abs(Z[:, 0] - S[0]) < W / 2) & (Z[:, 1] < S[1] - H / 2 + .02)
     nue = int((den(X, st[4]) & ~den(b0, c0)).sum()); y0 = st[4][1]; FR += g
     print(f'{k + 1:2d} salto {J * 100:4.1f} sube {sube * 100:5.1f} cm · base de la maleta {y0 - H / 2:.2f} m · giro {math.degrees(st[4][2]):5.1f}° x {st[4][0]:.2f} · entran debajo {nue} · solape máx {1000 * max(solape(a, b, R, C, c) for a, b, c in g):.2f} mm · sup {sup(X)} · {time.time() - t0:.0f} s', flush=True)

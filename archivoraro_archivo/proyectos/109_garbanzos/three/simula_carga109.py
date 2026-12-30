@@ -4,7 +4,7 @@
 import numpy as np, json, base64, math, sys, os, time
 from numba import njit
 AQUI = os.path.dirname(os.path.abspath(__file__)); rng = np.random.default_rng(int(os.environ.get('SEM', 109)))
-HW, W, H, RC, NS, NF, FPS = 2.05, 1.15, .75, .06, 12, 28, 30; N = int(os.environ.get('N', 430)); G9 = 9.8; HOL = .0012      # HOL: holgura del choque, para que ni a medio camino se toquen de más
+HW, W, H, RC, NS, NF, FPS = 2.05, 1.15, .75, .06, 12, 28, 30; N = int(os.environ.get('N', 215)); G9 = 9.8; HOL = .0012      # HOL: holgura del choque, para que ni a medio camino se toquen de más
 @njit(cache=True)
 def caja(px, py, sx, sy, a):      # distancia de un punto a la maleta (esquinas redondas) y normal hacia fuera
     c, s = math.cos(a), math.sin(a); dx, dy = px - sx, py - sy; lx, ly = dx * c + dy * s, -dx * s + dy * c; hx, hy = W / 2 - RC, H / 2 - RC; qx, qy = abs(lx) - hx, abs(ly) - hy; ix, iy = (1. if lx >= 0 else -1.), (1. if ly >= 0 else -1.)
@@ -15,7 +15,7 @@ def caja(px, py, sx, sy, a):      # distancia de un punto a la maleta (esquinas 
 @njit(cache=True)
 def paso(X, V, A, O, R, C, WI, S, SV, dt, mu, amort, IT, wS, wI, m0, m1):
     n = len(R); P = X.copy(); X[:] = X + V * dt; X[:, 1] -= G9 * dt * dt; A0 = A.copy(); A += O * dt; S0 = S.copy(); S += SV * dt; S[1] -= G9 * dt * dt
-    cel = .19; nx = int(2 * HW / cel) + 2; ny = 40; cab = -np.ones((nx, ny), np.int64); sig = -np.ones(n, np.int64); CI = np.empty(n * 10, np.int64); CJ = np.empty(n * 10, np.int64); m = 0
+    cel = .25; nx = int(2 * HW / cel) + 2; ny = 40; cab = -np.ones((nx, ny), np.int64); sig = -np.ones(n, np.int64); CI = np.empty(n * 10, np.int64); CJ = np.empty(n * 10, np.int64); m = 0
     for i in range(n):
         a, b = min(nx - 1, max(0, int((X[i, 0] + HW) / cel))), min(ny - 1, max(0, int(X[i, 1] / cel)))
         for u in range(max(0, a - 1), min(nx, a + 2)):
@@ -71,29 +71,30 @@ def solape(X, A, R, C, S):
                     for q in (-1, 1): m = max(m, R[i] + R[j] - math.hypot(xi - X[j, 0] - q * C[j] * math.cos(A[j]), yi - X[j, 1] - q * C[j] * math.sin(A[j])))
             d, a, b = caja(xi, yi, S[0], S[1], S[2]); m = max(m, R[i] - d, R[i] - yi, R[i] - HW - xi, xi - HW + R[i])
     return m
-R = rng.uniform(.040, .051, N); C = R * rng.uniform(.28, .50, N); WI = 1 / (.25 * ((R + C) ** 2 + R ** 2)); mS = 52.; wS, wI = 1 / mS, 6 / (mS * (W * W + H * H)); DT = 1 / 30 / 24
+R = rng.uniform(.053, .070, N); C = R * rng.uniform(.34, .68, N); WI = 1 / (.25 * ((R + C) ** 2 + R ** 2)); mS = 52.; wS, wI = 1 / mS, 6 / (mS * (W * W + H * H)); DT = 1 / 30 / 24
 def corre(s, T, mu=.55, am=.4, IT=5, fija=False):
     X, V, A, O, S, SV = s
     for k in range(int(round(T / DT))):
         S0 = S.copy(); paso(X, V, A, O, R, C, WI, S, SV, DT, mu, am, IT, 0. if fija else wS, 0. if fija else wI, 0., 0.)
         if fija: S[:] = S0; SV[:] = 0
 # llenado: la maleta en el fondo y las patatas caen en lluvia, más por el centro, para que hagan montón
-X = np.zeros((N, 2)); y = .1; i = 0
+X = np.zeros((N, 2)); y = .13; i = 0
 while i < N:
-    s = max(.40, 1 - max(0, y - 1.35) * .26); xs = np.arange(-HW + .09, HW - .08, .152) + rng.uniform(-.01, .01)
+    s = max(.40, 1 - max(0, y - 1.35) * .26); xs = np.arange(-HW + .12, HW - .11, .215) + rng.uniform(-.01, .01)
     for q in xs:
-        if i < N and abs(q) < HW * s and not (abs(q) < W / 2 + .09 and y < H + .10): X[i] = (q, y); i += 1
-    y += .152
+        if i < N and abs(q) < HW * s and not (abs(q) < W / 2 + .13 and y < H + .13): X[i] = (q, y); i += 1
+    y += .20
 st = [X, rng.normal(0, .2, (N, 2)), rng.uniform(0, 6.28, N), np.zeros(N), np.array([0., H / 2, 0.]), np.zeros(3)]; copia = lambda s: [q.copy() for q in s]
 corre(st, 2.4, am=1.2, IT=8, fija=True); corre(st, 1.0, am=8, IT=12, fija=True)
 sup = lambda X: [round(float(max([X[i, 1] + R[i] for i in range(N) if abs(X[i, 0] - x) < .15] or [0])), 2) for x in np.linspace(-1.9, 1.9, 9)]
 print('lleno, solape mm', round(1000 * solape(st[0], st[2], R, C, st[4]), 2), 'superficie', sup(st[0]), flush=True)
-FR = [(st[0].copy(), st[2].copy(), st[4].copy())]; ESC = [.095, .105, .11, .12, .12, .125, .125, .13, .13, .125, .115, .10]; y0 = H / 2
-TS, TA = .23, .12      # el golpe levanta la maleta en TS segundos y la aguanta en el aire TA (las de los lados ruedan debajo); luego cae sola
+FR = [(st[0].copy(), st[2].copy(), st[4].copy())]; ESC = [.095, .10, .105, .11, .115, .115, .115, .115, .115, .115, .11, .08]; y0 = H / 2      # al final queda ENCIMA del montón, con más de media maleta por fuera de las tablas
+TS = .23; TAk = lambda k: .12 + .016 * k      # el golpe levanta la maleta en TS segundos y la aguanta en el aire TA (las de los lados ruedan debajo); luego cae sola
 def sacude(s, J, k, seed):
+    TA = TAk(k)
     r = np.random.default_rng(seed); X, V, A, O, S, SV = s; h = X[:, 1] / 1.6; F = min(1.2, .85 + .03 * k); lado = r.choice([-1, 1])
     V[:, 1] += F * (.70 + .45 * h) + r.normal(0, .12, N); V[:, 0] += r.normal(0, .16, N) - .42 * X[:, 0] * np.clip(h, 0, 1.2) ** 2; O += r.normal(0, 2.5, N)
-    y0, x0, a0 = S[1], S[0], S[2]; a1 = lado * .035; enc = []; q = (np.abs(X[:, 0]) > .5) & (np.abs(X[:, 0]) < 1.15) & (X[:, 1] < y0 + .1); V[q, 0] -= .8 * np.sign(X[q, 0])
+    y0, x0, a0 = S[1], S[0], S[2]; a1 = lado * .035; enc = []; q = (np.abs(X[:, 0]) > .5) & (np.abs(X[:, 0]) < 1.15) & (X[:, 1] < y0 + .1); V[q, 0] -= (.8 + .07 * k) * np.sign(X[q, 0])
     if k > 6: q = (np.abs(X[:, 0] - x0) < W / 2 + .05) & (X[:, 1] > y0 + H / 2 - .02); V[q, 0] += (.9 + .12 * (k - 6)) * np.sign(X[q, 0] - x0 + 1e-6); O[q] -= 9 * np.sign(X[q, 0] - x0 + 1e-6)      # las que van encima ruedan hacia los lados: la maleta se queda limpia
     for i in range(int(round(NF / FPS / DT))):
         t = (i + 1) * DT
@@ -105,14 +106,14 @@ def sacude(s, J, k, seed):
     return enc[:20] + [enc[int(round(q)) - 1] for q in np.linspace(20, len(enc), 9)[1:]]
 t0 = time.time()
 for k in range(NS):
-    lo, hi, mejor = ESC[k], ESC[k] + .20, None
+    ob = (sum(ESC[:k + 1]) - (y0 - H / 2)) * (1 if k < 9 else 1); ob = min(ob, .19); lo, hi, mejor = ob, ob + .30, None      # lo que falte de una sacudida se recupera en la siguiente
     for q in range(8):
-        J = (lo + hi) / 2; s = copia(st); g = sacude(s, J, k, 100 * k + q % 2); sube = s[4][1] - y0; nota = abs(sube - ESC[k]) + .25 * max(0, abs(s[4][2]) - .10) + .05 * abs(s[4][0])
+        J = (lo + hi) / 2; s = copia(st); g = sacude(s, J, k, 100 * k + q % 2); sube = s[4][1] - y0; nota = abs(sube - ob) + (.6 if k == NS - 1 else .25) * max(0, abs(s[4][2]) - (.05 if k == NS - 1 else .10)) + .05 * abs(s[4][0])
         if mejor is None or nota < mejor[0]: mejor = (nota, s, g, J, sube)
-        if abs(sube - ESC[k]) < .014 and abs(s[4][2]) < .13: break
-        if sube < ESC[k]: lo = J
+        if abs(sube - ob) < .014 and abs(s[4][2]) < (.07 if k == NS - 1 else .13): break
+        if sube < ob: lo = J
         else: hi = J
-        if hi - lo < .02: lo, hi = ESC[k], ESC[k] + .20 + .02 * q
+        if hi - lo < .02: lo, hi = ob, ob + .30 + .02 * q
     nota, s2, g, J, sube = mejor; b0, c0 = st[0], st[4]; st = s2; X = st[0]; den = lambda Z, S: (abs(Z[:, 0] - S[0]) < W / 2) & (Z[:, 1] < S[1] - H / 2 + .02)
     nue = int((den(X, st[4]) & ~den(b0, c0)).sum()); y0 = st[4][1]; FR += g
     print(f'{k + 1:2d} salto {J * 100:4.1f} sube {sube * 100:5.1f} cm · base de la maleta {y0 - H / 2:.2f} m · giro {math.degrees(st[4][2]):5.1f}° x {st[4][0]:.2f} · entran debajo {nue} · solape máx {1000 * max(solape(a, b, R, C, c) for a, b, c in g):.2f} mm · sup {sup(X)} · {time.time() - t0:.0f} s', flush=True)

@@ -1,6 +1,7 @@
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
 // ayudas109.js — AYUDANTES del 109 (salen de escenario102.js): texturas pintadas, materiales con contorno fino (inkDe), constructor OBJ, letras irregulares y carteles con forma. El mundo está en escenario109.js.
+import {PB,varia,desgasta,txt} from './acabado109.js';
 export function ayudas({THREE,scene,MAT,GRAD,inkM,inkThin,inkDe,boxUV,tex,blot,grain,ss,rnd}){
  const V=(x,y,z)=>new THREE.Vector3(x,y,z),G={},PI=Math.PI,RAD=PI/180;G.BANDERAS=[];
  const maderaT=(c,v,rep=.7)=>tex(512,512,(g,w,h)=>{g.fillStyle=c[0];g.fillRect(0,0,w,h);grain(g,w,h,20,c.slice(1),false,v);},rep);
@@ -63,7 +64,7 @@ float rin(vec3 p,vec3 a,vec3 b){vec3 e=vec3(.06);if(any(lessThan(p,a-e))||any(gr
   .replace('#include <colorspace_fragment>',`#include <colorspace_fragment>
 {float o;if(uCo>.5||vQ.x>-1.6)o=rin(vQ,vec3(-40.,0.,-2.6),vec3(15.,3.3,2.7));else if(vQ.z>-.12)o=rin(vQ,vec3(-14.,0.,0.),vec3(40.,3.3,2.62));else if(vQ.x>-6.6)o=.7*rin(vQ,vec3(-6.5,0.,-4.8),vec3(-1.7,3.2,-.1));else o=.6*rin(vQ,vec3(-11.5,0.,-4.8),vec3(-6.7,3.2,-.1));
  gl_FragColor.rgb*=mix(vec3(1.),vec3(.30,.22,.26),o*uRin);vec2 w=vec2(vQ.x+vQ.z*.83,vQ.y+vQ.z*.31+vQ.x*.12);gl_FragColor.rgb*=.90+.10*n6(w*1.35)+.09*n6(w*4.7+3.);}`);};return m;};
- const TOON={},mat=m=>TOON[m]||(TOON[m]=rincon(new THREE.MeshToonMaterial(Object.assign({color:0xffffff,gradientMap:GRAD},MAT[m]||(console.error('MAT?',m),{color:0xff00ff}))),m));G.TOON=TOON;
+ const TOON={},mat=m=>TOON[m]||(TOON[m]=(q=>q.userData.pat?q.userData.pat(q):LISO.has(m)?q:varia(q,MAT[m]&&MAT[m].map?.5:1))(new THREE.MeshToonMaterial(Object.assign({color:0xffffff},PB[m]||{},MAT[m]||(console.error('MAT?',m),{color:0xff00ff})))));G.TOON=TOON;
  function OBJ(name,ink=1,o={}){const by={};const put=(g,m)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);(by[m]=by[m]||[]).push(g);return A;};
   const M=(c,r=[0,0,0])=>new THREE.Matrix4().compose(V(...c),new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)),V(1,1,1));
   const A={put,
@@ -73,11 +74,11 @@ float rin(vec3 p,vec3 a,vec3 b){vec3 e=vec3(.06);if(any(lessThan(p,a-e))||any(gr
    ell(c,s,m,r=[0,0,0],n=12){const g=new THREE.SphereGeometry(1,n,Math.round(n*.7));g.scale(...s);return put(g.applyMatrix4(M(c,r)),m);},
    rock(c,s,m,r=[0,0,0]){const g=new THREE.DodecahedronGeometry(1,0);g.scale(...s);return put(g.applyMatrix4(M(c,r)),m);},
    tor(c,R,t,m,r=[0,0,0],arc=6.2832,seg=28){return put(new THREE.TorusGeometry(R,t,8,seg,arc).applyMatrix4(M(c,r)),m);},
-   pris(P,d,c,m,r=[0,0,0],H=[]){const sh=new THREE.Shape();P.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();for(const h of H){const q=new THREE.Path();h.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();sh.holes.push(q);}const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return put(g.applyMatrix4(M(c,r)),m);},
+   pris(P,d,c,m,r=[0,0,0],H=[],bi=0){const sh=new THREE.Shape();P.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));sh.closePath();for(const h of H){const q=new THREE.Path();h.forEach(([x,y],i)=>i?q.lineTo(x,y):q.moveTo(x,y));q.closePath();sh.holes.push(q);}const g=new THREE.ExtrudeGeometry(sh,bi?{depth:d-2*bi,bevelEnabled:true,bevelThickness:bi,bevelSize:bi,bevelOffset:-bi,bevelSegments:3,curveSegments:4}:{depth:d,bevelEnabled:false});g.translate(0,0,bi-d/2);return put(g.applyMatrix4(M(c,r)),m);},
    torno(P,c,m,r=[0,0,0],seg=20){return put(new THREE.LatheGeometry(P.map(([x,y])=>new THREE.Vector2(x,y)),seg).applyMatrix4(M(c,r)),m);},
    tubo(P,r,m,seg=40){return put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(p=>V(...p))),seg,r,8),m);},
    fin(pos,parent=scene){const gr=new THREE.Group();gr.name=name;for(const m in by){const g=mergeGeometries(by[m]),d=MAT[m];if(d&&d.map)boxUV(g,(d.map.userData.rep)||1);const me=new THREE.Mesh(g,mat(m));me.name=name;me.castShadow=o.sh!==0;me.receiveShadow=true;gr.add(me);
-     if(ink){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,inkDe(d,ink===2?1:ink===3?'g':0));h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
+     if(0){let k=g.clone();['normal','uv'].forEach(a=>k.attributes[a]&&k.deleteAttribute(a));k=mergeVertices(k,1e-3);k.computeVertexNormals();const h=new THREE.Mesh(k,inkDe(d,ink===2?1:ink===3?'g':0));h.name=name+'_t';h.castShadow=h.receiveShadow=false;gr.add(h);}}
     if(pos)gr.position.set(...pos);parent.add(gr);G[name]=gr;return gr;}};return A;}
  const plano=(t,w,h,p,r=[0,0,0],nom='cartel')=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({map:t}));t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;m.position.set(...p);m.rotation.set(...r);m.name=nom;m.receiveShadow=true;scene.add(m);return m;};
 

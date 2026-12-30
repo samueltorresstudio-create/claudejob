@@ -31,6 +31,10 @@ roughnessFactor=mix(roughnessFactor,.88,max(gOx,gPo));`).replace('#include <clea
 #ifdef USE_CLEARCOAT
 material.clearcoat*=1.-max(gOx,gPo);
 {float to=smoothstep(.20,.70,normalize(vNo).y);material.clearcoat*=1.-.75*to;material.specularF90*=1.-.75*to;material.clearcoatF90*=1.-.6*to;}
+#endif`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+#ifdef USE_CLEARCOAT
+{vec3 al=max(diffuseColor.rgb,vec3(.0015)),no=normalize(vNo);float L=reflectedLight.indirectDiffuse.r/al.r,mo=max(smoothstep(.15,.8,no.y),smoothstep(.4,.9,no.x));   // la chapa en sombra guarda su color: el azul del cielo solo la roza
+reflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,diffuseColor.rgb*L*vec3(2.1,1.7,1.5)*(1.+.55*mo),${(o.viva??1).toFixed(2)});float e=dot(reflectedLight.indirectSpecular,vec3(.3,.5,.2));reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,vec3(e)*mix(vec3(1.),normalize(al+.02)*1.5,.55),${(o.viva??1).toFixed(2)}*(.35+.55*mo))*(1.-.45*mo);clearcoatSpecularIndirect*=1.-.50*mo;}
 #endif`);};m.customProgramCacheKey=()=>'desg'+[oxi,polvo,y0,y1,esc].join();return m;};
 // variación suave para lo demás (nada es un color plano): grano grande y pequeño en color y brillo
 export const varia=(m,k=1)=>{m.onBeforeCompile=s=>{VERT(s);s.uniforms.tG={value:txt('grano')};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+VAR+'uniform sampler2D tG;\n'+TRI+'\nfloat gVa;').replace('#include <map_fragment>',`#include <map_fragment>
@@ -52,7 +56,7 @@ export const MK={x0:-64,x1:214,z0:-22,z1:48};
 export const suelo109=(m,mk,o={})=>{m.onBeforeCompile=s=>{VERT(s);Object.assign(s.uniforms,{tM:{value:mk},tT:{value:txt('tierra')},tTn:{value:txt('tierra_n')},tH:{value:txt('hierba')},tHn:{value:txt('hierba_n')},tG:{value:txt('grano')}});
  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+VAR+'uniform sampler2D tM,tT,tTn,tH,tHn,tG;vec3 gN;float gHi;').replace('#include <map_fragment>',`#include <map_fragment>
 {vec2 p=vWo.xz;float d=distance(cameraPosition,vWo);vec2 q=(p-vec2(${MK.x0}.,${MK.z0}.))/vec2(${MK.x1-MK.x0}.,${MK.z1-MK.z0}.);vec2 e=smoothstep(vec2(0.),vec2(.02,.06),q)*smoothstep(vec2(0.),vec2(.02,.06),1.-q);float den=e.x*e.y;vec3 mk=texture2D(tM,vec2(q.x,1.-q.y)).rgb;
- vec3 g1=texture2D(tG,p*.043).rgb,g2=texture2D(tG,p*.31).rgb;vec3 t1=texture2D(tT,p*.42).rgb,t2=texture2D(tT,p.yx*.137+.3).rgb;vec3 ti=mix(t1,t2,.38);ti*=mix(vec3(1.10,.98,.86),vec3(1.06,1.06,1.04),g1.r);ti*=.80+.42*g1.g;ti*=mix(vec3(1.),vec3(.66,.56,.52),mk.g);ti*=.86+.30*texture2D(tG,p*1.3).b;ti=mix(ti,ti*vec3(1.16,1.10,1.02),(1.-mk.g)*g2.r*.6);
+ vec3 g1=texture2D(tG,p*.043).rgb,g2=texture2D(tG,p*.31).rgb;vec3 t1=texture2D(tT,p*.42).rgb,t2=texture2D(tT,p.yx*.137+.3).rgb;vec3 ti=mix(t1,t2,.38);ti*=mix(vec3(1.08,.99,.86),vec3(1.05,1.05,1.02),g1.r);ti*=.80+.42*g1.g;ti*=mix(vec3(1.),vec3(.58,.51,.47),mk.g);ti*=mix(vec3(.74,.70,.66),vec3(1.20,1.19,1.16),smoothstep(.28,.74,.55*g1.b+.45*g1.g));ti*=1.+.24*smoothstep(.06,.28,mk.g)*(1.-smoothstep(.30,.60,mk.g))*mk.b;{float hu=smoothstep(.45,.85,mk.g)*mk.b*(1.-smoothstep(9.,26.,d));ti*=1.-.30*hu*smoothstep(-.1,.5,sin(p.x*30.+sin(p.y*22.)*1.2));}ti*=.86+.30*texture2D(tG,p*1.3).b;ti=mix(ti,ti*vec3(1.14,1.12,1.05),(1.-mk.g)*g2.r*.6);
  vec3 hi=mix(texture2D(tH,p*.62).rgb,texture2D(tH,p.yx*.23+.4).rgb,.4);hi*=mix(vec3(1.20,1.10,.72),vec3(.86,1.06,.92),g1.b);hi*=.78+.5*g1.g;
  gHi=smoothstep(.36,.60,mk.r+(g2.g-.5)*.55+(g2.b-.5)*.25);vec3 c=mix(ti*mix(1.,.72,smoothstep(.12,.42,mk.r)*(1.-gHi)),hi,gHi);
  float a=texture2D(tG,p*.02).g,b=texture2D(tG,p*.13).b;vec3 lej=diffuseColor.rgb*(.78+.26*a+.18*b);diffuseColor.rgb=mix(lej,c,den);
@@ -83,5 +87,5 @@ export function revelado(r,W,H){const HF=THREE.HalfFloatType,A=new THREE.WebGLRe
  c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));c=mix(c,c*c*(3.-2.*c),gr.z);c=mix(c+vec3(.012,.004,.030)*(1.-c),c,smoothstep(0.,.35,l));
  c+=(fract(sin(dot(gl_FragCoord.xy+sem*37.,vec2(12.9898,78.233)))*43758.5453)-.5)*.020;gl_FragColor=vec4(c,1.);}`,{tA:{value:AO.texture},tB:{value:DO.texture},gr:{value:new THREE.Vector4(1,1.1,.3,0)},sem:{value:0}});
  const pasa=(m,t)=>{Q.material=m;r.setRenderTarget(t);r.render(sc,ca);};
- return {A,mFI,pinta(scene,cam,s,D){com.cn.value=cam.near;com.cf.value=cam.far;const ty=Math.tan(cam.fov*Math.PI/360);com.tf.value.set(ty*cam.aspect,ty);const f=s.foco||[Math.max(17,D*1.45),Math.max(80,D*5),6.5];com.foc.value.set(f[0],f[1],s.dof===0?0:f[2],0);mFI.uniforms.sem.value=Math.floor((s.t||0)*30)%17;
+ return {A,mFI,pinta(scene,cam,s,D){com.cn.value=cam.near;com.cf.value=cam.far;const ty=Math.tan(cam.fov*Math.PI/360);com.tf.value.set(ty*cam.aspect,ty);const f=s.foco||[Math.max(17,D*1.45),Math.max(90,D*5.5),4.6];com.foc.value.set(f[0],f[1],s.dof===0?0:f[2],0);mFI.uniforms.sem.value=Math.floor((s.t||0)*30)%17;
   r.setRenderTarget(A);r.render(scene,cam);pasa(mAO,AO);pasa(mDO,DO);pasa(mFI,null);}};}
