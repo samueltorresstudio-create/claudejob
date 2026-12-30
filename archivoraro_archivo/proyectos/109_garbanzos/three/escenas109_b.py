@@ -17,11 +17,11 @@ def _fisica():
     X = [X_b(n / D) for n in range(N0, N1)]; out = {}; h = [g(X[0] + 2.42), g(X[0] - 1.95)]; v = [0, 0]; b = 0; bv = 0
     for n, x in enumerate(X):
         for j, a in enumerate((2.42, -1.95)):
-            y = g(x + a); y0 = g((X[n - 1] if n else x) + a); vy = (y - y0) * D; f = max(0, 9.8 + 300 * (y - h[j]) + 15 * (vy - v[j])); v[j] += (min(f, 90) - 9.8) / D; h[j] += v[j] / D
+            y = g(x + a); y0 = g((X[n - 1] if n else x) + a); vy = (y - y0) * D; f = max(0, 12.5 + 300 * (y - h[j]) + 15 * (vy - v[j])); v[j] += (min(f, 90) - 12.5) / D; h[j] += v[j] / D
             if h[j] < y - .11: h[j] = y - .11; v[j] = max(v[j], vy)
         if n % 8 == 0: B = C_b.camion(x, suave=.6)
         bv += (160 * (B["bal"] * 1.6 - b) - 9 * bv) / D; b += bv / D
-        if (n + N0) % 8 == 0: out[(n + N0) // 8] = (x, h[0], h[1], b, h[0] - g(x + 2.42), h[1] - g(x - 1.95))
+        if (n + N0) % 8 == 0: G2 = (g(x + 2.42), g(x - 1.95)); K = 1.55 - .55 * ss(T_PAS_b, T_SEP_b + .4, (n + N0) / D); a = [(h[j] - G2[j]) * (K if h[j] > G2[j] else 1) for j in (0, 1)]; out[(n + N0) // 8] = (x, G2[0] + a[0], G2[1] + a[1], b, a[0], a[1])      # en la frase de los baches vuela un 55 % más
     return out
 FIS_b = _fisica()
 def cam_b(i):
@@ -52,14 +52,14 @@ def mundo_b(t, s):
             if 0 <= t - tt < .75: x0 = X_b(tt) + dx; polvo(s, tt, G_b(x0, C_b.caminoZ(x0) + 1.1), .8, 7, int(g) + int(dx * 3), .75, "#dcc49c", .75)
     e["camion"] = k; e["sinBalas"] = 1; e["conos"] = 1; e["barrera"] = 1; e["ovejas"] = round(ss(T_PAS_b - .1, T_PAS_b + .35, t), 3); e["puesto"] = 1; e["viento"] = round(1 + .5 * hop(lin(T_CAM_b, T_V12_b + .4, t)), 3); e["sabana"] = round(ss(T_TIR_b + .1, T_V12_b + .6, t) if t < T_CUR_b else 1, 3)
     # el coche patrulla adelanta por la autovía, lisa y vacía, mientras el camión bota; al final, cruzado
-    xc = X_b(T_ACE_b - .45) + 6 + (t - T_ACE_b + .45) * 25
+    xc = X_b(t) + kl(t, [(T_C1 + .4, -18), (T_BAC_b, -9), (T_ACE_b - .35, .5), (T_ACE_b + .15, 5.5), (T_ACE_b + .9, 12.5), (T_SEP_b + .3, 40), (T_SAL_b + 1, 80)])
     if t < T_SAL_b + .5: e["patrulla"] = dict(p=[round(xc, 3), 0, .9], ry=0, luces=1, rueda=round(xc / .31, 2))
     else: e["patrulla"] = dict(p=[156.6, -.03, 15.4], ry=1.5708, luces=1)
 FB.append(mundo_b)
 # ================= EL LADRÓN EN LA VENTANILLA =================
 def ladron_b(t, s):
-    k = s.ex["camion"]; k0 = cam_b(s.i - 3); dy = max(-.03, min(.11, .7 * (k0["p"][1] - k["p"][1]) + .25 * max(0, FIS_b[min(max(FIS_b), s.i)][4]))); f = C_b.punto(k, [1.80, .67, .80]); f[1] += dy; T = T_C1; can = [(T_C1 - 1, 4)] + [(T_C1 + .42 * j, 9 * (-1) ** j) for j in range(7)]
-    on = [(T_SAL_b - .22 + .20 * j, ((-.60, 1.74, 0), (-.80, 1.50, 0))[j % 2]) for j in range(6)]; fir = [(T_LAD_b + .30 + .11 * j, ((-.50, 1.78, 0), (-.78, 1.66, 0), (-.58, 1.52, 0), (-.82, 1.42, 0))[j % 4]) for j in range(6)]
+    k = s.ex["camion"]; k0 = cam_b(s.i - 3); dy = max(-.03, min(.11, .7 * (k0["p"][1] - k["p"][1]) + .25 * max(0, FIS_b[min(max(FIS_b), s.i)][4]))); f = C_b.punto(k, [1.79, .69, 1.10]); f[1] += dy; T = T_C1; can = [(T_C1 - 1, 4)] + [(T_C1 + .42 * j, 9 * (-1) ** j) for j in range(7)]
+    on = [(T_SAL_b - .32 + .20 * j, ((-.56, 2.10, 0), (-.92, 1.86, 0))[j % 2]) for j in range(6)]; fir = [(T_LAD_b + .30 + .11 * j, ((-.50, 1.78, 0), (-.78, 1.66, 0), (-.58, 1.52, 0), (-.82, 1.42, 0))[j % 4]) for j in range(6)]
     g_on = T_CUR_b + .55      # se pone las gafas de sol
     c = pj(s, "la", "la", f, dict(rap=1.25,
         c=[(0, "k_carcajada"), (T_BAC_b + .3, "k_guapo"), (T_ACE_b, "k_carcajada"), (ini(10) + .1, "k_contento"), (T_SAL_b - .25, "k_guapo"), (T_SAL_b + .45, "k_carcajada"), (T_CAM_b, "k_guapo"), (T_TIR_b - .10, "k_beso"), (T_BES_b + .42, "k_guapo"), (T_CUR_b - .1, "k_contento"), (g_on + .2, "k_guapo"), (T_FAM_b + .1, "k_carcajada"), (T_V13_b + .25, "k_sorpresa"), (T_SAR_b + .35, "k_sorpresa"), (T_V14_b + .3, "k_chulo"), (T_RET_b, "k_guapo"), (T_ENT_b, "k_carcajada"), (T_LEV_b, "k_guapo"), (T_DED_b + .15, "k_sorpresa"), (T_ARR_b + .30, "k_espanto")],
@@ -69,11 +69,13 @@ def ladron_b(t, s):
         ti=can + [(T_SEP_b, 5), (T_SAL_b - .1, -10), (T_SAL_b + .25, 6), (T_SAL_b + .5, -6), (T_TIR_b, 7), (T_BES_b, 12), (T_V12_b, -4), (g_on, 8), (T_LAD_b + .3, -9), (T_FAM_b + .02, -10), (T_FAM_b + .30, 14), (T_V13_b, 0), (T_STOP_b - .6, 9), (T_STOP_b + .05, -10), (T_STOP_b + .5, 3), (T_RET_b, -8), (T_ENT_b, 9), (T_LEV_b, 4), (T_DED_b, -8), (T_PUS_b, 7), (T_ABJ_b, -8)],
         lk=[(0, (.5, .1)), (T_BAC_b, (-.4, .2)), (T_ACE_b, (.7, 0)), (T_SEP_b - .1, (.6, -.3)), (T_SAL_b + .1, (-.6, -.3)), (T_ABU_b, (.8, 0)), (T_SEC_b, (.8, -.2)), (g_on + .3, (.6, -.2)), (T_FAM_b + .3, (.3, -.8)), (T_V13_b + .1, (1, 0)), (T_SAR_b - .1, (.8, -.3)), (T_V15_b, (-.7, -.4)), (T_ENT_b, (0, .3)), (T_LEV_b, (-.8, -.1)), (T_DED_b + .1, (-.6, .5)), (T_ARR_b + .2, (-.8, .5)), (T_ABJ_b, (-.4, -.6)), (T_ABJ_b + .25, (-.8, .5))],
         be=[(0, 0), (T_FAM_b + .30, 26), (T_V13_b, 0), (T_STOP_b - .6, 16), (T_STOP_b + .05, -14), (T_STOP_b + .4, 0), (T_ARR_b + .3, -12)], imp=[(b, -.05) for _, _, b in GOL_b] + [(T_ARR_b + .3, .07)], b=[(T_RET_b, T_ENT_b), (T_V17_b, T_F17_b)]),
-        legs=dict(hip=[0, 0], L=[0, 0], R=[0, 0], kneeOut=.2), H=1.22, sinP=1, zBias=0, somP=0, noContacto=1, cad=round(26 * math.sin(t * 7.3) * min(1, (X_b(t + .1) - X_b(t - .1)) / 1.2), 1), gs=round(ss(g_on, g_on + .16, t) if t < T_ARR_b + .5 else -1, 3))
+        legs=dict(hip=[0, 0], L=[0, 0], R=[0, 0], kneeOut=.2), H=1.30, sinP=1, zBias=.12, somP=0, sinSil=1, corte=round(C_b.punto(k, [1.79, 1.712, 1.08])[1], 4), noContacto=1, cad=round(26 * math.sin(t * 7.3) * min(1, (X_b(t + .1) - X_b(t - .1)) / 1.2), 1), gs=round(ss(g_on, g_on + .16, t) if t < T_ARR_b + .5 else -1, 3))
     fuera = any(visto(t, a, b) for a, b in ((T_BES_b - .16, T_V12_b + .42), (g_on - .10, g_on + .55), (T_FAM_b - .02, T_FAM_b + .70), (T_RET_b - .04, T_SG2_b + .22), (T_ARR_b + .42, 99)))      # la otra mano, dentro de la cabina (al volante) salvo cuando saluda
     encima(s, c, "LR" if fuera else "L", .6, .02)
+    for d in s.ch:
+        if d["id"].startswith("la_"): d.pop("corte", None)      # asomado por la ventanilla: el cuerpo se corta en el borde; los brazos, no
     u = t - T_ARR_b - .5      # las gafas se le caen
-    if 0 <= u < 1.1: P = C_b.punto(k, [1.80, 2.05, 1.12]); y = P[1] + 1.2 * u - 4.9 * u * u; pi_ = G_b(P[0] + .1, P[2] + .5)[1] + .03; s.ch.append(ob("gaf", "gafasol", [P[0] + .15 * u, max(pi_, y), P[2] + .6 * min(u, .8)], 1.22, 260 * min(u, .8), pat=0))
+    if 0 <= u < 1.1: P = C_b.punto(k, [1.80, 2.15, 1.25]); y = P[1] + 1.2 * u - 4.9 * u * u; pi_ = G_b(P[0] + .1, P[2] + .5)[1] + .03; s.ch.append(ob("gaf", "gafasol", [P[0] + .15 * u, max(pi_, y), P[2] + .6 * min(u, .8)], 1.22, 260 * min(u, .8), pat=0))
 FB.append(ladron_b)
 # ================= PASTOR =================
 def salto_b(t, L, h=.10): return sum(h * hop(lin(a, a + .28, t)) for a in L)
@@ -154,7 +156,10 @@ def camara_b():
         (T_ABU_b + .40, (15.4, 1.0, 21.6, 15.9, 1.35, 12.5, 47)), (T_CAM_b + .05, (9.8, 1.0, 21.2, 10.2, 1.35, 13.0, 47)), (T_TIR_b + .05, (3.3, 1.05, 24.2, 3.1, 1.35, 14.5, 47)), (T_BES_b + .1, (2.2, 1.1, 24.6, 1.9, 1.4, 14.8, 48)),
         (T_SEC_b + .60, (7.0, 1.2, 26.2, 4.4, 1.4, 18.5, 50)), (T_BIC_b, (6.9, 1.25, 26.6, 3.75, 1.35, 18.5, 50)), (T_FAM_b + .1, (7.4, 1.3, 26.8, 3.6, 1.35, 18.0, 50)),
         (T_STOP_b - .25, (7.6, 1.3, 25.4, 2.6, 1.35, 17.0, 50)), (T_SAR_b + .1, (6.8, 1.2, 20.9, 5.8, 1.5, 13.6, 47)), (T_V14_b + .2, (7.1, 1.45, 20.6, 6.0, 1.45, 13.6, 46)), (T_DER_b, (11.4, 3.7, 21.6, 5.1, .95, 10.8, 50)), (T_V15_b + .5, (9.4, 2.7, 24.4, 3.6, 1.25, 17.4, 50)),
-        (T_ENT_b - .1, (7.9, 2.35, 24.8, 2.0, 1.45, 17.4, 49)), (T_SG2_b + .35, (7.65, .75, 24.6, 1.6, 1.95, 17.4, 48)), (T_DED_b + .1, (7.4, .50, 24.4, 1.15, 2.05, 17.4, 48)), (T_V16_b + .12, (6.0, 3.0, 25.2, -.1, 2.3, 17.0, 49)), (T_ARR_b + .1, (1.9, 4.5, 20.7, -.95, 2.75, 16.8, 47)), (T_TOD_b + .1, (1.1, 4.3, 20.3, -.9, 2.7, 16.8, 46)), (T_V17_b + .25, (7.9, 2.9, 24.4, .75, 1.25, 17.0, 41)), (T_C2 + .4, (8.0, 2.7, 24.6, .8, 1.25, 17.0, 40))]
+        (T_ENT_b - .1, (7.9, 2.35, 24.8, 2.0, 1.45, 17.4, 49)), (T_SG2_b + .35, (7.65, .75, 24.6, 1.6, 1.95, 17.4, 48)), (T_DED_b + .1, (7.4, .50, 24.4, 1.15, 2.05, 17.4, 48)), (T_V16_b + .12, (6.0, 3.0, 25.2, -.1, 2.3, 17.0, 49)), (T_ARR_b + .1, (1.9, 4.5, 20.7, -.95, 2.75, 16.8, 47)), (T_TOD_b - .08, (1.1, 4.3, 20.3, -.9, 2.7, 16.8, 46)), (T_V17_b + .32, (7.9, 2.9, 24.4, .75, 1.25, 17.0, 41)), (T_C2 + .4, (8.0, 2.7, 24.6, .8, 1.25, 17.0, 40))]
 KC_b = camara_b()
-def plano_b(t): v = kl(t, KC_b); x = X_b(t); return V8((v[0] + x, v[1], v[2]), (v[3] + x, v[4], v[5]), v[6])
+def _pl_b(t): v = kl(t, KC_b); x = X_b(t); return [v[0] + x, v[1], v[2], v[3] + x, v[4], v[5], v[6]]
+_GA_b = [(q * .055, math.exp(-(q * .055 / .13) ** 2 / 2)) for q in range(-6, 7)]
+def plano_b(t):      # la curva, pasada por una campana de ±0,33 s: ni un tirón
+    Q = [(w, _pl_b(t + d)) for d, w in _GA_b]; S_ = sum(w for w, _ in Q); v = [sum(w * q[j] for w, q in Q) / S_ for j in range(7)]; return V8(v[:3], v[3:6], v[6])
 PLB.append((T_C1, 0, plano_b, {}))

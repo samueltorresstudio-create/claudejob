@@ -36,9 +36,12 @@ def bote_c(t):      # (susp, dy, cabeceo) de más en cada bache: se hunde, salta
     fr = lin(T_PARA_c - .60, T_PARA_c - .15, t); ca -= .055 * ss(0, 1, fr) * (1 - ss(T_PARA_c - .06, T_PARA_c + .14, t)); q = t - T_PARA_c
     if q > .05: ca += .035 * math.exp(-5 * (q - .05)) * math.sin(13 * (q - .05))
     return max(-.08, min(.10, su)), dy, ca
+def ysm_c(x, r=9): return sum(c9.caminoY(x + i * r / 9) for i in range(-9, 10, 1)) / 19
+reb_c = lambda t: ss(T_R0_c, T_R0_c + .12, t) * (1 - ss(T_R1_c - .16, T_R1_c + .12, t))      # 1 mientras se rebobina
+def ycam_c(t): x = xc_c(t); w = reb_c(t); return ysm_c(x) * (1 - w) + (ysm_c(x, 27) * w if w > 0 else 0)
 def camion_c(t):
-    x = xc_c(t); su, dy, ca = bote_c(t); w = ss(T_R0_c, T_R0_c + .12, t) * (1 - ss(T_R1_c - .16, T_R1_c, t)); k = c9.camion(x, dy=dy, cab=ca)
-    if w > 0: q = c9.camion(x, suave=9); k["cab"] = round(mz_c(k["cab"], .5 * q["cab"], w), 5); k["bal"] = round(mz_c(k["bal"], .5 * q["bal"], w), 5); k["p"][1] = round(mz_c(k["p"][1], ysm_c(x), w), 4)      # al rebobinar va como por un raíl: a esa velocidad los baches solo serían un tembleque
+    x = xc_c(t); su, dy, ca = bote_c(t); w = reb_c(t); k = c9.camion(x, dy=dy, cab=ca)
+    if w > 0: q = c9.camion(x, suave=9); k["cab"] = round(mz_c(k["cab"], .5 * q["cab"], w), 5); k["bal"] = round(mz_c(k["bal"], .5 * q["bal"], w), 5); k["p"][1] = round(mz_c(k["p"][1], ysm_c(x, 27), w), 4)      # al rebobinar va como por un raíl: a esa velocidad los baches solo serían un tembleque
     k["susp"] = round(su, 4); return k
 def mundo_c(t, s):
     k = camion_c(t); v = vx_c(t); e = s.ex; u = u_c(t)
@@ -47,16 +50,15 @@ def mundo_c(t, s):
     for h in H_c:
         if h <= t < h + .55: k["salta"] = round(lin(h, h + .55, t), 3)
     e.update(camion=k, patrulla=dict(p=[156.6, -.03, 15.4], ry=1.5708, luces=1), puesto=1, conos=1, barrera=1, sinBalas=1, ovejas=1, sabana=1)
-    if t > T_V22_c + .1: x2 = kl(t, [(T_V22_c, 96), (T_SON_c, 106), (TOT, 128)]); c2 = c9.camion(x2); c2["polvo"] = 1; e["camion2"] = c2
+    if t > T_V22_c + .1: x2 = kl(t, [(T_V22_c, 96), (T_SON_c, 108), (TOT, 130.5)]); c2 = c9.camion(x2); c2["polvo"] = 1; e["camion2"] = c2
     s.cam9 = k
 FC.append(mundo_c)
 # ================= CÁMARA: siempre atada al camión =================
-def ysm_c(x): return sum(c9.caminoY(x + i) for i in range(-9, 10, 2)) / 10
 try: _f0 = vista_a(0); _s0 = KS_a[0][1:]      # el primer plano del vídeo, tal como esté: el último acaba en el mismo sitio respecto al sargento
 except Exception: _f0 = [9.6, 4.7, 13.4, 4.0, 1.1, 4.4, 54]; _s0 = (5.1, 6.3)
 SG_c = (149.15, 18.95); SF_c = (151.25, 20.05)      # el sargento junto al morro y donde da el alto
-_az = sum(c9.caminoZ(XP_c + i) for i in (-6, -3, 0, 3, 6)) / 5
-_d0 = [_f0[3 + j] - _f0[j] for j in range(3)]; _n0 = 9 / math.sqrt(sum(v * v for v in _d0)); _pf = [_f0[0] - _s0[0] + SF_c[0] - XP_c, _f0[1] + .03, _f0[2] - _s0[1] + SF_c[1] - _az]
+_az = c9.caminoZ(XP_c)
+_d0 = [_f0[3 + j] - _f0[j] for j in range(3)]; _n0 = 9 / math.sqrt(sum(v * v for v in _d0)); _pf = [_f0[0] - _s0[0] + SF_c[0] - XP_c - .32, _f0[1] + .03, _f0[2] - _s0[1] + SF_c[1] - _az + .20]
 FIN_c = tuple(_pf + [_pf[j] + _d0[j] * _n0 for j in range(3)] + [_f0[6]])
 KR_c = [      # hora, sitio y mirada respecto al camión (x, alto sobre el suelo, z), lente
     (T_C2 - .3, (.35, 1.70, 9.6, .30, 1.62, 1.2, 48)),
@@ -73,7 +75,7 @@ KR_c = [      # hora, sitio y mirada respecto al camión (x, alto sobre el suelo
     (TOT + .25, FIN_c)]
 def kick_c(t): return sum((.030 + .004 * k) * math.exp(-8 * (t - h)) * math.sin(24 * (t - h)) for k, h in enumerate(H_c) if 0 <= t - h < .7)
 def cam_c(t):
-    q = kl(t, KR_c); x = xc_c(t); y = ysm_c(x); z = c9.caminoZ(x); z = sum(c9.caminoZ(x + i) for i in (-6, -3, 0, 3, 6)) / 5; k = kick_c(t)
+    q = kl(t, KR_c); x = xc_c(t); y = ycam_c(t); z = c9.caminoZ(x); k = kick_c(t)
     return V8((x + q[0], y + q[1] + k, z + q[2]), (x + q[3], y + q[4] + .55 * k, z + q[5]), q[6], .5 * k)
 PLC.append((T_C2, 0, cam_c, {}))
 def dentro_c(p, m=.25): a = pr(CAM, [p[0], p[1] + 1, p[2]]); return a[2] > 1 and -m * 1080 - a[3] < a[0] < 1080 * (1 + m) + a[3]
@@ -95,7 +97,7 @@ def ladron_c(t, s):
     f = [mz_c(a[0], esc[0], q), mz_c(a[1], c9.suelo(esc[0], esc[2]), u ** 1.7) + .60 * 4 * u * (1 - u), mz_c(a[2], esc[2], eo(u, 2))]; se = sent("la", .50); r = N(t * 1.3, 3); rb = golpe(t, A, 7, 20)
     lg = dict(hip=[round(8 * r * ss(.9, 1, u), 1), round(mz_c(-30, se["hip"][1], ss(.45, 1, u)) + 26 * rb, 1)], L=[round(mz_c(-150, -30, u), 1), round(mz_c(-190, 0, u), 1)], R=[round(mz_c(150, 30, u), 1), round(mz_c(-120, 0, u), 1)], rotL=round(mz_c(30, -8, u), 1), rotR=round(mz_c(-30, 8, u), 1), kneeOut=.55)
     G = T_GOL_c
-    c = pj(s, "la", "la_c", f, dict(rap=1.3, c=[(0, "k_espanto"), (A + .14, "k_triste"), (T_HAB_c + .1, "k_preocupado"), (T_SON_c + .1, "k_triste")], L=[(0, (-.62, 1.65)), (A - .06, (-.52, .60)), (A + .30, (-.28, .56)), (G + .06, (-.40, 1.62)), (G + .55, (-.28, .56)), (T_V22_c + .3, (-.20, .90)), (T_SON_c + .3, (-.28, .56))], R=[(0, (.62, 1.60)), (A - .06, (.52, .60)), (A + .34, (.28, .56)), (T_SON_c + .1, (.18, .92))],
+    c = pj(s, "la", "la_c", f, dict(rap=1.3, c=[(0, "k_espanto"), (A + .14, "k_triste"), (T_HAB_c + .1, "k_preocupado"), (T_SON_c + .1, "k_triste")], L=[(0, (-.62, 1.65)), (A - .06, (-.52, .60)), (A + .30, (-.28, .56)), (G + .03, (-.56, 1.08)), (G + .13, (-.42, 1.62)), (G + .62, (-.52, 1.05)), (G + .74, (-.28, .56)), (T_V22_c + .3, (-.20, .90)), (T_SON_c + .3, (-.28, .56))], R=[(0, (.62, 1.60)), (A - .06, (.52, .60)), (A + .34, (.28, .56)), (T_SON_c + .1, (.18, .92))],
         le=[(0, 9), (A, -7), (A + .22, 2), (G, 5), (G + .3, -3), (T_V22_c, 4), (T_SON_c, -4)], lk=[(0, (.6, -.3)), (A + .2, (0, -.5)), (G + .10, (-.3, .5)), (T_BA2_c + .35, (-.8, .3)), (T_V22_c + .05, (.8, .3)), (T_SON_c + .2, (0, -.6))], ti=[(0, -10), (A, 8), (A + .3, -5), (G, 9), (G + .28, -5), (T_BA2_c + .35, -8), (T_V22_c + .1, 7), (T_SON_c + .3, -8)], imp=[(A, -.14), (G, -.10), (T_SON_c + .3, -.05)]),
         legs=lg, H=round(mz_c(1.22, 1.46, ss(0, .5, u)), 3), rot=round(-14 * hop(u), 1), somP=0 if u < .8 else None, noContacto=1 if u < 1 else None, zBias=round(mz_c(0, .30, ss(.1, .4, u)), 3), gs=-1, cad=round(26 * math.sin((t - T_SAL_c) * 11) * math.exp(-(t - T_SAL_c) * 1.5), 1))
     # las gafas de sol salen volando con el frenazo
@@ -127,12 +129,12 @@ KS_c = [(0,) + SG_c, (T_MEJ_c - .05,) + SG_c, (T_F22_c + .12,) + SF_c, (99,) + S
 def sargento_c(t, s):
     f, d, v, vx = camino(t, KS_c) 
     if t < T_R1_c or not dentro_c(P3(f)): return
-    A = T_SEN_c; est = 2 if t < T_R1_c + 1 else 3 if t < T_F21_c - .12 else 4; com = visto(t, T_BA2_c + .10, T_F21_c + .04); lg, w, b, k = anda("sa", d, v, vx, 200, 90); lg = lg if k > .08 else None; alto = T_F22_c - .16
+    A = T_SEN_c; est = 3; com = visto(t, T_BA2_c + .10, T_F21_c + .04); lg, w, b, k = anda("sa", d, v, vx, 200, 90); lg = lg if k > .08 else None; alto = T_F22_c - .16
     pj(s, "sa", "sa_c", P3(f), dict(rap=1.15, c=[(0, "k_tranquila"), (T_C2 + .30, "k_pille"), (H_c[3], "k_tranquila"), (T_BA2_c + .06, "k_come"), (T_F21_c + .06, "k_tranquila"), (T_F22_c, "k_pille")], b=[(T_V22_c, T_HAB_c + .34), (T_SON_c, T_F22_c)],
-        L=[(0, (-.44, .78)), (T_C2 + .1, (-.60, 1.10)), (H_c[3], (-.44, .76)), (A + .1, (-.50, .82)), (T_V22_c + .02, (-.60, 1.10)), (T_HAB_c + .18, (-.46, .80)), (T_SON_c + .02, (-.70, 1.14)), (T_MEJ_c + .10, (-.50, .84)), (alto - .12, (-.46, 1.00)), (alto, (-.62, 1.66, 0))], R=[(0, (.52, .94)), (T_BA2_c + .06, (.20, .92)), (T_F21_c + .06, (.54, .94)), (T_HAB_c, (.56, 1.02)), (T_SON_c, (.50, .88))],
+        L=[(0, (-.44, .78)), (T_C2 + .1, (-.60, 1.10)), (H_c[3], (-.44, .76)), (A + .1, (-.50, .82)), (T_V22_c + .02, (-.60, 1.10)), (T_HAB_c + .18, (-.46, .80)), (T_SON_c + .02, (-.70, 1.14)), (T_MEJ_c + .10, (-.50, .84)), (alto - .12, (-.46, 1.00)), (alto, (-.60, 1.74, 0))], R=[(0, (.52, .94)), (T_BA2_c + .06, (.20, .92)), (T_F21_c + .06, (.54, .94)), (T_HAB_c, (.56, 1.02)), (T_SON_c, (.50, .88))],
         le=[(0, 2), (T_PARA_c - .2, -3), (T_BA2_c, 3), (T_V22_c, -2), (T_SON_c, -6), (T_MEJ_c, 3), (alto, -5)], lk=[(0, (-.5, 0)), (T_C2 + .2, (-.7, -.2)), (H_c[3], (-.8, 0)), (T_PARA_c + .3, (0, .1)), (T_BA2_c + .06, (.2, 0)), (T_F21_c + .06, (-.7, .1)), (T_HAB_c + .1, (0, 0)), (T_SON_c - .1, (-.95, .1)), (T_MEJ_c + .25, (0, 0)), (alto, (-.7, .3))],
         ti=[(0, 3), (T_C2 + .3, -4), (T_PARA_c - .2, 3), (T_V22_c, -7), (T_V22_c + .20, 7), (T_HAB_c, -6), (T_HAB_c + .22, 0), (T_SON_c, 5), (T_MEJ_c, -4), (alto, 5)], imp=[(T_PARA_c, .02), (T_V22_c + .05, -.03), (alto + .04, .05)]),
-        legs=lg, gaf=round(7 * math.sin(t * 5.5) * (.4 + .6 * math.exp(-max(0, t - T_PARA_c) * 1.2)), 1), oR=O("helado", .8, -24 if com else 6, est=est))
+        legs=lg, gaf=round(7 * math.sin(t * 5.5) * (.4 + .6 * math.exp(-max(0, t - T_PARA_c) * 1.2)), 1), oR=O("helado", .95, -24 if com else 6, est=est))
 FC.append(sargento_c)
 # ================= COMPAÑERO: la pala al hombro =================
 def companero_c(t, s):
