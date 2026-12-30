@@ -29,3 +29,4 @@ Primera línea: **SE PUEDE ENTREGAR** o **NO SE PUEDE ENTREGAR**. Después, cada
 - (25-12, el usuario: «animaciones realistas y no tan robóticas») El cuerpo entero trabaja: capa `personajes_v2/cuerpo_v1.js`, gestos con preparación, peso y asentamiento; nadie quieto en una postura más de 0,7 s; piernas nunca en X.
 - 28-12 (el usuario: «todos los fallos que corregimos se añaden al comprobador»): en cada fallo que encuentres di si se podría medir y con qué dato, para convertirlo en prueba (`pruebas_escena.py`) o en punto de `revision_a_mano.txt`.
 - 29-12-2026 (107): mirar de dónde NACE cada brazo cuando alguien abraza algo, y los fotogramas en que alguien agachado empieza a andar (ya hay prueba, [SALTO]).
+- **Primeros 10 segundos (queja del 109, 30-12-2026: «va todo muy lento y no engancha»):** cumplir las 5 normas del final de `quejas_usuario.md`: acción rara en 0-3 s, chiste completo antes del 8, ningún encuadre de más de 3-4 s y nadie parado hablando antes del 12.

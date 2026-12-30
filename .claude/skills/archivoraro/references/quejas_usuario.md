@@ -500,3 +500,12 @@ Cómo cumplirlo en Blender (comprobar en CADA plano antes de enseñarlo):
 - 30-12-2026 (109): acabado con luz real, colores vivos, hierba tupida, fondo desenfocado y tinta solo en los personajes: APROBADO («Sí»). Es el acabado de partida para los siguientes vídeos: `proyectos/109_garbanzos/three_acabado/`.
 - **109 (30-12-2026), «En el segundo 22 el conductor se bugea con la puerta»:** al asomarse por la ventanilla, el marco le cortaba el pelo y luego el cuerpo entero saltaba por delante de la puerta. Regla: quien se asoma por una ventanilla va por delante del marco (`zBias` .42) y tapado de la cintura abajo con `corteP` (los dos extremos del alféizar); los brazos que golpean la puerta, en otra capa sin corte. Mirar SIEMPRE fotograma a fotograma los segundos en que alguien entra o sale de un vehículo.
 - **109, «los segundos 4-6 van muy lento y desengancha, haz algo pequeño»:** después del gancho no puede haber dos segundos en que todos solo avanzan. Regla: entre el segundo 3 y el 7 pasa algo físico y gracioso (un golpe, algo que cae, una reacción) y el siguiente personaje entra antes de que lo nombren.
+
+## 30-12-2026, tras publicar el 109: «El gran problema está en los primeros 10 segundos, que va todo muy lento y no engancha»
+Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacion_12_segundos.jpg`): el 109 tiene el MISMO encuadre del segundo 2,5 al 12 (camión, sargento y compañero hablando) y casi no se mueve nada del 9 al 12 (movimiento 5-7; en el 107, 10-35). El 107 ya ha dado su primer chiste completo en el segundo 8 (el guardia con rayas en la espalda); el 86 tiene un disparo en el 5 y una patada en el 7. Falta confirmarlo con la gráfica de retención.
+**NORMA para los primeros 10 segundos, desde el 110 (se mira en el GUION y en los bocetos, antes de pintar):**
+1. Segundos 0-3: la acción rara, hecha por el personaje, no contada.
+2. Antes del segundo 8: un primer chiste COMPLETO, con consecuencia que se ve.
+3. Ningún encuadre dura más de 3-4 s: la cámara viaja a otro sitio o entra algo nuevo.
+4. Nada de dos personajes parados hablando antes del segundo 12; si hay diálogo, 3 o 4 palabras y con algo pasando.
+5. Al terminar, sacar un fotograma por segundo del 0 al 12 y compararlo con el 107: si dos seguidos parecen el mismo, se cambia.
