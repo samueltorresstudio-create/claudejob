@@ -35,7 +35,7 @@ Método que NO vale (se deja escrito para no repetirlo): coger el truco de un Sh
 
 ## 🔎 BÚSQUEDA SOLO DE NUESTRO MOLDE (30-12-2026, noche) · 50 mirados, NINGUNO nuevo con 500 mil
 La ducha fría, la furgoneta, el jabón y la pistola vacía: NO volver a enseñarlas (queja del usuario), salvo que las pida.
-- **El único que destaca, por debajo del mínimo: EL TANQUE ROSA**, 280 mil [https://www.youtube.com/shorts/ikRjS2cL-Bo]: un soldado pinta su tanque de rosa y el enemigo le deja cruzar su campamento cada mañana. Español: en 3 búsquedas, solo datos sueltos de menos de 5 mil; ninguna con esta historia. Falta ver el original entero. No proponerlo como idea para hacer si él no baja el mínimo.
+- **El único que destaca, por debajo del mínimo: EL TANQUE ROSA**, 280 mil [https://www.youtube.com/shorts/ikRjS2cL-Bo]: un soldado pinta su tanque de rosa y el enemigo le deja cruzar su campamento cada mañana. Español: en 3 búsquedas, solo datos sueltos de menos de 5 mil; ninguna con esta historia. Falta ver el original entero. NO proponerlo: no llega al mínimo de 500 mil. Solo vigilar si sube.
 - Del molde, pero con pocas visitas: enemigo alimentado con latas, 313 mil en ALEMÁN [fX9LiNirfUU] · preso que arregla la cerradura de su celda, 116 mil [WK-5l9sRDs4] · tubos detrás del barco, 200 mil [dooruMu1w4E] · celda más grande, 136 mil [Vw5lT0xs4-I] · correo vacío, 100 mil [mDHnS7Zg2fQ] · carretera hasta el enemigo, 58 mil [fBcLCzK6cyQ] · sacacorchos gigantes, 53 mil [Mys6CBssVv4] · herraduras a los tanques, 40 mil [2OwngbfDt7Q] · se deja remolcar el tanque, 27 mil [-C67zi8izqQ]. El radar debe mirar si alguno explota.
 
 ## ⛏️ LAS 3 MINAS DE ORO (30-12-2026, noche) · «Haz un análisis a fondo y encuentra 3 minas de oro»
