@@ -72,12 +72,20 @@ def mirar():
         if os.environ.get("SIN_BUSCAR"): break
         q=B[(k+n)%len(B)]
         try:
-            for v in busca(q,'CAMSAggE'):
-                if v['s'] and v['s']<=130 and v['v']>=500e3 and v['c'] and v['c'].lower() not in FUERA: nuevos[v['id']]=v
+            for v in busca(q):
+                if v['s'] and v['s']<=130 and v['v']>=300e3 and not espanol(v['t']): nuevos[v['id']]=v
         except urllib.error.HTTPError as e:
             print('búsqueda parada:',e.code); break
         except Exception as e: print('búsqueda fallida:',q,repr(e)[:60])
         time.sleep(3)
+    def quien(i):
+        try: j=json.loads(g(f'https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={i}')); return i,j['author_url'].rsplit('/',1)[-1],j['title']
+        except Exception: return i,None,None
+    with T(6) as ex:
+        for i,c,t in ex.map(quien,list(nuevos)):
+            if not c or c.lower() in FUERA: nuevos.pop(i); continue
+            nuevos[i].update(c=c,t=t)
+    json.dump(sorted(i for i,v in nuevos.items() if v['c'] not in C),open(A+'/por_sembrar.json','w'))
     for i,v in nuevos.items(): D.setdefault(i,dict(c=v['c'],h={},f=v['f'],corto=True)).update(t=v['t'],v=v['v'])
     # puntuar
     U=usados(); V=lee('vistos',{}); K=[]
@@ -92,8 +100,8 @@ def mirar():
         K.append(dict(id=i,t=d['t'],c=d['c'],v=d['v'],dias=dias and round(dias,1),ritmo=int(ritmo),veces=round(veces,1),pt=math.log10(d['v'])+.6*math.log10(max(1,ritmo/1e4))+.5*math.log10(max(1,min(veces,50)))))
     K.sort(key=lambda x:-x['pt']); pon('canales',C); pon('datos',D)
     # primer filtro, solo con los títulos (barato)
-    P=("Channel: short narrated animated videos, in the third person, about ONE character doing something absurd but physically possible, preferably with a crime or trick (thief, prisoner, police, smuggler, scam, bank, spy). "
-       "For each YouTube title give a score 0-10 of how likely the video is that kind of story IN ENGLISH. Score 0 when the title is not in English or it is gaming, Roblox, Minecraft, Lego, movie or series clip, kids content, animals, music, sport, news, documentary, 'If you...' or 'What if' or a list. Reply as JSON: {id: score}.\n")
+    P=("Channel: short narrated animated videos, in the third person, about ONE character doing something absurd but physically possible, whose main subject is one of: "+NICHO+". "
+       "For each YouTube title give a score 0-10 of how likely the video is that kind of story IN ENGLISH. Score at most 3 when it is about neighbours, jobs, shops or curiosities. Score 0 when the title is not in English or it is gaming, Roblox, Minecraft, Lego, movie or series clip, kids content, animals, music, sport, news, documentary, 'If you...' or 'What if' or a list. Reply as JSON: {id: score}.\n")
     N={}; H=[K[j:j+60] for j in range(0,min(len(K),240),60)]
     with T(4) as ex:
         for r in ex.map(lambda h:gem([{"text":P+"\n".join(f"{x['id']} | {x['c']} | {x['t']}" for x in h)}],40),H):
@@ -101,7 +109,7 @@ def mirar():
             else: print('filtro de títulos fallido',str(r)[:100])
     for x in K: x['enc']=N.get(x['id'],0) if isinstance(N.get(x['id'],0),(int,float)) else 0
     for x in K: x['can']=C.get(x['c'],{}).get('enc',5)
-    S=sorted([x for x in K if x['can']>=8 or (x['enc']>=3 and x['enc']+x['can']>=11)],key=lambda x:-(x['pt']+x['enc']*.12+x['can']*.2)); N2={}; Z=[]
+    S=sorted([x for x in K if x['enc']>=5 and x['enc']+x['can']>=11],key=lambda x:-(x['pt']+x['enc']*.12+x['can']*.2)); N2={}; Z=[]
     for x in S:  # como mucho 3 por canal
         N2[x['c']]=N2.get(x['c'],0)+1
         if N2[x['c']]<=3: Z.append(x)
@@ -128,6 +136,17 @@ def canales():
     pon('canales',C); O=sorted(C.items(),key=lambda x:-x[1].get('enc',-1)); print(len(X),'por puntuar; con 5 o más:',sum(c.get('enc',0)>=5 for c in C.values()))
     for a,c in O[:45]: print(c.get('enc'),a,c.get('mediana'),max([d['v'] for d in D.values() if d['c']==a] or [0]))
 
+NICHO="""prison (prisoners, guards, escapes), bank or armored truck robbery, heist (jewels, museum, casino, safe), police against thief, smuggling or border, kidnapping, bomb, war, soldiers or spies"""
+def nicho(K):
+    """De que tema es cada historia. Solo valen los del canal; robos entre vecinos, oficinas, tiendas y curiosidades, no."""
+    X=[x for x in K if x.get('a',{}).get('historia') and 'tema' not in x['a']]
+    if not X: return
+    r=gem([{"text":"Classify the MAIN subject of each story. Reply ONLY with a JSON array of objects {\"id\":..., \"tema\":...}, one per story, same ids. tema must be one of: carcel, atraco, robo de joyas o museo, policia contra ladron, contrabando, secuestro, bomba, guerra o espias, otro. Use otro for neighbours, offices, jobs, shops, pranks, revenge between ordinary people, science or history of objects.\n"+"\n".join(f"{x['id']} | {x['a']['historia']}" for x in X)}],40)
+    if not isinstance(r,list): print('tema sin mirar:',str(r)[:120]); return
+    r={d.get('id'):d.get('tema','') for d in r if isinstance(d,dict)}
+    for x in X:
+        if x['id'] in r: x['a']['tema']='' if r[x['id']]=='otro' else r[x['id']]
+
 def analizar():
     K=lee('candidatos',[]); t=time.time()
     for x in K:
@@ -137,10 +156,11 @@ def analizar():
         x['a']=gem([{"file_data":{"file_uri":"https://www.youtube.com/watch?v="+x['id']}},{"text":PV}],28)
         if isinstance(x['a'],list): x['a']=x['a'][0]
     with T(4) as ex: list(ex.map(f,P))
+    nicho(K)
     for x in K:
         a=x.get('a') or {}; 
         if not a or 'error' in a: continue
-        no=[m for m,c in [('no es inglés',a.get('idioma')!='en'),('no es animado',not a.get('animado')),('sin narrador',not a.get('narrado')),('habla de «tú»',a.get('persona')=='second'),('sin delito ni trampa',not a.get('delito_o_trampa')),('no podría pasar',(a.get('posible') or 0)<4),('infantil',a.get('para_ninos_pequenos')),('animal de protagonista',a.get('protagonista_animal')),('videojuego',re.search('roblox|minecraft|lego|gta|grand',str(a.get('juego') or ''),re.I)),('película o serie',a.get('clip_de_pelicula_o_serie')),('caso real',a.get('caso_real_con_nombres_o_fechas')),('muy largo',(a.get('segundos') or 0)>130)] if c]
+        no=[m for m,c in [('no es de nuestro nicho',a.get('tema')==''),('no es inglés',a.get('idioma')!='en'),('no es animado',not a.get('animado')),('sin narrador',not a.get('narrado')),('habla de «tú»',a.get('persona')=='second'),('sin delito ni trampa',not a.get('delito_o_trampa')),('no podría pasar',(a.get('posible') or 0)<4),('infantil',a.get('para_ninos_pequenos')),('animal de protagonista',a.get('protagonista_animal')),('videojuego',re.search('roblox|minecraft|lego|gta|grand',str(a.get('juego') or ''),re.I)),('película o serie',a.get('clip_de_pelicula_o_serie')),('caso real',a.get('caso_real_con_nombres_o_fechas')),('muy largo',(a.get('segundos') or 0)>130)] if c]
         x['no']=no; x['nota']=round(x['pt']+.15*a.get('absurdo_visible',0)+.1*a.get('giro_final',0)-.9*len(no)+.05*(a.get('posible') or 0),2)
     C=lee('canales',{})
     for x in P:  # aprende: el canal que da vídeos que no valen baja puesto

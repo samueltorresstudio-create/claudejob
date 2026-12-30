@@ -193,7 +193,8 @@
 "escapar de corea del norte",
 "cruzar el rio helado",
 "historia animada de evasion"
-]
+],
+"tema": ""
 },
 "6dOQ7c58zTE": {
 "idioma": "en",
@@ -249,7 +250,8 @@
 "escuela y prision parecidas",
 "diferencia entre escuela y carcel",
 "cuanto dura la escuela"
-]
+],
+"tema": "carcel"
 },
 "nTyDqyRceR4": {
 "idioma": "en",
@@ -277,7 +279,8 @@
 "fuga de carcel con cuchara",
 "ladron confundido en banco",
 "tunel de prision equivocado"
-]
+],
+"tema": "carcel"
 },
 "2NB8mqsNEIU": {
 "idioma": "en",
@@ -361,7 +364,8 @@
 "secuestrador secuestra a su propia hija",
 "falso secuestro del chofer",
 "padre paga rescate sin saber"
-]
+],
+"tema": "secuestro"
 },
 "RjalHrl6ER4": {
 "idioma": "en",
@@ -529,7 +533,8 @@
 "ladrones huyen con abuela",
 "persecucion policial robos fiambrera",
 "abuela persigue coches rapidos"
-]
+],
+"tema": "robo de joyas o museo"
 },
 "FICPnQYxNBQ": {
 "idioma": "en",
@@ -585,7 +590,8 @@
 "hombre entierra cuerpo bosque",
 "anciana misteriosa pala bosque",
 "historia misteriosa bosque tumba"
-]
+],
+"tema": ""
 },
 "6M427rJoAYw": {
 "idioma": "en",
@@ -613,7 +619,8 @@
 "piloto finge emergencia avion",
 "nota sobre pasajero armado",
 "air marshal en avion"
-]
+],
+"tema": "guerra o espias"
 },
 "5O1KjDw0vg8": {
 "idioma": "en",
@@ -894,5 +901,150 @@
 "riesgo en piscina nuclear",
 "trabajador de piscina profunda"
 ]
+},
+"x7hEtnEToH8": {
+"idioma": "es",
+"segundos": 80,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 2,
+"para_ninos_pequenos": true,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "Cada noche, este guardia roba una piedra del puente que tiene que vigilar.",
+"primer_plano": "Un guardia de bigote y gorra sobre un puente de piedra",
+"historia": "Un guardia roba cada noche una piedra del puente, la cambia por madera pintada y se lleva la piedra real en una carretilla. El consejero revisa el puente y anota que es de piedra maciza. Años después, un niño hace caer una piedra falsa al río y flota. El rey manda romper el puente y descubre que es de madera. El guardia es encerrado, pero llega un ejército enemigo. El guardia, encadenado, guía a todos por un camino y cruzan por su viejo puente. El puente falso del consejero cede ante los cañones enemigos y caen al agua.",
+"truco": "El guardia cambiaba una piedra real por madera pintada cada noche para construir otro puente oculto detrás de la montaña.",
+"absurdo_visible": 8,
+"giro_final": 9,
+"nuestra_version": "Durante once años, el bedel de una escuela quitaba cada madrugada un ladrillo de la valla principal y lo usaba para levantar una tapia secreta en el patio trasero. Cuando unos vándalos derribaron la puerta de entrada para asaltar el colegio, el bedel los condujo por la parte trasera hasta la tapia secreta. Al apoyarse todos los vándalos a la vez para escalar la tapia falsa, se desplomó y cayeron a un estanque.",
+"titulo": "El guardia ocultó el puente",
+"buscar_es": [
+"guardia roba puente de piedra",
+"puente de piedra hecho de madera",
+"guardia cambia piedras de puente"
+],
+"tema": ""
+},
+"7kGDx1TFDkA": {
+"idioma": "ru",
+"segundos": 74,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": false,
+"posible": 2,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "Он выкрасил свой танк в ярко-розовый цвет.",
+"primer_plano": "Un personaje de dibujos animados de palos pinta un tanque de color rosa brillante.",
+"historia": "Un soldado pinta su tanque de color rosa brillante y pasa todos los días cerca de un campamento enemigo con escasez de agua. Creyendo que el tanque rosa es un espejismo, los soldados enemigos ignoran su presencia repetidamente. Incluso cuando se cruza frente a cientos de hombres, nadie actúa debido a las órdenes del general de ignorar las alucinaciones. Finalmente, una tormenta de arena borra la pintura rosa y los enemigos descubren que el tanque era real.",
+"truco": "Pintar un vehículo militar de un color tan absurdo que los observadores enemigos asuman que es una alucinación por el calor.",
+"absurdo_visible": 8,
+"giro_final": 8,
+"nuestra_version": "Un repartidor pinta su furgoneta de color naranja brillante con lunares verdes y pasa cada mañana frente a la oficina de su estricto jefe en una zona calurosa. El jefe, sufriendo de calor y creyendo que ve visiones, ignora la furgoneta durante días. Un camión de agua salpica la furgoneta, lavando la pintura y dejando el vehículo oficial al descubierto, por lo que el jefe pilla al repartidor descansando.",
+"titulo": "El tanque rosa que nadie quiso ver",
+"buscar_es": [
+"tanque rosa animacion graciosa",
+"historia animada tanque camuflaje",
+"chiste soldado tanque rosa"
+],
+"tema": "guerra o espias"
+},
+"cVNf6SANiHg": {
+"idioma": "en",
+"segundos": 90,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 2,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "What if the smartest man in the world were locked up in Alcatraz?",
+"primer_plano": "Una animacion nocturna de la carcel de Alcatraz con la luna llena y el mar.",
+"historia": "Un recluso inteligente roba una cuchara y naranjas para escapar de Alcatraz. Cada noche excava su celda y tira los escombros al mar usando naranjas para calcular las corrientes de la marea. Fabrica una balsa con impermeables y falsifica su cama con jabón y pelo. Al cronometrar la marea con naranjas, cruza con dos compañeros y deja una pala y chaleco para despistar a la policía, recreando la famosa fuga real de 1962.",
+"truco": "Usar naranjas para medir la marea y saber cuándo cruzar el agua de Alcatraz sin ser arrastrado.",
+"absurdo_visible": 8,
+"giro_final": 8,
+"nuestra_version": "Carlos fue encerrado en una comisaría estricta. Con una horquilla y cartones, fabricó una llave y planeó la fuga exacta. Para medir las rondas nocturnas del celador, usó fichas de dominó arrojadas al pasillo hasta calcular el minuto ciego. Escapó con dos compañeros y dejó una nota de despedida firmada por el propio comisario. Al final, se mudó enfrente para seguir jugando al mus.",
+"titulo": "La fuga perfecta con naranjas",
+"buscar_es": [
+"fuga de alcatraz con cuchara",
+"como escaparon de alcatraz 1962",
+"video animado fuga alcatraz"
+],
+"tema": "carcel"
+},
+"O5GEnCpET1Q": {
+"idioma": "en",
+"segundos": 64,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 5,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "This prisoner begs his guards for a heavier ball and chain.",
+"primer_plano": "Un prisionero con una bola de hierro de 100 libras y un guardia con uniforme verde en un castillo medieval.",
+"historia": "Un recluso pide una bola y cadena cada vez más pesada a los carceleros, alcanzando 100 libras para mantenerse anclado al suelo. Una noche, usa un gran balde sobre su cabeza como campana de buceo para retener aire y camina por el fondo del lago con la pesa, escapando hacia la orilla opuesta mientras los guardias buscan en la superficie.",
+"truco": "Usar un balde invertido bajo el agua atrapa aire para respirar, y un peso pesado mantiene al buceador en el fondo contra la flotabilidad.",
+"absurdo_visible": 2,
+"giro_final": 9,
+"nuestra_version": "Carlos, un preso en una isla prisión, pide al alcaide piedras cada vez más grandes para trabajar en el fondo del río dragando lodo. Tras meses de acumular peso, una noche se coloca un tanque de oxígeno portátil bajo una gran tina sellada y camina por el lecho fluvial hasta la otra orilla. Al salir, asalta la oficina del alcaide para pedir otra piedra más liviana.",
+"titulo": "El prisionero que escapó caminando por el fondo del lago",
+"buscar_es": [
+"prisionero escapa con bola de hierro",
+"como escapar con una bola de preso",
+"truco de fisica para escapar de prision"
+],
+"tema": "carcel"
+},
+"tdSpPxgbZHA": {
+"idioma": "other",
+"segundos": 67,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 2,
+"para_ninos_pequenos": true,
+"protagonista_animal": true,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "Nenu jail loomdi ellagaina paripovali.",
+"primer_plano": "Un recluso con cabeza de naranja inflando un muñeco con su misma ropa en una celda.",
+"historia": "Un preso con cabeza de naranja infla un muñeco naranja con su uniforme para usarlo como señuelo en la celda mientras él se esconde. Durante la noche, los guardias revisan y creen que el muñeco durmiente es el recluso. Mientras tanto, el preso escala el muro de la prisión con una cuerda y escapa. Por la mañana, los guardias descubren el engaño al pinchar el muñeco y suenan las alarmas.",
+"truco": "Dejar un muñeco inflable en la cama como señuelo para simular que está durmiendo mientras escapa.",
+"absurdo_visible": 8,
+"giro_final": 7,
+"nuestra_version": "Un ladrón en una celda de comisaría infla un maniquí con su chaqueta y sombrero para engañar al guardia nocturno que vigila por la ventanilla. Mientras el agente cree que duerme, el preso trepa por el patio interior y huye por la puerta trasera. Al amanecer, un soplo de viento desinfla el maniquí y delata la fuga.",
+"titulo": "El preso escapó con un muñeco inflable",
+"buscar_es": [
+"fuga con muneco inflable",
+"preso escapa con muneco",
+"carcel fuga muneco"
+],
+"tema": "carcel"
 }
 }

@@ -11,6 +11,7 @@ Si YouTube contesta 429, NO insistir ese día ni buscar otra forma de entrar: se
 ## Después, el criterio lo pone Claude (Gemini se equivoca)
 - Leer las normas de ideas en `ideas_guardadas.md` y el final de `quejas_usuario.md`.
 - De las que CUMPLEN, mirar la miniatura (`https://i.ytimg.com/vi/ID/oar2.jpg`) y volver a pensar si encajan. Rescatar alguna descartada si el motivo es falso (al principio llamaba «videojuego» a animaciones 3D normales).
+- **⛔ SOLO NUESTRO NICHO (el usuario, 30-12-2026: «te recuerdo que tiene que ser de nuestro nicho»):** cárceles y fugas, atracos a bancos o furgones, robos de joyas o museos, policía contra ladrón, contrabando, secuestros, bombas, guerra y espías. Se tiene que notar en la primera frase. Fuera: líos de vecinos, oficinas, tiendas, trabajos y curiosidades, aunque haya un robo pequeño.
 - Mínimo 500 mil visitas en el original. Por debajo solo como «ojo, está subiendo», sin recomendarla.
 - Máximo 3 ideas al día, y una recomendada. **Si ninguna vale, decirlo: mejor cero que rellenar.**
 - Cada idea lleva: enlace del original y visitas · la historia en 2 o 3 frases · **lo nuestro distinto** (otro sitio, otros objetos, otro personaje y otro final; escrito por Claude, no el borrador de Gemini) · copias en español con enlace y visitas · título corto.
