@@ -157,6 +157,12 @@ A(cap(hierro(300, .6, .12), mod(170, MADERA, .3, .07) * .7), 1.45, .30, -.35, .2
 A(lame(.26), V.SAB_a + .16, .12, -.3, .05, n='lametón al helado'); A(brillo([NT(c, 880) for c in (0, 3, 7, 12, 15)], .075), V.T_CRI_a, .075, 0, .3, n='el costado se hace cristal')
 for q, c in ((V.JOY_a - .08, 24), (V.BAJ_a + .30, 27), (V.DIE_a + .35, 31)): A(cap(campana(NT(c), 1., .28), tarde(campana(NT(c + 7), .8, .2), .05) * .5), q, .055, R(-.2, .2), .3, n='destello de la maleta')
 w = Q(V.T_MAD_a + .42); A(cap(mod(190, MADERA, .3, .06), mod(265, MADERA, .2, .04) * .6, rui(.03, 700, 4000, .0005, .008) * .4), w, .24, 0, .12, n='toc: el cristal vuelve a ser madera'); fuerte(w, .07, .6)
+azar0 = rng.bit_generator.state      # lo que se añade aquí no cambia el azar de lo demás: el resto suena igual que antes
+# picado: SIN viento (queja del 82: nada de soplidos al mover la cámara); solo la llegada
+A(cap(bum(.8, 74, 34, .17), tierra(.5, .14) * .22), V.D_PIC, .26, 0, .10, n='llega abajo: golpe grave y blando')
+a = V.T_CRI_a + .12; d = V.T_MAD_a + .25 - a; A(cap(*[tarde(campana(NT(c), 1.3, .34) * g, .065 * k) for k, (c, g) in enumerate(((31, .7), (36, .85), (43, 1)))]), a, .13, 0, .30, n='la maleta se enciende: tres campanillas'); fuerte(a, .22, .75)
+if d > .3: x = tt(d); y = sum(np.sin(2 * pi * NT(c) * q * x + c) * (.6 + .4 * np.sin(x * w_ + 1.7 * np.sin(x * .9 + c))) * g for c, q, w_, g in ((31, 1, 3.1, .8), (36, 1, 4.3, 1), (36, 1.0025, 2.3, .6), (43, 1, 5.2, .35))); A(y * np.clip(x / .38, 0, 1) * np.clip((d - x) / .35, 0, 1), a, .030, 0, .35, n='la maleta brilla entre las patatas (sostenido, muy flojo)')
+rng.bit_generator.state = azar0
 andar(V.T_I_a, V.PAL_a - .02, .165, .13, -.6, -.1, 'bota', 'el compañero llega corriendo'); A(llaves(4, .3), V.T_I_a + .3, .035, -.4, .05, n='hebilla')
 w = Q(V.T_PLA_a); A(cap(bum(.6, 118, 42, .12), hierro(560, .7, .16) * .75, tierra(.4, .10) * .7, crac(3, .05, 500) * .25), w, .52, -.1, .16, n='¡CLONC!: clava la pala en la tierra'); fuerte(w, .11, .45)
 for q, f in ((V.V3_a + .30, 520), (V.V3_a + .70, 600), (V.VA3_a + .28, 470)): A(cap(paso(), hierro(f, .25, .05) * .5, tierra(.2, .04) * .4), q, R(.13, .19), -.1, .1, n='cae de un saltito y la pala da en el suelo')
@@ -171,7 +177,7 @@ andar(V.EL5_a + .06, V.AUT_a - .15, .46, .050, -.5, .2, 'suave', 'el sargento pa
 A(cap(derrape(.42) * .7, patatas(9, .35)), V.T_SAL_a + .02, .18, .3, .12, n='acelerón: arranca, patina y botan las patatas'); A(tela(.20), V.GES_a - .08, .05, -.1, .08, n='señala el camino viejo: manga')
 for k, q in enumerate((V.V8_a, V.CLA_a, V.LLO_a - .1, V.LLO_a + .5, V.F8_a - .1)): A(cap(bache(k % 2, .15), patatas(6, .3) * .4), q + .06, R(.15, .22), R(-.2, .2), .1, n='rodera del camino viejo')
 for q, d, g, b in ((V.TOC_a - .02, .21, .25, 0), (V.CLA_a + .02, .19, .27, 0), (V.CLA_a + .30, .62, .30, .14)): A(claxon(d, b), q, g, .05, .28, n='CLAXON'); fuerte(q, d, .72); A(clic(520), q - .02, .04, .05, 0)
-risa(V.CLA_a + .98, C1 + .25, 228, .19, .05, A_, .175, 'carcajada del ladrón (tuba con sordina)'); a = V.FCL_a + .40
+risa(V.CLA_a + .98, C1 + .25, 228, .21, .05, A_, .175, 'carcajada del ladrón (tuba con sordina)'); fuerte(V.LLO_a - .05, .67, .66); a = V.FCL_a + .40
 for j, g in ((0, .22), (1, .12), (3, .25), (4, .14), (6, .20)):      # palmadas en la chapa: solo algunas, para que no sea un tam-tam
     if a + .30 * j < C1: A(cap(mod(R(190, 250), HIERRO, .25, .05), rui(.04, 500, 3500, .0006, .010) * .7), a + .30 * j + R(0, .02), g, .1, .12, n='palmadas en la puerta' if j == 0 else None)
 # ================= B · EL CAMINO DE BACHES (frases 9-12) =================
