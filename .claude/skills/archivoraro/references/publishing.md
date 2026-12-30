@@ -39,3 +39,5 @@ Guárdalos en `<WS>/entregas/titulos_y_descripciones.txt` y dalos también en el
 **Norma del usuario (30-12-2026): la descripción de los vídeos empieza como empieza el título**, con las mismas palabras, y desde ahí sigue la historia.
 
 **Norma del usuario (30-12-2026): hashtags SIEMPRE estos tres y ninguno más: `#shorts #animacion` + UNO del tema del vídeo** (`#carcel`, `#banco`, `#robo`, `#frontera`…). Igual en YouTube y en TikTok. Manda sobre cualquier lista de hashtags anterior.
+
+**Norma del usuario (30-12-2026): un 10 % menos de etiquetas de YouTube** que antes: unas 21 (antes 23-24). Quitar las más genéricas («ingenio», «ficción»…).
