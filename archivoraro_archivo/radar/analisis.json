@@ -1455,5 +1455,33 @@
 "irreal": false,
 "tonteria": 3,
 "molde_tu": false
+},
+"Xu09elkY3cw": {
+"idioma": "en",
+"segundos": 54,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": false,
+"posible": 2,
+"para_ninos_pequenos": true,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "The night before the championship, this old man repainted the lines on the race track.",
+"primer_plano": "Un anciano pinta la pista de carreras de karts conduciendo un pequeño tractor rojo.",
+"historia": "Un anciano pinta una línea roja y blanca en una pista de karts, pero el tractor continúa su marcha fuera del circuito. Los karts empiezan a seguir la línea pintada por el campo, pasando junto a una vaca, un lavautos y una boda. Al final, la línea llega hasta la casa del anciano, donde su esposa teje. Los karts cruzan la meta frente a su porche.",
+"truco": "Un tractor pinta una línea continua que desvía a los karts hacia fuera del circuito hasta una casa rural.",
+"absurdo_visible": 8,
+"giro_final": 9,
+"nuestra_version": "Un abuelo despistado pintó una línea roja saliendo del circuito y la extendió hasta el mercado del pueblo. Doce ciclistas la siguieron disciplinadamente cruzando pasillos de supermercados y zonas peatonales. Al llegar a la plaza, chocaron contra el puesto de frutas. El abuelo, desde su bicicleta, les aplaudió creyendo que era una etapa ciclista oficial.",
+"titulo": "El abuelo que desvió la carrera con pintura",
+"buscar_es": [
+"tractor pinta pista karts",
+"karts persiguen linea pintura",
+"abuelo cambia ruta carrera"
+]
 }
 }
