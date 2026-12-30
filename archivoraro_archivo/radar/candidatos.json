@@ -3,11 +3,11 @@
 "id": "GqX4Whc45r0",
 "t": "Could the Smartest Man Alive Escape North Korea?",
 "c": "@Dextold",
-"v": 1638591,
-"dias": 3.9,
-"ritmo": 422050,
-"veces": 76.5,
-"pt": 8.03917413266603,
+"v": 1640665,
+"dias": 4.0,
+"ritmo": 414741,
+"veces": 76.2,
+"pt": 8.035171593811203,
 "enc": 8,
 "can": 10,
 "a": {
@@ -37,24 +37,26 @@
 "cruzar el rio helado",
 "historia animada de evasion"
 ],
-"tema": ""
+"tema": "",
+"irreal": false,
+"tonteria": 7,
+"molde_tu": false
 },
 "no": [
-"no es de nuestro nicho",
-"no podría pasar"
+"no es de nuestro nicho"
 ],
-"nota": 8.44
+"nota": 9.62
 },
 {
 "id": "56ooD-h7o8o",
 "t": "What was your crime? Turning 5 🎂⛓️ #shorts",
 "c": "@Giangiu-Eng",
-"v": 5463420,
+"v": 5464729,
 "dias": 26.1,
-"ritmo": 209676,
-"veces": 104.8,
-"pt": 8.379878996198117,
-"enc": 9,
+"ritmo": 209137,
+"veces": 104.5,
+"pt": 8.379312289304853,
+"enc": 7,
 "can": 7,
 "a": {
 "idioma": "en",
@@ -83,23 +85,75 @@
 "diferencia entre escuela y carcel",
 "cuanto dura la escuela"
 ],
-"tema": "carcel"
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 },
 "no": [
+"no es de nuestro nicho",
 "habla de «tú»"
 ],
-"nota": 9.58
+"nota": 8.33
+},
+{
+"id": "HYeRHJHj5-c",
+"t": "The King Attacked by His Own Jets: Morocco 1972",
+"c": "@yorewick",
+"v": 2367041,
+"dias": 8.3,
+"ritmo": 283999,
+"veces": 59.8,
+"pt": 8.095680929372481,
+"enc": 7,
+"can": 8,
+"a": {
+"idioma": "en",
+"segundos": 106,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 6,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"videojuego_roblox_minecraft_lego": false,
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "In 1972, the King of Morocco was flying home from France when his own air force tried to shoot him out of the sky.",
+"primer_plano": "Avión comercial volando sobre las nubes con estelas de misiles en el cielo azul.",
+"historia": "En 1972, aviones militares atacaron el avión del rey de Marruecos sobrevolando el país. El aparato sufrió graves daños y ambos pilotos murieron. El rey fingió ser el ingeniero por radio y aterrizó a salvo. Su ministro general Oufkir, organizador del ataque, murió poco después y el rey sobrevivió veintisiete años más.",
+"truco": "El rey suplantó la voz del ingeniero de vuelo por radio para engañar a los atacantes sobre su muerte.",
+"absurdo_visible": 2,
+"giro_final": 8,
+"nuestra_version": "En 1985, el presidente de un país sobrevolaba la capital en su jet privado cuando dos cazas le dispararon por sorpresa. Los motores fallaron y la cabina se llenó de humo. El asesor de seguridad presidencial, que planeó la emboscada, ordenó cesar el fuego creyendo al mandatario muerto. Pero el piloto logró aterrizar de emergencia. Al final, el presidente destituyó al traidor sin disparar un solo tiro.",
+"titulo": "El rey sobrevivió al ataque aéreo",
+"buscar_es": [
+"atentado aereo rey marruecos",
+"intento de golpe marruecos 1972",
+"avion del rey atacado"
+],
+"tema": "guerra o espias",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
+},
+"no": [
+"caso real"
+],
+"nota": 8.46
 },
 {
 "id": "cVNf6SANiHg",
 "t": "What if the SMARTEST man in the world were locked up in ALCATRAZ? 🍊",
 "c": "@Giangiu-Eng",
-"v": 1257556,
+"v": 1257816,
 "dias": 7.2,
-"ritmo": 175378,
+"ritmo": 173636,
 "veces": 24.1,
-"pt": 7.537036489309397,
-"enc": 10,
+"pt": 7.533976034567219,
+"enc": 8,
 "can": 7,
 "a": {
 "idioma": "en",
@@ -128,23 +182,25 @@
 "como escaparon de alcatraz 1962",
 "video animado fuga alcatraz"
 ],
-"tema": "carcel"
+"tema": "carcel",
+"irreal": false,
+"tonteria": 3,
+"molde_tu": false
 },
 "no": [
-"no podría pasar",
 "caso real"
 ],
-"nota": 7.84
+"nota": 8.53
 },
 {
 "id": "nTyDqyRceR4",
 "t": "I Dug Out of Prison With a Spoon 🥄",
 "c": "@whatnowdarry",
-"v": 943734,
+"v": 954840,
 "dias": 4.2,
-"ritmo": 226784,
+"ritmo": 225475,
 "veces": 1.0,
-"pt": 6.788217828078086,
+"pt": 6.791790270168114,
 "enc": 10,
 "can": 8,
 "a": {
@@ -174,22 +230,72 @@
 "ladron confundido en banco",
 "tunel de prision equivocado"
 ],
-"tema": "carcel"
+"tema": "atraco",
+"irreal": false,
+"tonteria": 8,
+"molde_tu": false
+},
+"no": [],
+"nota": 9.45
+},
+{
+"id": "_6KNNjrB4cY",
+"t": "His YouTuber Mom Kept Him PRISONER 😨",
+"c": "@tylerrstories",
+"v": 1230897,
+"dias": 1.0,
+"ritmo": 1176455,
+"veces": 1.1,
+"pt": 7.353494802682748,
+"enc": 8,
+"can": 5,
+"a": {
+"idioma": "en",
+"segundos": 28,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": true,
+"posible": 6,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "Roblox",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "This 12-year-old climbed out a window to escape his YouTuber mom.",
+"primer_plano": "Un niño sale por la ventana de una casa.",
+"historia": "Una YouTuber famosa enseñaba consejos para criar hijos, pero maltrataba al suyo en privado encerrándolo, obligándolo a cargar cajas y sin darle comida. El niño escapó por una ventana con cinta en los tobillos, buscó ayuda en casas vecinas y un hombre llamó a la policía al ver las marcas en sus muñecas. La madre fue arrestada y sentenciada a 30 años de prisión.",
+"truco": "Un niño maltratado por su madre influencer escapa y la delata.",
+"absurdo_visible": 4,
+"giro_final": 5,
+"nuestra_version": "Carlos trabajaba como chef famoso enseñando recetas saludables, pero en privado obligaba a su ayudante Luis a comer sobras frías en el sótano. Luis logró salir por la ventana del restaurante y denunció a Carlos con las autoridades. El chef fue condenado a servicio comunitario obligatorio y su restaurante cerró.",
+"titulo": "Un chef famoso fue descubierto por su ayudante.",
+"buscar_es": [
+"YouTuber maltrata hijo historia real",
+"niño escapa de su madre influencer",
+"madre arrestada por maltratar hijo"
+],
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 },
 "no": [
-"no podría pasar"
+"no es de nuestro nicho",
+"videojuego"
 ],
-"nota": 8.29
+"nota": 6.67
 },
 {
 "id": "RgsvEQZC7Ag",
 "t": "He Paid a Ransom for a Girl Who Wasn't His 💵",
 "c": "@SoYouBuildIt",
-"v": 563796,
-"dias": 3.0,
-"ritmo": 185290,
-"veces": 3.2,
-"pt": 6.761261068141593,
+"v": 564939,
+"dias": 3.1,
+"ritmo": 181291,
+"veces": 3.4,
+"pt": 6.769763014928728,
 "enc": 8,
 "can": 7.5,
 "a": {
@@ -219,239 +325,209 @@
 "falso secuestro del chofer",
 "padre paga rescate sin saber"
 ],
-"tema": "secuestro"
+"tema": "secuestro",
+"irreal": false,
+"tonteria": 5,
+"molde_tu": false
 },
 "no": [],
-"nota": 8.56
+"nota": 8.89
 },
 {
-"id": "x7hEtnEToH8",
-"t": "Robó un puente entero, piedra a piedra, y salvó a toda la ciudad",
-"c": "@elunoporciento_diario",
-"v": 111635,
-"dias": 1.1,
-"ritmo": 100508,
-"veces": 14.1,
-"pt": 6.224317737994866,
+"id": "ZWSLo515uWQ",
+"t": "What Happened When This Prisoner Kept a Giant Spider? #movie #movieclips #fantasy #viral",
+"c": "@ThePowerVeil",
+"v": 401180,
+"dias": 3.0,
+"ritmo": 134498,
+"veces": 2555.3,
+"pt": 7.130054036469255,
 "enc": 8,
-"can": 9,
+"can": 5,
 "a": {
-"idioma": "es",
-"segundos": 80,
-"animado": true,
+"idioma": "en",
+"segundos": 234,
+"animado": false,
 "narrado": true,
 "persona": "third",
 "un_protagonista": true,
 "delito_o_trampa": true,
-"posible": 2,
-"para_ninos_pequenos": true,
+"posible": 0,
+"para_ninos_pequenos": false,
 "protagonista_animal": false,
 "juego": "",
 "clip_de_pelicula_o_serie": false,
 "caso_real_con_nombres_o_fechas": false,
-"frase_inicial": "Cada noche, este guardia roba una piedra del puente que tiene que vigilar.",
-"primer_plano": "Un guardia de bigote y gorra sobre un puente de piedra",
-"historia": "Un guardia roba cada noche una piedra del puente, la cambia por madera pintada y se lleva la piedra real en una carretilla. El consejero revisa el puente y anota que es de piedra maciza. Años después, un niño hace caer una piedra falsa al río y flota. El rey manda romper el puente y descubre que es de madera. El guardia es encerrado, pero llega un ejército enemigo. El guardia, encadenado, guía a todos por un camino y cruzan por su viejo puente. El puente falso del consejero cede ante los cañones enemigos y caen al agua.",
-"truco": "El guardia cambiaba una piedra real por madera pintada cada noche para construir otro puente oculto detrás de la montaña.",
-"absurdo_visible": 8,
-"giro_final": 9,
-"nuestra_version": "Durante once años, el bedel de una escuela quitaba cada madrugada un ladrillo de la valla principal y lo usaba para levantar una tapia secreta en el patio trasero. Cuando unos vándalos derribaron la puerta de entrada para asaltar el colegio, el bedel los condujo por la parte trasera hasta la tapia secreta. Al apoyarse todos los vándalos a la vez para escalar la tapia falsa, se desplomó y cayeron a un estanque.",
-"titulo": "El guardia ocultó el puente",
+"frase_inicial": "Anyone who is ever been in prison knows that you should never keep spiders in your cell.",
+"primer_plano": "Un recluso sosteniendo una araña en el brazo dentro de una celda decorada con láminas de insectos.",
+"historia": "Un recluso criaba arañas en su celda. Dos compañeros celosos las mataron pisándolas. Una araña mordió a uno, provocando inspección. Buscando venganza, el preso dibujó símbolos en el suelo y recitó un conjuro. Un monstruo gigante apareció y se fusionó con él. Mataron a los guardias y se convirtieron en arañas gigantes mutantes.",
+"truco": "La transformación mágica en monstruo gigante tras un conjuro en el suelo.",
+"absurdo_visible": 10,
+"giro_final": 10,
+"nuestra_version": "Un chef celoso escondía plagas en su cocina secreta. Los inspectores descubrieron y pisotearon los insectos de prueba. Furioso, el chef mezcló ingredientes místicos en el suelo y bailó una danza antigua. En lugar de monstruos, liberó una colonia de langostas amaestradas que asustaron a todos y cerraron el local para siempre.",
+"titulo": "El recluso que invocó una araña mutante",
 "buscar_es": [
-"guardia roba puente de piedra",
-"puente de piedra hecho de madera",
-"guardia cambia piedras de puente"
+"recluso arañas venganza celda",
+"monstruo araña gigante prision",
+"magia negra recluso prision"
 ],
-"tema": ""
+"tema": "carcel",
+"irreal": true,
+"tonteria": 0,
+"molde_tu": false
 },
 "no": [
-"no es de nuestro nicho",
-"no es inglés",
-"no podría pasar",
-"infantil"
+"no es animado",
+"mágica o imposible",
+"muy largo"
 ],
-"nota": 4.82
+"nota": 6.23
 },
 {
-"id": "7kGDx1TFDkA",
-"t": "Он покрасил танк в розовый, и враги не поверили глазам 🩷",
-"c": "@aihistoricalmovies-c7w",
-"v": 217396,
-"dias": 3.3,
-"ritmo": 66276,
-"veces": 7.7,
-"pt": 6.273283633271491,
-"enc": 8,
-"can": 7,
+"id": "T2TY6UqohYA",
+"t": "Hero Prisoners SAVE A Guard's LIFE... ❤️‍🩹👮 #roblox #animation #shorts",
+"c": "@tylerrstories",
+"v": 6213357,
+"dias": null,
+"ritmo": 0,
+"veces": 1,
+"pt": 6.793326307528423,
+"enc": 10,
+"can": 5,
 "a": {
-"idioma": "ru",
-"segundos": 74,
+"idioma": "en",
+"segundos": 26,
 "animado": true,
 "narrado": true,
 "persona": "third",
 "un_protagonista": false,
-"delito_o_trampa": false,
-"posible": 2,
+"delito_o_trampa": true,
+"posible": 8,
 "para_ninos_pequenos": false,
 "protagonista_animal": false,
-"juego": "",
+"juego": "Roblox",
 "clip_de_pelicula_o_serie": false,
 "caso_real_con_nombres_o_fechas": false,
-"frase_inicial": "Он выкрасил свой танк в ярко-розовый цвет.",
-"primer_plano": "Un personaje de dibujos animados de palos pinta un tanque de color rosa brillante.",
-"historia": "Un soldado pinta su tanque de color rosa brillante y pasa todos los días cerca de un campamento enemigo con escasez de agua. Creyendo que el tanque rosa es un espejismo, los soldados enemigos ignoran su presencia repetidamente. Incluso cuando se cruza frente a cientos de hombres, nadie actúa debido a las órdenes del general de ignorar las alucinaciones. Finalmente, una tormenta de arena borra la pintura rosa y los enemigos descubren que el tanque era real.",
-"truco": "Pintar un vehículo militar de un color tan absurdo que los observadores enemigos asuman que es una alucinación por el calor.",
-"absurdo_visible": 8,
-"giro_final": 8,
-"nuestra_version": "Un repartidor pinta su furgoneta de color naranja brillante con lunares verdes y pasa cada mañana frente a la oficina de su estricto jefe en una zona calurosa. El jefe, sufriendo de calor y creyendo que ve visiones, ignora la furgoneta durante días. Un camión de agua salpica la furgoneta, lavando la pintura y dejando el vehículo oficial al descubierto, por lo que el jefe pilla al repartidor descansando.",
-"titulo": "El tanque rosa que nadie quiso ver",
+"frase_inicial": "These prisoners broke out of their cell right in front of the guard, and he couldn't do a thing to stop them.",
+"primer_plano": "Rejas de una prisión con prisioneros en trajes naranjas.",
+"historia": "Unos prisioneros se escapan forzando la puerta de su celda después de que un guardia cae al suelo inconsciente. Los guardias del piso superior escuchan el ruido y creen que hay un motín. Al bajar apresurados, descubren que los reclusos no intentaban huir, sino que estaban intentando salvar la vida del guardia desmayado pidiendo ayuda por radio, con las llaves intactas en el cinturón.",
+"truco": "Los prisioneros rompieron la puerta no para escapar, sino para salvar al guardia.",
+"absurdo_visible": 4,
+"giro_final": 9,
+"nuestra_version": "En un banco, varios clientes rompen la puerta de la oficina del director al verlo desplomarse en el suelo. Los empleados llegan alarmados creyendo que es un asalto a mano armada, pero descubren que los clientes solo intentaban hacerle RCP al director y pedir ayuda médica urgente, dejando intacta la caja fuerte.",
+"titulo": "Los prisioneros salvaron al guardia.",
 "buscar_es": [
-"tanque rosa animacion graciosa",
-"historia animada tanque camuflaje",
-"chiste soldado tanque rosa"
+"prisioneros salvan a guardia",
+"falso escape de carcel",
+"guardia desmayado en prision"
 ],
-"tema": "guerra o espias"
+"tema": "carcel",
+"irreal": false,
+"tonteria": 8,
+"molde_tu": false
 },
 "no": [
-"no es inglés",
-"sin delito ni trampa",
-"no podría pasar"
+"videojuego"
 ],
-"nota": 5.67
+"nota": 8.47
 },
 {
-"id": "O5GEnCpET1Q",
-"t": "They Chained Him and He Asked for More Iron",
-"c": "@Econ-q2t",
-"v": 212785,
-"dias": 2.2,
-"ritmo": 96930,
-"veces": 4.1,
-"pt": 6.224228677067271,
-"enc": 5,
-"can": 8,
-"a": {
-"idioma": "en",
-"segundos": 64,
-"animado": true,
-"narrado": true,
-"persona": "third",
-"un_protagonista": true,
-"delito_o_trampa": true,
-"posible": 5,
-"para_ninos_pequenos": false,
-"protagonista_animal": false,
-"juego": "",
-"clip_de_pelicula_o_serie": false,
-"caso_real_con_nombres_o_fechas": false,
-"frase_inicial": "This prisoner begs his guards for a heavier ball and chain.",
-"primer_plano": "Un prisionero con una bola de hierro de 100 libras y un guardia con uniforme verde en un castillo medieval.",
-"historia": "Un recluso pide una bola y cadena cada vez más pesada a los carceleros, alcanzando 100 libras para mantenerse anclado al suelo. Una noche, usa un gran balde sobre su cabeza como campana de buceo para retener aire y camina por el fondo del lago con la pesa, escapando hacia la orilla opuesta mientras los guardias buscan en la superficie.",
-"truco": "Usar un balde invertido bajo el agua atrapa aire para respirar, y un peso pesado mantiene al buceador en el fondo contra la flotabilidad.",
-"absurdo_visible": 2,
-"giro_final": 9,
-"nuestra_version": "Carlos, un preso en una isla prisión, pide al alcaide piedras cada vez más grandes para trabajar en el fondo del río dragando lodo. Tras meses de acumular peso, una noche se coloca un tanque de oxígeno portátil bajo una gran tina sellada y camina por el lecho fluvial hasta la otra orilla. Al salir, asalta la oficina del alcaide para pedir otra piedra más liviana.",
-"titulo": "El prisionero que escapó caminando por el fondo del lago",
-"buscar_es": [
-"prisionero escapa con bola de hierro",
-"como escapar con una bola de preso",
-"truco de fisica para escapar de prision"
-],
-"tema": "carcel"
-},
-"no": [],
-"nota": 7.67
-},
-{
-"id": "54hlUhLYMEw",
-"t": "She Caught Him Burying a Body. Then She Helped 😱",
-"c": "@SoYouBuildIt",
-"v": 136370,
+"id": "IPfZgeLsoIo",
+"t": "The Real-Life BATMAN 🦇",
+"c": "@tylerrstories",
+"v": 1038864,
 "dias": 2.0,
-"ritmo": 68645,
-"veces": 0.8,
-"pt": 5.636685764045052,
-"enc": 9,
-"can": 7.5,
+"ritmo": 529225,
+"veces": 0.9,
+"pt": 7.050743193290911,
+"enc": 7,
+"can": 5,
 "a": {
 "idioma": "en",
-"segundos": 60,
-"animado": true,
-"narrado": true,
-"persona": "third",
-"un_protagonista": false,
-"delito_o_trampa": true,
-"posible": 2,
-"para_ninos_pequenos": false,
-"protagonista_animal": false,
-"juego": "",
-"clip_de_pelicula_o_serie": false,
-"caso_real_con_nombres_o_fechas": false,
-"frase_inicial": "A man was burying a body in the woods when an old woman walked up with her own shovel.",
-"primer_plano": "Un hombre cava un agujero con una pala en un bosque oscuro.",
-"historia": "Un hombre entierra un cuerpo en el bosque y una anciana le dice que lo pillarán allí. Ella empieza a cavar otro hoyo y él la ayuda. Llega un policía con un perro, que olfatea el primer hoyo vacío. El oficial se va. El hombre pregunta por qué le ayudó; ella responde que él estaba desenterrando a su primer marido y ahora la ayudará con el segundo.",
-"truco": "El hombre pensaba que cavaba para ocultar un cadáver, pero cavaba donde estaba el exmarido de la anciana.",
-"absurdo_visible": 8,
-"giro_final": 10,
-"nuestra_version": "Dos ladrones intentan esconder un maletín de dinero robado en una obra en construcción. Al llegar el sereno con una linterna, se asustan y tapan rápido el pozo. El sereno se marcha creyendo que es una falsa alarma. Al intentar sacarlo, descubren que enterraron el dinero exactamente encima de una tubería rota llena de cemento que se endureció.",
-"titulo": "Cavaron en el lugar equivocado",
-"buscar_es": [
-"hombre entierra cuerpo bosque",
-"anciana misteriosa pala bosque",
-"historia misteriosa bosque tumba"
-],
-"tema": ""
-},
-"no": [
-"no es de nuestro nicho",
-"no podría pasar"
-],
-"nota": 6.14
-},
-{
-"id": "6M427rJoAYw",
-"t": "The Pilot Lied to Everyone on Board ✈️",
-"c": "@SoYouBuildIt",
-"v": 301352,
-"dias": 4.1,
-"ritmo": 74354,
-"veces": 1.7,
-"pt": 6.115263231491228,
-"enc": 5,
-"can": 7.5,
-"a": {
-"idioma": "en",
-"segundos": 67,
+"segundos": 35,
 "animado": true,
 "narrado": true,
 "persona": "third",
 "un_protagonista": true,
 "delito_o_trampa": false,
-"posible": 10,
+"posible": 6,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "Roblox",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "This boy was the real-life Batman",
+"primer_plano": "Un niño en bloque sobre un tejado de noche con la luna llena de fondo.",
+"historia": "Un niño llamado Ben perdió la vista por cáncer antes de los tres años. Desarrolló la ecolocalización chasqueando la lengua para ver su entorno con los oídos. Aprendió a andar en bicicleta, jugar baloncesto y patinar sin ayuda. Años después, el cáncer regresó y Ben falleció antes de cumplir 17 años.",
+"truco": "El protagonista aprende a usar la ecolocalización humana como los murciélagos para ver sin ojos.",
+"absurdo_visible": 0,
+"giro_final": 9,
+"nuestra_version": "Carlos perdió la vista a los cuatro años tras un accidente jugando al escondite. Desarrolló una gran habilidad auditiva para reconocer los pasos de sus amigos por los pasillos del colegio. Con el tiempo, se convirtió en un experto músico capaz de afinar cualquier piano con solo escuchar un golpecito en la madera.",
+"titulo": "El joven que aprendió a ver sin ojos",
+"buscar_es": [
+"historia del batman de la vida real",
+"nino ciego usa ecolocalizacion",
+"ben sobchak historia real"
+],
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
+},
+"no": [
+"no es de nuestro nicho",
+"videojuego",
+"caso real"
+],
+"nota": 5.55
+},
+{
+"id": "gnhlnzT18s8",
+"t": "The DEADLIEST War was in Paraguay?!  #4k #history",
+"c": "@HeyHistorically",
+"v": 1154509,
+"dias": 36.0,
+"ritmo": 32069,
+"veces": 0.4,
+"pt": 6.36605620565705,
+"enc": 8,
+"can": 5,
+"a": {
+"idioma": "en",
+"segundos": 84,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": false,
+"posible": 8,
 "para_ninos_pequenos": false,
 "protagonista_animal": false,
 "juego": "",
 "clip_de_pelicula_o_serie": false,
-"caso_real_con_nombres_o_fechas": false,
-"frase_inicial": "A pilot told his passengers the plane was going down, but nothing was wrong with it.",
-"primer_plano": "un piloto hablando por teléfono en la cabina",
-"historia": "Un piloto fingió un fallo del avión tras recibir una nota sobre un pasajero con pistola. Los pasajeros entraron en pánico. Un hombre se dio cuenta de que el motor funcionaba bien, se levantó con un arma y el air marshal lo derribó. Todo era un truco para descubrir al pistolero, y el piloto se tomó un café tranquilo.",
-"truco": "El piloto fingió una emergencia para que el pasajero armado sacara su arma al levantarse del asiento.",
-"absurdo_visible": 5,
-"giro_final": 10,
-"nuestra_version": "El profesor fingió un incendio en el aula para descubrir quién tenía un arma de juguete. Los alumnos salieron corriendo, pero un alumno se quedó sentado con una pistola de agua. El profesor le quitó el juguete y terminó bebiendo un refresco.",
-"titulo": "El piloto simuló una emergencia para cazar al pistolero",
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "Imagine going to war and 6 years later 70% of your population is dead.",
+"primer_plano": "Un hombre con sombrero militar señala hacia un paisaje al atardecer.",
+"historia": "Francisco Solano López, dictador de Paraguay, declaró la guerra a Brasil, Argentina y Uruguay simultáneamente. Al principio hubo avances, pero la Triple Alianza contraatacó y destruyó las fuerzas paraguayas. A pesar de perder la capital y pedir paz, López continuó la guerra usando soldados mayores, niños y ancianos en ofensivas suicidas y tácticas de guerrilla, hasta que fue asesinado en combate, resultando en la pérdida de cerca del setenta por ciento de la población masculina paraguaya.",
+"truco": "Un líder ambicioso declara guerras simultáneas a tres países y prolonga un conflicto desastroso hasta destruir su propio país.",
+"absurdo_visible": 4,
+"giro_final": 5,
+"nuestra_version": "Carlos, un ambicioso gerente de una pequeña empresa, decidió competir contra tres grandes corporaciones a la vez. Sin recursos ni estrategia sólida, agotó a su equipo con jornadas extremas y rechazó cada oferta de tregua. Tras años de desgaste absoluto, la compañía quebró por completo, dejándolo solo y sin empleados.",
+"titulo": "El dictador que destruyó a su país",
 "buscar_es": [
-"piloto finge emergencia avion",
-"nota sobre pasajero armado",
-"air marshal en avion"
+"Guerra del Paraguay historia animada",
+"Francisco Solano Lopez resumen",
+"Guerra de la Triple Alianza resumida"
 ],
-"tema": "guerra o espias"
+"tema": "guerra o espias",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 },
 "no": [
-"sin delito ni trampa"
+"caso real"
 ],
-"nota": 7.47
+"nota": 6.69
 },
 {
 "id": "tdSpPxgbZHA",
@@ -491,25 +567,26 @@
 "preso escapa con muneco",
 "carcel fuga muneco"
 ],
-"tema": "carcel"
+"tema": "carcel",
+"irreal": false,
+"tonteria": 6,
+"molde_tu": false
 },
 "no": [
 "no es inglés",
-"no podría pasar",
-"infantil",
 "animal de protagonista"
 ],
-"nota": 4.38
+"nota": 6.34
 },
 {
 "id": "bb3Bg8zY03Y",
 "t": "how these man stole diamonds in supercar but still get caught by a hatchback !  #animation",
 "c": "@ancientzapp",
-"v": 262698,
-"dias": 2.8,
-"ritmo": 93955,
-"veces": 5.1,
-"pt": 6.358970320200242,
+"v": 264082,
+"dias": 2.9,
+"ritmo": 92033,
+"veces": 5.2,
+"pt": 6.3570086330886,
 "enc": 10,
 "can": 2.0,
 "a": {
@@ -539,12 +616,14 @@
 "persecucion policial robos fiambrera",
 "abuela persigue coches rapidos"
 ],
-"tema": "robo de joyas o museo"
+"tema": "robo de joyas o museo",
+"irreal": false,
+"tonteria": 7,
+"molde_tu": false
 },
 "no": [
-"no podría pasar",
 "videojuego"
 ],
-"nota": 6.76
+"nota": 7.94
 }
 ]

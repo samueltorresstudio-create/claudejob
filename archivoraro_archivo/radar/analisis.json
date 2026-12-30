@@ -109,7 +109,11 @@
 "atentado aereo rey marruecos",
 "intento de golpe marruecos 1972",
 "avion del rey atacado"
-]
+],
+"tema": "guerra o espias",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 },
 "5VEGqQk_wVY": {
 "idioma": "en",
@@ -194,7 +198,10 @@
 "cruzar el rio helado",
 "historia animada de evasion"
 ],
-"tema": ""
+"tema": "",
+"irreal": false,
+"tonteria": 7,
+"molde_tu": false
 },
 "6dOQ7c58zTE": {
 "idioma": "en",
@@ -251,7 +258,10 @@
 "diferencia entre escuela y carcel",
 "cuanto dura la escuela"
 ],
-"tema": "carcel"
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 },
 "nTyDqyRceR4": {
 "idioma": "en",
@@ -280,7 +290,10 @@
 "ladron confundido en banco",
 "tunel de prision equivocado"
 ],
-"tema": "carcel"
+"tema": "atraco",
+"irreal": false,
+"tonteria": 8,
+"molde_tu": false
 },
 "2NB8mqsNEIU": {
 "idioma": "en",
@@ -365,7 +378,10 @@
 "falso secuestro del chofer",
 "padre paga rescate sin saber"
 ],
-"tema": "secuestro"
+"tema": "secuestro",
+"irreal": false,
+"tonteria": 5,
+"molde_tu": false
 },
 "RjalHrl6ER4": {
 "idioma": "en",
@@ -534,7 +550,10 @@
 "persecucion policial robos fiambrera",
 "abuela persigue coches rapidos"
 ],
-"tema": "robo de joyas o museo"
+"tema": "robo de joyas o museo",
+"irreal": false,
+"tonteria": 7,
+"molde_tu": false
 },
 "FICPnQYxNBQ": {
 "idioma": "en",
@@ -987,7 +1006,10 @@
 "como escaparon de alcatraz 1962",
 "video animado fuga alcatraz"
 ],
-"tema": "carcel"
+"tema": "carcel",
+"irreal": false,
+"tonteria": 3,
+"molde_tu": false
 },
 "O5GEnCpET1Q": {
 "idioma": "en",
@@ -1045,6 +1067,169 @@
 "preso escapa con muneco",
 "carcel fuga muneco"
 ],
-"tema": "carcel"
+"tema": "carcel",
+"irreal": false,
+"tonteria": 6,
+"molde_tu": false
+},
+"_6KNNjrB4cY": {
+"idioma": "en",
+"segundos": 28,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": true,
+"posible": 6,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "Roblox",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "This 12-year-old climbed out a window to escape his YouTuber mom.",
+"primer_plano": "Un niño sale por la ventana de una casa.",
+"historia": "Una YouTuber famosa enseñaba consejos para criar hijos, pero maltrataba al suyo en privado encerrándolo, obligándolo a cargar cajas y sin darle comida. El niño escapó por una ventana con cinta en los tobillos, buscó ayuda en casas vecinas y un hombre llamó a la policía al ver las marcas en sus muñecas. La madre fue arrestada y sentenciada a 30 años de prisión.",
+"truco": "Un niño maltratado por su madre influencer escapa y la delata.",
+"absurdo_visible": 4,
+"giro_final": 5,
+"nuestra_version": "Carlos trabajaba como chef famoso enseñando recetas saludables, pero en privado obligaba a su ayudante Luis a comer sobras frías en el sótano. Luis logró salir por la ventana del restaurante y denunció a Carlos con las autoridades. El chef fue condenado a servicio comunitario obligatorio y su restaurante cerró.",
+"titulo": "Un chef famoso fue descubierto por su ayudante.",
+"buscar_es": [
+"YouTuber maltrata hijo historia real",
+"niño escapa de su madre influencer",
+"madre arrestada por maltratar hijo"
+],
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
+},
+"ZWSLo515uWQ": {
+"idioma": "en",
+"segundos": 234,
+"animado": false,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": true,
+"posible": 0,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "Anyone who is ever been in prison knows that you should never keep spiders in your cell.",
+"primer_plano": "Un recluso sosteniendo una araña en el brazo dentro de una celda decorada con láminas de insectos.",
+"historia": "Un recluso criaba arañas en su celda. Dos compañeros celosos las mataron pisándolas. Una araña mordió a uno, provocando inspección. Buscando venganza, el preso dibujó símbolos en el suelo y recitó un conjuro. Un monstruo gigante apareció y se fusionó con él. Mataron a los guardias y se convirtieron en arañas gigantes mutantes.",
+"truco": "La transformación mágica en monstruo gigante tras un conjuro en el suelo.",
+"absurdo_visible": 10,
+"giro_final": 10,
+"nuestra_version": "Un chef celoso escondía plagas en su cocina secreta. Los inspectores descubrieron y pisotearon los insectos de prueba. Furioso, el chef mezcló ingredientes místicos en el suelo y bailó una danza antigua. En lugar de monstruos, liberó una colonia de langostas amaestradas que asustaron a todos y cerraron el local para siempre.",
+"titulo": "El recluso que invocó una araña mutante",
+"buscar_es": [
+"recluso arañas venganza celda",
+"monstruo araña gigante prision",
+"magia negra recluso prision"
+],
+"tema": "carcel",
+"irreal": true,
+"tonteria": 0,
+"molde_tu": false
+},
+"T2TY6UqohYA": {
+"idioma": "en",
+"segundos": 26,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": true,
+"posible": 8,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "Roblox",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": false,
+"frase_inicial": "These prisoners broke out of their cell right in front of the guard, and he couldn't do a thing to stop them.",
+"primer_plano": "Rejas de una prisión con prisioneros en trajes naranjas.",
+"historia": "Unos prisioneros se escapan forzando la puerta de su celda después de que un guardia cae al suelo inconsciente. Los guardias del piso superior escuchan el ruido y creen que hay un motín. Al bajar apresurados, descubren que los reclusos no intentaban huir, sino que estaban intentando salvar la vida del guardia desmayado pidiendo ayuda por radio, con las llaves intactas en el cinturón.",
+"truco": "Los prisioneros rompieron la puerta no para escapar, sino para salvar al guardia.",
+"absurdo_visible": 4,
+"giro_final": 9,
+"nuestra_version": "En un banco, varios clientes rompen la puerta de la oficina del director al verlo desplomarse en el suelo. Los empleados llegan alarmados creyendo que es un asalto a mano armada, pero descubren que los clientes solo intentaban hacerle RCP al director y pedir ayuda médica urgente, dejando intacta la caja fuerte.",
+"titulo": "Los prisioneros salvaron al guardia.",
+"buscar_es": [
+"prisioneros salvan a guardia",
+"falso escape de carcel",
+"guardia desmayado en prision"
+],
+"tema": "carcel",
+"irreal": false,
+"tonteria": 8,
+"molde_tu": false
+},
+"IPfZgeLsoIo": {
+"idioma": "en",
+"segundos": 35,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": true,
+"delito_o_trampa": false,
+"posible": 6,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "Roblox",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "This boy was the real-life Batman",
+"primer_plano": "Un niño en bloque sobre un tejado de noche con la luna llena de fondo.",
+"historia": "Un niño llamado Ben perdió la vista por cáncer antes de los tres años. Desarrolló la ecolocalización chasqueando la lengua para ver su entorno con los oídos. Aprendió a andar en bicicleta, jugar baloncesto y patinar sin ayuda. Años después, el cáncer regresó y Ben falleció antes de cumplir 17 años.",
+"truco": "El protagonista aprende a usar la ecolocalización humana como los murciélagos para ver sin ojos.",
+"absurdo_visible": 0,
+"giro_final": 9,
+"nuestra_version": "Carlos perdió la vista a los cuatro años tras un accidente jugando al escondite. Desarrolló una gran habilidad auditiva para reconocer los pasos de sus amigos por los pasillos del colegio. Con el tiempo, se convirtió en un experto músico capaz de afinar cualquier piano con solo escuchar un golpecito en la madera.",
+"titulo": "El joven que aprendió a ver sin ojos",
+"buscar_es": [
+"historia del batman de la vida real",
+"nino ciego usa ecolocalizacion",
+"ben sobchak historia real"
+],
+"tema": "",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
+},
+"gnhlnzT18s8": {
+"idioma": "en",
+"segundos": 84,
+"animado": true,
+"narrado": true,
+"persona": "third",
+"un_protagonista": false,
+"delito_o_trampa": false,
+"posible": 8,
+"para_ninos_pequenos": false,
+"protagonista_animal": false,
+"juego": "",
+"clip_de_pelicula_o_serie": false,
+"caso_real_con_nombres_o_fechas": true,
+"frase_inicial": "Imagine going to war and 6 years later 70% of your population is dead.",
+"primer_plano": "Un hombre con sombrero militar señala hacia un paisaje al atardecer.",
+"historia": "Francisco Solano López, dictador de Paraguay, declaró la guerra a Brasil, Argentina y Uruguay simultáneamente. Al principio hubo avances, pero la Triple Alianza contraatacó y destruyó las fuerzas paraguayas. A pesar de perder la capital y pedir paz, López continuó la guerra usando soldados mayores, niños y ancianos en ofensivas suicidas y tácticas de guerrilla, hasta que fue asesinado en combate, resultando en la pérdida de cerca del setenta por ciento de la población masculina paraguaya.",
+"truco": "Un líder ambicioso declara guerras simultáneas a tres países y prolonga un conflicto desastroso hasta destruir su propio país.",
+"absurdo_visible": 4,
+"giro_final": 5,
+"nuestra_version": "Carlos, un ambicioso gerente de una pequeña empresa, decidió competir contra tres grandes corporaciones a la vez. Sin recursos ni estrategia sólida, agotó a su equipo con jornadas extremas y rechazó cada oferta de tregua. Tras años de desgaste absoluto, la compañía quebró por completo, dejándolo solo y sin empleados.",
+"titulo": "El dictador que destruyó a su país",
+"buscar_es": [
+"Guerra del Paraguay historia animada",
+"Francisco Solano Lopez resumen",
+"Guerra de la Triple Alianza resumida"
+],
+"tema": "guerra o espias",
+"irreal": false,
+"tonteria": 0,
+"molde_tu": false
 }
 }

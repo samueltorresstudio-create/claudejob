@@ -26,8 +26,9 @@ def gem(partes,t=50):
             if '503' not in e: break
             time.sleep(2)
     return {'error':e}
-ESP=re.compile(r"[ñ¿¡]|\b(el|los|las|una|que|para|pero|del|con|por|así|cómo|qué|robó|pintó|hombre|su|más|cada|siempre)\b",re.I)
-def espanol(t): return len(ESP.findall(t))>=2
+ESP=re.compile(r"[ñ¿¡]|\b(el|los|las|una|que|para|pero|del|con|por|así|cómo|qué|robó|pintó|hombre|su|más|cada|siempre|un|y|toda|todos|noche|ladrón|escapó|preso|cárcel|banco|se)\b",re.I)
+def espanol(t):  # en español, o en otro alfabeto (ruso, árabe, hindi...)
+    L=[c for c in t if c.isalpha()]; return len(ESP.findall(t))>=2 or sum(ord(c)>0x24f and ord(c)<0x1d000 for c in L)>len(L)*.3
 def usados():
     s=''
     for f in [R+'/.claude/skills/archivoraro/references/ideas_guardadas.md',R+'/archivoraro_archivo/CONTEXTO.md']: s+=open(f).read()
@@ -85,7 +86,7 @@ def mirar():
         for i,c,t in ex.map(quien,list(nuevos)):
             if not c or c.lower() in FUERA: nuevos.pop(i); continue
             nuevos[i].update(c=c,t=t)
-    json.dump(sorted(i for i,v in nuevos.items() if v['c'] not in C),open(A+'/por_sembrar.json','w'))
+    if nuevos: json.dump(sorted(i for i,v in nuevos.items() if v['c'] not in C),open(A+'/por_sembrar.json','w'))
     for i,v in nuevos.items(): D.setdefault(i,dict(c=v['c'],h={},f=v['f'],corto=True)).update(t=v['t'],v=v['v'])
     # puntuar
     U=usados(); V=lee('vistos',{}); K=[]
@@ -139,13 +140,38 @@ def canales():
 NICHO="""prison (prisoners, guards, escapes), bank or armored truck robbery, heist (jewels, museum, casino, safe), police against thief, smuggling or border, kidnapping, bomb, war, soldiers or spies"""
 def nicho(K):
     """De que tema es cada historia. Solo valen los del canal; robos entre vecinos, oficinas, tiendas y curiosidades, no."""
-    X=[x for x in K if x.get('a',{}).get('historia') and 'tema' not in x['a']]
+    X=[x for x in K if x.get('a',{}).get('historia') and 'irreal' not in x['a']]
     if not X: return
-    r=gem([{"text":"Classify the MAIN subject of each story. Reply ONLY with a JSON array of objects {\"id\":..., \"tema\":...}, one per story, same ids. tema must be one of: carcel, atraco, robo de joyas o museo, policia contra ladron, contrabando, secuestro, bomba, guerra o espias, otro. Use otro for neighbours, offices, jobs, shops, pranks, revenge between ordinary people, science or history of objects.\n"+"\n".join(f"{x['id']} | {x['a']['historia']}" for x in X)}],40)
+    r=gem([{"text":"""Classify each story. Reply ONLY with a JSON array of objects {"id":...,"tema":...,"irreal":...,"tonteria":...,"molde_tu":...}, one per story, same ids.
+tema: the MAIN subject, one of: carcel, atraco, robo de joyas o museo, estafa, policia contra ladron, contrabando, secuestro, bomba, guerra o espias, otro. estafa means a con artist or a gang tricking victims out of money, never contracts, salaries or office politics. Use otro for neighbours, offices, jobs, shops, barbers, pranks, revenge between ordinary people, science or history of objects. BUT if the story is about robbing or protecting a bank, an ATM, a safe or an armored truck, use atraco even when the main character is an employee, a handyman or a shop owner.
+irreal: true ONLY if the story needs magic, superpowers, monsters, talking or trained animals, an imaginary law or rule of the world, or legendary kings. A trick done with ordinary objects (paint, tools, vehicles, food, cement) is false even when it is exaggerated, very unlikely or would fail in real life.
+tonteria: 0-10, how much the plot turns on somebody doing something that looks stupid or senseless to the others and turns out to be a clever plan.
+molde_tu: true if it is told as advice or a hypothesis to the viewer ("if you...", "how X becomes Y") instead of the story of one character.
+"""+"\n".join(f"{x['id']} | {x['a']['historia']}" for x in X)}],45)
     if not isinstance(r,list): print('tema sin mirar:',str(r)[:120]); return
-    r={d.get('id'):d.get('tema','') for d in r if isinstance(d,dict)}
+    r={d.get('id'):d for d in r if isinstance(d,dict)}
     for x in X:
-        if x['id'] in r: x['a']['tema']='' if r[x['id']]=='otro' else r[x['id']]
+        d=r.get(x['id'])
+        if d and 'irreal' in d: x['a'].update(tema='' if d.get('tema')=='otro' else d.get('tema',''),irreal=bool(d['irreal']),tonteria=d.get('tonteria') or 0,molde_tu=bool(d.get('molde_tu')))
+
+def juzga(a):
+    """Motivos para descartar una historia ya vista por Gemini. Lista vacía = cumple."""
+    return [m for m,c in [('no es de nuestro nicho',a.get('tema')==''),('no es inglés',a.get('idioma')!='en'),('no es animado',not a.get('animado')),('sin narrador',not a.get('narrado')),('habla de «tú»',a.get('persona')=='second' or a.get('molde_tu')),('mágica o imposible',a.get('irreal')),('animal de protagonista',a.get('protagonista_animal')),('videojuego',re.search('roblox|minecraft|lego|gta|grand',str(a.get('juego') or ''),re.I)),('película o serie',a.get('clip_de_pelicula_o_serie')),('caso real',a.get('caso_real_con_nombres_o_fechas')),('muy largo',(a.get('segundos') or 0)>130)] if c]
+
+def probar():
+    """Pasa por el filtro ejemplos que el usuario ya juzgó (ejemplos.json: id -> [debe pasar, qué es]). Repetir hasta que no falte ninguno."""
+    E=lee('ejemplos',{}); M=lee('analisis_ejemplos',{}); F=[i for i in E if i not in M][:5]
+    def f(i):
+        a=gem([{"file_data":{"file_uri":"https://www.youtube.com/watch?v="+i}},{"text":PV}],40); return i,a[0] if isinstance(a,list) else a
+    with T(5) as ex: R=dict(ex.map(f,F))
+    for i,a in R.items():
+        if 'error' in a: print('sin ver',i,a['error'])
+    M.update({i:a for i,a in R.items() if 'error' not in a}); nicho([dict(id=i,a=a) for i,a in M.items()]); pon('analisis_ejemplos',M); mal=0
+    for i,(debe,que) in E.items():
+        if i not in M: continue
+        a=M[i]; no=juzga(a); ok=(not no)==debe; mal+=not ok
+        print('bien' if ok else 'MAL ',i,que,'| tema',a.get('tema'),'| irreal',a.get('irreal'),'| tontería',a.get('tonteria'),'|',', '.join(no) or 'CUMPLE')
+    print('mal:',mal,'· faltan por ver:',sum(i not in M for i in E))
 
 def analizar():
     K=lee('candidatos',[]); t=time.time()
@@ -160,8 +186,8 @@ def analizar():
     for x in K:
         a=x.get('a') or {}; 
         if not a or 'error' in a: continue
-        no=[m for m,c in [('no es de nuestro nicho',a.get('tema')==''),('no es inglés',a.get('idioma')!='en'),('no es animado',not a.get('animado')),('sin narrador',not a.get('narrado')),('habla de «tú»',a.get('persona')=='second'),('sin delito ni trampa',not a.get('delito_o_trampa')),('no podría pasar',(a.get('posible') or 0)<4),('infantil',a.get('para_ninos_pequenos')),('animal de protagonista',a.get('protagonista_animal')),('videojuego',re.search('roblox|minecraft|lego|gta|grand',str(a.get('juego') or ''),re.I)),('película o serie',a.get('clip_de_pelicula_o_serie')),('caso real',a.get('caso_real_con_nombres_o_fechas')),('muy largo',(a.get('segundos') or 0)>130)] if c]
-        x['no']=no; x['nota']=round(x['pt']+.15*a.get('absurdo_visible',0)+.1*a.get('giro_final',0)-.9*len(no)+.05*(a.get('posible') or 0),2)
+        no=juzga(a)
+        x['no']=no; x['nota']=round(x['pt']+.12*a.get('tonteria',0)+.08*a.get('absurdo_visible',0)+.1*a.get('giro_final',0)-.9*len(no)+.05*(a.get('posible') or 0),2)
     C=lee('canales',{})
     for x in P:  # aprende: el canal que da vídeos que no valen baja puesto
         if any(m in x.get('no',[]) for m in ('no es inglés','no es animado','videojuego','película o serie','infantil')) and x['c'] in C: C[x['c']]['enc']=max(0,C[x['c']].get('enc',5)-1.5)
@@ -206,4 +232,4 @@ def informe():
     for x in K:
         if x.get('no') or x in B[:3] or x in Q: V[x['id']]=HOY
     pon('vistos',V); print('\n'.join(L))
-if __name__=='__main__': {'mirar':mirar,'canales':canales,'analizar':analizar,'copias':copias,'informe':informe}[sys.argv[1]]()
+if __name__=='__main__': {'mirar':mirar,'canales':canales,'analizar':analizar,'copias':copias,'informe':informe,'probar':probar}[sys.argv[1]]()
