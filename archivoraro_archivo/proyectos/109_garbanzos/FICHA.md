@@ -1,0 +1,7 @@
+# 109 · EL CAMIÓN DE GARBANZOS (idea AH1)
+**Estado (30-12-2026): guion v2 enviado al usuario. FALTA SU «SÍ». Después: bocetos → su «sí» → su MP3 → vídeo entero.**
+Original: https://www.youtube.com/shorts/u6CeN9218iQ (2 M). Copia en español de 3.500 visitas: https://www.youtube.com/shorts/uQXSYyi5kjA
+Guion, planos, reparto y lógica: `archivoraro_archivo/textos/guion_109_garbanzos.txt`.
+Norma del usuario para este vídeo: planos MÁS ABIERTOS (personaje, objeto y sitio enteros; ≈40 % del alto); los cortes no son el problema (máx. 2).
+La parte de arriba de la carga NO se ve hasta que ella levanta el dedo.
+Dijo de la idea: «La primera está bien.»

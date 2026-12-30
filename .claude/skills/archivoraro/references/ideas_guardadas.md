@@ -15,11 +15,10 @@ FILTRO: inventadas, nada de casos reales conocidos; gancho con una imagen absurd
 
 ## 🏆 LAS MEJORES (se actualiza tras CADA búsqueda; orden de más a menos)
 Pedido por el usuario el 30-12-2026: «En cada búsqueda ve guardando las mejores». Aquí solo las que cumplen: tontería visible que PODRÍA PASAR DE VERDAD + delito + 500 mil o más. Al hacer una o rechazarla, quitarla de aquí.
-1. **El policía que dejó escapar al contrabandista** (AH1) · 2 M [u6CeN9218iQ] · OJO: ya hay copia en español de 3.500 visitas [uQXSYyi5kjA].
+1. **[ELEGIDA PARA EL 109]** **El policía que dejó escapar al contrabandista** (AH1) · 2 M [u6CeN9218iQ] · OJO: ya hay copia en español de 3.500 visitas [uQXSYyi5kjA].
 2. **Los cinco del collarín** (Z1) · 2,1 M [JC9CtZB3VGA] · guardada por él.
 3. **Las duchas frías** (AC1) · 6,1 M [UH1mZkzueCw] · guardada por él.
 4. **La pistola vacía** (AF2) · 931 mil [ueDNtxIwkXg].
-5. **El agujero bajo el cajero** (AH2) · 1,5 M [WMP9nJv8Ucw] · repite cajero (108).
 6. **El del chaleco amarillo** (AC2) · 2,4 M [2uoZ_JqD4S4].
 7. **El preso del jabón** (AG2) · 1 M [ZId3NDYGhg0].
 8. **La casa de colores** (AF3) · 745 mil [51rXQTYcWrc] · repite pintura.
@@ -406,6 +405,6 @@ Sin copia vista en español en YouTube; TikTok por dentro sin mirar. Sin respues
 
 ## ⭐ Tanda 106 (30-12-2026) · trucos que podrían pasar de verdad
 - **AH1. EL POLICÍA QUE DEJÓ ESCAPAR AL CONTRABANDISTA (recomendada).** 2 M · Reveliqs (1,22 mil subs) [u6CeN9218iQ], unas 121 palabras, 3D cabeza blanca. Sabe que hay una caja de relojes robados bajo la grava y le deja marchar: «Tranquilo, nos la va a desenterrar él.» Corta la autovía y le manda por el camino de baches; «¡Qué idiotas!»; al final le espera y señala: la caja está ARRIBA del todo; «¡Imposible! ¡La enterré en el fondo!»; con cada bache las piedras pequeñas se cuelan debajo (efecto nuez de Brasil, real); «Gracias por desenterrarla.» Español: 9 búsquedas; UNA copia, casi palabra por palabra, 3.500 visitas, mr_nino (57 subs) [uQXSYyi5kjA]. También francés [0E6DKN3Hfs0] y ruso [_y-LT4ra2gs].
-- **AH2. EL AGUJERO BAJO EL CAJERO.** 1,5 M · itsKarl3d (36,2 mil) [WMP9nJv8Ucw], 0:52. Cava solo cuando alguien pulsa botones, para que no se oiga; mete la tierra en sacas del banco; el cajero es de acero por debajo; cae un billete por una rendija y pone un cubo; el guardia abre una saca y sale tierra; él le da el cubo: «Soy el nuevo técnico.» Gana 12 dólares y un puesto en el banco. Español: 7 búsquedas, nada. Pega: otro cajero.
+- **AH2. EL AGUJERO BAJO EL CAJERO. RECHAZADA («es otro tipo de historia, de if you…»).** 1,5 M · itsKarl3d (36,2 mil) [WMP9nJv8Ucw], 0:52. Cava solo cuando alguien pulsa botones, para que no se oiga; mete la tierra en sacas del banco; el cajero es de acero por debajo; cae un billete por una rendija y pone un cubo; el guardia abre una saca y sale tierra; él le da el cubo: «Soy el nuevo técnico.» Gana 12 dólares y un puesto en el banco. Español: 7 búsquedas, nada. Pega: otro cajero.
 - **AH3. ARRANCÓ LOS POSTES DEL BANCO (en espera, 473 mil).** WillyWorksStory (609 subs) [9RAOG4Szx0o], 1:45. El manitas arranca los postes de acero y echa «gachas» bajo las losas; el director: «Les has hecho un autoservicio a los ladrones» y le despide; pasan una banda de música y bicis; el viernes el camión robado se hunde: hormigón que cede con peso (real, aeropuertos). Español: 5 búsquedas, nada.
 - FUERA por copiadas: la Gioconda del más listo del mundo, 3,8 M [SUvfyUGZmhE] (7,6 M en español [X6I4AHp-zvs]); zanja contra la policía, 4,4 M [ZxL7TCc3bWE] (34 mil [Tr-Xd29zP4M]). No llegan: tapió su fuga con azúcar 30 mil [aKhMceBQCXw]; retrasa el reloj del pueblo 27 mil [ZWTv9CCiDuM]; puerta pintada en el acantilado 18 mil [v8OJ2mz-kNs]; mimo 22 mil [VHsR6hbo4sQ].
