@@ -35,10 +35,13 @@ def mundo_a(t, s):
     k = cam_a(t); k["salta"] = salta_a(t); s.ex["camion"] = k; s.k_a = k
     s.ex["barrera"] = round(bar_a(t), 4); s.ex["conos"] = round(ss(T_CON_a - .30, T_CON_a, t), 4) if t < T_CON_a else 1; s.ex["viento"] = .6
     s.ex["patrulla"] = dict(luces=1)
+    if t < D_PIC: d = math.dist(pica_a(t, vista_a(t))[:3], c_a.punto(k, [0, 1.3, 0])); s.ex["foco"] = [round(max(17, d * 1.3), 2), round(max(90, d * 3.2), 2), 4.6]      # desde el cielo, el camión nítido
     if visto(t, T_CRI_a + .2, T_MAD_a + .2):      # dos destellos en la maleta
+        hal = ss(T_CRI_a + .12, T_CRI_a + .50, t) * (1 - ss(T_MAD_a - .10, T_MAD_a + .25, t))
+        if hal > .01: s.fx.append(dict(t="halo109", q=[r3(c_a.punto(k, [-1.03 + a * .60, 1.50 + b * .40, 1.22])) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], a=round(hal * (.80 + .20 * math.sin((t - T_CRI_a) * 7.5)), 3)))
         for t0, dx, dy in ((JOY_a - .08, .30, .30), (BAJ_a + .30, -.34, .12), (DIE_a + .35, .10, .34)):
             u = (t - t0) / .55
-            if 0 < u < 1: s.ob.append(dict(k="brillo", p=c_a.punto(k, [-1.55 + dx, 1.50 + dy, 1.22]), s=round(.75 * hop(u) + .01, 3), o=round(.85 * hop(u), 3), c="#fff3c0"))
+            if 0 < u < 1: s.ob.append(dict(k="brillo", p=c_a.punto(k, [-1.03 + dx, 1.50 + dy, 1.22]), s=round(.75 * hop(u) + .01, 3), o=round(.85 * hop(u), 3), c="#fff3c0"))
 # ================= LA BARRERA =================
 def bar_a(t): return kl(t, [(-.5, .22), (0, .38), (.62, .62), (1.45, .985), (99, .985)]) + .035 * golpe(t, 1.45, 4, 15)
 def pesa_a(t, q=.86): a = rad(78 * bar_a(t)); return [6.17, 1.05 - q * math.sin(a) + .13 * math.cos(a), 5.0 + q * math.cos(a) + .13 * math.sin(a)]
@@ -128,11 +131,18 @@ FA += [mundo_a, sarg_a, comp_a, ladr_a]
 # ================= CÁMARA: una sola lista de llaves =================
 def kY_a(t, p, l, fov): d = [l[i] - p[i] for i in range(3)]; return t, list(p) + [math.degrees(math.atan2(d[0], -d[2])), math.degrees(math.atan2(d[1], math.hypot(d[0], d[2]))), fov]
 def tr_a(t, a, l, y): k = cam_a(t); p = c_a.punto(k, [a, 0, l]); return [p[0], c_a.suelo(p[0], p[2]) + y, p[2]]      # sitio respecto al camión: a metros por delante, l hacia la ventanilla
-KC_a = [(-1.0, [9.35, 3.5, 6.7, -66, -20.4, 59]), (0, [9.15, 3.3, 7.0, -64.5, -19.8, 58.5]), (1.25, [9.0, 2.98, 8.0, -57.5, -16.6, 57.5]), (LLE_a - .20, [7.8, 2.2, 10.9, -35, -8.2, 54]), kY_a(JOY_a + .20, (6.4, 1.8, 12.3), (3.6, 1.55, 4.4), 52), kY_a(DIE_a + .2, (5.6, 1.6, 12.5), (4.1, 1.55, 4.0), 52),
-    kY_a(PAL_a, (8.2, 1.45, 12.5), (8.3, 1.62, 6.0), 52), kY_a(F3_a, (8.9, 1.35, 12.3), (8.85, 1.60, 6.4), 52), kY_a(V5_a + .2, (9.0, 1.35, 11.9), (8.92, 1.58, 6.4), 52), kY_a(SAC_a, (9.1, 1.36, 12.0), (9.0, 1.58, 6.4), 52), kY_a(T_COG_a + .1, (8.15, 1.42, 11.8), (7.75, 1.62, 6.2), 52),
+KC_a = [(-1.0, [9.35, 3.5, 6.7, -66, -20.4, 59]), (0, [9.15, 3.3, 7.0, -64.5, -19.8, 58.5]), (1.25, [9.0, 2.98, 8.0, -57.5, -16.6, 57.5]), (LLE_a - .20, [7.8, 2.2, 10.9, -35, -8.2, 54]), kY_a(JOY_a + .20, (5.8, 1.8, 13.1), (3.3, 1.55, 4.4), 52), kY_a(DIE_a + .2, (5.1, 1.6, 13.2), (3.9, 1.55, 4.0), 52),
+    kY_a(PAL_a, (8.2, 1.45, 12.5), (8.3, 1.62, 6.0), 52), kY_a(F3_a, (8.9, 1.35, 12.3), (8.85, 1.60, 6.4), 52), kY_a(V5_a + .2, (9.0, 1.35, 11.9), (8.92, 1.58, 6.4), 52), kY_a(QUE5_a + .10, (9.62, 1.50, 9.95), (9.62, 1.52, 6.5), 50), kY_a(EL5_a + .10, (9.60, 1.50, 9.85), (9.60, 1.52, 6.5), 50), kY_a(T_COG_a + .1, (8.15, 1.42, 11.8), (7.75, 1.62, 6.2), 52),
     kY_a(SCR_a, (9.2, 1.5, 11.2), (8.7, 1.95, 4.6), 52), kY_a(DIA_a + .05, (10.0, 1.65, 11.4), (9.5, 1.85, 4.6), 53), kY_a(COR_a + .12, (14.6, 2.0, 12.6), (15.0, 1.6, 4.0), 54), kY_a(FAU_a, (15.5, 3.6, 13.7), (15.9, 1.2, 3.6), 54),
-    kY_a(CAM_a, (15.9, 6.4, 16.6), (16.2, .8, 3.0), 56), kY_a(V8_a + .2, (17.2, 5.0, 18.2), (16.9, 1.0, 5.2), 54), kY_a(CLA_a + .25, tr_a(CLA_a + .25, 6.2, 6.4, 2.6), tr_a(CLA_a + .25, -.2, .4, 1.7), 53), kY_a(LLO_a + .2, tr_a(LLO_a + .2, 7.0, 5.4, 1.7), tr_a(LLO_a + .2, -1.4, .2, 2.05), 53), kY_a(T_C1, tr_a(T_C1, 7.0, 5.4, 1.5), tr_a(T_C1, -2.3, -.1, 2.0), 53), kY_a(T_C1 + .7, tr_a(T_C1 + .7, 7.2, 5.2, 1.5), tr_a(T_C1 + .7, -2.3, -.1, 2.0), 53)]
+    kY_a(CAM_a, (15.9, 6.4, 16.6), (16.2, .8, 3.0), 56), kY_a(V8_a + .2, (17.2, 5.0, 18.2), (16.9, 1.0, 5.2), 54), kY_a(CLA_a + .25, tr_a(CLA_a + .25, 6.2, 6.4, 2.6), tr_a(CLA_a + .25, -.2, .4, 1.7), 53), kY_a(LLO_a - .05, tr_a(LLO_a - .05, 6.6, 5.6, 2.0), tr_a(LLO_a - .05, .4, .5, 2.15), 53), kY_a(LLO_a + .62, tr_a(LLO_a + .62, 4.35, 4.05, 2.35), tr_a(LLO_a + .62, 1.45, 1.05, 2.42), 50), kY_a(T_C1, tr_a(T_C1, 4.15, 3.85, 2.35), tr_a(T_C1, 1.45, 1.05, 2.42), 50), kY_a(T_C1 + .7, tr_a(T_C1 + .7, 4.1, 3.8, 2.35), tr_a(T_C1 + .7, 1.45, 1.05, 2.42), 50)]
+D_PIC, ALTO_a, LEJ_a = 1.42, 46.0, (15.0, 34.0)      # EL PICADO (él: «Hazlo así», gancho del original): empieza en el cielo y cae junto al sargento en una sola toma
+def pica_a(t, v):
+    if t >= D_PIC: return v
+    u = max(0, t) / D_PIC; w = u * 1.30 if u < .54 else 1 - 1.30 / (2 * .46) * (1 - u) ** 2 * .9983; w = min(1, w)      # la altura baja por proporción: el camión crece cada vez más deprisa y frena al final
+    h1 = 2.98; q = (h1 * (ALTO_a / h1) ** (1 - w) - h1) / (ALTO_a - h1); p = [v[0] + (LEJ_a[0] - v[0]) * q, v[1] + (ALTO_a - h1) * q, v[2] + (LEJ_a[1] - v[2]) * q]
+    y1, q1 = ang(v)[1:3]; ob = (2.2, 1.2, 3.4); y0, q0 = ang(p + list(ob) + [50, 0])[1:3]; e = sua(lin(.42, 1, u)); y, c = y0 + (y1 - y0) * e, q0 + (q1 - q0) * e
+    return p + [p[0] + math.sin(y) * math.cos(c) * 5, p[1] + math.sin(c) * 5, p[2] - math.cos(y) * math.cos(c) * 5] + [48 + (v[6] - 48) * e, 0]
 def vista_a(t):
     G = [math.exp(-(j / 3.4) ** 2) for j in range(-7, 8)]; Q = [kl(t + .06 * j, KC_a) for j in range(-7, 8)]; k = [sum(g * q[i] for g, q in zip(G, Q)) / sum(G) for i in range(6)]; y, q = rad(k[3]), rad(k[4]); p = k[:3]
     return p + [p[0] + math.sin(y) * math.cos(q) * 5, p[1] + math.sin(q) * 5, p[2] - math.cos(y) * math.cos(q) * 5] + [k[5], 0]
-PLA += [(0, 0, vista_a, {})]
+PLA += [(0, 0, lambda t: pica_a(t, vista_a(t)), {})]
