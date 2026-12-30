@@ -9,7 +9,7 @@ const E = process.env, D = E.WS || process.cwd(), mode = process.argv[2] || 'pru
 const ARGS = E.GPU === '1' ? ['--ignore-gpu-blocklist', '--enable-gpu', '--allow-file-access-from-files'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files'];
 const url = f => 'file:///' + path.join(D, f).replace(/\\/g, '/').replace(/^\/+/, '');
 // la huella lleva también el código que dibuja: si cambia un decorado o un personaje, se repinta
-const COD = md5(['scene109.js', 'escenario109.js', 'comp109.html', 'pjn.js', 'fx109.js', 'chars109_2d.js', 'pinta109.js','objetos109.js','vida109.js','ayudas109.js','salas109.js'].map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'));
+const COD = md5(['scene109.js', 'escenario109.js', 'comp109.html', 'pjn.js', 'fx109.js', 'chars109_2d.js', 'pinta109.js','objetos109.js','vida109.js','ayudas109.js','salas109.js','acabado109.js','carga109.js','tex109.js','reparto109_v3.js'].map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n'));
 const S = JSON.parse(fs.readFileSync(path.join(D, E.FR || 'fV.json'), 'utf8')).map((s, i) => [s.idx ?? i, s]).filter(([i]) => i >= +(E.A ?? 0) && i <= +(E.B ?? 1e9)).filter((x, j) => j % +(E.K || 1) === +(E.I || 0));
 const fic = i => path.join(OUT, `f_${String(i).padStart(6, '0')}`), hu = s => md5(COD + JSON.stringify(s)), hecho = ([i, s]) => fs.existsSync(fic(i) + '.' + EXT) && fs.existsSync(fic(i) + '.h') && fs.readFileSync(fic(i) + '.h', 'utf8') === hu(s);
 async function pinta(list) {
