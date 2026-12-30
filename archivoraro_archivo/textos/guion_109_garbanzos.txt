@@ -1,4 +1,4 @@
-109 «EL CAMIÓN DE PATATAS» · GUION v4 (patatas: el usuario pidió «algo que se pueda llevar en un camión») · v3 (30-12-2026). El usuario mandó hacer el vídeo con el v2 («Haz el vídeo, mira su guion y cómo lo presenta»). v3 = café → helado y baúl → maleta roja, porque el policía del original lleva un café y su caja es un cofre (visto en sus fotogramas).
+109 «EL CAMIÓN DE PATATAS» · GUION v5, APROBADO («Sí» a los dos últimos cambios, 30-12-2026) · v4 (patatas: el usuario pidió «algo que se pueda llevar en un camión») · v3 (30-12-2026). El usuario mandó hacer el vídeo con el v2 («Haz el vídeo, mira su guion y cómo lo presenta»). v3 = café → helado y baúl → maleta roja, porque el policía del original lleva un café y su caja es un cofre (visto en sus fotogramas).
 Título: Dejó escapar al ladrón… sabiendo dónde llevaba las joyas.
 
 === TEXTO PARA ELEVENLABS («Stickmans», estabilidad «Natural») ===
@@ -10,7 +10,7 @@ Su compañero ya tiene la pala en la mano:
 
 Y ella, con su helado:
 
-[calm] «Tranquilo… que me las trae él.»
+[calm] «Tranquilo… que ya las saca él.»
 
 Sin las joyas no hay delito, y sacarlas a pala son dos días. Así que corta la autovía… y lo manda por el camino viejo.
 
@@ -22,7 +22,7 @@ Un pastor le señala el camión, y él saluda. Una abuela le señala el camión,
 
 Lo señala hasta un cura en bicicleta… y el ladrón ya se cree famoso.
 
-Pero al final del camino está la sargento. Ha venido por la autovía vacía, y el helado ni se ha derretido.
+Pero al final del camino está la sargento. Y el helado ni se ha derretido.
 
 Él la reta a registrarlo entero, y ella solo levanta un dedo.
 

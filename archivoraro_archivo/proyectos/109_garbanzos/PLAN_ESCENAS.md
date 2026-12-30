@@ -14,7 +14,7 @@ Dos cortes: T_C1 = ini(9) − 0,1 y T_C2 = ini(18) − 0,1. Tres archivos: `esce
 | 11 | abuela tendiendo: se le caen las pinzas, señala arriba; él le tira un beso; la sábana sale volando | sigue |
 | 12 | el cura pedalea al lado, señala arriba y casi se cae; el ladrón se pone las gafas de sol, firma en el aire, reverencia | delante del camión, los dos en cuadro |
 | 13 | frenazo, polvo; se despeja y ahí está ella, sentada bajo la sombrilla con el helado, coche patrulla cruzado | el polvo se abre; plano ancho |
-| 14 | la autovía recta y vacía llega justo allí; una gota de helado que ella recoge a tiempo; el compañero, mareado, sale del coche | sube y enseña la autovía vacía en paralelo, y vuelve |
+| 14 | (la voz solo dice «Y el helado ni se ha derretido»: lo de la autovía vacía se tiene que entender en la IMAGEN) la autovía recta y vacía llega justo allí; una gota de helado que ella recoge a tiempo; el compañero, mareado, sale del coche | sube y enseña la autovía vacía en paralelo, y vuelve |
 | 15 | el encuadre del original: ella entera a la izquierda, él en la ventanilla o apoyado en la puerta, brazos abiertos, «registra, registra». Ella levanta UN dedo hacia arriba | fijo casi, ≈40 % |
 | 16 | la cámara sigue el dedo, sube por la caja del camión y descubre la maleta roja encima de todo, brillando al sol, con el collar colgando | sube y rodea |
 | 17 | el ladrón (habla) se agarra el pelo, se le caen las gafas; ella muerde el cucurucho | baja con él, los dos y la maleta en el mismo plano |
