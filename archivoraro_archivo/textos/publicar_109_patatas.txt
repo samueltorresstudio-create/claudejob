@@ -20,4 +20,4 @@ Dejó escapar al ladrón… sabiendo dónde llevaba las joyas
 COMENTARIO PARA FIJAR:
 Tú eres el sargento: ¿registras el camión a pala o lo dejas ir?
 
-PORTADA: pendiente (109_garbanzos/portada/portada_109.jpg)
+PORTADA: proyectos/109_garbanzos/portada/portada_109.jpg (1080x1920, sin rótulo). No sale de un segundo del vídeo: es una foto aparte (portada/estado.json con stills.js).
