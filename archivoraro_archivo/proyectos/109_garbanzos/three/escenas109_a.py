@@ -38,10 +38,11 @@ def mundo_a(t, s):
     if t < D_PIC: d = math.dist(pica_a(t, vista_a(t))[:3], c_a.punto(k, [0, 1.3, 0])); s.ex["foco"] = [round(max(17, d * 1.3), 2), round(max(90, d * 3.2), 2), 4.6]      # desde el cielo, el camión nítido
     if visto(t, T_CRI_a + .2, T_MAD_a + .2):      # dos destellos en la maleta
         hal = ss(T_CRI_a + .12, T_CRI_a + .50, t) * (1 - ss(T_MAD_a - .10, T_MAD_a + .25, t))
-        if hal > .01: s.fx.append(dict(t="halo109", q=[r3(c_a.punto(k, [-1.03 + a * .60, 1.50 + b * .40, 1.22])) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], a=round(hal * (.80 + .20 * math.sin((t - T_CRI_a) * 7.5)), 3)))
+        # centro exacto de la maleta en el camión: BXC -1,20 · BY 1,12 + 0,375 · cara de delante z 1,0 (salas109.js)
+        if hal > .01: s.fx.append(dict(t="halo109", q=[r3(c_a.punto(k, [-1.20 + a * .612, 1.495 + b * .412, 1.0])) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], a=round(hal * (.80 + .20 * math.sin((t - T_CRI_a) * 7.5)), 3)))
         for t0, dx, dy in ((JOY_a - .08, .30, .30), (BAJ_a + .30, -.34, .12), (DIE_a + .35, .10, .34)):
             u = (t - t0) / .55
-            if 0 < u < 1: s.ob.append(dict(k="brillo", p=c_a.punto(k, [-1.03 + dx, 1.50 + dy, 1.22]), s=round(.75 * hop(u) + .01, 3), o=round(.85 * hop(u), 3), c="#fff3c0"))
+            if 0 < u < 1: s.ob.append(dict(k="brillo", p=c_a.punto(k, [-1.20 + dx, 1.495 + dy, 1.02]), s=round(.75 * hop(u) + .01, 3), o=round(.85 * hop(u), 3), c="#fff3c0"))
 # ================= LA BARRERA =================
 def bar_a(t): return kl(t, [(-.5, .22), (0, .38), (.62, .62), (1.45, .985), (99, .985)]) + .035 * golpe(t, 1.45, 4, 15)
 def pesa_a(t, q=.86): a = rad(78 * bar_a(t)); return [6.17, 1.05 - q * math.sin(a) + .13 * math.cos(a), 5.0 + q * math.cos(a) + .13 * math.sin(a)]
