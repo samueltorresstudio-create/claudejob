@@ -25,3 +25,9 @@ Si YouTube contesta 429, NO insistir ese día ni buscar otra forma de entrar: se
 
 ## Lo que no puede hacer
 No ve todo YouTube: ve los 15 últimos vídeos de los canales vigilados y unas 5 búsquedas al día. No mira TikTok ni Instagram. Lo de «en español no hay» es entre los títulos mirados.
+
+## Búsqueda a fondo (cuando pida «minas de oro» o el día salga flojo)
+Lo que mejor encuentra (30-12-2026): WebSearch con `allowed_domains: youtube.com` y frases como «why did this prisoner every day guards laughed animation». Saca canales pequeños con nuestro molde que la búsqueda de YouTube no enseña. Después:
+1. `python3 mirar_id.py ID…` visitas, fecha y duración de esos vídeos. 2. `python3 sembrar.py ID…` y `radar.py canales`. 3. `python3 hondo.py` lee unos 48 Shorts por canal y guarda en `hondo.json`. 4. `python3 ver.py ID…` Gemini los ve y pasa el filtro (tras unos 12 vídeos seguidos contesta 429 y no vuelve en un buen rato). 5. Copias en español con `radar.busca(frase,'','es','ES')` y WebSearch.
+Buscar en YouTube ordenando por visitas (parámetro sp) devolvió 0: no usarlo.
+**Antes de enseñar nada:** `grep` del objeto clave en CONTEXTO.md, `quejas_usuario.md` y `textos/ideas*`: el 30-12 cuatro de las mejores ya estaban hechas, vistas o rechazadas.

@@ -13,10 +13,17 @@ FILTRO: inventadas, nada de casos reales conocidos; gancho con una imagen absurd
 **⛔ TEMA OBLIGATORIO (26-12-2026): robos y atracos, bombas, guerras, secuestros.** Se tiene que notar en la PRIMERA frase. «Original» es la forma de hacerlo, no cambiar de tema.
 
 
+## ⛏️ LAS 3 MINAS DE ORO (30-12-2026, noche) · «Haz un análisis a fondo y encuentra 3 minas de oro»
+Enseñadas; a la espera de que elija para el 110. Son originales ya vistos en tandas anteriores, pero con versión NUEVA, de GUERRA. Motivo: en su canal, los 4 vídeos de más de 600 mil son de soldados con truco absurdo (86 fusil al dedo 4,3 M · 82 marionetas 3,2 M · 80 «más IQ» 2,1 M · 25 fusiles 640 mil); de robos y cárceles, lo mejor es 313 mil. OJO: también hay de soldados con 24-80 mil, así que es una pista, no una garantía.
+- **MO1. EL PRISIONERO DE LA DUCHA FRÍA (recomendada).** Original AC1, 6,2 M en 14 días [https://www.youtube.com/shorts/UH1mZkzueCw], 1:11. Español: nadie la cuenta (solo el dato de Alcatraz). NUESTRA: soldado prisionero en un campo en una isla; suplica al enemigo que le quite el agua caliente; se ríen; luego pide quitar la manta, dormir con la ventana abierta y bañarse con cubitos; le hacen apuestas y el comandante lo enseña a las visitas. Una noche de niebla, la litera vacía y el agua helada por la que «nadie aguanta ni un minuto». Final: el comandante se mete a por él, sale tiritando… y ha cortado él mismo el agua caliente. Título: «Le pidió al enemigo ducharse con agua fría».
+- **MO2. EL SOLDADO DEL PEAJE.** Original AC2, 2,6 M en 7 días [https://www.youtube.com/shorts/2uoZ_JqD4S4], 1:07. Español: 5 pequeñas del aparcamiento del zoo, la mayor 26 mil [aElHsIC5oB8]; en guerra, ninguna vista. NUESTRA: un soldado pone una barrera en un puente entre dos ejércitos y cobra una moneda a todo el que cruza; paga hasta el general, y un tanque pide cambio; los dos bandos le llevan café. Un día no está y la barrera queda bajada: los dos ejércitos parados, esperando para pagar. «¿Vuestro soldado?» «Creíamos que era vuestro.» Final: era el panadero del pueblo; con las monedas ha comprado el puente. Título: «Cobró peaje a los dos ejércitos».
+- **MO3. LA ALFOMBRA ROJA (AH3, postes del banco).** 486 mil en 6 días, 1:45 [https://www.youtube.com/shorts/9RAOG4Szx0o]: roza el mínimo de 500 mil, y ya casi no sube (473 → 484 → 486 mil hoy). Español: nada. La versión, en LAS MEJORES 1b.
+- **QUEMADAS HOY (no proponer):** Z1 el collarín, en español ya tiene 995 mil [H2qJtGI5Jl0] (avisado al usuario) · guisantes en la pared de la celda, 1,3 M en español [WdRZt8tDWZQ] · cabeza de papel y francotirador = nuestro 82 · herrero y tambor con guisantes, 89 mil y 100 mil [XgdCR59mb-w, aJ8D2xBM8Uk], y ya rechazada · serpentina, 436 mil [ca_Q45HdonM] · fusil de las latas y potro: ya vistos por él.
+
 ## 🏆 LAS MEJORES (se actualiza tras CADA búsqueda; orden de más a menos)
 Pedido por el usuario el 30-12-2026: «En cada búsqueda ve guardando las mejores». Aquí solo las que cumplen: tontería visible que PODRÍA PASAR DE VERDAD + delito + 500 mil o más. Al hacer una o rechazarla, quitarla de aquí.
 1. **[ELEGIDA PARA EL 109]** **El policía que dejó escapar al contrabandista** (AH1) · 2 M [u6CeN9218iQ] · OJO: ya hay copia en español de 3.500 visitas [uQXSYyi5kjA].
-2. **Los cinco del collarín** (Z1) · 2,1 M [JC9CtZB3VGA] · guardada por él.
+2. **[YA EN ESPAÑOL con 995 mil: H2qJtGI5Jl0]** Los cinco del collarín (Z1) · 2,1 M [JC9CtZB3VGA] · guardada por él; avisado el 30-12.
 3. **Las duchas frías** (AC1) · 6,1 M [UH1mZkzueCw] · guardada por él.
 4. **La pistola vacía** (AF2) · 931 mil [ueDNtxIwkXg].
 6. **El del chaleco amarillo** (AC2) · 2,4 M [2uoZ_JqD4S4].
