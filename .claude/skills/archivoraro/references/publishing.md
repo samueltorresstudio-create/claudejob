@@ -17,9 +17,9 @@ Esta es la portada **rápida**, hecha a partir de un fotograma. Para «una buena
 Guárdalos en `<WS>/entregas/titulos_y_descripciones.txt` y dalos también en el chat dentro de bloques de código separados, listos para copiar (el usuario lo pide así).
 
 - **Título de YouTube**: gancho + «(Parte N)» en series. **Nunca hashtags ni emojis en el título.**
-- **Descripción de YouTube**: 2–3 frases que vendan el giro sin destriparlo, luego hashtags (`#shorts` + temáticos).
+- **Descripción de YouTube**: 2–3 frases que vendan el giro sin destriparlo, luego los tres hashtags fijos (norma al final).
 - **Etiquetas de YouTube** (el usuario las pide): una línea separada por comas, máx. 500 caracteres. Orden: tema exacto → «quién inventó / origen de…» → personaje/lugar/año → categoría (historia, curiosidades, datos curiosos) → canal (archivo raro, archivoraro) → shorts. Sin #.
-- **TikTok**: **corta, una línea y poco** (el usuario lo pide así): el gancho en una frase, sin emojis, y debajo 5–8 hashtags. Nada de párrafos ni listas de reglas.
+- **TikTok**: **corta, una línea y poco** (el usuario lo pide así): el gancho en una frase, sin emojis, y debajo los mismos tres hashtags. Nada de párrafos ni listas de reglas.
 
 ## Comentario fijado y constancia
 
@@ -37,3 +37,5 @@ Guárdalos en `<WS>/entregas/titulos_y_descripciones.txt` y dalos también en el
 **Pegar en YouTube (12-11-2026):** al copiar un bloque de código con el botón de copiar del chat y pegarlo en YouTube Studio, el título sale con fondo negro o «transparente» porque se pega con formato. Entrega SIEMPRE además un `.txt` de texto plano con `SendUserFile` (en el repo: `archivoraro_archivo/textos/publicar_NN_nombre.txt`) y recuerda: pegar sin formato (Ctrl+Mayús+V en ordenador; en el móvil, mantener pulsado → «Pegar como texto sin formato»).
 
 **Norma del usuario (30-12-2026): la descripción de los vídeos empieza como empieza el título**, con las mismas palabras, y desde ahí sigue la historia.
+
+**Norma del usuario (30-12-2026): hashtags SIEMPRE estos tres y ninguno más: `#shorts #animacion` + UNO del tema del vídeo** (`#carcel`, `#banco`, `#robo`, `#frontera`…). Igual en YouTube y en TikTok. Manda sobre cualquier lista de hashtags anterior.
