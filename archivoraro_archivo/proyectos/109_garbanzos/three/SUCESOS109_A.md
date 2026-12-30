@@ -27,6 +27,6 @@ Segundos con la voz PROVISIONAL; la fórmula manda (mismos nombres que en `escen
 | 20,9 → 24,3 | ini(8) → | ruedas en tierra y grava, traqueteo; botes de patatas a los 20,92 · 21,84 · 22,88 · 23,48 · 24,05 |
 | 21,53 · 21,86 · 22,14 | tw(8,"toca")−0,02 · tw(8,"claxon")+0,02 · +0,30 | CLAXON: tres pitidos (corto, corto, largo) tirando de la cadena |
 | 21,84 → 24,3 | tw(8,"claxon") → | carcajada del ladrón, más fuerte cuando asoma |
-| 22,38 | fin de "claxon" | asoma medio cuerpo por la ventanilla |
+| 22,56 | fin de "claxon"+0,20 | asoma medio cuerpo por la ventanilla |
 | 22,76 y cada 0,30 | fin de "claxon"+0,40 | palmadas en la chapa de la puerta |
 | 22,73 → | tw(8,"llorando")−0,25 | al fondo, el sargento dice adiós con el helado (nada que suene) |
