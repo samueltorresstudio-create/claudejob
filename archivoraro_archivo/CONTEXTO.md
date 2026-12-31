@@ -1542,3 +1542,4 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** 110, «Sí» a los bocetos; guion v1 enviado (`textos/guion_110_pin.txt`). PENDIENTE: su «sí» al guion, su MP3 y que mire TikTok.
 - **31-12-2026:** «Compara el guion con el suyo» → comparado con el original del wifi; propuesta v2 (el rico va a más, «¡Paga el tonto!»). PENDIENTE: que elija v1 o v2.
 - **31-12-2026:** «¿El principio es muy parecido?» → sí; propuesta v3 (cajero antes que el rico) y otro color de letras y mansión. PENDIENTE: su «sí».
+- **31-12-2026:** 110: guion FINAL dado; trono nuevo, casa con puerta (versión sencilla) y todo en morado. PENDIENTE: su visto bueno a trono y casa, su MP3, y los bocetos nuevos del guion final (cajero, langosta, champán, fuegos).

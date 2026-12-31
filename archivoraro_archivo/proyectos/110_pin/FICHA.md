@@ -1,5 +1,5 @@
 # 110 · EL PIN EN LA FACHADA (idea SC1)
-**Estado (31-12-2026): bocetos con su «sí» (cajero ya aprobado). GUION v1 escrito y enviado: `archivoraro_archivo/textos/guion_110_pin.txt`. Falta su «sí» al guion y su MP3. NADA animado.**
+**Estado (31-12-2026): GUION FINAL dado (arriba del todo en `archivoraro_archivo/textos/guion_110_pin.txt`). Trono y casa rehechos, letras y mansión en MORADO; espera su visto bueno a esas fotos y su MP3. NADA animado.**
 Modelo de ARRANQUE (no de historia): el viral de la clave del wifi pintada en la casa.
 
 ## Cómo están hechos los virales de la casa y el wifi (mirados fotograma a fotograma)
@@ -33,3 +33,7 @@ Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjet
 - 31-12-2026: «Lo del cajero te dije que estaba muy mal pero no que le pusieras tantísimos detalles» → cajero en su punto: letrero, pantalla con una sola frase, teclado, ranura con luz verde y salida de billetes. Fuera espejos, cámara, contactless, recibo, pegatina, menú, botones laterales, cartel de la caja fuerte, papelera y papeles del suelo.
 - 31-12-2026: «Sí» al cajero limpio y a escribir el guion → guion v1. Cambios que pide en los bocetos: más tarjetas en la nevera (`E10`), la tarjeta en la mano del rico (`E11`), cámara pequeña en el cajero, dos planos nuevos (frases 6 y 13). Ya resueltos: límite diario, por qué no la reconoce y por qué no denuncia. TikTok sigue sin mirar.
 - 31-12-2026: «Compara el guion con el suyo» → guion v2 propuesto (mismo archivo, al final). La v2 cambia bocetos: sin E8 ni E6; langosta, champán y fuegos nuevos. Espera su elección.
+- 31-12-2026: «modela el trono a más detallado y pulido, mira el sillón de masajes» → `three/trono110.js` (capitoné de cuero verde, marco curvo de oro, volutas con rubí, medallón del €, garras, corona).
+- 31-12-2026: «la pared que pinta es solamente la pared, en el original hay una puerta y cosas» → `three/casa110.js`: la pintada se PROYECTA sobre las piezas (materiales f…, textura pT). Primera versión con ventanas, sillares, ladrillo y flores: «No le pongas tantos detalles a la casa. Mira la original más o menos» → versión sencilla: puerta verde con marco, dos faroles, dos escalones, molduras y esquinas lisas, camino recto y buzón amarillo. Trazo de las letras más fino (GR .64) para que se vea la puerta.
+- Color: letras, brocha, botes y mansión en morado `#8a2be8` (antes rojo). Sin repintar en morado: E10 (brocha) y E8. E8, E6 y la cámara de seguridad ya no salen en el guion final.
+- FALTAN bocetos del guion final: vecino que prueba el cajero, langosta, camión de champán, fuegos, rico brindando. E11 cambia: la tarjeta la lleva el rico, con fuegos detrás.

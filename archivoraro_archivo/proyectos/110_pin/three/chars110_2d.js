@@ -51,7 +51,7 @@
   const arrugas = x => par(l => `<path d="M${r1(x.sp(l * 214))},${x.oy - 14} l${l * 34},-14 M${r1(x.sp(l * 216))},${x.oy + 14} l${l * 36},6" fill="none" stroke="#a49db4" stroke-width="11" stroke-linecap="round"/>`);
   const PEC = [[-196, 84], [-162, 104], [-222, 116], [196, 84], [162, 104], [222, 116]];
   // ================= PINTOR (pi) =================  gorro de papel de periódico, bigote como una brocha con la punta roja, mono azul de obrero manchado, lápiz en la oreja y arnés de cuerda
-  const PAP = '#f3ecd9', PAPO = '#c9bfa6', PAPT = '#8d8674', ROJ = '#e3202c', ROJL = '#ff6d6a', ROJO = '#a10f1c', AZ = '#2f74d0', AZL = '#6ea6ee', AZO = '#1c4c96';
+  const PAP = '#f3ecd9', PAPO = '#c9bfa6', PAPT = '#8d8674', ROJ = '#8a2be8', ROJL = '#c79bff', ROJO = '#4b0f94', AZ = '#2f74d0', AZL = '#6ea6ee', AZO = '#1c4c96';
   const mancha = (x, y, k, c = ROJ) => `<path transform="translate(${x},${y}) scale(${k})" d="M-30,-6 C-34,-30 -10,-38 4,-30 C24,-40 40,-20 32,-4 C44,10 28,28 12,24 C8,46 -6,48 -8,26 C-26,28 -40,12 -30,-6Z" fill="${c}"/>`;
   const renglon = (x0, y0, w, n, dy, r = 0) => `<g transform="rotate(${r},${x0},${y0})">` + [...Array(n)].map((_, i) => L(`M${x0},${y0 + i * dy} h${r1(w * (.72 + .28 * Math.abs(Math.sin(i * 2.7 + x0))))}`, PAPT, 9, .8)).join('') + '</g>';
   const lapiz = () => `<g transform="translate(996,694) rotate(28)">` + V('M-19,-190 H19 V70 H-19Z', '#f2b632', { w: 13, t: 8, d: L('M-7,-180 V60', '#ffe08a', 9) }) + V('M-19,-190 L0,-246 L19,-190Z', '#f3dcb4', { w: 12, t: 0 }) + V('M-20,62 H20 V96 H-20Z', '#e88a8a', { w: 12, t: 0 }) + '</g>';
