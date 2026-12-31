@@ -526,3 +526,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** «¿Te acuerdas del estilo de la frontera y eso?» (tras los números de la comisaría, el sofá y Correos). REGLA (A, ideas): molde frontera: mover poco a poco algo ENORME que nadie cree que se pueda mover, con vecinos sufriéndolo en cosas de cada día, y truco creíble. El papeleo y los funcionarios como chiste siguen vetados (28-12); se me pasó.
 
 - **31-12-2026, ideas:** «No molan. Cuando te dije en estilo no me refería a mover algo y eso» (el río y el cartel de la cárcel). REGLA (A, ideas): si pide «el estilo de» un vídeo, NO se copia su mecanismo (mover la frontera → mover un río). Lectura mía del estilo, por confirmar con él: una locura que todos tratan como si fuera normal, cada escena va a más, frases cortas de gente corriente y al final tenía su lógica.
+
+- **31-12-2026, ideas:** él mismo explicó el estilo (ladrón que mueve los muebles 1 cm). REGLA (A, ideas): pasar toda idea por «EL ESTILO, EXPLICADO POR ÉL» de `guion_estilo_absurdo.md`. Ya lo había dado el 26-12 y estaba escrito: leer ese archivo ANTES de inventar, no después de cinco rechazos.
