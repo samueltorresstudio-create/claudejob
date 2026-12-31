@@ -1,7 +1,7 @@
 # escenas110_b.py — (lo carga escenas110.py) PARTE B, frases 6 a 10, de T_AB (19,00) a T_BC (37,00). UN solo viaje de cámara, sin cortes. Todo nombre propio acaba en _b.
 # Recorrido: trono del rico → jardín (piscina, barbacoa, banda) → el pintor y el vecino → la acera (la tarjeta y la langosta) → al otro lado de la calle (camión, champán) → fuegos.
 # PARA LA PARTE C: el cielo sigue vivo después de T_BC con fuegos_b(t) (hasta T_BC + 2,5 s); basta s.ex["fuegos"] = fuegos_b(t) + los tuyos. En T_BC quedan: ri, v12, v11, v16, v06 (posiciones de G7).
-# (con los niños n01 y n02 en la acera, x 1,72 y −1,18, z 21,4, de espaldas; si no están aún en MD, no salen)
+# (con los niños n01 y n02 en la acera, x 1,72 y −1,18, z 21,4, de espaldas; siguen vivos con ninos_b(t, s) hasta que se vuelvan hacia él: llámala desde C)
 # ================= MOMENTOS =================
 JAR_b, PIS_b, BAR_b, HAS_b, BAN_b, F6_b = tw(6, "jardín"), tw(6, "piscina"), tw(6, "barbacoa"), tw(6, "hasta"), tw(6, "banda"), ult(6)
 Q7_b, TI_b, IMP_b, FI_b, NAD_b, FN_b, PT_b, TON_b, F7_b = ini(7), tw(7, "ti"), tw(7, "importa"), tw(7, "importa", 0, True), tw(7, "para"), tw(7, "nada", 0, True), tw(7, "paga"), tw(7, "tonto"), ult(7)
@@ -28,9 +28,9 @@ def alt_b(a, b, d, A, B, m=.03): n = max(1, int((b - a) / d)); return [(a + (b -
 aire_b = lambda u, a=-60, b=60, h=0: dict(hip=[0, h], L=[a, round(-150 * u, 1)], R=[b, round(-90 * u, 1)], rotL=round(26 * u, 1), rotR=round(-18 * u, 1), kneeOut=.5)
 # ================= CÁMARA =================
 KC_b = [(T_AB, VISTA_AB), (19.60, V8((9.8, 2.5, 15.4), (4.4, 1.6, 6.8), 51)), (19.92, V8((3.3, 2.75, 13.2), (-.6, 1.5, 6.6), 55)), (PIS_b - .04, V8((-.75, 2.75, 12.95), (-2.2, 1.30, 6.6), 57)), (PIS_b + .52, V8((-1.55, 2.55, 12.75), (-2.5, 1.35, 6.6), 56)), (BAR_b + .14, V8((1.55, 2.5, 12.95), (2.25, 1.75, 7.0), 57)), (HAS_b, V8((1.95, 2.4, 12.8), (1.95, 1.65, 6.6), 56)),
-    (BAN_b + .02, V8((.25, 2.25, 12.95), (-.05, 1.60, 5.5), 55)), (Q7_b, V8((-.30, 1.96, 13.05), (-.20, 1.66, 8.0), 56)), (NAD_b, V8((-.22, 1.88, 12.92), (-.20, 1.63, 8.0), 55)), (F7_b - .1, V8((-.06, 1.86, 12.80), (-.18, 1.62, 8.0), 54)), (Q8_b + .06, V8((.7, 2.32, 14.1), (.6, 1.75, 9.5), 54)),
-    (COG_b, V8((1.45, 2.05, 18.0), (1.05, 1.9, 9.0), 52)), (T_TRAY_b + .2, V8((.85, 1.92, 19.1), (.6, 2.3, 8.5), 52)), (TOD_b + .1, V8((.45, 1.95, 19.8), (.45, 2.72, 8.0), 52)), (CAM_T_b - .12, V8((-.08, 2.22, 30.0), (-.08, 4.2, 14.0), 57)), (F9_b + .05, V8((-.2, 2.3, 30.6), (-.1, 4.65, 14.0), 57)),
-    (CAS_b + .35, V8((.1, 1.7, 28.4), (.12, 5.5, 10.0), 62)), (RI0_b - .10, V8((.38, 1.46, 25.75), (.40, 4.05, 10.0), 61)), (PAG_b + .30, V8((.42, 1.54, 25.35), (.40, 4.05, 9.6), 61)), (T_BC, VISTA_BC)]
+    (BAN_b + .02, V8((.25, 2.25, 12.95), (-.05, 1.60, 5.5), 55)), (Q7_b, V8((-.30, 1.96, 13.05), (-.20, 1.66, 8.0), 56)), (NAD_b, V8((-.22, 1.88, 12.92), (-.20, 1.63, 8.0), 55)), (F7_b - .1, V8((-.42, 1.80, 12.45), (-.40, 1.62, 8.0), 52)), (Q8_b + .06, V8((.7, 2.32, 14.1), (.6, 1.75, 9.5), 54)),
+    (COG_b, V8((1.45, 2.05, 18.0), (1.05, 1.9, 9.0), 52)), (T_TRAY_b + .2, V8((.85, 1.92, 19.1), (.6, 2.3, 8.5), 52)), (TOD_b + .1, V8((.45, 1.95, 19.8), (.45, 2.72, 8.0), 52)), (CAM_T_b - .12, V8((.22, 2.15, 29.3), (.20, 3.25, 14.0), 57)), (F9_b + .05, V8((.30, 2.2, 29.8), (.30, 3.55, 14.0), 57)),
+    (CAS_b + .35, V8((.25, 1.62, 27.5), (.28, 4.75, 10.0), 62)), (RI0_b - .10, V8((.38, 1.46, 25.75), (.40, 4.05, 10.0), 61)), (PAG_b + .42, V8((.42, 1.54, 25.35), (.40, 4.05, 9.6), 61)), (T_BC, VISTA_BC)]
 def vista_b(t): return kl(t, KC_b)
 PLB = [(T_AB, 0, vista_b, {})]
 # ================= HORA, LUZ Y MUNDO =================
@@ -180,7 +180,7 @@ def mirones_b(t, s):
 FB.append(mirones_b)
 # ================= EL RICO =================
 RT_b = [13.55, .20, 8.55]; HR0_b = (.80, 1.92)
-KRI_b = [(Q8_b - .35, 4.75, 13.75), (COG_b, 1.24, 13.75), (TAR_b + .12, .42, 13.75), (F8_b - .05, .40, 13.75), (CAM_T_b - .16, .72, 22.35), (Q10_b + .02, .72, 22.35), (CAS_b + .02, .50, 21.15), (99, .50, 21.15)]
+KRI_b = [(Q8_b - .35, 4.75, 13.75), (COG_b, 1.24, 13.75), (TAR_b + .12, .42, 13.75), (F8_b - .05, .40, 13.75), (CAM_T_b - .16, .42, 22.35), (Q10_b + .02, .42, 22.35), (CAS_b + .02, .50, 21.15), (99, .50, 21.15)]
 CARD_b = [.5, 1.20, 13.56]
 def tray_b(t): return [KMA_b[1][1] - .50, 1.36, 13.99]
 def rico_b(t, s):
@@ -198,7 +198,7 @@ def rico_b(t, s):
     elif visto(t, T_POP_b, lz): y = t - T_POP_b; u = back(lin(0, .26, y), 2.4); oR = O("langosta", round(1.42 + .10 * golpe(t, T_POP_b + .24, 6, 20), 3), round(4 + 4 * math.sin(y * 9), 1), u=round(max(.05, u), 3), ab=round(ss(.16, .40, y) + .10 * golpe(t, T_POP_b + .42, 6, 24), 3), ci=round(.5 + .5 * math.cos((y - .42) * 21) if y > .30 else .9, 3), an=round(60 * math.sin(y * 13), 1)); oR["k"] = "langosta110b"
     elif t >= sal: oR = O("copa", 1.1, round(8 + 5 * math.sin(t * 5) * (t > PAG_b), 1))
     cl = [(RI0_b - .02 + .115 * j, j % 2) for j in range(6)]      # la risa de la voz
-    pj(s, "ri", "ri", f, dict(rap=1.05, c=[(0, "k_orgullo"), (T_POP_b + .10, "k_contento"), (T_POP_b + .55, "k_orgullo"), (lz, "k_carcajada"), (SIG_b, "k_orgullo"), (T_FRE_b + .05, "k_chulo"), (T_TAP_b, "k_carcajada"), (gr + .35, "k_contento"), (CAS_b + .1, "k_sorpresa"), (FUE_b + .45, "k_contento"), (RI0_b - .06, "k_carcajada")],
+    pj(s, "ri", "ri", f, dict(rap=1.05, c=[(0, "k_orgullo"), (T_POP_b + .10, "k_contento"), (T_POP_b + .50, "k_carcajada"), (lz + .75, "k_contento"), (SIG_b, "k_orgullo"), (T_FRE_b + .05, "k_chulo"), (T_TAP_b, "k_carcajada"), (gr + .35, "k_contento"), (CAS_b + .1, "k_sorpresa"), (FUE_b + .45, "k_contento"), (RI0_b - .06, "k_carcajada")],
         L=[(0, L), (COG_b - .24, (-.62, 1.10)), (COG_b - .10, anca(CARD_b)), (COG_b + .06, (-.66, 1.34)), (TAR_b - .10, (-.60, 1.62)), (TAR_b + .28, (-.74, 1.06)), (PID_b, (-.66, .92)), (LAN_b, (-.74, 1.08)), (TOD_b - .12, (-.60, .86)), (lz + .02, (-.80, 1.40)), (F8_b - .08, L), (CAM_T_b - .10, (-.70, 1.02)), (T_FRE_b, (-.80, 1.24)), (CHA_b - .05, (-.66, .94)), (T_TAP_b + .10, (-.78, 1.44)), (gr + .1, (-.62, 1.0)), (CAS_b, (-.58, 1.16)), (FUE_b + .06, (-.78, 1.56)), (ART_b + .1, (-.62, 1.30)), (ART_b + .5, (-.70, 1.50))] + [(a, (-.62 - .08 * q, 1.26 + .16 * q)) for a, q in cl] + [(PAG_b - .02, (-.70, 1.36)), (TO2_b - .04, (-.76, 1.72)), (T_BC - .30, (-.70, 1.62))],
         R=[(0, R0), (COG_b + .05, (.56, .92)), (TAR_b + .05, (.62, 1.50)), (T_TRAY_b - .24, (.66, 1.20)), (T_TRAY_b - .08, anca(tray_b(t))), (T_TRAY_b + .10, (.66, 1.14)), (T_POP_b - .10, (.80, 1.92)), (T_POP_b + .06, (.78, 1.78)), (T_POP_b + .24, HR0_b), (TOD_b - .16, HR0_b), (lz - .20, (.92, 1.42)), (lz - .04, (.60, 2.16)), (lz + .14, (.30, 1.90)), (F8_b - .06, R), (cop - .06, (.50, .86, 0)), (cop + .06, (.26, .98, 0)), (sal + .04, (.70, 1.18)), (CHA_b - .04, (.74, 1.44)), (T_TAP_b + .22, (.84, 1.60)), (T_TAP_b + .44, (.78, 1.50)), (gr + .1, (.66, 1.22)), (CAS_b, (.60, 1.12)), (FUE_b + .05, (.74, 1.66)), (ART_b, (.62, 1.34)), (ART_b + .42, (.30, 1.46)), (RI0_b - .16, (.62, 1.26))] + [(a + .03, (.66 + .06 * q, 1.40 - .16 * q)) for a, q in cl] + [(PAG_b - .16, (.60, 1.16)), (PAG_b + .02, (.76, 1.80)), (TO2_b - .12, (.66, 1.46)), (TO2_b + .04, (.80, 1.94)), (T_BC - .24, (.74, 1.80))],
         le=[(0, -8), (COG_b - .12, -11), (TAR_b + .1, 4), (T_TRAY_b - .1, 7), (LAN_b - .1, -4), (T_POP_b + .1, 4), (TOD_b - .15, 9), (lz, -10), (F8_b, 4), (CAM_T_b - .08, 0), (T_FRE_b, 7), (T_FRE_b + .25, -2), (T_TAP_b, -8), (gr + .1, -4), (CAS_b, -7), (FUE_b, 5), (ART_b + .3, -3)] + [(a, (-7, 5)[q]) for a, q in cl] + [(PAG_b, 3), (TO2_b, -6), (T_BC - .3, 4)],
@@ -230,7 +230,7 @@ def mayor_b(t, s):
         if y < 0: c["foot"] = r3([p[0], p[1] + .13, p[2]])
         s.ch.append(c)
 # ================= EL DEL CHAMPÁN =================
-KCH_b = [(CAM_T_b + .16, 5.4, 21.9), (CHA_b - .04, 1.98, 22.25), (F9_b + .10, 1.98, 22.25), (CAS_b - .05, 5.6, 22.4), (99, 5.6, 22.4)]
+KCH_b = [(CAM_T_b + .16, 5.4, 21.9), (CHA_b - .04, 1.92, 22.25), (F9_b + .10, 1.92, 22.25), (CAS_b - .05, 5.6, 22.4), (99, 5.6, 22.4)]
 def botella_b(t): f = kl(t, [(a, [b, c]) for a, b, c in KCH_b]); return f
 def champan_b(t, s):
     if not visto(t, CAM_T_b + .16, CAS_b - .02): return
@@ -240,11 +240,13 @@ def champan_b(t, s):
     s.bot_b = f
 def chorro_b(t, s):      # la espuma: sale a presión, sube, y cae en la copa del rico y en la calzada
     f = botella_b(t); x, z = f[0] - .72, f[1] + .10; y0 = 2.06
-    for j in range(15):
-        a = T_TAP_b + .02 + .035 * j; v = 5.6 - .16 * j
-        gotas(s, a, [x, y0, z], (-1.55 - .25 * H(j, 2), v, .25), 7, 100 + j, "#fff8dc", .062 - .0016 * j, .95, 9.8, 1.5, "#b88a2a")
+    B = []
+    for j in range(150):      # sale a presión y va perdiendo fuerza; cada gota blanca con su sitio
+        y = t - T_TAP_b - .02 - .0042 * j
+        if 0 <= y < .95: vx = -1.15 - .75 * H(j, 2) + .25 * (H(j, 6) - .5); vy = 6.0 - .012 * j - .9 * H(j, 3); B.append([round(x + vx * y, 3), round(y0 + vy * y - 4.9 * y * y, 3), round(z + .25 * (H(j, 4) - .3) * y, 3), round((.016 + .034 * H(j, 5) ** 2 + .03 * min(y, .4)) * min(1, (.95 - y) / .2), 4), round(vx, 2), round(vy - 9.8 * y, 2)])
+    if B: s.fx.append(dict(t="agua", col="#fffef6", tin="#d9a843", b=B))
     y = t - T_TAP_b      # el tapón
-    if 0 <= y < 1.0: c = ob("tap_b", "corcho", [x - 1.1 * y, y0 + .1 + 9.0 * y - 4.9 * y * y, z + 1.6 * y], 1.5 * 1.25, rot=round(y * 900, 1), pivot=(0, -15)); c["ob2"]["k"] = "corcho110b"; s.ch.append(c)
+    if 0 <= y < 1.0: c = ob("tap_b", "corcho", [x - 1.1 * y, y0 + .1 + 9.0 * y - 4.9 * y * y, z + 1.6 * y], 1.5 * 2.0, rot=round(y * 900, 1), pivot=(0, -15)); c["ob2"]["k"] = "corcho110b"; s.ch.append(c)
 FB += [mayor_b, rico_b, champan_b]
 # ================= LOS QUE MIRAN LOS FUEGOS (de espaldas, posiciones de G7) =================
 MIR_b = [("v12", -1.80, 19.8, -5.6, 22.3, .00, (-.40, .8), (.46, 1.6), "vasoP"), ("v11", 1.95, 19.6, 5.9, 21.9, .10, (-.5, 1.5), (.52, 1.5), None), ("v16", -.80, 18.6, -6.0, 19.2, .16, (-.46, 1.5), (.46, 1.5), None), ("v06", 2.75, 18.4, 6.4, 19.0, .06, (-.4, .8), (.42, 1.5), "taza")]
@@ -268,7 +270,7 @@ def ninos_b(t, s):
         de = t >= K2[0][0]; K = K2 if de else K1
         if t < K1[0][0] or (t > T_SUST_b and not de): continue
         f, lg, wa, k = va_b(w, t, K, 190, 125); hh = MD[w][0] / 1.46; g = lambda x, y, fr=1: (x * hh, y * hh, fr); L, R = [g(*q) for q in bra(wa, .32, .95)]; h = 0; im = []; ec = [(T_CH1_b + .10 + .16 * j, .26), (T_BARB_b + .05 + .05 * j, .20), (T_POP_b + .16 + .08 * j, .26), (T_LAZ_b + .10, .22)]
-        ec += [(BAN_b + .26 + .36 * q + .11 * j, .10 + .13 * H(q, j + 5)) for q in range(9)] if not de else [(tb + .08 + .10 * j, .12 + .16 * H(q, j + 9)) for q, (tb, *_r) in enumerate(FU_b) if K2[1][0] < tb < T_BC + .6]
+        ec += [(BAN_b + .26 + .36 * q + .11 * j, .10 + .13 * H(q, j + 5)) for q in range(9)] if not de else [(tb + .08 + .10 * j, .12 + .16 * H(q, j + 9)) for q, (tb, *_r) in enumerate(FU_b) if K2[1][0] < tb < T_BC + .6] + [(T_BC + .55 + .62 * q + .13 * j, .10 + .15 * H(q, j + 21)) for q in range(9)]
         for a, b in sorted(ec): h = max(h, b * hop(lin(a, a + .30, t))); im += [(a + .30, -.35 * b)]
         f[1] += h; im.sort(); br = [(a, g(-.46 - .1 * (q % 2), 1.40 + .22 * (q % 3) / 2)) for q, (a, b) in enumerate(sorted(ec))]; bd = [(a + .06, g(.48 + .08 * (q % 2), 1.30 + .24 * ((q + 1) % 3) / 2)) for q, (a, b) in enumerate(sorted(ec))]
         if not de: br = sorted(br + [(COG_b - .5, L), (LAN_b + .30, g(-.40, 1.02)), (F8_b + .1, L)], key=lambda v: v[0]); bd = sorted(bd + [(COG_b - .5, R), (LAN_b + .34, g(.42, 1.06)), (F8_b + .1, R)], key=lambda v: v[0])

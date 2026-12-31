@@ -166,15 +166,20 @@ x8, z8, _ = en8(3.6, .5)
 plano('G8', C8, L8, 68, g8, hora=22, dof=0, nubes=.4, luna=[.9, .4, .9, 1], fiesta=1, sinCordel=1, tarjeta=None, fuegos=F8, hide=['farolas'], luces=[dict(p=[x8, 2.6, z8], c='#ffe2b0', i=9, d=6)])
 # ---- M · la mansión se abre como una casa de muñecas: de E9 (delante) a E10 (la nevera) sin corte. Cocina en el sitio nuevo = E10 + (-44.5, +.26, -9.75)
 EN = lambda p: [round(p[0] - 44.5, 3), round(p[1] + .26, 3), round(p[2] - 9.75, 3)]
-plano('M1', (14.3, 3.1, 17.4), (14.75, 3.75, -3.2), 60, f9, tarjeta=None, sinCordel=1, obra=1, munecas=.5, tarjetas=1, hide=['reja', 'trono', 'coche', 'estatua', 'porche'])
+plano('M1', (14.15, 3.1, 17.6), (14.5, 3.75, -3.2), 60, f9, tarjeta=None, sinCordel=1, obra=1, munecas=.5, tarjetas=1, hide=['reja', 'trono', 'coche', 'porche'])
 plano('M1b', (15.2, 3.3, 9.0), (15.45, 4.0, -3.2), 66, lambda C: [], tarjeta=None, sinCordel=1, obra=1, munecas=.95, tarjetas=1, hide=['reja', 'trono', 'coche', 'porche'])
 def m2(C): return [per(C, 'pi', EN([58.98, .06, .75]), ('l', -.52, 1.02), ('l', .72, 1.12), 'k_pillo', (.7, -.3), oL=O('brocha', .72, 14), oR=O('tarjeta', 1.25, 9), n=dict(tilt=7))]
 plano('M2', EN((59.82, 1.75, 6.9)), EN((59.82, 1.95, 0)), 51, m2, munecas=1, tarjetas=1, tarjeta=None, sinCordel=1)
+plano('M3', (14.75, 2.7, 6.6), (15.05, 2.6, -6), 56, lambda C: [], munecas=.85, tarjetas=1, tarjeta=None, sinCordel=1, obra=1, hide=['reja', 'trono', 'coche', 'porche'])
+plano('M4', (15.1, 2.3, .8), (15.28, 2.3, -9.75), 53, m2, munecas=1, tarjetas=1, tarjeta=None, sinCordel=1, hide=['reja', 'trono', 'coche', 'porche'])
+for u in (2, 4, 7, 10): plano('A%d' % u, (12.6, 5.6, 15.5), (13.6, 2.2, -1), 62, lambda C: [], munecas=u / 10, tarjetas=1, tarjeta=None, sinCordel=1, obra=1, hide=['reja', 'trono', 'coche', 'porche'])   # la mansión abriéndose, desde arriba
 # ---- VEC · las cinco vecinas y los dos niños, uno al lado de otro en la acera; DAT · datáfono y reverso de la tarjeta
 for nom, L in (('VEC1', (('v04', -1.30), ('v06', 0), ('v12', 1.30))), ('VEC2', (('v18', -1.38), ('v20', -.18), ('n01', .72), ('n02', 1.55)))):
     plano(nom, (0, 1.7, 20.6), (0, 1.35, 10), 50, lambda C, L=L: [vec(w, x, 13.4) for w, x in L], tarjeta=None, sinCordel=1)
 def dat(C): return [per(C, 'ri', [-.75, 0, 13.2], ('l', -.50, 1.05), ('l', .56, 1.20), 'k_carcajada', (-.7, -.1), oL=dict(k='nada'), oR=O('datafono', 1.15, 4)), per(C, 'ri', [1.0, 0, 13.2], ('l', -.62, 1.10), ('l', .50, .95), 'k_orgullo', (0, 0), id='ri2', oL=O('tarjeta', 1.35, -5, rev=1), oR=dict(k='nada'))]
 plano('DAT', (0, 1.7, 18.6), (0, 1.35, 10), 42, dat, tarjeta=None, sinCordel=1)
+plano('TS', (0, 2.2, 14), (0, 3.2, -3), 60, lambda C: [], tarjeta=dict(p=[0, 4, 3], s=.004), sinCordel=1)
+plano('M0', (13.42, 1.9, 15.8), (13.42, 2.55, 5), 56, f9, tarjeta=None, sinCordel=1, obra=1, munecas=0, hide=['reja', 'trono', 'coche'])
 # ---- P · la fiesta por piezas (solo para comprobar)
 plano('P1', (.1, 3.6, 18.6), (.1, 3.0, 2), 54, lambda C: [], hora=22, fiesta=dict(pisc=.45, barb=.5, sofa=.7, luces=.5), tarjeta=None, sinCordel=1)
 plano('P2', (.1, 3.6, 18.6), (.1, 3.0, 2), 54, lambda C: [], hora=12.5, fiesta=dict(pisc=.75, barb=.80, sofa=.35, luces=.2), tarjeta=None, sinCordel=1)

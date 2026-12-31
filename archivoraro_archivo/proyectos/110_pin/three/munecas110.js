@@ -26,7 +26,7 @@ export function munecas({T3,scene,G,OBJ,MAT,cal}){
   R.userData.hoja=hoja;};
  // el árbol de detrás (9.6, -13) mete la copa en la mansión: con la casa abierta se quita
  let AR=null;const arbol=on=>{if(!AR){if(!on)return;AR=[];scene.traverse(q=>{if(q.isInstancedMesh&&q.name.startsWith('arbol')){const m=new T3.Matrix4();for(let i=0;i<q.count;i++){q.getMatrixAt(i,m);if(Math.abs(m.elements[12]-9.6)<.01&&Math.abs(m.elements[14]+13)<.01)AR.push([q,i,m.clone()]);}}});}const c=new T3.Matrix4().makeScale(0,0,0);for(const [q,i,m] of AR){q.setMatrixAt(i,on?c:m);q.instanceMatrix.needsUpdate=true;}};
- const M={pon(s,cam){const u=Math.max(0,Math.min(1,s.munecas||0)),on=u>1e-4;if(on&&!R)haz();if(R)R.visible=on;G.mansion.visible=G.baranda.visible=!on;arbol(on);G.escaP.rotation.y=-GIRO*u*Math.PI/180;G.cocina.position.set(...(on?COCINA:[60,0,0]));if(!on)return 0;const a=GIRO*u*Math.PI/180;R.userData.hoja[0][0].rotation.y=-a;R.userData.hoja[1][0].rotation.y=a;G.cocina.visible=true;
+ const M={pon(s,cam){const u=Math.max(0,Math.min(1,s.munecas||0)),on=u>1e-4;if(on&&!R)haz();if(R)R.visible=on;G.mansion.visible=G.baranda.visible=!on;arbol(on);G.escaP.rotation.y=-GIRO*u*Math.PI/180;G.bojP.rotation.y=-Math.max(0,GIRO*u-45)*Math.PI/180;G.cocina.position.set(...(on?COCINA:[60,0,0]));if(!on)return 0;const a=GIRO*u*Math.PI/180;R.userData.hoja[0][0].rotation.y=-a;R.userData.hoja[1][0].rotation.y=a;G.cocina.visible=true;
    return cam?.5*S(3.5,-2.2,cam.position.z)*S(.3,.8,u):0;},   // devuelve la luz cálida de dentro según lo que haya entrado la cámara
   luz(s){const u=s.munecas||0;return u>.02?[{p:[11.4,3.3,-5.6],c:'#ffe2b0',i:5*S(.02,.5,u),d:10},{p:[12.2,7.4,-6.0],c:'#fff0d8',i:4*S(.02,.5,u),d:9}]:[];}};
  return M;

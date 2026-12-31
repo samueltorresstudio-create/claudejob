@@ -10,8 +10,8 @@ T_CIE_a = 1.40     # se cierra el 0
 T_LAN_a = COL_a + .06      # lanza la tarjeta
 T_CLA_a = TAR_a + .26      # la tarjeta se engancha en el cordel
 T_COG_a = LAD_a + .42       # el abuelo la arranca
-T_LLE_a = 5.10             # llega al cajero
-T_MET_a = POR_a + .22      # la mete en la ranura
+T_LLE_a = 5.20             # llega al cajero
+T_MET_a = POR_a + .28      # la mete en la ranura
 T_PUM_a = ESC_a + .02      # el cajero escupe
 T_BOF_a = T_PUM_a + .11    # el billete le da en la cara
 T_DES_a = T_PUM_a + .66    # se lo despega
@@ -39,7 +39,7 @@ OFF_a = [(0, (.40, -1.14)), (.46, (.46, -1.12)), (.74, (.34, -1.16)), (1.0, (-.1
 SB_a = 1.28
 def manoB_a(t): r = kl(t, RB_a); q = punta_a(cero_a(t)); z = .85; _, _, R_, U_, _, _ = ejes(CAM); l = LB_a * SB_a * MD["pi"][0] / 1700 * pr(CAM, q)[2] / pr(CAM, [q[0], 1.2, z])[2]; a = rad(r); h = [q[j] - l * (-math.sin(a) * R_[j] - math.cos(a) * U_[j]) for j in range(3)]; h[2] = z; return h
 def volando_a(t):      # ya suelto de la pared: sale lanzado hacia arriba y se queda columpiándose en la cuerda
-    y = t - T_CIE_a; w = math.exp(-y * .55); return [4.02 + .55 * math.sin(y * 2.3 - .5) * w, kl(y, [(0, 3.05), (.55, 4.42), (.95, 4.20), (1.4, 4.28), (2.4, 4.20)]), .85 + .35 * math.sin(min(1, y / .9) * pi) * w]
+    y = t - T_CIE_a; w = math.exp(-y * .55); return [4.05 + .40 * math.sin(y * 2.3 - .5) * w, kl(y, [(0, 3.0), (.60, 4.15), (1.05, 3.98), (1.5, 4.05), (2.5, 3.98)]), .85 + .20 * math.sin(min(1, y / .9) * pi) * w]
 def pie_a(t):
     if t < T_CIE_a: h = manoB_a(t); o = kl(t, OFF_a); a = [h[0] + o[0], h[1] + o[1], .85]
     if t < T_CIE_a - .16: return a
@@ -61,7 +61,7 @@ def pintor_a(t, s):
         L=L_, R=R_, le=[(0, -12), (.40, -4), (.66, 9), (.92, -14), (T_CIE_a, 8), (1.9, -7), (T_LAN_a - .1, 9), (T_LAN_a + .05, -9), (LAD_a, 5)],
         lk=[(0, (-.8, .1)), (.40, (-.4, .7)), (.95, (.8, .1)), (1.2, (.4, -.7)), (T_CIE_a + .1, (0, 0)), (2.0, (.6, .2)), (T_LAN_a, (-.4, .8)), (LAD_a, (-.2, .7))],
         ti=[(0, -9), (.40, 6), (.66, -7), (.95, 9), (T_CIE_a, -8), (1.8, 8), (T_LAN_a, -8), (LAD_a, 6)], be=[(0, -16), (.46, 14), (.74, -10), (1.0, 20), (T_CIE_a + .1, -18), (2.0, 10), (T_LAN_a, -10)], imp=[(.10, .05), (.74, -.05), (1.02, .08), (T_CIE_a, .07), (T_LAN_a, .05)]),
-        legs=dict(hip=[0, 0], L=[round(-90 - 50 * ki), round(-120 - 100 * ki)], R=[round(95 - 40 * ki), round(-120 + 90 * ki)], rotL=round(12 + 20 * ki), rotR=round(-14 + 16 * ki), kneeOut=.5), air=max(0, f[1]), rot=round(kl(t, [(0, 0), (.6, -4), (1.0, 12), (1.6, -12), (2.3, 7), (3.2, -5), (4.4, 3)]), 2), oL=O("brocha", SB_a if pin else round(lerp(SB_a, 1.1, ss(T_CIE_a, 2, t)), 3), round(r, 1), cha=0 if t < T_CIE_a + .3 else 1), oR=O("tarjeta", .62, -10) if visto(t, 1.86, T_LAN_a) else dict(k="nada"))
+        legs=dict(hip=[0, 0], L=[round(-90 - 50 * ki), round(-120 - 100 * ki)], R=[round(95 - 40 * ki), round(-120 + 90 * ki)], rotL=round(12 + 20 * ki), rotR=round(-14 + 16 * ki), kneeOut=.5), noContacto=1, rot=round(kl(t, [(0, 0), (.6, -4), (1.0, 12), (1.6, -12), (2.3, 7), (3.2, -5), (4.4, 3)]), 2), oL=O("brocha", SB_a if pin else round(lerp(SB_a, 1.1, ss(T_CIE_a, 2, t)), 3), round(r, 1), cha=0 if t < T_CIE_a + .3 else 1), oR=O("tarjeta", .62, -10) if visto(t, 1.86, T_LAN_a) else dict(k="nada"))
     c = [3.72, 9.5, 1.12]; d = math.dist(c[:2], f[:2]); s.bg.append(dict(t="cuerda94", pts=[c, r3([f[0] + .02, f[1] + 1.02, f[2]])], w=.055, sag=[0.]))
     # gotas que salen de la brocha y caen, pegadas a la pared (nada cerca del objetivo)
     b = []
@@ -72,7 +72,7 @@ def pintor_a(t, s):
             if yy > .1: b.append(r3([x, yy, .12 + (.5 + .7 * H(j, 3)) * y]) + [round((.012 + .030 * H(j, 4)) * min(1, (.85 - y) / .2), 4), j + 1, round(math.degrees(math.atan2(-(v[1] - 9.8 * y), v[0])), 1), round(1 + .7 * H(j, 5), 2)])
     if b: s.fx.append(dict(t="vuela110", b=b))
     if visto(t, T_TIR_a + .02, T_TIR_a + .62): s.fx.append(dict(t="tiron110", a=round(.9 * hop((t - T_TIR_a - .02) / .60), 2), c=[620, 900]))
-CA0_a, CA1_a = [4.85, 5.75, 1.3], [.5, 1.50, 13.47]
+CA0_a, CA1_a = [4.75, 5.45, 1.2], [.5, 1.50, 13.47]
 def tarj_a(t):      # la tarjeta en 3D: del dedo del pintor al cordel, y de la mano del abuelo a la ranura
     if visto(t, T_LAN_a, T_CLA_a): u = lin(T_LAN_a, T_CLA_a, t); w = u ** 1.15; p = [lerp(CA0_a[0], CA1_a[0], w), lerp(CA0_a[1], CA1_a[1], w) + 2.3 * 4 * w * (1 - w), lerp(CA0_a[2], CA1_a[2], w)]; return dict(p=r3(p), r=[round(-4 * pi * (1 - u) - .15, 3), round(6 * pi * (1 - u), 3), round(1.4 * (1 - u), 3)], s=round(lerp(.7, 1.25, u), 3), vuela=1)
     if visto(t, T_CLA_a, T_COG_a): y = t - T_CLA_a; g = golpe(t, T_CLA_a, 2.6, 13); return dict(p=[CA1_a[0], round(CA1_a[1] + .07 * golpe(t, T_CLA_a, 7, 26), 4), CA1_a[2]], r=[round(-.12 + .62 * g, 3), round(-.10 + .30 * golpe(t, T_CLA_a, 2.2, 9), 3), round(.05 + .20 * golpe(t, T_CLA_a, 3, 11), 3)], s=1.25)
@@ -83,7 +83,7 @@ def tarj_a(t):      # la tarjeta en 3D: del dedo del pintor al cordel, y de la m
 FIL_a = [(12.80, [("v09", -.46), ("v06", 1.86)]), (11.85, [("v05", -1.32), ("v12", -.12), ("v20", 1.02), ("v11", 2.30)]), (10.95, [("v16", -1.75), ("v02", -.72), ("v03", .42), ("v18", 1.55), ("v10", 2.80)]), (9.05, [("v01", -2.35), ("v19", -1.25), ("v08", -.20), ("v13", .95), ("v14", 1.95), ("v17", 2.90), ("v07", 3.80)])]
 VEC_a = [(w, x, z) for z, F_ in FIL_a for w, x in F_]
 if "n01" in MD: VEC_a.insert(1, ("n01", 1.42, 13.10))      # los niños, delante y más bajos, con su helado
-if "n02" in MD: VEC_a.insert(2, ("n02", -1.00, 13.12))
+if "n02" in MD: VEC_a.insert(2, ("n02", -.88, 13.12))
 MANOS_a.update(n01=((-.30, .52), (.30, .62)), n02=((-.30, .52), (.30, .62)))
 CS_a = ["k_sorpresa", "k_pasmo", "k_sorpresa", "k_pillo", "k_pasmo", "k_contento", "k_sorpresa"]
 def haz_a(f, q):      # hacia dónde mira quien está en f si mira al punto q, en pantalla
@@ -103,18 +103,18 @@ def vecinos_a(t, s):
         polvo(s, t0 + .02, [x, 0, z + .1], .30, 4, i, .5, "#cfd8b0" if z < 10.4 else "#e6dfd2", .5)
 # ================= FRASE 2: EL ABUELO DE LA BOINA PRUEBA =================
 XV_a = [(0, -.46, 12.8, 0), (T_COG_a - .30, -.46, 12.8, 0), (T_COG_a - .05, -.02, 12.82, 0)]
-Z1_a, Z2_a = 4.23, 4.72; BOT_a = [(T_COG_a + .10, -.02, 12.82), (Z1_a, -5.3, 12.75), (Z2_a, -10.4, 11.9), (T_LLE_a, -14.25, 9.35)]      # tres zancadas gigantes hasta el cajero
+Z1_a, Z2_a = 4.28, 4.76; BOT_a = [(T_COG_a + .05, -.02, 12.82), (Z1_a, -4.9, 12.75), (Z2_a, -10.1, 12.0), (T_LLE_a, -14.45, 9.6)]      # tres zancadas gigantes hasta el cajero
 VG_a = [-15.62, 0, 8.90]      # su sitio en el cajero
 def abu_a(t):      # → sitio de los pies, vuelo (0..1), zancada
     if t < T_CLA_a - .5: return None
-    if t < T_COG_a + .10: u = ss(T_COG_a - .28, T_COG_a - .04, t); y = sube_a(t, T_CLA_a - .46) or 0; return [lerp(-.46, -.02, u), max(y, .10 * hop(u)), 12.8] if t >= T_CLA_a - .46 else None, 0, 0
+    if t < T_COG_a + .05: u = ss(T_COG_a - .28, T_COG_a - .04, t); y = sube_a(t, T_CLA_a - .46) or 0; return [lerp(-.46, -.02, u), max(y, .10 * hop(u)), 12.8] if t >= T_CLA_a - .46 else None, 0, 0
     for n, (a, b) in enumerate(zip(BOT_a, BOT_a[1:])):
-        if t < b[0]: u = (t - a[0]) / (b[0] - a[0]); v = .5 - .5 * math.cos(pi * u); w = .06 * v + .94 * u; return [lerp(a[1], b[1], w), (.95, .80, .55)[n] * 4 * u * (1 - u), lerp(a[2], b[2], w)], hop(u), n
-    x = kl(t, [(T_LLE_a, -14.25), (T_LLE_a + .22, VG_a[0]), (T_BOF_a - .02, VG_a[0]), (T_BOF_a + .20, -14.78), (T_DES_a, -14.72), (CIN_a + .72, -14.86), (F2_a + .1, -14.86)]); z = kl(t, [(T_LLE_a, 9.35), (T_LLE_a + .2, VG_a[2]), (T_BOF_a, VG_a[2]), (T_BOF_a + .22, 9.75), (F2_a, 9.75)]); y = salto_a(t, T_BOF_a - .01, .24, .34) + salto_a(t, EUR_a + .02, .28, .30) + salto_a(t, EUR_a + .34, .26, .24)
+        if t < b[0]: u = (t - a[0]) / (b[0] - a[0]); v = .5 - .5 * math.cos(pi * u); w = u; return [lerp(a[1], b[1], w), (.46, .44, .32)[n] * 4 * u * (1 - u), lerp(a[2], b[2], w)], hop(u), n
+    x = kl(t, [(T_LLE_a, -14.45), (T_LLE_a + .26, VG_a[0]), (T_BOF_a - .02, VG_a[0]), (T_BOF_a + .20, -14.78), (T_DES_a, -14.72), (CIN_a + .72, -14.86), (F2_a + .1, -14.86)]); z = kl(t, [(T_LLE_a, 9.6), (T_LLE_a + .2, VG_a[2]), (T_BOF_a, VG_a[2]), (T_BOF_a + .22, 9.75), (F2_a, 9.75)]); y = salto_a(t, T_BOF_a - .01, .24, .34) + salto_a(t, EUR_a + .02, .28, .30) + salto_a(t, EUR_a + .34, .26, .24)
     if t > T_SUB_a: q = va("v09", t, [(T_SUB_a + .06, -14.86, 9.75), (T_SUB_a + 1.5, -6.2, 12.4), (T_SUB_a + 2.4, 1, 12.6)], 235, 150); return [q[0][0], salto_a(t, T_SUB_a + .06, .3, .3), q[0][1]], 0, q
     return [x, y, z], 0, 0
 RAN_a = [-16.2, 2.0, 7.80]; TEC_a = [[-17.12, 1.32, 7.62], [-16.96, 1.32, 7.62], [-17.10, 1.26, 7.70], [-16.98, 1.36, 7.56]]
-PUL_a = [T_MET_a + .36 + .125 * j for j in range(4)]      # las cuatro teclas
+PUL_a = [T_MET_a + .33 + .115 * j for j in range(4)]      # las cuatro teclas
 def bill_a(t):      # el billete: escupido, pegado a la cara, despegado y a contraluz → [x,y,z,rx,ry,rz,escala] y sus dos esquinas
     if t < T_PUM_a: return None
     q = abu_a(t); f = q[0]
@@ -142,9 +142,9 @@ def abuelo_a(t, s):
     if H1: L_ += [(CIN_a + .50, (-.52, 1.10)), (EUR_a, (-.60, 1.62)), (EUR_a + .28, (-.50, 1.26)), (EUR_a + .42, (-.62, 1.66))]
     en = visto(t, T_COG_a, T_MET_a); tr = 2.2 * math.sin(t * 47) * rem
     c = pj(s, "v09", "v09", f, dict(rap=1.3, c=[(0, "k_contento"), (LAD_a, "k_pillo"), (T_COG_a, "k_carcajada"), (T_LLE_a - .05, "k_contento"), (T_MET_a + .10, "k_miedo"), (Y2_a + .12, "k_sorpresa"), (T_PUM_a, "k_susto"), (T_BOF_a + .02, "k_dolor"), (T_DES_a + .06, "k_sospecha"), (CIN_a + .42, "k_pasmo"), (EUR_a, "k_carcajada")],
-        L=L_, R=R_, le=[(0, 0), (LAD_a, 7), (T_COG_a - .22, -6), (T_COG_a - .13, 13), (T_COG_a + .06, -20), (Z1_a, -12), (Z2_a, -20), (T_LLE_a, 15), (T_LLE_a + .22, -5), (T_MET_a + .14, 5), (PUL_a[0], 4), (PUL_a[3] + .1, 11), (Y2_a + .2, -11), (CAJ_a + .2, -14), (T_PUM_a, 4), (T_BOF_a, 22), (T_BOF_a + .30, -4), (T_BOF_a + .48, 6), (T_DES_a, -2), (CIN_a + .36, -8), (EUR_a, 7), (EUR_a + .32, -7)],
+        L=L_, R=R_, le=[(0, 0), (LAD_a, 7), (T_COG_a - .22, -6), (T_COG_a - .13, 8), (T_COG_a + .06, -13), (Z1_a, -12), (Z2_a, -20), (T_LLE_a, 15), (T_LLE_a + .22, -5), (T_MET_a + .14, 5), (PUL_a[0], 4), (PUL_a[3] + .1, 11), (Y2_a + .2, -11), (CAJ_a + .2, -14), (T_PUM_a, 4), (T_BOF_a, 20), (T_BOF_a + .30, 2), (T_BOF_a + .48, 6), (T_DES_a, 0), (CIN_a + .36, -8), (EUR_a, 7), (EUR_a + .32, -7)],
         lk=[(0, (.4, -.3)), (LAD_a, tj), (T_COG_a - .30, (-.8, 0)), (T_COG_a - .12, (.7, .5)), (T_COG_a + .05, (-.95, 0)), (T_LLE_a, (-.8, -.2)), (T_MET_a + .1, (-.8, .3)), (PUL_a[3] + .1, (-.7, -.2)), (CAJ_a, (-.9, .1)), (T_BOF_a, (.6, -.6)), (T_DES_a, (0, 0)), (T_DES_a + .16, (.5, -.3)), (CIN_a + .5, (.6, -.6)), (EUR_a, (.3, -.3)), (EUR_a + .3, (0, 0))],
-        ti=[(0, 5), (LAD_a, -9), (T_COG_a - .14, 8), (T_COG_a + .06, -10), (Z1_a, 8), (Z2_a, -9), (T_LLE_a, 11), (T_LLE_a + .25, -6), (T_MET_a + .14, 9), (PUL_a[1], -5), (PUL_a[3], 7), (Y2_a + .2, -8), (CAJ_a + .2, -11), (T_BOF_a, 15), (T_BOF_a + .28, -8), (T_BOF_a + .46, 5), (T_DES_a + .1, -4), (CIN_a + .4, 9), (EUR_a, -9), (EUR_a + .3, 9)],
+        ti=[(0, 5), (LAD_a, -9), (T_COG_a - .14, 8), (T_COG_a + .06, -10), (Z1_a, 8), (Z2_a, -9), (T_LLE_a, 11), (T_LLE_a + .25, -6), (T_MET_a + .14, 9), (PUL_a[1], -5), (PUL_a[3], 7), (Y2_a + .2, -8), (CAJ_a + .2, -11), (T_BOF_a, 13), (T_BOF_a + .28, -3), (T_BOF_a + .46, 4), (T_DES_a + .1, -4), (CIN_a + .4, 9), (EUR_a, -9), (EUR_a + .3, 9)],
         be=[(0, 0), (T_COG_a - .2, 20), (T_COG_a + .05, -24), (T_LLE_a, 26), (T_LLE_a + .25, -10), (T_MET_a + .1, 14), (Y2_a + .2, -16), (T_BOF_a, 34), (T_BOF_a + .3, -14), (CIN_a + .3, -16), (EUR_a, 10)], imp=[(T_CLA_a, -.12), (T_COG_a - .10, -.07), (T_COG_a + .06, .12), (Z1_a, -.14), (Z2_a, -.14), (T_LLE_a, -.15), (T_BOF_a, -.12), (T_BOF_a + .22, -.10), (EUR_a + .30, -.09), (EUR_a + .60, -.08)]),
         legs=lg, air=air, oL=dict(k="nada"), oR=dict(k="nada"), ok=["MANO"])
     # la tarjeta que se lleva: en la derecha hasta que cambia de mano en el último salto
@@ -228,15 +228,15 @@ def rico_a(t, s):
     kn = hop((t - TON_a - .02) / .22)
     lg = dict(hip=[round(6 * rr * w, 1), round(210 - 16 * rr * abs(w) + 10 * golpe(t, TRO_a, 6, 18), 1)], L=[-190, round(-30 - 70 * rr * max(0, w) - 60 * kn, 1)], R=[190, round(-40 - 70 * rr * max(0, -w), 1)], rotL=round(-26 + 14 * rr * w, 1), rotR=round(26 + 14 * rr * w, 1), kneeOut=.8)
     pj(s, "ri", "ri", PR_a, dict(rap=1.0, c=[(0, "k_orgullo"), (BRI_a - .05, "k_chulo"), (TRO_a, "k_guapo"), (RI0_a - .04, "k_carcajada"), (PAG_a - .02, "k_malvado"), (F5_a - .02, "k_carcajada")],
-        L=[(0, (-.52, 1.16)), (BRI_a - .22, (-.42, 1.02)), (BRI_a, (-.66, 1.84)), (TRO_a - .10, (-.74, 1.70)), (TRO_a + .10, (-.72, 1.90))] + [(a, (-.70 - .06 * (j % 2), 1.66 + .12 * (j % 2))) for a, j in ja] + [(PAG_a - .12, (-.54, 1.52)), (PAG_a + .04, (-.92, 1.96)), (PAG_a + .36, (-.80, 1.84)), (TON_a - .04, (-.66, 1.78)), (TON_a + .10, (-.86, 2.00)), (F5_a - .05, (-.74, 1.92))],
+        L=[(0, (-.52, 1.16)), (BRI_a - .22, (-.42, 1.02)), (BRI_a, (-.66, 1.84)), (TRO_a - .10, (-.74, 1.70)), (TRO_a + .10, (-.72, 1.90))] + [(a, (-.70 - .06 * (j % 2), 1.66 + .12 * (j % 2))) for a, j in ja] + [(PAG_a - .12, (-.54, 1.52)), (PAG_a + .04, (-.80, 1.96)), (PAG_a + .36, (-.72, 1.84)), (TON_a - .04, (-.66, 1.78)), (TON_a + .10, (-.78, 2.00)), (F5_a - .05, (-.74, 1.92))],
         R=[(0, (.74, .92)), (BRI_a - .1, (.80, 1.04)), (TRO_a - .14, (.76, 1.36)), (TRO_a + .02, (.86, .92)), (RI0_a - .05, (.42, 1.02)), (RI0_a + .26, (.50, 1.14)), (RI0_a + .50, (.42, .98)), (PAG_a - .1, (.60, 1.10)), (PAG_a + .06, (.84, 1.30)), (TON_a - .08, (.70, 1.30)), (TON_a + .04, (.52, .74)), (TON_a + .22, (.66, 1.04)), (F5_a - .04, (.82, .98))],
         le=[(0, 7), (BRI_a - .2, 9), (BRI_a, -8), (TRO_a, -2), (RI0_a, -11), (RI0_a + .25, 5), (RI0_a + .5, -10), (PAG_a - .12, 5), (PAG_a + .05, -13), (TON_a - .06, -4), (TON_a + .06, -12), (F5_a, -7)],
         lk=[(0, (.7, .1)), (BRI_a - .16, (-.5, .1)), (BRI_a + .12, (-.6, -.5)), (TRO_a, (0, 0)), (RI0_a, (-.4, -.2)), (PAG_a - .1, (0, 0)), (PAG_a + .05, (-.9, 0)), (TON_a, (0, 0)), (F5_a - .05, (-.6, .3))],
         ti=[(0, 8), (BRI_a - .2, 6), (BRI_a, -9), (TRO_a, 5)] + [(a, -10 + 13 * (j % 2)) for a, j in ja] + [(PAG_a - .1, 6), (PAG_a + .05, -9), (TON_a, 7), (F5_a - .05, -10)], be=[(0, 10), (BRI_a, -14), (TRO_a, 6), (RI0_a, -14), (PAG_a + .04, -18), (F5_a, 0)],
         imp=[(BRI_a, .06), (TRO_a + .02, -.05)] + [(a, -.035) for a, j in ja] + [(PAG_a + .04, .06), (TON_a + .04, -.05)] + [(a, -.03) for a, j in ja2], b=[(PAG_a, F5_a - .04)]),
         legs=lg, oL=O("copa", 1.25, round(kl(t, [(0, 8), (BRI_a - .2, 14), (BRI_a + .05, -10), (TRO_a, -6), (RI0_a, -12), (PAG_a - .12, 6), (PAG_a + .05, -34), (PAG_a + .30, -20), (TON_a, -10), (TON_a + .12, -30), (F5_a + .05, -14), (99, -14)]) + 7 * rr * w, 1)), oR=dict(k="nada"))
-    for a, dx, dy, n, sd in ((BRI_a + .02, -.70, 2.28, 6, 3), (PAG_a + .05, -1.10, 2.32, 16, 5), (TON_a + .12, -1.02, 2.38, 12, 8)):      # el champán que se le derrama hacia la casa
-        if visto(t, a, a + .7): P = Pm_a(PR_a, dx, dy); R_ = ejes(CAM)[2]; gotas(s, a, P, [-1.6 * R_[0], 1.7, -1.6 * R_[2]], n, sd, "#ffd75a", .034, .62, 9.8, 1.3, "#8a5206")
+    for a, dx, dy, n, sd in ((BRI_a + .02, -.70, 2.28, 9, 3), (PAG_a + .05, -.98, 2.28, 26, 5), (TON_a + .12, -.92, 2.36, 22, 8)):      # el champán que se le derrama hacia la casa
+        if visto(t, a, a + .7): P = Pm_a(PR_a, dx, dy); R_ = ejes(CAM)[2]; gotas(s, a, P, [-.9 * R_[0], 1.9, -.9 * R_[2]], n, sd, "#ffe07a", .015, .62, 9.8, 1.1, "#a86a10")
 def fondo_a(t, s):      # al pasar volando por delante de la casa: el pintor, apoyado en su brocha, saluda
     if not 14.4 < t < 16.3: return
     k = [(14.4 + .24 * j, ((.62, 1.72) if j % 2 else (.44, 1.86))) for j in range(8)]
@@ -251,10 +251,10 @@ FA += [mundo_a, cajero_a, vecinos_a, pintor_a, abuelo_a, cola_a, rico_a, fondo_a
 # ================= CÁMARA: una sola lista de llaves (sitio, giro, inclinación, lente) =================
 def kY_a(t, p, l, fov): d = [l[i] - p[i] for i in range(3)]; return t, list(p) + [math.degrees(math.atan2(d[0], -d[2])), math.degrees(math.atan2(d[1], math.hypot(d[0], d[2]))), fov]
 _v = VISTA_AB
-KC_a = [kY_a(-.3, (3.42, 1.95, 4.50), (3.38, 2.44, 0), 52), kY_a(0, (3.38, 1.95, 4.60), (3.36, 2.34, 0), 52), kY_a(.46, (3.95, 1.86, 5.15), (3.98, 2.02, 0), 52), kY_a(T_TIR_a - .08, (3.98, 1.90, 5.75), (3.94, 2.15, 0), 52), kY_a(1.24, (2.7, 2.3, 12.0), (2.45, 3.9, 0), 61), kY_a(1.62, (1.95, 2.4, 17.6), (1.75, 4.85, 0), 66), kY_a(2.20, (1.80, 2.5, 18.5), (1.60, 4.95, 0), 66),
-    kY_a(TAR_a + .02, (.90, 2.65, 18.6), (.78, 2.6, 8), 62), kY_a(LAD_a + .06, (.62, 2.68, 18.45), (.60, 1.70, 13.3), 60), kY_a(T_COG_a - .02, (.45, 2.55, 18.0), (.42, 1.66, 13.2), 60), kY_a(3.94, (-1.6, 2.5, 18.0), (-2.0, 1.8, 12.4), 60), kY_a(4.25, (-5.0, 2.4, 18.2), (-5.4, 1.85, 12.0), 60), kY_a(4.72, (-10.4, 2.2, 17.4), (-10.9, 1.8, 10.0), 58), kY_a(T_LLE_a + .02, (-14.1, 2.0, 15.4), (-14.9, 1.80, 7.6), 55), kY_a(T_MET_a + .06, (-15.7, 1.92, 14.5), (-16.1, 1.80, 7.4), 54),
+KC_a = [kY_a(-.3, (3.42, 1.95, 4.50), (3.38, 2.44, 0), 52), kY_a(0, (3.38, 1.95, 4.60), (3.36, 2.34, 0), 52), kY_a(.46, (3.95, 1.86, 5.15), (3.98, 2.02, 0), 52), kY_a(T_TIR_a - .08, (3.98, 1.90, 5.75), (3.94, 2.15, 0), 52), kY_a(1.24, (2.7, 2.3, 12.0), (2.45, 3.9, 0), 61), kY_a(1.62, (1.80, 2.35, 14.8), (1.54, 4.60, 0), 76), kY_a(2.20, (1.70, 2.4, 15.2), (1.48, 4.66, 0), 76),
+    kY_a(TAR_a + .02, (1.0, 2.5, 15.9), (.84, 2.45, 8), 68), kY_a(LAD_a + .06, (.68, 2.55, 16.6), (.62, 1.68, 13.3), 69), kY_a(T_COG_a - .02, (.50, 2.5, 16.5), (.44, 1.62, 13.2), 69), kY_a(3.94, (-1.6, 2.5, 18.0), (-2.0, 1.8, 12.4), 60), kY_a(4.28, (-5.0, 2.4, 18.2), (-5.4, 1.85, 12.0), 60), kY_a(4.80, (-10.4, 2.2, 17.4), (-10.9, 1.8, 10.0), 58), kY_a(T_LLE_a + .02, (-14.1, 2.0, 15.4), (-14.9, 1.80, 7.6), 55), kY_a(T_MET_a + .06, (-15.7, 1.92, 14.5), (-16.1, 1.80, 7.4), 54),
     kY_a(PUL_a[1], (-15.98, 1.82, 13.9), (-16.12, 1.72, 7.4), 53), kY_a(CAJ_a + .10, (-16.12, 1.70, 13.35), (-16.20, 1.66, 7.4), 53), kY_a(T_PUM_a - .04, (-16.14, 1.68, 13.25), (-16.18, 1.64, 7.4), 53), kY_a(T_BOF_a + .16, (-15.55, 1.68, 14.0), (-15.40, 1.62, 8.0), 53), kY_a(CIN_a + .40, (-14.95, 1.74, 13.2), (-14.88, 1.76, 9.2), 52), kY_a(EUR_a + .20, (-14.55, 1.95, 12.9), (-14.80, 1.80, 9.2), 52),
-    kY_a(T_SUB_a + .12, (-14.0, 2.4, 13.6), (-14.9, 1.8, 8.6), 54), kY_a(MIN_a + .10, (-8.8, 6.6, 16.4), (-14.6, 1.6, 6.6), 56), kY_a(COLA_a + .25, (-5.2, 8.7, 16.8), (-14.6, 1.7, 4.4), 56), kY_a(F3_a - .10, (-3.4, 9.6, 14.6), (-14.4, 1.4, 2.6), 55), kY_a(SEI_a + .20, (-5.0, 8.2, 16.2), (-14.8, 1.4, 5.0), 54), kY_a(ASI_a + .1, (-9.4, 5.2, 17.4), (-14.9, 1.5, 7.6), 54), kY_a(TOD_a, (-11.8, 3.6, 16.8), (-15.0, 1.6, 8.6), 54), kY_a(DIS_a, (-11.2, 3.5, 17.2), (-14.2, 1.7, 9.0), 55),
+    kY_a(T_SUB_a + .12, (-14.0, 2.4, 13.6), (-14.9, 1.8, 8.6), 54), kY_a(MIN_a + .05, (-8.8, 6.2, 16.2), (-14.4, 1.4, 6.8), 56), kY_a(COLA_a + .20, (-5.4, 9.2, 15.0), (-13.8, 1.2, 3.4), 56), kY_a(MAN_a + .10, (-3.3, 11.8, 13.4), (-13.5, .9, .6), 54), kY_a(SEI_a + .05, (-5.4, 9.0, 14.6), (-14.1, 1.2, 3.8), 55), kY_a(DIA_a - .05, (-10.6, 4.0, 15.6), (-14.9, 1.35, 7.4), 54), kY_a(TOD_a, (-11.8, 3.6, 16.8), (-15.0, 1.6, 8.6), 54), kY_a(DIS_a, (-11.2, 3.5, 17.2), (-14.2, 1.7, 9.0), 55),
     kY_a(14.62, (-7.6, 4.0, 18.8), (-9.4, 2.4, 8.0), 57), kY_a(15.00, (.2, 5.0, 21.0), (.6, 3.4, 4.0), 57), kY_a(15.38, (8.6, 4.4, 20.0), (9.6, 2.6, 7.0), 54), kY_a(15.80, (14.4, 2.7, 16.0), (12.5, 2.0, 7.8), 50), kY_a(16.30, (16.0, 1.45, 12.7), (12.0, 2.0, 7.5), 46.5), kY_a(RI0_a, (16.12, 1.24, 12.05), (11.62, 2.08, 7.4), 45.6), kY_a(T_AB - .06, _v[:3], _v[3:6], _v[6]), kY_a(T_AB + 1, _v[:3], _v[3:6], _v[6])]
 def vista_a(t):
     G = [math.exp(-(j / 3.2) ** 2) for j in range(-7, 8)]; dt = .034; Q = [kl(t + dt * j, KC_a) for j in range(-7, 8)]; k = [sum(g * q[i] for g, q in zip(G, Q)) / sum(G) for i in range(6)]; y, q = rad(k[3]), rad(k[4]); p = k[:3]

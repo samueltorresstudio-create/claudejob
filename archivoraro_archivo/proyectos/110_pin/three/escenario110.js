@@ -2,7 +2,7 @@
 //   CASA BLANCA fachada z 0, x −5…5 (PORCHE x 5…8,4) · JARDÍN z 0…10 · VALLA z 10 · ACERA z 10,5…14 · CALZADA z 14…21 · ACERA DE ENFRENTE z 21…24,5
 //   MANSIÓN MORADA x 11…25, fachada z −3, terraza a y 4,6 · BANCO CON CAJERO x −26…−13, fachada z 7 · casas de vecinos detrás y enfrente
 // JARDÍN DEL RICO x 10,6…22, z 0…10: trono de oro (trono {p,ry}), coche, fuente con su estatua, reja (hide ['reja'] para verlo desde la acera)
-// CLAVES del estado: cero 0..1 (cuánto lleva del último 0) · pintado 0..1 (cuánto lleva pintado de PIN 2580; sin poner, 1) · tarjeta {p,r,s} (sin poner, colgada del cordel; null = no está) · fiesta 1 · luces1 (bombillas encendidas) · cajeroTxt [líneas] · camion {p,ry} (camion110.js) · fuegos [{p,r,u,c,k,s}] (fuegos110.js) · tarjetas 1 (nevera con más tarjetas y un hueco)
+// CLAVES del estado: todas en ../CLAVES_ESCENARIO.md (cero, pintado, tarjeta, fiesta 1 o {pisc,barb,sofa,luces}, munecas 0..1, cocina, tarjetas, obra, camion, fuegos, cajeroTxt…)
 import {ayudas} from './ayudas110.js';
 import {txt,std,suelo110,hoja,MK} from './acabado110.js';
 import {coche} from './coche110.js';
@@ -131,7 +131,7 @@ export function construir(E){
   // alfombra roja y camino de mármol hasta la puerta
   const l=OBJ('lujo',2);l.caja([13.2,.02,3.6],[3.3,.05,8.8],'marm');l.caja([10.85,.015,3.9],[2.2,.05,7.0],'marm');l.caja([13.2,.05,3.6],[1.35,.03,8.8],'alf6');for(const s of [-1,1])l.caja([13.2+s*.64,.068,3.6],[.07,.012,8.8],'oro7');
   // copas de piedra con bolas de boj
-  for(const [x,z] of [[11.9,.9],[14.5,.9]]){l.torno([[0,0],[.30,0],[.30,.10],[.14,.18],[.14,.42],[.34,.62],[.42,.80],[0,.80]],[x,0,z],'marB');l.tor([x,.80,z],.40,.035,'oro6',[PI/2,0,0]);l.ell([x,1.18,z],[.48,.46,.48],'ver',[0,0,0],14);}
+  {const boj=(l,x,z)=>{l.torno([[0,0],[.30,0],[.30,.10],[.14,.18],[.14,.42],[.34,.62],[.42,.80],[0,.80]],[x,0,z],'marB');l.tor([x,.80,z],.40,.035,'oro6',[PI/2,0,0]);l.ell([x,1.18,z],[.48,.46,.48],'ver',[0,0,0],14);};boj(l,14.5,.9);const q=new T3.Group(),d=new T3.Group(),b=OBJ('lujoB',2);q.name='lujoB';q.position.set(9,0,-3.2);d.position.set(-9,0,3.2);q.add(d);scene.add(q);G.bojP=q;boj(b,11.9,.9);b.fin(null,d);}   // la copa de la izquierda está en el camino de la hoja: al abrirse la mansión, la hoja la empuja
   // fuente de tres platos y, arriba, la estatua de oro de él mismo
   const F=[16.4,4.0];l.torno([[0,0],[1.65,0],[1.75,.12],[1.60,.42],[1.72,.52],[1.50,.52],[1.45,.36],[0,.36]],[F[0],0,F[1]],'marB',[0,0,0],44);l.cyl([F[0],.36,F[1]],[F[0],.43,F[1]],1.46,'agu1',1.46,40);l.tor([F[0],.53,F[1]],1.61,.045,'oro6',[PI/2,0,0],6.2832,44);
   l.torno([[.26,.3],[.16,.6],[.20,1.0],[.85,1.22],[.92,1.32],[.80,1.30],[.2,1.24],[0,1.24]],[F[0],0,F[1]],'marB',[0,0,0],36);l.cyl([F[0],1.26,F[1]],[F[0],1.30,F[1]],.80,'agu1',.80,30);l.tor([F[0],1.33,F[1]],.88,.03,'oro6',[PI/2,0,0],6.2832,36);
