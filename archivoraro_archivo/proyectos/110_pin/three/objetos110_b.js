@@ -20,6 +20,6 @@
     const sy = u, sx = Math.min(1.12, .55 + .45 * u) * (u > 1 ? 2 - u : 1); return `<g transform="translate(0,-30) scale(${r1(sx)},${r1(sy)}) translate(0,30)">${cu}</g>`; };
   Object.assign(OBJ92, { langosta110b: (o = {}) => langosta(o) + (o.sinB ? '' : bandeja()), bandeja110b: () => bandeja(),
     campana110b: () => V('M-236,0 C-236,-300 236,-300 236,0Z', '#f6b21c', { w: 18, t: 10, d: L('M-180,-60 C-168,-150 -108,-196 -40,-208', '#fff3b8', 20) }) + V('M-256,-16 H256 V18 H-256Z', '#ffd45a', { w: 14, t: 6 }) + V('M-32,-228 C-32,-282 32,-282 32,-228Z', '#ffd45a', { w: 13, t: 4 }),
-    corcho110b: () => V('M-24,30 V-6 C-46,-14 -46,-56 0,-58 C46,-56 46,-14 24,-6 V30Z', '#d8a870', { w: 13, t: 5 }) });
+    corcho110b: () => V('M-24,30 V-6 C-46,-14 -46,-56 0,-58 C46,-56 46,-14 24,-6 V30Z', '#ffcf96', { w: 9, t: 0, s: 0 }) });
   Object.assign(window.MANGO110, { langosta110b: 0, bandeja110b: 0, campana110b: 0, corcho110b: 0 });
 })();
