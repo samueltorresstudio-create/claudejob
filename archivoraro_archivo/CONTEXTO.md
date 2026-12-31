@@ -1521,3 +1521,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** pidió los enlaces de las copias del wifi (dados) y «el mismo vídeo pero con otro giro, que no pinte la clave del wifi». Enseñada LL1, pintó en su casa dónde estaba la llave. De la del baño (IW1) no ha contestado. PENDIENTE: que elija para el 110.
 
 - **31-12-2026:** «Piensa otra» (tras LL1, sin decir si le gustaba). Enseñada LL2, el ladrón que pintó «POLICÍA» en su casa. PENDIENTE: que elija para el 110.
+
+- **31-12-2026:** «5 ideas más» (sin decir nada de LL1 ni LL2). Enseñadas GV1 a GV5 con gancho visual; recomendada GV1, la playa de la cárcel. PENDIENTE: que elija para el 110.
