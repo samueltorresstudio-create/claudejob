@@ -1499,3 +1499,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **30-12-2026, noche: «Piensa 20 más y dime las mejores».** Enseñadas IW1 a IW5 (en `ideas_guardadas.md`), recomendada IW1 el banco convertido en baño. PENDIENTE: que elija para el 110; antes del guion, repetir copias a fondo.
 
 - **30-12-2026, noche:** guardó IW1 (el banco convertido en baño), pero pide TRUCO REALISTA como el de las patatas. Enseñadas TR1 a TR5 (en `ideas_guardadas.md`), recomendada TR1 la marea. PENDIENTE: que elija para el 110; antes del guion, repetir copias y confirmar el truco con una fuente.
+
+- **31-12-2026:** TR1 a TR5 rechazadas («No son originales»). Enseñadas TM1 a TM3 (trámites reales, en `ideas_guardadas.md`), recomendada TM1 los números de la comisaría. PENDIENTE: que elija para el 110.
