@@ -536,3 +536,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** «Son originales pero no es lo que busco. Haz una de que roben un banco. O lo intenten. Como la del limón pero distinto» (farolas, mendigo, zapato). REGLA (A, ideas): segunda vez que pide el MOLDE LIMÓN (28-12 y 31-12). Es su referencia más firme: ir primero a ese molde (tanda 85 de ideas_guardadas), con banco.
 
 - **31-12-2026, ideas:** manda el vídeo del wifi pintado: «la historia realmente no es buena, pero es muy viral porque engancha desde el primer segundo visualmente». REGLA (A, ideas): se inventa primero la IMAGEN del primer segundo y después la historia. Pasar la «prueba del fotograma» de `ganchos_rickscasa.md` antes de enseñar nada.
+
+- **31-12-2026, ideas:** «Haz 5 ideas pero que sea como la del vídeo, que pinte algo en su casa» (tras la playa, la cara, la X…). REGLA (A, ideas): si pide «como este vídeo», se mantiene la base entera (letras gigantes en SU casa) y cambian lo que pinta, el porqué y el final.
