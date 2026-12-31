@@ -66,3 +66,27 @@ COMPARACIÓN CON EL ORIGINAL (Tinker & Boss, pMP3pyO5Stc; audio transcrito tres 
 - El porqué cabe en 3 palabras («He set it») al 89 %, y quedan 27 palabras. La v1 lo empezaba al 65 % y gastaba 70 palabras.
 - Mejor lo nuestro: el motivo (no le pagó) y la venganza; el suyo solo vende routers.
 CAMBIOS DE BOCETOS SI SE APRUEBA LA v2: fuera E8 (pijama), E6 (cajero de noche) y la cámara de seguridad; nuevos: langosta, camión de champán y fuegos (E11 pasa a ser esa noche, con los fuegos detrás). Por qué no denuncia: lo pidió él, se ve, no se dice.
+
+################ v3 (31-12-2026), PROPUESTA: es la v2 con otro arranque, porque se parecía demasiado al original. Falta su «sí».
+=== TEXTO v3 PARA ELEVENLABS ===
+Pintó el PIN de su tarjeta en su casa… y colgó la tarjeta al lado.
+Un vecino prueba, por si acaso… y el cajero le escupe cincuenta euros.
+En diez minutos, la cola da la vuelta a la manzana.
+Da seiscientos al día, así que vuelven todos los días.
+El vecino rico brinda desde su trono: [laughing] «¡Paga el tonto!»
+En su jardín ya hay una piscina, una barbacoa y hasta una banda.
+[curious] «¿Y a ti no te importa?» [deadpan] «Para nada. Paga el tonto.»
+Así que el rico coge la tarjeta y pide langosta para todos.
+Al día siguiente, un camión de champán.
+Al otro, un castillo de fuegos artificiales: [laughing] «¡Paga el tonto!»
+El PIN ni lo mira: qué casualidad, es el mismo que el suyo.
+Y en plena traca le vibra el móvil. [nervous] Saldo: cero.
+Toda la calle levanta el vaso hacia él: [excited] «¡Paga el tonto!»
+[serious] La tarjeta es suya.
+Resulta que el de la brocha le había pintado la mansión… y no cobró.
+El PIN estaba en la nevera, y con tantas tarjetas ni la echó en falta.
+Como no le pagaba a él… le hizo invitar a toda la calle.
+[deadpan] El rico baja a pagarle, abre la cartera… vacía. Y él abre otro bote.
+=== FIN v3 ===
+MEDIDO v3: 206 palabras, ≈69 s; la explicación empieza al 71%.
+Del original se queda solo el golpe de los 3 primeros segundos. Cambia: el rico ya no se cae de la risa ni sale el segundo; tras el gancho, el cajero escupe el billete (primer chiste). Propuesto también: letras y mansión en otro color que no sea rojo.
