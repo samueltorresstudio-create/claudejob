@@ -1,0 +1,39 @@
+110 · EL PIN EN LA FACHADA — GUION v1 (31-12-2026). Falta el «sí» del usuario y su MP3.
+ORIGEN: idea nuestra (SC1). Del viral del wifi pintado en la casa solo se copia el ARRANQUE, no la historia. Historia inventada.
+
+=== TEXTO PARA ELEVENLABS (voz «Stickmans», estabilidad «Natural») ===
+Pintó el PIN de su tarjeta en su casa… y colgó la tarjeta al lado.
+El vecino rico se ríe desde su trono: [laughing] «¡Este hombre es tonto!»
+Pero la calle entera ya hace cola en el cajero.
+Solo da seiscientos euros al día, así que vuelven mañana, y pasado, y al otro.
+Su jardín se llena: una piscina, un sofá, una barbacoa y hasta una banda.
+[curious] «¿Y a ti no te importa?» [deadpan] «Para nada. Que aproveche.»
+El rico se ríe todo el mes, hasta que una noche baja en pijama, de puntillas, y coge la tarjeta.
+El PIN ni lo mira: qué casualidad, es el mismo que el suyo.
+Saca cincuenta euros… y le vibra el móvil. [nervous] Saldo: cero.
+Vuelve corriendo, y toda la calle levanta el vaso: [excited] «¡Gracias, vecino!»
+[serious] Resulta que le había pintado la mansión entera… y el rico no le pagó.
+Pero en la nevera tenía el PIN… y tantas tarjetas que ni la echó en falta.
+Y no puede denunciarlo: en la cámara del cajero sale él, en pijama.
+Como no le pagaba a él… le hizo invitar a toda la calle.
+[deadpan] El rico baja a pagarle, abre la cartera… vacía. Y él abre otro bote.
+=== FIN DEL TEXTO ===
+MEDIDO: 200 palabras, ≈67 s a 2,97 palabras/s · gancho 5.1 s · la explicación empieza al 65%.
+
+ARRANQUE, SEGUNDO A SEGUNDO (F0–F3, ya vistos por él)
+0 s brochazo rojo gigante, él colgado de la cuerda · 1 s la cámara sale hacia atrás de golpe · 2 s se lee PIN 2580 en toda la casa · 3 s la tarjeta queda en el cordel («colgó la tarjeta al lado») y veinte vecinos giran la cabeza a la vez.
+Primer chiste completo antes del 8: el rico se parte de risa en el trono y se tira la copa encima; el mayordomo le pone el babero sin mirarlo.
+
+FRASE → PLANO
+1 F0–F3 · 2 E4/E4b · 3 E7 · 4 E7 (tres días en un viaje de cámara: cambia la luz y la cola crece) · 5 E5 (cada cosa entra al nombrarla: la piscina se hincha de golpe, el sofá cae del cielo) · 6 nuevo: vecino con la boca llena y el pintor, tan tranquilo · 7 E8 · 8 y 9 E6 · 10 E11 · 11 E9 · 12 E10 · 13 nuevo: imagen de la cámara de seguridad, el rico en pijama saludando a su billete · 14 E11/E5 desde arriba · 15 E12.
+CAMBIOS EN BOCETOS: E10, más tarjetas en la nevera y un hueco; E11, la tarjeta la lleva el RICO en la mano y la reconoce (la cogió él en la frase 7); el cajero necesita una cámara pequeña.
+
+MOMENTO ESPECIAL (frase 10, ≈3 s): «¡Gracias, vecino!»
+aviso: se apagan todas las luces cuando él llega · carga: silencio, solo su respiración · golpe: se encienden de golpe las bombillas y las letras del PIN, y toda la calle levanta el vaso a la vez · consecuencia: la cámara sube y se ve la fiesta entera, con confeti y la banda tocando · remate: baja a su mano, mira la tarjeta y se le cae la cara.
+
+PISTAS SEMBRADAS: la mansión es del mismo rojo que las letras (F2, E4b); «es el mismo que el suyo» (frase 8).
+LÓGICA (las preguntas de un comentario listo)
+- ¿Cómo consigue la tarjeta y el PIN? Pintando la mansión: estaban juntos en la nevera (frase 12).
+- ¿Y el límite del cajero? Seiscientos al día, por eso vuelven durante un mes (frases 4 y 7).
+- ¿Por qué el rico no nota que le falta la tarjeta? Tiene muchas (frase 12). ¿Ni reconoce su PIN? Cree que es casualidad (frase 8).
+- ¿Por qué no lo denuncia? Él también sale en la cámara sacando dinero con una tarjeta que creía ajena (frase 13).
