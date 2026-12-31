@@ -544,3 +544,4 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, gancho (TODOS los vídeos):** «Algo muy impactante y que llame la atención pase en los primeros segundos en pantalla». REGLA (A): sección «EL ARRANQUE MANDA» de `SKILL.md`; el primer boceto son los 3 primeros segundos.
 
 - **31-12-2026 (110, bocetos):** nada de pegotes de pintura, gotas ni manchas pegadas a la pantalla o a las esquinas (efecto de cámara sucia). Un personaje rico tiene que verse RICO de un vistazo: ropa, asiento, casa y objetos de lujo; no basta con un sillón.
+- **31-12-2026 (110, coche):** los vehículos, REALISTAS (proporciones, cristales, faros, llantas y reflejos de coche de verdad), no de juguete hechos con cajas.

@@ -58,8 +58,10 @@ def f4(C):
         per(C, 'pi', A2, ('l', -.42, 1.15), ('l', .55, 1.85), 'k_carcajada', (0, 0), rot=-5, air=4.35, id='pi2', oL=O('brocha', 1.0, 14), oR=dict(k='nada'))]
 plano('E4', (16.9, 2.35, 12.6), (10.55, 2.42, 6.2), 56, f4, tarjeta=None, sinCordel=1, hide=['porche', 'reja'], trono=dict(p=T4, ry=.55), bgfx=[cuerda(A2)])
 # ---- E4b · el mismo momento, de frente: mansión, coche de oro, fuente con su estatua y mayordomo
-def f4b(C): return [per(C, 'ri', [13.2, .20, 8.66], ('l', -.80, 1.52), ('l', .62, 1.32), 'k_carcajada', (-.6, -.1), lean=-7, legIK=SEN, oL=O('dedo', 1, -70), oR=O('copa', .9, 14), n=dict(tilt=-9)), vec('v25', 15.0, 8.7, (-.5, .1))]
-plano('E4b', (13.7, 2.5, 16.1), (13.72, 2.95, 5), 57, f4b, tarjeta=None, sinCordel=1, hide=['reja'])
+def f4b(C): return [per(C, 'ri', [13.2, .20, 8.66], ('l', -.80, 1.52), ('l', .62, 1.32), 'k_carcajada', (-.6, -.1), lean=-7, legIK=SEN, oL=O('dedo', 1, -70), oR=O('copa', .9, 14), n=dict(tilt=-9)), vec('v25', 14.95, 8.6, (-.5, .1))]
+plano('E4b', (13.3, 2.3, 16.5), (13.32, 2.62, 5), 58, f4b, tarjeta=None, sinCordel=1, hide=['reja'])
+# ---- COCHE · solo para verlo de cerca
+plano('COCHE', (15.6, 1.55, 9.7), (11.05, .85, 4.2), 46, lambda C: [], tarjeta=None, sinCordel=1, hide=['reja', 'trono', 'casa', 'porche', 'pinta', 'ventL', 'viga'])
 # ---- E5 · el jardín lleno, de noche
 def f5(C): return [vec('v13', -3.2, 6.9, y=-.36, agua=.50), vec('v02', -2.2, 7.1, y=-.34, agua=.50), vec('v01', 2.35, 6.7), vec('v15', 3.45, 6.6), vec('v21', -3.7, 2.2), vec('v22', -2.75, 2.0), vec('v23', -1.75, 2.2), vec('v18', -.75, 5.6, modo='anima', t=.3), vec('v04', .15, 5.2, modo='anima', t=.55), vec('v08', 1.05, 5.7, modo='anima', t=.1), vec('v12', 1.9, 5.0, modo='anima', t=.8), vec('v06', 2.6, 3.4), vec('v11', 3.6, 3.7), vec('v07', 3.75, 5.0), vec('v24', -3.9, 4.6), vec('v20', -1.9, 4.6), vec('v17', .45, 8.5, modo='anima', t=.4), vec('v14', 1.45, 8.7), vec('v16', -.7, 8.4), vec('v10', 3.1, 2.1), vec('v03', -2.9, 4.0), vec('v09', .4, 2.1), vec('v19', 1.4, 2.0)]
 plano('E5', (.1, 7.0, 18.6), (.1, 3.0, 2), 54, f5, hora=22, fiesta=1, tarjeta=None, sinCordel=1)
