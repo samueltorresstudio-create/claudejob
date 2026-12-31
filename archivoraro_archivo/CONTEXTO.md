@@ -1511,3 +1511,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** PQ1 y PQ2 rechazadas (copiaban el ejemplo); norma corregida en `guion_estilo_absurdo.md`. Enseñadas IL1 le quedaba un día de cárcel y se fugó (recomendada) e IL2 el garabato. PENDIENTE: que elija para el 110.
 
 - **31-12-2026:** «Piensa 10 con un gancho potentísimo». Enseñadas GP1 a GP10 (recomendada GP1, le cambió las pilas a la bomba). De IL1 e IL2 no dijo nada. PENDIENTE: que elija para el 110.
+
+- **31-12-2026:** GP1 a GP10 rechazadas (porqué normal). Enseñadas PL1 las farolas (recomendada), PL2 el mendigo y PL3 el zapato. PENDIENTE: que elija para el 110.

@@ -21,6 +21,7 @@ Prueba de cada idea (lectura mía, por confirmar):
 2. El espectador solo piensa: «¿por qué hace esa tontería?».
 3. Es entretenido mientras pasa.
 4. Al final resulta que FUNCIONA, y el porqué tiene lógica de verdad.
+5. **EL PORQUÉ ES LO MÁS ORIGINAL DE LA IDEA** (31-12-2026, sobre las GP: «La razón que lo hace funcionar es muy normal y no original»). Tiene que estar LEJÍSIMOS de la tontería: mueve un sofá → compra una casa barata; mueve una frontera → saca a su hermano. Fuera si el porqué es del mismo tema (bomba → bomba, cárcel → escapar) o si es «despistar», «ganarse la confianza» o «coartada».
 Las ideas de una misma tanda no se parecen entre ellas ni al ejemplo.
 
 # ⭐ MOLDE PREFERIDO: «LA RAREZA DE CADA NOCHE» (2.ª referencia, 26-12-2026)

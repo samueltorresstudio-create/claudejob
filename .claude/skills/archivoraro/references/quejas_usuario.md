@@ -530,3 +530,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** él mismo explicó el estilo (ladrón que mueve los muebles 1 cm). REGLA (A, ideas): pasar toda idea por «EL ESTILO, EXPLICADO POR ÉL» de `guion_estilo_absurdo.md`. Ya lo había dado el 26-12 y estaba escrito: leer ese archivo ANTES de inventar, no después de cinco rechazos.
 
 - **31-12-2026, ideas:** «Noooo, no lo entiendes. Lo de que entra cada noche y hace algo durante meses es el ejemplo del vídeo» (pantalón y anillos). REGLA (A, ideas): cuando pone un EJEMPLO, se saca la idea general y NO se reutiliza ninguna pieza suya. El estilo: algo totalmente ilógico, quieres saber por qué, y al final funciona. Tercera vez seguida que se copia el mecanismo.
+
+- **31-12-2026, ideas:** «La razón que lo hace funcionar son muy normales y no originales» (GP1 a GP10). REGLA (A, ideas): el porqué tiene que ser lo más original y estar lejísimos de la tontería; un gancho fuerte con un porqué normal no vale.
