@@ -22,7 +22,7 @@ def per(C, who, f, L, R, face, look=(0, 0), **k):
 def vec(w, x, z, look=(0, 0), y=0, **k): return dict(who=w, id=w, foot=[x, y, z], look=list(look), zBias=.3, **k)
 ST = []
 def plano(nombre, p, l, fov, f, **k):
-    if len(sys.argv) > 2 and not any(q in nombre for q in sys.argv[2].split(',')): return
+    if len(sys.argv) > 2 and nombre not in sys.argv[2].split(','): return
     print(nombre, file=sys.stderr); C = list(p) + list(l) + [fov]; ST.append(dict(dict(name=nombre, t=1.3, hora=12.5, p=list(p), l=list(l), fov=fov, chars=f(C)), **k))
 def cuerda(f, dx=0): return dict(t='cuerda94', pts=[[3.72, 9.5, 1.12], [f[0] + dx, f[1] + 1.05, f[2]]], w=.055, sag=[.0])
 rn = random.Random(5)
@@ -69,4 +69,29 @@ plano('E5', (.1, 7.0, 18.6), (.1, 3.0, 2), 54, f5, hora=22, fiesta=1, tarjeta=No
 R6 = [-15.72, 0, 8.3]
 def f6(C): return [per(C, 'rp', R6, ('l', -.40, 1.10), ('l', .40, 1.70), 'k_panico', (-.7, .6), oL=O('movilV', 1.0, -8), oR=dict(k='nada'), lean=3, n=dict(tilt=6))]
 plano('E6', (-16.15, 1.75, 12.95), (-16.32, 1.62, 7), 50, f6, hora=22, tarjeta=None, sinCordel=1, cajeroTxt=[['SALDO', 90], ['0,00 €', 170, '#ffd23c']])
+# ================= SEGUNDA TANDA (31-12-2026): lo que falta de la historia =================
+# ---- E7 · toda la calle hace cola en el cajero; los primeros ya salen con el dinero
+def f7(C):
+    Q = [('v08', -16.05, 8.0), ('v03', -15.5, 8.7), ('v11', -15.0, 9.9), ('v16', -14.3, 8.7)]
+    return [vec(w, x, z, (-.8, .1), face=['k_admira', 'k_contento', 'k_pillo', 'k_contento', 'k_sorpresa'][i]) for i, (w, x, z) in enumerate(Q)] + [vec('v07', -18.0, 9.7, (.4, 0), face='k_carcajada'), vec('v17', -17.0, 12.4, (.2, .1), face='k_carcajada')]
+plano('E7', (-16.35, 2.9, 18.6), (-16.35, 2.25, 8), 50, f7, tarjeta=None, sinCordel=1, cajeroTxt=[['SACAR', 120], ['50 €', 190, '#ffd23c']])
+# ---- E8 · de noche, el rico baja a escondidas, en pijama y de puntillas, y coge la tarjeta
+R8 = [1.62, 0, 13.85]
+def f8(C): return [per(C, 'rp', R8, ('w', [.80, 1.22, 13.7]), ('l', .62, 1.28), 'k_pillo', (-.7, .3), lean=-9, oL=dict(k='nada'), oR=O('dedo', 1, 8), n=dict(tilt=-8), legIK=dict(hip=[0, 60], L=[-60, 0], R=[110, -130], rotL=-8, rotR=30, kneeOut=.6))]
+plano('E8', (.85, 1.75, 19.3), (.75, 2.75, 8), 56, f8, hora=22, fiesta=1, tarjeta=dict(p=[.30, 1.56, 13.47], r=[-.05, .10, .10], s=1.1))
+# ---- E9 · el pasado: el pintor acaba la mansión y pone la mano; el rico no le paga
+def f9(C): return [per(C, 'pi', [12.35, 0, 8.6], ('l', -.52, .95), ('l', .60, 1.06), 'k_pucheros', (.7, -.1), oL=O('brocha', .72, 12), oR=O('palma', 1, 0, m=1)), per(C, 'ri', [14.0, 0, 8.5], ('l', -.60, 1.30), ('l', .72, 1.72), 'k_chulo', (-.7, .1), oL=O('dedo', 1, 0), oR=O('fajo', 1.7, 8), n=dict(tilt=6))]
+plano('E9', (13.42, 1.9, 15.8), (13.42, 2.55, 5), 56, f9, tarjeta=None, sinCordel=1, obra=1, hide=['reja', 'trono', 'coche'])
+# ---- E10 · la nevera de oro: el PIN apuntado y la tarjeta debajo del mismo imán
+def f10(C): return [per(C, 'pi', [59.10, .06, .75], ('l', -.52, 1.02), ('w', [60.02, 1.86, .1]), 'k_pillo', (.7, -.5), oL=O('brocha', .72, 14), oR=O('dedo', 1, 40), n=dict(tilt=7))]
+plano('E10', (59.82, 1.75, 6.9), (59.82, 1.95, 0), 51, f10, cocina=1, tarjeta=dict(p=[60.60, 2.22, -.19], r=[0, 0, -.06], s=.92, vuela=1), sinCordel=1)
+# ---- E11 · MOMENTO ESPECIAL: vuelve a la fiesta, el pintor le devuelve SU tarjeta y toda la calle brinda por él
+def f11(C):
+    B = [('v08', .1, 1.9), ('v12', -1.35, 4.7), ('v04', -.35, 6.7), ('v11', .75, 6.0), ('v18', 1.9, 6.6), ('v15', 2.75, 5.4), ('v14', -2.2, 4.0), ('v01', -.62, 5.3), ('v06', .25, 4.7), ('v19', 1.35, 4.3), ('v16', 2.35, 4.0)]
+    return [vec(w, x, z, (0, .2), face='k_carcajada', m=[[-.40, .84], [.42, 1.62]], oR=O(['vasoP', 'taza', 'brocheta'][i % 3], .95, 4)) for i, (w, x, z) in enumerate(B)] + [
+        vec('v02', -2.15, 7.0, (.5, .2), y=-.34, agua=.50, face='k_carcajada'), per(C, 'pi', [-.55, 0, 8.9], ('l', -.58, 1.75), ('l', .56, 1.12), 'k_guinio', (.7, 0), oL=O('brocha', .72, 166, cha=0), oR=dict(k='nada')), per(C, 'rp', [1.25, 0, 8.9], ('l', -.30, 1.42), ('l', .42, 1.62), 'k_espanto', (-.8, .3), oL=dict(k='nada'), oR=dict(k='nada'), n=dict(tilt=5))]
+plano('E11', (.25, 2.45, 16.2), (.15, 2.85, 4), 55, f11, hora=22, fiesta=1, sinCordel=1, hide=['valla'], tarjeta=dict(p=[.22, 1.40, 9.15], r=[0, 0, .12], s=.92, vuela=1))
+# ---- E12 · final y bucle: el rico viene a pagar con la cartera vacía; él ya ha abierto otro bote y da el primer brochazo
+def f12(C): return [per(C, 'ri', [.62, 0, 8.5], ('l', -.52, .66), ('l', .58, .92), 'k_llanto', (-.4, .1), oL=O('cartera', 1.15, -8), oR=dict(k='nada'), n=dict(tilt=6)), per(C, 'pi', [-1.15, 0, 8.5], ('l', -.60, 1.66), ('l', .46, .86), 'k_pillo', (.6, 0), oL=O('brocha', .85, 160, cha=0), oR=O('cubo', .85, 0))]
+plano('E12', (-.38, 1.85, 14.9), (-.42, 2.75, 3), 57, f12, pintado=.085, tarjeta=None, sinCordel=1, hide=['valla'])
 json.dump(ST, open(sys.argv[1], 'w'))

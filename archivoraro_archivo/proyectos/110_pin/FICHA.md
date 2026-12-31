@@ -22,3 +22,9 @@ Cómo consigue el pintor la tarjeta · el límite diario del cajero · por qué 
 - 31-12-2026: «He visto como pegotes de pintura en las esquinas de la pantalla. Eso quítalo» → fuera el efecto `lente110` (no volver a manchar el objetivo).
 - 31-12-2026: «Al rico lo tienes que hacer realmente rico. Con cosas lujosas. Y que se ría del vecino en el jardín sentado en algo lujoso» → rico nuevo (traje blanco con botones de oro, armiño, cadena con €, zapatos de oro, copa con joyas), trono de oro, coche de oro, fuente con su estatua, mayordomo.
 - 31-12-2026: «Haz un coche realista al rico. Y hazlo un poco gordito al rico» → fuera el coche de oro de juguete: berlina negra de proporciones reales (`three/coche110.js`, sin marca, matrícula «SOY RICO»); el rico, de día y en pijama, con barriga y papada. Plano `COCHE` = solo para verlo de cerca, no va en el vídeo.
+
+## Segunda tanda de bocetos (31-12-2026, «Dame más bocetos»), en orden de historia
+Hojas `historia_1.jpg` (E7 · E5 · E8 · E6) y `historia_2.jpg` (E11 · E9 · E10 · E12).
+`E7` cola en el cajero, los primeros salen con dinero · `E8` de noche, el rico baja en pijama y de puntillas y coge la tarjeta · `E11` PROPUESTA de MOMENTO ESPECIAL: el pintor le enseña que la tarjeta es SUYA y toda la calle se ríe con él · `E9` el pasado: mansión recién pintada, el pintor pone la mano y el rico no paga · `E10` nevera de oro: PIN apuntado y tarjeta junto a él (así consigue el pintor las dos cosas) · `E12` final y bucle: cartera vacía con polilla y primer brochazo de un cartel nuevo.
+Código nuevo: estados `cocina:1` (en x 60) y `obra:1`; objetos `cartera110`, `palma110`; de noche la pintura no refleja (salían dos manchas amarillas).
+Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjeta, TikTok sin mirar.
