@@ -1,5 +1,5 @@
 # 110 · EL PIN EN LA FACHADA (idea SC1)
-**Estado (31-12-2026): LLEGÓ SU MP3 (`audio/voz110_original.mp3`, 64.8 s), SIN COMPROBAR NI ALINEAR. Guion final en `archivoraro_archivo/textos/guion_110_pin.txt`. NADA animado. Pasa a otro chat: ver «PARA SEGUIR» al final.**
+**Estado (31-12-2026): SU MP3 (`audio/voz110_original.mp3`, 64.8 s) COMPROBADO Y ALINEADO: dice el guion final entero, 206 palabras de 206. Guion final en `archivoraro_archivo/textos/guion_110_pin.txt`. NADA animado. Pasa a otro chat: ver «PARA SEGUIR» al final.**
 Modelo de ARRANQUE (no de historia): el viral de la clave del wifi pintada en la casa.
 
 ## Cómo están hechos los virales de la casa y el wifi (mirados fotograma a fotograma)
@@ -39,7 +39,7 @@ Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjet
 - FALTAN bocetos del guion final: vecino que prueba el cajero, langosta, camión de champán, fuegos, rico brindando. E11 cambia: la tarjeta la lleva el rico, con fuegos detrás.
 
 ## PARA SEGUIR EN OTRO CHAT (31-12-2026)
-1. **Voz:** `audio/voz110_original.mp3`, 64.8 s; el archivo venía con el nombre «Rico_eleven_v4». Falta comprobar que dice el guion FINAL entero y sacar los tiempos de cada frase (método: `../105_raya_amarilla/three/voz105.py`; Whisper no tiene modelo aquí; Gemini sí transcribe, hosts ya conectados).
+1. **Voz:** `audio/voz110_original.mp3`, 64.8 s; el archivo venía con el nombre «Rico_eleven_v4». ✅ HECHO (31-12-2026): dice el guion final entero (dos transcripciones, 206 de 206 palabras; no lee en voz alta ninguna acotación). Tiempos de cada frase en `audio/tiempos110.txt`; de cada palabra y de las dos risas (17,03 y 35,15 s), en `audio/tiempos110.json` (`three/voz110.py`).
 2. **Trono y casa nuevos, y color morado:** enviados (`bocetos/trono_y_casa.jpg`, `arranque.jpg`, `trono.jpg`). NO ha dicho si le gustan. Lo último que pidió de la casa: menos detalles, como la original (hecho).
 3. **Bocetos que faltan del guion final:** vecino que prueba y el cajero le escupe 50 €; cola que da la vuelta a la manzana; el rico brinda en el trono; vecino que pregunta y el pintor tan tranquilo; el rico coge la tarjeta y pide langosta; camión de champán; fuegos; la tarjeta en la mano del rico con toda la calle brindando (cambia E11). Repintar en morado E10 (con más tarjetas en la nevera). Ya no salen E8, E6 ni la cámara de seguridad.
 4. **Después, en este orden:** clip de prueba de 8–10 s → clip del momento especial → vídeo entero. No animar sin su «sí» a los bocetos.
@@ -47,3 +47,5 @@ Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjet
 6. **Cómo pintar bocetos:** `three/r.sh` (cambiar la ruta S por el taller nuevo) y `three/hj.py salida.jpg ancho fotos…`; `three/boc110.py` tiene los planos. Comprobar con `traspasos.js` y mirar los `tr*.json.*`, que no avisa por pantalla.
 7. **Aviso repetido por él en este vídeo:** no pasarse de detalles (cajero y casa); contar las piezas del original y poner las mismas.
 8. TikTok sin mirar: no consta que él haya buscado copias.
+
+- 31-12-2026, chat nuevo: trono, casa y morado ENVIADOS otra vez (`trono_y_casa.jpg`), sin respuesta aún. Bocetos G1–G8 (cajero, cola, brindis, pregunta, langosta, camión, fuegos, tarjeta en la mano) y E10 repintado, en marcha con el decorador.
