@@ -15,14 +15,13 @@ Para nosotros: español de España, 61–70 s, y nuestras reglas de cámara y ca
 
 # ⭐⭐⭐ EL ESTILO, EXPLICADO POR ÉL (31-12-2026). MANDA SOBRE TODO LO DEMÁS PARA IDEAS
 «Te voy a explicar bien. Con el ejemplo de un ladrón que mueve los muebles de una casa 1 cm. Hace eso durante meses hasta que la familia tiene miedo y devuelve la casa a mitad de precio al vendedor, y realmente el ladrón era el vendedor. Es algo súper ilógico y entretenido que realmente funciona y engancha. Y quieres saber por qué hace esa tontería el ladrón.»
-Prueba de cada idea, las cinco:
-1. Una tontería MINÚSCULA, repetida durante meses, que al ladrón no le sirve de nada.
-2. El espectador solo piensa: «¿para qué hace eso?».
-3. La viven las víctimas y cada vez están más desesperadas.
-4. Esa tontería les obliga a tomar UNA DECISIÓN (vender, pagar, irse, contratar).
-5. Giro: el ladrón es justo quien gana con esa decisión, y ya había salido o se podía sospechar.
-Se inventa del final hacia atrás: quién es, qué quiere ganar, qué decisión tiene que tomar la víctima, qué tontería la provoca.
-Aquí «cada noche» sí vale. No repetir muebles ni casas a mitad de precio.
+⛔ ACLARADO POR ÉL después: «Noooo, no lo entiendes. Lo de que entra cada noche y hace algo durante meses es el ejemplo del vídeo.» NO copiar del ejemplo: entrar cada noche, repetir durante meses, cosa minúscula, volver loca a una familia, ladrón que resulta ser el vendedor.
+Prueba de cada idea (lectura mía, por confirmar):
+1. Alguien hace algo TOTALMENTE ILÓGICO, que se entiende en una frase.
+2. El espectador solo piensa: «¿por qué hace esa tontería?».
+3. Es entretenido mientras pasa.
+4. Al final resulta que FUNCIONA, y el porqué tiene lógica de verdad.
+Las ideas de una misma tanda no se parecen entre ellas ni al ejemplo.
 
 # ⭐ MOLDE PREFERIDO: «LA RAREZA DE CADA NOCHE» (2.ª referencia, 26-12-2026)
 El usuario mandó «The Burglar Who Only Moved Furniture» de @RicksClips3000 (254.000 me gusta, ≈62 s a velocidad normal, ≈175 palabras en inglés) y dijo: **«Analiza esta idea. Es muy buena esta. Este estilo busco»**. MANDA sobre el molde de arriba. No copiar la historia (mover los muebles para recomprar la casa).

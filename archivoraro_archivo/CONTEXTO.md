@@ -1507,3 +1507,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** FR1 y FR2 rechazadas («No molan»; el estilo no era «mover algo»). Enseñada LN1, se fugó y se quedó debajo de la cama. PENDIENTE: que diga si es ese el estilo; si no, preguntarle qué vídeo suyo se acerca más antes de seguir inventando.
 
 - **31-12-2026:** el usuario explica el estilo (apuntado arriba en `guion_estilo_absurdo.md`, manda sobre lo demás). Enseñadas PQ1 el ladrón del pantalón (recomendada) y PQ2 el ladrón que dejaba anillos. PENDIENTE: que elija para el 110.
+
+- **31-12-2026:** PQ1 y PQ2 rechazadas (copiaban el ejemplo); norma corregida en `guion_estilo_absurdo.md`. Enseñadas IL1 le quedaba un día de cárcel y se fugó (recomendada) e IL2 el garabato. PENDIENTE: que elija para el 110.
