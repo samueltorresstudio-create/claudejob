@@ -37,3 +37,32 @@ LÓGICA (las preguntas de un comentario listo)
 - ¿Y el límite del cajero? Seiscientos al día, por eso vuelven durante un mes (frases 4 y 7).
 - ¿Por qué el rico no nota que le falta la tarjeta? Tiene muchas (frase 12). ¿Ni reconoce su PIN? Cree que es casualidad (frase 8).
 - ¿Por qué no lo denuncia? Él también sale en la cámara sacando dinero con una tarjeta que creía ajena (frase 13).
+
+
+################ v2 (31-12-2026), PROPUESTA tras compararlo con el original del wifi. Falta su «sí»; si dice que no, vale la v1 de arriba.
+=== TEXTO v2 PARA ELEVENLABS ===
+Pintó el PIN de su tarjeta en su casa… y colgó la tarjeta al lado.
+El vecino rico se cae del trono de la risa: [laughing] «¡Paga el tonto!»
+En diez minutos, la calle entera hace cola en el cajero.
+Solo da seiscientos euros al día, así que vuelven todos los días.
+En su jardín ya hay una piscina, una barbacoa y hasta una banda.
+[curious] «¿Y a ti no te importa?» [deadpan] «Para nada. Paga el tonto.»
+Así que el rico, muerto de risa, coge la tarjeta y pide langosta para todos.
+Al día siguiente, un camión de champán.
+Al otro, un castillo de fuegos artificiales: [laughing] «¡Paga el tonto!»
+El PIN ni lo mira: qué casualidad, es el mismo que el suyo.
+Y en plena traca le vibra el móvil. [nervous] Saldo: cero.
+Toda la calle levanta el vaso hacia él: [excited] «¡Paga el tonto!»
+[serious] La tarjeta es suya.
+Resulta que el de la brocha le había pintado la mansión… y no cobró.
+El PIN estaba en la nevera, y con tantas tarjetas ni la echó en falta.
+Como no le pagaba a él… le hizo invitar a toda la calle.
+[deadpan] El rico baja a pagarle, abre la cartera… vacía. Y él abre otro bote.
+=== FIN v2 ===
+MEDIDO v2: 201 palabras, ≈68 s; la explicación empieza al 70%.
+COMPARACIÓN CON EL ORIGINAL (Tinker & Boss, pMP3pyO5Stc; audio transcrito tres veces, coinciden): 236 palabras, 28 frases, 8,4 palabras por frase, ≈80 s.
+- Una frase («Real internet costs real money») sale 3 veces y al final se le vuelve en contra al rico. La v1 no tenía ninguna; la v2: «¡Paga el tonto!», 4 veces.
+- El rico va a más, y él mismo agranda su factura (router, 12 antenas, torre). En la v1 solo se reía y sacaba 50 €; en la v2, langosta, champán, fuegos.
+- El porqué cabe en 3 palabras («He set it») al 89 %, y quedan 27 palabras. La v1 lo empezaba al 65 % y gastaba 70 palabras.
+- Mejor lo nuestro: el motivo (no le pagó) y la venganza; el suyo solo vende routers.
+CAMBIOS DE BOCETOS SI SE APRUEBA LA v2: fuera E8 (pijama), E6 (cajero de noche) y la cámara de seguridad; nuevos: langosta, camión de champán y fuegos (E11 pasa a ser esa noche, con los fuegos detrás). Por qué no denuncia: lo pidió él, se ve, no se dice.
