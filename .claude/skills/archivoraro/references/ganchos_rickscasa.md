@@ -48,3 +48,4 @@ Tinker & Boss [pMP3pyO5Stc], 10 M de visitas, 140 mil me gusta. El usuario: «La
 - La historia es floja: el porqué (una factura) se entiende a medias.
 - **EN ESPAÑOL LA MISMA IDEA TAMBIÉN EXPLOTÓ:** JaJa Show 6,2 M [_djWggRxwko], Cifras Absurdas 2,8 M [EcFWUmKFKB4], UnStickMas 466 mil [R2w0BQrkRcE], El Chico Azul 154 mil, El 1% Diario 42 mil. Ya está gastada.
 **PRUEBA DEL FOTOGRAMA (antes de enseñar una idea):** 1) ¿qué se ve en el fotograma 0, con la acción a medias? 2) ¿se entiende la locura sin sonido en 3 s? 3) ¿deja algo enorme que se queda en pantalla? 4) ¿crece a la vista? Si no pasa, la idea no se enseña por buena que sea la historia.
+- **Es una serie que funciona («Why He Painted…»):** Tinker & Boss, óxido en su coche nuevo, 15 M [jAH4T60cjOs]; en español, JaJa Show, 2,3 M [Mr9qb6vJjtY]. No siempre: el sueldo en el coche, 27 mil [9dN15yNnB3Q].

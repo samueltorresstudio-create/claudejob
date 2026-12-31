@@ -1527,3 +1527,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** pide 5 «como la del vídeo, que pinte algo en su casa». Enseñadas PC1 a PC5; recomendada PC1, «LADRÓN →». PENDIENTE: que elija para el 110.
 
 - **31-12-2026:** PC1 a PC5 rechazadas (eran carteles). Enseñadas SC1 el PIN de la tarjeta (recomendada), SC2 el código de la alarma y SC3 el número de la lotería. PENDIENTE: que elija para el 110.
+
+- **✅ 110 ELEGIDO, 31-12-2026:** SC1, «pintó el PIN de su tarjeta en su casa» («Vamos a hacer la 1, revisa si ya hay algún canal»). Revisado YouTube a fondo: nadie lo ha hecho, que se vea. Falta TikTok (él). SIGUIENTE PASO: guion, con los tres huecos apuntados en `ideas_guardadas.md`. No animar sin su «sí» al guion.
