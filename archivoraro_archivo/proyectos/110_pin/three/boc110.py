@@ -3,8 +3,8 @@
 import json, math, random, sys
 rad = math.radians; pi = math.pi
 MD = dict(pi=(1.46, 800, 820), ri=(1.5, 790, 700), rp=(1.5, 790, 700))      # alto, h del cuerpo, pierna: igual que chars110_2d.js
-_C = dict(alto=(1.44, 840, 880), fino=(1.45, 800, 860), ancho=(1.5, 800, 680), mayor=(1.49, 770, 700), fuerte=(1.46, 810, 800), largo=(1.42, 860, 930), redondo=(1.49, 790, 700))   # cuerpos de multitud110.js: alto, h, pierna
-MD.update({v: _C[c] for c, L in dict(alto='v04 v08 v12 v19', fino='v02 v10 v17', ancho='v01 v11 v18', mayor='v03 v09 v15 v20 v24', fuerte='v07 v16 v22', largo='v06 v14 v23 v25', redondo='v05 v13 v21').items() for v in L.split()})
+_C = dict(alto=(1.44, 840, 880), fino=(1.45, 800, 860), ancho=(1.5, 800, 680), mayor=(1.49, 770, 700), fuerte=(1.46, 810, 800), largo=(1.42, 860, 930), redondo=(1.49, 790, 700), alta=(1.43, 820, 880), fina=(1.45, 790, 860), ancha=(1.49, 790, 700), mayora=(1.49, 770, 700), nino=(1.07, 650, 580))   # cuerpos de multitud110.js: alto, h, pierna
+MD.update({v: _C[c] for c, L in dict(alta='v04 v12', fina='v06', ancha='v18', mayora='v20', nino='n01 n02', alto='v08 v19', fino='v02 v10 v17', ancho='v01 v11', mayor='v03 v09 v15 v24', fuerte='v07 v16 v22', largo='v14 v23 v25', redondo='v05 v13 v21').items() for v in L.split()})
 def ejes(c):
     p, l = c[:3], c[3:6]; f = [l[i] - p[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in f)); f = [v / n for v in f]; r = [-f[2], 0, f[0]]; n = math.hypot(r[0], r[2]); r = [v / n for v in r]
     return p, f, r, [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], 960 / math.tan(rad(c[6]) / 2)
@@ -64,6 +64,8 @@ def f4b(C): return [per(C, 'ri', [13.2, .20, 8.66], ('l', -.80, 1.52), ('l', .62
 plano('E4b', (13.3, 2.3, 16.5), (13.32, 2.62, 5), 58, f4b, tarjeta=None, sinCordel=1, hide=['reja'])
 # ---- COCHE · solo para verlo de cerca
 plano('COCHE', (15.6, 1.55, 9.7), (11.05, .85, 4.2), 46, lambda C: [], tarjeta=None, sinCordel=1, hide=['reja', 'trono', 'casa', 'porche', 'pinta', 'ventL', 'viga'])
+# ---- ESTATUA · solo para verla de cerca
+plano('ESTATUA', (15.35, 2.55, 8.05), (16.38, 2.62, 4.0), 44, lambda C: [], tarjeta=None, sinCordel=1, hide=['reja', 'trono', 'coche'])
 # ---- TRONO · solo para verlo de cerca
 plano('TRONO', (15.05, 1.95, 11.9), (13.2, 1.62, 8.0), 50, lambda C: [], tarjeta=None, sinCordel=1, hide=['reja'], trono=dict(p=T4, ry=0))
 # ---- E5 · el jardín lleno, de noche
@@ -156,7 +158,24 @@ def g8(C):
         x, z, y = en8(d, l); s = -1 if l > 0 else 1; va = O('vasoP', 1.45, 8 * s); A, B_ = (-.46, .84), (.54, 1.92 if d < 8 else 2.12)
         out.append(BRI(w, x, z, *((A, B_) if s > 0 else ((-B_[0], B_[1]), (.46, .84))), look=(.45 * s, .05), oR=None, y=y + sa, **(dict(air=sa, legIK=dict(hip=[0, 0], L=[-60, -120], R=[60, -60], rotL=20, rotR=-14, kneeOut=.4)) if sa else {}), **(dict() if s > 0 else dict(oL=va)))); out[-1]['oR'] = va if s > 0 else dict(k='nada')
     out = manos(out); x, z, y = en8(6.4, -1.27); out.append(per(C, 'pi', [x, y, z], ('l', -.50, .92), ('l', .54, 1.92), 'k_guinio', (.7, 0), oL=O('brocha', .72, 12), oR=O('vasoP', 1.45, 10)))
-    x, z, y = en8(4.95, .16); out.append(per(C, 'ri', [x, y, z], ('l', -.46, .96), ('l', .62, 1.02), 'k_hundido', (-.35, -.6), oL=O('tarjeta', 1.30, -7), oR=dict(k='nada'), n=dict(tilt=5))); return out
+    x, z, y = en8(4.95, .16); out.append(per(C, 'ri', [x, y, z], ('l', -.46, .96), ('l', .62, 1.02), 'k_hundido', (-.35, -.6), oL=O('tarjeta', 1.30, -7), oR=dict(k='nada'), n=dict(tilt=5)))
+    for w, d, l, k in (('n02', 5.7, 1.18, 'k_carcajada'), ('n01', 5.15, -1.02, 'k_contento')):   # los niños, delante, con su zumo
+        x, z, y = en8(d, l); s = 1 if l < 0 else -1; va = O('vasoP', 1.35, 8 * s); out.append(per(C, w, [x, y, z], ('l', -.30, .55) if s > 0 else ('l', -.34, 1.26), ('l', .34, 1.26) if s > 0 else ('l', .30, .55), k, (.4 * s, -.2), oL=dict(k='nada') if s > 0 else va, oR=va if s > 0 else dict(k='nada')))
+    return out
 x8, z8, _ = en8(3.6, .5)
 plano('G8', C8, L8, 68, g8, hora=22, dof=0, nubes=.4, luna=[.9, .4, .9, 1], fiesta=1, sinCordel=1, tarjeta=None, fuegos=F8, hide=['farolas'], luces=[dict(p=[x8, 2.6, z8], c='#ffe2b0', i=9, d=6)])
+# ---- M · la mansión se abre como una casa de muñecas: de E9 (delante) a E10 (la nevera) sin corte. Cocina en el sitio nuevo = E10 + (-44.5, +.26, -9.75)
+EN = lambda p: [round(p[0] - 44.5, 3), round(p[1] + .26, 3), round(p[2] - 9.75, 3)]
+plano('M1', (14.0, 2.75, 13.4), (15.1, 3.9, -3.2), 60, f9, tarjeta=None, sinCordel=1, obra=1, munecas=.5, tarjetas=1, hide=['reja', 'trono', 'coche', 'estatua', 'porche'])
+plano('M1b', (15.2, 3.3, 9.0), (15.45, 4.0, -3.2), 66, lambda C: [], tarjeta=None, sinCordel=1, obra=1, munecas=.95, tarjetas=1, hide=['reja', 'trono', 'coche', 'porche'])
+def m2(C): return [per(C, 'pi', EN([58.98, .06, .75]), ('l', -.52, 1.02), ('l', .72, 1.12), 'k_pillo', (.7, -.3), oL=O('brocha', .72, 14), oR=O('tarjeta', 1.25, 9), n=dict(tilt=7))]
+plano('M2', EN((59.82, 1.75, 6.9)), EN((59.82, 1.95, 0)), 51, m2, munecas=1, tarjetas=1, tarjeta=None, sinCordel=1)
+# ---- VEC · las cinco vecinas y los dos niños, uno al lado de otro en la acera; DAT · datáfono y reverso de la tarjeta
+for nom, L in (('VEC1', (('v04', -1.30), ('v06', 0), ('v12', 1.30))), ('VEC2', (('v18', -1.38), ('v20', -.18), ('n01', .72), ('n02', 1.55)))):
+    plano(nom, (0, 1.7, 20.6), (0, 1.35, 10), 50, lambda C, L=L: [vec(w, x, 13.4) for w, x in L], tarjeta=None, sinCordel=1)
+def dat(C): return [per(C, 'ri', [-.75, 0, 13.2], ('l', -.50, 1.05), ('l', .56, 1.20), 'k_carcajada', (-.7, -.1), oL=dict(k='nada'), oR=O('datafono', 1.15, 4)), per(C, 'ri', [1.0, 0, 13.2], ('l', -.62, 1.10), ('l', .50, .95), 'k_orgullo', (0, 0), id='ri2', oL=O('tarjeta', 1.35, -5, rev=1), oR=dict(k='nada'))]
+plano('DAT', (0, 1.7, 18.6), (0, 1.35, 10), 42, dat, tarjeta=None, sinCordel=1)
+# ---- P · la fiesta por piezas (solo para comprobar)
+plano('P1', (.1, 3.6, 18.6), (.1, 3.0, 2), 54, lambda C: [], hora=22, fiesta=dict(pisc=.45, barb=.5, sofa=.7, luces=.5), tarjeta=None, sinCordel=1)
+plano('P2', (.1, 3.6, 18.6), (.1, 3.0, 2), 54, lambda C: [], hora=12.5, fiesta=dict(pisc=.75, barb=.80, sofa=.35, luces=.2), tarjeta=None, sinCordel=1)
 json.dump(ST, open(sys.argv[1], 'w'))

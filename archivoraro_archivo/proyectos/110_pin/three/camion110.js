@@ -1,5 +1,5 @@
 // camion110.js — EL CAMIÓN DE CHAMPÁN: reparto de 12 t, proporciones reales (7,7 m de largo, 2,5 de ancho, 3,6 de alto), sin marca. x = largo (morro en +x), y = alto, z = ancho. Devuelve un grupo.
-//   La cabina es UNA superficie curva; lunas, faros, parrilla y puertas son parches que siguen esa curva. Caja con el dibujo de la botella. estado.camion = {p:[x,y,z], ry}
+//   La cabina es UNA superficie curva; lunas, faros, parrilla y puertas son parches que siguen esa curva. Caja con el dibujo de la botella. estado.camion = {p:[x,y,z], ry, rueda: giro de las ruedas en radianes (+ = hacia delante)}
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 export function camion({T3,tex,color='#0c7a4c'}){
  const G=new T3.Group();G.name='camion';const V=(x,y,z)=>new T3.Vector3(x,y,z),PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -44,7 +44,7 @@ if(length(vL.xy-vec2(${EJ[0].toFixed(2)},${RD.toFixed(2)}))<${RP.toFixed(2)}&&ab
   for(const y of [.52,.80])cb([-.70,y,s*1.17],[1.95,.12,.035],alu,.012);for(const x of [-1.45,.05])cb([x,.76,s*1.13],[.06,.62,.05],neg,.01);
   const a=new T3.CylinderGeometry(.60,.60,.62,40,1,true,PI/2+.15,PI-.30);a.rotateX(PI/2);add(a,neg,[EJ[1],RD,s*.90]);}
  cb([-3.86,.62,0],[.10,.16,2.3],alu,.02);for(const s of [-1,1])cb([-3.93,.84,s*.95],[.06,.14,.42],luzR,.02);
- for(const [e,doble] of [[EJ[0],0],[EJ[1],1]])for(const s of [-1,1]){const g=new T3.Group();g.position.set(e,RD,s*(doble?.92:1.02));g.rotation.x=s>0?0:PI;G.add(g);const L=(P,m,n=60)=>{const q=new T3.LatheGeometry(P.map(([x,y])=>new T3.Vector2(x,y)),n);q.rotateX(PI/2);add(q,m,null,null,g);},cu=doble?.28:.15;
+ for(const [e,doble] of [[EJ[0],0],[EJ[1],1]])for(const s of [-1,1]){const g=new T3.Group();g.position.set(e,RD,s*(doble?.92:1.02));g.rotation.x=s>0?0:PI;G.add(g);(G.userData.ruedas||(G.userData.ruedas=[])).push([g,s]);const L=(P,m,n=60)=>{const q=new T3.LatheGeometry(P.map(([x,y])=>new T3.Vector2(x,y)),n);q.rotateX(PI/2);add(q,m,null,null,g);},cu=doble?.28:.15;
   L([[.30,-cu],[.44,-cu],[.485,-cu+.03],[RD,-cu+.07],[RD,cu-.07],[.485,cu-.03],[.44,cu],[.31,cu-.01],[.295,cu-.03]],gom);for(const z of [-.05,0,.05]){const t=new T3.TorusGeometry(RD-.001,.006,6,60);add(t,neg,[0,0,z],null,g);}
   L(doble?[[.30,cu-.01],[.305,cu-.03],[.285,cu-.05],[.27,.05],[.20,.04],[.13,.06],[.125,.14],[0,.14]]:[[.30,cu-.005],[.305,cu-.02],[.285,cu-.035],[.27,cu-.09],[.225,cu-.05],[.15,cu+.0],[.14,cu+.02],[.12,cu+.07],[0,cu+.075]],llan);
   for(let i=0;i<8;i++){const an=(i+.5)/8*2*PI,o=new T3.CylinderGeometry(.034,.034,.012,20);o.rotateX(PI/2);add(o,neg,[.232*Math.cos(an),.232*Math.sin(an),doble?.046:cu-.050],null,g);}for(let i=0;i<10;i++){const an=i/10*2*PI,o=new T3.CylinderGeometry(.014,.014,.03,6);o.rotateX(PI/2);add(o,crom,[.165*Math.cos(an),.165*Math.sin(an),doble?.060:cu],null,g);}}
