@@ -9,7 +9,7 @@ Modelo de ARRANQUE (no de historia): el viral de la clave del wifi pintada en la
 - Aquí se copia el RITMO, no el dibujo: casa blanca con tejas (la suya no), gorro de papel, bigote-brocha, colgado de una cuerda.
 
 ## Bocetos (`bocetos/`)
-`F0` 0 s brochazo y pintura en la cámara · `F1` 1 s la cámara sale atrás · `F2` 2 s «PIN 2580» entero (la mansión roja asoma: PISTA) · `F3` 3 s la tarjeta en el cordel y 20 vecinos mirándola · `E4` el rico se cae del sillón de risa · `E5` jardín lleno de noche · `E6` cajero, saldo 0,00 €. Hojas: `arranque.jpg`, `escenas.jpg`.
+`F0` 0 s brochazo gigante · `F1` 1 s la cámara sale atrás · `F2` 2 s «PIN 2580» entero (la mansión roja asoma: PISTA) · `F3` 3 s la tarjeta en el cordel y 20 vecinos mirándola · `E4` el rico, en su trono de oro en el jardín, se parte de risa con la casa pintada detrás · `E4b` lo mismo de frente: mansión, coche de oro, fuente con su estatua y mayordomo · `E5` jardín lleno de noche · `E6` cajero, saldo 0,00 €. Hojas: `arranque.jpg`, `escenas.jpg`.
 
 ## Código (`three/`)
 Motor y acabado del 109. Nuevo: `escenario110.js` (calle, casa, pintada a trazos con `cero` y `pintado`, mansión, banco, fiesta), `chars110_2d.js` (pi pintor, ri rico, rp rico de noche), `multitud110.js` (24 vecinos v01–v24, todos hombres), `objetos110.js` (brocha gigante, efectos `lente110`, `vuela110`, `tiron110`), `boc110.py`.
@@ -17,3 +17,7 @@ Motor y acabado del 109. Nuevo: `escenario110.js` (calle, casa, pintada a trazos
 
 ## Por cerrar en el guion
 Cómo consigue el pintor la tarjeta · el límite diario del cajero · por qué el rico no reconoce su tarjeta · MOMENTO ESPECIAL · TikTok sin mirar (copias).
+
+## Lo que ha dicho el usuario de los bocetos
+- 31-12-2026: «He visto como pegotes de pintura en las esquinas de la pantalla. Eso quítalo» → fuera el efecto `lente110` (no volver a manchar el objetivo).
+- 31-12-2026: «Al rico lo tienes que hacer realmente rico. Con cosas lujosas. Y que se ría del vecino en el jardín sentado en algo lujoso» → rico nuevo (traje blanco con botones de oro, armiño, cadena con €, zapatos de oro, copa con joyas), trono de oro, coche de oro, fuente con su estatua, mayordomo.

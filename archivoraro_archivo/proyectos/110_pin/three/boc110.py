@@ -29,16 +29,16 @@ rn = random.Random(5)
 def gotas(c, n, r, a, b, s=(.015, .05)):
     return [[c[0] + rn.uniform(-r, r) + a[0], c[1] + rn.uniform(-r, r) + a[1], c[2] + rn.uniform(0, b), rn.uniform(*s), rn.randint(1, 900), rn.uniform(0, 360), rn.uniform(1, 1.9)] for _ in range(n)]
 
-# ---- F0 · 0,0 s: el brochazo. Pintor grande, colgado, con la brocha gigante; la pintura salpica la cámara
+# ---- F0 · 0,0 s: el brochazo. Pintor grande, colgado, con la brocha gigante
 A0 = [3.98, 1.30, .85]
 def f0(C): return [per(C, 'pi', A0, ('w', [3.60, 2.44, .9]), ('w', [3.92, 2.32, 1.0]), 'k_burla', (-.8, -.1), lean=-10, air=1.3, oL=O('brocha', 1.28, 101, cha=0), oR=dict(k='nada'), n=dict(tilt=-8),
     legIK=dict(hip=[0, 0], L=[-130, -230], R=[80, -50], rotL=34, rotR=-14, kneeOut=.5))]
 plano('F0', (3.36, 1.95, 4.65), (3.36, 2.34, 0), 52, f0, cero=.285, tarjeta=None, bgfx=[cuerda(A0, -.08)],
-    fx=[dict(t='vuela110', b=gotas([2.7, 2.5, .5], 30, .8, (0, .1), 1.7, (.012, .036)) + [[2.75, 1.45, 2.8, .055, 7, 40, 1.5], [3.55, 3.2, 2.7, .045, 31, 120, 1.6]]), dict(t='lente110', b=[[150, 1560, 112, 3, 190], [985, 70, 58, 5, 120], [66, 210, 78, 12, 0], [905, 1770, 84, 21, 0]])])
+    fx=[dict(t='vuela110', b=gotas([2.7, 2.5, .5], 30, .8, (0, .1), 1.7, (.012, .036)))])
 # ---- F1 · 1 s: la cámara sale disparada hacia atrás; él vuela colgado de la cuerda y cierra el 0
 A1 = [3.55, 2.35, 3.4]
 def f1(C): return [per(C, 'pi', A1, ('l', -.50, 1.86), ('l', .62, 1.62), 'k_carcajada', (-.5, 0), rot=14, air=2.35, oL=O('brocha', 1.15, 150, cha=0), oR=dict(k='nada'), legIK=dict(hip=[0, 0], L=[-150, -120], R=[150, -190], rotL=26, rotR=-30, kneeOut=.4))]
-plano('F1', (2.2, 2.6, 12.6), (1.75, 4.3, 0), 60, f1, cero=.82, tarjeta=None, bgfx=[cuerda(A1, .22)], fx=[dict(t='vuela110', b=gotas([2.9, 3.9, 3.6], 26, 1.0, (0, 0), 3, (.02, .06))), dict(t='tiron110', a=.9, c=[620, 900]), dict(t='lente110', b=[[140, 1650, 76, 3, 110], [965, 190, 46, 5, 100]])])
+plano('F1', (2.2, 2.6, 12.6), (1.75, 4.3, 0), 60, f1, cero=.82, tarjeta=None, bgfx=[cuerda(A1, .22)], fx=[dict(t='vuela110', b=gotas([2.9, 3.9, 3.6], 26, 1.0, (0, 0), 3, (.02, .06))), dict(t='tiron110', a=.9, c=[620, 900])])
 # ---- F2 · 2 s: se lee la fachada entera; él, diminuto, colgado
 A2 = [4.42, 4.35, .7]
 def f2(C): return [per(C, 'pi', A2, ('l', -.42, 1.15), ('l', .55, 1.85), 'k_carcajada', (0, 0), rot=-5, air=4.35, oL=O('brocha', 1.0, 14), oR=dict(k='nada'), legIK=dict(hip=[0, 0], L=[-50, -60], R=[70, -120], rotL=14, rotR=-16, kneeOut=.4))]
@@ -50,10 +50,16 @@ FILAS = [(12.80, [('v02', -.46), ('v09', 1.50)]), (11.85, [('v05', -1.12), ('v10
 CS = ['k_sorpresa', 'k_pasmo', 'k_sorpresa', 'k_pillo', 'k_pasmo', 'k_sorpresa', 'k_admira']
 def f3(C): return [vec(w, x, z, mira(C, x, 0, z), face=CS[(int(w[1:]) * 3) % 7], n=dict(tilt=round(-7 * mira(C, x, 0, z)[0], 1)), **(dict(oR=dict(k='nada')) if w in ('v07', 'v17', 'v04') else {})) for z, F in FILAS for w, x in F]
 plano('F3', (.60, 4.25, 18.8), (.60, 3.30, 10), 61, f3, tarjeta=dict(r=[-.12, -.14, .06], s=1.25))
-# ---- E4 · el rico se cae del sillón de risa, en su terraza (roja, como las letras: la pista)
-R4 = [14.30, 5.42, -1.0]
-def f4(C): return [per(C, 'ri', R4, ('l', -.62, 1.52), ('l', .30, .92), 'k_carcajada', (-.5, -.2), rot=-46, air=.6, legIK=dict(hip=[0, 60], L=[-120, -300], R=[230, -150], rotL=60, rotR=-40, kneeOut=.8), oL=O('dedo', 1, -30), oR=dict(k='nada'))]
-plano('E4', (13.1, 6.5, 4.0), (13.52, 6.32, -2.2), 42, f4, tarjeta=None, hide=['baranda'])
+# ---- E4 · el rico, en su jardín y en su trono de oro, se parte de risa del vecino (la casa pintada, detrás)
+T4 = [13.2, 0, 8.0]; SEN = dict(hip=[0, 130], L=[-120, -40], R=[120, -60], rotL=-22, rotR=24, kneeOut=.75)
+def f4(C):
+    a = math.atan2(C[0] - T4[0], C[2] - T4[2]); f = [T4[0] + .62 * math.sin(a), .20, T4[2] + .62 * math.cos(a)]
+    return [per(C, 'ri', f, ('l', -.86, 1.42), ('l', .66, 1.30), 'k_carcajada', (-.5, -.1), lean=8, legIK=SEN, oL=O('dedo', 1, -62), oR=O('copa', .9, 16), n=dict(tilt=9)),
+        per(C, 'pi', A2, ('l', -.42, 1.15), ('l', .55, 1.85), 'k_carcajada', (0, 0), rot=-5, air=4.35, id='pi2', oL=O('brocha', 1.0, 14), oR=dict(k='nada'))]
+plano('E4', (16.9, 2.35, 12.6), (10.55, 2.42, 6.2), 56, f4, tarjeta=None, sinCordel=1, hide=['porche', 'reja'], trono=dict(p=T4, ry=.55), bgfx=[cuerda(A2)])
+# ---- E4b · el mismo momento, de frente: mansión, coche de oro, fuente con su estatua y mayordomo
+def f4b(C): return [per(C, 'ri', [13.2, .20, 8.66], ('l', -.80, 1.52), ('l', .62, 1.32), 'k_carcajada', (-.6, -.1), lean=-7, legIK=SEN, oL=O('dedo', 1, -70), oR=O('copa', .9, 14), n=dict(tilt=-9)), vec('v25', 15.0, 8.7, (-.5, .1))]
+plano('E4b', (13.7, 2.5, 16.1), (13.72, 2.95, 5), 57, f4b, tarjeta=None, sinCordel=1, hide=['reja'])
 # ---- E5 · el jardín lleno, de noche
 def f5(C): return [vec('v13', -3.2, 6.9, y=-.36, agua=.50), vec('v02', -2.2, 7.1, y=-.34, agua=.50), vec('v01', 2.35, 6.7), vec('v15', 3.45, 6.6), vec('v21', -3.7, 2.2), vec('v22', -2.75, 2.0), vec('v23', -1.75, 2.2), vec('v18', -.75, 5.6, modo='anima', t=.3), vec('v04', .15, 5.2, modo='anima', t=.55), vec('v08', 1.05, 5.7, modo='anima', t=.1), vec('v12', 1.9, 5.0, modo='anima', t=.8), vec('v06', 2.6, 3.4), vec('v11', 3.6, 3.7), vec('v07', 3.75, 5.0), vec('v24', -3.9, 4.6), vec('v20', -1.9, 4.6), vec('v17', .45, 8.5, modo='anima', t=.4), vec('v14', 1.45, 8.7), vec('v16', -.7, 8.4), vec('v10', 3.1, 2.1), vec('v03', -2.9, 4.0), vec('v09', .4, 2.1), vec('v19', 1.4, 2.0)]
 plano('E5', (.1, 7.0, 18.6), (.1, 3.0, 2), 54, f5, hora=22, fiesta=1, tarjeta=None, sinCordel=1)

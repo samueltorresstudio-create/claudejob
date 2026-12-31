@@ -1533,3 +1533,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** norma fija nueva en `SKILL.md`, «EL ARRANQUE MANDA EN TODOS LOS VÍDEOS». Propuesto el arranque del 110 (en `ideas_guardadas.md`, SC1); espera su «sí». Después, guion, y el primer boceto son esos 3 segundos.
 
 - **31-12-2026:** «Mira cómo hacen los vídeos virales de las casas y el wifi. Y haz los bocetos». Hechos y enviados los BOCETOS del 110: arranque en 4 fotogramas y 3 escenas (`proyectos/110_pin/bocetos/`, todo en `110_pin/FICHA.md`). PENDIENTE: su opinión; después, guion con los tres huecos cerrados. Nada animado.
+
+- **31-12-2026:** bocetos del 110 corregidos (sin pegotes en la cámara; rico de lujo en su trono, `E4` y `E4b`) y enviados. PENDIENTE: su opinión; después, el guion.
