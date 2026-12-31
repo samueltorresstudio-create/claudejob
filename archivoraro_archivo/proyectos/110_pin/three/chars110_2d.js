@@ -15,6 +15,8 @@
   // ================= CARAS PROPIAS =================  o ojos · c cejas [sube, ángulo] · b boca · t ladeo · g gotas de sudor
   const CARAS = {
     k_tranquila: { o: 'DD', c: [[-22, -6], [-22, -6]], b: 'corta' },                          // sargento: en reposo
+    k_lleno: { o: 'OO', c: [[-50, -14], [-44, 12]], b: 'llena', t: 5 },                       // vecino del 110: habla con la boca llena, mofletes a reventar
+    k_hundido: { o: 'oo', c: [[-60, -30], [-60, -30]], b: 'caida', t: 4 },                     // rico: se da cuenta; se le cae la mandíbula
     k_come: { o: 'uD', c: [[-8, 0], [-40, -4]], b: 'relame', t: -5 },                         // sargento: un ojo cerrado, se relame
     k_pille: { o: 'SD', c: [[14, 12], [-66, -4]], b: 'media', t: 6 },                         // sargento: «te pillé»
     k_histerico: { o: 'oo', c: [[-70, -26], [-70, -26]], b: 'alarido', g: 1 },                // compañero
@@ -31,6 +33,8 @@
     T: () => `<circle r="76" fill="#fff" stroke="${FZ}" stroke-width="18"/><circle cx="20" cy="26" r="17" fill="${FZ}"/><path d="M-72,-22 A76,76 0 0 1 72,-22 Q0,-2 -72,-22Z" fill="#fff" stroke="${FZ}" stroke-width="17" stroke-linejoin="round"/>`,
     t: () => `<circle r="76" fill="#fff" stroke="${FZ}" stroke-width="18"/><circle cx="-16" cy="-22" r="17" fill="${FZ}"/><path d="M-66,40 Q0,22 66,40" ${LI(12)}/>` };
   const BOCAS = {
+    llena: () => [-1, 1].map(s => `<path d="M${s * 150},-96 C${s * 250},-150 ${s * 392},-110 ${s * 398},4 C${s * 402},110 ${s * 270},150 ${s * 168},96" fill="#fff" stroke="${FZ}" stroke-width="22" stroke-linecap="round"/>`).join('') + `<path d="M-62,-6 C-40,-30 -20,-14 0,-22 C20,-14 40,-30 62,-6 C58,38 30,50 0,50 C-30,50 -58,38 -62,-6Z" fill="${OSC}" stroke="${FZ}" stroke-width="17" stroke-linejoin="round"/><path d="M-46,6 C-30,-16 34,-16 48,8 C40,40 -38,42 -46,6Z" fill="#c8783c" stroke="${FZ}" stroke-width="11"/>` + [[96, 108, 13], [-84, 122, 11], [30, 128, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#c8783c" stroke="${FZ}" stroke-width="8"/>`).join(''),
+    caida: () => `<path d="M-78,-30 C-60,-62 60,-62 78,-30 C104,60 92,190 0,194 C-92,190 -104,60 -78,-30Z" fill="${OSC}" stroke="${FZ}" stroke-width="18"/><path d="M-62,-34 Q0,-54 62,-34 L58,-8 Q0,-24 -58,-8Z" fill="#fff"/><path d="M-56,146 C-40,92 40,92 56,146 C34,176 -34,176 -56,146Z" fill="${LEN}"/>`,
     relame: () => `<path d="M-84,-16 Q0,30 86,-22" ${LI(20)}/><path d="M22,14 C26,-8 70,-22 92,-2 C112,18 92,54 58,50 C34,48 20,36 22,14Z" fill="${LEN}" stroke="${FZ}" stroke-width="15" stroke-linejoin="round"/><path d="M52,14 q14,2 24,12" stroke="#a82a38" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-98,-26 q-4,14 8,24" ${LI(13)}/>`,
     alarido: () => `<path d="M-88,-34 C-74,-72 74,-72 88,-34 C112,60 76,162 0,162 C-76,162 -112,60 -88,-34Z" fill="${OSC}" stroke="${FZ}" stroke-width="17"/><path d="M-74,-38 Q0,-62 74,-38 L70,-10 Q0,-30 -70,-10Z" fill="#fff"/><path d="M-58,134 C-46,72 46,72 58,134 C30,160 -30,160 -58,134Z" fill="${LEN}"/><path d="M0,-24 V6" stroke="${LEN}" stroke-width="15" stroke-linecap="round"/>`,
     nausea: () => `<path d="M-86,4 q22,-30 43,-2 t43,-2 t43,-2 t43,-4" ${LI(19)}/><path d="M8,8 C2,74 66,78 62,4" fill="${LEN}" stroke="${FZ}" stroke-width="14" stroke-linejoin="round"/><path d="M36,18 v26" stroke="#a82a38" stroke-width="8" stroke-linecap="round"/>`,

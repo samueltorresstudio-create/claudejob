@@ -1,0 +1,31 @@
+# 110 · PLAN DE ESCENAS (el director, 31-12-2026). Manda sobre los bocetos en el movimiento; los bocetos mandan en el aspecto
+Voz definitiva: `three/voz110.json`. TODO se ata a `tw(frase, "palabra")`, `ini(n)`, `ult(n)`. 65,3 s, 1.959 fotogramas. SOLO dos cortes: T_C1 (48,90) y T_C2 (56,43). Lo demás, la cámara viaja sin cortar.
+La luz (`hora`) cambia con movimiento (días y noches que pasan), nunca de golpe, salvo en los cortes.
+
+## PARTE A · frases 1–5 (0 → T_AB = 19,00) · `escenas110_a.py`
+1. **Pintó el PIN…** (0–3,6) Fotograma 0 = F0: brochazo morado gigante a media letra, él colgado. NO para de pintar. A 0,9 s la cámara sale disparada hacia atrás (F1, él vuela en la cuerda y cierra el 0 con `cero`) y en «PIN… casa» se lee la casa entera (F2). «y colgó la tarjeta al lado»: baja a la acera, la tarjeta cae girando y se queda colgada del cordel balanceándose (F3); los vecinos brotan de golpe y giran la cabeza A LA VEZ en «lado».
+2. **Un vecino prueba…** (4,0–8,4) El abuelo de la boina (v09) arranca la tarjeta y sale corriendo calle a la izquierda; la cámara lo acompaña hasta el cajero. «por si acaso»: la mete y se tapa un ojo. «le escupe cincuenta euros»: el cajero tiembla, se hincha, y ¡PUM!, el billete le da en la cara (G1); da un respingo, se lo despega y lo mira a contraluz.
+3. **En diez minutos, la cola…** (8,7–11,2) La cámara sube como un cohete por encima del banco (G2) y los vecinos van brotando del suelo uno tras otro, en fila, como fichas de dominó al revés, hasta doblar la esquina.
+4. **Da seiscientos al día…** (11,5–14,6) Mismo plano alto: tres días y tres noches pasan en 3 s (`hora` corre), la cola avanza a saltitos, salen billetes volando en cada «día». Nadie patina.
+5. **El vecino rico brinda…** (14,9–18,9) La cámara vuela calle a la derecha (casa del PIN de paso, pasando por delante, nunca a través) y baja en picado al trono. Llega en «trono» con el rico a media vuelta: se gira, sube la copa y se ríe con las dos risas de la voz (`RISAS`: 17,03–17,77); en «¡Paga el tonto!» brinda hacia la casa y se le derrama. Acaba EXACTAMENTE en `VISTA_AB` (= G3), con la cámara casi parada.
+
+## PARTE B · frases 6–10 (T_AB → T_BC = 37,00) · `escenas110_b.py`
+Empieza en `VISTA_AB` con el rico como lo dejó A (sentado, copa arriba, en `[13.55,.20,8.55]`).
+6. **En su jardín ya hay…** (19,1–22,9) La cámara se va al jardín de la casa pintada. Cada cosa entra AL NOMBRARLA: «piscina» se infla de golpe con dos vecinos dentro; «barbacoa» cae del cielo y rebota encendida; «banda»: tres músicos (trompeta, maza, guitarra) brotan ya tocando. De día.
+7. **«¿Y a ti no te importa?»…** (23,1–26,0) Se acerca al pintor y al vecino con la boca llena (G4). El vecino pregunta escupiendo un trocito; el pintor bebe, no se inmuta, y en «Paga el tonto» mira de reojo a la mansión (única pista). Mueven la boca los que hablan.
+8. **Así que el rico coge la tarjeta…** (26,3–29,6) El rico entra desfilando por la acera, coge la tarjeta del cordel sin mirar («coge la tarjeta») y en «langosta» sube la bandeja: la langosta sale disparada de debajo de la campana, enorme, y abre las pinzas (G5). Los del jardín, locos.
+9. **Al día siguiente, un camión…** (29,8–32,0) Pasa una noche en medio segundo y, en «camión», el camión entra derrapando y frena de morro, cabeceando (G6). En «champán» salta un tapón y sale el chorro de espuma. Las ruedas giran o no se ven patinar.
+10. **Al otro, un castillo de fuegos…** (32,3–36,9) Cae la noche; el cohete sube en «castillo» y en «fuegos» revienta el cielo (G7), cada estallido con su luz en la calle. El rico se ríe con la risa de la voz (35,15–35,84) y brinda en «¡Paga el tonto!». Acaba EXACTAMENTE en `VISTA_BC` (= G7), cámara casi parada, el rico en `[.50,0,21.15]` con la tarjeta en su mano izquierda (`oL`) y la copa en la otra.
+
+## PARTE C · frases 11–18 (T_BC → final) · `escenas110_c.py`
+11. **El PIN ni lo mira…** (37,1–40,4) Un vecino le tiende el datáfono; el rico teclea SIN MIRAR, riéndose hacia la cámara, con el 2580 enorme detrás. En «es el mismo que el suyo» se encoge de hombros.
+12–14. **MOMENTO ESPECIAL** (40,5–48,9), sin cortes. «plena traca»: estallidos seguidos, luz a ráfagas. «vibra el móvil»: el móvil le salta en la mano; lo mira. «Saldo:» se le congela la risa. «cero»: se apagan de golpe los fuegos, las bombillas y la música, y él queda solo en un círculo de luz (SILENCIO, medio segundo). «Toda la calle levanta el vaso»: la cámara gira alrededor de él hasta G8 mientras los vasos suben en ola, de atrás adelante. «¡Paga el tonto!»: TODO se enciende a la vez, el mayor estallido, y la calle entera salta. «La tarjeta es suya»: la cámara se le echa encima, él le da la vuelta a la tarjeta y se lee «SR. RICO»; se le cae la cara (`k_hundido`).
+15. **CORTE 1. Resulta que el de la brocha…** (49,0–52,5) De día, meses antes: la mansión blanca se pinta sola de morado en una pasada de brocha del pintor si es fácil; si no, recién pintada (E9). Él pone la mano; el rico se guarda el fajo y le cierra la puerta o le da la espalda en «no cobró». Cara `k_rabia`, seria.
+16. **El PIN estaba en la nevera…** (52,8–56,3) Sin corte: la fachada se abre como una casa de muñecas (`munecas`), la cámara entra y llega a la nevera (E10). «con tantas tarjetas»: el pintor quita la azul, las otras se balancean, y nadie la echa en falta: el rico pasa por detrás comiendo y ni mira.
+17. **CORTE 2. Como no le pagaba a él…** (56,5–59,4) La calle de noche desde arriba, la fiesta entera y el rico hundido en medio; todos lo mantean o brindan hacia él. La cámara baja.
+18. **El rico baja a pagarle…** (59,7–64,7) Amanece deprisa. Él, delante de la casa ya en blanco (borrada con una pasada de rodillo mientras baja la cámara). «abre la cartera»: la abre. «vacía»: sale una polilla. «Y él abre otro bote»: el pintor abre el bote, moja y da un brochazo morado gigante. El último fotograma tiene que empalmar con F0 (bucle): brochazo gigante a media letra en primer plano.
+
+## Continuidad
+- Rico = `ri` siempre. Tarjeta: en el cordel (1) → vecinos (2–4) → otra vez en el cordel (8) → en su mano hasta el corte 1. En el pasado, en la nevera.
+- La pintada, morada siempre. Fuera del rojo todo lo que sea pintura.
+- `hide` (porche, reja, valla, enf, farolas) solo se cambia cuando eso NO está en cuadro: nada aparece ni desaparece a la vista.

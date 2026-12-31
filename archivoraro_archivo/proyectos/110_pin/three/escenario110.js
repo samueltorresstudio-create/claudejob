@@ -2,13 +2,15 @@
 //   CASA BLANCA fachada z 0, x −5…5 (PORCHE x 5…8,4) · JARDÍN z 0…10 · VALLA z 10 · ACERA z 10,5…14 · CALZADA z 14…21 · ACERA DE ENFRENTE z 21…24,5
 //   MANSIÓN MORADA x 11…25, fachada z −3, terraza a y 4,6 · BANCO CON CAJERO x −26…−13, fachada z 7 · casas de vecinos detrás y enfrente
 // JARDÍN DEL RICO x 10,6…22, z 0…10: trono de oro (trono {p,ry}), coche, fuente con su estatua, reja (hide ['reja'] para verlo desde la acera)
-// CLAVES del estado: cero 0..1 (cuánto lleva del último 0) · pintado 0..1 (cuánto lleva pintado de PIN 2580; sin poner, 1) · tarjeta {p,r,s} (sin poner, colgada del cordel; null = no está) · fiesta 1 · luces1 (bombillas encendidas) · cajeroTxt [líneas]
+// CLAVES del estado: cero 0..1 (cuánto lleva del último 0) · pintado 0..1 (cuánto lleva pintado de PIN 2580; sin poner, 1) · tarjeta {p,r,s} (sin poner, colgada del cordel; null = no está) · fiesta 1 · luces1 (bombillas encendidas) · cajeroTxt [líneas] · camion {p,ry} (camion110.js) · fuegos [{p,r,u,c,k,s}] (fuegos110.js) · tarjetas 1 (nevera con más tarjetas y un hueco)
 import {ayudas} from './ayudas110.js';
 import {txt,std,suelo110,hoja,MK} from './acabado110.js';
 import {coche} from './coche110.js';
 import {trono} from './trono110.js';
 import {fachada,DX} from './casa110.js';
 import {banco} from './cajero110.js';
+import {camion} from './camion110.js';
+import {fuegos} from './fuegos110.js';
 const S=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);},P2=Math.PI*2;
 const suelo=(x,z)=>(z>14&&z<21)?-.13:0;
 window.SUELO=suelo;
@@ -184,13 +186,17 @@ export function construir(E){
     const ar=(cx,cy,rx,ry,a,b)=>[...Array(25)].map((_,i)=>{const t=a+(b-a)*i/24;return [cx+rx*Math.cos(t),cy+ry*Math.sin(t)];});
     L([[0,1],[0,0],...ar(.25,.27,.32,.27,-PI/2,PI/2),[0,.54]],150,75,165);L([[0,0],[0,1]],330,75,165);L([[0,1],[0,0],[.6,1],[.6,0]],430,75,165);
     L([...ar(.3,.28,.3,.28,-PI*.95,.35),[0,1],[.65,1]],62,290,175);L([[.58,0],[.08,0],[.03,.42],...ar(.27,.68,.32,.32,-PI*.6,PI*.8)],218,290,175);L([...ar(.3,.24,.23,.24,PI/2,-PI*1.5),...ar(.3,.74,.30,.26,-PI/2,PI*1.5)],376,290,175);L(ar(.3,.5,.30,.5,-PI/2,PI*1.5),532,290,175);},1);
-  const q=plano(pa,.98,.73,[.40,2.56,-.268],[0,0,.05]);scene.remove(q);g.add(q);const im=OBJ('iman',2);im.cyl([.40,2.90,-.275],[.40,2.90,-.20],.075,'roj',.075,18);im.fin(null,g);}
+  const q=plano(pa,.98,.73,[.40,2.56,-.268],[0,0,.05]);scene.remove(q);g.add(q);const im=OBJ('iman',2);im.cyl([.40,2.90,-.275],[.40,2.90,-.20],.075,'roj',.075,18);im.fin(null,g);
+  // tarjetas=1: cinco sitios con su imán; cuatro tarjetas de otros colores y un hueco (el de la azul, que se la lleva el pintor). G.HUECO = sitio del hueco
+  const tn=new T3.Group();tn.name='tarjN';g.add(tn);G.tarjN=tn;const tj=(c1,c2,nom)=>tex(640,404,(c,w,h)=>{const q=c.createLinearGradient(0,0,w,h);q.addColorStop(0,c1);q.addColorStop(1,c2);c.fillStyle=q;c.fillRect(0,0,w,h);c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.arc(560,40,200,0,7);c.fill();c.fillStyle='#ffd24a';c.beginPath();c.roundRect(50,140,104,80,14);c.fill();c.fillStyle='#fff';c.font='900 62px Inter, Arial Black, sans-serif';c.textBaseline='middle';c.fillText(nom,50,76);c.font='900 50px Inter, Arial Black, sans-serif';c.fillText('•••• •••• ••••',50,290);},1);
+  const io=OBJ('imanN',2);G.HUECO=[60.22,1.27,-.27];for(const [x,y,a,c1,c2,n] of [[.98,1.93,-.05,'#1f9a5c','#0f5a38','BANCO'],[1.02,1.27,.06,'#2b2a33','#101016','BANCO'],[.22,1.27,0,0],[.20,.62,-.06,'#ff8a2a','#d9560c','BANCO'],[1.02,.58,.05,'#ff5a9a','#c81e62','BANCO']]){if(c1){const m=plano(tj(c1,c2,n),.70,.44,[x,y,-.262],[0,0,a]);scene.remove(m);tn.add(m);}io.cyl([x+.12,y+.215,-.275],[x+.12,y+.215,-.205],.052,'roj',.052,16);}io.fin(null,tn);}
  // ================= OBRA (obra 1): escalera y botes delante de la mansión recién pintada =================
  {const g=new T3.Group();g.name='obra';scene.add(g);G.obra=g;const o=OBJ('obraM',2);for(const s of [-1,1])o.cyl([11.0+s*.32,0,1.05],[11.0+s*.25,4.62,-.55],.055,'pos1',.05,8);for(let i=1;i<11;i++){const u=i/11;o.cyl([10.70+.06*u,4.62*u,1.05-1.6*u],[11.30-.06*u,4.62*u,1.05-1.6*u],.035,'pos1',.035,8);}
   for(const [x,z,k] of [[11.95,6.9,1],[11.45,7.8,.85]]){o.cyl([x,.02,z],[x,.42*k,z],.20*k,'bla',.23*k,24);o.cyl([x,.42*k,z],[x,.435*k,z],.215*k,'mans',.215*k,24);o.tor([x,.42*k,z],.23*k,.018,'ace2',[PI/2,0,0]);o.cyl([x,.14*k,z],[x,.30*k,z],.216*k,'mans',.226*k,24);}o.fin(null,g);}
+ G.camion=camion({T3,tex});scene.add(G.camion);const FUE=fuegos({T3,scene});
  // ================= LUCES Y ESTADO =================
- G.luces=(s,{t,night})=>{const l=[];if(night>.05){for(const x of [-11.6,10.9])l.push({p:[x,4.3,13.6],c:'#ffcf80',i:14*night,d:13});if(s.fiesta)for(const p of [[-3.4,3.4,8.2],[3.4,3.4,8.2],[0,4.2,6.4]])l.push({p,c:'#ffc060',i:15*night,d:13});l.push({p:[G.CJ[0],1.9,G.CJ[1]+1.3],c:'#8fc4ff',i:7*night,d:7});}for(const e of s.luces||[])l.push(e);return l;};
- G.estado=(s,x)=>{const {t=0,night=0,cam}=x||{};G.pinta(s.cero!==undefined?1-(1-s.cero)*LAR[LAR.length-1]/TOT:s.pintado??1);pM.roughness=.30+.55*night;pM.clearcoat=.9*(1-night);G.fiesta.visible=!!s.fiesta;G.saca.visible=!!s.saca;G.vuelan(s.vuelan);G.cocina.visible=!!s.cocina;G.obra.visible=!!s.obra;G.dentro=s.cocina?.5:0;const b=mat('bomb');b.emissiveIntensity=night>.1?2.2:.25;G.pant(s.cajeroTxt||[['HOLA',110],['Meta su tarjeta',60]],night>.05?'22:47':'12:30');
+ G.luces=(s,{t,night})=>{const l=[];if(night>.05){for(const x of [-11.6,10.9])l.push({p:[x,4.3,13.6],c:'#ffcf80',i:14*night,d:13});if(s.fiesta)for(const p of [[-3.4,3.4,8.2],[3.4,3.4,8.2],[0,4.2,6.4]])l.push({p,c:'#ffc060',i:15*night,d:13});l.push({p:[G.CJ[0],1.9,G.CJ[1]+1.3],c:'#8fc4ff',i:7*night,d:7});}for(const e of s.luces||[])l.push(e);l.push(...FUE.luz(s.fuegos));return l;};
+ G.estado=(s,x)=>{const {t=0,night=0,cam}=x||{};G.pinta(s.cero!==undefined?1-(1-s.cero)*LAR[LAR.length-1]/TOT:s.pintado??1);pM.roughness=.30+.55*night;pM.clearcoat=.9*(1-night);G.fiesta.visible=!!s.fiesta;G.saca.visible=!!s.saca;G.vuelan(s.vuelan);G.camion.visible=!!s.camion;if(s.camion){G.camion.position.set(...s.camion.p);G.camion.rotation.y=s.camion.ry||0;}FUE.pinta(s.fuegos);G.tarjN.visible=!!s.tarjetas;G.cocina.visible=!!s.cocina;G.obra.visible=!!s.obra;G.dentro=s.cocina?.5:0;const b=mat('bomb');b.emissiveIntensity=night>.1?2.2:.25;G.pant(s.cajeroTxt||[['HOLA',110],['Meta su tarjeta',60]],night>.05?'22:47':'12:30');
   const c=s.tarjeta;G.tarj.visible=c!==null;const d=Object.assign({p:[.5,1.50,13.47],r:[0,0,0],s:1},c||{});G.tarj.position.set(...d.p);G.tarj.rotation.set(...d.r);G.tarj.scale.setScalar(d.s);G.cordel.visible=!s.sinCordel;if(s.coche){G.coche.position.set(...s.coche.p);G.coche.rotation.y=s.coche.ry;}else{G.coche.position.set(11.0,.045,3.9);G.coche.rotation.y=-1.30;}{const r=s.trono||{};G.trono.position.set(...(r.p||[13.2,0,8.0]));G.trono.rotation.y=r.ry||0;}G.pinza.visible=!d.vuela;if(cam)G.hierba(cam.position);};
  return G;
 }

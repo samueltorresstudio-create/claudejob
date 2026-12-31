@@ -49,3 +49,5 @@ Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjet
 8. TikTok sin mirar: no consta que él haya buscado copias.
 
 - 31-12-2026, chat nuevo: trono, casa y morado ENVIADOS otra vez (`trono_y_casa.jpg`), sin respuesta aún. Bocetos G1–G8 (cajero, cola, brindis, pregunta, langosta, camión, fuegos, tarjeta en la mano) y E10 repintado, en marcha con el decorador.
+- 31-12-2026: «Haz el vídeo final. Pero mejora la estatua de oro q está fatal. He visto q las letras están moradas y luego rojas. Porq cambia» → SÍ para animar el vídeo entero, sin esperar a los clips. Estatua de la fuente: rehacerla. TODO en morado en el vídeo (los bocetos rojos eran los viejos, sin repintar).
+- 31-12-2026: bocetos G1–G8 y E10 hechos y mirados por el director. ANIMACIÓN EN MARCHA: base (`video110.py`, `motor110.py`, `escenas110.py`, `render110.js`, `montar110.sh`), `PLAN_ESCENAS.md` y `ENCARGO_ANIMACION.md`; tres animadores (A frases 1–5, B 6–10, C 11–18). Cortes: 48,90 y 56,43 s. Decorador: estatua nueva, mansión que se abre, fiesta por piezas.
