@@ -554,3 +554,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 
 - **31-12-2026, 110, estatua:** «mejora la estatua de oro q está fatal» (bolas y palos dorados). REGLA (B, objetos): una estatua se modela como escultura, con cuerpo, ropa y pose del personaje y buen metal; nada de bolas y cilindros.
 - **31-12-2026, 110, color:** «las letras están moradas y luego rojas. ¿Por qué cambia?» REGLA (A, bocetos): si se cambia un color, repintar TODOS los bocetos antes de enseñar ninguno, y no volver a mandar hojas viejas.
+
+- **31-12-2026, 110, reparto:** «pon alguna mujer también y uno o dos niños. Algo así». REGLA (B, reparto): en las multitudes y vecindarios van también mujeres (unas 5 de 24) y uno o dos niños, con ropa normal y zumo o helado, nunca alcohol. Anula «solo hombres» (30-12, 109) para este tipo de vídeos de calle.

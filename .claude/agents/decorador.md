@@ -41,3 +41,4 @@ Rutas de las hojas, lista de personajes y objetos con sus claves para el animado
 - **Personajes dentro del mundo (27-12-2026, 105):** «los personajes no están dentro del mundo». Cada plano se prepara para ellos: sol con dirección que los pille y eche su sombra a la vista, pies visibles y apoyados fuera del subtítulo, un objeto 3D que les tape un trozo por delante y algo del sitio que toquen. Usar `SILU`, `CONTACTO` y `METIDO` del 105.
 - 30-12-2026 (109): solo personajes hombres; ninguna mujer si el usuario no la pide.
 - 30-12-2026 (109): «escenarios muy cutres… los colores». Nada de 3D plano, mate y marrón con borde negro: luz con brillos y sombras azuladas, colores vivos, vegetación tupida, fondo desenfocado, y comparar cada plano al lado de un fotograma del original antes de darlo por hecho.
+- 31-12-2026 (110): anulado «solo hombres» en vecindarios y multitudes: el usuario pide alguna mujer y uno o dos niños.
