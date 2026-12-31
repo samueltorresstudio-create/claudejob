@@ -6,6 +6,7 @@
 import {ayudas} from './ayudas110.js';
 import {txt,std,suelo110,hoja,MK} from './acabado110.js';
 import {coche} from './coche110.js';
+import {banco} from './cajero110.js';
 const S=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);},P2=Math.PI*2;
 const suelo=(x,z)=>(z>14&&z<21)?-.13:0;
 window.SUELO=suelo;
@@ -149,13 +150,7 @@ export function construir(E){
   // enfrente
   let k=0;for(const [x,m,c] of [[-27,'lil1','am1'],[-17,'nar1','bancA'],[-7,'men1','sof2'],[3.5,'ros1','lil1'],[14,'az1','sof1'],[24.5,'am2','ver']])vec('enf'+(k),x,28.5,8.2,6+((k*7)%3)*.7,m,c,PI,k++);}
  // ================= BANCO CON CAJERO =================
- {const o=OBJ('banco',2),x=-19.5,z=7;o.caja([x,3.0,z-4.5],[12,6,9],'banc');o.box([x,6.1,z-4.4],[12.5,.4,9.6],'bancA',undefined,.05);o.box([x,.35,z],[12.2,.7,.2],'ace3');o.caja([x,-.045,z+1.8],[13.6,.10,3.7],'ace');o.box([x,4.95,z+.18],[9.5,1.15,.26],'bancA',undefined,.05);
-  const cj=-17.0;o.box([cj,1.45,z+.10],[1.75,2.5,.34],'bancA',undefined,.06);o.box([cj,1.72,z+.29],[1.10,.80,.06],'neg1',undefined,.02);o.box([cj,.98,z+.42],[1.3,.10,.42],'ace2',[.18,0,0],.02);for(let i=0;i<4;i++)for(let j=0;j<3;j++)o.box([cj-.42+j*.13,1.035-j*0+.0,z+.33+i*.075],[.10,.05,.055],'neg1',[.18,0,0],.01);o.box([cj+.36,1.045,z+.44],[.42,.05,.06],'neg1');o.box([cj+.62,1.45,z+.30],[.20,.06,.05],'bra1');
-  {const u=tex(768,128,(g,w,h)=>{g.fillStyle='#ffc93a';g.fillRect(0,0,w,h);g.fillStyle='#123a86';g.font='900 100px Inter, Arial Black, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('CAJERO',w/2,h*.55);},1);plano(u,1.35,.225,[cj,2.42,z+.275]);}
-  for(const q of [-23,-20])ventana(o,q,2.3,z,1.8,2.2,'bla',0);o.box([-21.5,1.3,z+.03],[.01,.01,.01],'bla');o.fin();
-  const t=tex(1024,128,(g,w,h)=>{g.fillStyle='#1f5fd0';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='900 104px Inter, Arial Black, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BANCO  ·  CAJERO',w/2,h*.54,w*.94);},1);plano(t,8.6,1.02,[x,4.95,z+.322]);
-  const c=document.createElement('canvas');c.width=640;c.height=460;const g=c.getContext('2d'),ct=new T3.CanvasTexture(c);ct.colorSpace=T3.SRGBColorSpace;const m=new T3.Mesh(new T3.PlaneGeometry(1.0,.72),new T3.MeshBasicMaterial({map:ct}));m.position.set(cj,1.72,z+.325);m.name='pantalla';scene.add(m);let ult='';
-  G.pant=l=>{const k=JSON.stringify(l);if(k===ult)return;ult=k;const q=g.createLinearGradient(0,0,0,460);q.addColorStop(0,'#2f8cff');q.addColorStop(1,'#1238a8');g.fillStyle=q;g.fillRect(0,0,640,460);g.textAlign='center';g.textBaseline='middle';l.forEach(([t,f,c],i)=>{g.fillStyle=c||'#fff';g.font=`900 ${f}px Inter, Arial Black, sans-serif`;g.fillText(t,320,460*(i+.5)/l.length,600);});ct.needsUpdate=true;};G.CJ=[cj,z];}
+ banco({T3,scene,tex,G,OBJ,ventana,mat});   // cajero110.js
  // farolas
  {const o=OBJ('farolas',2);for(const x of [-11.6,10.9]){o.cyl([x,0,13.4],[x,4.3,13.4],.07,'far1',.05,10);o.cyl([x,0,13.4],[x,.5,13.4],.13,'far1',.10,10);o.torno([[.05,0],[.24,.10],[.28,.55],[0,.60]],[x,4.25,13.4],'bomb');o.torno([[.34,0],[.10,.26],[0,.34]],[x,4.84,13.4],'far1');}o.fin();}
  // ================= ÁRBOLES, SETOS Y FLORES =================
@@ -200,7 +195,7 @@ export function construir(E){
   for(const [x,z,k] of [[11.95,6.9,1],[11.45,7.8,.85]]){o.cyl([x,.02,z],[x,.42*k,z],.20*k,'bla',.23*k,24);o.cyl([x,.42*k,z],[x,.435*k,z],.215*k,'roj',.215*k,24);o.tor([x,.42*k,z],.23*k,.018,'ace2',[PI/2,0,0]);o.cyl([x,.14*k,z],[x,.30*k,z],.216*k,'roj',.226*k,24);}o.fin(null,g);}
  // ================= LUCES Y ESTADO =================
  G.luces=(s,{t,night})=>{const l=[];if(night>.05){for(const x of [-11.6,10.9])l.push({p:[x,4.3,13.6],c:'#ffcf80',i:14*night,d:13});if(s.fiesta)for(const p of [[-3.4,3.4,8.2],[3.4,3.4,8.2],[0,4.2,6.4]])l.push({p,c:'#ffc060',i:15*night,d:13});l.push({p:[G.CJ[0],1.9,G.CJ[1]+1.3],c:'#8fc4ff',i:7*night,d:7});}for(const e of s.luces||[])l.push(e);return l;};
- G.estado=(s,x)=>{const {t=0,night=0,cam}=x||{};G.pinta(s.cero!==undefined?1-(1-s.cero)*LAR[LAR.length-1]/TOT:s.pintado??1);pM.roughness=.30+.55*night;pM.clearcoat=.9*(1-night);G.fiesta.visible=!!s.fiesta;G.cocina.visible=!!s.cocina;G.obra.visible=!!s.obra;G.dentro=s.cocina?.5:0;const b=mat('bomb');b.emissiveIntensity=night>.1?2.2:.25;G.pant(s.cajeroTxt||[['HOLA',110],['Meta su tarjeta',60]]);
+ G.estado=(s,x)=>{const {t=0,night=0,cam}=x||{};G.pinta(s.cero!==undefined?1-(1-s.cero)*LAR[LAR.length-1]/TOT:s.pintado??1);pM.roughness=.30+.55*night;pM.clearcoat=.9*(1-night);G.fiesta.visible=!!s.fiesta;G.saca.visible=!!s.saca;G.vuelan(s.vuelan);G.cocina.visible=!!s.cocina;G.obra.visible=!!s.obra;G.dentro=s.cocina?.5:0;const b=mat('bomb');b.emissiveIntensity=night>.1?2.2:.25;G.pant(s.cajeroTxt||[['HOLA',110],['Meta su tarjeta',60]],night>.05?'22:47':'12:30');
   const c=s.tarjeta;G.tarj.visible=c!==null;const d=Object.assign({p:[.5,1.50,13.47],r:[0,0,0],s:1},c||{});G.tarj.position.set(...d.p);G.tarj.rotation.set(...d.r);G.tarj.scale.setScalar(d.s);G.cordel.visible=!s.sinCordel;if(s.coche){G.coche.position.set(...s.coche.p);G.coche.rotation.y=s.coche.ry;}else{G.coche.position.set(11.0,.045,3.9);G.coche.rotation.y=-1.30;}{const r=s.trono||{};G.trono.position.set(...(r.p||[13.2,0,8.0]));G.trono.rotation.y=r.ry||0;}G.pinza.visible=!d.vuela;if(cam)G.hierba(cam.position);};
  return G;
 }

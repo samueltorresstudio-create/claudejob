@@ -47,7 +47,7 @@ plano('F2', (1.9, 2.4, 25.6), (1.62, 5.05, 0), 50, f2, bgfx=[cuerda(A2)], tarjet
 CAR = [.5, 1.35, 13.47]
 def mira(C, x, y, z): a = pr(C, CAR); b = pr(C, [x, y + 1.6, z]); d = (a[0] - b[0], a[1] - b[1]); n = math.hypot(*d); return [round(.95 * d[0] / n, 2), round(.8 * d[1] / n, 2)]
 FILAS = [(12.80, [('v02', -.46), ('v09', 1.50)]), (11.85, [('v05', -1.12), ('v10', -.02), ('v14', .86), ('v11', 2.14)]), (10.95, [('v16', -1.55), ('v12', -.62), ('v03', .42), ('v06', 1.36), ('v20', 2.02), ('v15', 2.92)]), (9.25, [('v01', -2.05), ('v19', -1.05), ('v08', -.10), ('v13', .92), ('v18', 1.80), ('v17', 2.60), ('v07', 3.45), ('v04', -1.6)])]
-CS = ['k_sorpresa', 'k_pasmo', 'k_sorpresa', 'k_pillo', 'k_pasmo', 'k_sorpresa', 'k_admira']
+CS = ['k_sorpresa', 'k_pasmo', 'k_sorpresa', 'k_pillo', 'k_pasmo', 'k_sorpresa', 'k_contento']
 def f3(C): return [vec(w, x, z, mira(C, x, 0, z), face=CS[(int(w[1:]) * 3) % 7], n=dict(tilt=round(-7 * mira(C, x, 0, z)[0], 1)), **(dict(oR=dict(k='nada')) if w in ('v07', 'v17', 'v04') else {})) for z, F in FILAS for w, x in F]
 plano('F3', (.60, 4.25, 18.8), (.60, 3.30, 10), 61, f3, tarjeta=dict(r=[-.12, -.14, .06], s=1.25))
 # ---- E4 · el rico, en su jardín y en su trono de oro, se parte de risa del vecino (la casa pintada, detrás)
@@ -66,21 +66,23 @@ plano('COCHE', (15.6, 1.55, 9.7), (11.05, .85, 4.2), 46, lambda C: [], tarjeta=N
 def f5(C): return [vec('v13', -3.2, 6.9, y=-.36, agua=.50), vec('v02', -2.2, 7.1, y=-.34, agua=.50), vec('v01', 2.35, 6.7), vec('v15', 3.45, 6.6), vec('v21', -3.7, 2.2), vec('v22', -2.75, 2.0), vec('v23', -1.75, 2.2), vec('v18', -.75, 5.6, modo='anima', t=.3), vec('v04', .15, 5.2, modo='anima', t=.55), vec('v08', 1.05, 5.7, modo='anima', t=.1), vec('v12', 1.9, 5.0, modo='anima', t=.8), vec('v06', 2.6, 3.4), vec('v11', 3.6, 3.7), vec('v07', 3.75, 5.0), vec('v24', -3.9, 4.6), vec('v20', -1.9, 4.6), vec('v17', .45, 8.5, modo='anima', t=.4), vec('v14', 1.45, 8.7), vec('v16', -.7, 8.4), vec('v10', 3.1, 2.1), vec('v03', -2.9, 4.0), vec('v09', .4, 2.1), vec('v19', 1.4, 2.0)]
 plano('E5', (.1, 7.0, 18.6), (.1, 3.0, 2), 54, f5, hora=22, fiesta=1, tarjeta=None, sinCordel=1)
 # ---- E6 · el giro: de noche, en el cajero, le vibra el móvil: saldo, cero
-R6 = [-15.72, 0, 8.3]
+R6 = [-15.72, 0, 10.0]
 def f6(C): return [per(C, 'rp', R6, ('l', -.40, 1.10), ('l', .40, 1.70), 'k_panico', (-.7, .6), oL=O('movilV', 1.0, -8), oR=dict(k='nada'), lean=3, n=dict(tilt=6))]
-plano('E6', (-16.15, 1.75, 12.95), (-16.32, 1.62, 7), 50, f6, hora=22, tarjeta=None, sinCordel=1, cajeroTxt=[['SALDO', 90], ['0,00 €', 170, '#ffd23c']])
+plano('E6', (-16.38, 1.85, 14.3), (-16.38, 1.98, 7), 56, f6, hora=22, tarjeta=None, sinCordel=1, cajeroTxt=[['SALDO', 90], ['0,00 €', 170, '#ffd23c']])
 # ================= SEGUNDA TANDA (31-12-2026): lo que falta de la historia =================
 # ---- E7 · toda la calle hace cola en el cajero; los primeros ya salen con el dinero
 def f7(C):
     Q = [('v08', -16.05, 8.0), ('v03', -15.5, 8.7), ('v11', -15.0, 9.9), ('v16', -14.3, 8.7)]
-    return [vec(w, x, z, (-.8, .1), face=['k_admira', 'k_contento', 'k_pillo', 'k_contento', 'k_sorpresa'][i]) for i, (w, x, z) in enumerate(Q)] + [vec('v07', -18.0, 9.7, (.4, 0), face='k_carcajada'), vec('v17', -17.0, 12.4, (.2, .1), face='k_carcajada')]
-plano('E7', (-16.35, 2.9, 18.6), (-16.35, 2.25, 8), 50, f7, tarjeta=None, sinCordel=1, cajeroTxt=[['SACAR', 120], ['50 €', 190, '#ffd23c']])
+    return [vec(w, x, z, (-.8, .1), face=['k_pillo', 'k_contento', 'k_pillo', 'k_contento', 'k_sorpresa'][i]) for i, (w, x, z) in enumerate(Q)] + [vec('v07', -18.12, 9.8, (.4, 0), face='k_carcajada', oR=O('billetes', 1.25, 6), oL=O('bolsa', 1.15, 0)), vec('v17', -17.0, 12.6, (.2, .1), face='k_carcajada', oR=O('billetes', 1.3, 6))]
+plano('E7', (-16.5, 3.1, 19.0), (-16.5, 2.3, 8), 50, f7, tarjeta=None, sinCordel=1, saca=1, vuelan=[[-18.25, 2.75, 9.8, .4, .4, .4], [-16.0, 3.35, 9.2, -.5, -.5, -.5], [-17.7, 3.0, 9.4, .3, -.7, .9], [-14.95, 2.35, 9.6, .5, .3, -.3], [-17.75, .05, 11.9, -1.5, 0, .5], [-15.6, .05, 11.8, -1.5, 0, -.7]], cajeroTxt=[['SACANDO', 100], ['50 €', 180, '#ffd23c']])
+# ---- CAJ · solo para ver el cajero de cerca
+plano('CAJ', (-16.6, 1.95, 12.6), (-16.98, 1.62, 7), 46, lambda C: [], tarjeta=None, sinCordel=1, saca=1, cajeroTxt=[['SACANDO', 100], ['50 €', 180, '#ffd23c']])
 # ---- E8 · de noche, el rico baja a escondidas, en pijama y de puntillas, y coge la tarjeta
 R8 = [1.62, 0, 13.85]
 def f8(C): return [per(C, 'rp', R8, ('w', [.80, 1.22, 13.7]), ('l', .62, 1.28), 'k_pillo', (-.7, .3), lean=-9, oL=dict(k='nada'), oR=O('dedo', 1, 8), n=dict(tilt=-8), legIK=dict(hip=[0, 60], L=[-60, 0], R=[110, -130], rotL=-8, rotR=30, kneeOut=.6))]
 plano('E8', (.85, 1.75, 19.3), (.75, 2.75, 8), 56, f8, hora=22, fiesta=1, tarjeta=dict(p=[.30, 1.56, 13.47], r=[-.05, .10, .10], s=1.1))
 # ---- E9 · el pasado: el pintor acaba la mansión y pone la mano; el rico no le paga
-def f9(C): return [per(C, 'pi', [12.35, 0, 8.6], ('l', -.52, .95), ('l', .60, 1.06), 'k_pucheros', (.7, -.1), oL=O('brocha', .72, 12), oR=O('palma', 1, 0, m=1)), per(C, 'ri', [14.0, 0, 8.5], ('l', -.60, 1.30), ('l', .72, 1.72), 'k_chulo', (-.7, .1), oL=O('dedo', 1, 0), oR=O('fajo', 1.7, 8), n=dict(tilt=6))]
+def f9(C): return [per(C, 'pi', [12.35, 0, 8.6], ('l', -.52, .95), ('l', .60, 1.06), 'k_rabia', (.7, -.1), oL=O('brocha', .72, 12), oR=O('palma', 1, 0, m=1)), per(C, 'ri', [14.0, 0, 8.5], ('l', -.60, 1.30), ('l', .72, 1.72), 'k_chulo', (-.7, .1), oL=O('dedo', 1, 0), oR=O('fajo', 1.35, 6), n=dict(tilt=6))]
 plano('E9', (13.42, 1.9, 15.8), (13.42, 2.55, 5), 56, f9, tarjeta=None, sinCordel=1, obra=1, hide=['reja', 'trono', 'coche'])
 # ---- E10 · la nevera de oro: el PIN apuntado y la tarjeta debajo del mismo imán
 def f10(C): return [per(C, 'pi', [59.10, .06, .75], ('l', -.52, 1.02), ('w', [60.02, 1.86, .1]), 'k_pillo', (.7, -.5), oL=O('brocha', .72, 14), oR=O('dedo', 1, 40), n=dict(tilt=7))]

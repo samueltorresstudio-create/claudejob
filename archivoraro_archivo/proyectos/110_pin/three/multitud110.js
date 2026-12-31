@@ -178,7 +178,7 @@
     v07: { c: 'fuerte', p: ['rapado', NEG], r: ['polo', { c: '#7b4fc0', c2: '#ffd23c', pa: '#2f3b52' }], barba: NEG, f: 'k_chulo', m: [[-.44, .86], [.46, 1.40]], oR: { k: 'billetes110', s: .95, r: 6 } },
     v08: { c: 'alto', p: ['tupe', NEG], r: ['chandal', { c: '#18a558', c2: '#fff' }], bigo: ['fino', '#2b2635'], f: 'k_guinio', m: [[-.34, .80], [.34, .80]] },
     v09: { c: 'mayor', p: ['boina', ['#3d4a68', '#7383a8', '#232c44'], { pel: BLA, base: 'lado' }], r: ['chaleco', { c: '#b3542e', l: '#e58a5e', cs: '#f3ead6', pa: '#5a4a3a' }], bigo: ['caido', '#f4f3f8'], cara: ['arrugas'], f: 'k_sorpresa', m: [[-.36, .76], [.36, .76]] },
-    v10: { c: 'fino', p: ['cascos', ['#3b4767', '#7886ac', '#232b45'], { c: '#ff5a4a' }], r: ['sudadera', { c: '#ffcf3a', c2: '#fff', pa: '#3f5f9a' }], cara: ['pecas'], f: 'k_pasmo', m: [[-.30, .78], [.30, 1.10]], oR: { k: 'movilV110', s: .8, r: 4 } },
+    v10: { c: 'fino', p: ['cascos', ['#3b4767', '#7886ac', '#232b45'], { c: '#ff5a4a' }], r: ['sudadera', { c: '#ffcf3a', c2: '#fff', pa: '#3f5f9a' }], cara: ['pecas'], f: 'k_pasmo', m: [[-.30, .78], [.30, 1.10]], oR: { k: 'movilV110', s: .8, r: 4, c: '#8fd0ff' } },
     v11: { c: 'ancho', p: ['vaquero', ['#b9834a', '#5b3a22', '#7a5230'], { pel: GRI }], r: ['cuadros', { c: '#2f9ad0', c2: '#17608c', c3: '#dff2ff', pa: '#4a3a2a' }], barba: GRI, f: 'k_contento', m: [[-.50, .84], [.52, 1.06]] },
     v12: { c: 'alto', p: ['lado', CLA], r: ['jersey', { c: '#e2574a', c2: '#fff0d0', c3: '#2f6f9a', cs: '#fff', pa: '#4a4f6a' }], cara: [['cuadradas', '#3a3f52']], f: 'k_sorpresa', m: [[-.34, .80], [.34, .80]] },
     v13: { c: 'redondo', p: ['calvo'], r: ['banador', { c: '#2f8fe0', c2: '#fff' }], bigo: ['cepillo', '#7c3a1c'], f: 'k_carcajada', m: [[-.60, 1.44], [.60, 1.44]] },

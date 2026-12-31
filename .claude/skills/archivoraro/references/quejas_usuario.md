@@ -545,3 +545,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 
 - **31-12-2026 (110, bocetos):** nada de pegotes de pintura, gotas ni manchas pegadas a la pantalla o a las esquinas (efecto de cámara sucia). Un personaje rico tiene que verse RICO de un vistazo: ropa, asiento, casa y objetos de lujo; no basta con un sillón.
 - **31-12-2026 (110, coche):** los vehículos, REALISTAS (proporciones, cristales, faros, llantas y reflejos de coche de verdad), no de juguete hechos con cajas.
+- **31-12-2026 (110, cajero y billetes):** los objetos importantes de la historia NO pueden ser cajas lisas: cajero con teclado, ranura, recibo, cámara, luces y pantalla con menú; billetes con dibujo, números y banda. «Pocos detalles» = queja. Sustituye a lo de «básicos» en objetos: serios sí, pobres no.
+- **31-12-2026 (110, caras):** nada de cara de bebé: ojos enormes brillantes y puchero (`k_pucheros`, y su parecida `k_admira`). Si a alguien le hacen una faena, enfado o cara seria.
