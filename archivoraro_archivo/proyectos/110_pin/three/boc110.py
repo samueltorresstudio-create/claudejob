@@ -166,7 +166,7 @@ x8, z8, _ = en8(3.6, .5)
 plano('G8', C8, L8, 68, g8, hora=22, dof=0, nubes=.4, luna=[.9, .4, .9, 1], fiesta=1, sinCordel=1, tarjeta=None, fuegos=F8, hide=['farolas'], luces=[dict(p=[x8, 2.6, z8], c='#ffe2b0', i=9, d=6)])
 # ---- M · la mansión se abre como una casa de muñecas: de E9 (delante) a E10 (la nevera) sin corte. Cocina en el sitio nuevo = E10 + (-44.5, +.26, -9.75)
 EN = lambda p: [round(p[0] - 44.5, 3), round(p[1] + .26, 3), round(p[2] - 9.75, 3)]
-plano('M1', (14.0, 2.75, 13.4), (15.1, 3.9, -3.2), 60, f9, tarjeta=None, sinCordel=1, obra=1, munecas=.5, tarjetas=1, hide=['reja', 'trono', 'coche', 'estatua', 'porche'])
+plano('M1', (14.3, 3.1, 17.4), (14.75, 3.75, -3.2), 60, f9, tarjeta=None, sinCordel=1, obra=1, munecas=.5, tarjetas=1, hide=['reja', 'trono', 'coche', 'estatua', 'porche'])
 plano('M1b', (15.2, 3.3, 9.0), (15.45, 4.0, -3.2), 66, lambda C: [], tarjeta=None, sinCordel=1, obra=1, munecas=.95, tarjetas=1, hide=['reja', 'trono', 'coche', 'porche'])
 def m2(C): return [per(C, 'pi', EN([58.98, .06, .75]), ('l', -.52, 1.02), ('l', .72, 1.12), 'k_pillo', (.7, -.3), oL=O('brocha', .72, 14), oR=O('tarjeta', 1.25, 9), n=dict(tilt=7))]
 plano('M2', EN((59.82, 1.75, 6.9)), EN((59.82, 1.95, 0)), 51, m2, munecas=1, tarjetas=1, tarjeta=None, sinCordel=1)

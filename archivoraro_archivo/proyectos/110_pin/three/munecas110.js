@@ -19,6 +19,7 @@ export function munecas({T3,scene,G,OBJ,MAT,cal}){
   hoja.forEach(([,d],i)=>{const a=i?XM+.004:X0+.02,b=i?X1-.02:XM-.004,o=OBJ('munecasH',2);o.caja([(a+b)/2,(YB+YT)/2,ZC+.09],[b-a,YT-YB-.02,.20],'muI');const c=i?XM-.40:X0-.2,e=i?X1+.2:XM-.44;o.box([(c+e)/2,4.72,ZF+1.75],[e-c,.26,2.6],'bla');o.fin(null,d);});
   // la caja de la casa vista por el corte: costados, suelo entre pisos, techo y zócalo
   const o=OBJ('munecasC',2);for(const s of [-1,1]){o.caja([XM+s*5.90,2.48,-8.3],[1.16,4.46,9.74],'bla');o.caja([XM+s*5.86,7.32,-8.3],[1.24,5.06,9.74],'muD');o.caja([XM+s*5.90,7.32,ZC-.04],[1.16,5.06,.03],'bla');}o.caja([XM,4.86,-8.3],[12.9,.34,9.76],'bla');o.caja([XM,9.80,-8.3],[12.9,.30,9.74],'bla');o.caja([XM,.13,-8.3],[12.9,.24,9.7],'blaS');
+  o.caja([XM,9.90,ZF-.06],[13.02,.18,.18],'bla');   // remate: tapa la tira de pared morada que queda sobre el corte
   // dormitorio de arriba: pared, suelo de madera, cama morada con cabecero de oro y una lámpara
   o.caja([XM,7.35,-11.0],[10.6,4.7,.2],'muD');o.caja([XM,5.05,-7.3],[10.5,.05,7.6],'pos1');o.box([XM+1.6,5.50,-8.6],[3.0,.55,3.9],'bla',undefined,.12);o.box([XM+1.6,5.72,-8.1],[3.1,.42,3.0],'muC',undefined,.14);for(const s of [-1,1])o.box([XM+1.6+s*.72,5.92,-10.0],[1.15,.32,.7],'bla',undefined,.14);o.box([XM+1.6,6.30,-10.72],[3.3,2.3,.22],'oro6',undefined,.10);for(const s of [-1,0,1])o.ell([XM+1.6+s*1.3,7.55+(s?0:.18),-10.72],[.20,.20,.20],'oro7');
   o.cyl([XM-3.0,5.07,-9.2],[XM-3.0,7.0,-9.2],.05,'oro7',.05,12);o.torno([[.62,0],[.60,.02],[.34,.62],[.32,.62]],[XM-3.0,6.75,-9.2],'am1',[0,0,0],28);o.cyl([XM-3.0,5.07,-9.2],[XM-3.0,5.14,-9.2],.34,'oro6',.30,24);o.fin(null,cue);
@@ -27,6 +28,6 @@ export function munecas({T3,scene,G,OBJ,MAT,cal}){
  let AR=null;const arbol=on=>{if(!AR){if(!on)return;AR=[];scene.traverse(q=>{if(q.isInstancedMesh&&q.name.startsWith('arbol')){const m=new T3.Matrix4();for(let i=0;i<q.count;i++){q.getMatrixAt(i,m);if(Math.abs(m.elements[12]-9.6)<.01&&Math.abs(m.elements[14]+13)<.01)AR.push([q,i,m.clone()]);}}});}const c=new T3.Matrix4().makeScale(0,0,0);for(const [q,i,m] of AR){q.setMatrixAt(i,on?c:m);q.instanceMatrix.needsUpdate=true;}};
  const M={pon(s,cam){const u=Math.max(0,Math.min(1,s.munecas||0)),on=u>1e-4;if(on&&!R)haz();if(R)R.visible=on;G.mansion.visible=G.baranda.visible=!on;arbol(on);G.escaP.rotation.y=-GIRO*u*Math.PI/180;G.cocina.position.set(...(on?COCINA:[60,0,0]));if(!on)return 0;const a=GIRO*u*Math.PI/180;R.userData.hoja[0][0].rotation.y=-a;R.userData.hoja[1][0].rotation.y=a;G.cocina.visible=true;
    return cam?.5*S(3.5,-2.2,cam.position.z)*S(.3,.8,u):0;},   // devuelve la luz cálida de dentro según lo que haya entrado la cámara
-  luz(s){const u=s.munecas||0;return u>.02?[{p:[15.5,3.0,-5.2],c:'#ffe2b0',i:6*S(.02,.5,u),d:10},{p:[15.5,7.6,-5.4],c:'#fff0d8',i:5*S(.02,.5,u),d:9}]:[];}};
+  luz(s){const u=s.munecas||0;return u>.02?[{p:[11.4,3.3,-5.6],c:'#ffe2b0',i:5*S(.02,.5,u),d:10},{p:[12.2,7.4,-6.0],c:'#fff0d8',i:4*S(.02,.5,u),d:9}]:[];}};
  return M;
 }

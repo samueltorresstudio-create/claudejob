@@ -2,7 +2,7 @@
 //   Para cambiarla: tocar aquí y  node estatua110_talla.mjs TALLER/node_modules/three/build/three.module.js   (y pintar ESTATUA de boc110.py)
 //   Cada vértice de la malla: salto de celda (2 bytes), esquinas de dentro (1), sitio en la celda (3), normal (3), hueco/sombra (1).
 import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';
-const T3=await import(pathToFileURL(path.resolve(process.argv[2])).href),PASO=.010;
+const T3=await import(pathToFileURL(path.resolve(process.argv[2])).href),PASO=.0075;
 const PI=Math.PI,{abs,min,max,hypot,sin,cos,atan2,sqrt}=Math,cl=(x,a=0,b=1)=>max(a,min(b,x)),S=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t);},mz=(a,b,t)=>a+(b-a)*t;
  const u=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25;},res=(a,b,k)=>-u(-a,b,k);   // unir / restar con canto blando
  const el=(x,y,z,a,b,c,p,q,r)=>{x-=a;y-=b;z-=c;const k0=sqrt(x*x/p/p+y*y/q/q+z*z/r/r),k1=sqrt(x*x/p/p/p/p+y*y/q/q/q/q+z*z/r/r/r/r);return k1<1e-6?-min(p,q,r):k0*(k0-1)/k1;};
