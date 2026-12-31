@@ -1525,3 +1525,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** «5 ideas más» (sin decir nada de LL1 ni LL2). Enseñadas GV1 a GV5 con gancho visual; recomendada GV1, la playa de la cárcel. PENDIENTE: que elija para el 110.
 
 - **31-12-2026:** pide 5 «como la del vídeo, que pinte algo en su casa». Enseñadas PC1 a PC5; recomendada PC1, «LADRÓN →». PENDIENTE: que elija para el 110.
+
+- **31-12-2026:** PC1 a PC5 rechazadas (eran carteles). Enseñadas SC1 el PIN de la tarjeta (recomendada), SC2 el código de la alarma y SC3 el número de la lotería. PENDIENTE: que elija para el 110.

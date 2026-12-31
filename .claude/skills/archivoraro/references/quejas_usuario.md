@@ -538,3 +538,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** manda el vídeo del wifi pintado: «la historia realmente no es buena, pero es muy viral porque engancha desde el primer segundo visualmente». REGLA (A, ideas): se inventa primero la IMAGEN del primer segundo y después la historia. Pasar la «prueba del fotograma» de `ganchos_rickscasa.md` antes de enseñar nada.
 
 - **31-12-2026, ideas:** «Haz 5 ideas pero que sea como la del vídeo, que pinte algo en su casa» (tras la playa, la cara, la X…). REGLA (A, ideas): si pide «como este vídeo», se mantiene la base entera (letras gigantes en SU casa) y cambian lo que pinta, el porqué y el final.
+
+- **31-12-2026, ideas:** «Las palabras que estás diciendo que pinten no me encajan. No tiene el mismo estilo que el de la contraseña» (LADRÓN, PACO, META, MUSEO, BANCO). REGLA (A, ideas; lectura mía): en el estilo wifi se pinta un DATO SECRETO que nunca se da, que todos quieren y pueden usar gratis (clave, PIN, código), no un cartel que pone nombre a la casa.
