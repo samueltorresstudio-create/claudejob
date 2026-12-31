@@ -74,9 +74,9 @@ plano('E6', (-16.38, 1.85, 14.3), (-16.38, 1.98, 7), 56, f6, hora=22, tarjeta=No
 def f7(C):
     Q = [('v08', -16.05, 8.0), ('v03', -15.5, 8.7), ('v11', -15.0, 9.9), ('v16', -14.3, 8.7)]
     return [vec(w, x, z, (-.8, .1), face=['k_pillo', 'k_contento', 'k_pillo', 'k_contento', 'k_sorpresa'][i]) for i, (w, x, z) in enumerate(Q)] + [vec('v07', -18.12, 9.8, (.4, 0), face='k_carcajada', oR=O('billetes', 1.25, 6), oL=O('bolsa', 1.15, 0)), vec('v17', -17.0, 12.6, (.2, .1), face='k_carcajada', oR=O('billetes', 1.3, 6))]
-plano('E7', (-16.5, 3.1, 19.0), (-16.5, 2.3, 8), 50, f7, tarjeta=None, sinCordel=1, saca=1, vuelan=[[-18.25, 2.75, 9.8, .4, .4, .4], [-16.0, 3.35, 9.2, -.5, -.5, -.5], [-17.7, 3.0, 9.4, .3, -.7, .9], [-14.95, 2.35, 9.6, .5, .3, -.3], [-17.75, .05, 11.9, -1.5, 0, .5], [-15.6, .05, 11.8, -1.5, 0, -.7]], cajeroTxt=[['SACANDO', 100], ['50 €', 180, '#ffd23c']])
+plano('E7', (-16.5, 3.1, 19.0), (-16.5, 2.3, 8), 50, f7, tarjeta=None, sinCordel=1, saca=1, vuelan=[[-18.25, 2.75, 9.8, .4, .4, .4], [-15.2, 2.75, 9.6, .5, .3, -.3], [-15.6, .05, 11.8, -1.5, 0, -.7]], cajeroTxt=[['50 €', 190, '#ffd23c']])
 # ---- CAJ · solo para ver el cajero de cerca
-plano('CAJ', (-16.6, 1.95, 12.6), (-16.98, 1.62, 7), 46, lambda C: [], tarjeta=None, sinCordel=1, saca=1, cajeroTxt=[['SACANDO', 100], ['50 €', 180, '#ffd23c']])
+plano('CAJ', (-16.6, 1.95, 12.6), (-16.98, 1.62, 7), 46, lambda C: [], tarjeta=None, sinCordel=1, saca=1, cajeroTxt=[['50 €', 190, '#ffd23c']])
 # ---- E8 · de noche, el rico baja a escondidas, en pijama y de puntillas, y coge la tarjeta
 R8 = [1.62, 0, 13.85]
 def f8(C): return [per(C, 'rp', R8, ('w', [.80, 1.22, 13.7]), ('l', .62, 1.28), 'k_pillo', (-.7, .3), lean=-9, oL=dict(k='nada'), oR=O('dedo', 1, 8), n=dict(tilt=-8), legIK=dict(hip=[0, 60], L=[-60, 0], R=[110, -130], rotL=-8, rotR=30, kneeOut=.6))]

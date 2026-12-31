@@ -1538,3 +1538,4 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** 110, segunda corrección: coche realista (`coche110.js`) y rico gordito; enviado. PENDIENTE: su opinión; después, el guion.
 - **31-12-2026:** 110, segunda tanda de bocetos enviada (E7–E12; hojas `historia_1` e `historia_2`). PENDIENTE: su opinión; después, el guion.
 - **31-12-2026:** 110, cajero, banco y billetes rehechos con detalle, sin cara de bebé; enviado. PENDIENTE: su opinión; después, el guion.
+- **31-12-2026:** 110, cajero simplificado (se había pasado de detalles); enviado. PENDIENTE: su opinión; después, el guion.
