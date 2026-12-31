@@ -532,3 +532,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** «Noooo, no lo entiendes. Lo de que entra cada noche y hace algo durante meses es el ejemplo del vídeo» (pantalón y anillos). REGLA (A, ideas): cuando pone un EJEMPLO, se saca la idea general y NO se reutiliza ninguna pieza suya. El estilo: algo totalmente ilógico, quieres saber por qué, y al final funciona. Tercera vez seguida que se copia el mecanismo.
 
 - **31-12-2026, ideas:** «La razón que lo hace funcionar son muy normales y no originales» (GP1 a GP10). REGLA (A, ideas): el porqué tiene que ser lo más original y estar lejísimos de la tontería; un gancho fuerte con un porqué normal no vale.
+
+- **31-12-2026, ideas:** «Son originales pero no es lo que busco. Haz una de que roben un banco. O lo intenten. Como la del limón pero distinto» (farolas, mendigo, zapato). REGLA (A, ideas): segunda vez que pide el MOLDE LIMÓN (28-12 y 31-12). Es su referencia más firme: ir primero a ese molde (tanda 85 de ideas_guardadas), con banco.
