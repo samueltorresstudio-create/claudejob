@@ -1549,3 +1549,4 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026 (110, chat nuevo):** voz comprobada (206 de 206 palabras) y alineada. Él: «Haz el vídeo final. Pero mejora la estatua de oro…» y por qué cambia el color (bocetos viejos en rojo; el vídeo, todo morado). Animación en marcha con el plan de `110_pin/PLAN_ESCENAS.md`; estado al día, al final de `110_pin/FICHA.md`.
 
 - **31-12-2026, 110 PARADO por falta de uso semanal** (él: «Se va a acabar y no va a llegar. Guarda todo lo hecho en github»). Animación escrita sin revisar, sonido a medias, sin render. Seguir por el apartado «PARADO EL 31-12-2026» del final de `proyectos/110_pin/FICHA.md`.
+- **31-12-2026:** el usuario cambia de cuenta de Claude. Mensaje de traspaso en `archivoraro_archivo/MENSAJE_CUENTA_NUEVA.md`. OJO: el radar diario sigue encendido en la cuenta vieja; apagarlo antes de crearlo en la nueva.
