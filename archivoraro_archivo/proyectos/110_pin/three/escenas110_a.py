@@ -10,8 +10,8 @@ T_CIE_a = 1.40     # se cierra el 0
 T_LAN_a = COL_a + .06      # lanza la tarjeta
 T_CLA_a = TAR_a + .26      # la tarjeta se engancha en el cordel
 T_COG_a = LAD_a + .42       # el abuelo la arranca
-T_LLE_a = 5.20             # llega al cajero
-T_MET_a = POR_a + .28      # la mete en la ranura
+T_LLE_a = 5.26             # llega al cajero
+T_MET_a = POR_a + .33      # la mete en la ranura
 T_PUM_a = ESC_a + .02      # el cajero escupe
 T_BOF_a = T_PUM_a + .11    # el billete le da en la cara
 T_DES_a = T_PUM_a + .66    # se lo despega
@@ -103,7 +103,7 @@ def vecinos_a(t, s):
         polvo(s, t0 + .02, [x, 0, z + .1], .30, 4, i, .5, "#cfd8b0" if z < 10.4 else "#e6dfd2", .5)
 # ================= FRASE 2: EL ABUELO DE LA BOINA PRUEBA =================
 XV_a = [(0, -.46, 12.8, 0), (T_COG_a - .30, -.46, 12.8, 0), (T_COG_a - .05, -.02, 12.82, 0)]
-Z1_a, Z2_a = 4.28, 4.76; BOT_a = [(T_COG_a + .05, -.02, 12.82), (Z1_a, -4.9, 12.75), (Z2_a, -10.1, 12.0), (T_LLE_a, -14.45, 9.6)]      # tres zancadas gigantes hasta el cajero
+Z1_a, Z2_a = 4.29, 4.80; BOT_a = [(T_COG_a + .05, -.02, 12.82), (Z1_a, -4.9, 12.75), (Z2_a, -10.1, 12.0), (T_LLE_a, -14.45, 9.6)]      # tres zancadas gigantes hasta el cajero
 VG_a = [-15.62, 0, 8.90]      # su sitio en el cajero
 def abu_a(t):      # → sitio de los pies, vuelo (0..1), zancada
     if t < T_CLA_a - .5: return None
@@ -114,7 +114,7 @@ def abu_a(t):      # → sitio de los pies, vuelo (0..1), zancada
     if t > T_SUB_a: q = va("v09", t, [(T_SUB_a + .06, -14.86, 9.75), (T_SUB_a + 1.5, -6.2, 12.4), (T_SUB_a + 2.4, 1, 12.6)], 235, 150); return [q[0][0], salto_a(t, T_SUB_a + .06, .3, .3), q[0][1]], 0, q
     return [x, y, z], 0, 0
 RAN_a = [-16.2, 2.0, 7.80]; TEC_a = [[-17.12, 1.32, 7.62], [-16.96, 1.32, 7.62], [-17.10, 1.26, 7.70], [-16.98, 1.36, 7.56]]
-PUL_a = [T_MET_a + .33 + .115 * j for j in range(4)]      # las cuatro teclas
+PUL_a = [T_MET_a + .30 + .11 * j for j in range(4)]      # las cuatro teclas
 def bill_a(t):      # el billete: escupido, pegado a la cara, despegado y a contraluz → [x,y,z,rx,ry,rz,escala] y sus dos esquinas
     if t < T_PUM_a: return None
     q = abu_a(t); f = q[0]

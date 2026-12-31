@@ -195,26 +195,27 @@ def mundo2_c(t, s):
     if visto(t, T_ABF_c, T_ABF_c + .5): sacude(s, T_ABF_c, 5, 7, .4)
 def pin2_c(t, s):
     if not T_C1 <= t < T_C2: return
-    if t < V16_c + .45:
+    if cam2_c(t)[2] - PG_c[2] > 1.0:      # al pasar la cámara entre los dos, quedan detrás de ella
         r = kl(t, RB2_c); s_ = kl(t, [(P2f_c + .2, 1.28), (P2f_c + .6, .80), (99, .80)])
         pj(s, "pi", "pi", PG_c, dict(rap=1.15, c=[(0, "k_orgullo"), (P1_c - .14, "k_esfuerzo"), (P1f_c + .04, "k_pillo"), (P2_c - .04, "k_esfuerzo"), (P2f_c + .06, "k_contento"), (MAN_c + .30, "k_pillo"), (YNO_c + .10, "k_deadpan"), (COB_c - .02, "k_rabia")],
             L=[(0, kl(t, HB2_c))], R=[(0, (.46, .92)), (T_C1 + .2, (.40, 1.30)), (P1_c - .1, (.56, .96)), (P1f_c, (.62, 1.16)), (P2_c, (.70, .90)), (P2f_c, (.50, .84)), (P2f_c + .30, (.52, 1.24)), (MAN_c + .16, (.40, .90)), (MAN_c + .34, (.70, 1.12)), (YNO_c - .06, (.74, 1.06)), (YNO_c + .14, (.72, 1.20)), (COB_c, (.80, 1.10)), (COB_c + .22, (.50, .98))],
             le=[(0, 4), (P1_c - .16, -13), (P1_c + .10, 2), (P1f_c, 9), (P2_c - .1, -7), (P2_c + .14, 4), (P2f_c, 13), (P2f_c + .3, -5), (MAN_c + .3, 7), (YNO_c, 4), (COB_c, 10), (COB_c + .25, -4)], lk=[(0, (0, 0)), (P1_c - .1, (-.6, .5)), (P1f_c - .1, (.1, .8)), (P2_c, (.3, .8)), (P2f_c, (.8, .3)), (P2f_c + .24, (.2, .5)), (MAN_c + .2, (.8, 0)), (YNO_c + .1, (.75, .1)), (COB_c + .1, (.8, 0))],
             ti=[(0, -6), (P1_c - .16, -9), (P1f_c, 7), (P2_c - .1, -5), (P2f_c, 10), (P2f_c + .3, -7), (MAN_c + .3, 6), (YNO_c + .1, -6), (COB_c, 8)], be=[(0, -6), (P1_c - .14, -16), (P1f_c, 8), (P2_c - .1, -12), (P2f_c, 18), (P2f_c + .3, -8), (COB_c, 14)], imp=[(P1_c, .05), (P1f_c, -.05), (P2_c, .05), (P2f_c, -.06), (COB_c, -.06), (COB_c + .2, .05)]),
             legs=dict(hip=[round(kl(t, [(P1_c - .16, -20), (P1f_c, 14), (P2_c - .1, -10), (P2f_c, 34), (P2f_c + .4, 0), (99, 0)]), 1), 18], L=[-34, 0], R=[34, round(-70 * hop(lin(COB_c + .02, COB_c + .20, t)), 1)], rotL=-6, rotR=8, kneeOut=.3), oL=O("brocha", round(s_, 3), round(r, 1), cha=0 if t < P2f_c + .3 else 1), oR=dict(k="palma110", s=1, r=0, m=1) if t > MAN_c + .20 and t < COB_c + .12 else NADA)
-        return
-    # dentro, en la cocina
-    f = list(en_c(58.86, .06, .80)); f[0] -= .10 * ss(T_TOM_c, T_TOM_c + .3, t); T_RI = NIL_c - .22; H0 = en_c(60.12, 1.20, .30)
-    pj(s, "pi", "pi_k", f, dict(rap=1.12, c=[(0, "k_sospecha"), (NEV_c + .10, "k_pillo"), (T_TOM_c + .04, "k_contento"), (T_RI + .02, "k_susto"), (T_RI + .26, "k_tranquila"), (ECH_c + .46, "k_guinio")],
-        L=[(0, (-.50, 1.00)), (T_RI + .04, (-.58, 1.30)), (T_RI + .3, (-.50, .94)), (ECH_c + .46, (-.56, 1.14))], R=[(0, (.42, 1.02)), (NEV_c - .10, (.62, 1.66)), (CON_c, (.58, 1.50)), (T_TOM_c - .24, anca(H0)), (T_TOM_c, anca(H0)), (T_TOM_c + .02, (.92, 1.20)), (T_TOM_c + .16, (.70, 1.66)), (T_TOM_c + .42, (.60, 1.24)), (T_RI, (.66, 1.40)), (T_RI + .10, (.14, .90, 0)), (ECH_c + .44, (.66, 1.42)), (ECH_c + .66, (.58, 1.20))],
+    # dentro, en la cocina: entra de puntillas hasta la nevera
+    if t < T_ABF_c + .15: return
+    X_ = en_c(58.86, .06, .80); f, lg, w, k = va_c("pi", t, [(V16_c - .05, X_[0] - 1.0, X_[2]), (NEV_c - .16, X_[0], X_[2]), (T_TOM_c, X_[0], X_[2]), (T_TOM_c + .3, X_[0] - .10, X_[2]), (99, X_[0] - .10, X_[2])], 120, 60); f[1] = X_[1]; T_RI = NIL_c - .22; H0 = en_c(60.12, 1.20, .30)
+    pj(s, "pi", "pi_k", f, dict(rap=1.12, c=[(0, "k_sospecha"), (V16_c + .3, "k_maldad"), (NEV_c + .10, "k_pillo"), (T_TOM_c + .04, "k_contento"), (T_RI + .02, "k_susto"), (T_RI + .26, "k_tranquila"), (ECH_c + .46, "k_guinio")],
+        L=[(0, (-.46, 1.30)), (V16_c + .30, (-.54, 1.12)), (NEV_c, (-.50, 1.00)), (T_RI + .04, (-.58, 1.30)), (T_RI + .3, (-.50, .94)), (ECH_c + .46, (-.56, 1.14))], R=[(0, (.40, 1.34)), (V16_c + .32, (.50, 1.16)), (NEV_c - .10, (.62, 1.66)), (CON_c, (.58, 1.50)), (T_TOM_c - .24, anca(H0)), (T_TOM_c, anca(H0)), (T_TOM_c + .02, (.92, 1.20)), (T_TOM_c + .16, (.70, 1.66)), (T_TOM_c + .42, (.60, 1.24)), (T_RI, (.66, 1.40)), (T_RI + .10, (.14, .90, 0)), (ECH_c + .44, (.66, 1.42)), (ECH_c + .66, (.58, 1.20))],
         le=[(0, -6), (NEV_c, 5), (T_TOM_c - .24, 11), (T_TOM_c + .02, -10), (T_TOM_c + .3, 4), (T_RI + .06, -6), (T_RI + .30, 0), (ECH_c + .46, 7)], lk=[(0, (.5, .3)), (NEV_c, (.7, .5)), (T_TOM_c - .2, (.8, -.1)), (T_TOM_c + .10, (0, 0)), (T_RI, (.9, .1)), (T_RI + .28, (-.5, .8)), (ECH_c + .2, (.8, .1)), (ECH_c + .5, (.1, 0))],
         ti=[(0, 5), (NEV_c, -7), (T_TOM_c - .2, 6), (T_TOM_c + .04, -8), (T_TOM_c + .3, 5), (T_RI + .04, -5), (T_RI + .3, 7), (ECH_c + .1, -5), (ECH_c + .46, -9)], be=[(0, 14), (NEV_c, -6), (T_TOM_c - .2, 16), (T_TOM_c + .04, -14), (T_RI, -12), (T_RI + .3, 4), (ECH_c + .46, 10)], imp=[(T_TOM_c + .02, .07), (T_RI + .02, .08), (T_RI + .22, -.05), (ECH_c + .46, .05)]),
-        legs=dict(hip=[round(10 * N(t * 1.1, 3), 1), round(24 - 16 * ss(T_RI, T_RI + .06, t), 1)], L=[-20, 0], R=[20, 0], rotL=-6, rotR=6, kneeOut=.3), oL=O("brocha", .72, 14), oR=O("tarjeta", 1.15, round(9 + 14 * golpe(t, T_TOM_c + .1, 5, 16), 1)) if t >= T_TOM_c and not visto(t, T_RI + .09, ECH_c + .44) else NADA)
+        legs=lg or dict(hip=[round(10 * N(t * 1.1, 3), 1), round(24 - 16 * ss(T_RI, T_RI + .06, t), 1)], L=[-20, 0], R=[20, 0], rotL=-6, rotR=6, kneeOut=.3), oL=O("brocha", .72, 14), oR=O("tarjeta", 1.15, round(9 + 14 * golpe(t, T_TOM_c + .1, 5, 16), 1)) if t >= T_TOM_c and not visto(t, T_RI + .09, ECH_c + .44) else NADA)
 def ric2_c(t, s):
     if not T_C1 <= t < T_C2: return
     a = PIT_c - .15
     if t < a: return
     if t < V16_c + .45:
+        if cam2_c(t)[2] - 8.3 < .9: return
         T_GI = COB_c + .10      # se da la vuelta y se va: entero de espaldas
         K = [(a, 17.6, 8.3), (MAN_c + .14, RG_c[0], RG_c[2]), (T_GI, RG_c[0], RG_c[2]), (T_GI + .95, 17.4, 7.6), (99, 17.4, 7.6)]; f, lg, w, k = va_c("ri", t, K, 200, 110); l, r = bra(w, .34, .95); nu = t >= T_GI
         no = [(YNO_c + .02 + .12 * i, (-.60 - .10 * (i % 2), 1.44)) for i in range(4)]
@@ -242,7 +243,7 @@ AL2_c = AB2_c + .10      # salta la tapa
 MO2_c = OTR_c - .06      # moja la brocha
 T_SUB_c = BOT_c - .02      # la cuerda tira de él hacia arriba
 T_POL_c = VAC_c - .02      # sale la polilla
-T_TAC_c = AL2_c + .66      # la tapa le cae al rico en la cabeza
+T_TAC_c = AL2_c + .40      # la tapa le cae al rico en la cabeza
 T_PIN_c = BOT_c + .30      # la brocha toca la pared
 def vuelo_c(t):      # centro del cuerpo del rico y giro
     for a, b, h in SAL3_c:
@@ -252,7 +253,7 @@ def vuelo_c(t):      # centro del cuerpo del rico y giro
 GIR_c = [(T_C2 - .2, -78), (SAL3_c[0][1], 74), (SAL3_c[1][0], 78), (SAL3_c[1][1], 286), (T_LAN_c, 282), (lerp(T_LAN_c, T_CAE_c, .55), 520), (T_CAE_c - .12, 712), (T_CAE_c, 720), (99, 720)]
 def rv_c(k): return vuelo_c(lerp(T_LAN_c, T_CAE_c, k))[0]
 A0_c, A1_c, A2_c = vista_a(-.30), vista_a(0), vista_a(.40)
-K3_c = [(T_C2 - .4, (-2.3, 8.4, 24.4), (.3, 1.05, 16.4), 56), (T_C2, (-2.1, 8.1, 24.3), (.3, 1.1, 16.4), 56), (PGB_c + .2, (-1.1, 7.2, 24.1), (.3, 1.8, 16.6), 56), (INV_c, (.25, 6.0, 23.9), (.32, 2.35, 16.8), 56), (lerp(T_LAN_c, T_CAE_c, .26), (.90, 6.0, 22.8), tuple(rv_c(.27)), 57), (T_CLA_c, (1.35, 6.4, 19.4), tuple(rv_c(.52)), 57), (lerp(T_LAN_c, T_CAE_c, .74), (1.75, 5.2, 15.0), tuple(rv_c(.80)), 57), (T_CAE_c, (2.05, 2.6, 10.6), (1.75, .75, 3.8), 57), (PGR_c + .35, (2.18, 1.95, 9.6), (2.24, .74, 3.5), 56), (CAR_c, (2.20, 1.86, 9.15), (2.24, .72, 3.5), 54), (VAC_c + .3, (2.24, 1.80, 8.9), (2.28, .72, 3.5), 53.5), (AB2_c, (2.36, 1.78, 8.7), (2.40, .72, 3.5), 53), (OTR_c + .16, (2.62, 1.76, 8.1), (2.70, .90, 3.2), 53), (T_PIN_c, (3.72, 1.86, 5.3), (4.02, 2.50, 0), 53), (TOT - .30, tuple(A0_c[:3]), tuple(A0_c[3:6]), A0_c[6]), (TOT, tuple(A1_c[:3]), tuple(A1_c[3:6]), A1_c[6]), (TOT + .40, tuple(A2_c[:3]), tuple(A2_c[3:6]), A2_c[6])]
+K3_c = [(T_C2 - .4, (-2.3, 8.4, 24.4), (.3, 1.05, 16.4), 56), (T_C2, (-2.1, 8.1, 24.3), (.3, 1.1, 16.4), 56), (PGB_c + .2, (-1.1, 7.2, 24.1), (.3, 1.8, 16.6), 56), (INV_c, (.25, 6.0, 23.9), (.32, 2.35, 16.8), 56), (lerp(T_LAN_c, T_CAE_c, .26), (.90, 6.0, 22.8), tuple(rv_c(.27)), 57), (T_CLA_c, (1.35, 6.4, 19.4), tuple(rv_c(.52)), 57), (lerp(T_LAN_c, T_CAE_c, .74), (1.75, 5.2, 15.0), tuple(rv_c(.80)), 57), (T_CAE_c, (2.05, 2.6, 10.6), (1.75, .75, 3.8), 57), (PGR_c + .35, (2.18, 1.95, 9.6), (2.24, .74, 3.5), 56), (CAR_c, (2.20, 1.86, 9.15), (2.24, .72, 3.5), 54), (VAC_c + .3, (2.24, 1.80, 8.9), (2.28, .72, 3.5), 53.5), (AB2_c, (2.36, 1.78, 8.7), (2.40, .72, 3.5), 53), (OTR_c + .16, (2.62, 1.76, 8.1), (2.70, .90, 3.2), 53), (T_PIN_c - .13, (3.30, 1.84, 6.3), (3.62, 2.30, 1), 53.5), (T_PIN_c, (3.72, 1.86, 5.3), (4.05, 2.72, 0), 53.5), (TOT - .30, tuple(A0_c[:3]), tuple(A0_c[3:6]), A0_c[6]), (TOT, tuple(A1_c[:3]), tuple(A1_c[3:6]), A1_c[6]), (TOT + .40, tuple(A2_c[:3]), tuple(A2_c[3:6]), A2_c[6])]
 def cam3_c(t):
     v = vk_c(t, K3_c); w = ss(TOT - .20, TOT - .034, t)
     return mix(v, vista_a(t - TOT), w) if w > 0 else v      # los últimos fotogramas, clavados a la cámara del principio
@@ -299,7 +300,7 @@ def rico3_c(t, s):
     if ag > 3: lg = ago(ag, sep=60 + ag * .25)
     HC = (-.22, .84)
     pj(s, "ri", "ri", f, dict(rap=1.1, c=[(0, "k_mareo"), (PGR_c - .05, "k_preocupado"), (PGR_c + .34, "k_orgullo"), (CAR_c + .10, "k_chulo"), (CAR_c + .34, "k_sorpresa"), (T_POL_c, "k_susto"), (VAC_c + .34, "k_miedo"), (YEL_c, "k_llanto"), (T_TAC_c, "k_mareo")],
-        L=[(0, (-.86, .80)), (T_CAE_c + .16, (-.80, 1.56)), (T_CAE_c + .40, (-.60, .96)), (PGR_c - .1, l), (PGR_c + .30, (-.44, .98)), (ABR_c + .02, (-.06, .92)), (ABR_c + .20, (-.42, 1.02)), (CAR_c - .06, HC), (CAR_c + .10, (-.34, .92)), (T_POL_c, (-.40, .78)), (VAC_c + .20, (-.44, 1.10)), (VAC_c + .42, (-.44, 1.36)), (YEL_c, (-.46, .80)), (AL2_c, (-.52, .90)), (T_TAC_c, (-.66, 1.10)), (T_TAC_c + .2, (-.50, .84))],
+        L=[(0, (-.86, .80)), (T_CAE_c + .16, (-.80, 1.56)), (T_CAE_c + .40, (-.60, .96)), (PGR_c - .1, l), (PGR_c + .30, (-.44, .98)), (ABR_c + .02, (-.06, .92)), (ABR_c + .20, (-.42, 1.02)), (CAR_c - .06, HC), (CAR_c + .10, (-.34, .92)), (T_POL_c, (-.40, .78)), (VAC_c + .20, (-.44, 1.10)), (VAC_c + .42, (-.66, 1.34)), (YEL_c, (-.46, .80)), (AL2_c, (-.52, .90)), (T_TAC_c, (-.66, 1.10)), (T_TAC_c + .2, (-.50, .84))],
         R=[(0, (.86, .80)), (T_CAE_c + .16, (.80, 1.56)), (T_CAE_c + .40, (.60, .96)), (PGR_c - .1, r), (PGR_c + .22, (.56, 1.48)), (ABR_c + .05, (.46, 1.02)), (CAR_c - .08, (.14, 1.16)), (CAR_c + .12, (.40, 1.20)), (T_POL_c + .06, (.54, 1.62)), (VAC_c + .26, (.44, 1.12)), (YEL_c, (.48, .82)), (AL2_c + .1, (.40, 1.30)), (T_TAC_c, (.60, 1.20)), (T_TAC_c + .22, (.46, .86))],
         le=[(0, 0), (T_CAE_c + .2, -6), (T_CAE_c + .4, 5), (PGR_c + .3, -4), (ABR_c, 5), (CAR_c + .1, -5), (T_POL_c, -9), (VAC_c + .3, 6), (YEL_c, 9), (AL2_c, -5), (T_TAC_c, 7)], lk=[(0, (0, 0)), (T_CAE_c + .4, (.7, 0)), (PGR_c + .3, (.8, 0)), (ABR_c, (-.2, -.7)), (ABR_c + .2, (.7, 0)), (CAR_c + .1, (-.4, -.8)), (T_POL_c + .06, (.3, .7)), (VAC_c + .2, (.5, .3)), (VAC_c + .4, (-.5, -.4)), (YEL_c, (.3, -.8)), (AL2_c, (.8, -.2)), (AL2_c + .24, (.4, .9)), (T_TAC_c, (0, .2))],
         ti=[(0, 8), (T_CAE_c + .2, -10), (T_CAE_c + .44, 7), (PGR_c + .3, -7), (ABR_c + .1, 6), (CAR_c + .1, -6), (T_POL_c, 9), (VAC_c + .3, -7), (YEL_c, 9), (AL2_c, -6), (T_TAC_c, 11), (T_TAC_c + .2, -8)], be=[(0, 20), (T_CAE_c + .2, -14), (PGR_c + .3, -10), (CAR_c, 10), (T_POL_c, -16), (VAC_c + .3, 10), (YEL_c, 20), (T_TAC_c, 6)], imp=[(T_CAE_c, -.14), (T_CAE_c + .2, .09), (T_CAE_c + .38, -.06), (CAR_c, .04), (T_POL_c, .06), (T_TAC_c, -.12), (T_TAC_c + .16, .06)]),
@@ -311,7 +312,7 @@ def rico3_c(t, s):
 # ---------- el pintor en el jardín, atado a su cuerda ----------
 def tapa_c(t):      # la tapa: salta girando y le cae al rico en la cabeza
     u = lin(AL2_c, T_TAC_c, t); a = [BO_c[0], .46, BO_c[2]]; b = al_c(QUI_c, .02, 2.02, .25)
-    if u < 1: return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + 1.25 * 4 * u * (1 - u), lerp(a[2], b[2], u)], 720 * u
+    if u < 1: return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + 1.0 * 4 * u * (1 - u), lerp(a[2], b[2], u)], 360 * u
     z = t - T_TAC_c; return [b[0], b[1] - .06 + .16 * hop(lin(0, .20, z)) + .05 * hop(lin(.20, .32, z)), b[2]], 10 * math.exp(-z * 6) * math.cos(z * 22)
 def mano_c(t):      # la mano que lleva la brocha por la pared: la misma cuenta que manoB_a, con el arranque del 0
     q = punta_a(cer_c(t)); r = kl(t, [(T_SUB_c, 60), (T_PIN_c, 122), (TOT - .30, 108), (TOT, 100)]); z = .85; _, _, R_, U_, _, _ = ejes(CAM); l = LB_a * SB_a * MD["pi"][0] / 1700 * pr(CAM, q)[2] / pr(CAM, [q[0], 1.2, z])[2]; a = rad(r); h = [q[j] - l * (-math.sin(a) * R_[j] - math.cos(a) * U_[j]) for j in range(3)]; h[2] = z; return h, r
@@ -322,7 +323,7 @@ def pint3_c(t, s):
     if t >= TOT - .30: pintor_a(t - TOT, s); return
     sub = t >= T_SUB_c; f = list(PJ_c); r0 = kl(t, [(PGR_c, 2), (YEL_c - .1, 2), (YEL_c + .14, -14), (AL2_c + .06, -20), (MO2_c - .12, 14), (MO2_c, 6), (MO2_c + .16, 6), (T_SUB_c, 60), (99, 60)]); L_ = R_ = None
     if sub:
-        h, rb = mano_c(max(t, T_PIN_c)); of = OFF_a[0][1]; d = [h[0] + of[0], h[1] + of[1], .85]; u = lin(T_SUB_c, T_PIN_c, t); k = back(u, 1.2) if u < 1 else 1; f = [lerp(PJ_c[0], d[0], u) + .25 * hop(u), max(0, lerp(0, d[1], k)), lerp(PJ_c[2], d[2], ss(0, 1, u))]
+        h, rb = mano_c(max(t, T_PIN_c)); of = OFF_a[0][1]; d = [h[0] + of[0], h[1] + of[1], .85]; u = lin(T_SUB_c, T_PIN_c, t); k = back(u, .5) if u < 1 else 1; f = [lerp(PJ_c[0], d[0], u) + .25 * hop(u), max(0, lerp(0, d[1], k)), lerp(PJ_c[2], d[2], ss(0, 1, u))]
         r0 = lerp(60, rb, ss(0, 1, u))
         if u > .6: a = rad(rb); L_ = anca(h, ss(.6, 1, u)); R_ = anca([h[0] + math.sin(a) * .30, h[1] + math.cos(a) * .30, h[2]], ss(.6, 1, u))
     bs = kl(t, [(MO2_c - .1, .95), (MO2_c + .1, 1.0), (T_PIN_c, SB_a), (99, SB_a)]); su = min(1, max(0, (t - T_SUB_c) * 6))

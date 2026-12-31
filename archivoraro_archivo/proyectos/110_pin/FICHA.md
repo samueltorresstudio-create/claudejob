@@ -54,3 +54,15 @@ Sigue abierto: límite diario del cajero, por qué el rico no reconoce su tarjet
 - 31-12-2026: «Si, pon alguna mujer también y uno o dos niños. Algo así» → v04, v06, v12, v18 y v20 pasan a ser vecinas (mismo id); niños nuevos n01 y n02. ANULADO «solo hombres».
 - 31-12-2026: decorador TERMINADO: estatua, vecinas y niños, mansión que se abre (`munecas`), fiesta por piezas, datáfono, reverso de la tarjeta, `CLAVES_ESCENARIO.md`. Enseñadas al usuario la estatua y la hoja de vecinas y niños; sin respuesta aún.
 - 31-12-2026, AVISO DE USO: al usuario le queda un 3 % semanal. PARA SEGUIR SI SE CORTA: 1) mirar si existen `three/SUCESOS110_A/B/C.md` (parte acabada) y `three/audio110.py`; terminar solo lo que falte. 2) `bash three/sync.sh TALLER`, y en el taller `python3 video110.py frames sub > fV.json; node render110.js full 4` (≈1 h, se puede relanzar). 3) `montar110.sh`, comprobador, revisor, entrega con el enlace del original. No rehacer decorado, voz ni base.
+
+## ⛔ PARADO EL 31-12-2026 A LAS 12:03 POR FALTA DE USO: SEGUIR AQUÍ
+El usuario: «Se va a acabar y no va a llegar. Guarda todo lo hecho en github». Los 4 agentes se pararon a mitad; nadie entregó informe final. NO hay ningún fotograma final pintado ni vídeo.
+**Terminado:** voz y tiempos, decorado, estatua, vecinas y niños, mansión que se abre, `CLAVES_ESCENARIO.md`, plan, base de animación, textos de publicar.
+**A medias (todo en `three/`):**
+- `escenas110_a.py`, `_b.py`, `_c.py`: las tres tienen escenas escritas de principio a fin, compilan y `python3 video110.py frames` saca los 1.959 fotogramas. SIN REVISAR en movimiento por el director. A estaba afinando la carrera al cajero (4–6 s). B ya había hecho `SUCESOS110_B.md`. C decía que iba a aplicar correcciones del apagón («cero», ≈43,5–46,5 s) y del encuadre: no consta si entraron; mirarlo.
+- Faltan `SUCESOS110_A.md` y `SUCESOS110_C.md`.
+- `audio110.py`: escrito casi entero, compila, NO funciona todavía: falla en la línea 160 al llamar a `tw(1,'lado')` («'int' object is not callable» dentro de `video110.tw`; seguramente un nombre como `_n` pisado). Nunca ha sacado un WAV. Le quité la línea 84, sobrante (era el paso que iba a dar el sonidista).
+- `apoyo_a_medias/`: guiones sueltos de los agentes (sonido en `son/`) y las últimas órdenes de A y C. Borrar al acabar.
+**Pasos que faltan:** 1) terminar y mirar A, B y C (`pistas110.py`, `pruebas_escena.py`, tiras); 2) arreglar el sonido; 3) render (≈1 h); 4) montaje; 5) comprobador, y sus errores al usuario; 6) revisor; 7) portada; 8) entrega con el enlace https://www.youtube.com/shorts/pMP3pyO5Stc.
+**Para gastar poco:** no relanzar los agentes desde cero ni rehacer nada terminado.
+**Sin respuesta del usuario aún:** estatua nueva, vecinas y niños, 8 bocetos nuevos (se le enviaron, no ha dicho nada en contra).
