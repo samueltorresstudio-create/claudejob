@@ -1,0 +1,19 @@
+# 110 · EL PIN EN LA FACHADA (idea SC1)
+**Estado (31-12-2026): BOCETOS hechos y enviados (arranque de 3 s en 4 fotogramas + 3 escenas). Falta su opinión, el guion y su «sí». NADA animado.**
+Modelo de ARRANQUE (no de historia): el viral de la clave del wifi pintada en la casa.
+
+## Cómo están hechos los virales de la casa y el wifi (mirados fotograma a fotograma)
+- 0–1,6 s: pintor entero a ⅔ del alto, pegado a la derecha, y media letra gigante que se sale del cuadro. La cámara casi quieta; él no para.
+- 1,6–2 s: SIN CORTE, la cámara sale hacia atrás de golpe y se lee la casa entera, con él diminuto.
+- Después, plano nuevo cada 2–4 s; en cada uno, un objeto que se entiende solo. Sol duro, césped, casas de colores, letras chorreando.
+- Aquí se copia el RITMO, no el dibujo: casa blanca con tejas (la suya no), gorro de papel, bigote-brocha, colgado de una cuerda.
+
+## Bocetos (`bocetos/`)
+`F0` 0 s brochazo y pintura en la cámara · `F1` 1 s la cámara sale atrás · `F2` 2 s «PIN 2580» entero (la mansión roja asoma: PISTA) · `F3` 3 s la tarjeta en el cordel y 20 vecinos mirándola · `E4` el rico se cae del sillón de risa · `E5` jardín lleno de noche · `E6` cajero, saldo 0,00 €. Hojas: `arranque.jpg`, `escenas.jpg`.
+
+## Código (`three/`)
+Motor y acabado del 109. Nuevo: `escenario110.js` (calle, casa, pintada a trazos con `cero` y `pintado`, mansión, banco, fiesta), `chars110_2d.js` (pi pintor, ri rico, rp rico de noche), `multitud110.js` (24 vecinos v01–v24, todos hombres), `objetos110.js` (brocha gigante, efectos `lente110`, `vuela110`, `tiron110`), `boc110.py`.
+`bash sync.sh TALLER`; `python3 boc110.py b.json [nombres]`; `PJN=1 TRAZO=1 node stills.js b.json o` (≈15 s de carga y 4–16 s por foto).
+
+## Por cerrar en el guion
+Cómo consigue el pintor la tarjeta · el límite diario del cajero · por qué el rico no reconoce su tarjeta · MOMENTO ESPECIAL · TikTok sin mirar (copias).
