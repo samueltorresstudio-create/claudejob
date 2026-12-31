@@ -29,6 +29,14 @@ El motor ya está hecho: personajes con decenas de rasgos, decorados, cámara, s
 
 > **PRIMERO: `references/primera_vez.md`** (29-11-2026). El usuario quiere cada vídeo bien **a la primera**, sin tener que corregirme. Se usa el método v2 del 79 (`scripts/new_v2.sh`), y nada se enseña con `node auditar.js` por encima de 0 BLOQUEA ni sin la revisión a ojo escrita. Ese documento manda sobre lo que lo contradiga.
 
+## ⛔ EL ARRANQUE MANDA EN TODOS LOS VÍDEOS (el usuario, 31-12-2026)
+«Para todos los vídeos hay que hacer un inicio de vídeo como este. No me refiero a que pinte una casa, sino a que algo muy impactante y que llame la atención pase en los primeros segundos en pantalla, y eso hace que la gente se quede.» (Vídeo de muestra y análisis: final de `references/ganchos_rickscasa.md`.)
+- Tiene que PASAR algo impactante en pantalla en los 3 primeros segundos. No vale solo una frase buena, ni un personaje quieto, andando o mirando algo.
+- Fotograma 0: la acción ya empezada y a tamaño enorme. Antes de los 2 s, una sorpresa visual (la cámara descubre lo que pasa, algo cae, se rompe, aparece). Se entiende sin sonido.
+- Cada vídeo con SU impacto: NO copiar siempre letras en una casa ni cámara que se aleja.
+- **Orden:** el arranque se decide antes que la historia y se escribe segundo a segundo en el guion (0 s · 1 s · 2 s · 3 s).
+- **Primer boceto que se enseña:** esos 3 segundos, en 3 o 4 fotogramas. Si no paran el dedo, se cambia el arranque antes de dibujar lo demás.
+
 ## Reglas de oro de un short entretenido (el usuario, 07-12-2026: «todo esto es muy importante»)
 
 1. **Cada palabra fuerte se ve tal cual en pantalla**: «cañones» = cañones disparando; «amanecer» = cambia la luz; «nadie nota nada» = un soldado tomando té tan tranquilo; «balas» = la cámara sigue la bala. Haz la lista de palabras fuertes del guion y una imagen literal para cada una.

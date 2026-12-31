@@ -540,3 +540,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **31-12-2026, ideas:** «Haz 5 ideas pero que sea como la del vídeo, que pinte algo en su casa» (tras la playa, la cara, la X…). REGLA (A, ideas): si pide «como este vídeo», se mantiene la base entera (letras gigantes en SU casa) y cambian lo que pinta, el porqué y el final.
 
 - **31-12-2026, ideas:** «Las palabras que estás diciendo que pinten no me encajan. No tiene el mismo estilo que el de la contraseña» (LADRÓN, PACO, META, MUSEO, BANCO). REGLA (A, ideas; lectura mía): en el estilo wifi se pinta un DATO SECRETO que nunca se da, que todos quieren y pueden usar gratis (clave, PIN, código), no un cartel que pone nombre a la casa.
+
+- **31-12-2026, gancho (TODOS los vídeos):** «Algo muy impactante y que llame la atención pase en los primeros segundos en pantalla». REGLA (A): sección «EL ARRANQUE MANDA» de `SKILL.md`; el primer boceto son los 3 primeros segundos.
