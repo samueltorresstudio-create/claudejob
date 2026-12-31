@@ -1515,3 +1515,5 @@ Pendiente de preguntarle: si acorta el final (de «pagó la multa» al último f
 - **31-12-2026:** GP1 a GP10 rechazadas (porqué normal). Enseñadas PL1 las farolas (recomendada), PL2 el mendigo y PL3 el zapato. PENDIENTE: que elija para el 110.
 
 - **31-12-2026:** pide atraco de banco «como la del limón pero distinto». Enseñadas LB1 el móvil (recomendada), LB2 las cebollas y LB3 a cámara lenta. PENDIENTE: que elija para el 110.
+
+- **31-12-2026:** analizado el vídeo del wifi pintado (10 M; en español 6,2 M), apuntado al final de `ganchos_rickscasa.md`. Nueva norma: primero la imagen. Recomendada para el 110: IW1, convirtió el banco en un baño (ya guardada por él). PENDIENTE: su «sí».

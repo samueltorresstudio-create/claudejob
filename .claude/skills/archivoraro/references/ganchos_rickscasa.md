@@ -36,3 +36,15 @@ El usuario mandó una grabación pasando de un vídeo a otro: «Te voy a pasar u
 - El bolígrafo: «Robó ochocientos bolígrafos de un banco… y no tocó el dinero.»
 - Los céntimos: «Pagó el rescate de su mujer con cien millones de monedas de un céntimo.»
 - La factura: «Colgó mil bombillas en un prado… la noche que venían a bombardear su pueblo.»
+
+
+## GANCHO VISUAL: «WHY HE PAINTED WI-FI ON HIS HOUSE» (enviado por el usuario, 31-12-2026)
+Tinker & Boss [pMP3pyO5Stc], 10 M de visitas, 140 mil me gusta. El usuario: «La historia realmente no es buena. Pero el vídeo es muy viral porque engancha desde el primer segundo visualmente.» Fotogramas del arranque: `archivoraro_archivo/radar/informes/2026-12-31_wifi_gancho_visual.jpg`. Grabación con el principio en pausa y desde el segundo 7 a 2×; la narración se leyó de los subtítulos, con huecos (sin transcribir el audio).
+- **Fotograma 0:** la acción ya está A MEDIAS (una franja roja enorme y la brocha encima), no hay presentación. Personaje grande, cuerpo entero, lengua fuera, bote goteando. Rojo sobre azul claro: se ve en miniatura.
+- **≈1,5 s:** no se sabe qué pinta. La cámara se aleja de golpe y se lee en toda la fachada «WIFI MANGO7». Pregunta y respuesta visual en menos de 3 s; queda la segunda pregunta: ¿por qué?
+- **La tontería deja una marca GIGANTE** que sigue detrás en casi todos los planos: quien entra tarde también lo entiende.
+- **Escalada que se ve sin sonido:** jardín vacío → vecinos → tiendas, mesa y sofá; el rico: router → 12 antenas → torre.
+- Cambio de plano cada 2–4 s; día → noche → interior. Bucle: la última escena corta directa a la brocha.
+- La historia es floja: el porqué (una factura) se entiende a medias.
+- **EN ESPAÑOL LA MISMA IDEA TAMBIÉN EXPLOTÓ:** JaJa Show 6,2 M [_djWggRxwko], Cifras Absurdas 2,8 M [EcFWUmKFKB4], UnStickMas 466 mil [R2w0BQrkRcE], El Chico Azul 154 mil, El 1% Diario 42 mil. Ya está gastada.
+**PRUEBA DEL FOTOGRAMA (antes de enseñar una idea):** 1) ¿qué se ve en el fotograma 0, con la acción a medias? 2) ¿se entiende la locura sin sonido en 3 s? 3) ¿deja algo enorme que se queda en pantalla? 4) ¿crece a la vista? Si no pasa, la idea no se enseña por buena que sea la historia.
