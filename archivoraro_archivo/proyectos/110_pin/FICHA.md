@@ -66,3 +66,4 @@ El usuario: «Se va a acabar y no va a llegar. Guarda todo lo hecho en github».
 **Pasos que faltan:** 1) terminar y mirar A, B y C (`pistas110.py`, `pruebas_escena.py`, tiras); 2) arreglar el sonido; 3) render (≈1 h); 4) montaje; 5) comprobador, y sus errores al usuario; 6) revisor; 7) portada; 8) entrega con el enlace https://www.youtube.com/shorts/pMP3pyO5Stc.
 **Para gastar poco:** no relanzar los agentes desde cero ni rehacer nada terminado.
 **Sin respuesta del usuario aún:** estatua nueva, vecinas y niños, 8 bocetos nuevos (se le enviaron, no ha dicho nada en contra).
+- 01-01-2027 (cuenta nueva): sonido ARREGLADO (sale el WAV). Animación A y B miradas en tira: bien. El usuario: «Antes de terminar mejora la estructura de el edificio el banco» → rehacer el edificio (ahora, caja de ladrillo con tejado azul plano), sin tocar cajero, personajes ni cámara y sin pasarse de detalles. Foto de antes y ahora y su «sí» antes del render entero.
