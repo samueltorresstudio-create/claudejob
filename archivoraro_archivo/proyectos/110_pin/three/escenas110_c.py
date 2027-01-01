@@ -283,8 +283,12 @@ def fiesta3_c(t, s):
         J = [(T_C2 - .1 + ph + .52 * i, .36, .34 + .1 * (i % 2)) for i in range(7)]; h = sal_c(t, *J); f = P3([MT_c[0] + dx, MT_c[1] + dz]); f[1] += h; k = -1 if dx > 0 else 1
         pj(s, w, w, f, dict(rap=1.15, c=[(0, "k_carcajada")], L=[(0, (-.40, 1.0))] + [(a, (-.42 - .06 * (i % 2), 1.5 - .3 * (i % 3 == 1))) for i, (a, _, _) in enumerate(J)], R=[(0, (.40, 1.5))] + [(a, (.40, 1.62 - .12 * (i % 2))) for i, (a, _, _) in enumerate(J)], lk=[(0, (.4 * k, .7))], ti=[(a, 8 - 16 * (i % 2)) for i, (a, _, _) in enumerate(J)], imp=[(a + .36, .07) for a, _, _ in J]), legs=aire_c(min(1, h / .12), 0) if h > .02 else None, air=h, oL=NADA, oR=O("zumoC", 1.5, 6))
     va = lambda i: dict(oR=O(("vasoP", "taza", "brocheta")[i % 3], 1.2, 6), oL=NADA)
-    gente(s, "g2_c", [.3, 14.2], [(w, x, z, va(i)) for i, (w, x, z) in enumerate([("v01", -3.6, .5), ("v02", -2.5, -.7), ("v07", -1.3, -.3), ("v20", -.1, -.9), ("v13", 1.1, -.4), ("v23", 2.3, -.8), ("v24", 3.4, .3), ("v06", -2.9, 1.7), ("v09", 2.9, 1.9)])], t, modo="anima")
+    gente(s, "g2_c", [.3, 14.2], [(w, x, z, va(i)) for i, (w, x, z) in enumerate([("v01", -3.6, .5), ("v02", -2.5, -.7), ("v07", -1.3, -.3), ("v20", -.1, -.9), ("v13", 1.1, -.4), ("v23", 2.3, -.8), ("v24", 3.4, .3)])], t, modo="anima")
+    for i, (w, x, z) in enumerate([("v06", -2.9, 1.7), ("v09", 2.9, 1.9)]): gente(s, "g2_c_" + w, [.3 + x, 14.2 + z], [(w, 0, 0, va(7 + i))], t, modo="anima")      # los dos más adelantados, sueltos: dentro del grupo salían cortados
     pj(s, "pi", "pi", P3([MT_c[0] - 2.0, MT_c[1] - .55]), dict(c=[(0, "k_pillo"), (HIZ_c, "k_contento")], L=[(0, (-.5, .9)), (PGB_c, (-.56, 1.5)), (HIZ_c, (-.5, 1.0)), (INV_c, (-.58, 1.6))], R=[(0, (.52, 1.86)), (PGB_c, (.40, 1.52)), (HIZ_c, (.56, 2.0)), (INV_c + .2, (.46, 1.6)), (T_LAN_c + .2, (.56, 2.0))], le=[(0, 3), (PGB_c, -5), (HIZ_c, 5), (INV_c, -4)], lk=[(0, (.6, .8))], ti=[(0, 5), (PGB_c, -6), (HIZ_c, 7), (INV_c, -6)]), oL=O("brocha", .72, 12), oR=O("vasoP", 1.4, 8))
+    # la cámara sube rozándolos: a quien le pasa pegado no se le ve, y dibujado salía gigante y negro un fotograma
+    if t > T_LAN_c:
+        C_, F_, *_ = ejes(s.cam); s.ch[:] = [c for c in s.ch if c.get("who") in ("ri", "pi") or sum((c["foot"][j] - C_[j]) * F_[j] for j in range(3)) > .35]
 # ---------- el rico: volando y, después, en el jardín ----------
 def rico3_c(t, s):
     if t < T_C2: return

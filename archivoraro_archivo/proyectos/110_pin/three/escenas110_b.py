@@ -146,7 +146,7 @@ def fondo_b(t, s):
     for i, (w, x, z, q) in enumerate(G):
         if i > 1: x = kl(t, [(T_AB + .02 + .2 * (i - 2), -6.6), (20.45 + .15 * i, x), (99, x)])      # estos dos llegan corriendo por delante de la fachada
         o.append((w, x, z, dict(modo="anda" if i > 1 and t < 20.40 + .15 * i else "anima" if t > BAN_b - .1 or i % 2 == 0 else "cola", t=round(t * (1.6 if i > 1 and t < 20.40 + .15 * i else .62 + .07 * i) + q, 3))))
-    gente(s, "fon_b", [0, 0, 0], o, t)
+    for w, x, z, k in o: gente(s, "fon_b_" + w, [round(x, 3), 0, z], [(w, 0, 0, k)], t)      # cada uno en su sitio: en un solo grupo plantado en la pared se les borraba la cabeza
 FB.append(fondo_b)
 # ================= EL PINTOR Y EL VECINO DE LA BOCA LLENA =================
 KPI_b = [(HAS_b + .25, -3.3, 9.35), (Q7_b - .10, -.74, 8.95), (Q8_b - .12, -.74, 8.95), (RIC_b + .25, -1.12, 9.25), (99, -1.12, 9.25)]

@@ -25,7 +25,7 @@ T_BC = fot(ini(11) - .12)      # tampoco: VISTA_BC
 CORTES = [T_C1, T_C2]          # ni uno más
 T_ESP0, T_ESP1 = fot(ini(12) - .10), ult(14) + .25      # clip del momento especial
 # vistas de empalme (las de los bocetos G3 y G7): la que acaba y la que empieza tienen que ser ESTA, con la cámara casi parada
-VISTA_AB = V8((16.0, 1.15, 11.6), (11.45, 2.10, 7.2), 45); VISTA_BC = V8((.2, 2.75, 27.6), (.2, 5.45, 6), 63)
+VISTA_AB = V8((16.0, 1.15, 11.6), (11.45, 2.10, 7.2), 45); VISTA_BC = V8((.2, 2.75, 27.6), (.2, 3.1, 6), 63)
 FA, PLA, FB, PLB, FC, PLC = [], [], [], [], [], []
 for _f in ("escenas110_a.py", "escenas110_b.py", "escenas110_c.py"):
     if os.path.exists(os.path.join(AQUI, _f)): exec(open(os.path.join(AQUI, _f)).read())
@@ -37,7 +37,7 @@ parte = lambda t: (FA, PLA) if t < T_AB - 1e-6 else (FB, PLB) if t < T_BC - 1e-6
 def estado(i):
     global CAM, NT
     class S: pass
-    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; NT = t; F_, PL_ = parte(t); v = list(camara(t, PL_)); m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v
+    s = S(); s.i = i; s.t = t = i / FPS; s.ch = []; s.ob = []; s.fx = []; s.bg = []; s.ex = {}; NT = t; F_, PL_ = parte(t); v = list(camara(t, PL_)); m = .010; v = [v[0] + m * N(t * .8, 2), v[1] + m * .7 * N(t * .9, 5)] + v[2:]; CAM = v; s.cam = v
           # solE siempre a mano; s.ex = claves del escenario (camion, barrera, conos, patrulla, carga…)
     for f in F_: f(t, s)
     return dict(name=f"{i:05d}", t=round(t, 4), p=r3(v[:3]), l=r3(v[3:6]), fov=round(v[6], 3), roll=round(v[7], 3), chars=s.ch, obj3=s.ob, fx=s.fx, bgfx=s.bg, _cam=v, **s.ex)

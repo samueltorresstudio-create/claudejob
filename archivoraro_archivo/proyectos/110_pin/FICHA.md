@@ -80,3 +80,5 @@ El usuario: «Se va a acabar y no va a llegar. Guarda todo lo hecho en github».
   5. 36,7–37,5 s: el subtítulo tapa ojos y bigote del rico 0,8 s, no 0,2 (se le dio mal el dato) → mover la cámara.
   6. 43,73 s: n01, v11 y más gente aparecen de golpe en el apagón. 7. 60,90 s: el rico salta ½ m de sitio. 8. 55,20 s tarjeta y 60,57 s taza desaparecen de la mano.
   Leves: polilla nace en la cara (62,53), mancha gris en la espalda (52,4), abrigo que parpadea a azul (56,6 · 57,6 · 58,1), carne que parece piedra (21,8–22,2).
+- El usuario (01-01-2027): «Solo los 4 graves» → arreglar 59,07 · 56,4–58,4 · 21,0–22,6 · subtítulo 36,7–37,5. Lo demás se deja como está.
+- ARREGLADOS los 4 graves (código en git): `fon_b` y v06/v09 de `g2_c` van cada uno en su propio grupo (un grupo grande corta a quien cae lejos de su punto de apoyo); en el manteo no se dibuja a quien pasa a menos de 0,35 m de la cámara (salvo ri y pi, por los muelles); `VISTA_BC` mira más abajo (5,45 → 3,1) y el subtítulo ya no pisa la cara del rico. Repintando 525 fotogramas y remontando.
