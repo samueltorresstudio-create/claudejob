@@ -108,7 +108,6 @@ def rico1_c(t, s):
     # el móvil, suelto
     if T_SLT_c <= t < T_CAZ_c: dx, dy, r = mov_c(t); ho_c(s, "movil_c", "movC", al_c(R0_c, dx, dy, .25), 1.85, rot=r)
     if vib and t < T_SLT_c: s.fx.append(dict(t="zumbaC", p=r3(al_c(R0_c, .30, .80, .3)), r=.10, u=round(t, 3)))
-    if visto(t, T_CAZ_c, T_CAZ_c + .34): s.fx.append(dict(t="zumbaC", p=r3(al_c(R0_c, .48, 1.62, .4)), r=.20, u=round(t, 3)))
     # el móvil se le cae al leer su nombre
     y = t - T_VUE_c - .22
     if y >= 0: p = al_c(R0_c, .62, .98 - 4.9 * y * y, .3); ho_c(s, "movil2_c", "movC", [p[0], max(.10, p[1]), p[2]], 1.85, rot=-4 - 210 * min(y, .42), e=2)
