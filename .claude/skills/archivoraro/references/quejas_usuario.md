@@ -559,3 +559,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **01-01-2027, 110, banco:** «mejora la estructura de el edificio el banco» (era una caja lisa con tejado plano). REGLA (B, escenario): un edificio importante tiene forma de arquitectura de verdad (base, columnas, cornisa, frontón, ventanas), también por el lado y por arriba si la cámara lo ve; pocas piezas y bien hechas.
 
 - **01-01-2027, ideas (radar, tras el preso del cubo):** «Tiene q ser algo q enganche mucho a primera vista como lo de la casa». REGLA (A, ideas; segunda vez): un original con visitas y del nicho NO basta; primero la imagen ENORME y absurda del primer segundo (casa del wifi, puerta pintada). Si la tontería es pequeña (un cubo con cara), no se enseña.
+
+- **01-01-2027, ideas (banco envuelto para regalo):** «No encaja con el nicho. Míralas un poco visualmente». REGLA (A, ideas; TERCERA vez): el ORIGINAL tiene que ser ya del nicho, aunque solo se coja la imagen de arranque. Y antes de enseñar, hacer una hoja con los fotogramas (oar1, oar2, oar3) de todos los candidatos y elegir MIRANDO, no por el título.
