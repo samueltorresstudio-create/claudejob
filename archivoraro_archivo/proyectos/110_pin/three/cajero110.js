@@ -14,12 +14,36 @@ export function banco({T3,scene,tex,G,OBJ,ventana,mat,z=7,cj=-17}){
  // ---------- FACHADA
  {const o=OBJ('bancoM',2),x=-19.5,x1=x+6;o.caja([x,3.0,z-4.6],[12,6,9],'ace');
   const pie=ph({map:tex(1024,1024,(g,w,h)=>{g.fillStyle='#a7a094';g.fillRect(0,0,w,h);const N=6,A=h/N;for(let j=0;j<N;j++)for(let i=-1;i<3;i++){const X=i*w/2+(j%2)*w/4,c=['#efe8db','#e7dfd0','#f4eee3','#e2d9c9'][(rn()*4)|0];g.fillStyle=c;g.fillRect(X+4,j*A+4,w/2-8,A-8);g.save();g.beginPath();g.rect(X+4,j*A+4,w/2-8,A-8);g.clip();for(let k=0;k<220;k++){g.globalAlpha=ra(.05,.22);g.fillStyle=rn()<.5?'#fff':'#a8987e';g.beginPath();g.ellipse(X+rn()*w/2,j*A+rn()*A,ra(1,9),ra(1,4),rn()*3,0,7);g.fill();}g.globalAlpha=.8;g.fillStyle='#fffdf7';g.fillRect(X+4,j*A+4,w/2-8,7);g.fillStyle='#b9ad99';g.fillRect(X+4,j*A+A-12,w/2-8,8);g.restore();}},1),roughness:.85});pie.map.wrapS=pie.map.wrapT=T3.RepeatWrapping;pie.map.repeat.set(12/3.2,6/3.2);pie.bumpMap=pie.map;pie.bumpScale=1.2;
-  add(new T3.PlaneGeometry(12,6),pie,[x,3,z-.05]);{const m=pie.clone();m.map=pie.map.clone();m.map.repeat.set(9/3.2,6/3.2);m.map.needsUpdate=true;m.bumpMap=m.map;add(new T3.PlaneGeometry(9,6),m,[x+6.012,3,z-4.6],[0,PI/2,0]);}o.box([x,6.12,z-4.4],[12.6,.34,9.7],'bancA',undefined,.05);o.box([x,5.88,z+.02],[12.3,.16,.34],'bla',undefined,.03);
-  o.box([x,.30,z+.02],[12.2,.60,.20],'ace3',undefined,.03);o.box([x,.62,z+.03],[12.2,.06,.24],'ace2',undefined,.02);for(const q of [-13.72,-19.05,-25.3]){o.box([q,3.1,z+.06],[.42,5.1,.24],'bla',undefined,.03);for(const d of [-.10,0,.10])o.caja([q+d,3.1,z+.185],[.035,4.5,.02],'ace2');o.box([q,5.52,z+.10],[.58,.24,.36],'bla',undefined,.04);o.box([q,.42,z+.10],[.56,.84,.34],'bla',undefined,.03);}
+  add(new T3.PlaneGeometry(12,6),pie,[x,3,z-.05]);{const m=pie.clone();m.map=pie.map.clone();m.map.repeat.set(9/3.2,6/3.2);m.map.needsUpdate=true;m.bumpMap=m.map;add(new T3.PlaneGeometry(9,6),m,[x+6.012,3,z-4.6],[0,PI/2,0]);}
+  // ----- el edificio (01-01-2027, «mejora la estructura del banco»): zócalo, columnas, cornisa, frontón y tejado a dos aguas; por el lado, pilastras y ventanales en arco
+  const cal=ph({color:'#f7f1e4',roughness:.62}),calS=ph({color:'#e4dac8',roughness:.7}),zoc=ph({color:'#8f8a88',roughness:.75}),cri=ph({color:'#3f7fae',roughness:.06,metalness:.25,clearcoat:1,envMapIntensity:1.7}),teja=ph({color:'#1d56c4',roughness:.42,metalness:.15,clearcoat:.35,clearcoatRoughness:.3}),oro=ph({color:'#ffc53a',roughness:.28,metalness:.75});
+  const zc=z-4.6,YC=5.62,HF=2.25,AN=12.9;   // YC: donde acaban las columnas · HF: alto del frontón
+  const tri=(w,h,d,m,p)=>{const f=new T3.Shape();f.moveTo(-w/2,0);f.lineTo(w/2,0);f.lineTo(0,h);f.closePath();return add(new T3.ExtrudeGeometry(f,{depth:d,bevelEnabled:false}),m,p);};
+  cb([x,.34,z+.06],[12.3,.68,.28],zoc,.03);cb([x,.71,z+.08],[12.36,.09,.36],cal,.03);
+  // friso, dentículos y cornisa, que dan la vuelta al lado
+  for(const [y,h,v,m] of [[YC+.16,.32,.16,cal],[YC+.47,.34,.10,calS],[YC+.86,.16,.42,cal],[YC+1.0,.14,.54,cal]])cb([x,y,zc],[12+2*v,h,9+2*v],m,.03);
+  for(let i=0;i<31;i++)cb([x-6+i*.4,YC+.71,z+.14],[.20,.16,.24],cal,.015);for(let i=0;i<23;i++)cb([x1+.14,YC+.71,z-.25-i*.4],[.24,.16,.20],cal,.015);
+  // frontón con su moneda
+  const Y0=YC+1.07,an=Math.atan2(HF,AN/2),La=Math.hypot(AN/2,HF);tri(AN-.5,HF-.10,.3,calS,[x,Y0,z-.22]);
+  for(const q of [-1,1]){cb([x+q*AN/4,Y0+HF/2+.04,z+.16],[La+.12,.24,.72],cal,.04,[0,0,-q*an]);cb([x+q*AN/4,Y0+HF/2+.20,zc-.02],[La+.20,.12,10.2],teja,.03,[0,0,-q*an]);
+   for(let i=0;i<15;i++){const w=new T3.Vector3(x+q*AN/4,Y0+HF/2+.29,z+.42-i*.69);cb([w.x,w.y,w.z],[La+.14,.09,.07],teja,.02,[0,0,-q*an]);}}
+  for(const q of [-1,1])cb([x+q*6.12,Y0+.09,zc-.05],[.52,.26,9.5],cal,.03);   // tapa la rendija entre el tejado y la cornisa
+  cb([x,Y0+HF+.30,zc-.02],[.34,.16,10.3],teja,.05);
+  ci([x,Y0+.92,z+.12],.66,.16,oro);car(1.1,1.1,512,512,(g,w,h)=>{g.fillStyle='#f0a91e';g.fillRect(0,0,w,h);g.strokeStyle='#ffe28a';g.lineWidth=18;g.beginPath();g.arc(w/2,h/2,w*.43,0,7);g.stroke();tx(g,'€',w/2+8,h/2+20,360,'#b06a08');tx(g,'€',w/2,h/2+10,360,'#fff3c4');},[x,Y0+.92,z+.205],{g:new T3.CircleGeometry(.56,40),ru:.35,cc:.6});
+  // columnas redondas de la fachada
+  for(const q of [-13.86,-19.64,-22.82,-25.16]){cb([q,.42,z+.16],[.66,.84,.62],cal,.04);ci([q,.91,z+.16],.30,.14,cal,[0,0,0]);ci([q,3.1,z+.16],.215,4.4,cal,[0,0,0],.25);
+   for(let k=-2;k<=2;k++){const A=k*.56;cb([q+Math.sin(A)*.225,3.1,z+.16+Math.cos(A)*.225],[.045,4.0,.035],calS,.012,[0,A,0]);}ci([q,5.28,z+.16],.30,.12,cal,[0,0,0],.22);cb([q,5.46,z+.16],[.64,.28,.60],cal,.04);}
+  // ventanal en arco: marco, cristal, cruceta, clave y repisa
+  const arco=(w,h)=>{const f=new T3.Shape(),r=w/2;f.moveTo(-r,0);f.lineTo(r,0);f.lineTo(r,h-r);f.absarc(0,h-r,r,0,PI,false);f.closePath();return f;};
+  const vent=(p,ry,w,h)=>{const g=new T3.Group();g.position.set(...p);g.rotation.y=ry;B.add(g);const f=arco(w+.36,h+.18);const k=arco(w,h);f.holes.push(k);add(new T3.ExtrudeGeometry(f,{depth:.17,bevelEnabled:false,curveSegments:20}),cal,[0,0,0],[0,0,0],g);add(new T3.ShapeGeometry(k,20),cri,[0,0,.03],[0,0,0],g);
+   const bx=(q,s,m=cal)=>add(new RoundedBoxGeometry(...s,2,.02),m,q,[0,0,0],g);bx([0,h/2,.07],[.07,h,.08]);bx([0,h-w/2,.07],[w,.08,.08]);bx([0,(h-w/2)/2,.07],[w,.06,.08]);bx([0,h+.08,.12],[.24,.40,.24]);bx([0,-.08,.14],[w+.62,.16,.34]);};
+  // lado de la calle: zócalo, pilastras y cuatro ventanales
+  cb([x1+.06,.34,zc],[.28,.68,9.1],zoc,.03);cb([x1+.08,.71,zc],[.36,.09,9.2],cal,.03);
+  for(let i=0;i<5;i++){const q=z-.32-i*2.14;cb([x1+.10,3.1,q],[.22,4.9,.50],cal,.03);cb([x1+.14,.42,q],[.34,.84,.66],cal,.03);cb([x1+.14,5.46,q],[.34,.28,.66],cal,.03);if(i<4)vent([x1+.01,1.55,q-1.07],PI/2,1.05,2.95);}
   o.caja([x,-.045,z+1.8],[13.6,.10,3.7],'ace');
   // puerta de cristal y ventana
   for(const q of [-21.2]){o.box([q,1.55,z+.06],[2.6,3.1,.2],'ace3',undefined,.03);add(new T3.PlaneGeometry(2.3,2.9),ph({color:'#6fb2d8',roughness:.05,metalness:.2,clearcoat:1,envMapIntensity:1.8}),[q,1.5,z+.17]);o.caja([q,1.5,z+.18],[.08,2.9,.03],'ace3');for(const s of [-1,1])o.cyl([q+s*.14,1.05,z+.28],[q+s*.14,1.95,z+.28],.03,'ace2');}
-  ventana(o,-24,2.5,z,1.8,2.2,'bla',0);
+  cb([-21.2,3.24,z+.16],[3.0,.26,.44],cal,.04);cb([-21.2,3.42,z+.20],[3.2,.12,.56],cal,.03);vent([-24,1.45,z+.01],0,1.15,3.0);
   o.fin();}
  // ---------- LETRAS «BANCO» en relieve sobre placa azul, con su dibujo
  cb([-17,4.72,z+.10],[4.55,1.22,.22],azul,.08);cb([-17,4.72,z+.06],[4.70,1.37,.16],ace,.08);car(4.3,1.04,1720,416,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#2a6ce6');q.addColorStop(1,'#143f9e');g.fillStyle=q;g.fillRect(0,0,w,h);g.strokeStyle='#ffc93a';g.lineWidth=9;rr(g,22,22,w-44,h-44,40);g.stroke();for(const [d,c] of [[12,'#0a2360'],[0,'#ffffff']]){casita(g,235+d*.7,212+d,118,c==='#ffffff'?'#ffc93a':c);tx(g,'BANCO',1030+d*.8,222+d,300,c);}},[-17,4.72,z+.225],{cc:1,ru:.3});
