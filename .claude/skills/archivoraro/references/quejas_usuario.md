@@ -557,3 +557,5 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 
 - **31-12-2026, 110, reparto:** «pon alguna mujer también y uno o dos niños. Algo así». REGLA (B, reparto): en las multitudes y vecindarios van también mujeres (unas 5 de 24) y uno o dos niños, con ropa normal y zumo o helado, nunca alcohol. Anula «solo hombres» (30-12, 109) para este tipo de vídeos de calle.
 - **01-01-2027, 110, banco:** «mejora la estructura de el edificio el banco» (era una caja lisa con tejado plano). REGLA (B, escenario): un edificio importante tiene forma de arquitectura de verdad (base, columnas, cornisa, frontón, ventanas), también por el lado y por arriba si la cámara lo ve; pocas piezas y bien hechas.
+
+- **01-01-2027, ideas (radar, tras el preso del cubo):** «Tiene q ser algo q enganche mucho a primera vista como lo de la casa». REGLA (A, ideas; segunda vez): un original con visitas y del nicho NO basta; primero la imagen ENORME y absurda del primer segundo (casa del wifi, puerta pintada). Si la tontería es pequeña (un cubo con cara), no se enseña.
