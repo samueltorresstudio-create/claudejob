@@ -1,4 +1,4 @@
-110 · EL PIN EN LA FACHADA — títulos y descripciones (31-12-2026). VÍDEO SIN HACER: faltan su MP3, la animación y la portada.
+110 · EL PIN EN LA FACHADA — títulos y descripciones (31-12-2026). VÍDEO HECHO.
 Historia inventada. No presentarla como un hecho real. No publicarlo justo después del 106 (pintura) ni del 108 (cajero).
 Pegar SIN FORMATO (en el móvil, mantener pulsado → «Pegar como texto sin formato»).
 
@@ -21,4 +21,4 @@ COMENTARIO PARA FIJAR:
 Ves un PIN pintado en una fachada y la tarjeta colgada al lado: ¿la coges o pasas de largo?
 
 PORTADA:
-Falta. Se hace al terminar el vídeo.
+proyectos/110_pin/video/portada_110.jpg (1080x1920, sin rótulos). Basada en el segundo 26,00 (fotograma 780), con la cámara abierta para que quepa entero el PIN 2580 y el pintor con la brocha y la tarjeta, riéndose. Estado de render: video/portada_110_estados.json.

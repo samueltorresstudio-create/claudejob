@@ -1,0 +1,54 @@
+REVISIÓN A MANO OBLIGATORIA (las quejas del usuario que el comprobador no puede ver solo).
+Copia este archivo (el comprobador lo deja en su carpeta --out), mira el vídeo EN MOVIMIENTO y a tamaño real, y cambia
+cada [ ] por [x] SOLO si lo has comprobado de verdad. Luego: comprobador.py VIDEO --revision ese_archivo.
+Si un punto falla, se arregla antes de entregar. Origen de cada punto entre paréntesis (detalle en quejas_usuario.md).
+
+GUION Y VOZ
+[x] Gancho: el protagonista haciendo lo absurdo en el fotograma 0; la idea se entiende en una línea (84, 86)  >> pintor con el brochazo gigante en el fotograma 0; casa legible desde 1,7 s
+[x] Lo que dice cada frase SE VE a la vez, y quien se nombra sale en ese momento (86 v7)  >> frase a frase en las hojas; todo lo nombrado sale
+[ ] Las frases de diálogo suenan distintas a la narración; la pregunta sube al final (85)  >> sin comprobar: no puedo oírlo
+[x] El final se entiende: la última escena tiene voz y cierra la historia, sin bucle (86: «la última escena no la entiendo»)  >> cartera vacía y otro bote; el bucle lo pide el plan y empalma bien
+
+EFECTOS ESPECIALES (15-12-2026: «no quiero que mis vídeos sean normales»)
+[x] Hay un MOMENTO ESPECIAL de 2–4 s con una capa por palabra (aviso, carga, golpe, consecuencia), física creíble y reacción física (ref_efectos_ricksclips)  >> apagón 43,5 y traca 46,5
+[ ] El usuario ya vio y aprobó el clip del efecto especial (o el cambio que pidió está hecho)
+[ ] Nada aparece ya puesto: los objetos clave entran de forma extravagante (semilla → árbol al instante) y hay efectos pequeños en todo el vídeo  >> FALLA: 43,73 dos vecinos de golpe; 55,20 tarjeta; 60,57 taza; 62,53 polilla
+
+PERSONAJES
+[ ] Accesorios bien puestos en TODOS los fotogramas: gorros, cascos, gafas, bigotes, barbas (85, 86: «el bigote está raro»)
+[ ] Barbas: una sola pieza con la cabeza, con su propia boca dentro, sin bugs al hablar ni al cambiar de cara (85 v6–v14)
+[x] Caras permitidas, sin coloretes, sorpresa original; cara que encaja con lo que pasa (84, 85)  >> mirado en hojas y tiras; la cara oscura de 53,2-53,7 es k_malvado, aprobada
+[ ] Manos = bolas sin dedos; objetos al tamaño real y sujetos con una mano que se ve (84, 85)
+[ ] Botas altas negras en todos; pies en el suelo, ni flotando ni hundidos (85)  >> FALLA: 56,43-58,4 dos vecinos sin piernas ni pies
+[ ] Poses naturales (risa, caída, tumbado): nada de muñeco rígido ni gesto robótico o repetido (84, 85, 86)  >> FALLA leve: 60,90 el rico se desplaza de golpe
+
+ANIMACIÓN
+[ ] Nadie atraviesa nada: cuerdas/cordones, paredes, trincheras, vehículos, otros personajes (86: «el cordón se traspasa», 85: tanque)  >> cola del banco sin nadie que atraviese columnas ni ventanales; no mirado en cada fotograma del vídeo
+[ ] Nadie aparece de golpe ni atraviesa una pared al entrar: entra andando por un borde o desde detrás de algo (86 v13)  >> FALLA: 43,73. Los que brotan en 2,7-3,2 y 8,5-10,8 son a propósito
+[ ] Extras y figurantes sin bugs en los momentos de acción (patadas, disparos, carreras) (86 v12)  >> FALLA GRAVE: 21,0-21,1 y 22,0-22,6 cabezas borradas; 56,43-58,4 vecinos sin piernas
+[x] Disparo con tiempo: fogonazo, retroceso, temblor; la bala se ve bien y se ve que da (84, 86: «la animación de la bala es mala»)  >> no hay disparos; el golpe del billete (6,7-7,2) se lee bien
+[ ] Nadie quieto más de 1 s; algo nuevo cada 2–3 s; nada de esperas sin acción (86: «quieto como 5 s»)  >> sin medir; en las tiras no vi a nadie parado
+[ ] Andar natural: pie de apoyo clavado, sin patinar ni piernas en X (C)
+[ ] La acción de la frase se ve entera y en grande: anticipación, esfuerzo de todo el cuerpo, la herramienta se deforma y el resultado nace de ella; nadie posa mientras la cosa se hace sola (105: «sobre todo la acción de pintar»)
+[x] Después del golpe del momento especial todo sigue vivo: lo que vuela cae, la ola baja y al protagonista le pasa algo (105)  >> caen confeti y móvil, la gente sigue saltando
+[x] Las manchas y charcos van planos en el suelo y crecen; nunca giran pegados a la herramienta (105, final del bucle)  >> no hay charcos en el suelo; salpicaduras del final bien
+[ ] Cada objeto que sale o se va de una mano se ve sacar y dejar: mirar uno a uno los segundos del aviso [MANO] (105: fajo, prismáticos)  >> FALLA: 55,20 tarjeta y 60,57 taza desaparecen de la mano
+
+ESCENARIO Y CÁMARA
+[ ] Cada escenario con detalles, techo/cielo y fondo cuidado; nada de campo, pared o suelo vacíos ni feos (86: «no tiene ni techo»)
+[x] Objetos clave modelados de verdad y alambradas realistas (86 bocetos)
+[ ] Nada tapa a los personajes ni al objeto clave; nadie cortado por un borde; planos ni demasiado cerca ni diminutos (84, 86)  >> FALLA: 36,67-37,5 subtítulo sobre la cara del rico; 56,43-58,4 gente cortada
+[x] Máximo 2 cortes; la cámara no va a parones ni pasa por planos vacíos; vistas por mira/prismáticos cortas y claras (84, 86)  >> solo dos, 48,90 y 56,43
+[ ] Personajes 2D con el tono de luz de la escena, metidos en ella (84)
+[ ] Los personajes USAN el sitio en cada escena: se sientan, se apoyan, agarran, se asoman o algo los tapa en parte; con sombra y pies que pisan (105: «no están dentro del mundo»)
+[ ] Nada de iconos, círculos, X, ticks, rótulos flotantes, bocadillos ni animales de relleno (84)  >> FALLA: 41,63-41,77 siguen las rayitas de vibrar
+[ ] Logo del canal presente (86 v6)  >> sin marcar: no se ve ningún logo en las hojas
+
+SONIDO Y ENTREGA
+[ ] Un efecto por acción, música, sin silencios, sin «tuctuctuc» ni sonidos molestos (85 v12)  >> sin comprobar de oído; solo medido: ningún silencio de más de 0,4 s
+[ ] El sonido se ha vuelto a sacar DESPUÉS del último cambio de animación, y el montaje no dio ningún error (105: se montaba con el sonido viejo)  >> sin comprobar: no puedo oírlo
+[ ] No he cambiado nada que el usuario ya vio sin preguntarle (82)  >> sin comprobar: no tengo la versión anterior a mano
+[ ] Revisión fotograma a fotograma de todo lo tocado, a tamaño real (todas)  >> parcial: todo a 3 fps y las zonas dudosas fotograma a fotograma
+[x] Ritmo del gancho: una sola acción, se sigue sin esfuerzo, ni el personaje ni la cámara van con prisas (105: «se mueve súper rápido, es raro y no engancha»)  >> arranque rápido aprobado por el usuario
+[ ] Después de cambiar una cámara, mirar TODOS los fotogramas del trozo, también los de los viajes rápidos: uno solo puede salir negro si roza un techo o una pared (105, 5,2 s)
+[ ] Personajes que tocan el borde de la pantalla: sin franja vertical de otro tono (107: la sombra y el filo de luz se cortaban con el cuadro; arreglado con CORRE en comp107.html, partir de ese archivo)

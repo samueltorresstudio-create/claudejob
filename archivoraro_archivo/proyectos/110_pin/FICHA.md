@@ -72,3 +72,11 @@ El usuario: «Se va a acabar y no va a llegar. Guarda todo lo hecho en github».
 - PASOS QUE FALTAN: su decisión → `sync.sh` al taller → `render110.js full 4` → `montar110.sh` → comprobador y revisor → portada, textos y entrega con el enlace del original.
 - 01-01-2027, el usuario: «Vale y quita rayitas» → banco APROBADO; quitar las rayitas de vibrar del móvil (42,5 s); lo demás se deja. Después, render entero.
 - 01-01-2027: PINTADO Y MONTADO con el banco nuevo (`video/`: _SUBIR, _VER y momento especial en git; el completo, 112 MB, solo en la nube: pasárselo por el chat). Con 4 navegadores se agota la memoria hacia el final: usar 3. Falta: comprobador, revisor, portada y entrega.
+- 01-01-2027, COMPROBADOR Y REVISOR pasados (revisión en `revision_110.txt`). Portada hecha (`video/portada_110.jpg`) y textos al día. Lista pasada al usuario; ESPERANDO QUE DECIDA qué se arregla:
+  1. 59,07 s: un fotograma roto casi negro. La cámara pasa rozando a v16 en el manteo y lo dibuja gigante → no dibujar a quien tenga los pies a menos de 0,35 m de la cámara. (El revisor lo dio por falsa alarma: NO lo es, mirado a ojo.)
+  2. 56,4–58,4 s: dos vecinos de los lados cortados y flotando (v09 y v06 del grupo g2_c, z 1,9 y 1,7) → sacarlos del grupo.
+  3. 21,0–21,1 y 22,0–22,6 s: cabezas del fondo borradas o transparentes (grupo fon_b) → igual.
+  4. 41,6–41,8 s: quedan rayitas de vibrar junto al abrigo (`zumbaC`, antes de T_SLT_c).
+  5. 36,7–37,5 s: el subtítulo tapa ojos y bigote del rico 0,8 s, no 0,2 (se le dio mal el dato) → mover la cámara.
+  6. 43,73 s: n01, v11 y más gente aparecen de golpe en el apagón. 7. 60,90 s: el rico salta ½ m de sitio. 8. 55,20 s tarjeta y 60,57 s taza desaparecen de la mano.
+  Leves: polilla nace en la cara (62,53), mancha gris en la espalda (52,4), abrigo que parpadea a azul (56,6 · 57,6 · 58,1), carne que parece piedra (21,8–22,2).
