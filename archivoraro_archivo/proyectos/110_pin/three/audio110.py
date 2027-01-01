@@ -49,7 +49,7 @@ def cap(*L):      # suma capas de distinta duración
     for x in L: o[:len(x)] += x
     return o
 def tarde(x, d): return np.concatenate([np.zeros(int(d * SR)), x])
-def banda(x, lo, hi, o=2): return sosfilt(butter(o, [max(20, lo), min(hi, SR * .47)], 'band', fs=SR, output='sos'), x)
+def banda(x, lo, hi, o=2): return sosfilt(butter(o, [max(min(20, hi * .35), lo), min(hi, SR * .47)], 'band', fs=SR, output='sos'), x)
 def rui(d, lo, hi, a=.002, c=.08): return nor(banda(rng.standard_normal(len(tt(d))), lo, hi)) * env(d, a, c)
 def bar(f0, f1, d, c, k=6): x = tt(d); f = f1 + (f0 - f1) * np.exp(-x * k / d); return np.sin(2 * pi * np.cumsum(f) / SR) * env(d, .001, c)      # golpe que cae de tono
 def mod(f, R_, d, c, br=.6): x = tt(d); return nor(sum(br ** i * np.sin(2 * pi * f * r * x + R(0, .6)) * np.exp(-x / (c / (1 + .55 * i))) for i, r in enumerate(R_))) * np.minimum(1, x / .0006)      # cuerpo que suena al golpearlo

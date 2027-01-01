@@ -37,7 +37,7 @@ def cam1_c(t):
 # ================= LOS FUEGOS =================
 COL_c = [("#ff3f7f", "#ffe0f0"), ("#ffb020", "#fff6c8"), ("#38c8ff", "#e8fbff"), ("#5dff8a", "#f0ffe0"), ("#b56bff", "#f4e6ff"), ("#ff5a3a", "#ffe4c8")]
 FU_c = [(T_BC + 1.15, -9, 27, 13, 1, "sauce"), (T_BC + 1.65, 9, 31, 12, 3, "bola"), (CAS_c + .15, -4, 35, 14, 0, "bola"), (ESE_c, 12, 26, 12, 2, "palma"), (MIS_c + .12, -12, 32, 14, 4, "bola"), (SUY_c + .18, 5, 27, 15, 1, "bola")]      # (estalla, grados a la derecha, grados de alto, radio, color, tipo)
-_n = 0
+_np_c = 0
 for _j in range(17): FU_c.append((PLE_c + .02 + .155 * _j, (-14, 6, 24, -4, 14, 34, 2, 28, -10, 40, 18, 9, 30, 48, 20, 38, 12)[_j], (22, 33, 24, 27, 19, 30, 36, 21, 31, 25, 29, 17, 32, 22, 26, 19, 24)[_j], (9, 14, 10, 12, 8, 13, 11)[_j % 7], _j % 6, ("bola", "palma", "bola", "aro", "bola", "sauce", "bola")[_j % 7]))
 FU2_c = [(T_ENC_c + d, az, el, r, c, k) for d, az, el, r, c, k in ((0, 0, 32, 19, 1, "sauce"), (.02, -12, 25, 15, 0, "bola"), (.03, 13, 26, 15, 2, "bola"), (.10, -5, 20, 9, 3, "bola"), (.12, 7, 19, 9, 4, "bola"), (.16, -16, 34, 13, 5, "palma"), (.20, 16, 35, 13, 1, "palma"), (.42, 3, 36, 14, 0, "bola"), (.55, -9, 30, 13, 2, "palma"), (.72, 10, 31, 14, 4, "bola"), (.98, -2, 26, 13, 1, "bola"), (1.22, -13, 28, 12, 3, "bola"), (1.45, 12, 27, 13, 0, "sauce"), (1.8, 2, 31, 14, 2, "bola"))]
 def cie_c(az, el, O=(.3, 2.8, 27.), D=72): c = D * math.cos(rad(el)); return [round(O[0] + c * math.sin(rad(az)), 2), round(O[1] + D * math.sin(rad(el)), 2), round(O[2] - c * math.cos(rad(az)), 2)]
