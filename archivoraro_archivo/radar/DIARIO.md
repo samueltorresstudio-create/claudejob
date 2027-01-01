@@ -30,7 +30,7 @@ No ve todo YouTube: ve los 15 últimos vídeos de los canales vigilados y unas 5
 Lo que mejor encuentra (30-12-2026): WebSearch con `allowed_domains: youtube.com` y frases como «why did this prisoner every day guards laughed animation». Saca canales pequeños con nuestro molde que la búsqueda de YouTube no enseña. Después:
 1. `python3 mirar_id.py ID…` visitas, fecha y duración de esos vídeos. 2. `python3 sembrar.py ID…` y `radar.py canales`. 3. `python3 hondo.py` lee unos 48 Shorts por canal y guarda en `hondo.json`. 4. `python3 ver.py ID…` Gemini los ve y pasa el filtro (tras unos 12 vídeos seguidos contesta 429 y no vuelve en un buen rato). 5. Copias en español con `radar.busca(frase,'','es','ES')` y WebSearch.
 Buscar en YouTube ordenando por visitas (parámetro sp) devolvió 0: no usarlo.
-**Antes de enseñar nada:** `grep` del objeto clave en CONTEXTO.md, `quejas_usuario.md` y `textos/ideas*`: el 30-12 cuatro de las mejores ya estaban hechas, vistas o rechazadas.
+**⛔ OBLIGATORIO antes de enseñar nada (01-01-2027): `python3 yavistas.py ID ID…`. Si dice «YA VISTA», no se enseña. Y `python3 hoja.py SALIDA.jpg ID…` para mirar los fotogramas.** Además, `grep` del objeto clave en CONTEXTO.md, `quejas_usuario.md` y `textos/ideas*`: el 30-12 cuatro de las mejores ya estaban hechas, vistas o rechazadas.
 
 **⛔ REGLA (30-12-2026):** solo se enseñan originales que YA son del nicho (cárcel, robo, atraco, policía, contrabando, secuestro, bomba, guerra o espías). No trasladar virales de otros temas. Si no hay, se dice que hoy no hay.
 
