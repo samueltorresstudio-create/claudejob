@@ -3,7 +3,7 @@
 - Sonido entero casado (`three/audio111.py`): −15 LUFS; la voz entra TAL CUAL, solo volumen. Medido, no oído.
 - Portada hecha: `video/portada_111.jpg` (estado para repetirla: `three/portada111_estado.json`). Textos: `textos/publicar_111_botellas.txt`.
 - Si la sesión se corta: los fotogramas pintados se pierden; repintar todo con `bash three/reanudar.sh /tmp/taller111` (pinta, monta y sube solo).
-- Falta: acabar de pintar → montar → comprobador y revisor sobre el vídeo final → arreglos → entregar.
+- 02-01, 16:55: TODO pintado a calidad completa y montado (`video/`). Comprobador pasado: los dos fallos reales (capitán que aparecía de golpe en 55,6 y luz seca en 64,7) están arreglados; el resto son cosas buscadas. Falta: 4 detalles de la base que vio el revisor (botella al cogerla f779, botella que flota f750–779, botella clavada f1004–1028, puño bajo la hamaca f578–581) → repintar esos fotogramas → montar → comprobador → entregar.
 - Único ERROR de las pruebas de escena: PRISAS 0–3,2 s (cámara a 70 m/s): es la caída desde el avión; contárselo al usuario al entregar.
 
 # 111 «LAS BOTELLAS» · PARA LA OTRA CUENTA (02-01-2027). SIN PRISA, SIN HORA LÍMITE
