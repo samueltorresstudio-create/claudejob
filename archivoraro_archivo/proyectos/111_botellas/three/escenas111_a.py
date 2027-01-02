@@ -106,7 +106,7 @@ def mar_a(t, s):
         v = (t - .36 * math.floor(t / .36)) - .03 * (j % 3)
         if 0 < v < .33: L_w = [pie[0] + 1.8 + (2.2 + .8 * H(j, 291)) * v, pie[1] + 2.75 + (1.8 + 1.2 * H(j, 292)) * v - 6 * v * v, pie[2] + .2]; s.ex["fxB"].append(['e%d' % (j % 3)] + [round(a, 3) for a in L_w] + [round(.45 + .7 * v, 3)] * 2 + [round(.95 * (1 - v / .36), 3), j])
     for w, id_, dx, dz, K in (("mr2", "mr2", -.62, .30, dict(c=[(0, "k_panico")], L=[(a * .15, (-.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], R=[(a * .15, (.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], le=[(a * .15, 9 if a % 2 else -7) for a in range(44, 54)])), ("mr3", "mr3", .86, -.35, dict(c=[(0, "k_susto")], L=[(a * .14, (-.34, 1.72 if a % 2 else 1.5)) for a in range(47, 57)], R=[(a * .14, (.34, 1.5 if a % 2 else 1.72)) for a in range(47, 57)], lk=[(0, (.9, .5))], le=[(a * .28, 5 if a % 2 else -5) for a in range(23, 29)]))):
-        q = pj(s, w, id_, [bo_[0] + dx, bo_[1] - .30, bo_[2] + dz], dict(rap=1.6, **K), noContacto=1, zBias=.05, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35
+        q = pj(s, w, id_, [bo_[0] + dx, bo_[1] - .30, bo_[2] + dz], dict(rap=1.6, **K), noContacto=1, zBias=.05, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35; q["corteP"] = [[round(bo_[0] + dx + e, 3), round(bo_[1] + .22, 3), round(bo_[2] + dz, 3)] for e in (-1, 1)]      # por debajo de la borda no se dibuja: las botas no asoman
     q = pj(s, 'mr3', 'mr4', [fl[0], fl[1] - 1.42, fl[2] - .05], dict(rap=1.6, c=[(0, "k_histerico")], L=[(a * .13, (-.44, 1.55 if a % 2 else 1.25)) for a in range(50, 62)], R=[(a * .13, (.44, 1.25 if a % 2 else 1.55)) for a in range(50, 62)], lk=[(0, (.3, .7))], le=[(a * .26, 6 if a % 2 else -6) for a in range(25, 31)]), noContacto=1, zBias=.42, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35
 def bajaB_a(t):      # la botella que seguimos: por el hueco, abajo, y al gorro
     f = t * 30
@@ -125,7 +125,7 @@ def bomba1_a(t):
 CJA_a, CJB_a = manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 612, 905, 2.6), 'L'), manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 888, 805, 2.6), 'R')
 LAB_a, OIDO_a = (.0, 1.165), (-.47, 1.38)      # la mano con la botella: la boca justo debajo de los labios · pegada a la oreja
 def basurero1_a(t, s):
-    if T1C_a + .1 < t < T2B_a + .12 or (TSU_a < t < F2_a - .1 and not 230.5 < t * 30 < 235.5) or t > CAE_a + .30: return
+    if T1C_a + .1 < t < T2B_a + .12 or TSU_a < t < F2_a - .1 or t > CAE_a + .30: return
     p, r = bomba1_a(t); salta = bache_a(t - .05, BAC_a, .12); f = av(p[0], p[1] - .44 + salta, p[2] + (.05 if t < 3 else -.02)); le = dict(MONTA); le["L"] = [-150 - 90 * salta * 5, -60 - salta * 520]; le["R"] = [150 + 90 * salta * 5, -60 - salta * 420]
     if t < 3:      # vuelca la caja a sacudidas, la tira cuando está vacía y coge OTRA (el avión sigue cerca: se le ve pequeño, pero claro)
         sac = .10 * math.sin(t * 24) * (1 if t < .95 else 1.15 if t > 1.30 else 0); dx = lambda q, a, b: (q[0] + a, q[1] + b + sac); K2 = (CJA_a[0] - .02, CJA_a[1] + .10)
