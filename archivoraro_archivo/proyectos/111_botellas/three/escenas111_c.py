@@ -308,9 +308,10 @@ MI_c, MIG_c, AQ_c, ENC_c, NAD_c, F15_c = ini(15), tw(15, "general"), tw(15, "aqu
 LU1_c, LU2_c, LU3_c = fot(DEN_c + .12), fot(DEN_c + .60), fot(GE6_c + .16)      # se encienden los tres faroles
 T_APA_c = fot(F15_c + .20)      # y se apaga
 C7_c = V8((.05, 2.50, 3.9), (.05, 1.50, -3), 54)
-c7_c = kc((T_C2, V8((-.16, 2.20, 2.72), (-.06, 1.28, -3), 50)), (LU1_c + .2, V8((-.18, 2.22, 2.70), (-.08, 1.28, -3), 50)), (PRE_c + .1, V8((-.02, 2.46, 3.52), (.0, 1.40, -3), 53)), (VEN_c, V8((-.16, 2.42, 3.28), (-.08, 1.42, -3), 52)), (F14_c, V8((-.10, 2.38, 3.10), (-.03, 1.34, -3), 52)), (AQ_c, V8((.16, 2.28, 2.78), (.10, 1.26, -3), 51)), (NAD_c + .1, V8((.02, 2.22, 2.46), (.02, 1.24, -3), 50)), (T_APA_c, V8((-.02, 2.22, 2.42), (.0, 1.24, -3), 50)), (TOT, V8((-.03, 2.28, 2.62), (.0, 1.26, -3), 50)))
+c7_c = kc((T_C2, V8((-.16, 2.20, 2.72), (-.06, 1.28, -3), 50)), (LU1_c + .2, V8((-.18, 2.22, 2.70), (-.08, 1.28, -3), 50)), (PRE_c + .1, V8((-.02, 2.46, 3.52), (.0, 1.40, -3), 53)), (VEN_c, V8((-.16, 2.42, 3.28), (-.08, 1.42, -3), 52)), (F14_c, V8((-.10, 2.38, 3.10), (-.03, 1.34, -3), 52)), (AQ_c, V8((.16, 2.28, 2.78), (.10, 1.26, -3), 51)), (NAD_c + .1, V8((-.07, 2.22, 2.48), (-.07, 1.24, -3), 50)), (T_APA_c, V8((-.10, 2.22, 2.46), (-.08, 1.24, -3), 50)), (TOT, V8((-.10, 2.28, 2.62), (-.08, 1.26, -3), 50)))
 PLC6 += [(T_C2, 0, c7_c, {})]
 FILAS_c = [('s03', 540, 4.25, 0, 'k_triste'), ('s06', 84, 4.95, .46, 'k_preocupado'), ('s09', 318, 4.9, .48, 'k_aburrido'), ('s12', 548, 4.95, .46, 'k_miedo'), ('s02', 778, 4.9, .48, 'k_aburrido'), ('s07', 1000, 4.95, .46, 'k_triste'), ('s01', 196, 5.55, .90, 'k_aburrido'), ('s08', 428, 5.55, .93, 'k_triste'), ('s05', 656, 5.55, .90, 'k_preocupado'), ('s11', 890, 5.55, .93, 'k_aburrido'), ('s10', 312, 6.1, 1.30, 'k_triste'), ('s14', 546, 6.1, 1.32, 'k_aburrido'), ('s16', 776, 6.1, 1.30, 'k_miedo')]
+CAS_c = .47      # del ojo del general a lo alto del salacot
 TEM_c = [fot(CUA_c + .05), fot(NAD_c - .07)]      # cae polvo del techo
 def ojos_c(s, id, who, f, dx, lk, p, e=1, t=1):      # los ojos blancos en la oscuridad, justo donde estaba la cara
     x, y, z, k = pr(CAM, [f[0] + dx, f[1] + alto_c(who), f[2]]); m = .8 / z; suelto(s, "oj_" + id, "ojos", un(CAM, x, y, .8), 0, m * e, o=dict(x=round(lk[0], 2), y=round(lk[1], 2), p=round(p, 2), t=t), plano=1, zBias=99, sinLuz=1)
@@ -352,7 +353,10 @@ def bunker_c(t, s):
     if t < LU3_c + .05 or t > T_APA_c - .01:
         for id, w, f, em, i in OJOS:
             n = {"ge": 20, "ay": 21}.get(id, i); ven = l1 if n in (20, 21) else l2 if n < 6 else l3
-            if ven > .25: continue
+            if ven > .25 or (n < 6 and l1 > .2 and t < 60): continue
+            if w != "ge":      # los que quedan detrás del salacot no asoman por encima
+                a, b = pr(CAM, [f[0] + (em or 0), f[1] + alto_c(w), f[2]]), pr(CAM, [fg[0], fg[1] + alto_c("ge"), fg[2]])
+                if w != "ay" and abs(a[0] - b[0]) < 300 and -485 < a[1] - b[1] < 200: continue
             if t < 60:
                 pb = parp_c(t, n, [T_C2 + .10 + .05 * (n * 7 % 6), T_C2 + .45 + .09 * (n * 5 % 7)]); lk = (.5 * math.sin(n * 2.1 + t * 3), .2)
                 if w == "ay": lk = (-.3, -.8)
@@ -361,12 +365,14 @@ def bunker_c(t, s):
                 if w == "ge": pb = parp_c(y, n, [.08]); lk = (ss(.24, .36, y) * 1.0, 0)
                 if w == "ay": pb = parp_c(y, n, [.42]); lk = (-.2, -.8)
             ojos_c(s, id, w, f, em or 0, lk, pb, 1, 1.12 if w == "ge" else 1)
-    for a, n in ((TEM_c[0], 16), (TEM_c[1], 30)):      # polvo y piedrecitas del techo
-        b = a == TEM_c[1]; hg = pr(CAM, [fg[0], fg[1] + 2.0, fg[2]])
-        for j in range(n):
-            y = t - a - .30 * H(j, 31)
-            if 0 < y < .9: s.ob.append(dict(k="terron", p=r3([-1.1 + 2.2 * H(j, 32), 3.75 - 5 * y * y, .2 - 1.8 * H(j, 33)] if not b or j % 2 else [fg[0] - .22 + .44 * H(j, 32), max(2.10, 3.3 - 6 * y * y) - (1.2 * max(0, y - .45)), fg[2] + .15]), s=round((.25 + .35 * H(j, 34)) * (1.5 if b else 1), 2), r=[round(y * 9, 2), j, 0]))
-        for j in range(5): polvo(s, a + .05 * j, [-.9 + .45 * j, 3.3 - 1.1 * lin(a, a + .9, t), -.4], .34, 4, j, .95, "#c9a070", .5)
-        if b: [polvo(s, a + .10 + .05 * j, [fg[0] + (-.12, .14, 0)[j], 2.12, fg[2] + .2], .34, 8, 8 + j, .7, "#f0d8b0", .95) for j in range(3)]
+    a = TEM_c[0]      # piedrecitas del techo
+    for j in range(16):
+        y = t - a - .30 * H(j, 31)
+        if 0 < y < .9: s.ob.append(dict(k="terron", p=r3([-1.1 + 2.2 * H(j, 32), 3.75 - 5 * y * y, .2 - 1.8 * H(j, 33)]), s=round(.25 + .35 * H(j, 34), 2), r=[round(y * 9, 2), j, 0]))
+    for j in range(5): polvo(s, a + .05 * j, [-.9 + .45 * j, 3.3 - 1.1 * lin(a, a + .9, t), -.4], .34, 4, j, .95, "#c9a070", .5)
+    a = TEM_c[1]      # «nadie»: un chorrito de tierra le cae justo encima del salacot y ahí se queda
+    if t > a:
+        x, y, z, k = pr(CAM, [fg[0], fg[1] + alto_c("ge") + CAS_c, fg[2]]); m = lin(a + .14, a + .46, t)
+        suelto(s, "tie_c", "tierra", un(CAM, x, y, z), 2 * golpe(t, a + .46, 6, 16), 1, o=dict(u=round(lin(a, a + .80, t), 3), m=round(m + .10 * golpe(t, a + .46, 8, 22) * (m >= 1), 3)), plano=1, zBias=3)
     if t > TEM_c[0]: sacude(s, TEM_c[0], 7, 12, .5); sacude(s, TEM_c[1], 7, 14, .5)
 FC6 += [bunker_c]
