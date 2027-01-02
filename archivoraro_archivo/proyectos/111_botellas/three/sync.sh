@@ -26,3 +26,10 @@ for a, b in (("t = ch.blink > .5 ? '-'", "t = ch.blink > .5 || (E.ab ?? 1) < .3 
     assert s.count(a) == 1, a; s = s.replace(a, b)
 open(p, 'w').write(s)
 PARP
+# la campanilla del «alarido» va DETRÁS de los dientes y cuelga en el hueco de la boca (encima de ellos parecía una mancha roja)
+python3 - $W/chars110_2d.js <<'CAMP'
+import sys
+p = sys.argv[1]; t = open(p).read(); u = '<path d="M0,-24 V6" stroke="${LEN}" stroke-width="15" stroke-linecap="round"/>'; d = '<path d="M-74,-38 Q0,-62 74,-38 L70,-10 Q0,-30 -70,-10Z" fill="#fff"/>'
+if u in t:
+    assert t.count(u) == 1 and t.count(d) == 1; t = t.replace(u, '').replace(d, '<path d="M0,-24 V20" stroke="${LEN}" stroke-width="17" stroke-linecap="round"/>' + d); open(p, 'w').write(t)
+CAMP

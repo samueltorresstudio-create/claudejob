@@ -459,3 +459,13 @@ El usuario repasó el vídeo entregado («El soldado con más IQ de la guerra»,
 5. **Poco protagonismo de los personajes**: el titiritero (82) era casi todo CARAS en primer plano. El tanque y el campo tienen que ser fondo; los personajes, siempre grandes y reaccionando.
 6. **Malas transiciones**: los vuelos de cámara entre sitios lejanos (con objetos que saltan de posición) quedan peor que un corte. Mejor transiciones cortas y motivadas (barrido a un personaje, objeto que tapa, seguir una acción) dentro del mismo sitio.
 7. Lección general: no enseñar NADA hasta que yo mismo lo haya visto EN MOVIMIENTO y compararlo con el 82 lado a lado. Hojas de fotogramas sueltos no detectan lo robótico ni lo aburrido.
+
+## 111 · LAS BOTELLAS (02-01-2027): lo aprendido
+1. **Objetos transparentes:** si la voz dice «vacía», el cristal es INCOLORO y se ve el fondo a través; lo único con color de cerveza es la última gota. En ámbar parece llena.
+2. **Lluvia de objetos:** nunca en filas. Posición, giro, tamaño y velocidad distintos para cada uno, y 4–6 enormes rozando la cámara.
+3. **Lo que nombra la voz se ve aunque dure medio segundo:** «nos hunden los barcos» pasó de ser solo una cara gritando a verse el barco hundiéndose (viaje sin corte de 1,2 s). Fue lo que más subió el gancho.
+4. **Pasar de un sitio a otro sin cortar:** un objeto de la historia llena el cuadro (la etiqueta de la botella) y detrás ya es el otro sitio. El objeto tiene que ser el modelo 3D bueno, no un dibujo plano.
+5. **Cara aplastada contra algo:** solo mientras toca; al despegarse recupera la forma en 3 fotogramas con un rebote.
+6. **Objetos que se cogen del suelo:** mismo tamaño en el suelo y en la mano, tumbados de verdad (no apoyados en el cuello) y con la sombra pegada.
+7. **Render:** se pinta a calidad completa por trozos ya aprobados mientras se acaban los demás; nunca más de 4 navegadores en la máquina de 16 GB. El motor solo repinta si cambian los DATOS del fotograma: si cambia el dibujo (.js), borrar los fotogramas.
+8. **GitHub no admite archivos de más de 100 MB:** el completo va a 11 Mb/s como mucho (≈90 MB por minuto).

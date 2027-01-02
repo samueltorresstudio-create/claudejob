@@ -1,5 +1,7 @@
 # 111 · LAS BOTELLAS
-**Estado (02-01-2027): guion v7 (168 palabras) GRABADO POR ÉL: `audio/voz111_original.mp3`, 63,6 s. En BOCETOS, nada animado. Sonidos hechos (`audio/BANCO.md`).** Guion: `archivoraro_archivo/textos/guion_111_botellas.txt`.
+**Estado (02-01-2027): TERMINADO y ENTREGADO, pendiente de su visto bueno.** Vídeos y portada en `video/`; textos en `archivoraro_archivo/textos/publicar_111_botellas.txt`. Guion v7 (168 palabras), voz suya `audio/voz111_original.mp3`, 65,2 s. Guion: `archivoraro_archivo/textos/guion_111_botellas.txt`.
+**Lo que se ha mejorado sobre el borrador:** gancho rehecho (lluvia desordenada con botellas enormes, cristal transparente y última gota, el capitán entra enseguida, se ven hundirse los barcos), coco en la visera en la hamaca, paso del avión a la selva tapado por una botella de cristal, golpazos que dejan la cara plana y rebota, multitud de faroles que forma un embudo de luz, portada con los dos personajes.
+**Cómo repetirlo:** `bash three/reanudar.sh TALLER` (4 navegadores; unas 2 h a calidad completa). Trozos sueltos: `three/pinta_trozo.sh TALLER A B NAVEGADORES`.
 ORIGINAL: https://www.youtube.com/shorts/otHCGk2tjG8 (War Zone, 11 M). No visto entero. Se copia: las botellas vacías que silban como bombas, el enemigo que corre y no duerme, la selva de palmeras vista desde arriba, la botella cayendo desde muy alto.
 Lo que pidió: «al estilo de los últimos vídeos como el de la casa (110)… pero también como el titiritero (82) pero sin verás. También copia cosas del vídeo original».
 
