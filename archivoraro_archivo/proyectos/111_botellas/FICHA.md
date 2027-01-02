@@ -1,5 +1,5 @@
 # 111 · LAS BOTELLAS
-**Estado (02-01-2027): guion v6 APROBADO («Sí»), en BOCETOS. Nada animado. Falta su MP3.** Guion: `archivoraro_archivo/textos/guion_111_botellas.txt`.
+**Estado (02-01-2027): guion v7 (168 palabras) GRABADO POR ÉL: `audio/voz111_original.mp3`, 63,6 s. En BOCETOS, nada animado. Sonidos hechos (`audio/BANCO.md`).** Guion: `archivoraro_archivo/textos/guion_111_botellas.txt`.
 ORIGINAL: https://www.youtube.com/shorts/otHCGk2tjG8 (War Zone, 11 M). No visto entero. Se copia: las botellas vacías que silban como bombas, el enemigo que corre y no duerme, la selva de palmeras vista desde arriba, la botella cayendo desde muy alto.
 Lo que pidió: «al estilo de los últimos vídeos como el de la casa (110)… pero también como el titiritero (82) pero sin verás. También copia cosas del vídeo original».
 
