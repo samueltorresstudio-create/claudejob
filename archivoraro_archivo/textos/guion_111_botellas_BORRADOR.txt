@@ -1,28 +1,28 @@
-111 · «LAS CERVEZAS» · BORRADOR v3 (02-01-2027). Idea JZ4 rehecha: el usuario dijo «La única q podría encajar cambiando el guion es la 4». NO ELEGIDA TODAVÍA: falta su sí.
-ORIGEN: «Why WW2 American Bomber Crews Threw Beer Bottles at Japan», 11 M, https://www.youtube.com/shorts/otHCGk2tjG8 (allí las botellas vacías silban y no dejan dormir). De él se queda solo la imagen de arranque: un avión que tira cervezas.
-v2 (silbaban y el enemigo caía dormido): el crítico, NO PASA (se adivina, porqué normal, el protagonista desaparece).
+111 · «LAS CERVEZAS» · BORRADOR v4 (02-01-2027). Idea JZ4 rehecha: el usuario dijo «La única q podría encajar cambiando el guion es la 4». NO ELEGIDA TODAVÍA: falta su sí.
+ORIGEN: «Why WW2 American Bomber Crews Threw Beer Bottles at Japan», 11 M, https://www.youtube.com/shorts/otHCGk2tjG8 (allí las botellas vacías silban y no dejan dormir). De él se queda solo la imagen de arranque: un avión que tira cervezas. El resto es inventado.
+CRÍTICO: v2 NO PASA (silbaban y el enemigo caía dormido: se adivina, porqué normal, el protagonista desaparece). v3 NO PASA por dos huecos de lógica (nadie vigilaba; por qué no los saca en avión), «cerradas esas dos, por mí pasa sin otra vuelta». v4 los cierra; el crítico no la ha vuelto a leer.
 
 PARA ELEVENLABS:
 Bombardeó al enemigo con seiscientas cervezas frías… cada una con su paracaídas.
-Los suyos están atrapados entre un acantilado y un campo de minas, con los cañones apuntándoles y sin una sola bomba.
-El capitán ve bajar las botellas y se le quiebra la voz: «Eran las nuestras.»
-Y él, con un lápiz en la oreja: «Me interesan las que dejen.»
+Los suyos están atrapados entre un acantilado y un campo de minas, y en la avioneta solo cabe él.
+El capitán lo llama por la radio, con la voz quebrada: «Eran las nuestras.»
+«Tranquilo. A mí me interesan las que dejen.»
 Enfrente dejan de disparar, no vaya a ser que rompan alguna.
 El general abre la primera: «¡Así da gusto que te ataquen!»
-Sus soldados salen a recogerlas, y la segunda noche ya le hacen señas con linternas: «¡Aquí, aquí!»
+La segunda noche caen más lejos, y sus soldados van a buscarlas igual, haciéndole señas con linternas: «¡Aquí, aquí!»
 «¿Los quieres emborrachar?», pregunta el capitán.
 «Tocan a dos por cabeza.»
-Al tercer día, el general sale a ver si hay reparto… y los atrapados están desayunando en su mesa.
-Han cruzado las minas de noche, en fila, y no ha sonado ni una.
+Y la tercera noche, trescientos soldados esperan el reparto mirando al cielo, con el vaso en la mano… y alguien les toca el hombro.
+Son los atrapados. Han cruzado las minas en fila, y no ha sonado ni una.
 «¡Imposible! ¡El camino solo lo sabemos nosotros!»
-«Ya. Gracias por enseñármelo.»
-Resulta que, desde el aire, el campo entero brillaba de botellas… menos un caminito limpio, haciendo eses.
+«Ya. Gracias por enseñárnoslo.»
+Resulta que, desde el aire, el campo entero brillaba de botellas… menos una raya sin ninguna, haciendo eses.
 Como no sabía por dónde cruzar… los mandó a por cerveza.
-Las demás siguen ahí, al sol, en mitad de las minas.
-Y el capitán… empieza a quitarse las botas.
+Y esa noche, el capitán coge un vaso… y se pone a mirar al cielo.
 =====
 PORQUÉ ESCONDIDO: el enemigo solo recoge las botellas a las que llega sin pisar una mina; las que faltan dibujan el camino seguro.
-DOS PISTAS FALSAS: que quiera explotar las minas con botellas; que quiera emborracharlos.
-PISTAS BUENAS: el lápiz; «Me interesan las que dejen»; los soldados andando en zigzag con las botellas.
-LÓGICA: no se rompen ni explotan minas porque bajan en paracaídas. No derriban el avión porque trae cerveza. No las recogen todas porque el resto está entre minas.
-MOMENTO ESPECIAL: seiscientos paracaiditas abriéndose a la luz de la luna; y al amanecer, el campo brillando con el caminito apagado.
+PISTA FALSA: que quiera emborracharlos. PISTAS BUENAS: «Me interesan las que dejen»; caen más lejos la segunda noche; los soldados van en zigzag (NO enseñarlo en grande antes de «Resulta que…»).
+LÓGICA: no derriban el avión porque trae cerveza. En la avioneta solo cabe él, así que no puede sacarlos. Nadie vigila las minas porque todos miran al cielo con el vaso en la mano. Las botellas no se rompen ni explotan minas porque bajan en paracaídas. La segunda noche las tira más cerca de los suyos para que el camino salga entero.
+MOMENTO ESPECIAL: seiscientos paracaiditas abriéndose a la luz de la luna; al amanecer, el campo brillando menos la raya.
+NO HACER junto al 104 «El reloj» (también minas y campamento tomado sin lucha).
+COPIAS: 4 búsquedas en español y 2 en inglés en YouTube, ninguna igual. TikTok sin mirar.
