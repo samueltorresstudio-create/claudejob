@@ -87,9 +87,9 @@ def suelo(C, x, y, h=0): q = un(C, x, y, 1); t = (h - C[1]) / (q[1] - C[1]); ret
 def suelto(C, k, p, rot=0, s=1, o={}, **x): return dict(dict(who='ob', id='%s%d' % (k, rn.randint(0, 9999)), ob2=dict(k=k + '111', **o), foot=p, H=1.46 * s, rot=rot, zBias=.3, noContacto=1, sinSil=1), **x)
 # ---- E1 · frase 4: el general, tan a gusto en su hamaca; detrás, la base
 PE1, LE1 = (.12, 1.50, 7.7), (.05, 1.86, 0); CE1 = cam(PE1, LE1, 47)
-SE1 = [.12, .30, 2.92]; TUMBA = dict(hip=[0, 0], L=[690, -880], R=[500, -800], rotL=70, rotR=78, kneeOut=.15)
+SE1 = [.12, .30, 2.92]; TUMBA = dict(hip=[0, 0], L=[590, -900], R=[420, -810], rotL=70, rotR=78, kneeOut=.15)
 def e1(C): return [per(C, 'ge', SE1, ('l', -.72, 1.20), ('l', .66, 1.36), 'k_carcajada', (.2, 0), lean=-24, n=dict(tilt=14), legIK=TUMBA, noContacto=1, oL=O('coco', 1.05, -4), oR=dict(k='nada')),
-    per(C, 'ay', [1.30, 0, -.3], ('l', -.34, .86), ('l', .24, .96), 'k_deadpan', (-.6, .1), oL=O('libreta', .95, -6), oR=dict(k='nada')),
+    per(C, 'ay', [1.02, 0, 1.75], ('l', -.20, 1.16), ('l', .26, 1.02), 'k_deadpan', (-.6, .1), oL=O('libreta', .95, -6), oR=dict(k='nada')),
     suelto(C, 'coco', suelo(C, 330, 1555), 0, .85, o=dict(so=1, gi=-78)), suelto(C, 'coco', suelo(C, 150, 1700), 0, .9, o=dict(so=1))]
 MA1 = [[-1.9, 0, 3.6, .9, 0, .3, 0, 1], [1.95, 0, 3.4, .9, 0, 1.2, 0, 1]]
 plano('E1', PE1, LE1, 47, e1, luna=[-.30, .62, -1, .9], luzD=[-.55, .62, .50], matas=MA1, gramo=[.66, 0, 4.25, .72])

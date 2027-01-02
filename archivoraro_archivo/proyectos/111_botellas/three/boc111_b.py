@@ -40,15 +40,14 @@ def e5(C):
     return [per(C, 's02', f1, ('w', a), ('w', b), 'k_esfuerzo', (-1, 0), id='s02sinA', rot=-19, lean=-4, n=dict(tilt=-6, yaw=-.42), oL=NADA, oR=NADA, noContacto=1, zBias=.12, libre=[[*a, .17], [*un(C, 190, 950, 3.8), .16], [*b, .20], [*m, .15]], legIK=dict(hip=[10, 0], L=[170, -250], R=[420, -150], rotL=-40, rotR=-64, kneeOut=.5)),
             per(C, 's07', f2, ('l', -.62, 1.62), ('l', .66, 1.36), 'k_mareado', (.3, 0), rot=-27, n=dict(tilt=-10), oL=NADA, oR=NADA, noContacto=1, legIK=dict(hip=[0, 0], L=[60, -210], R=[250, -120], rotL=-30, rotR=-36, kneeOut=.6)),
             suelto(C, 'golpe', un(C, 205, 700, 4.2), 10, 1.05, plano=1, zBias=3), suelto(C, 'golpe', un(C, 1005, 900, 5.95), 30, .80, plano=1, zBias=3),
-            suelto(C, 'antifaz', un(C, 560, 455, 3.9), 24, .95, plano=1, zBias=3)] + [
-            suelto(C, 'estrella', un(C, x, y, 3.9), r, q, plano=1, zBias=3) for x, y, r, q in [(300, 455, -16, .66), (420, 520, 12, .46), (60, 540, -30, .52), (665, 640, 26, .42), (775, 575, -10, .46), (890, 600, 14, .50), (965, 690, 30, .38)]]
-plano('E5', P, L, 52, e5, antorchas=0, lampP=.15, hide=['interior', 'hamaca'], luna=[.35, .42, -.85, 1.5], luzD=[.42, .62, .40], hemiI=1.7, solI=2.1, entI=.9, focos=[[[-.2, 2.6, 2.4], '#6f9dff', 15, 8], [[1.6, 2.2, .2], '#6f9dff', 13, 7], [[-.4, .9, 3.0], '#6f9dff', 9, 7]],
+            suelto(C, 'antifaz', un(C, 560, 455, 3.9), 24, .95, plano=1, zBias=3)]
+plano('E5', P, L, 52, e5, antorchas=0, lampP=0, hide=['interior', 'hamaca'], luna=[.35, .42, -.85, 1.5], luzD=[.42, .62, .40], hemiI=1.7, solI=2.1, entI=.9, focos=[[[-.2, 2.6, 2.4], '#6f9dff', 15, 8], [[1.6, 2.2, .2], '#6f9dff', 13, 7], [[-.4, .9, 3.0], '#6f9dff', 9, 7]],
       palB=[[TA[0], TA[2], 2, 1.0, .95, .03, .60, .42], [TB[0], TB[2], 0, 2.9, .95, -.02, .56, -.25]], cocos=[[*un(CE5, 500, 200, 4.3), .8], [*un(CE5, 800, 330, 4.8), .8], [*un(CE5, 90, 440, 4.4), .8], [*suelo(CE5, 830, 1660, .13), .9], [*suelo(CE5, 330, 1730, .13), .9]],
       matas=[[*un(CE5, x, y, z), q, a, b, c, 2] for x, y, z, q, a, b, c in [(760, 480, 4.6, .42, .6, .4, .8), (300, 210, 4.4, .40, 1.2, 2.0, .3), (930, 330, 5.4, .42, .2, 1.1, 2.1), (560, 170, 4.9, .40, 2.0, .2, .9)]])
 # ---- E6 · frase 9: el general reparte faroles de un carro; la cola, cada uno con el suyo encendido
 P, L = (.10, 2.30, 4.9), (.05, .78, -5.1); CE6 = cam(P, L, 50)
 def e6(C):
-    Q = [('s07', 838, 6.7, 0, 'k_contento'), ('s03', 992, 7.7, 0, 'k_sorpresa'), ('s12', 560, 9.3, .92, 'k_contento'), ('s09', 742, 9.4, .94, 'k_contento'), ('s01', 912, 9.5, .92, 'k_sorpresa')]; H = un(C, 440, 985, 5.0); out = []
+    Q = [('s07', 850, 6.7, 0, 'k_contento'), ('s03', 992, 7.7, 0, 'k_sorpresa')]; H = un(C, 440, 985, 5.0); out = []
     for q, x, z, y, f in Q:
         ft = pie(C, x, z, y); m = (.36, 2.12) if y else (.40, 1.12)
         out += [dict(who=q, id=q, foot=ft, look=[-.5, 0], zBias=.3, face=f, n=dict(ex=OJ), pose=dict(L=dict(d=N['libre'](q, -.36, .86, 'L'), hand='fist', front=1), R=dict(d=N['libre'](q, *m, 'R'), hand='fist', front=1)), oL=NADA, oR=NADA, **(dict(noContacto=1) if y else {})), farol(C, manoP(C, ft, *m), 1.15 if y else 1.2)]
@@ -68,9 +67,9 @@ plano('E7', P, L, 54, e7, bunker=1, selva=0, base=0, hemiI=.95, solI=.0, entI=.3
 # ---- M1: desde el avión, todo negro, y una sola lucecita
 A1 = [13, 150, 232]; a1 = lambda x, y, z: [A1[0] + x, A1[1] + y, A1[2] + z]
 P, L = a1(-.80, -2.35, 3.7), a1(-.28, -4.95, -3); CM1 = cam(P, L, 58)
-def m1(C): return [per(C, 'bo', a1(.22, -5.06, .0), ('l', -.76, 1.34), ('l', .46, .98), 'k_sorpresa', (-.3, 0), nuca=1, legIK=MONTA, noContacto=1, zBias=.95, oL=O('botella', 1.0, 8, ag='cuello'), oR=NADA), brillo(C, [LU[0], 2, LU[2]], 22, .95)]
-LU = [-1, 0, 4]; print('  luz en', pr(CM1, LU)[:2], file=sys.stderr)
-plano('M1', P, L, 58, m1, avion=dict(p=A1), selva=1, base=0, antorchas=0, bomba=dict(p=[.22, -4.62, 0], r=[.04, pi + .98, 0], cuelga=1.3), faroles=[[LU[0], LU[2], 1.5, 17], [LU[0], LU[2], 1.2, 9]], luna=[-.18, .16, -.95, 1.5], luzD=[-.3, .5, -.7], hemiI=.13, solI=.10, entI=.34, marI=.24, niebla=6, far=5000, dof=0, cielo=dict(top='#03061a', mid='#071236', hor='#12295f'), focos=[[a1(.2, -2.2, .8), '#ffb468', 12, 7], [a1(-1.4, -3.6, 1.6), '#7fb0ff', 7, 6]])
+def m1(C): return [per(C, 'bo', a1(.22, -5.06, .0), ('l', -.76, 1.34), ('l', .46, .98), 'k_duda', (-.9, -.9), lean=-5, legIK=MONTA, noContacto=1, zBias=.95, oL=O('botella', 1.0, 8, ag='cuello'), oR=NADA, n=dict(tilt=-9)), brillo(C, [LU[0], 2, LU[2]], 15, 1)]
+LU = [-14, 0, 22]; print('  luz en', pr(CM1, LU)[:2], file=sys.stderr)
+plano('M1', P, L, 58, m1, avion=dict(p=A1), selva=1, base=0, antorchas=0, bomba=dict(p=[.22, -4.62, 0], r=[.04, pi + .98, 0], cuelga=1.3), faroles=[[LU[0], LU[2], 1.3, 6]], luna=[-.18, .16, -.95, 1.5], luzD=[-.3, .5, -.7], hemiI=.09, solI=.05, entI=.30, marI=.24, niebla=6, far=5000, dof=0, cielo=dict(top='#03061a', mid='#071236', hor='#12295f'), focos=[[a1(.2, -2.2, .8), '#ffb468', 12, 7], [a1(-1.4, -3.6, 1.6), '#7fb0ff', 7, 6]])
 # ---- M3: la bomba baja justo al centro de la diana de faroles
 T = (0, 0, -5); HB = 66
 P = (.22, HB + 4.0, T[2] + 1.9); L = (.10, HB + 4.0 - math.cos(rad(15)) * 10, T[2] + 1.9 - math.sin(rad(15)) * 10); CM3 = cam(P, L, 70, 0, (0, 0, -1))

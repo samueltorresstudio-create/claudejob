@@ -56,10 +56,10 @@ window.EXTRA111B = { tres({ E, Y, U, std, txt }) {
       // ruedas
       const x = -.12, z = s * .56, R = .50; o.tor([x, R, z], R - .03, .034, 'caH', [0, 0, 0]); o.tor([x, R, z], R - .085, .034, 'caY', [0, 0, 0]); for (let i = 0; i < 10; i++) { const a = i * PI / 5; o.cyl([x, R, z], [x + Math.cos(a) * (R - .08), R + Math.sin(a) * (R - .08), z], .020, 'caR', .016, 8); } o.cyl([x, R, z - .07], [x, R, z + .07], .085, 'caY', .085, 20); o.cyl([x, R, z + s * .07], [x, R, z + s * .10], .045, 'caH', .03, 16);
       // varas y postes
-      o.cyl([.75, .72, s * .30], [1.75, .86, s * .30], .030, 'caM', .026, 10); o.cyl([1.55, .83, s * .30], [1.80, .868, s * .30], .038, 'caR', .038, 12); o.cyl([s * .80, .75, 0], [s * .80, 3.0, 0], .032, 'caM', .028, 10); }
-    o.cyl([-.12, .50, -.56], [-.12, .50, .56], .035, 'caH'); o.cyl([-.98, 3.0, 0], [.98, 3.0, 0], .034, 'caM', .034, 10); for (const s of [-1, 1]) o.ell([s * .99, 3.0, 0], [.055, .055, .055], 'caR'); o.cyl([.75, 0, .2], [.72, .72, .2], .03, 'caM'); o.fin(null, C);
+      o.cyl([.75, .72, s * .30], [1.75, .86, s * .30], .030, 'caM', .026, 10); o.cyl([1.55, .83, s * .30], [1.80, .868, s * .30], .038, 'caR', .038, 12); o.cyl([s * .80, .75, 0], [s * .80, 3.5, 0], .032, 'caM', .028, 10); }
+    o.cyl([-.12, .50, -.56], [-.12, .50, .56], .035, 'caH'); o.cyl([-.98, 3.5, 0], [.98, 3.5, 0], .034, 'caM', .034, 10); for (const s of [-1, 1]) o.ell([s * .99, 3.5, 0], [.055, .055, .055], 'caR'); o.cyl([.75, 0, .2], [.72, .72, .2], .03, 'caM'); o.fin(null, C);
     const pon = (x, y, z, s, r = 0, e = 0) => { const f = G.farol(); f.position.set(x, y, z); f.rotation.set(0, r, e); f.scale.setScalar(s); C.add(f); f.traverse(q => { if (q.isSprite) q.material.opacity = .42; }); };
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) pon(-.68 + i * .272 + .03 * (j % 2), .78 + .03 * ((i * 2 + j) % 3), -.26 + j * .26, .95, i + j, .05 * ((i + j) % 3 - 1)); for (let i = 0; i < 4; i++) pon(-.62 + i * .41, 2.50, 0, 1.0, i, 0);
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) pon(-.68 + i * .272 + .03 * (j % 2), .78 + .03 * ((i * 2 + j) % 3), -.26 + j * .26, .95, i + j, .05 * ((i + j) % 3 - 1)); for (let i = 0; i < 4; i++) pon(-.62 + i * .41, 3.0, 0, 1.0, i, 0);
   }
   // ================= PALMERAS SUELTAS Y COCOS =================
   const PB = [], CO = []; const coco = (() => { const g = new T3.SphereGeometry(.15, 20, 16); g.scale(1, 1.15, 1); return g; })();

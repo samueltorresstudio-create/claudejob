@@ -10,5 +10,5 @@ Pintar: `bash three/r_b.sh E3,M1 2` (taller w111b). Planos en `boc111_b.py`, pie
 - `selva111.js` línea 76: el núcleo de los faroles lleva `depthTest:false` y se pinta encima de la bomba. En M3 lo esquivo quitando los que caen debajo; en movimiento habrá que recalcular o poner `depthTest:true`.
 - `k_dolor` no existe en `pjn.js`: sale cara de `k_deadpan`. Para el golpe se usa `k_esfuerzo`.
 - Un farol en `oL`/`oR` sale apagado de noche (se le multiplica el azul): usar el suelto `farolL`.
-## Pendiente de E6
-- La bola roja de la barra del carro cae en la nariz de `s12` y los faroles colgados pisan el salacot: bajar `s` del carro no, subir la barra (3,0 → 3,4) y mover `s12` de 560 a 600.
+## E6 arreglada por el director (02-01-2027)
+- Barra del carro a 3,5 m y faroles colgados a 3,0; fuera los tres del fondo que flotaban. Al animar, la cola larga va detrás, con los pies en el suelo y sin tapar caras.

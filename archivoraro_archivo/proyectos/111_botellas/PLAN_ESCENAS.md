@@ -35,3 +35,10 @@ E7: negro; se enciende un farol, y otro, y están los trescientos mejilla con me
 
 ## Sonido
 `audio/BANCO.md`. Música desde 0, `musica_corte` hasta «clinc» (46,46), silencio, `bum`, y vuelve baja en C1.
+
+## Arreglos del crítico para cuando se anime (los bocetos ya se enseñaron sin ellos)
+- F1: la bomba con el basurero, colgada de sus barras DENTRO de la compuerta, no flotando fuera. F3: que se vea el volante que suelta. F2: el vidrio, menos verdoso, que no parezca cerveza.
+- E4: fuera las notas musicales (símbolo encima). E5: la cara, aplastada de verdad contra el tronco; sin estrellitas. E6: cola larga, pies en el suelo, caras a la vista.
+- M3: los faroles se amontonan en la puerta; que no parezca una diana dibujada. M4: que se vea la puerta al quedar tapada.
+- E7: más apretados, menos suelo, la tierra de la puerta a la vista.
+- El gentío pintado del fondo del búnker, SIEMPRE con caras blancas en sombra azulada (salía con caras oscuras y ojos blancos: queda fatal y ofende).
