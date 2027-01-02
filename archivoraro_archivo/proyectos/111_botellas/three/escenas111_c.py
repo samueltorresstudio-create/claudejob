@@ -249,7 +249,7 @@ def faroles_c(t, s):
     if not HOM_c:
         HOM_c.extend(gente_c(c2_c(T_W_c + .1), lambda q: T_W_c + .40 * (.88 * q["u"] + .12 * q["e"]), (T_W_c + .75, T_CON_c - .05), 6))
         for b, X, Y in ((T_L1_c, 300, 1110), (T_L2_c, 640, 1640)): q = min(HOM_c, key=lambda q: math.dist(pr(c2_c(T_W_c), (q["x"], 0, q["z"]))[:2], (X, Y)) + 9999 * (q["t0"] < T_W_c)); q.update(t0=b, sale=T_W_c + .2, tam=1.15, bri=1.15, solo=1)      # los dos primeros, solos
-    t = par_c(t); cer = ss(150, 50, CAM[1]); vis = ss(8, 24, CAM[1]); suel = ss(14, 30, CAM[1]); ap = ss(NOH_c - .1, T_CON_c - .05, t); solo = 1 - ss(T_W_c, T_W_c + .2, t)
+    t = par_c(t); cer = ss(150, 50, CAM[1]); vis = ss(8, 24, CAM[1]); suel = .8 * lin(8, 34, CAM[1]) + .2 * ss(14, 30, CAM[1]); ap = ss(NOH_c - .1, T_CON_c - .05, t); solo = 1 - ss(T_W_c, T_W_c + .2, t)
     F = luces_c(HOM_c, CAM, t, lerp(38, 84, cer), lerp(13, 24, cer), lambda w: lerp(lerp(.60, .24, cer), .07, w) * suel)
     for q in F: q[2] = round(q[2] * vis * (1 + .5 * solo), 3); q[4] = round(q[4] * (1 + .8 * solo), 1); q[5] = round(q[5] * (1 + .5 * solo), 1)
     F.append([DI_a2[0], DI_a2[2], 0, round(lerp(16, 26, ap), 1), 1, 1, round((.08 * ss(T_W_c + .3, CAE_c, t) + .20 * ap) * suel, 3)]); gr = ss(T_BOM_c - .3, T_CON_c - .05, t) * vis
