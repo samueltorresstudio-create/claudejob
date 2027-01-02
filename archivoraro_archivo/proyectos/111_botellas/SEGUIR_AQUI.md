@@ -1,7 +1,10 @@
 # ⛔ ESTADO AL 02-01-2027, 11:20 (Madrid): RONDA 2 CASI CERRADA
 - Visto el vídeo entero a media resolución (hojas `revision/pase1_1…4.jpg`). Aprobado: avión (A2), base (B), a oscuras, puerta, BUM y búnker (C). Sonido casado de 0 a 65,2 s (−15 LUFS), medido, no oído.
-- Gancho, ronda 3: cristal incoloro, las botellas se ven vacías; la gota es lo único color cerveza. El crítico da por resueltas las tres quejas del usuario; NO PASA todavía por cinco retoques cortos (gorra f148, entrada al avión f133, gota f124, volante f166, ojo f398).
-- En marcha: A = esos cinco retoques · B = nuca del general (parecía cara marrón), soldado rosado, empalme 34,5, saltos de postura 21,9–22,4 · C = momento especial: los faroles iban en ocho hileras como collares; tienen que parecer trescientos hombres corriendo (también el tramo 5 de A2).
+- Gancho: el crítico dice PASA (tercer juicio). Mejora en marcha (animador A): que se vean hundirse los barcos en «nos hunden los barcos» (6,6–7,7 s), con un viaje de cámara por el hueco; si queda peor, se deja como estaba (commit 3e4e6f0).
+- Base (B): retocada y pintada entera a media resolución, sin saltos; la está mirando el revisor.
+- Segunda mitad: el revisor pidió once arreglos; los tres del avión hechos, los demás los tiene el animador C. Faroles nuevos (gente corriendo) aprobados. Manos sin dedos en todo el vídeo (comprobado en los datos).
+- Sonido: el sonidista recoloca los golpes que han cambiado.
+- OJO al pintar el final: `render111.js` solo repinta si cambian los DATOS de un fotograma, no si cambia el dibujo o el código. Usar un taller NUEVO y vacío.
 - Falta: pase entero en movimiento → revisor → arreglos → crítico del gancho otra vez → render final (`three/reanudar.sh TALLER`) → comprobador → portada → entregar. Textos: `textos/publicar_111_botellas.txt`. Portada decidida: fotograma 0 con cámara más abierta, el basurero riendo sin guiño, botellas enormes transparentes (una con «CERVEZA» legible), capitán gritando detrás, sin rótulo ni luces en la selva.
 - Comprobador de escena: PRISAS del gancho (cámara 70 m/s) sale porque la escena es una caída desde un avión; decidir mirando el movimiento, sin tocar el comprobador.
 - Máquina: no más de 4 navegadores en total (con 7 se quedó sin memoria).
