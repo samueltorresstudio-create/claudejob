@@ -166,6 +166,7 @@ def colas_c(t, s):
         pj(s, w, w, f, dict(rap=1.5, c=C_ + [(sus + .04 * i, "k_susto"), (T_CLA_c + .02, "k_sorpresa"), (T_ECH_c - .02, "k_panico" if i % 3 else "k_histerico")], L=L_, R=R_,
             le=lim_c([(0, -9), (ent + .6, 3), (tl, 6), (tl + .2, -3)]) + [(sus + .04 * i, -7), (T_CLA_c, 6), (T_ECH_c, -5), (T_ECH_c + .1, 5 - 10 * (i % 2))], ti=ti + lim_c([(tl, 9), (tl + .35, -6)]) + [(ESA_c + .1 * i, 7), (sus + .04 * i, -11), (T_CLA_c, 9), (T_ECH_c, -8 + 16 * (i % 2))], lk=lim_c([(0, (-.8, .1)), (tl + .05, (.6, -.2)), (tl + .4, (r, 0))]) + ([(T_ROB_c + .12, (-.1, -.9)), (T_ROB_c + .42, (-.7, -.3))] if solo else [(ESA_c, ((.9, .1) if i > 2 else (-r, .1)))]) + [(sus + .04 * i, (-.2, .95)), (T_CLA_c - .05, (-.3, -.8)), (T_CLA_c + .14, (.7 - 1.4 * (i % 2), 0)), (T_ECH_c, (0, 0))], imp=lim_c([(tl, -.07)]) + [(sus + .04 * i, .09), (T_CLA_c + .2, -.06), (T_ECH_c, .09)]),
             legs=lg, air=max(0, y), noContacto=1 if co else None, n2=dict(ex=OJ), oL=NO_c, oR=NO_c)
+        if w in ("s11", "s09", "s01") and 1234 <= round(t * FPS) <= 1264: s.ch[-1]["dentro"] = 1      # la antorcha les ponía la cara rosada: blanco neutro
         if t >= tl: farol_c(s, w, P, 1.18 * (1 + .45 * golpe(t, tl, 9, 26)), 10 * math.sin(t * 8 + i) + (16 * math.sin(t * 19 + i) if co else 0))
         if co and i < 3: s.ex["focos"].append([r3(P), '#ffae50', 7, 5])
     for k in range(NF_c):      # los faroles que van de mano en mano
@@ -447,3 +448,14 @@ def bunker_c(t, s):
         suelto(s, "tie_c", "tierra", un(CAM, x, y, z), 2 * golpe(t, a + .46, 6, 16), 1, o=dict(u=round(lin(a, a + .80, t), 3), m=round(m + .10 * golpe(t, a + .46, 8, 22) * (m >= 1), 3)), plano=1, zBias=3)
     if t > TEM_c[0]: sacude(s, TEM_c[0], 7, 12, .5); sacude(s, TEM_c[1], 7, 14, .5)
 FC6 += [bunker_c]
+# ================= DESPUÉS DE LOS MUELLES (para no mover nada más) =================
+if "mueS_c" not in globals(): mueS_c = muelles
+def muelles(Fs):      # tercer golpazo, f1171-1178: la cabeza sigue pegada al tronco hasta que el coco le da en el casco y lo despega; en f1179 ya está donde estaba
+    F = mueS_c(Fs)
+    for n in range(1171, min(1179, len(F))):
+        for h in F[n]["chars"]:
+            if h.get("id") == "s18": h["foot"] = r3([h["foot"][0] + kl(n, [(1170, 0), (1171, .05), (1173, .09), (1174, .125), (1176, .125), (1178, .115), (1179, 0)])] + list(h["foot"][1:]))
+    for n in range(1178, min(1200, len(F))):      # al despegarse, la cara recupera la forma de golpe, con un rebote
+        for h in F[n]["chars"]:
+            if h.get("id") == "s18" and "apl" in h["n"]: h["n"]["apl"] = [h["n"]["apl"][0], round(kl(n, [(1177, .888), (1178, .8), (1179, .42), (1180, .02), (1181, .16), (1182, .05), (1183, 0), (1200, 0)]), 3)]
+    return F
