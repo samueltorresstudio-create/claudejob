@@ -1,4 +1,4 @@
-111 · «LAS BOTELLAS» · v5 (02-01-2027). Falta su sí.
+111 · «LAS BOTELLAS» · v6 (02-01-2027). Falta su sí.
 PEDIDO DEL USUARIO (02-01-2027): «Haz el guion al estilo de los últimos vídeos como el de la casa y eso. Pero también como el titiritero pero sin verás. También copia cosas del vídeo original».
 ORIGEN: «Why WW2 American Bomber Crews Threw Beer Bottles at Japan», War Zone, 11 M, https://www.youtube.com/shorts/otHCGk2tjG8. NO visto entero (YouTube pide «no eres un robot»): solo sus 3 fotogramas y las fuentes del hecho real (theamericanwarrior.com, anzacportal.dva.gov.au).
 COPIADO DEL ORIGINAL: botellas de cerveza vacías tiradas desde un bombardero; silban como bombas al caer; el enemigo corre a esconderse y no duerme; la selva de palmeras vista desde arriba; el soldado con la botella en la mano; la botella cayendo desde muy alto.
@@ -9,22 +9,23 @@ PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
 Bombardeó al enemigo con seiscientas botellas de cerveza… vacías.
 [angry] Su capitán suelta los mandos: «¡Nos están hundiendo los barcos… y tú tirando la basura!»
 Pero él, sentado en la única bomba que les queda, sopla otra y escucha: [deadpan] «Esta desafina.»
-Abajo, escondido en la selva, un cañón hunde un barco cada mañana, y su general duerme a pierna suelta: «¡Aquí no nos encuentra nadie!»
-Hasta que oye silbar una bomba. Trescientos soldados corren en calzoncillos, se apretujan en el búnker… y clinc.
-El general recoge la botella y se cae de la risa: [laughing] «¡Tiran a ciegas! ¡Aquí no nos encuentra nadie!»
+Abajo, la base que los hunde está tan escondida en la selva que su general se mece en la hamaca: «¡Aquí no nos encuentra nadie!»
+Hasta que oye silbar una bomba. Trescientos soldados corren a apretujarse en el búnker… y clinc.
+El general recoge la botella, muerto de risa: [laughing] «¡Tiran a ciegas! ¡Aquí no nos encuentra nadie!»
 Pero a los diez minutos silba otra, y como no saben si es botella o bomba… corren siempre.
-[curious] «Basurero, ¿los quieres dejar sin dormir?» [calm] «Eso también.»
-A la semana, harto de que se estampen contra las palmeras, el general le da un farol a cada uno.
-Esa noche silba otra, corren los trescientos… y no suena clinc.
+[curious] «Basurero», le dice el capitán, «¿los quieres dejar sin dormir?» [calm] «Eso también.»
+A oscuras se estampan contra las palmeras, así que el general reparte trescientos faroles.
+Esa noche silba una botella, corren todos… y lo siguiente que cae no hace clinc.
 ¡BUM! Justo en la puerta del búnker.
-[serious] Resulta que, desde arriba, la selva era toda negra… hasta que trescientas lucecitas corrieron al mismo sitio.
+[serious] Resulta que, desde arriba, la selva era toda negra… hasta que trescientos faroles corrieron al mismo sitio.
 Como no encontraba su escondite… los mandó a esconderse.
 Dentro, con la puerta tapada, el general pregunta cuándo vendrán a sacarlos.
 [deadpan] «Mi general… aquí no nos encuentra nadie.»
 =====
 PORQUÉ ESCONDIDO: no quiere que no duerman, quiere ver ADÓNDE corren. PISTA FALSA: dejarlos sin dormir (es lo que pasa en el original). PISTAS BUENAS: no suelta la bomba, se sienta encima; «Eso también».
 NO ENSEÑAR ANTES DE TIEMPO: las luces vistas desde el avión. El reparto de faroles se ve solo a ras de suelo.
-LÓGICA: ¿por qué siguen corriendo? Hasta que cae no se sabe si es botella o bomba. ¿Por qué no duermen en el búnker? No caben, están como sardinas. ¿Por qué encienden luces? El general cree que tiran a ciegas. ¿Y los de dentro? La bomba solo tapa la puerta: quedan encerrados con su cañón.
+LÓGICA: ¿por qué siguen corriendo? Hasta que cae no se sabe si es botella o bomba. ¿Por qué no duermen en el búnker? No caben, están apretujados. ¿Por qué encienden luces? El general cree que tiran a ciegas: enseñar botellas cayendo por TODA la selva. ¿Cómo apunta? Primero cae una botella, corren con los faroles, él lo ve y solo entonces suelta la bomba. ¿Y los de dentro? La bomba solo tapa la puerta: quedan encerrados.
+CRÍTICO sobre la v5: NO PASA por dos frases (la bomba silbaba antes de ver las luces; un cañón se delata al disparar), «con esas dos corregidas, por mí pasa». La v6 las corrige, presenta mejor el mote y cambia «lucecitas» (era del 86); no la ha releído.
 MOMENTO ESPECIAL: la selva negra desde el avión; se encienden trescientas lucecitas, corren haciendo caminos y se juntan en un punto; la bomba baja silbando justo ahí.
 
 
