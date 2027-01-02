@@ -78,7 +78,8 @@ plano('F2', P2, L2, 56, lambda C: [], roll=9, selva=1, base=0, luna=[-.72, .34, 
 # ---- F3 · 3 s: la cámara sube y entra por la compuerta: el capitán ha soltado los mandos
 P3, L3 = av(-.15, -.62, .55), av(.10, -.38, -4); R3 = 12; C3 = cam(P3, L3, 62, R3)
 S3 = av(.16, -1.10, -2.62)
-def f3(C): return [per(C, 'ca', S3, ('w', av(-1.12, .44, -2.56)), ('l', .70, 1.30), 'k_histerico', (0, .1), lean=-5, buf=1, n=dict(tilt=-7), libre=[[*av(-1.12, .44, -2.56), .25]], oL=dict(k='nada'), oR=dict(k='nada'), legIK=dict(hip=[0, 10], L=[-60, 0], R=[90, 0], kneeOut=.3))]
+M3a = un(C3, 92, 500, 2.9)   # donde agarra la cuaderna: la mano, entera dentro del cuadro
+def f3(C): return [per(C, 'ca', S3, ('w', M3a), ('l', .70, 1.30), 'k_histerico', (0, .1), lean=-5, buf=1, n=dict(tilt=-7), libre=[[*M3a, .25]], oL=dict(k='nada'), oR=dict(k='nada'), legIK=dict(hip=[0, 10], L=[-60, 0], R=[90, 0], kneeOut=.3))]
 CJ3 = [dict(p=[.84, -1.10, -3.55], r=[0, -.25, 0]), dict(p=[.80, -.73, -3.60], r=[0, .15, 0]), dict(p=[-.86, -1.10, -3.9], r=[0, .2, 0]), dict(p=[-.62, -.90, -2.35], r=[.35, .5, .42]), dict(p=[.66, -1.02, -2.20], r=[-.45, -.35, -.30])]
 CH3 = [bot(C3, *q) for q in [(300, 1500, 1.9, 110, 10), (180, 1290, 2.2, 60, 0), (760, 1560, 1.7, 205, 10), (880, 1380, 2.1, 150, 0), (520, 1700, 1.3, 195, 20), (960, 1700, 1.25, 240, 10), (130, 1690, 1.15, 160, 20), (380, 1830, 1.0, 215, 15)]]
 plano('F3', P3, L3, 62, f3, roll=R3, avion=dict(p=AV), luna=lunaEn(C3, 600, 660, 1.5), cajas=CJ3, botellas=CH3, nubesP=[un(C3, x, y, 90) + [90, .9, i, '#6f93dc'] for i, (x, y) in enumerate([(200, 1750), (620, 1850), (1000, 1760)])], luzD=[-.35, .35, -.85], azul=.75, hemiI=1.1, **AIRE)
@@ -97,19 +98,19 @@ PE2, LE2 = (.03, .95, 1.35), (0, 1.66, -6); CE2 = cam(PE2, LE2, 54)
 NA = dict(k='nada')
 def e2(C):   # fila, x, altura, z, cara: delante 3 enteros y 2 medio paso atrás; detrás, montados unos encima de otros hasta el techo; lo que queda lo llena el fondo pintado
     F = [('s03', -.66, 0, -4.50, 'k_miedo'), ('ge', .01, 0, -4.44, 'k_susto'), ('s06', .69, 0, -4.50, 'k_panico'), ('s08', -1.36, 0, -4.90, 'k_susto'), ('s04', 1.40, 0, -4.90, 'k_susto'),
-         ('s02', -1.02, .62, -5.10, 'k_panico'), ('ay', -.35, .68, -5.12, 'k_deadpan'), ('s07', .35, .62, -5.10, 'k_miedo'), ('s12', 1.04, .66, -5.10, 'k_panico'),
-         ('s01', -1.22, 1.12, -5.34, 'k_miedo'), ('s18', -.66, 1.16, -5.36, 'k_susto'), ('s11', .0, 1.14, -5.34, 'k_miedo'), ('s15', .64, 1.12, -5.36, 'k_panico'), ('s13', 1.24, 1.12, -5.34, 'k_miedo'),
-         ('s14', -.94, 1.58, -5.44, 'k_susto'), ('s09', -.33, 1.60, -5.44, 'k_rabia'), ('s17', .33, 1.60, -5.44, 'k_miedo'), ('s05', .94, 1.56, -5.44, 'k_sorpresa')]
+         ('s02', -1.02, .62, -5.02, 'k_panico'), ('ay', -.35, .68, -5.04, 'k_deadpan'), ('s07', .35, .62, -5.02, 'k_miedo'), ('s12', 1.04, .66, -5.02, 'k_panico'),
+         ('s01', -1.22, 1.12, -5.17, 'k_miedo'), ('s18', -.66, 1.16, -5.19, 'k_susto'), ('s11', .0, 1.14, -5.17, 'k_miedo'), ('s15', .64, 1.12, -5.19, 'k_panico'), ('s13', 1.17, 1.12, -5.17, 'k_miedo'),
+         ('s14', -.94, 1.58, -5.25, 'k_susto'), ('s09', -.33, 1.60, -5.25, 'k_rabia'), ('s17', .33, 1.60, -5.25, 'k_miedo'), ('s05', .94, 1.56, -5.25, 'k_sorpresa')]
     out = []
     for i, (w, x, y, z, f) in enumerate(F):
         k = dict(n=dict(tilt=round(-5 * x + (3 if i % 2 else -3), 1)))
         if y: k.update(noContacto=1, corteP=[[-1, y + .42, z], [1, y + .42, z]])
         if w != 's03': k.update(oL=NA, oR=NA)
         look = (round(-.35 * x, 2), .75)
-        out.append(per(C, w, [x, y, z], ('l', -.22, .74), ('l', .22, .74), f, look, **k) if y else vec(w, x, z, look, face=f, **k))
+        out.append(per(C, w, [x, y, z], ('l', -.22, .74), ('l', .22, .74), f, look, **k) if y or w in ('s08', 's04') else vec(w, x, z, look, face=f, **k))
     return out
-GB2 = suelo(CE2, 540, 1690); B2b = [GB2[0], .20, GB2[2]]
-plano('E2', PE2, LE2, 54, e2, luna=[.55, .8, -1, .9], luzD=[-.45, .62, .62], puerta=1.95, botella=dict(p=B2b, r=giroB(CE2, 112, 12), s=1.55), hide=['hamaca', 'palH', 'gramo'], foco=[9, 60, 3], fx=[dict(t='clinc111', r=1.25, c=[round(v) for v in pr(CE2, [B2b[0], .12, B2b[2]])[:2]])], matas=[[-1.5, 0, -2.2, .8, 0, .4, 0, 1], [1.6, 0, -2.0, .8, 0, 2, 0, 1]])
+GB2 = suelo(CE2, 540, 1690); B2b = [GB2[0], .14, GB2[2]]
+plano('E2', PE2, LE2, 54, e2, luna=[.55, .8, -1, .9], luzD=[-.45, .62, .62], puerta=1.95, botella=dict(p=B2b, r=giroB(CE2, 112, 12), s=1.55), hide=['hamaca', 'palH', 'gramo'], foco=[9, 60, 3], fx=[dict(t='clinc111', r=1.25, c=[round(v) for v in pr(CE2, [B2b[0], .12, B2b[2]])[:2]])], matas=[[-1.8, 0, -2.2, .8, 0, .4, 0, 1], [1.6, 0, -2.0, .8, 0, 2, 0, 1]])
 # ---- M2 · trescientos faroles que corren al mismo punto
 PM2, LM2 = (6, 130, 190), (0, 47, 0); CM2 = cam(PM2, LM2, 60)
 def faroles(n, u0=0, seed=4):   # n faroles en 11 caminos que se curvan y se juntan en la puerta; u0 0 = lejos, 1 = todos en la puerta

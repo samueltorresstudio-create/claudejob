@@ -15,6 +15,7 @@ Los nombres y sitios de aquí ya no cambian. Ejemplos de uso: `three/boc111.py`.
 **Bombardero** (planos escritos en SUS medidas; `av(x,y,z)` las pasa al mundo; está en `AV = [0, 320, 0]`). Morro −z, cola +z, 20 m de largo y 31 de ala:
 - Bodega: z −2,2…2,2, |x| < 1,07, abierta por abajo en y ≈ −1,2; compuertas colgando a los lados. Suelo de tablas delante (z −4,6…−2,26, y −1,10) y detrás (z 2,26…6,4, y −1,02).
 - Cabina: z −7,4…−4,6, suelo y −0,86; asientos (±0,58, −5,55), mandos z −6,06, tablero encendido z −6,5, cristales z −7,4…−5.
+- El vidrio de la botella es transparente: se tiñe de lo que tenga detrás. Para que se vea VACÍA, detrás tiene que haber algo claro (orilla, cielo, luna) y no el camino de brillos del mar, que parece burbujas.
 - Lámparas de jaula en (0, 1,12, ±1,35) y (0, 1,10, −3,55).
 
 ## Claves del estado (todas opcionales)
@@ -31,7 +32,8 @@ Los nombres y sitios de aquí ya no cambian. Ejemplos de uso: `three/boc111.py`.
 | `antorchas` 0…1 · `lamp` · `azul` | fuego de la base · luz cálida de la bodega · luz fría de la luna en cabina y compuerta |
 | `puerta` 0…1,4 | abre las dos hojas del búnker (radianes) |
 | `tapada:1` | montón de tierra que tapa la puerta |
-| `boom:{p,u,luz}` | explosión; `u` 0…1 es el tiempo |
+| `boom:{p,u,luz}` | explosión en capas (humo, fuego rojo, fuego, corazón, humo oscuro, chorros de tierra, polvo del suelo, chispas); `u` 0…1 es el tiempo; `luz` 0,4 va bien (más quema el suelo). Con ella, `antorchas:0` |
+| `obj3:[{k,p,s,r}]` | `terron` (tierra) y `terronC` (piedra): cada uno con su forma irregular (`three/roca111.js`) |
 | `nubesP:[[x,y,z,ancho,opac,cuál,color]…]` | nubes sueltas |
 | `luna:[x,y,z,tam]` · `luzD` · `hemiI` `solI` `entI` · `marI` | luna (dirección; `lunaEn(C,px,py,tam)` la pone en un píxel) · de dónde viene su luz · fuerzas · brillo del mar |
 | `gramo:[x,y,z,escala]` · `matas:[[x,y,z,s,rx,ry,rz,tipo]…]` | mueve el gramófono (sin la clave, está junto a la hamaca) · plantas u hojas sueltas: 0 helecho, 1 mata ancha, 2 hoja de palmera, 3 hoja ancha |
@@ -42,6 +44,8 @@ Los nombres y sitios de aquí ya no cambian. Ejemplos de uso: `three/boc111.py`.
 ## Personajes (alto, cuerpo, pierna en `MD`)
 - `bo` soldado basurero · `ca` capitán (`buf` −1…1: hacia dónde vuela la bufanda) · `ge` general · `ay` ayudante.
 - `s01` gorro azul · `s02` antifaz lila y barba · `s03` calvo con almohada · `s04` rulos · `s05` cepillo de dientes · `s06` gorro naranja y barba · `s07` casco · `s08` antifaz rojo y osito · `s09` gorro de ducha · `s10` gorro de punta y despertador · `s11` manta · `s12` gafas y barba. `nuca:1` = de espaldas.
+- De relleno, para el montón (salen en E2, no en la hoja del reparto): `s13` gorro rojo y bigote · `s14` casco marrón y barba · `s15` antifaz turquesa · `s16` gorro verde de punta y pecas · `s17` rulos negros y bata morada · `s18` tupé negro y gafas.
+- `corteP:[[x,y,z],[x,y,z]]` corta al personaje por esa línea (en el montón de E2, por encima de las piernas). `suelto('coco', …, o=dict(so=1, gi=-78))` = coco en el suelo con su sombra, tumbado. `fx clinc111` admite `r` (tamaño).
 - `suelto(C, objeto, punto, giro, escala)` pone un objeto 2D suelto · `suelo(C, px, py)` da el punto del suelo de ese píxel.
 - `plano=1` en un personaje: mira a la cámara sin achatarse (planos muy picados o contrapicados).
 - Objetos de mano (`oL`/`oR = O(nombre, escala, giro)`): `botella` (`ag:'cuello'`), `caja` (`n` botellas, `inv:1` boca abajo), `coco`, `libreta`, `farol` (`a` encendido), `almohada`, `cepillo`, `oso`, `reloj`.
