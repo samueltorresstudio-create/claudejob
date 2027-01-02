@@ -62,7 +62,7 @@ def pruebas(S):
             if enc and b[2] > 300 and 'L' in l and 'R' in l and l['L'][0] > l['R'][0] + 24 and o and math.dist(P3(c), P3(o)) < .012 and not ok(c, 'PIERNAS'):
                 if b[1] < H + .25 * b[2]: pon(i, 'x', k)
             # P2 DENTRO DE UN VEHÍCULO sin ir sentado en él (105, el gruista; 85: «algunos personajes traspasan el tanque»)
-            cj = [(q[0], q[1], q[2], q[3], q[4], q[5] if len(q) > 5 else 2.4, 'un bulto') for q in s.get('cajas') or []]
+            cj = [(q[0], q[1], q[2], q[3], q[4], q[5] if len(q) > 5 else 2.4, 'un bulto') for q in s.get('cajas') or [] if isinstance(q, (list, tuple))]      # en el 111 «cajas» son las de madera ({p,r}), otra cosa: no cuentan como bultos
             if not cj:
                 for n, (hl, ha, al) in VEH.items():
                     v = s.get(n)
