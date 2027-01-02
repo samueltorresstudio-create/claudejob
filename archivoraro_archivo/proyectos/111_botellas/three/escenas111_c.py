@@ -350,13 +350,25 @@ def bum_c(t, s):
         g = 0
         for a, b in ((JUS_c + .28, .9), (JUS_c + .50, -1.1), (PUE_c - .02, 1.3), (PUE_c + .16, -1.3), (PUE_c + .34, .7)): g += b * hop((t - a) / .17) * (1 if 0 < t - a < .17 else 0)
         s.ex["pos"] = dict(volante=[round(-1.62 + .02 * math.sin(t * 60) * (abs(g) > .05), 3), 2.14, 2.02]); s.ex["rot"] = dict(volante=[-.55, 0, round(g, 3)])
+TAP3_c = 12      # desde este fotograma (1118) sigue la dibujada, ya lejos; con 12, toda la caída es de cristal
+def tapon3_c(t, s):      # la botella de CRISTAL de la lluvia pasa rozando la cámara: la etiqueta llena el cuadro justo en el cambio y nos tiramos detrás de ella
+    f = t * FPS - math.ceil(T_4 * FPS - 1e-6) - 1      # 0 = el primero que ya no es el avión (1113)
+    if not -4.5 < f < TAP3_c - .5: return
+    e = 2.4; k = 960 / math.tan(rad(CAM[6]) / 2); q = kl(f, [(-5, 2500), (-1, 2800), (0, 2800), (1, 1500), (2, 800), (3, 430), (4, 235), (5, 147), (8, 54), (11, 10)]); X = kl(f, [(-5, 620), (0, 540), (11, 560)]); Y = kl(f, [(-5, -3300), (-4, -2400), (-3, -1520), (-2, -560), (-1, 700), (0, 1130), (1, 1330), (2, 1190), (3, 1050), (4, 990), (5, 980), (11, 1010)])
+    a = rad(kl(f, [(-5, -3), (-1, 0), (0, 5.5), (1, 31.5), (11, 291.5)])); g = rad(kl(f, [(-5, -34), (0, -4), (5, 50), (11, 150)])); z = .125 * e * k / q + .0606 * e; _, F_, r, u = ejes(CAM)[:4]
+    A = [r[i] * math.sin(a) + u[i] * math.cos(a) for i in range(3)]; P = [r[i] * math.cos(a) - u[i] * math.sin(a) for i in range(3)]; Zl = [-F_[i] * math.cos(g) + P[i] * math.sin(g) for i in range(3)]; Xl = [A[1] * Zl[2] - A[2] * Zl[1], A[2] * Zl[0] - A[0] * Zl[2], A[0] * Zl[1] - A[1] * Zl[0]]      # eje de la botella, de lado, y hacia dónde mira la etiqueta
+    c = un(CAM, 540 + (X - 540) * (z - .0606 * e) / z, 960 + (Y - 960) * (z - .0606 * e) / z, z); amb(s, botellas=(s.ex.get("botellas") or []) + [[round(v, 4) for v in [c[i] + .092 * e * A[i] for i in range(3)] + [math.atan2(-Zl[1], Zl[2]), math.asin(max(-1, min(1, Zl[0]))), math.atan2(-A[0], Xl[0])]] + [e]])
+    if t < T_4 + 1.5 / FPS:      # los del avión: detrás de la etiqueta no asoma nada; por el culo de cristal, sí se les ve
+        Yb = Y + .5 * q; R = 8000; o = un(CAM, 540, Yb + R, 3); lo, hi = 0, 60
+        for _ in range(30): m = (lo + hi) / 2; A_, B_ = pr(CAM, o), pr(CAM, [o[0], o[1] + m, o[2]]); lo, hi = (m, hi) if math.hypot(A_[0] - B_[0], A_[1] - B_[1]) < R else (lo, m)
+        for h in s.ch: h["libre"] = [v for v in h.get("libre") or [] if pr(CAM, v)[1] > Yb] + ([[round(v, 4) for v in o + [lo]]] if Yb < 1900 else [])
 def tapon_c(t, s):      # de un tirón del avión a la selva: una botella cae pegada a la cámara, tapa TODO el cuadro en el cambio y la cámara se tira detrás de ella
     f = t * FPS - math.ceil(T_4 * FPS - 1e-6)      # 0 = primer fotograma del tramo 4
-    if not -3.5 < f < 12: return
+    if not TAP3_c + .5 < f < 12: return      # hasta ahí va la de cristal (tapon3_c)
     k = 960 / math.tan(rad(CAM[6]) / 2); u = kl(f, [(-4, 12), (1.01, 12), (2, 7.6), (3, 4.2), (4, 2.5), (6, 1.15), (9, .42), (12, .08)]); X = kl(f, [(-3, 620), (0, 540), (2, 540), (12, 560)]); Y = kl(f, [(-3, -1650), (-2, -900), (-1, 250), (0, 760), (1, 960), (2, 1000), (4, 980), (12, 1010)]); d = .46 * 12 / max(.3, u) if f > 1 else .46
     a = 4 + 1.5 * f if f < 1 else 5.5 + 26 * (f - 1); q = [X + 39 * u * math.sin(rad(a)), Y - 39 * u * math.cos(rad(a))]; suelto(s, "tap_c", "botellaT", un(CAM, q[0], q[1], d), a, u * 1700 * d / (1.46 * k), plano=1, zBias=60, sinLuz=1)
-FA3 += [lambda t, s: tapon_c(t, s) if t < T_4 - 1e-6 else None]
-FC4 += [tapon_c, avionA_c, amb_c, golpazos_c, palmeras_c, colas_c, botella_c, bomba_c, chispa_c, faroles_c, embudo_c, osito_c, bum_c]
+FA3 += [lambda t, s: tapon3_c(t, s) if t < T_4 - 1e-6 else None]
+FC4 += [tapon_c, avionA_c, amb_c, golpazos_c, palmeras_c, colas_c, botella_c, bomba_c, chispa_c, faroles_c, embudo_c, osito_c, bum_c, tapon3_c]
 # ================= TRAMO 6 · DENTRO DEL BÚNKER =================
 DEN_c, GE6_c, PRE_c, CUA_c, VEN_c, SAC_c, F14_c = ini(14), tw(14, "general"), tw(14, "pregunta"), tw(14, "cuándo"), tw(14, "vendrán"), tw(14, "sacarlos"), ult(14)
 MI_c, MIG_c, AQ_c, ENC_c, NAD_c, F15_c = ini(15), tw(15, "general"), tw(15, "aquí"), tw(15, "encuentra"), tw(15, "nadie"), ult(15)

@@ -378,7 +378,7 @@ def mundo_b(t, s):
         if u > 0: polvo(s, tb + .34, [bx - .3, 0, bz + .1], .4, 6, 9, .5, "#e6c49a", .8)
     if CC0_b <= t < CC2_b:      # el coco de la palmera: cae, rebota en la visera del ayudante y va a la mano del general
         if t < CC1_b: u = lin(CC0_b, CC1_b, t); q = [lerp(COP_b[0], VIS_b[0], u), lerp(COP_b[1], VIS_b[1], u * u), lerp(COP_b[2], VIS_b[2], u)]; ro = 60 * u
-        else: u = lin(CC1_b, CC2_b, t); q = [lerp(VIS_b[j], MAN_b[j], u) for j in range(3)]; q[1] += .95 * 4 * u * (1 - u); ro = 60 - 430 * u
+        else: u = lin(CC1_b, CC2_b, t); q = [lerp(VIS_b[j], MAN_b[j], u) for j in range(3)]; q[1] += .80 * 4 * u * (1 - u); ro = 60 - 430 * u
         suelto(s, "cocoE_b", "cocoE", q, ro, 1.02, zBias=.5)
     if visto(t, CC1_b - .001, CC1_b + .14): u = (t - CC1_b) / .15; s.fx.append(dict(t="clinc111", r=.62, a=round(.45 + .55 * eo(u + .3), 2), c=[round(v) for v in pr(CAM, [VIS_b[0], VIS_b[1] - .10, VIS_b[2]])[:2]]))
     y = t - BOM_b
@@ -402,7 +402,7 @@ def mundo_b(t, s):
     if PIL_b - .05 <= t < PIL_b + .4: sacude(s, PIL_b - .05, 9, 14, .4)
     if b1 <= t < b1 + .3: sacude(s, b1, 6, 9, .3)
     if visto(t, AQ6_b + .28, AQ6_b + .8): polvo(s, AQ6_b + .28, [GEP_b[0] + .18, 0, GEP_b[1] + .1], .26, 5, 2, .45, "#e6c49a", .8)
-VIS_b = [1.02, 1.66, 1.85]; COP_b = [1.10, 5.1, 1.6]; MAN_b = un(kl(CC2_b, KC_b), 897, 545, 2.95); COE_b = [.72, 2.1, 3.0]      # visera del ayudante · copa · mano del general al cazarlo y al soltarlo
+VIS_b = [1.03, 2.05, 1.85]; COP_b = [1.10, 5.1, 1.6]; MAN_b = un(kl(CC2_b, KC_b), 897, 545, 2.95); COE_b = [.72, 2.1, 3.0]      # visera del ayudante · copa · mano del general al cazarlo y al soltarlo
 COCA_b = un(kl(BOM_b, KC_b), 210, 1210, 3.5)
 def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las palmas; las hojas bajan, tapan el cuadro ENTERO antes de que cambie el sitio y lo destapan ya en el cielo
     u = (t - TEL_b) * 30
