@@ -6,7 +6,7 @@
   const V = (d, c, x = {}) => { const id = 'o1b' + (++n), w = x.w || 15, t = x.t ?? 7; return `<clipPath id="${id}"><path d="${d}"/></clipPath>${t ? `<path d="${d}" transform="translate(${t * .9},${t * 1.1})" fill="${K}" ${st(w + 5)}/>` : ''}<path d="${d}" fill="${c}" ${x.op ? `fill-opacity="${x.op}"` : ''}/><g clip-path="url(#${id})">${x.d || ''}${x.s === 0 ? '' : `<path d="M-3000,-3000H3000V3000H-3000Z ${d}" transform="translate(${x.dx ?? -18},${x.dy ?? -10})" fill-rule="evenodd" fill="#1d0f3c" opacity="${x.s || .20}"/>`}${x.f || ''}</g><path d="${d}" fill="none" ${st(w)}/>`; };
   const L = (d, c, w, o = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
   const T = (t, x, y, s, c, e = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="${s}" fill="${c}" ${e}>${t}</text>`;
-  const VI = '#a8520f', VIL = '#f2a33a', VIO = '#5e2606', ROJ = '#d8241f', CRE = '#fff3d6', ORO = '#f0b83a';
+  const VI = '#c67a2c', VIL = '#ffdc9a', VIO = '#7a3c0c', ROJ = '#d8241f', CRE = '#fff3d6', ORO = '#f0b83a';
   // ---------- BOTELLA de cerveza, vacía y sin chapa. 0,0 = la mano: ag 'panza' (por defecto) o 'cuello'. Base abajo, boca arriba; con r se gira
   const PB = 'M-26,-322 H26 C34,-322 34,-298 26,-296 L28,-214 C32,-150 78,-130 78,-66 V128 C78,146 62,152 0,152 C-62,152 -78,146 -78,128 V-66 C-78,-130 -32,-150 -28,-214 L-26,-296 C-34,-298 -34,-322 -26,-322Z';
   const bot = () => V(PB, VI, { w: 15, t: 8, s: .22, d: `<path d="M-40,-320 H10 V-210 C10,-140 40,-110 40,-60 V160 H-90 V-80 C-90,-130 -40,-150 -40,-214Z" fill="${VIL}" opacity=".55"/>`,
