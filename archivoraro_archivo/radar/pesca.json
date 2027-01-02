@@ -87,7 +87,7 @@
 "t": "How A Sleeping Soldier's Undershirt Became A Napkin 🥪😂",
 "v": 1900000,
 "c": "@MilitarryExposed",
-"q": "The soldier who sat"
+"pos": 14
 },
 "OBUU2lvrVp8": {
 "t": "Why Did 100 Indian Soldiers Walk Four Hours for One Woman?",
@@ -499,9 +499,9 @@
 },
 "dq8NhJLby5o": {
 "t": "He Painted Half of His Tank's Gun Away",
-"v": 779000,
+"v": 785000,
 "c": "@PixelUnderdogs",
-"q": "Why soldiers covered their tanks"
+"q": "Why he painted half his car"
 },
 "zSGtPn_4H8c": {
 "t": "Why Vietnam Soldiers Painted Their Tanks in Tiger Strips! 🐯",
@@ -555,13 +555,13 @@
 "t": "Why You Should Never Pour Too Much Bleach Into The Water Tank 🫧😂",
 "v": 2900000,
 "c": "@MilitarryExposed",
-"q": "Why soldiers poured water"
+"pos": 26
 },
 "b8YEkwatYXI": {
 "t": "Soldiers Set Up a Massive Water Trap",
-"v": 316000,
+"v": 331000,
 "c": "@RumeTV0",
-"q": "Why soldiers poured water"
+"q": "Why soldiers painted turtles"
 },
 "_K1BdDVvV9Q": {
 "t": "Hanging On The Old Barbed Wire",
@@ -955,7 +955,7 @@
 },
 "9eYMN5joCoU": {
 "t": "She Threw Her Shoe to Get a Divorce 👡 #history #japan #animation",
-"v": 986000,
+"v": 987000,
 "c": "@BackfireToons",
 "pos": 7
 },
@@ -1201,7 +1201,7 @@
 },
 "V0F49aMq-MU": {
 "t": "Spy Turtle Uses Fake Eggs to Fool Hungry Vultures",
-"v": 696000,
+"v": 727000,
 "c": "@PlotGuessr-z1u",
 "pos": 2
 },
@@ -1219,13 +1219,13 @@
 },
 "oM5gDyY2NdU": {
 "t": "This man runs a supermarket—and actually wants to lose money.",
-"v": 657000,
+"v": 658000,
 "c": "@PlotGuessr-z1u",
 "pos": 15
 },
 "h_7grmgcUuI": {
 "t": "This boy gained superhuman strength due to an accident.",
-"v": 1400000,
+"v": 1500000,
 "c": "@PlotGuessr-z1u",
 "pos": 23
 },
@@ -1801,7 +1801,7 @@
 },
 "vuxDn78JShE": {
 "t": "Why He Kept His Car Hooked to a Tow Truck",
-"v": 398000,
+"v": 399000,
 "c": "@becausetown",
 "pos": 4
 },
@@ -1899,7 +1899,7 @@
 "t": "Why He Painted His Own Secret Bomber Bright White",
 "v": 1800000,
 "c": "@InsanityInteractions",
-"pos": 3
+"q": "Why he painted the"
 },
 "TYidrh9SmEU": {
 "t": "The Pilot Who Painted His Jet PINK  #3danimation #goviral #animation",
@@ -2403,7 +2403,7 @@
 "t": "The Two Soldiers Who Were Way Too Proud Of Their Bridge 🌉😂",
 "v": 1200000,
 "c": "@MilitarryExposed",
-"q": "Why soldiers tied"
+"pos": 6
 },
 "-fNeQlUjTOY": {
 "t": "Russian Soldier Accidentally Walks Into Ukrainian Trench #history #usa #war",
@@ -2755,13 +2755,13 @@
 },
 "O3pZwswirg0": {
 "t": "How Turtles Stopped Trains in Japan #turtle #3danimation",
-"v": 642000,
+"v": 644000,
 "c": "@Anectory",
 "pos": 10
 },
 "gGkreRvmvx0": {
 "t": "How a Fake Whale Hides a Submarine #submarine #3danimation",
-"v": 583000,
+"v": 584000,
 "c": "@Anectory",
 "pos": 11
 },
@@ -4401,7 +4401,7 @@
 "t": "The Spy Who Made Up His Spies",
 "v": 10000000,
 "c": "@voggle",
-"q": "The spy who pretended"
+"pos": 38
 },
 "CJofWyxSWTM": {
 "t": "They Laughed at This U.S. Army Soldier… | Headlights feat. KIDDO(Slowed) #edit#shorts #shortfeed",
@@ -4648,5 +4648,1613 @@
 "v": 200584,
 "c": "@tamuphysastr",
 "q": "ping pong balls tunnel soldiers"
+},
+"GgHdlY3GZKs": {
+"t": "He Welded Himself Inside a 65-Ton Tank With No Exit #shorts #history #truecrime #marvinheemeyer",
+"v": 2000000,
+"c": "@novelonova",
+"pos": 25
+},
+"0LOPwMKNdEg": {
+"t": "Why Did They Put His Body in a Barrel 📦",
+"v": 6400000,
+"c": "@theartofwarrr",
+"q": "Why he put his soldiers in barrels"
+},
+"gN31oMFwg9c": {
+"t": "Why Soldiers Covered Gun Barrels In War 🤯",
+"v": 4500000,
+"c": "@TheOutliners.",
+"q": "Why he put his soldiers in barrels"
+},
+"EiMSLdEZXkU": {
+"t": "Why Soviets Put Buckets On Their Barrels?",
+"v": 5500000,
+"c": "@HitBoxYoutube",
+"q": "Why he put his soldiers in barrels"
+},
+"pu-5i0nSczQ": {
+"t": "In 2002, Kenyan Masai Tribespeople Donated 14 Cows To Help The USA.",
+"v": 825000,
+"c": "@gramps_takes",
+"q": "Why he sent cows"
+},
+"7cgrIzB1qkw": {
+"t": "Apocalypto (2006) | Struggling in the Swamp and Throwing Bees",
+"v": 2000000,
+"c": "@JessicaWilson-o1k",
+"q": "Why he threw bees at the enemy"
+},
+"Qm74-dyPz14": {
+"t": "Ranking The Craziest Bee Attack Fails 🐝🍯",
+"v": 3300000,
+"c": "@Rankfunny7",
+"q": "Why he threw bees at the enemy"
+},
+"dgL52wOI3Pc": {
+"t": "The Bees RESPONDED.. 🐝 #relatablestories #comedy #funnymemes",
+"v": 12000000,
+"c": "@tyler.vitelli",
+"q": "Why he threw bees at the enemy"
+},
+"VaHL-OBsBJs": {
+"t": "He Tried To Spray A Bee Hive And It Went Wrong",
+"v": 5400000,
+"c": "@johnnyrambovids",
+"q": "Why he threw bees at the enemy"
+},
+"CbH9zHnMHo8": {
+"t": "Why Bees Don't Sting Beekeeper",
+"v": 2700000,
+"c": "@mikemfilmm",
+"q": "Why he threw bees at the enemy"
+},
+"4jN-X6SwcqE": {
+"t": "Bees are Fighting Back",
+"v": 63000000,
+"c": "@DailyDoseOfInternet",
+"q": "Why he threw bees at the enemy"
+},
+"f5-ducnXiAE": {
+"t": "He Stole Honey Bees attack him 💀",
+"v": 24000000,
+"c": "@GhosTT_EdiTz",
+"q": "Why he threw bees at the enemy"
+},
+"DghUMW12C8U": {
+"t": "He Carried 70 Ships Over a Mountain to Conquer the Impossible City",
+"v": 925000,
+"c": "@timelinehistory_official",
+"q": "Why he carried his ships over land"
+},
+"7Rh4ozveMsg": {
+"t": "Songs to Psych Out the Enemy?",
+"v": 1700000,
+"c": "@BeyondFrontline",
+"q": "Why he played music to the enemy"
+},
+"Qsh6n7l6zRU": {
+"t": "Why Cows Were Painted Like Zebras 🤔",
+"v": 36000000,
+"c": "@zackdfilms",
+"q": "Why he painted cows"
+},
+"qXqaw1lngOo": {
+"t": "How to make Hollow Tree Hideout? 🌴🤯",
+"v": 638000,
+"c": "@BrightArcHindi01",
+"pos": 3
+},
+"K1PG1-qx6Tw": {
+"t": "How to Make an Escape Tunnel?💣🤯",
+"v": 517000,
+"c": "@BrightArcHindi01",
+"pos": 6
+},
+"k5l7gjEF8Ug": {
+"t": "Shang Chi vs RPG💥🤯",
+"v": 422000,
+"c": "@BrightArcHindi01",
+"pos": 10
+},
+"FvKHR2wGMQs": {
+"t": "Deadpool vs Moon Knight 💥🤯",
+"v": 4000000,
+"c": "@BrightArcHindi01",
+"pos": 15
+},
+"bmZR-0A6eWg": {
+"t": "He Pulled an UNO Reverse While Sky Diving! 🪂🤯",
+"v": 9200000,
+"c": "@BrightArcHindi01",
+"pos": 19
+},
+"bkB6ek7ZPJo": {
+"t": "He Found A Bloody Crowbar On Christmas! 🎅🤯",
+"v": 781000,
+"c": "@BrightArcHindi01",
+"pos": 20
+},
+"AlaEMioSdBE": {
+"t": "Why Soldiers Threw Metal Foils From Planes? ✈️🤯",
+"v": 10000000,
+"c": "@BrightArcHindi01",
+"pos": 27
+},
+"jctRAwsKUyk": {
+"t": "Why Soldiers Put Flamethrowers on Their Bikes? 🚲🤯",
+"v": 1700000,
+"c": "@BrightArcHindi01",
+"pos": 30
+},
+"IpMSsEjYa1A": {
+"t": "Why US Soldiers Glued Wool to Themselves? 🐑🤯",
+"v": 376000,
+"c": "@BrightArcHindi01",
+"pos": 31
+},
+"1y5nZGFxczk": {
+"t": "The Deadly Giant Bell Trap! 🔔🤯",
+"v": 722000,
+"c": "@BrightArcHindi01",
+"pos": 33
+},
+"yNA3p7Chh0U": {
+"t": "Why Soldiers Painted Giant Red Crosses? 🔥🤯",
+"v": 2400000,
+"c": "@BrightArcHindi01",
+"pos": 34
+},
+"AIQ82b7ykJk": {
+"t": "Why This Soldier Hid Inside a Horse? 🐎🤯",
+"v": 1000000,
+"c": "@BrightArcHindi01",
+"pos": 38
+},
+"bdr-I1QxL9M": {
+"t": "Why Soldiers Put Razor Blades on Their Hats? 🔪🤯",
+"v": 2300000,
+"c": "@BrightArcHindi01",
+"pos": 39
+},
+"cFCJLHEeHho": {
+"t": "Why US Soldiers Painted Turtles Black 🐢🤯",
+"v": 709000,
+"c": "@BrightArcHindi01",
+"q": "Why soldiers painted turtles"
+},
+"9OIiOGPn_4E": {
+"t": "He Used a Lego Gun to K*ll His Target! 🤯🔫",
+"v": 2500000,
+"c": "@BrightArcHindi01",
+"pos": 41
+},
+"QiJ1NDDjZiQ": {
+"t": "Why Rasputin Mounted a Shotgun on his Car? 🤯🔫",
+"v": 1300000,
+"c": "@BrightArcHindi01",
+"pos": 42
+},
+"5gPv6XjPQF8": {
+"t": "Why This US Sniper Ate Sugar Cubes? 🍬🤯",
+"v": 1900000,
+"c": "@BrightArcHindi01",
+"pos": 43
+},
+"CUNWZToSzOQ": {
+"t": "Why Soldiers Coated Landmines in Chocolate! 🍫💣",
+"v": 458000,
+"c": "@BrightArcHindi01",
+"pos": 45
+},
+"AKEymEpDJ5w": {
+"t": "Why US Soldiers Painted their Trucks Orange? 🤯🚚",
+"v": 2600000,
+"c": "@BrightArcHindi01",
+"pos": 47
+},
+"0UNX5rqyGjY": {
+"t": "Why Soldiers Put Nails in Their Boots 🤯 | The Real Reason",
+"v": 1100000,
+"c": "@HitBoxYoutube",
+"pos": 9
+},
+"GpGeKk4T-j4": {
+"t": "How A Kid Shut Down A Soldier Recruiting From His Truck 🛻😂",
+"v": 327000,
+"c": "@MilitarryExposed",
+"pos": 10
+},
+"NlfjX7EAHP4": {
+"t": "When A Soldier On A Stretcher Turned Into Pickle Rick Part 2 🥒🤣",
+"v": 619000,
+"c": "@MilitarryExposed",
+"pos": 11
+},
+"msEJhPYupYw": {
+"t": "The Skier Who Fell Off A Cliff And Wiped His Camera First 🎿😅",
+"v": 1000000,
+"c": "@MilitarryExposed",
+"pos": 12
+},
+"NANwxVskJ7I": {
+"t": "Why You Should Never Skip Changing Your Socks In The Field 🧦😳",
+"v": 614000,
+"c": "@MilitarryExposed",
+"pos": 13
+},
+"beLTydsKZIE": {
+"t": "The Army Chow Line Serving Steak And Mystery Viking Sauce 🥩😂",
+"v": 8600000,
+"c": "@MilitarryExposed",
+"pos": 16
+},
+"JxvL58LlKnY": {
+"t": "How A US Navy Sailor Hunts For Fish 🚤😅",
+"v": 448000,
+"c": "@MilitarryExposed",
+"pos": 17
+},
+"uxCdE8YqNU0": {
+"t": "When A Drill Instructor Baptized A Recruit In The Mud 🙏😂",
+"v": 698000,
+"c": "@MilitarryExposed",
+"pos": 20
+},
+"8fjCA9zX6Uo": {
+"t": "When A Soldier's First Grenade Launcher Shot Went Wrong 🟠😳",
+"v": 1400000,
+"c": "@MilitarryExposed",
+"pos": 25
+},
+"HGTtlVdJA_s": {
+"t": "The Officer Who Got Pulled Over And Demanded A Salute 🫡😂",
+"v": 789000,
+"c": "@MilitarryExposed",
+"pos": 28
+},
+"-BQgkCUDENg": {
+"t": "When A Vietnam Veteran Shot An M16 After Nearly 50 Years 🫡🪖",
+"v": 586000,
+"c": "@MilitarryExposed",
+"pos": 31
+},
+"gofdt7RMd7w": {
+"t": "The Realest Answer A US Soldier Gave A Trick-Or-Treater 🎃😂",
+"v": 1200000,
+"c": "@MilitarryExposed",
+"pos": 32
+},
+"qRDvNCNrpDM": {
+"t": "When Two US Soldiers Realized Who Had The Makarov 😂👀",
+"v": 5700000,
+"c": "@MilitarryExposed",
+"pos": 33
+},
+"JchRALssN0k": {
+"t": "Why You Should Never Tailgate An Armored Truck 🚗😳",
+"v": 4200000,
+"c": "@MilitarryExposed",
+"pos": 34
+},
+"6-jG90WtSdg": {
+"t": "The Grenade Lesson That Came With A Surprise Pop Quiz 😳🪖",
+"v": 1400000,
+"c": "@MilitarryExposed",
+"pos": 35
+},
+"kuJwnJSoasY": {
+"t": "When A First Sergeant Caught Caught Soldiers Goofing Around 🏗️😂",
+"v": 1000000,
+"c": "@MilitarryExposed",
+"pos": 36
+},
+"E-kWDr8GnAs": {
+"t": "How American Soldiers Raided A Porta-John Like A Real Mission 🚽😂",
+"v": 300000,
+"c": "@MilitarryExposed",
+"pos": 37
+},
+"YBSm5x-rKrY": {
+"t": "Why This Soldier Never Replaced His Way Too Tight Shirt 👕😅",
+"v": 313000,
+"c": "@MilitarryExposed",
+"pos": 38
+},
+"IUzqdp3u74I": {
+"t": "The One Word Soldiers Can Never Say In The Field 🥧😂",
+"v": 1500000,
+"c": "@MilitarryExposed",
+"pos": 39
+},
+"SNoS8W_irHo": {
+"t": "When Your Drive Home Gets Blocked By A Whole Platoon 🚙😅",
+"v": 1200000,
+"c": "@MilitarryExposed",
+"pos": 42
+},
+"sAOXfYWhOnE": {
+"t": "The Coolest Job You Can Have As a Soldier 🚁😂",
+"v": 644000,
+"c": "@MilitarryExposed",
+"pos": 43
+},
+"vT2EOj97qJg": {
+"t": "The Tiniest of Secrets Hiding Inside An Aircraft’s Fuel Panel 🐱😳",
+"v": 1300000,
+"c": "@MilitarryExposed",
+"pos": 44
+},
+"fL79Jl4j7qM": {
+"t": "The Recruit Whose Third Charge Stunned His Recruiter 😳😂",
+"v": 650000,
+"c": "@MilitarryExposed",
+"pos": 45
+},
+"TtGBHdwiJz4": {
+"t": "When Overseas Soldiers Reacted To Kamala’s Absurd Take Live 📺👀",
+"v": 7200000,
+"c": "@MilitarryExposed",
+"pos": 46
+},
+"suCQQ8YBm4w": {
+"t": "How To Find Your Dominant Eye 🤯",
+"v": 372000,
+"c": "@SmallPiter",
+"pos": 0
+},
+"RJDQ9wg5c7g": {
+"t": "How Rare Are You 😨",
+"v": 537000,
+"c": "@SmallPiter",
+"pos": 1
+},
+"TT0DD-yh-bc": {
+"t": "He Fell 18,000 Feet Without A Parachute 🤯",
+"v": 340000,
+"c": "@SmallPiter",
+"pos": 2
+},
+"foyOGbIORCw": {
+"t": "How Bubble Wrap Was Invented 🤯",
+"v": 840000,
+"c": "@SmallPiter",
+"pos": 4
+},
+"oaRtaWqRBW0": {
+"t": "What Happens If You Only Eat From Vending Machines 😅",
+"v": 1100000,
+"c": "@SmallPiter",
+"pos": 5
+},
+"O4umutbq6KI": {
+"t": "What Happens If Everyone Jumps At The Same Time 🤯",
+"v": 9600000,
+"c": "@SmallPiter",
+"pos": 7
+},
+"VL3xNk_kotM": {
+"t": "He Got Paid Twice For The Same Gum 🤯",
+"v": 1300000,
+"c": "@SmallPiter",
+"pos": 9
+},
+"RJYfa5Mxyhg": {
+"t": "If Everyone Became A Millionaire 😬",
+"v": 487000,
+"c": "@SmallPiter",
+"pos": 10
+},
+"0yFYKwPCcQQ": {
+"t": "How The First Popsicle Was Made 🤯",
+"v": 16000000,
+"c": "@SmallPiter",
+"pos": 11
+},
+"9BkXVaLNmmw": {
+"t": "When Your Parents Don't Trust You... 😨",
+"v": 4600000,
+"c": "@SmallPiter",
+"pos": 16
+},
+"qDbFvRscPSg": {
+"t": "If The World Was Divided By Genders 😯",
+"v": 330000,
+"c": "@SmallPiter",
+"pos": 19
+},
+"TXfZis8vZnQ": {
+"t": "How To Stay Alive In A Gorilla Exhibit 🦍",
+"v": 529000,
+"c": "@SmallPiter",
+"pos": 28
+},
+"7KMgPVbNyMM": {
+"t": "The Worst Parents In The World 🤯",
+"v": 1400000,
+"c": "@SmallPiter",
+"pos": 29
+},
+"AKnCILh958s": {
+"t": "Why You Don’t Get A Parachute On Your Flights 🤯",
+"v": 479000,
+"c": "@SmallPiter",
+"pos": 30
+},
+"T98cbwDlC7s": {
+"t": "Foods You Have Been Eating Wrong 🤯",
+"v": 3400000,
+"c": "@SmallPiter",
+"pos": 32
+},
+"ACzKW5DzSgA": {
+"t": "How To Get Rich Without Thinking 🧠",
+"v": 695000,
+"c": "@SmallPiter",
+"pos": 34
+},
+"ddFsYhmZnhk": {
+"t": "The Worst School Punishments 🤯",
+"v": 925000,
+"c": "@SmallPiter",
+"pos": 37
+},
+"vevVs5iL34s": {
+"t": "How Long Can A Paper Cup Hold Liquid? 🧠",
+"v": 1400000,
+"c": "@SmallPiter",
+"pos": 38
+},
+"5aAVSsyDTL8": {
+"t": "The Most Dangerous Kid in the World 😨",
+"v": 405000,
+"c": "@SmallPiter",
+"pos": 40
+},
+"9YnWvmt1Ujk": {
+"t": "Would You Rather? 🤯",
+"v": 1800000,
+"c": "@SmallPiter",
+"pos": 41
+},
+"Rv8G3LVHXsg": {
+"t": "Tricks That Will Save Your Life 🥴",
+"v": 1300000,
+"c": "@SmallPiter",
+"pos": 42
+},
+"hLUrwGRj9-Y": {
+"t": "Tricks That Will Save Your Life 😱",
+"v": 589000,
+"c": "@SmallPiter",
+"pos": 44
+},
+"JwKkYJaVW2U": {
+"t": "The Rarest Dorito in the World 🤯",
+"v": 17000000,
+"c": "@SmallPiter",
+"pos": 45
+},
+"y-Sl35JBa28": {
+"t": "Tricks That Will Save Your Life 🫣",
+"v": 365000,
+"c": "@SmallPiter",
+"pos": 47
+},
+"P9vVvyCU_Uc": {
+"t": "The Emperor of San Francisco",
+"v": 415000,
+"c": "@voggle",
+"pos": 0
+},
+"abCrgZ1wxnc": {
+"t": "The Men Who Stole Santa's Bones",
+"v": 662000,
+"c": "@voggle",
+"pos": 6
+},
+"9mJuibqHjDU": {
+"t": "They Threw Them Out of a Castle Window",
+"v": 322000,
+"c": "@voggle",
+"pos": 9
+},
+"maTD1PI169I": {
+"t": "The Aircraft Carrier Made of Ice",
+"v": 1400000,
+"c": "@voggle",
+"pos": 11
+},
+"Or5o-5tgMf4": {
+"t": "NASA's Billion Dollar Blur",
+"v": 480000,
+"c": "@voggle",
+"pos": 13
+},
+"02Yl5rqxDO4": {
+"t": "The Man Who Sailed Into Hell",
+"v": 613000,
+"c": "@voggle",
+"pos": 16
+},
+"AslFJ5YzoqA": {
+"t": "Exploding Rats",
+"v": 522000,
+"c": "@voggle",
+"pos": 23
+},
+"RJtwvlbk0ig": {
+"t": "They Smuggled a Sandwich Into Space",
+"v": 481000,
+"c": "@voggle",
+"pos": 27
+},
+"bKnAGhg0FBc": {
+"t": "The Emperor Who Hunted a Giant Fish",
+"v": 824000,
+"c": "@voggle",
+"pos": 29
+},
+"JgJT-c-tCCQ": {
+"t": "Who Pooped in Space?",
+"v": 799000,
+"c": "@voggle",
+"pos": 30
+},
+"sb6rCCDqzaQ": {
+"t": "The Ghost Army",
+"v": 1500000,
+"c": "@voggle",
+"pos": 33
+},
+"RRRI77ruOAM": {
+"t": "Henry's Favourite Rock",
+"v": 1400000,
+"c": "@voggle",
+"pos": 34
+},
+"nD5ifYxkBuA": {
+"t": "The Chimp Who Fooled the Art Critics",
+"v": 1900000,
+"c": "@voggle",
+"pos": 36
+},
+"cGCYetq-tv4": {
+"t": "The Man Who Bought the Roman Empire",
+"v": 2900000,
+"c": "@voggle",
+"pos": 39
+},
+"vzNq8kCQioU": {
+"t": "The Last Soviet Citizen",
+"v": 3300000,
+"c": "@voggle",
+"pos": 40
+},
+"PlW8S7JWRPQ": {
+"t": "Julius and the Pirates",
+"v": 10000000,
+"c": "@voggle",
+"pos": 41
+},
+"cH1EyYAN3uQ": {
+"t": "Another Mistake on the Lake",
+"v": 950000,
+"c": "@voggle",
+"pos": 42
+},
+"AeCXXo7E1IU": {
+"t": "The Country That Didn't Exist",
+"v": 890000,
+"c": "@voggle",
+"pos": 43
+},
+"xPZBAeHr-0Y": {
+"t": "The Pig War",
+"v": 573000,
+"c": "@voggle",
+"pos": 44
+},
+"3-rd1sMVNzQ": {
+"t": "Operation Mincemeat",
+"v": 5500000,
+"c": "@voggle",
+"pos": 45
+},
+"hd2aFfhsVRU": {
+"t": "\"Harmless In Every Respect\"",
+"v": 2400000,
+"c": "@voggle",
+"pos": 46
+},
+"W4Tus6B9Egw": {
+"t": "The King Who Couldn't Be Poisoned",
+"v": 922000,
+"c": "@voggle",
+"pos": 47
+},
+"bBiMwqNyAJg": {
+"t": "Foiled jail-break for gang leader dressed up as daughter",
+"v": 2033681,
+"c": "@guardiannews",
+"q": "The prisoner who dressed as"
+},
+"NHl5nzuPq28": {
+"t": "Brazil Prisoner Disguises Himself as His Teenage Daughter in Escape Attempt",
+"v": 7153127,
+"c": "@InsideEdition",
+"q": "The prisoner who dressed as"
+},
+"V20P7TfEMoQ": {
+"t": "He Dressed As His Daughter To ESCAPE PRISON 🤯",
+"v": 13000000,
+"c": "@onca_yt",
+"q": "The prisoner who dressed as"
+},
+"KpgkhngU8yE": {
+"t": "The American Tank Rampage: San Diego neighborhood terrorized by Army vet driving stolen tank in 1995",
+"v": 17616618,
+"c": "@cbs8sandiego",
+"q": "He stole a tank"
+},
+"xqP4qCj4Gqc": {
+"t": "The Spy Who Hid Inside a Log 🪵",
+"v": 14000000,
+"c": "@theartofwarrr",
+"q": "The spy who hid inside a log"
+},
+"zvM0JVyoMCM": {
+"t": "He Fooled Every Guard 😨",
+"v": 8700000,
+"c": "@HisYTStory",
+"q": "He fooled the guards with"
+},
+"ckJdrumYC_Y": {
+"t": "He managed to fool the guards with an illusion 😏😎",
+"v": 8900000,
+"c": "@oldesthaha",
+"q": "He fooled the guards with"
+},
+"jazUSipOOKw": {
+"t": "Rock Beats Paper 😏",
+"v": 664000,
+"c": "@HisYTStory",
+"pos": 1
+},
+"EFBVmaL3viI": {
+"t": "I Jumped Into People's Dreams 💭",
+"v": 672000,
+"c": "@HisYTStory",
+"pos": 2
+},
+"rmXZSE6KgRU": {
+"t": "They Threw My Cupcake Away 😭",
+"v": 578000,
+"c": "@HisYTStory",
+"pos": 3
+},
+"c_h8aOwyruQ": {
+"t": "The Principal Was Allergic 👀",
+"v": 865000,
+"c": "@HisYTStory",
+"pos": 4
+},
+"OTZQimgEAVw": {
+"t": "An Entire Day Of Surprises 😱",
+"v": 584000,
+"c": "@HisYTStory",
+"pos": 5
+},
+"GivRVcdlycY": {
+"t": "Nobody Can Lie But Me 🤫",
+"v": 594000,
+"c": "@HisYTStory",
+"pos": 6
+},
+"WvSB8JRZzCA": {
+"t": "One Last Christmas 💔",
+"v": 1000000,
+"c": "@HisYTStory",
+"pos": 7
+},
+"w5t32ATZDVs": {
+"t": "Mom Took Off Her Slipper 💀",
+"v": 1300000,
+"c": "@HisYTStory",
+"pos": 8
+},
+"N85qDeTRcBU": {
+"t": "$5 Haircut 💇",
+"v": 1100000,
+"c": "@HisYTStory",
+"pos": 9
+},
+"n9CJik6eQ5c": {
+"t": "I SLAPPED Him With It 🦾",
+"v": 2700000,
+"c": "@HisYTStory",
+"pos": 10
+},
+"RnrrI3l5r08": {
+"t": "The Best Beyblader In The World 🌀",
+"v": 3100000,
+"c": "@HisYTStory",
+"pos": 11
+},
+"COO5CQnyerA": {
+"t": "I Would Win At Any Cost 🏆",
+"v": 439000,
+"c": "@HisYTStory",
+"pos": 12
+},
+"H_hVoA7b_E0": {
+"t": "He Only Runs From Bobby 😨",
+"v": 974000,
+"c": "@HisYTStory",
+"pos": 13
+},
+"AIOFxoTVys8": {
+"t": "My Christmas Lights Were Talking 😨",
+"v": 858000,
+"c": "@HisYTStory",
+"pos": 14
+},
+"sJXcYYfLuAw": {
+"t": "I Was Worth Millions  💸",
+"v": 608000,
+"c": "@HisYTStory",
+"pos": 15
+},
+"Jnlhc1fM66A": {
+"t": "The Mandela Effect Was Me 🤫",
+"v": 650000,
+"c": "@HisYTStory",
+"pos": 16
+},
+"wXewM6TEKcQ": {
+"t": "I Dug A Hole In My Backyard 👀",
+"v": 1800000,
+"c": "@HisYTStory",
+"pos": 17
+},
+"uIZBdELseWk": {
+"t": "I Couldn't Keep Him 🐶",
+"v": 1100000,
+"c": "@HisYTStory",
+"pos": 18
+},
+"f3S-StX8J0Q": {
+"t": "I Taught Him Everything 📚",
+"v": 2100000,
+"c": "@HisYTStory",
+"pos": 19
+},
+"SlBPADyWSX8": {
+"t": "I Grabbed The Wrong One 💥",
+"v": 4800000,
+"c": "@HisYTStory",
+"pos": 20
+},
+"6z6aeZNv3rw": {
+"t": "Why Would You Do That ⁉️ 💀",
+"v": 847000,
+"c": "@HisYTStory",
+"pos": 21
+},
+"KIjuV2bjNMM": {
+"t": "I Created A Monster ☃️",
+"v": 409000,
+"c": "@HisYTStory",
+"pos": 22
+},
+"MpzwajXx4O4": {
+"t": "He Was My Rent-A-Dad 👴",
+"v": 6300000,
+"c": "@HisYTStory",
+"pos": 23
+},
+"KkOY6HPFmFE": {
+"t": "I Couldn't Choose 💔",
+"v": 798000,
+"c": "@HisYTStory",
+"pos": 24
+},
+"1gG2bxQJnqs": {
+"t": "My Leg Crushed Him 🦿",
+"v": 4900000,
+"c": "@HisYTStory",
+"pos": 25
+},
+"FxPx-IY0_a8": {
+"t": "I didn’t expect this…",
+"v": 2000000,
+"c": "@HisYTStory",
+"pos": 26
+},
+"m3GRx1GEjH4": {
+"t": "He Gave Me The Wrong Bag 💀",
+"v": 1400000,
+"c": "@HisYTStory",
+"pos": 27
+},
+"iCc7_YRVHsM": {
+"t": "That’s Not A Shark 🦈",
+"v": 5100000,
+"c": "@HisYTStory",
+"pos": 28
+},
+"mvj4xrI_R-E": {
+"t": "I Should’ve Watched Pokémon 💔",
+"v": 1000000,
+"c": "@HisYTStory",
+"pos": 29
+},
+"WOL5wtPX8Ck": {
+"t": "She Blew Open My Door! 🤯",
+"v": 745000,
+"c": "@HisYTStory",
+"pos": 30
+},
+"1Faqpl1bAj4": {
+"t": "20,000 People Just Watched 😡",
+"v": 1000000,
+"c": "@HisYTStory",
+"pos": 32
+},
+"0pgS7uRyeMg": {
+"t": "Home Early For Christmas 🎄",
+"v": 872000,
+"c": "@HisYTStory",
+"pos": 33
+},
+"AKIfe4buHGw": {
+"t": "He was counting down to….",
+"v": 374000,
+"c": "@HisYTStory",
+"pos": 34
+},
+"qCIrBBzNjoI": {
+"t": "She Never Made It To Class 😨",
+"v": 1400000,
+"c": "@HisYTStory",
+"pos": 36
+},
+"pqRcAVwe_BQ": {
+"t": "My Boss Livestreamed A Nuclear Meltdown 💀",
+"v": 1700000,
+"c": "@HisYTStory",
+"pos": 37
+},
+"23X73Uob50w": {
+"t": "Four Eyes Fights Back 🍝",
+"v": 800000,
+"c": "@HisYTStory",
+"pos": 38
+},
+"5LLoPZWuh70": {
+"t": "The British Are Coming! 🔔",
+"v": 1000000,
+"c": "@HisYTStory",
+"pos": 39
+},
+"GoBoA9VLLDU": {
+"t": "It's Just A Prank 💀",
+"v": 638000,
+"c": "@HisYTStory",
+"pos": 40
+},
+"RBh4BUfWtk4": {
+"t": "I Invented The Potato Chip 🧑‍🍳",
+"v": 2000000,
+"c": "@HisYTStory",
+"pos": 41
+},
+"4SY7s5b3Q5I": {
+"t": "He Loved The Special Sauce 🥫",
+"v": 890000,
+"c": "@HisYTStory",
+"pos": 42
+},
+"Bk6VzV803BI": {
+"t": "I Couldn’t Believe it 😱",
+"v": 518000,
+"c": "@HisYTStory",
+"pos": 43
+},
+"Bc8JTztjYXU": {
+"t": "I finally understood why…",
+"v": 525000,
+"c": "@HisYTStory",
+"pos": 44
+},
+"jUSyHWbg4kc": {
+"t": "My Teacher Called Mom Crying 😳",
+"v": 2300000,
+"c": "@HisYTStory",
+"pos": 45
+},
+"8orzRUgtPbw": {
+"t": "I Spent My 9th Life On Her 🐾",
+"v": 1800000,
+"c": "@HisYTStory",
+"pos": 46
+},
+"TRg-N6lPwgc": {
+"t": "He Already Had 10 Pairs 👟",
+"v": 3200000,
+"c": "@HisYTStory",
+"pos": 47
+},
+"RAmZOLFv-3o": {
+"t": "It's best not to make a bet with him 😂😏",
+"v": 781000,
+"c": "@oldesthaha",
+"pos": 12
+},
+"xpLsNNgMM6I": {
+"t": "An inmate became friends with the prison warden 🤝🔗",
+"v": 559000,
+"c": "@oldesthaha",
+"pos": 18
+},
+"v2BgvWMkvG4": {
+"t": "He has the best dad 😂😎",
+"v": 4099999,
+"c": "@oldesthaha",
+"pos": 24
+},
+"4eWtq7iZjxs": {
+"t": "This restaurant knows everything about its guests 😱😧",
+"v": 451000,
+"c": "@oldesthaha",
+"pos": 27
+},
+"dGMnQyuJxg0": {
+"t": "These Are The Rarest Pictures In The World",
+"v": 379000,
+"c": "@VectorVerses",
+"pos": 19
+},
+"xcqZJkeeMFc": {
+"t": "They Couldn't Find What's Wrong?",
+"v": 1300000,
+"c": "@VectorVerses",
+"pos": 21
+},
+"mqbwfdUkLQY": {
+"t": "They Got On The Wrong Train",
+"v": 1100000,
+"c": "@VectorVerses",
+"pos": 41
+},
+"UhnjoFK1Zu4": {
+"t": "A Warehouse Worker Set Fire to His Workplace #ChamelAbdulkarim #WarehouseFire #CaliforniaFire",
+"v": 533000,
+"c": "@novelonova",
+"pos": 20
+},
+"RFdAI47P-1w": {
+"t": "The Real Reason Dinosaurs Went Extinct...",
+"v": 6900000,
+"c": "@HoodieGuyStories",
+"pos": 0
+},
+"sKRzPZYbwMg": {
+"t": "How Cats Domesticated Humans...",
+"v": 9600000,
+"c": "@HoodieGuyStories",
+"pos": 1
+},
+"hUmmK8X7cR0": {
+"t": "Never Let a Shrike Decorate Your Christmas Tree...",
+"v": 12000000,
+"c": "@HoodieGuyStories",
+"pos": 2
+},
+"ytA6fqVkcso": {
+"t": "Evolution of YOUR Bed...",
+"v": 10000000,
+"c": "@HoodieGuyStories",
+"pos": 3
+},
+"Fs6FFZwOcZE": {
+"t": "A Goat's Deadly Obsession...",
+"v": 12000000,
+"c": "@HoodieGuyStories",
+"pos": 4
+},
+"7NtAPwoKCCs": {
+"t": "Never Eat a Pineapple in 1760...",
+"v": 16000000,
+"c": "@HoodieGuyStories",
+"pos": 5
+},
+"pMmFWTj9tg0": {
+"t": "A Horrifying Parasite For Amber Snails...",
+"v": 2800000,
+"c": "@HoodieGuyStories",
+"pos": 6
+},
+"vrSkxUK5PCQ": {
+"t": "The Craziest Childhood in Nature...",
+"v": 39000000,
+"c": "@HoodieGuyStories",
+"pos": 7
+},
+"SLz1bK4CHUQ": {
+"t": "Speeding Now Vs. Then...",
+"v": 21000000,
+"c": "@HoodieGuyStories",
+"pos": 8
+},
+"qa1SVXo4jso": {
+"t": "Why American Woodcocks Wiggle...",
+"v": 4000000,
+"c": "@HoodieGuyStories",
+"pos": 9
+},
+"GWO4hhueGBE": {
+"t": "\"Cleaning\" Your Clothes In Ancient Rome...",
+"v": 21000000,
+"c": "@HoodieGuyStories",
+"pos": 10
+},
+"1d6KcNAp56Q": {
+"t": "The Dyatlov Pass Incident...",
+"v": 4000000,
+"c": "@HoodieGuyStories",
+"pos": 11
+},
+"L3a2VLivPps": {
+"t": "The Most Horrifying Childhood...",
+"v": 11000000,
+"c": "@HoodieGuyStories",
+"pos": 12
+},
+"SJNYDJMwlp0": {
+"t": "A Boobies Mating Ritual...",
+"v": 14000000,
+"c": "@HoodieGuyStories",
+"pos": 13
+},
+"C8hgv0opB2Q": {
+"t": "You're Drinking Dinosaur Pee…",
+"v": 5600000,
+"c": "@HoodieGuyStories",
+"pos": 14
+},
+"VGtIqJCtf3A": {
+"t": "A Horrifying Parasite...",
+"v": 23000000,
+"c": "@HoodieGuyStories",
+"pos": 15
+},
+"92SOZ0zNQWQ": {
+"t": "Fish That Lives Inside a Sea Cucumber...",
+"v": 7600000,
+"c": "@HoodieGuyStories",
+"pos": 16
+},
+"PMskPKO1yeA": {
+"t": "Weirdest Ships In WW1...",
+"v": 6100000,
+"c": "@HoodieGuyStories",
+"pos": 17
+},
+"HG2Scf5c654": {
+"t": "How I Voice Act...",
+"v": 4800000,
+"c": "@HoodieGuyStories",
+"pos": 18
+},
+"GQwZAY-U82A": {
+"t": "Dating Life of a White-spotted Pufferfish...",
+"v": 11000000,
+"c": "@HoodieGuyStories",
+"pos": 19
+},
+"w6SXpD8e7ac": {
+"t": "Evolution of Your Alarm Clock…",
+"v": 6900000,
+"c": "@HoodieGuyStories",
+"pos": 20
+},
+"9i_i94HQdoo": {
+"t": "Mourning Cuttlefish Disguise Themselves as Females to Get Past Male Competition to Mate...",
+"v": 20000000,
+"c": "@HoodieGuyStories",
+"pos": 21
+},
+"gMMIJXAMVhI": {
+"t": "When Salmon Turn Into a Zombies...",
+"v": 14000000,
+"c": "@HoodieGuyStories",
+"pos": 22
+},
+"Lwcpx5LnqLs": {
+"t": "Getting Canceled in 1692...",
+"v": 13000000,
+"c": "@HoodieGuyStories",
+"pos": 23
+},
+"jLWfp37RFlQ": {
+"t": "POV: You're Learning How to Speak Prairie Dog...",
+"v": 6500000,
+"c": "@HoodieGuyStories",
+"pos": 24
+},
+"Nad--7B6bCU": {
+"t": "Interviewing a 1600s Plague Doctor...",
+"v": 10000000,
+"c": "@HoodieGuyStories",
+"pos": 25
+},
+"TiTvBu4O2kc": {
+"t": "When You Ask a Bee For Directions...",
+"v": 12000000,
+"c": "@HoodieGuyStories",
+"pos": 26
+},
+"2MUEmzbtal4": {
+"t": "Worst Dating Life in The Ocean...",
+"v": 21000000,
+"c": "@HoodieGuyStories",
+"pos": 27
+},
+"B9goDzT5q0s": {
+"t": "The Evolution of Toilet paper...",
+"v": 15000000,
+"c": "@HoodieGuyStories",
+"pos": 28
+},
+"ujMhDyMEPIY": {
+"t": "The Bird That Swaps Babies...",
+"v": 36000000,
+"c": "@HoodieGuyStories",
+"pos": 29
+},
+"nbXe17KmJtI": {
+"t": "When Cheetahs & Dogs Become Friends",
+"v": 17000000,
+"c": "@HoodieGuyStories",
+"pos": 30
+},
+"TscVJzL3XtQ": {
+"t": "Interviewing a Wombat...",
+"v": 21000000,
+"c": "@HoodieGuyStories",
+"pos": 31
+},
+"_jEaCVqdfVc": {
+"t": "The Evolution Of Your Shoes...",
+"v": 21000000,
+"c": "@HoodieGuyStories",
+"pos": 32
+},
+"y8UzpUPyRPE": {
+"t": "Interviewing The Pyramid Builders…",
+"v": 20000000,
+"c": "@HoodieGuyStories",
+"pos": 33
+},
+"ng_lEcAHxok": {
+"t": "Animals That Are Secretly Friends... (pt.2)",
+"v": 27000000,
+"c": "@HoodieGuyStories",
+"pos": 34
+},
+"TIz63z1gU0U": {
+"t": "Interviewing A Female Red Back Spider...",
+"v": 6100000,
+"c": "@HoodieGuyStories",
+"pos": 35
+},
+"l2eM8Hd6L1s": {
+"t": "The Dog Who Went to Space...",
+"v": 8600000,
+"c": "@HoodieGuyStories",
+"pos": 36
+},
+"CyjZxKyNbPo": {
+"t": "People Who Evolved to Live Underwater",
+"v": 20000000,
+"c": "@HoodieGuyStories",
+"pos": 37
+},
+"P90KnWU_xUI": {
+"t": "The Dumbest Death in History...",
+"v": 20000000,
+"c": "@HoodieGuyStories",
+"pos": 38
+},
+"WEmm6gFoch4": {
+"t": "A Tree That Grows Bombs...",
+"v": 24000000,
+"c": "@HoodieGuyStories",
+"pos": 39
+},
+"MT02otAtUUY": {
+"t": "\"Entertainment\" Back Then...",
+"v": 41000000,
+"c": "@HoodieGuyStories",
+"pos": 40
+},
+"EqjyjoHKXj4": {
+"t": "Why Kiwi Birds Are Weird...",
+"v": 13000000,
+"c": "@HoodieGuyStories",
+"pos": 41
+},
+"W5Y_LGJacm8": {
+"t": "When Dolphins Get Zooted...",
+"v": 24000000,
+"c": "@HoodieGuyStories",
+"pos": 42
+},
+"qM6I2XvxeWk": {
+"t": "The Most Destructive Seal Ever...",
+"v": 14000000,
+"c": "@HoodieGuyStories",
+"pos": 43
+},
+"hBoEFBsNPSI": {
+"t": "Interviewing a Beaver...",
+"v": 30000000,
+"c": "@HoodieGuyStories",
+"pos": 44
+},
+"_UVd2aNB73A": {
+"t": "A Deadly Virus That Help You....",
+"v": 19000000,
+"c": "@HoodieGuyStories",
+"pos": 45
+},
+"Qig7KhABjFg": {
+"t": "Interviewing a Pistol Shrimp...",
+"v": 29000000,
+"c": "@HoodieGuyStories",
+"pos": 46
+},
+"Gqv-sJwX0D0": {
+"t": "World's Deadliest Tree...",
+"v": 14000000,
+"c": "@HoodieGuyStories",
+"pos": 47
+},
+"upGpiomJ0m4": {
+"t": "The Romans BUILT A MOUNTAIN to Conquer a Fortress #history #ancientrome #engineering",
+"v": 3000000,
+"c": "@timelinehistory_official",
+"q": "Why the Romans built a"
+},
+"1hHwAyVScQA": {
+"t": "Why Knights Were Almost Impossible to Kill.",
+"v": 74000000,
+"c": "@KeocomReal",
+"q": "Why knights"
+},
+"OIKijv__eAs": {
+"t": "Why Ninjas Walk Like Rabbits 🤫",
+"v": 58000000,
+"c": "@zackdfilms",
+"q": "Why ninjas"
+},
+"LAQ8XzOPaPA": {
+"t": "Spy Ninjas Tiktoks ft Vy Qwaint #shorts",
+"v": 13000000,
+"c": "@spyninjass",
+"q": "Why ninjas"
+},
+"YrM1oJdSBxU": {
+"t": "Boruto Asks Why Ninjas Run Like That",
+"v": 958000,
+"c": "@Narutamus",
+"q": "Why ninjas"
+},
+"ipEdAEBUPTs": {
+"t": "10 Reasons Why Julius Ceasar Was a Badass",
+"v": 1200000,
+"c": "@FG-the-explainer",
+"q": "Why Julius Caesar"
+},
+"LGRW7uMLk_Y": {
+"t": "Was Julius Caesar a Military Tyrant or a Savior of Rome? || Dr Roy Casagranda",
+"v": 1700000,
+"c": "@Age_of_Empires",
+"q": "Why Julius Caesar"
+},
+"tguCWBINLU0": {
+"t": "Why video games lied to you about archers 🏹 #uselessfacts #animation",
+"v": 7000000,
+"c": "@Useless_Truths",
+"q": "Why archers"
+},
+"bda0CeKqAfU": {
+"t": "king orders a burger from starbucks (the owl house)",
+"v": 1601705,
+"c": "@rhu-bug",
+"q": "Why this king ordered"
+},
+"v41dfCZfx7g": {
+"t": "Nepali Army training - (River crossing) Part - 2",
+"v": 1638924,
+"c": "@Bishwasshrestha15",
+"q": "How an army crossed a river"
+},
+"cdnAt8SvosY": {
+"t": "Why US Soldiers Painted Turtles Black 😂⚫",
+"v": 140000,
+"c": "@BrightArc01",
+"q": "Why soldiers taped flashlights to turtles"
+},
+"7vr5yXJE1qU": {
+"t": "He Gave a Baby Sea Turtle a Flashlight",
+"v": 31000,
+"c": "@petgagsblox",
+"q": "Why soldiers taped flashlights to turtles"
+},
+"GtTNT1U6S-Q": {
+"t": "Why Did British Soldiers Give a Fake Head a Cigarette?",
+"v": 23000,
+"c": "@AILota30",
+"q": "Why soldiers taped flashlights to turtles"
+},
+"KEwKBfLoYgM": {
+"t": "How to Hide From Soldiers Inside a Giant Turtle",
+"v": 255000,
+"c": "@SmartOnPurpose",
+"q": "Why soldiers taped flashlights to turtles"
+},
+"og4wE0BWjD8": {
+"t": "#filterchallenge 🐢",
+"v": 30000,
+"c": "@Zhaenik",
+"q": "turtles with flashlights soldiers"
+},
+"UjdrjevkEGU": {
+"t": "Baby Sea Turtles Must Hatch in the Dark",
+"v": 273000,
+"c": "@Bluprint14",
+"q": "turtles with flashlights soldiers"
+},
+"pH41cUPB34M": {
+"t": "What's stuck to its flipper? #shorts",
+"v": 44000,
+"c": "@KindredWild",
+"q": "turtles with flashlights soldiers"
+},
+"LzfjL2ARwQs": {
+"t": "This Soldier Rescued A Tortoise In Battle 😮",
+"v": 38000000,
+"c": "@zackdfilms",
+"q": "turtles with flashlights soldiers"
+},
+"8jJQxrl3Wn8": {
+"t": "They rescued a green sea turtle that was stuck under a rock #greenseaturtle #turtle #seaturtles",
+"v": 70000,
+"c": "@turtleholic",
+"q": "turtles with flashlights soldiers"
+},
+"B_XoRUAF0e8": {
+"t": "🐢 Sea Turtle Lays Eggs on a Quiet Night Beach",
+"v": 35000,
+"c": "@SoundSafari-SS",
+"q": "turtles with flashlights soldiers"
+},
+"ip6qcx_g9Xo": {
+"t": "Soldiers painted tortoises as a strange wartime joke in the desert",
+"v": 34000,
+"c": "@gcxfacts",
+"q": "Why soldiers painted turtles"
+},
+"hklTTkv1_ZU": {
+"t": "Why the Paint Around This Jeep's Star Could Turn Red",
+"v": 32000,
+"c": "@WarTally",
+"q": "Why soldiers painted turtles"
+},
+"mS8nUt8yOhs": {
+"t": "Why You Should Never Paint Your Turtle 😰",
+"v": 24000000,
+"c": "@zackdfilms",
+"q": "Why soldiers painted turtles"
+},
+"r6EOKbXWJHQ": {
+"t": "Can Soldiers Drink at 18 on Base? Vets: what was the rule where you were stationed? 👇 #military",
+"v": 42000,
+"c": "@war_storyarchive",
+"q": "Why soldiers painted turtles"
+},
+"1HJXQdwKQH8": {
+"t": "Saving the paint turtle #animals #rescue",
+"v": 71000,
+"c": "@Mrpeach-i4t",
+"q": "Why soldiers painted turtles"
+},
+"-WdcVd0IL_A": {
+"t": "Why You Shouldn't Paint Colored Pigments on Turtle Shells",
+"v": 28000,
+"c": "@TinyTails-g4x",
+"q": "Why soldiers painted turtles"
+},
+"E-eva-nds50": {
+"t": "Why You Never Paint A Turtle’s Shell 💀 #badidea",
+"v": 3000000,
+"c": "@IdkSterling",
+"q": "Why soldiers painted turtles"
+},
+"iYOQjoTGD2U": {
+"t": "Why American bomber crews threw beer bottles at Japan #bts  #shorts",
+"v": 50000,
+"c": "@HiddenDocumentary-u7m",
+"q": "bomber crews threw beer bottles"
+},
+"WmfeUHdnTJA": {
+"t": "Why Did Bomber Crews Throw Beer Bottles at Japanese Troops?",
+"v": 29000,
+"c": "@MilitaryTorn",
+"q": "bomber crews threw beer bottles"
+},
+"69Ul3M1xb3A": {
+"t": "Why Did WW2 Pilots Throw Beer Bottles Out of Bombers?",
+"v": 22000,
+"c": "@AirframeDocs",
+"q": "bomber crews threw beer bottles"
+},
+"jX6A2LsHIvk": {
+"t": "Why WWII Bombers Dropped EMPTY BEER BOTTLES! 🍺✈️",
+"v": 21000,
+"c": "@TheHistoryHook",
+"q": "bomber crews threw beer bottles"
+},
+"wjQUl6VzosU": {
+"t": "B-17 Bombers Used Beer Bottles to Terrify Japanese Soldiers 😱🍺✈️ #explore #amazing #3danimation",
+"v": 97000,
+"c": "@post_explain",
+"q": "bomber crews threw beer bottles"
+},
+"pj7wlGwL16o": {
+"t": "Why Allied Pilots Dropped Beer Bottles On Japan #history #ww2 #usa #usashorts",
+"v": 438000,
+"c": "@firsttold",
+"q": "bomber crews threw beer bottles"
+},
+"CpuFXBo3uhM": {
+"t": "The Spy Hid in a Tree for Days Until One Tiny Mistake Exposed Him",
+"v": 116000,
+"c": "@TopCarPlay",
+"q": "The spy who hid inside a log"
+},
+"mX5U7eyYfRQ": {
+"t": "The Spy Who Hid Secret Codes in Her Hair | Phyllis Latour #Shorts",
+"v": 94000,
+"c": "@USAStory-e2k",
+"q": "The spy who hid inside a log"
+},
+"mLxq17RYo2c": {
+"t": "This Mechanic Shop Hired The Wrong Painter",
+"v": 438000,
+"c": "@ExoticRubber",
+"q": "Why he painted half his car"
+},
+"JAfPM_vwG20": {
+"t": "Why She Painted One Blade Black",
+"v": 452000,
+"c": "@WhyItsBuiltWeird",
+"q": "Why he painted one side of his truck"
+},
+"3TDyxEu_3RM": {
+"t": "He Owns A Lamborghini, And He's Scared Of This Old Farm Truck",
+"v": 1000000,
+"c": "@TheUnscriptedZone1",
+"q": "Why he painted one side of his truck"
+},
+"ca93WBx9E8Y": {
+"t": "He painted a strangers truck for free…His reaction says it all #shorts #trending #viral",
+"v": 7700000,
+"c": "@xBornBluex",
+"q": "Why he painted one side of his truck"
+},
+"cSZtI5DNh3U": {
+"t": "He Painted Grapes So Real",
+"v": 1100000,
+"c": "@boirobloxnoob",
+"q": "Why he painted the"
+},
+"hIlVGV6LLSI": {
+"t": "The Artist Who Painted With His Eyes 😳",
+"v": 23000000,
+"c": "@zackdfilms",
+"q": "Why he painted his"
+},
+"5R2mMOeHigo": {
+"t": "Paralyzed Artist Painted Using Only His Eyes 😢",
+"v": 18000000,
+"c": "@zackdfilms",
+"q": "Why he painted his"
+},
+"BGNGGIfD9yw": {
+"t": "Hiding From an Army Inside a Fake Horse",
+"v": 2600000,
+"c": "@Whaiko",
+"pos": 3
+},
+"ag550sUB1Ik": {
+"t": "How to hide from an army inside a snowman",
+"v": 6700000,
+"c": "@Hideout.3D",
+"pos": 1
+},
+"5hit8qFebbo": {
+"t": "Hiding From an Army Inside a Fake Cow",
+"v": 2200000,
+"c": "@Whaiko",
+"pos": 6
+},
+"2EfaooN_9TI": {
+"t": "You Hid From Soldiers in a Beaver's House 🦫",
+"v": 476000,
+"c": "@Easyexplaner-s4y",
+"pos": 4
+},
+"LLYyNhm2UQQ": {
+"t": "How Your House Becomes Krampus Proof 🔔",
+"v": 5100000,
+"c": "@Hideout.3D",
+"pos": 0
+},
+"DfpKPOk5-Qo": {
+"t": "How a Waterfall Becomes the Perfect Secret Hideout 🌊",
+"v": 2700000,
+"c": "@Hideout.3D",
+"pos": 2
+},
+"pi7GRazt8fg": {
+"t": "Hiding from Soldiers in a Haystack",
+"v": 18000000,
+"c": "@Hideout.3D",
+"pos": 3
+},
+"cnSg_Vmj1-0": {
+"t": "How to Survive a Giant Snake in Your Treehouse",
+"v": 333000,
+"c": "@SmartOnPurpose",
+"pos": 3
+},
+"fnDUf3lFV1g": {
+"t": "How to Hide From Soldiers Under a Snowy Tree #survival #comedy #viral",
+"v": 1500000,
+"c": "@SmartOnPurpose",
+"pos": 5
+},
+"EILVpy3b0Mc": {
+"t": "How to Hide From Soldiers Inside a Giant Kangaroo",
+"v": 782000,
+"c": "@SmartOnPurpose",
+"pos": 11
+},
+"-5VpqZYV9f0": {
+"t": "How to Hide Inside a Fake Giant Komodo Dragon #survival #stealth",
+"v": 1800000,
+"c": "@SmartOnPurpose",
+"pos": 12
+},
+"tYNpYvS6FIQ": {
+"t": "How to hide from soldiers inside a giant spider 🕷️ #stealth #survival",
+"v": 347000,
+"c": "@SmartOnPurpose",
+"pos": 13
+},
+"bfGbtH-833Y": {
+"t": "How to Hide From Soldiers Inside a Giant Snake 🐍 #survival #stealth",
+"v": 3100000,
+"c": "@SmartOnPurpose",
+"pos": 14
+},
+"grxxCOz01pI": {
+"t": "Why Soldiers Should Never Break a Beaver Dam",
+"v": 415000,
+"c": "@SmartOnPurpose",
+"pos": 15
 }
 }
