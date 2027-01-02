@@ -3,6 +3,7 @@
 - Sonido entero casado (`three/audio111.py`): −15 LUFS; la voz entra TAL CUAL, solo volumen. Medido, no oído.
 - Portada hecha: `video/portada_111.jpg` (estado para repetirla: `three/portada111_estado.json`). Textos: `textos/publicar_111_botellas.txt`.
 - Si la sesión se corta: los fotogramas pintados se pierden; repintar todo con `bash three/reanudar.sh /tmp/taller111` (pinta, monta y sube solo).
+- ✅ 02-01-2027 (tarde): segunda versión con la CÁMARA EN CALMA (él notó que iba demasiado rápida). La primera no vale.
 - ✅ 02-01-2027: TERMINADO Y ENTREGADO. Todo pintado a calidad completa, montado y comprobado (`video/`). Falta solo el visto bueno del usuario.
 - Único ERROR de las pruebas de escena: PRISAS 0–3,2 s (cámara a 70 m/s): es la caída desde el avión; contárselo al usuario al entregar.
 
