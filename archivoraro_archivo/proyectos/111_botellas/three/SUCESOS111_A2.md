@@ -22,7 +22,7 @@ Tramo 3: 34,47 → 37,07 · tramo 5: 49,83 → 58,70. Sustituye a los tramos 3 y
 | 52,54 |  | respingo: bota en la bomba (muelle y golpe de chapa) |
 | 52,75 | trescientos | se encienden todas desde el centro hacia fuera: carrera de «clics» hasta 53,35 |
 | 53,50 | faroles | echan a correr hacia dentro: tropel lejano y farolillos que tintinean, cada vez más juntos y más fuerte |
-| 54,74 | mismo | señala con el dedo: fiu corto |
+| 54,74 | mismo | señala con el puño: fiu corto |
 | 55,10 | sitio | TODOS apretados en un punto: el tropel se corta de golpe («pum-pum» de apretujón) y queda un murmullo |
 | 55,39 |  | el torno sube la bomba: motor y cadena hasta 56,06 |
 | 55,55 |  | la cámara entra en la bodega: se corta el viento de fuera |
