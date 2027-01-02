@@ -30,6 +30,10 @@
   const oso = () => [-1, 1].map(s => `<circle cx="${s * 62}" cy="-196" r="34" fill="#c98a4e" ${st(13)}/>`).join('') + V('M-70,-60 C-120,-40 -130,60 -90,96 C-40,120 40,120 90,96 C130,60 120,-40 70,-60Z', '#c98a4e', { w: 14, t: 8, d: '<ellipse cy="40" rx="52" ry="46" fill="#f0cf9a"/>' }) + `<circle cy="-130" r="84" fill="#c98a4e" ${st(14)}/><ellipse cy="-104" rx="42" ry="32" fill="#f0cf9a" ${st(8)}/><circle cx="-32" cy="-150" r="9" fill="${K}"/><circle cx="32" cy="-150" r="9" fill="${K}"/><ellipse cy="-114" rx="13" ry="9" fill="${K}"/>`;
   const reloj = () => [-1, 1].map(s => V(`M${s * 20},-250 C${s * 40},-300 ${s * 112},-280 ${s * 104},-214Z`, '#ffc93a', { w: 12, t: 0 })).join('') + `<circle cy="-130" r="110" fill="#e2352f" ${st(16)}/><circle cy="-130" r="80" fill="#fffaf0" ${st(10)}/>` + L('M0,-130 V-184 M0,-130 L38,-112', K, 13) + L('M-70,-44 L-92,-12 M70,-44 L92,-12', K, 20);
   const manta = () => '';
-  const Q = { botella111: botella, caja111: caja, coco111: coco, libreta111: libreta, farol111: farol, almohada111: almohada, cepillo111: cepillo, oso111: oso, reloj111: reloj };
-  Object.assign(OBJ92, Q); Object.assign(window.MANGO110, { botella111: 90, caja111: 90, coco111: 0, libreta111: 0, farol111: 90, almohada111: 0, cepillo111: 0, oso111: 0, reloj111: 0 });
+  // ---------- VOLANTE del bombardero (rueda; 0,0 = el eje) y su COLUMNA (0,0 = el eje, baja hasta el suelo) · animador A
+  const aro = (c, w) => `<circle r="190" fill="none" stroke="${c}" stroke-width="${w}"/>` + L('M-176,20 H176 M0,0 V178', c, w);
+  const volante = () => `<g transform="translate(8,10)">${aro(K, 78)}</g>` + aro(K, 74) + aro('#8a4a24', 46) + `<circle r="190" fill="none" stroke="#d08a4c" stroke-width="12" stroke-dasharray="120 90"/><circle r="62" fill="#c9d0da" ${st(16)}/><circle r="30" fill="#ffc21f" ${st(9)}/>`;
+  const columna = () => V('M-34,0 H34 L52,900 H-52Z', '#8b95a4', { w: 15, t: 8, d: L('M-14,20 L-24,880', '#dfe5ee', 12) });
+  const Q = { volante111: volante, columna111: columna, botella111: botella, caja111: caja, coco111: coco, libreta111: libreta, farol111: farol, almohada111: almohada, cepillo111: cepillo, oso111: oso, reloj111: reloj };
+  Object.assign(OBJ92, Q); Object.assign(window.MANGO110, { botella111: 90, caja111: 90, coco111: 0, libreta111: 0, farol111: 90, almohada111: 0, cepillo111: 0, oso111: 0, reloj111: 0, volante111: 0, columna111: 0 });
 })();

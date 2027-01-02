@@ -4,7 +4,7 @@ import {construir} from './escenario111.js';
 import {rocaG} from './roca111.js';
 import {cargaTex,txt,TH,TIE,entorno,revelado} from './acabado110.js';
 await cargaTex();
-const W=1080,H=1920,PI=Math.PI;
+const ESC=+(new URLSearchParams(location.search).get('esc')||1),W=4*Math.round(270*ESC),H=4*Math.round(480*ESC),PI=Math.PI;   // esc: el 3D se pinta más pequeño y se estira; los personajes, a tamaño completo
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
 r.toneMapping=THREE.NoToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
 const scene=new THREE.Scene();window.__SCENE=scene;window.__THREE=THREE;const cam=new THREE.PerspectiveCamera(40,W/H,.05,1100);
@@ -20,7 +20,7 @@ function boxUV(geo,rep){const p=geo.attributes.position,n=geo.attributes.normal,
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 // ---------- luces: sol/luna con sombra, cielo y 7 luces de punto que se reparten las lámparas más cercanas a la cámara ----------
 const hemi=new THREE.HemisphereLight(0xffffff,0x888888,1.2);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0011;sun.shadow.normalBias=.045;Object.assign(sun.shadow.camera,{near:1,far:330});scene.add(sun);scene.add(sun.target);
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.castShadow=true;sun.shadow.mapSize.set(ESC<1?2048:4096,ESC<1?2048:4096);sun.shadow.bias=-.0011;sun.shadow.normalBias=.045;Object.assign(sun.shadow.camera,{near:1,far:330});scene.add(sun);scene.add(sun.target);
 const POOL=[...Array(7)].map(()=>{const l=new THREE.PointLight(0xffb060,0,10,1.4);scene.add(l);return l;});
 // ---------- cielo ----------
 const skyU={top:{value:new THREE.Color()},mid:{value:new THREE.Color()},hor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,.3,-1)},sunCol:{value:new THREE.Color()},sunSize:{value:.02},glow:{value:.3},stars:{value:0},lunaD:{value:new THREE.Vector3(0,.3,-1)},lunaG:{value:0}};
@@ -103,6 +103,12 @@ const O3MK={
 G.puffT=puffT;const O3POOL={},_Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3();
 function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]),i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k](i);o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
  const o=pool[i];o.visible=true;o.position.set(...e.p);const q=e.s??1;if(o.isSprite){o.scale.set(q,q,1);o.material.opacity=e.o??.7;o.material.rotation=e.spin||0;if(e.c)o.material.color.set(e.c);continue;}o.scale.setScalar(q);if(e.d){_d3.set(...e.d).normalize();o.quaternion.setFromUnitVectors(_Y,_d3);}else o.rotation.set(...(e.r||[0,0,0]));}}
+// ---------- RECORTE: de cada lote de plantas solo se calculan las que salen en plano o pueden dar sombra cerca (?rec=0 lo quita) ----------
+const REC=new URLSearchParams(location.search).get('rec')!=='0',LOT=[],FRU=new THREE.Frustum(),PV=new THREE.Matrix4(),BS=new THREE.Sphere();
+function recorta(s,T,q){if(!REC)return;if(!LOT.length)scene.traverse(o=>{if(o.isInstancedMesh&&['palL','palC','mata'].includes(o.name)&&o.count>20){o.geometry.computeBoundingSphere();const b=o.geometry.boundingSphere,n=o.count,m=new THREE.Matrix4(),P=[];for(let i=0;i<n;i++){o.getMatrixAt(i,m);BS.copy(b).applyMatrix4(m);P.push([BS.center.x,BS.center.y,BS.center.z,BS.radius*1.25+.6]);}LOT.push({o,n,P,M:o.instanceMatrix.array.slice(0,n*16),C:o.instanceColor?o.instanceColor.array.slice(0,n*3):null});}});
+ PV.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);FRU.setFromProjectionMatrix(PV);
+ for(const {o,n,P,M,C} of LOT){const A=o.instanceMatrix.array,B=C&&o.instanceColor.array,sh=o.castShadow;let k=0;const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,OR=P.map((p,i)=>[Math.hypot(p[0]-cx,p[1]-cy,p[2]-cz),i]).sort((a,b)=>a[0]-b[0]);for(const [,i] of OR){const p=P[i];BS.center.set(p[0],p[1],p[2]);BS.radius=p[3];let v=FRU.intersectsSphere(BS);if(!v&&sh){const dx=p[0]-T.x,dy=p[1]-T.y,dz=p[2]-T.z,d=dx*SD.x+dy*SD.y+dz*SD.z;v=dx*dx+dy*dy+dz*dz-d*d<Math.pow(q*1.42+p[3],2);}if(!v)continue;if(k!==i||1){for(let j=0;j<16;j++)A[k*16+j]=M[i*16+j];if(C)for(let j=0;j<3;j++)B[k*3+j]=C[i*3+j];}k++;}
+  o.count=k;(window.__REC=window.__REC||{})[o.uuid]=[o.name,n,k];o.instanceMatrix.needsUpdate=true;if(C)o.instanceColor.needsUpdate=true;}}
 // ---------- SHOT ----------
 function topNamed(k){const o=[];scene.traverse(q=>{if(q.name&&q.name.startsWith(k)&&!(q.parent&&q.parent.name&&q.parent.name.startsWith(k)))o.push(q);});return o;}
 window.SHOT=s=>{const t=s.t||0;if(s.hora===undefined){if(s.alba!==undefined)s.hora=28.5+5.5*s.alba;else if(s.noche!==undefined)s.hora=10+12*s.noche;}hora(s.hora??22,s);{const zf=Math.min(1.25,Math.tan((s.fov||40)*PI/360)/Math.tan(16*PI/180));inkM.uniforms.k.value=(s.ink??.0024)*.5*zf;inkThin.uniforms.k.value=.0005*zf;inkFat.uniforms.k.value=(s.ink??.0024)*.5*zf*1.55;inkM.uniforms.luz.value=1-.45*NIGHT;}
@@ -113,7 +119,7 @@ window.SHOT=s=>{const t=s.t||0;if(s.hora===undefined){if(s.alba!==undefined)s.ho
  const T=new THREE.Vector3(...s.l),L=G.luces(s,{t,night:NIGHT}).filter(l=>l.i>.01).map(l=>{const d=T.distanceTo(new THREE.Vector3(...l.p));return Object.assign(l,{w:l.i*Math.max(0,1-d/((l.d||8)*4+20))});}).sort((a,b)=>b.w-a.w);POOL.forEach((q,i)=>{const l=L[i];if(!l||l.w<=0){q.intensity=0;return;}q.position.set(...l.p);q.color.set(l.c||'#ffb765');q.intensity=l.i;q.distance=l.d||8;});
  sky.position.copy(cam.position);moon.position.add(cam.position);CLOUDS.forEach(([c,p0])=>{c.position.copy(p0).add(cam.position);c.position.y=p0.y+cam.position.y*.6;c.position.x+=t*1.2+((s.hora??22)*6);});
  {const D=T.distanceTo(cam.position),q=s.somR||Math.max(13,Math.min(80,8+D*.95)),c=sun.shadow.camera;c.left=c.bottom=-q;c.right=c.top=q;c.updateProjectionMatrix();
-  const u=V3(0,1,0).cross(SD).normalize(),v=SD.clone().cross(u),e=2*q/4096,a=T.dot(u),b=T.dot(v);T.addScaledVector(u,Math.round(a/e)*e-a).addScaledVector(v,Math.round(b/e)*e-b);sun.position.copy(T).addScaledVector(SD,170);sun.target.position.copy(T);sun.target.updateMatrixWorld();}
+  recorta(s,T,q);const u=V3(0,1,0).cross(SD).normalize(),v=SD.clone().cross(u),e=2*q/sun.shadow.mapSize.x,a=T.dot(u),b=T.dot(v);T.addScaledVector(u,Math.round(a/e)*e-a).addScaledVector(v,Math.round(b/e)*e-b);sun.position.copy(T).addScaledVector(SD,170);sun.target.position.copy(T);sun.target.updateMatrixWorld();}
  ondea(t);cam.updateMatrixWorld();SILUETAS(s);let depth=null;
  // primero el dibujo y DESPUÉS la profundidad: al revés, el primer fotograma de cada navegador salía con la cuerda vieja en la profundidad y el personaje se pintaba encima (27-12)
  r.shadowMap.needsUpdate=true;TIE.value=t;luzEnt(s);REV.pinta(scene,cam,s,new THREE.Vector3(...s.l).distanceTo(cam.position));vineta(s);const img=s.noimg?null:r.domElement.toDataURL('image/jpeg',.93);

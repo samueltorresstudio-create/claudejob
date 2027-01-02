@@ -1,3 +1,4 @@
+import './extra111_b.js';
 // escenario111.js — LAS BOTELLAS. 1 unidad = 1 m. DOS SITIOS: la base en la selva (origen) y el bombardero (donde diga estado.avion). Cámara de tierra siempre en +z mirando a −z.
 // CLAVES del estado: ../CLAVES_ESCENARIO.md (avion {p,r}, compuertas 0..1, bomba {p,r,cuelga}, cajas, botellas, botella, gotas, faroles, faroles3, selva, base, tapada, boom {t}, antorchas 0..1)
 import {ayudas} from './ayudas110.js';
@@ -5,7 +6,7 @@ import {cosas} from './cosas111.js';
 import {avion} from './avion111.js';
 import {selva,costa,CLARO} from './selva111.js';
 import {base} from './base111.js';
-import {txt} from './acabado110.js';
+import {txt,std} from './acabado110.js';
 export function construir(E){
  const {THREE:T3,scene}=E,Y=ayudas(E),{V,G,PI}=Y;G.RIN.value=0;G.dentro=0;G.BANDERAS=[];G.costa=costa;
  const U=cosas(E,Y);avion(E,Y,U);selva(E,Y);base(E,Y,U);
@@ -53,10 +54,11 @@ export function construir(E){
   GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);}
   G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
   const an=s.antorchas??1;for(const [f,a,i] of G.fuego){const k=1+.10*Math.sin((s.t||0)*17+i*2);f.visible=a.visible=an>.02;f.scale.set(.52*an*k,.80*an/k,1);f.material.rotation=.06*Math.sin((s.t||0)*9+i);a.material.opacity=.50*an;}
+  if(G.hamaca)G.hamaca.position.set(...(s.hamaca||[0,0,0]));   // B: la hamaca se mece (desplazamiento)
   G.nubesP(s.nubesP);G.matas(s.matas);{const q=s.gramo,k=q?q[3]||1:1;G.gramo.scale.setScalar(k);if(q)G.gramo.position.set(q[0]-2.3*k,q[1]-.56*k,q[2]-1.52*k);else G.gramo.position.set(0,0,0);}G.boom(s.boom);G.marU.uD.value.copy(s.luna?V(s.luna[0],s.luna[1],s.luna[2]):V(0,.3,-1));G.marU.uT.value=s.t||0;G.marU.uN.value=s.marI??1;if(scene.fog)G.marU.uF.value.copy(scene.fog.color);};
  G.luces=(s)=>{const L=[];if(s.avion)G.lamparas.forEach((p,i)=>{av.set(...p).applyMatrix4(AV.matrixWorld);L.push({p:av.toArray(),c:'#ffbe82',i:(i<3?6.5:4)*(s.lamp??1),d:11});});
   if(s.avion&&s.azul!==0)for(const [p,i,d] of [[[0,.7,-6.3],9,6],[[0,-2.0,.4],7,5]])L.push({p:av.set(...p).applyMatrix4(AV.matrixWorld).toArray(),c:'#5c9cff',i:i*(s.azul??1),d});
   if(s.avion&&s.lampF)L.push({p:V(...s.lampF).applyMatrix4(AV.matrixWorld).toArray(),c:'#ffae55',i:s.lampFi??14,d:10});
   if(G.base.visible){const an=s.antorchas??1,f=1+.06*Math.sin((s.t||0)*13);for(const [x,z,h] of G.antor)L.push({p:[x,h+.45,z+.25],c:'#ffa050',i:6.5*an*f,d:9});L.push({p:[0,2.45,-5.2],c:'#ffc46a',i:5*(s.lampP??1),d:6});}
   for(const q of s.faroles3||[])L.push({p:[q.p[0],q.p[1]+.2,q.p[2]+.1],c:'#ffae50',i:6,d:6});if(s.boom){const [x,y,z]=s.boom.p;L.push({p:[x,y+1.8,z+1.6],c:'#ff9a3a',i:90*(s.boom.luz??1),d:30});}for(const q of s.focos||[])L.push({p:q[0],c:q[1],i:q[2],d:q[3]||10});return L;};
- return G;}
+ EXTRA111B.tres({E,Y,U,std,txt});return G;}
