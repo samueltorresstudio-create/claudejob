@@ -71,16 +71,14 @@ _r5 = random.Random(11); CAM_a2 = []      # 300 faroles por once caminos; cada u
 for i in range(299):
     k = i % 11; a = k / 11 * 2 * pi + .25 * math.sin(k * 2.3); u = ((i // 11) + _r5.random() * .9) / 27.2; CAM_a2.append(dict(k=k, a=a, R0=10 + lerp(88, 150, max(0, math.sin(a))) * u ** .85, u=u, dx=_r5.uniform(-1, 1), dz=_r5.uniform(-1, 1), ve=_r5.uniform(.9, 1.12), q=(_r5.random() * 2 * pi, math.sqrt((i + .5) / 299)), e=_r5.random()))
 JUN_a2 = SIT_a + .16      # aquí están todos, apretados en el mismo sitio
+HOM_a2 = []
 def faroles_a(t):
     if t < HAS_a: return []
-    L = []; G_ = lambda t: kl(t, [(FAR_a - .12, 1), (FAR_a + .16, .93), (COR_a, .70), (MIS_a, .24), (SIT_a, .045), (JUN_a2, 0), (99, 0)]); GK = [G_(t + o * (1 - ss(MIS_a + .1, JUN_a2, t))) for o in (.06, .46, .20, .0, .38, .12, .54, .28, .03, .42, .16)]; ap = ss(MIS_a, JUN_a2, t)
-    for i, q in enumerate([dict(k=3, a=2.75, R0=19, u=.1, dx=0, dz=0, ve=1, q=(1, .3), e=0)] + CAM_a2):
-        t0 = HAS_a + .03 if i == 0 else TRE_a - .12 + .62 * (.25 * q["e"] + .75 * q["u"]); e = ss(t0, t0 + .08, t); y = max(0, t - t0)
-        if e < .02: continue
-        R = q["R0"] * max(0, GK[q["k"]]) ** q["ve"]; b = q["a"] + .75 * math.sin(q["k"] * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + q["k"]); m = min(3.4, .6 + R / 30); w = ss(15, 3, R)
-        al = lerp(1, 1 + .22 * math.sin(3 * q["q"][0] + 1), w) * 8.5 * q["q"][1]; x = R * math.cos(b) + lerp(q["dx"] * m, al * math.cos(q["q"][0]), w) + .35 * math.sin(t * 13 + i); z = R * math.sin(b) + lerp(q["dz"] * m, al * math.sin(q["q"][0]), w) + .35 * math.sin(t * 11 + 2.3 * i) + DI_a2[2]
-        f = e * (1.0 + .32 * math.sin(t * 14 + i * 2.1) + 1.0 * golpe(t, t0 + .04, 7, 12)) * (1.6 if i == 0 and t < TRE_a else 1) * lerp(1, .80, ap); hp = lerp(66, 46, ap) * (1.5 - .5 * ss(TRE_a - .1, TRE_a + .2, t) if i == 0 else 1); np = lerp(27, 15, ap) * (1.7 - .7 * ss(TRE_a - .1, TRE_a + .2, t) if i == 0 else 1)
-        L.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(8, 4.5, w), 1), round(hp, 1), round(np, 1), round(e * lerp(.85, .16, w), 3)])
+    # la gente corre con gente_c / luces_c (escenas111_c.py): la misma multitud que en el MOMENTO ESPECIAL. CAM_a2 sigue marcando cuándo se enciende cada uno (y el sonido)
+    if not HOM_a2: HOM_a2.extend(gente_c(cam5_a2(TRE_a + .2), lambda q: TRE_a - .12 + .62 * (.25 * q["e"] + .75 * q["u"]), (COR_a, JUN_a2 - .01), 23, 205)); q = min(HOM_a2, key=lambda q: math.hypot(q["x"] + 18, q["z"] - 8)); q.update(t0=HAS_a + .03, sale=TRE_a + .25, ll=max(q["ll"], TRE_a + .9), cae=None, bri=1, tam=1)
+    ap = ss(MIS_a, JUN_a2, t); C = cam5_a2(t); L = luces_c(HOM_a2, C, t, lerp(58, 46, ap), lerp(23, 15, ap), lambda w: lerp(.70, .16, w), jun=.80)
+    if t < TRE_a + .2: k = 1 - ss(TRE_a - .1, TRE_a + .2, t); i = next(j for j, q in enumerate([q for q in HOM_a2 if t > q["t0"]]) if q["t0"] == HAS_a + .03) if t > HAS_a + .03 else None
+    if t < TRE_a + .2 and i is not None: L[i][2] = round(min(1.6, L[i][2] * (1 + .6 * k)), 3); L[i][4] = round(L[i][4] * (1 + .5 * k), 1); L[i][5] = round(L[i][5] * (1 + .7 * k), 1)      # el primero, él solo
     L.append([DI_a2[0], DI_a2[2], 0, 20, 1, 1, round(.34 * ap, 3)])      # el resplandor cálido debajo de todos
     y = t - BUM_a2
     if y >= 0:      # el fogonazo: destello y un anillo de luz que corre por las copas; los faroles se apagan de golpe

@@ -384,13 +384,13 @@ def mundo_b(t, s):
 COCA_b = un(kl(BOM_b, KC_b), 210, 1210, 3.5)
 def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las palmas; las hojas bajan, tapan el cuadro ENTERO antes de que cambie el sitio y lo destapan ya en el cielo
     u = (t - TEL_b) * 30
-    if not 0 <= u < 13: return
+    if not 0 <= u < 13.5: return
     M = []
-    for j in range(46):
-        c, r = j % 5, j // 5; d = .62 + .075 * (j % 7); y = -2050 + 250 * r + 90 * H(j, 2) + (470 * u if u < 4.4 else 2068 + 60 * (u - 4.4) if u < 7.5 else 2254 + 620 * (u - 7.5)); x = 540 + 300 * (c - 2) + 150 * (H(j, 3) - .5) + 60 * math.sin(u * .5 + j)
-        if -900 < y < 2900: M.append([round(q, 3) for q in un(CAM, x, y, d)] + [round(.46 + .14 * H(j, 4), 2), round(1.45 + .5 * (H(j, 5) - .5), 2), round(.5 * (H(j, 6) - .5), 2), round((H(j, 7) - .5) * 1.6 + .04 * u, 2), 2 + j % 2])
+    for j in range(84):
+        c, r = j % 7, j // 7; d = .62 + .06 * (j % 9); y = -2150 + 200 * r + 90 * H(j, 2) + (385 * u if u < 5.4 else 2079 + 50 * (u - 5.4) if u < 8.4 else 2229 + 620 * (u - 8.4)); x = 540 + 235 * (c - 3) + 150 * (H(j, 3) - .5) + 50 * math.sin(u * .4 + j); g = pi if c > 3 else 0      # las de la derecha crecen hacia la izquierda: no queda hueco en los bordes
+        if -900 < y < 2900: M.append([round(q, 3) for q in un(CAM, x + (-190 if not g else 190), y, d)] + [round(.44 + .14 * H(j, 4), 2), round(1.45 + .5 * (H(j, 5) - .5), 2), round(.5 * (H(j, 6) - .5), 2), round(g + (H(j, 7) - .5) * 1.5 + .04 * u, 2), 2 + j % 2])
     s.ex.setdefault("matas", []); amb(s, matas=list(s.ex["matas"]) + M)
-TEL_b = T_3 - 5.2 / 30
+TEL_b = T_3 - 6.2 / 30
 PLB2 += [(T_2, 0, lambda t: kl(t, KC_b), {})]
 FB2 += [mundo_b, corte_b, general_b, ayudante_b, avalancha_b, peloton_b, soldados_b, botellas_b, telon_b]
 # (empalmes: el avión llama a las funciones de FB2 en los dos viajes, de_b_a en escenas111_a.py)
