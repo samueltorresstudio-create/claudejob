@@ -15,6 +15,6 @@ print('fotogramas recuperados:',n)
 P
 fi
 [ -n "$SOLO_PREPARAR" ] && exit 0
-nohup setsid bash $H/auto111.sh $W ${2:-04:26} > $W/auto.log 2>&1 &
+nohup setsid bash $H/auto111.sh $W ${2:-99:99} > $W/auto.log 2>&1 &
 sleep 2; nohup setsid bash $H/latido.sh $W > $W/latido.log 2>&1 &
 echo "PINTANDO en $W · ver cómo va: ls $W/frames/*.jpg | wc -l ; cat $W/auto.log"

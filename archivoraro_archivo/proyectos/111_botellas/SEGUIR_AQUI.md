@@ -1,19 +1,31 @@
-# 111 «LAS BOTELLAS» · PARA EL CHAT QUE SIGUE (escrito el 02-01-2027 a las 03:31 de Madrid)
-**Lo que pidió el usuario:** «Haz el vídeo completo tiene q estar terminado antes de las 04:25»; después: «Si terminas a y 40 tampoco pasaría nada, pero más tarde de eso no». Le queda poco uso: pocas vueltas, nada de agentes si se puede evitar y todo guardado en GitHub a cada paso. Bocetos, guion v7 y voz: APROBADOS, no se tocan.
+# 111 «LAS BOTELLAS» · PARA LA OTRA CUENTA (02-01-2027). SIN PRISA, SIN HORA LÍMITE
+**Palabras del usuario:** «no tengo prisa ahí ni hora ni nada. Q haga el vídeo entero revisando varias veces fallos y cosas q se puedan mejorar y q lo haga sin preguntar nada. Q el vídeo quede perfecto. Sobretodo revisar un par de veces el gancho (los primeros segundos del vídeo q enganchen, sean muy visuales y esté perfecto)».
+- **NO preguntarle nada hasta entregar el vídeo terminado.** En este vídeo los errores del comprobador se arreglan sin consultarle, y luego se le cuentan en palabras sencillas. Las horas límite de antes (04:25 / 04:40) ya no valen. Esa cuenta tiene el uso entero: usar el equipo de agentes.
+- Guion v7, su voz y los bocetos (`bocetos/`) están APROBADOS: no se cambian la historia, las palabras ni el reparto. Movimiento, cámara, efectos y planos nuevos del gancho se pueden mejorar. Máximo 2 cortes.
 
-## Dónde está
-- Hecho y guardado: voz con silencios, animación de las 15 frases (`three/escenas111_a/b/c.py`), sonido y música (`three/audio111.py`, 65,23 s, voz por encima en todas las frases), subtítulos, render y montaje.
-- **El pintado está PARADO** (el usuario tenía que borrar el chat anterior). Los 406 primeros fotogramas están en `render_parcial/` (356 valen tal cual; los demás se repintan solos).
+## Qué hay hecho
+Voz con tres silencios (`audio/voz111.wav`, 65,23 s), animación de las 15 frases en primera versión (`three/escenas111_a/b/c.py`), sonido y música (`three/audio111.py`), subtítulos, render y montaje. Se animó con prisa (20 minutos): tratarlo como borrador. No hay ningún fotograma guardado: se pinta todo a tamaño completo.
 
-## Qué hacer, en orden
-1. **Lo primero, sin leer nada más:** `bash archivoraro_archivo/proyectos/111_botellas/three/reanudar.sh CARPETA_DEL_SCRATCHPAD/w111` . Repone los archivos del motor, recupera los fotogramas, y deja pintando, montando y subiendo a GitHub en segundo plano (vuelve en menos de 1 minuto). Probado en una carpeta nueva. Si a las 04:26 no ha acabado, rellena los fotogramas que falten con el de al lado y monta igual (decírselo al usuario si pasa). Quedan unos 1.600 fotogramas: 30–45 min.
-2. Comprobar a los 2 minutos que avanza (`ls TALLER/frames/*.jpg | wc -l`, `cat TALLER/auto.log`) y luego mirar poco, cada 8–10 minutos: cada mirada gasta uso. Con 4 navegadores la memoria va justa: no abrir más navegadores a la vez. Mientras, se puede preparar el título y las descripciones.
-3. Cuando estén los vídeos: mirar una hoja de fotogramas (sobre todo lo de abajo), pasar el COMPROBADOR (`.claude/skills/archivoraro/scripts/comprobador.py`) y entregar `_VER`, `_SUBIR`, el completo y el clip del momento especial, con el enlace del original: https://www.youtube.com/shorts/otHCGk2tjG8 . Los errores del comprobador se le dicen en palabras sencillas y decide él.
-4. Después: portada, título, descripciones, etiquetas y comentario fijado (publicista). Apuntarlo en CONTEXTO.md.
+## Pasos
+1. **Preparar:** `SOLO_PREPARAR=1 bash three/reanudar.sh TALLER` (repone los archivos del motor que la copia parcial esconde). Guardar en GitHub siempre con `bash three/subir.sh "mensaje"` (no hace falta fusionar a mano).
+2. **Gancho, ronda 1 (0–4,7 s, y hasta 14 s):** animador → crítico → arreglar. Ver abajo los fallos ya vistos.
+3. **Resto del vídeo, ronda 1:** tiras de las 15 frases (`ESC=.5 NAV=2 bash three/tira.sh TALLER hoja.jpg 8 232 "f0-f1/paso"`), `pistas111.py` (saltos, quietos, caras tapadas) y `traspasos.js`. Crítico y arreglos.
+4. **Pase entero en movimiento, a baja resolución** (`ESC=.5`, con sonido) → revisor → lista de mejoras → arreglar.
+5. **Gancho, ronda 2:** mirar los primeros 5 s FOTOGRAMA A FOTOGRAMA y otra vez en movimiento. Preguntas: ¿el fotograma 0 se entiende solo y sin sonido? ¿pasa algo nuevo cada segundo? ¿hay algo enorme viniendo a cámara? ¿«vacías» tiene su remate visual? Si algo es flojo, tercera ronda.
+6. **Ronda 2 del resto**, sonido ajustado a los golpes reales (falta `SUCESOS111_C.md`: sacarlo de `escenas111_c.py`).
+7. **Render final a tamaño completo:** `bash three/reanudar.sh TALLER` (ESC=1; ≈1–1,5 h con 4 navegadores, no abrir más a la vez: la memoria va justa). Pinta, monta y sube solo.
+8. COMPROBADOR + revisor fotograma a fotograma sobre el vídeo final; arreglar y repintar lo que falle; volver a pasarlo.
+9. **Entregar:** `_VER`, `_SUBIR` (≈35 MB), el completo y el clip del momento especial (41,5–49,8 s), con el enlace del original https://www.youtube.com/shorts/otHCGk2tjG8 , más portada, título, descripciones, etiquetas y comentario fijado.
 
-## Sin revisar todavía (ser sinceros con él)
-- Nadie ha visto el vídeo entero en movimiento. De la base (frases 4-7) se han visto fotogramas buenos hasta el segundo 18; el avión (A) y lo de a oscuras (C) solo los miraron sus animadores, a los que se paró antes de acabar los últimos retoques.
-- Control automático de movimiento: salto de ge, s05, s16 y s03 en 47,3 s (justo antes del ¡BUM!); caras bajo el subtítulo en 21,8 s (s03), 22,0 s (s08), 34,5 s (un fotograma) y 43,7 s (s18); manos con tirones del capitán en 5,4–9,2 s. El resto, limpio.
-- Golpes de sonido del tramo C: puestos por las palabras, sin ajustar a la animación (no hay `SUCESOS111_C.md`).
-- Repintar solo un trozo: cambiar `escenas111_X.py`, y en el taller volver a lanzar `auto111.sh` (repinta solo los fotogramas que han cambiado, por su huella; si el cambio es en un .js del decorado, borrar antes esos `frames/f_*.h`).
-- Al entregar, borrar `render_parcial/` del repo (79 MB que ya no hacen falta).
+## Fallos ya vistos en el gancho (hoja: `revision/gancho_v1_0-13s.jpg`)
+- **1,2–2,5 s:** las botellas caen en hileras rectas, como collares de cuentas, y el plano casi no cambia en 1,3 s. Tiene que ser una lluvia desordenada, cada una girando a su aire, de tamaños distintos, con varias ENORMES que pasan rozando la cámara.
+- **3,0–4,1 s:** la botella se ve marrón, parece llena. En «vacías» hay que ver que está VACÍA (cristal claro, se ve a través, cae la última gota, mejor hacia la cámara) y que tenga remate.
+- **4,7 s («Su capitán»):** plano azul vacío con el avión pequeño: medio segundo muerto y sin capitán. Entrar más rápido y con fuerza.
+- **9,5 s («Pero él»):** la cámara pasa por una pared de chapa sin nada. Que siempre haya algo que mirar (botellas, cajas, su gorro asomando).
+- Lo que SÍ funciona: el fotograma 0 (el basurero a caballo de la bomba volcando la caja, con botellas encima de la cámara), el avión con la luna detrás, el capitán soltando el volante y el primer plano del «Esta desafina».
+
+## Otros fallos por mirar
+- Control de movimiento: salto de ge, s05, s16 y s03 en 47,3 s; caras bajo el subtítulo en 21,8 (s03), 22,0 (s08), 34,5 y 43,7 s (s18); manos con tirones del capitán en 5,4–9,2 s; 13 s sin nadie grande en pantalla (sobre todo 43,7–49,8).
+- La base (frases 4-7) se ha visto bien hasta el segundo 18. Lo de a oscuras y el búnker (frases 9-11 y 14-15) no lo ha revisado nadie más que su animador.
+- Los estados salen con `somP=0` (sin la sombra del decorado sobre los personajes) solo por ir rápido: probar a quitarlo en `escenas111.py` y dejarlo si mejora.
+- Cada arreglo del usuario y cada decisión, apuntados en `CONTEXTO.md`.
