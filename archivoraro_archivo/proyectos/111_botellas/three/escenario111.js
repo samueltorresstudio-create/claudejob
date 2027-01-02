@@ -44,16 +44,17 @@ export function construir(E){
    else if(t==='oscuro'){const d=(1.25+1.25*v)*e;s=(.9+.8*w)*e;q.position.set(C*d*1.15,1.45+.9*e+S*d*.9,.6);q.renderOrder=7;}
    else if(t==='polvo'){const b=(i9(a)-4)/4;s=(2.2+1.2*w)*e;q.center.set(.5,0);q.material.rotation=0;q.position.set(b*3.6*e,-.03,1.3+.8*v);q.scale.set(s*1.6,s*.62,1);q.renderOrder=9;continue;}
    else{const L=(4.0+3.6*w)*e*(.42+.58*Math.min(1,Math.abs(a)/.55)),an=-a*.80;q.center.set(.5,0);q.material.rotation=an;q.position.set(a*.85,-.10,.75+w*.3);q.scale.set(1.15*e+L*.20,L*(1-.30*Math.abs(a)/1.3),1);q.renderOrder=8;continue;}
-   q.scale.set(s*1.15,s,1);}
+   q.scale.set(s*1.15,s,1);if(b.abre&&(t==='humo'||t==='oscuro')){const g=b.abre;q.position.x+=(C>=0?1:-1)*g*(1.2+4.2*w);q.position.y+=g*(.5+1.6*v);q.position.z+=g*.8*v;q.scale.multiplyScalar(1+.15*g);}}   // (C) boom.abre 0..1: el humo se abre a los lados como un telón
   FLA.position.set(0,1.5,.9);FLA.scale.set(10*e,10*e,1);FLA.renderOrder=10;for(const [q,a,el,l,s] of CHI){const d=l*e;q.position.set(Math.cos(a)*Math.cos(el)*d,.6+Math.sin(el)*d*1.1,Math.abs(Math.sin(a))*Math.cos(el)*d*.7+.9);q.scale.set(s*1.6,s*1.6,1);q.renderOrder=11;}
-   const A=b.a??1,AF=Math.min(A,b.af??1);for(const [q,t] of [...PZ,[FLA,'rojo'],...CHI.map(c=>[c[0],'rojo'])]){q.userData.o??=q.material.opacity;q.material.opacity=q.userData.o*(t==='rojo'||t==='fuego'||t==='nucleo'?AF:A);}};   // boom.a = se disipa el humo · boom.af = se apaga el fuego
+   const A=b.a??1,AF=Math.min(A,b.af??1);for(const [q,t] of [...PZ,[FLA,'rojo'],...CHI.map(c=>[c[0],'rojo'])]){q.userData.o??=q.material.opacity;q.material.opacity=q.userData.o*(t==='rojo'||t==='fuego'||t==='nucleo'?AF:t==='polvo'||t==='tierra'?A*(b.at??1):A);}};   // boom.a = se disipa el humo · boom.af = se apaga el fuego
  G.estado=(s,x)=>{const c=x.cam.position,enAv=!!s.avion,tie=s.selva??(enAv?0:1),ba=s.base??tie;
   AV.visible=enAv;if(enAv){AV.position.set(...s.avion.p);AV.rotation.set(...(s.avion.r||[0,0,0]));AV.updateMatrixWorld(true);}G.puertas(s.compuertas??1);for(const [h,k] of G.helices)h.rotation.z=(s.t||0)*26*k+k;
   const par=(o,m)=>{const p=enAv&&!m?AV:scene;if(o.parent!==p)p.add(o);};
   const b=s.bomba;G.bomba.visible=!!b;if(b){par(G.bomba,b.mundo);G.bomba.position.set(...b.p);G.bomba.rotation.set(...(b.r||[0,0,0]));par(G.cables,b.mundo);G.cuelga(1,b.cuelga);}else G.cuelga(0);
+  if(s.cab){const B=G.bomba,p0=B.position.clone(),r0=B.rotation.clone();B.position.set(...s.cab.p);B.rotation.set(...s.cab.r);par(G.cables,0);G.cuelga(1,s.cab.y);B.position.copy(p0);B.rotation.copy(r0);}   // A2: los cables que se quedan al soltar la bomba. estado.cab = {p,r,y}, en medidas del avión
   G.cajas(s.cajas);if(enAv)scene.children.filter(o=>o.name==='caja'&&o.visible).forEach(o=>AV.add(o));G.botellas(s.botellas,c);G.gotas(s.gotas);G.faroles3(s.faroles3);
-  GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);}
-  G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
+  GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);GR.pon(s.botella.liq);}
+  G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam,s.farolesO);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
   const an=s.antorchas??1;for(const [f,a,i] of G.fuego){const k=1+.10*Math.sin((s.t||0)*17+i*2);f.visible=a.visible=an>.02;f.scale.set(.52*an*k,.80*an/k,1);f.material.rotation=.06*Math.sin((s.t||0)*9+i);a.material.opacity=.50*an;}
   if(G.hamaca)G.hamaca.position.set(...(s.hamaca||[0,0,0]));   // B: la hamaca se mece (desplazamiento)
   G.nubesP(s.nubesP);G.matas(s.matas);{const q=s.gramo,k=q?q[3]||1:1;G.gramo.scale.setScalar(k);if(q)G.gramo.position.set(q[0]-2.3*k,q[1]-.56*k,q[2]-1.52*k);else G.gramo.position.set(0,0,0);}G.boom(s.boom);G.marU.uD.value.copy(s.luna?V(s.luna[0],s.luna[1],s.luna[2]):V(0,.3,-1));G.marU.uT.value=s.t||0;G.marU.uN.value=s.marI??1;if(scene.fog)G.marU.uF.value.copy(scene.fog.color);};

@@ -7,16 +7,18 @@ import video111 as V; M = V
 F = json.load(open(sys.argv[1])); W, H = 1080, 1920; err = lambda *a: print(*a, file=sys.stderr); out = []; SUBY = 1410
 CORTES = V.CORTES
 for i, s in enumerate(F):
-    cam = list(s['p']) + list(s['l']) + [s['fov'], s['roll']]; ch = []
+    cam = list(s['p']) + list(s['l']) + [s['fov'], s['roll']]; ch = []; AV_ = (s.get('avion') or {}).get('p')
     for c in s['chars']:
         if 'svgx' in c or 'pose' not in c or c.get('soloB'): continue      # soloB = capa con los brazos de un personaje que ya está en la lista: no es otro personaje
         p = M.P3(c['foot'], c.get('air', 0)); a = M.pr(cam, p); b = M.pr(cam, [p[0], p[1] + c['H'], p[2]])
         if a[2] < .2: continue
+        if AV_ and math.dist(p, AV_) < 15: p = [p[j] - AV_[j] for j in range(3)]      # dentro del avión se mide respecto al avión (en el tramo 5 vuela)
         h = math.hypot(a[0] - b[0], a[1] - b[1]); cx = (a[0] + b[0]) / 2; bb = [round(cx - .27 * h), round(a[1] - 1.45 * h), round(cx + .27 * h), round(a[1])]; vis = bb[2] > 0 and bb[0] < W and bb[3] > 0 and bb[1] < H
         v = [*((c['pose'].get('L') or {}).get('d') or [0, 0]), *((c['pose'].get('R') or {}).get('d') or [0, 0]), c.get('lean', 0) * 12, c.get('n', {}).get('bend', 0) * 2, c.get('n', {}).get('hr', 0) * 12]
         ch.append(dict(id=c['id'], pie=p, bb=bb, vis=vis, pose=json.dumps(v + [c['face']]), extra=False, v=v, cara=c['face'], h=h, cab=(cx, a[1] - 1.17 * h)))
     # no se ve: la cámara barre (> 0,75 m por fotograma, imagen movida) o lo tapa del todo otro personaje que está delante
-    ba = i and math.dist(s['p'], F[i - 1]['p']) > .75
+    rel = lambda f: [x - y for x, y in zip(f['p'], f['avion']['p'])] if f.get('avion') else f['p']
+    ba = i and min(math.dist(s['p'], F[i - 1]['p']), math.dist(rel(s), rel(F[i - 1])) if s.get('avion') and F[i - 1].get('avion') else 9e9) > .75
     for c in ch:
         b = c['bb']; de = [q['bb'] for q in ch if q is not c and q['h'] > c['h'] * 1.03]
         if ba or any(q[0] - .05 * (q[2] - q[0]) <= b[0] and b[2] <= q[2] + .05 * (q[2] - q[0]) and q[1] <= b[1] + .02 * c['h'] for q in de): c['vis'] = False

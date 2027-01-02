@@ -13,3 +13,5 @@ cp $R/personajes_v2/{repartos_hoja.js,caras_frente.js,ojos_hoja.js,parpadeo_hoja
 grep -q 'src="pjn.js"' $W/comp111.html || sed -i 's#</body>#<script src="pjn.js"></script></body>#' $W/comp111.html
 # extra111_b.js usa lo de pjn.js: tiene que cargarse el último (si no, no hay farolL, brillo, velo, antifaz ni ojeras)
 sed -i 's#<script src="extra111_b.js"></script>##; s#</body>#<script src="extra111_b.js"></script></body>#' $W/comp111.html
+# (C) cara aplastada contra un tronco: n.apl = [lado, 0..1] (APL111 está en extra111_b.js)
+sed -i 's/CAB = `${CABt}${c}<\/g>`/CAB = `${CABt}${X.apl \&\& X.apl[1] > .01 ? APL111(c, X.apl) : c}<\/g>`/' $W/pjn.js
