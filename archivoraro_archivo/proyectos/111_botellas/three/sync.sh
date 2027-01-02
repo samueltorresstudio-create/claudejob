@@ -1,0 +1,13 @@
+#!/bin/bash
+# bash sync.sh TALLER → copia al taller lo del 111 y TODO lo común, que se coge del 110 (no se guarda dos veces)
+W=$1; H=$(cd "$(dirname "$0")" && pwd); R=$H/../..; D=$R/110_pin/three; mkdir -p $W; cd $W
+[ -d node_modules/three ] || { npm init -y >/dev/null; npm i three@0.170.0 >/dev/null; }
+cp $R/82_cabezas_carton/video/{page_q.html,caras82.js,chars82.js} $R/83_tanque_cadenas/three/chars83_2d.js $R/85_mina_bailarin/three/chars85_2d.js $R/86_dormilon/three/chars86_2d.js $R/92_lavandero/three/chars92_2d.js $W/
+cp $R/109_garbanzos/three/tex109.js $W/tex110.js
+cp $D/{acabado110.js,ayudas110.js,pjn.js,cuerpo_v1.js,fx91.js,fx91b.js,fx110.js,chars110_2d.js,objetos110.js} $W/
+sed -i "s/w === 'ge'/w === 'ge_110'/g" $W/pjn.js   # en pjn.js «ge» llevaba monóculo de fábrica: el general del 111 no lleva
+sed -i 's/vec3 g=mix(vec3(.56,.36,.17),vec3(.33,.36,.12),smoothstep(-.5,-.12,y));/vec3 g=mix(vec3(.03,.10,.13),vec3(.05,.20,.22),smoothstep(-.5,-.12,y));/' $W/acabado110.js   # suelo del reflejo: selva de noche, no tierra de día
+cp $H/*.js $H/*.html $W/; cp $H/*.py $W/ 2>/dev/null || true
+python3 $H/multitud111.py $D/multitud110.js $H/soldados111.js $W/multitud111.js   # piezas del 110 + lista de soldados del 111
+cp $R/personajes_v2/{repartos_hoja.js,caras_frente.js,ojos_hoja.js,parpadeo_hoja.js} $W/; sed -i 's/comp100/comp111/' $W/caras_frente.js; python3 $R/personajes_v2/poner.py $W/comp111.html $W/reparto111_v3.js >/dev/null
+grep -q 'src="pjn.js"' $W/comp111.html || sed -i 's#</body>#<script src="pjn.js"></script></body>#' $W/comp111.html
