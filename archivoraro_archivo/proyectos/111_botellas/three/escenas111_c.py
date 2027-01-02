@@ -203,29 +203,58 @@ def chispa_c(t, s):      # la cámara sube detrás de una chispa del farol del g
     if .06 < u < .52:
         k = ss(.06, .14, u) * (1 - ss(.42, .52, u)); amb(s, matas=[[round(q, 3) for q in un(CAM, 540 + (1 if j % 2 else -1) * (760 - 200 * H(j, 3)) * (1 + .5 / d), 960 + 1900 * (H(j, 2) - .5), d)] + [round(.44 * k, 3), round(H(j, 4) * 6, 2), round(H(j, 5) * 6, 2), round(H(j, 6) * 6, 2), [2, 3][j % 2]] for j in range(16) for d in [((H(j, 1) - u * 5) % 1) * 2.4 + .6]])
 MA_c = [[round(15.5 * math.sqrt(H(j, 41)) * math.cos(j * 2.4), 2), round(.2 + 1.6 * H(j, 42), 2), round(2 + 13 * math.sqrt(H(j, 41)) * math.sin(j * 2.4), 2), round(3.2 + 1.8 * H(j, 43), 2), 0, round(6 * H(j, 44), 2), 0, j % 2] for j in range(120)]      # copas encima del claro (las mismas del tramo 5): desde lo alto no se ve la base
-# Los MISMOS trescientos del tramo 5 (CAM_a2), por los mismos caminos y a la misma puerta (DI_a2): allí se cuentan desde el avión y aquí desde encima de la selva
-def g_c(t): return max(0, kl(t, [(T_W_c, 1), (T_W_c + .22, .93), (T_BOM_c, .50), (NOH_c, .30), (NOH_c + .32, .13), (T_CON_c - .06, 0), (99, 0)]))
-def luz_c(q, i, t, t0):      # dónde va el farol q en el instante t → x, z, cerca de la puerta 0..1
-    R = q["R0"] * g_c(t) ** q["ve"]; b = q["a"] + .75 * math.sin(q["k"] * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + q["k"]); m = .55 * min(3.4, .6 + R / 30); w = ss(15, 3, R); al = (1 + .22 * math.sin(3 * q["q"][0] + 1) * w) * 8.5 * q["q"][1]
-    return R * math.cos(b) + lerp(q["dx"] * m, al * math.cos(q["q"][0]), w) + .3 * math.sin(t * 13 + i), R * math.sin(b) + lerp(q["dz"] * m, al * math.sin(q["q"][0]), w) + .3 * math.sin(t * 11 + 2.3 * i) + DI_a2[2], w
+# TRESCIENTOS HOMBRES CON UN FAROL (también los usa el tramo 5, escenas111_a2.py): duermen en grupitos por toda la selva que se ve, se encienden al azar en una ola y salen corriendo cada uno a su aire hasta la puerta (DI_a2)
+# C = cámara desde la que se reparten; enc(q) = cuándo se enciende el farol q de CAM_a2 (los mismos tiempos que usa el sonido); lle = (llegan los primeros, llegan los últimos); sem = semilla
+def gente_c(C, enc, lle, sem, lejos=185):
+    r = random.Random(sem); D = DI_a2; G, L = [], []
+    while len(L) < 299:
+        n = r.choice((1, 1, 2, 3, 3, 4, 5, 6, 7, 9)); sx, sy = r.uniform(-90, 1170), 300 + 1750 * r.random() ** .85; q = un(C, sx, sy, 1)
+        if q[1] >= C[1] - .02: continue
+        k = C[1] / (C[1] - q[1]); x, z = C[0] + (q[0] - C[0]) * k, C[2] + (q[2] - C[2]) * k; R = math.hypot(x - D[0], z - D[2])
+        if not 13 < R < lejos or z < -142: continue
+        g = dict(i=len(G), send=r.random() < .5, f=r.uniform(0, 6.3), am=r.uniform(.05, .20) * r.choice((-1, 1)), pr=r.uniform(-.10, .10), an=r.uniform(.15, .60)); G.append(g); sg = 2.2 + .9 * math.sqrt(n) + R * .012
+        for _ in range(n): L.append(dict(g=g, x=x + r.gauss(0, sg), z=z + r.gauss(0, sg)))
+    L = L[:299]; SEN = [(-2.75, .45, .9), (-.70, .50, 2.6), (1.72, .50, 1.7)]      # tres senderos anchos y torcidos, mal repartidos
+    for q in L: q["R0"] = max(9, math.hypot(q["x"] - D[0], q["z"] - D[2])); q["a"] = math.atan2(q["z"] - D[2], q["x"] - D[0]); q["or"] = q["R0"] * r.uniform(.72, 1.28)
+    L.sort(key=lambda q: q["or"]); Rm = max(q["R0"] for q in L)
+    for j, q in enumerate(sorted(L, key=lambda q: q["R0"])): q["u"] = (.6 * j / 298 + .4 * q["R0"] / Rm)
+    for q, m in zip(L, sorted(CAM_a2, key=lambda m: m["u"])):
+        d = lambda s: (s[0] + s[1] * math.sin(q["R0"] * .045 + s[2]) - q["a"] + pi) % (2 * pi) - pi
+        s = min(SEN, key=lambda s: abs(d(s))); q.update(t0=enc(m), m=m, s=s, send=q["g"]["send"] and abs(d(s)) < .95, lat=max(-8, min(8, r.gauss(0, 3.3))), fl=r.uniform(.05, .11), f=r.uniform(0, 6.3), tam=r.choice((.72, .85, .95, 1, 1.1, 1.3)), bri=r.uniform(.55, 1.15), am=q["g"]["am"] + r.uniform(-.05, .05), cae=(r.uniform(.25, .75), r.uniform(.10, .20)) if r.random() < .22 else None, paso=r.uniform(22, 34))
+        q["sale"] = q["t0"] + r.uniform(.03, .16) + (r.uniform(.05, .22) if r.random() < .2 else 0); u = q["u"] ** .8; q["ll"] = max(q["sale"] + .30, min(lle[1], lle[0] + (lle[1] - lle[0]) * (u + q["g"]["pr"] + r.uniform(-.13, .13)) + (.05 if q["cae"] else 0)))
+    return L
+def va_c(q, t):      # por dónde va corriendo el hombre q → x, z, ya ha llegado 0..1
+    u = lin(q["sale"], q["ll"], t)
+    if q["cae"]: a, d = q["cae"]; d = d / (q["ll"] - q["sale"]); u = lin(0, 1 - d, u) if d > .6 else (u if u < a * (1 - d) else max(a * (1 - d), u - d)) / (1 - d)      # tropieza, se para un instante y sigue
+    p = u * u / .36 * .2 if u < .36 else .2 + (u - .36) * .8 / .64 if u < .999 else 1; p = lerp(u, p, .45); R = q["R0"] * (1 - p); k = R / q["R0"]; s = q["s"]; an = q["g"]["an"]; w = ss(13, 2.5, R)
+    b = q["a"] + q["am"] * math.sin(pi * min(1, 1.15 * (1 - k))) * 2.2 + .05 * (math.sin(R * q["fl"] * 1.7 + q["f"]) - math.sin(q["R0"] * q["fl"] * 1.7 + q["f"])); la = 0
+    if q["send"]: c = s[0] + s[1] * math.sin(R * .045 + s[2]); h = ss(1, an, k); b += ((c - b + pi) % (2 * pi) - pi) * h; la = h * (q["lat"] * lerp(.6, 1.5, lin(10, 90, R)) + 1.1 * math.sin(R * q["fl"] * 2.2 + q["f"]))
+    al, ro = q["m"]["q"]; al_ = (1 + .22 * math.sin(3 * al + 1) * w) * 8.5 * ro; mo = 1 - .6 * w
+    x = R * math.cos(b) - la * math.sin(b) * (1 - w) + al_ * math.cos(al) * w + .35 * mo * math.sin(t * 9 + q["f"] * 3); z = R * math.sin(b) + la * math.cos(b) * (1 - w) + al_ * math.sin(al) * w + .55 * mo * abs(math.sin(t * q["paso"] * .5 + q["f"]))
+    return x + DI_a2[0], z + DI_a2[2], w
+def tapa_c(x, z): n = math.sin(x * .36 + 1.4 * math.sin(z * .19)) + math.sin(z * .43 + 1.8 * math.sin(x * .15 + 1)); return ss(-1.05, -.25, n)      # entre las copas: 1 se ve, 0 tapado
+def luces_c(L, C, t, hp, np, man, cer=1, jun=.95):      # los faroles de toda la gente en el instante t; hp, np = halo y núcleo en píxeles a la distancia de la puerta; man = mancha en las copas
+    F = []; dd = math.dist(C[:3], DI_a2)
+    for i, q in enumerate(L):
+        y = t - q["t0"]
+        if y <= 0: continue
+        x, z, w = va_c(q, t); en = ss(0, .06, y); gp = math.exp(-10 * y); e = max(.5, min(1.75, (dd / math.dist(C[:3], (x, 0, z))) ** 1.5)); e = lerp(1, e, 1 - w); ta = lerp(.10 + .90 * tapa_c(x, z), 1, max(w, math.exp(-7 * y), q.get("solo", 0)))
+        f = en * ta * (.90 + .13 * math.sin(t * 11 + q["f"] * 5) + .07 * math.sin(t * 23 + i) + .9 * gp) * lerp(q["bri"], jun, w); k = e * lerp(q["tam"], 1, w)
+        F.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(7.5, 4.5, w), 1), round(hp * k * (1 + .8 * gp), 1), round(np * k * (1 + .4 * gp), 1), round(en * (.55 + .45 * ta) * man(w), 3)])
+    return F
+HOM_c = []
 def faroles_c(t, s):
     if CAM[1] > 14: k = ss(16, 40, CAM[1]); amb(s, matas=(s.ex.get("matas") or []) + [q[:3] + [round(q[3] * k, 2)] + q[4:] for q in MA_c])
     if not T_L1_c - .02 < t < T_ABJ_c + .5 or CAM[1] < 6: return
-    t = par_c(t); F, E = [], []; cer = ss(150, 50, CAM[1]); vis = ss(8, 24, CAM[1]); suel = ss(14, 30, CAM[1]); ap = ss(NOH_c - .1, T_CON_c - .05, t)
-    for i, q in enumerate([dict(k=3, a=2.75, R0=40, u=.1, dx=0, dz=0, ve=1, q=(1, .3), e=0), dict(k=7, a=.55, R0=62, u=.1, dx=0, dz=0, ve=1, q=(2, .5), e=0)] + CAM_a2[1:]):
-        t0 = (T_L1_c, T_L2_c)[i] if i < 2 else T_W_c + .40 * (.88 * q["u"] + .12 * q["e"]); y = t - t0; en = ss(0, .05, y)      # la OLA: de la puerta hacia los bordes
-        if y <= 0: continue
-        x, z, w = luz_c(q, i, t, t0); gp = math.exp(-9 * y); solo = (1 - ss(T_W_c, T_W_c + .2, t)) if i < 2 else 0; f = en * (.86 + .16 * math.sin(t * 14 + i * 2.1) + 1.1 * gp + .5 * solo) * vis * lerp(.62 + .62 * H(i, 61), .95, w)
-        F.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(6.5, 4.5, w), 1), round(lerp(lerp(38, 62, cer), lerp(38, 84, cer), w) * (1 + .9 * gp + .8 * solo), 1), round(lerp(lerp(13, 21, cer), lerp(13, 25, cer), w) * (1 + .5 * gp + .5 * solo), 1), round(en * lerp(lerp(.60, .24, cer), .07, w) * suel, 3)])
-        if i > 1 and w < .9:      # la estela: por donde acaba de pasar
-            for n in (1, 2, 3):
-                v = .030 * n
-                if y > v: X, Z, _ = luz_c(q, i, t - v, t0); E.append([round(X, 2), round(Z, 2), round(min(1, f) * (.62, .36, .18)[n - 1] * (1 - w), 3), 1, round(lerp(26, 42, cer), 1), round(lerp(10, 15, cer) * (1 - .18 * n), 1), 0])
-    u = (t - T_W_c) / .46      # el frente de la ola enciende las copas
-    if 0 < u < 1: F += [[round(R * math.cos(b), 1), round(R * math.sin(b) + DI_a2[2], 1), 0, 13, 1, 1, round(.26 * ss(0, .15, u) * (1 - u) ** .5, 3)] for j in range(44) for b in [j / 44 * 2 * pi] for R in [10 + lerp(88, 150, max(0, math.sin(b))) * u ** .85]]
-    F.append([DI_a2[0], DI_a2[2], 0, round(lerp(16, 26, ap), 1), 1, 1, round((.08 * ss(T_W_c + .3, CAE_c, t) + .20 * ap) * suel, 3)]); gr = ss(T_BOM_c, T_CON_c - .05, t) * vis
+    if not HOM_c:
+        HOM_c.extend(gente_c(c2_c(T_W_c + .1), lambda q: T_W_c + .40 * (.88 * q["u"] + .12 * q["e"]), (T_W_c + .75, T_CON_c - .05), 6))
+        for b, X, Y in ((T_L1_c, 300, 1110), (T_L2_c, 640, 1640)): q = min(HOM_c, key=lambda q: math.dist(pr(c2_c(T_W_c), (q["x"], 0, q["z"]))[:2], (X, Y)) + 9999 * (q["t0"] < T_W_c)); q.update(t0=b, sale=T_W_c + .2, tam=1.15, bri=1.15, solo=1)      # los dos primeros, solos
+    t = par_c(t); cer = ss(150, 50, CAM[1]); vis = ss(8, 24, CAM[1]); suel = ss(14, 30, CAM[1]); ap = ss(NOH_c - .1, T_CON_c - .05, t); solo = 1 - ss(T_W_c, T_W_c + .2, t)
+    F = luces_c(HOM_c, CAM, t, lerp(38, 84, cer), lerp(13, 24, cer), lambda w: lerp(lerp(.60, .24, cer), .07, w) * suel)
+    for q in F: q[2] = round(q[2] * vis * (1 + .5 * solo), 3); q[4] = round(q[4] * (1 + .8 * solo), 1); q[5] = round(q[5] * (1 + .5 * solo), 1)
+    F.append([DI_a2[0], DI_a2[2], 0, round(lerp(16, 26, ap), 1), 1, 1, round((.08 * ss(T_W_c + .3, CAE_c, t) + .20 * ap) * suel, 3)]); gr = ss(T_BOM_c - .3, T_CON_c - .05, t) * vis
     if gr > 0: F += [[DI_a2[0], DI_a2[2], round(.24 * gr, 3), 1, round(lerp(260, 1250, gr)), 1, 0], [DI_a2[0], DI_a2[2], round(.12 * gr, 3), 1, round(lerp(140, 700, gr)), 1, 0]]      # el resplandor crece en las copas según llegan
-    amb(s, faroles=F + E, farolesO=dict(sube=round(lerp(.15, .25, cer), 3)))
+    amb(s, faroles=F, farolesO=dict(sube=round(lerp(.15, .25, cer), 3)))
 def bomba_c(t, s):
     t0 = T_BOM_c
     if not t0 <= t < T_BUM: return

@@ -15,6 +15,8 @@ grep -q 'src="pjn.js"' $W/comp111.html || sed -i 's#</body>#<script src="pjn.js"
 sed -i 's#<script src="extra111_b.js"></script>##; s#</body>#<script src="extra111_b.js"></script></body>#' $W/comp111.html
 # (C) cara aplastada contra un tronco: n.apl = [lado, 0..1] (APL111 está en extra111_b.js)
 sed -i 's/CAB = `${CABt}${c}<\/g>`/CAB = `${CABt}${X.apl \&\& X.apl[1] > .01 ? APL111(c, X.apl) : c}<\/g>`/' $W/pjn.js
+# (A) gorra que se aplasta: n.gor = 0..1 (gorraCa, en chars111_2d.js)
+sed -i 's/window.__NUCA = !!ch.nuca;/window.__NUCA = !!ch.nuca; window.__GOR = (ch.n || {}).gor || 0;/' $W/pjn.js
 # (A) parpadeo y cambio de cara: cerrados del todo = una línea gruesa, nunca los ojos aplastados en dos rayitas
 python3 - $W/pjn.js <<'PARP'
 import sys; p = sys.argv[1]; s = open(p).read()

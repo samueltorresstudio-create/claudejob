@@ -55,10 +55,11 @@ export function construir(E){
   G.cajas(s.cajas);if(enAv)scene.children.filter(o=>o.name==='caja'&&o.visible).forEach(o=>AV.add(o));G.botellas(s.botellas,c);G.gotas(s.gotas);G.faroles3(s.faroles3);
   GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);GR.pon(s.botella.liq);}
   G.osc.value=s.selvaO||0;G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam,s.farolesO);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
+  G.lampC.position.set(...(s.lampC||[0,0,0]));   // lampC [dx,dy,dz]: aparta la lámpara de la cabina
   const an=s.antorchas??1;for(const [f,a,i] of G.fuego){const k=1+.10*Math.sin((s.t||0)*17+i*2);f.visible=a.visible=an>.02;f.scale.set(.52*an*k,.80*an/k,1);f.material.rotation=.06*Math.sin((s.t||0)*9+i);a.material.opacity=.50*an;}
   if(G.hamaca)G.hamaca.position.set(...(s.hamaca||[0,0,0]));   // B: la hamaca se mece (desplazamiento)
   G.nubesP(s.nubesP);G.matas(s.matas);{const q=s.gramo,k=q?q[3]||1:1;G.gramo.scale.setScalar(k);if(q)G.gramo.position.set(q[0]-2.3*k,q[1]-.56*k,q[2]-1.52*k);else G.gramo.position.set(0,0,0);}G.boom(s.boom);G.marU.uD.value.copy(s.luna?V(s.luna[0],s.luna[1],s.luna[2]):V(0,.3,-1));G.marU.uT.value=s.t||0;G.marU.uN.value=s.marI??1;if(scene.fog)G.marU.uF.value.copy(scene.fog.color);};
- G.luces=(s)=>{const L=[];if(s.avion)G.lamparas.forEach((p,i)=>{av.set(...p).applyMatrix4(AV.matrixWorld);L.push({p:av.toArray(),c:'#ffbe82',i:(i<3?6.5:4)*(s.lamp??1),d:11});});
+ G.luces=(s)=>{const L=[];if(s.avion)G.lamparas.forEach((p,i)=>{av.set(...p);if(i===2&&s.lampC)av.add({x:s.lampC[0],y:s.lampC[1],z:s.lampC[2]});av.applyMatrix4(AV.matrixWorld);L.push({p:av.toArray(),c:'#ffbe82',i:(i<3?6.5:4)*(s.lamp??1),d:11});});
   if(s.avion&&s.azul!==0)for(const [p,i,d] of [[[0,.7,-6.3],9,6],[[0,-2.0,.4],7,5]])L.push({p:av.set(...p).applyMatrix4(AV.matrixWorld).toArray(),c:'#5c9cff',i:i*(s.azul??1),d});
   if(s.avion&&s.lampF)L.push({p:V(...s.lampF).applyMatrix4(AV.matrixWorld).toArray(),c:'#ffae55',i:s.lampFi??14,d:10});
   if(G.base.visible){const an=s.antorchas??1,f=1+.06*Math.sin((s.t||0)*13);for(const [x,z,h] of G.antor)L.push({p:[x,h+.45,z+.25],c:'#ffa050',i:6.5*an*f,d:9});L.push({p:[0,2.45,-5.2],c:'#ffc46a',i:5*(s.lampP??1),d:6});}

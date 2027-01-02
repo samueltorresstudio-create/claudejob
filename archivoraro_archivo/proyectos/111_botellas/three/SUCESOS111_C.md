@@ -22,8 +22,8 @@ Tramo 4: 37.07 → 49.83 (corte al salir) · tramo 6: 58.70 → 65.23 (corte al 
 | 43,67 | todos | la cámara despega detrás de una chispa: soplido que sube hasta 44,2 y se queda en viento y mar lejano; selva casi negra |
 | 44,10 |  | la primera lucecita en la selva negra: un «plin» solo |
 | 44,27 |  | la segunda: otro «plin» |
-| 44,43 – 44,83 | y lo siguiente | la OLA: se encienden los trescientos de la puerta hacia los bordes, todo en 0,4 s: «frrrup» de llamas que se abre en estéreo, grave debajo |
-| 44,6 – 46,2 | y lo siguiente | los ríos de faroles CORREN hacia la puerta: pasitos a cientos y tintineo que se va juntando, cada vez más denso |
+| 44,43 – 44,83 | y lo siguiente | la OLA: se encienden los trescientos, al azar y en grupitos, por toda la selva (de la puerta hacia los bordes y hasta debajo de la cámara), todo en 0,4 s: «frrrup» de llamas que se abre en estéreo, grave debajo |
+| 44,6 – 46,2 | y lo siguiente | la MULTITUD corre hacia la puerta, desordenada: cada uno a su velocidad, pelotones, tropezones y rezagados; los primeros llegan en 45,1 y los últimos en 46,2: pasitos a cientos y tintineo que se va juntando, cada vez más denso |
 | 45,30 | cae | la bomba entra enorme rozando la cámara por la derecha: golpe de aire grave y metal que pasa (lo más cerca en 45,4) |
 | 45,5 – 46,25 | no hace | la cámara se tira detrás de ella: silbido que cae y cola que gira («fiu-fiu-fiu» cada vez más rápido); el nudo de luz crece |
 | 46,27 – 46,40 | clinc | TODO SE PARA un instante (bomba, luces, cámara): silencio total |

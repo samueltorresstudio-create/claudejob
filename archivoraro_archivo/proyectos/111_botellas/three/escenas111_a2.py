@@ -75,8 +75,8 @@ HOM_a2 = []
 def faroles_a(t):
     if t < HAS_a: return []
     # la gente corre con gente_c / luces_c (escenas111_c.py): la misma multitud que en el MOMENTO ESPECIAL. CAM_a2 sigue marcando cuándo se enciende cada uno (y el sonido)
-    if not HOM_a2: HOM_a2.extend(gente_c(cam5_a2(TRE_a + .2), lambda q: TRE_a - .12 + .62 * (.25 * q["e"] + .75 * q["u"]), (COR_a, JUN_a2 - .01), 23, 205)); q = min(HOM_a2, key=lambda q: math.hypot(q["x"] + 18, q["z"] - 8)); q.update(t0=HAS_a + .03, sale=TRE_a + .25, ll=max(q["ll"], TRE_a + .9), cae=None, bri=1, tam=1)
-    ap = ss(MIS_a, JUN_a2, t); C = cam5_a2(t); L = luces_c(HOM_a2, C, t, lerp(58, 46, ap), lerp(23, 15, ap), lambda w: lerp(.70, .16, w), jun=.80)
+    if not HOM_a2: HOM_a2.extend(gente_c(cam5_a2(TRE_a + .2), lambda q: TRE_a - .12 + .62 * (.25 * q["e"] + .75 * q["u"]), (COR_a, JUN_a2 - .01), 23, 205)); q = min(HOM_a2, key=lambda q: math.hypot(q["x"] + 18, q["z"] - 8)); q.update(t0=HAS_a + .03, sale=TRE_a + .25, ll=max(q["ll"], TRE_a + .9), cae=None, bri=1, tam=1.15, solo=1)
+    ap = ss(MIS_a, JUN_a2, t); C = cam5_a2(t); L = luces_c(HOM_a2, C, t, lerp(48, 46, ap), lerp(21, 15, ap), lambda w: lerp(.70, .16, w), jun=.80)
     if t < TRE_a + .2: k = 1 - ss(TRE_a - .1, TRE_a + .2, t); i = next(j for j, q in enumerate([q for q in HOM_a2 if t > q["t0"]]) if q["t0"] == HAS_a + .03) if t > HAS_a + .03 else None
     if t < TRE_a + .2 and i is not None: L[i][2] = round(min(1.6, L[i][2] * (1 + .6 * k)), 3); L[i][4] = round(L[i][4] * (1 + .5 * k), 1); L[i][5] = round(L[i][5] * (1 + .7 * k), 1)      # el primero, él solo
     L.append([DI_a2[0], DI_a2[2], 0, 20, 1, 1, round(.34 * ap, 3)])      # el resplandor cálido debajo de todos
