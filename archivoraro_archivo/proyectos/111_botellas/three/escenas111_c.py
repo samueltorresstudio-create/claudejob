@@ -386,7 +386,7 @@ def ojos_c(s, id, who, f, dx, lk, p, e=1, t=1, sep=100):      # los ojos blancos
 def parp_c(t, i, a):      # párpado: un parpadeo de .13 s a la hora a (+ uno suyo)
     return max([hop((t - h) / .13) for h in a if 0 < t - h < .13] or [0])
 def bunker_c(t, s):
-    l1, l2, l3 = [back(lin(a, a + .16, t)) if t >= a else 0 for a in (LU1_c, LU2_c, LU3_c)]; fin = 1 - ss(T_APA_c, T_APA_c + .08, t); par = (1 - .6 * (1 if visto(t, T_APA_c - .14, T_APA_c - .06) else 0)) * fin
+    l1, l2, l3 = [back(lin(a, a + .16, t)) if t >= a else 0 for a in (LU1_c, LU2_c, LU3_c)]; fin = 1 - ss(T_APA_c, T_APA_c + .16, t); par = (1 - .6 * ss(T_APA_c - .29, T_APA_c - .15, t) * (1 - ss(T_APA_c - .12, T_APA_c - .01, t))) * fin
     l1, l2, l3 = l1 * par, l2 * par, l3 * par; tot = max(0, .30 * l1 + .28 * l2 + .42 * l3)
     lz = un(C7_c, 540, 1480, 3.3); amb(s, bunker=1, selva=0, base=0, hemiI=round(.02 + 1.0 * tot, 3), solI=.0, entI=round(.01 + .32 * tot, 3), lampB=round(1.15 * max(0, l3), 3), niebla=6, dof=0, focos=[[r3(lz), '#ffc27a', round(5 * max(0, l1), 2), 5], [[0, 2.9, -1.6], '#ffb468', round(7 * max(0, l3), 2), 5]])
     OJOS = []; lad = lambda f, k=1, h=0: [f[0] - k * math.sin(rad(s.ch[-1]["_"]["ti"])) * alto_c(s.ch[-1]["who"]), f[1] + h, f[2]]      # los ojos, donde los deja la inclinación del cuerpo: al encenderse la luz no saltan
