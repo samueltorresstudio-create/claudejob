@@ -33,7 +33,8 @@ async function pinta(list) {
   const falta = () => S.filter(x => !hecho(x)).length;
   if (mode === 'prueba') { const L = [S[0], S[S.length / 3 | 0], S[S.length - 1]]; L.forEach(([i]) => fs.rmSync(fic(i) + '.h', { force: true })); console.log(`PRUEBA_OK · ${(await pinta(L)).toFixed(2)} s por fotograma · total: ${S.length}`); }
   else if (mode === 'falta') console.log(falta());
-  else if (mode === 'parte') { const N = +process.argv[3], k = +process.argv[4]; for (let a = 0; a < 3; a++) try { const s = await pinta(S.filter((x, j) => j % N === k)); console.log(`parte ${k}: ${s.toFixed(2)} s por fotograma`); break; } catch (e) { console.log(`parte ${k} reintenta: ${e.message}`); } }
+  else if (mode === 'parte') { const N = +process.argv[3], k = +process.argv[4]; const PEND = E.K === '2' && E.I === '1' ? JSON.parse(fs.readFileSync(path.join(D, E.FR || 'fV.json'), 'utf8')).map((s, i) => [i, s]).filter(([i]) => i % 2 === 0) : [];      // la segunda pasada repasa también los pares que se quedaran sin pintar
+    for (let a = 0; a < 15; a++) try { const s = await pinta([...PEND.filter(x => !hecho(x)).filter((x, j) => j % N === k), ...S.filter((x, j) => j % N === k)]); console.log(`parte ${k}: ${s.toFixed(2)} s por fotograma`); break; } catch (e) { console.log(`parte ${k} reintenta: ${e.message}`); } }
   else if (mode === 'full') {
     const N = +(process.argv[3] || 2), t = setInterval(() => console.log(`${S.length - falta()}/${S.length}`), 60000);
     await Promise.all([...Array(N).keys()].map(k => new Promise(r => spawn(process.execPath, [__filename, 'parte', N, k], { stdio: 'inherit', env: E, cwd: D }).on('exit', r)))); clearInterval(t); const n = falta(); console.log(n ? `FALTAN ${n}: vuelve a lanzar lo mismo` : 'FULL_OK');
