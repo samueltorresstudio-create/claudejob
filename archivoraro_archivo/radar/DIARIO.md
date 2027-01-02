@@ -39,3 +39,5 @@ Buscar en YouTube ordenando por visitas (parámetro sp) devolvió 0: no usarlo.
 - Buscar también en ruso, hindi, portugués, alemán, francés, polaco e italiano: él solo pide que no esté en ESPAÑOL. Así salió J1. Comprobar siempre el idioma del canal: YouTube traduce los títulos.
 
 **Mina de canales (30-12-2026), lo que más encuentra:** búsquedas con títulos del estilo («why he…», «the prisoner who…») → oembed para sacar el canal de cada corto → página /shorts de cada canal → quedarse con lo de 500 mil o más. Rinde muy poco: de unos 105.000 vídeos, 2 que cumplen todo. Lo que más tira ideas es que ya haya copia en español a los pocos días: buscar copias ANTES de mirar nada más.
+
+**02-01-2027, lo más rápido:** WebSearch «extended» con `allowed_domains: youtube.com` → IDs → `MIN=250e3 python3 mina.py salida.json ID…` (canal de cada ID y sus ~48 Shorts en unos 3 s; `*YA` = ya vista). La duración no se puede leer hoy (YouTube pide iniciar sesión): `s` de `busca` marca 60 en los Shorts y NO es la duración real.
