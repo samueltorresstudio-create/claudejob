@@ -10,7 +10,7 @@ TÍTULOS DE RESERVA (si usas uno, cambia también el principio de la descripció
 2. Bombardeó una selva con botellas vacías
 
 DESCRIPCIÓN YOUTUBE:
-Bombardeó al enemigo con botellas de cerveza, seiscientas y todas vacías. Su capitán se desespera: solo les queda una bomba y él la usa de asiento. Abajo, en plena selva, el general enemigo se ríe desde su hamaca, convencido de que allí no lo encuentra nadie. Historia de ficción.
+Bombardeó al enemigo con botellas de cerveza, seiscientas y todas vacías. Su capitán se desespera: solo les queda una bomba y él la usa de asiento. Abajo, en plena selva, el general enemigo se mece en su hamaca, convencido de que allí no lo encuentra nadie. Historia de ficción.
 
 #shorts #animacion #guerra
 
@@ -28,4 +28,4 @@ ENLACE DEL ORIGINAL (para ti, no se publica):
 https://www.youtube.com/shorts/otHCGk2tjG8
 
 PORTADA:
-PENDIENTE. Se pinta cuando la animación esté cerrada.
+proyectos/111_botellas/video/portada_111.jpg (1080x1920, sin rótulo). No sale de un segundo del vídeo: es una foto aparte basada en el fotograma 0. Estado para repetirla: proyectos/111_botellas/three/portada111_estado.json.
