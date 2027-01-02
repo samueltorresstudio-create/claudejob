@@ -173,7 +173,7 @@ def mira_b(w, t):      # en los silencios y en los clincs, todos los ojos van a 
         if c - .30 < t < c + .28: q = bote_b(t, *CAE_b[n][:4], 1.5, 8.5); return sigue_b(w, t, q["p"]) if q else None
     if SIE_b + .15 < t and w != "s03" and C4_b - .15 < t < C4_b + .2: q = bote_b(t, *CAE_b[3][:4], 1.5, 8.5); return sigue_b(w, t, q["p"]) if q else None
 ALM_b = dict(s03=dict(oL=O("almohada", 1.15, -12)), s08=dict(oR=O("oso", 1, 6)))
-def cerrada_b(t, z): return z < -6.05 and (VUE_b[1][1] + .012 < t < VUE_b[1][2] - .01 or VUE_b[2][1] + .012 < t < VUE_b[2][2] - .01)      # detrás de la puerta cerrada no se pinta a nadie
+def cerrada_b(t, z): return z < -6.05 and (VUE_b[1][1] + .012 < t < VUE_b[1][2] + .012 or VUE_b[2][1] + .012 < t < VUE_b[2][2] + .025)      # detrás de la puerta cerrada no se pinta a nadie
 def dentro_b(t, w):      # ¿se pinta? (los que están detrás del gentío pintado o fuera de cuadro, no)
     if w in LAT_b: a = PIL_b + LAT_b[w][2]
     else: a = SUBE_b.get(w, 0)
