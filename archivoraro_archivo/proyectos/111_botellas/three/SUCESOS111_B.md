@@ -11,7 +11,7 @@
 -  21.61 · cae detrás de la hamaca y corre
 -  21.74 · s03: brota de una mata (hojas)
 -  21.88 · s06: brota de una mata (hojas)
--  22.06 · s08: brota de una mata (hojas)
+-  21.94 · s08: brota de una mata (hojas)
 -  22.10 · s04: entra corriendo por un lado
 -  22.12 · estampida de botas
 -  22.20 · s07: brota de una mata (hojas)

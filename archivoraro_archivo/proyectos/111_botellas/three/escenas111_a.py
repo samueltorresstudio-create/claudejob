@@ -29,7 +29,7 @@ def mv_a(v, d, l=None, f=0, r=0): l = d if l is None else l; return V8([v[i] + d
 CAM1_a = KA_a([(0, C0_a), (.30, mv_a(C0_a, (-.10, -.22, -.12), (0, -.06, 0), 0, 2)), (.64, mv_a(C0_a, (-.55, -1.30, -.95), (-.12, -.35, -.15), 0, 7)), (T1B_a, C1_a), (T1C_a, mv_a(C1_a, (-.9, -3.6, -1.2), (.5, -1.5, .3), -2, -5)), (T2A_a, mv_a(C2_a, (-.3, 5, 2), None, 2, -3)), (T2B_a, mv_a(C2_a, (.3, -7, -1.5), None, -3, 5)),
     (T2B_a + .36, VA_a((1.2, 258, 7), -6, 80, 64, 0)), (TSU_a - .20, VA_a(av(-.12, -4.6, .75), -1, 70, 66, -5)), (TSU_a, VA_a(av(-.10, -.55, -1.15), 1, 8, 62, -3)), (SUE_a, VA_a(av(-.06, -.22, -1.55), 0, 1, 60, 2)), (NOS_a - .12, C3_a),
     (BAR_a + .1, mv_a(C3_a, (.10, .06, -.12), (.05, .12, 0), -2, -20)), (TIR_a + .1, mv_a(C3_a, (.02, .05, -.02), (.1, -.05, 0), 0, -6)), (F2_a + .02, mv_a(C3_a, (.12, .12, -.25), (.2, .1, 0), 1, -12)),
-    (V3_a + .30, VA_a(av(-.06, .22, -1.55), -182, -3, 58, -2)), (SEN_a + .1, VA_a(av(-.10, .34, -1.80), -180.8, -3.2, 54, 0)), (SOP_a + .05, VA_a(av(.05, .34, -1.50), -182, -1.5, 52, 2)), (EST_a + .1, VA_a(av(.08, .36, -1.22), -184, 1.5, 50, -2)), (CAE_a, VA_a(av(.05, .30, -1.24), -183, 0, 52, 0))])
+    (F2_a + .15, mv_a(C3_a, (.11, .16, -.45), (.5, .1, 0), 1, -13)), (V3_a + .24, VA_a(av(-.06, .22, -1.55), -181.6, -3, 58, -2)), (SEN_a + .1, VA_a(av(-.10, .34, -1.80), -180.8, -3.2, 54, 0)), (SOP_a + .05, VA_a(av(.05, .34, -1.50), -182, -1.5, 52, 2)), (EST_a + .1, VA_a(av(.08, .36, -1.22), -184, 1.5, 50, -2)), (CAE_a, VA_a(av(.05, .30, -1.24), -183, 0, 52, 0))])
 def CAI_a(t):      # la caída del avión a la hamaca, detrás de la botella
     u = lin(CAE_a, T_2, t); A = CAM1_a(CAE_a); a, b = _ang(A), _ang(VISTA_2); b[3] = a[3] + (b[3] - a[3] + pi) % (2 * pi) - pi
     y = kl(u, [(0, a[1]), (.16, AV[1] - 1.9), (.30, 292)]) if u < .30 else math.exp(kl(u, [(.16, math.log(AV[1] - 1.9)), (.30, math.log(292)), (.62, math.log(60)), (.86, math.log(5.2)), (1, math.log(b[1]))]))
@@ -93,8 +93,8 @@ def bots1_a(t, s):
     amb(s, botellas=B)
     # la protagonista
     if t < .5: k = t / .5; amb(s, botella=dict(p=r3(un(CAM, 250 - 900 * k * k, 1620 + 1500 * k * (.6 + k), .74)), r=giroB(CAM, 207 + 120 * k, 38)))
-    elif T1C_a + .05 < t < T2B_a + .30:
-        u = eo((t - T1C_a - .05) / .80, 3); x = lerp(860, 560, u) + 12 * math.sin(t * 2.3); y = lerp(-900, 770, u) + 14 * math.sin(t * 3.1) + 3200 * lin(T2B_a, T2B_a + .30, t) ** 2; an = 192 + 560 * (1 - eo((t - T1C_a - .05) / 1.15, 3)) + 7 * math.sin(t * 3.4) + sum(9 * golpe(t, VAC_a + d, 9, 30) for d in (.02, .30)); B_ = un(CAM, x, y, .74)
+    elif T1C_a - .06 < t < T2B_a + .30:
+        u = eo((t - T1C_a + .06) / .86, 3); x = lerp(860, 560, u) + 12 * math.sin(t * 2.3); y = lerp(-620, 770, u) + 14 * math.sin(t * 3.1) + 3200 * lin(T2B_a, T2B_a + .30, t) ** 2; an = 192 + 560 * (1 - eo((t - T1C_a - .05) / 1.15, 3)) + 7 * math.sin(t * 3.4) + sum(9 * golpe(t, VAC_a + d, 9, 30) for d in (.02, .30)); B_ = un(CAM, x, y, .74)
         amb(s, botella=dict(p=r3(B_), r=giroB(CAM, an, 14)))
         g = []; a = rad(an); mx, my = x + math.sin(a) * 520 * 1.02, y - math.cos(a) * 520 * 1.02; g0 = VAC_a - .22; g1 = VAC_a + .10
         if g0 < t: q = ss(g0, g1, t); y = max(0, t - g1); g.append(r3(un(CAM, mx - 18 * q - 40 * y, my + 40 * q + 900 * y + 2600 * y * y, .70)) + [round(.008 + .036 * q, 4), giroB(CAM, 8)])
@@ -200,7 +200,7 @@ def gente5_a(t, s):
     p = [XB_a(t), YB_a(t) + bache_a(t, [ENC_a + .02]), ZB_a(t)]; k = ss(BAJ_a, BAJ_a + .36, t); sa = bache_a(t - .05, [ENC_a + .02], .11); D = [-.36, -1.10, -2.46]; q = mix([p[0], p[1] - .44 + sa, p[2] + .02], D, k); q[1] += .42 * hop((t - BAJ_a) / .36)
     le = dict(MONTA); le["L"] = [-150, -60 - sa * 520]; le["R"] = [150, -60 - sa * 420]; pa = t - PAT_a
     if k > 0: le = dict(hip=[0, round(70 * hop((t - BAJ_a - .30) / .22), 1)], L=[lerp(-150, -30, k), -60 * (1 - k) - 260 * hop(k)], R=[lerp(150, 40, k), -60 * (1 - k) - 340 * hop(k)], rotL=round(24 * (1 - k), 1), rotR=round(-24 * (1 - k), 1), kneeOut=.5)
-    if -.22 < pa < .45: z = kl(pa, [(-.22, [40, 0, 0]), (-.08, [190, -300, 34]), (.02, [-40, -610, -52]), (.15, [-60, -560, -44]), (.42, [40, 0, 0])]); le = dict(hip=[0, 14], L=[-30, 0], R=[z[0], z[1]], rotL=0, rotR=z[2], kneeOut=.5)
+    if -.22 < pa < .45: z = kl(pa, [(-.22, [40, 0, 0]), (-.07, [130, -430, 30]), (.02, [-80, -120, -30]), (.15, [-96, -50, -34]), (.42, [40, 0, 0])]); le = dict(hip=[0, 14], L=[-30, 0], R=[z[0], z[1]], rotL=0, rotR=z[2], kneeOut=.5)
     bt = t < AES_a + .12
     pj(s, 'bo', 'bo', a1(*q), dict(rap=1.3, c=[(0, "k_duda"), (TOD_a, "k_aburrido"), (HAS_a, "k_sorpresa"), (COR_a, "k_sospecha"), (MIS_a, "k_pillo"), (V13_a, "k_duda"), (BAJ_a, "k_contento"), (MAN_a - .1, "k_pillo"), (AES_a + .2, "k_contento")],
         L=[(0, (-.76, 1.34)), (ARR_a, (-.66, 1.02)), (NEG_a, (-.60, 1.30)), (HAS_a + .04, (-.72, 1.56)), (FAR_a, (-.62, 1.00)), (COR_a + .05, (-.50, .80)), (V13_a + .1, (-.52, 1.10)), (ENC_a + .1, (-.44, .82)), (BAJ_a - .10, (-.40, .70)), (BAJ_a + .08, (-.60, 1.62)), (BAJ_a + .42, (-.46, .96)), (PAT_a - .16, (-.56, 1.30)), (PAT_a + .04, (-.62, 1.02)), (AES_a + .2, (-.46, .80)), (AES_a + .42, (-.52, 1.32))],

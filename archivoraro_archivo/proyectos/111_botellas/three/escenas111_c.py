@@ -163,9 +163,9 @@ def caminos_c():
 LU_c = caminos_c()
 def faroles_c(t, s):
     if not T_SUB_c + .25 < t < T_BUM - .1: return
-    vis = ss(12, 40, CAM[1]) if t < CAE_c else ss(5, 26, CAM[1])
+    vis = ss(8, 28, CAM[1]) if t < CAE_c else ss(5, 26, CAM[1])
     if vis < .02: return
-    u0 = kl(t, [(T_SUB_c + .3, 0), (TOD_c + .30, .16), (SIG_c, .46), (CAE_c, .66), (NOH_c, .82), (CLI_c, .93), (T_ABJ_c + .2, 1)]); F = []; B = s.ex.get("bomba"); se = None
+    u0 = kl(t, [(T_SUB_c + .3, 0), (TOD_c + .30, .12), (SIG_c, .32), (CAE_c, .54), (NOH_c, .72), (CLI_c, .88), (T_ABJ_c + .2, 1)]); F = []; B = s.ex.get("bomba"); se = None
     if B: q = B["p"]; d = giro([0, 0, 1], B["r"]); a, b = pr(CAM, [q[i] - d[i] * 1.7 for i in range(3)]), pr(CAM, [q[i] + d[i] * 1.5 for i in range(3)]); se = (a, b)
     for k, u, jx, jz, h, fa, e in LU_c:
         v = max(0, min(1, u0 * (1 + .30 * e) + .02 * math.sin(t * 5 + fa))); a = k / 11 * 2 * pi + .25 * math.sin(k * 2.3); R = 7.5 * math.sqrt(h) * (.35 + .65 * (1 - v)) + .8 + (1 - v) ** 1.15 * (104 if math.sin(a) > -.2 else 88) * (.06 + u) ** 1.2; b = a + .75 * math.sin(k * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + k) + (fa - 3.14) * .55 * max(0, 1 - R / 14)
@@ -173,8 +173,8 @@ def faroles_c(t, s):
         if se:
             q = pr(CAM, [x, 1, z]); (ax, ay, _, ak), (bx, by, _, bk) = se; w = max(0, min(1, ((q[0] - ax) * (bx - ax) + (q[1] - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 + 1)))
             if math.hypot(q[0] - ax - w * (bx - ax), q[1] - ay - w * (by - ay)) < .52 * (ak * (1 - w) + bk * w): continue
-        F.append([round(x, 2), round(z, 2), round((.58 + .26 * h) * vis * (1 - .32 * max(0, 1 - R / 12)), 3), 8 if R > 14 else 5])
-    c = ss(.2, .9, u0); F.append([0, -3, round(1.7 * vis * c, 3), 24]); amb(s, faroles=F)
+        F.append([round(x, 2), round(z, 2), round((.58 + .26 * h) * vis * (1 - .58 * max(0, 1 - R / 16)), 3), 8 if R > 14 else 4])
+    c = ss(.2, .9, u0); F.append([0, -3, round(.9 * vis * c, 3), 20]); amb(s, faroles=F)
 def bomba_c(t, s):
     t0 = CAE_c - .10
     if not t0 <= t < T_BUM: return
@@ -208,16 +208,16 @@ def vuelo_c(y, q, g, piso=.05):      # sale como una bala, se frena en el aire y
 def bum_c(t, s):
     if T_ABJ_c + .1 < t: y0 = t - T_BUM; k = ss(.05, .32, y0); amb(s, faroles3=[dict(p=[round(F4_c[0][0], 3), round(.09 * k + .5 * hop(lin(.03, .34, y0)) * (y0 > 0), 3), round(F4_c[0][2], 3)], r=[0, .5, round(1.45 * k + (.2 * golpe(t, T_BUM + .32, 6, 20) if y0 > .32 else 0), 3)], s=1.2), dict(p=[round(F4_c[1][0], 3), round(.25 * hop(lin(.05, .28, y0)) * (y0 > 0), 3), round(F4_c[1][2], 3)], r=[0, .2, round(.05 + (.35 * golpe(t, T_BUM + .05, 4, 16)), 3)], s=1.2)])
     if t < T_BUM: return
-    y = t - T_BUM; u = kl(y, [(0, .05), (.10, .30), (.32, .55), (.9, .85), (2.4, 1)]); a = kl(y, [(0, 1), (.55, 1), (JUS_c - T_BUM + .05, .38), (PUE_c - T_BUM + .05, .0), (9, 0)]); af = kl(y, [(0, 1), (.42, 1), (1.0, .0), (9, 0)])
+    y = t - T_BUM; u = kl(y, [(0, .15), (.07, .34), (.32, .55), (.9, .85), (2.4, 1)]); a = kl(y, [(0, 1), (.55, 1), (JUS_c - T_BUM + .05, .38), (PUE_c - T_BUM + .05, .0), (9, 0)]); af = kl(y, [(0, 1), (.42, 1), (1.0, .0), (9, 0)])
     if a > .01: amb(s, boom=dict(p=[0, round(.1 + 1.6 * ss(.4, 2.0, y), 3), -3.2], u=round(u, 4), luz=round(kl(y, [(0, 1.3), (.12, .55), (.35, .42), (1.0, .10), (1.7, 0)]), 3), a=round(a, 3), af=round(af, 3)))
-    amb(s, tapada=1); sacude(s, T_BUM, 46, 60, .8)
+    amb(s, tapada=1 if y > .12 else 0); sacude(s, T_BUM, 46, 60, .8)
     s.ex["focos"].append([[0, 2.6, -1.6], '#ffb468', round(14 * ss(.8, 1.3, y), 2), 9])      # para que la puerta tapada se vea bien
     for j, (k, q, e, r) in enumerate(RO_c):
         p, z = vuelo_c(y, q, 10); w = y - z
         if z > 1.4 and j % 3: continue
         s.ob.append(dict(k=k, p=r3([p[0], p[1] + .03, p[2]]), s=round(e * (.5 + .5 * ss(0, .12, y)), 2), r=[round(r[0] + w * (4 + r[2]), 2), round(r[1] + w * 5, 2), 0]))
     amb(s, matas=[r3(p) + [round(e, 2), round(r[0] + 2.2 * min(y, 2 - z), 2), round(r[1] + 3 * min(y, 2), 2), round(r[2] + 1.6 * min(y, 2), 2), k] for q, e, r, k in HO_c for p, z in [vuelo_c(y, q, 3.2)]])
-    for k, x, yy, z, an, e in [('almohada', 190, 640, 6.4, -35, 1.5), ('oso', 880, 800, 6.2, 24, 1.5), ('reloj', 790, 330, 7, -25, 1.5), ('botella', 300, 260, 7, 130, 1.5)]:
+    for k, x, yy, z, an, e in [] if y < .05 else [('almohada', 190, 640, 6.4, -35, 1.5), ('oso', 880, 800, 6.2, 24, 1.5), ('reloj', 790, 330, 7, -25, 1.5), ('botella', 300, 260, 7, 130, 1.5)]:
         p, zz = vuelo_c(y, un(CM4_c, x, yy, z), 8, .22); w = y - zz; suelto(s, k + "b_c", k, p, an + 300 * (min(w, .30) - .30) + 160 * max(0, w - .30), e, plano=1, zBias=1 if zz else 3)
     # «justo en la puerta»: la última piedra rueda por el montón y un coco remata
     for k, tk, x0, e in (("terronC", JUS_c + .10, -.35, 3.0), ("terron", PUE_c - .12, .45, 2.4)):
@@ -231,7 +231,7 @@ MI_c, MIG_c, AQ_c, ENC_c, NAD_c, F15_c = ini(15), tw(15, "general"), tw(15, "aqu
 LU1_c, LU2_c, LU3_c = fot(DEN_c + .10), fot(DEN_c + .52), fot(DEN_c + .88)      # se encienden los tres faroles
 T_APA_c = fot(F15_c + .22)      # y se apaga
 C7_c = V8((.05, 2.50, 3.9), (.05, 1.50, -3), 54)
-c7_c = kc((T_C2, V8((.0, 2.36, 3.15), (.0, 1.72, -3), 50)), (PRE_c, V8((.0, 2.44, 3.45), (.02, 1.70, -3), 53)), (F14_c, V8((-.06, 2.40, 3.30), (-.02, 1.72, -3), 52)), (AQ_c, V8((.10, 2.34, 3.12), (.12, 1.66, -3), 51)), (TOT, V8((.12, 2.30, 2.92), (.14, 1.66, -3), 50)))
+c7_c = kc((T_C2, V8((.0, 2.36, 3.15), (.0, 1.34, -3), 50)), (PRE_c, V8((.0, 2.44, 3.45), (.02, 1.36, -3), 53)), (F14_c, V8((-.06, 2.40, 3.30), (-.02, 1.36, -3), 52)), (AQ_c, V8((.10, 2.34, 3.12), (.12, 1.24, -3), 51)), (TOT, V8((.12, 2.30, 2.92), (.14, 1.20, -3), 50)))
 PLC6 += [(T_C2, 0, c7_c, {})]
 FILAS_c = [('s03', 552, 4.35, 0, 'k_triste'), ('s06', 120, 5.1, .50, 'k_preocupado'), ('s09', 340, 5.15, .53, 'k_aburrido'), ('s12', 548, 5.1, .52, 'k_miedo'), ('s02', 760, 5.15, .53, 'k_aburrido'), ('s07', 960, 5.1, .52, 'k_triste'), ('s01', 235, 5.8, 1.00, 'k_aburrido'), ('s08', 448, 5.85, 1.03, 'k_triste'), ('s05', 652, 5.8, 1.00, 'k_preocupado'), ('s11', 862, 5.85, 1.03, 'k_aburrido')]
 TEM_c = [fot(CUA_c + .05), fot(F15_c - .28)]      # cae polvo del techo
@@ -257,7 +257,7 @@ def bunker_c(t, s):
             zBias=1.6, noContacto=1, n2=dict(ex=OJ), oL=NO_c, oR=NO_c)
     # ---- oscuridad por capas: cada farol que se enciende destapa una fila más
     m = lambda a, b: round(max(0, min(1, a + (b - a))), 3)
-    for j, (z, lo, l) in enumerate(((6.15, .22, l3), (5.5, .24, l3), (4.75, .16, .25 * l1 + .55 * l2 + .2 * l3), (4.0, .06, .35 * l1 + .65 * l2), (.9, 0, .80 * l1 + .2 * l2))): a = round(max(0, min(1, 1 - (1 - lo) * max(0, l))), 3); (a > .005) and s.ch.append(dict(who="ob", id="o_velo%d_c" % j, ob2=dict(k="velo111", a=a), foot=r3(un(CAM, 540, 960, z)), H=1.46, rot=0, zBias=99, noContacto=1, sinSil=1, somP=0, noCast=True, plano=1, sinLuz=1))
+    for j, (z, lo, l) in enumerate(((6.15, .22, l3), (5.5, .24, l3), (4.75, .16, .06 * l1 + .62 * l2 + .32 * l3), (4.0, .06, .35 * l1 + .65 * l2), (.9, 0, .80 * l1 + .2 * l2))): a = round(max(0, min(1, 1 - (1 - lo) * max(0, l))), 3); (a > .005) and s.ch.append(dict(who="ob", id="o_velo%d_c" % j, ob2=dict(k="velo111", a=a, c="#040308" if j == 4 else "#090716"), foot=r3(un(CAM, 540, 960, z)), H=1.46, rot=0, zBias=99, noContacto=1, sinSil=1, somP=0, noCast=True, plano=1, sinLuz=1))
     if l1 > .02:
         farol_c(s, "g", PG, 1.25, 5 * math.sin(t * 2.6) + 300 * tem); suelto(s, "brg_c", "brillo", [PG[0], PG[1] - .22, PG[2] + .05], 0, .9 * max(.1, l1), o=dict(a=.5), plano=1, zBias=9, sinLuz=1)
     if l3 > .02:
