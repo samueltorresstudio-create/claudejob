@@ -17,18 +17,19 @@ Tramo 1: 0 → 14.03 · tramo 3: 34.47 → 37.07 · tramo 5: 49.83 → 58.70 (co
 | 2,55 – 2,73 | de | LA botella viene DE FRENTE, de boca, creciendo: fiu que sube |
 | 2,73 – 2,80 | cerveza | la boca llena la pantalla: GOLPE grande y hueco («pom» de botella vacía) |
 | 2,88 – 3,05 | cerveza | rebota hacia atrás y enseña la etiqueta: cristal que gira |
-| 3,20 – 3,50 | cerveza | da media vuelta sobre sí misma: cristal que gira, suave |
+| 3,05 – 3,50 | cerveza | da media vuelta sobre sí misma, sin pararse: cristal que gira, suave |
+| 3,26 | cerveza | otra botella baja rozando la cámara por el borde derecho (3,15 – 3,40): fiu |
 | 3,52 – 3,71 | vacías | se da la vuelta de golpe: «fium». Está VACÍA desde el principio: nada de «glup» ni de líquido |
 | 3,71 – 3,81 | vacías | quieta boca abajo: silencio |
 | 3,81 · 3,91 | vacías | una sacudida de dos golpes: toc-toc |
 | 3,97 |  | se desprende la ÚNICA gota: «plic» |
-| 3,97 – 4,18 |  | la gota cae hacia la cámara, por debajo de la botella: zumbido que sube, y «plop» |
+| 3,97 – 4,20 |  | la gota se separa (4,03) y cae hacia abajo hasta salirse del cuadro en 4,20: silbidito que baja; el «plop», fuera de plano, en 4,20 |
 | 4,20 |  | la cámara sale disparada hacia atrás y hacia arriba: cohete de viento; botellas rozando en 4,30 · 4,36 |
 | 4,48 |  | entra por la compuerta (BD0_a): el viento se corta, motor por dentro |
 | 4,49 – 4,70 |  | se frena: el basurero, entero, con otra caja llena; se ríe (4,60) y la caja tintinea |
 | 4,70 – 4,88 | su | la cámara pasa a su lado y sigue hasta la cabina: barrido |
 | 4,88 | capitán | el capitán, grande, al volante |
-| 4,95 | capitán | una botella le REBOTA en la gorra (GOL_a): toc de vidrio y fieltro; abre los ojos y la sigue con la mirada hasta 5,3 |
+| 4,93 | capitán | una botella le REBOTA en la gorra (REB_a; antes 4,95): toc de vidrio y fieltro; la gorra se hunde (4,97) y la botella sale despedida hacia arriba (5,00: fiu corto); abre los ojos y la sigue con la mirada hasta 5,3 |
 | 5,34 | suelta | suelta el volante: «clac» y el volante gira loco (chirrido hasta 7) |
 | 5,56 | los | cae con los dos pies; carrera de cuatro pasos hasta 6,4 |
 | 5,69 | mandos | el avión se ladea, las cajas resbalan (arrastre de madera) y golpean en +0,2 |
@@ -56,7 +57,7 @@ Tramo 1: 0 → 14.03 · tramo 3: 34.47 → 37.07 · tramo 5: 49.83 → 58.70 (co
 | 13,30 – 13,45 |  | atraviesa nubes |
 | 13,47 |  | se abren la orilla y el mar plateado; abajo, la selva NEGRA, sin una sola luz |
 | 13,73 |  | una botella enorme por la izquierda |
-| 13,80 |  | entra entre las palmeras: ramalazo; solo entonces (13,87 – 13,95) se encienden las antorchas de la base: «fup». Frena en la hamaca en T_2 |
+| 13,80 |  | entra entre las palmeras: ramalazo; solo entonces, poco a poco (13,83 – 14,03), se encienden las antorchas de la base: «fup» largo. Frena en la hamaca en T_2 |
 | 34,47 | ¿los | sube como un cohete: hojas que rozan (0,3 s) y viento |
 | 35,01 | dejar | entra por la compuerta: motor por dentro; bache en −0,1 |
 | 34,57 |  | la botella suena por debajo del diálogo: soplido en 34,8 · 35,4 · 36,8 |

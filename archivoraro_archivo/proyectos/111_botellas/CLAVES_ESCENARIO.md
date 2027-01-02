@@ -51,3 +51,4 @@ Los nombres y sitios de aquí ya no cambian. Ejemplos de uso: `three/boc111.py`.
 - Objetos de mano (`oL`/`oR = O(nombre, escala, giro)`): `botella` (`ag:'cuello'`), `caja` (`n` botellas, `inv:1` boca abajo), `coco`, `libreta`, `farol` (`a` encendido), `almohada`, `cepillo`, `oso`, `reloj`.
 - Caras ya probadas: `k_burla`, `k_histerico`, `k_carcajada`, `k_deadpan`, `k_susto`, `k_panico`, `k_miedo`, `k_sorpresa`, `k_rabia`.
 - `gotas: [[x,y,z, tamaño, [giro], estirón]…]` — estirón 1 = gota normal, 1,7 = larga y fina (A, ronda 2). `selvaO`, `cielo`, `nubes` y `marI` juntas dan la selva negra de noche (ver `mundo1_a`). En un personaje, `sinParp=1` = no parpadea.
+- `lampC: [dx,dy,dz]` (A): aparta la lámpara de la cabina (sin la clave, en su sitio). En el personaje `ca`, `n.gor` 0…1 (con `n2`): la gorra se aplasta.

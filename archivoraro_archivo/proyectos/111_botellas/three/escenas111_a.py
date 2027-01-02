@@ -193,7 +193,7 @@ def bots1_a(t, s):
             y += 190 * (u - .5) * (1 if j % 2 else -1.2); x += 26 * math.sin(t * 5 + j)
             if e > .02: B.append(r3(un(CAM, x, y + 1500 * (1 - ss(.03, .22, u)) - 2600 * ss(.64, .86, u), z)) + [round(v, 4) for v in giroM_a(CAM, 360 * H(j, 104) + 420 * _h3(j, 105) * t, 50 * math.sin(t * 4 + j), 300 * _h3(j, 106) * t)] + [1])
     if REB_a - .24 < t < REB_a + .86:      # la que le rebota en la gorra: dibujada, como las de la mano, para que pase SIEMPRE por delante. Toca el borde de arriba, lo hunde un fotograma y sale despedida
-        y = t - REB_a; v = max(0, y - .05); c = [.02 + (1.1 * y if y < 0 else 1.15 * v), 1.556 - 2.6 * y - 3.0 * y * y if y < 0 else 1.673 - .156 * aplasta_a(t) if y < .05 else 1.517 + 4.3 * v - 4.8 * v * v]; an = 96 + (560 * y if y < 0 else -430 * v)
+        y = t - REB_a; v = max(0, y - .05); c = [.02 + (1.1 * y if y < 0 else 1.15 * v), 1.556 - 3.7 * y - 3.0 * y * y if y < 0 else 1.673 - .156 * aplasta_a(t) if y < .05 else 1.517 + 4.3 * v - 4.8 * v * v]; an = 96 + (560 * y if y < 0 else -430 * v)
         p = av(c[0] - .073 * math.sin(rad(an)), c[1] - .073 * math.cos(rad(an)), -4.60); suelto(s, 'rebote', 'botella', [CAM[i] + .84 * (p[i] - CAM[i]) for i in range(3)], an, .84, plano=1, zBias=.9)      # más cerca y más pequeña: se ve igual y se pinta siempre encima de él
     hueco_a(t, B); prota_a(t, s); q = s.ex.get("botella"); separa_a(B, (q["p"], .6 * q.get("s", 1)) if q else None)
     amb(s, botellas=B[:700])

@@ -195,7 +195,7 @@ def soldados_b(t, s):
             m3 = i % 3; LL, RR = st(t, [(0, ((-.26, .80), (.26, .78))), (RI0_b + .05 * i, ((-.24, .96), (.34, .84))), (TIR_b + .10 + .04 * i, ((-.30, .78), (.10, 1.36 if m3 != 1 else .92))), (CIE_b + .12 + .03 * i, ((-.16, 1.04), (.18, .98))), (AQ6_b - .07, ((-.25, .66), (.25, .66))), (ENC6_b + .15 + .05 * i, ((-.30, .90), (.14, 1.36 if m3 == 1 else .80))), (NAD6_b + .22 + .04 * i, ((-.34, 1.16), (.30, .76)))])
         if t > SIE_b + .05: LL, RR = ((-.30, .74), (.26, .70)) if i % 2 else ((-.22, .68), (.34, .84))
         if w == "s03" and t > SIE_b: LL, RR = (.16, 1.12), (.30, 1.04)      # se duerme abrazado a la almohada
-        x = dict(oL=NADA, oR=NADA, n2=ojeras_b(t)); x.update(ALM_b.get(w, {}) if t > CLI_b + .7 or w == "s03" else {})
+        x = dict(oL=NADA, oR=NADA, n2=ojeras_b(t), cal=0); x.update(ALM_b.get(w, {}) if t > CLI_b + .7 or w == "s03" else {})
         if w == "s03" and t > SIE_b + .08: x["blink"] = 1      # dormido de pie
         if alto: x.update(noContacto=1, corteP=[[-1, y + .42, f[1]], [1, y + .42, f[1]]])
         if y < 0: x.update(noContacto=1)
@@ -387,7 +387,7 @@ def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las
     if not 0 <= u < 13.5: return
     M = []
     for j in range(84):
-        c, r = j % 7, j // 7; d = .62 + .06 * (j % 9); y = -2150 + 200 * r + 90 * H(j, 2) + (385 * u if u < 5.4 else 2079 + 50 * (u - 5.4) if u < 8.4 else 2229 + 620 * (u - 8.4)); x = 540 + 235 * (c - 3) + 150 * (H(j, 3) - .5) + 50 * math.sin(u * .4 + j); g = pi if c > 3 else 0      # las de la derecha crecen hacia la izquierda: no queda hueco en los bordes
+        c, r = j % 7, j // 7; d = .62 + .06 * (j % 9); y = -2800 + 200 * r + 90 * H(j, 2) + (510 * u if u < 5.4 else 2754 + 50 * (u - 5.4) if u < 8.4 else 2904 + 620 * (u - 8.4)); x = 540 + 235 * (c - 3) + 150 * (H(j, 3) - .5) + 50 * math.sin(u * .4 + j); g = pi if c > 3 else 0      # las de la derecha crecen hacia la izquierda: no queda hueco en los bordes
         if -900 < y < 2900: M.append([round(q, 3) for q in un(CAM, x + (-190 if not g else 190), y, d)] + [round(.44 + .14 * H(j, 4), 2), round(1.45 + .5 * (H(j, 5) - .5), 2), round(.5 * (H(j, 6) - .5), 2), round(g + (H(j, 7) - .5) * 1.5 + .04 * u, 2), 2 + j % 2])
     s.ex.setdefault("matas", []); amb(s, matas=list(s.ex["matas"]) + M)
 TEL_b = T_3 - 6.2 / 30
