@@ -210,8 +210,8 @@ if not V.endswith(('_VER.mp4', '_SUBIR.mp4')):
 # ================================================================ QUEJAS DEL USUARIO convertidas en pruebas (15-12-2026,
 # el usuario: «cada queja que te di y te dije que corrigieras, añádelas al comprobador para no volver a cometer esos errores»)
 # Calibradas con las versiones viejas del 86 que tenían esos fallos (782d49f, e31715a) y con la v14 que está bien.
-# Q1 DURACIÓN (14-12: «tiene que ser entre 61 y 71 para YouTube siempre»)
-if not A.no_duracion and not (61.0 <= DUR <= 71.0): err(0, 0, 'ENTREGA', f'dura {DUR:.2f} s: SIEMPRE entre 61 y 71 s (regla de YouTube del usuario)')
+# Q1 DURACIÓN (02-01-2027: «no pasa nada si un vídeo dura 50 segundos… que dure entre 55-65»; anula la de 61–71 del 14-12)
+if not A.no_duracion and not (50.0 <= DUR <= 66.0): err(0, 0, 'ENTREGA', f'dura {DUR:.2f} s: tiene que estar entre 55 y 65 s (50 también vale, regla del usuario)')
 # Q2 ESCENA PARADA (86: «al final se queda parado 9 s en la misma escena sin que pase nada», «el personaje está quieto como 5 s»;
 #    84: «muy parado, aburrido»): movimiento medio en ventanas de 1 s (sin la franja del subtítulo)
 mov = np.convolve(np.array(dn, np.float32), np.ones(int(FPS)) / int(FPS), 'same')

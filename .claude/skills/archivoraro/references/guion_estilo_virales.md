@@ -14,7 +14,7 @@ Sin desviarse: nada de cómo se enteró, nombres, fechas largas.
 
 ## Molde anterior (23-11-2026)
 
-Salido de 4 referencias del usuario, ya analizadas fotograma a fotograma en `archivoraro_archivo/referencias/`: **@Celyxi** («preso, 5 años más»), **@JapanimationCLIPS** («casas gratis en Japón»), **@Emuuexplains** («el chiste más peligroso de Francia») y **la bomba que no explotaba**. Todas duran 60–69 s, 140–250 palabras, frases de 2–8 palabras, un plano nuevo cada 1–2,5 s, sin silencios, y terminan en **bucle** (la última frase enlaza con la primera). Nuestra voz «Stickmans» va a ≈ 2,97 palabras/s → 180–190 palabras para 62–63 s.
+Salido de 4 referencias del usuario, ya analizadas fotograma a fotograma en `archivoraro_archivo/referencias/`: **@Celyxi** («preso, 5 años más»), **@JapanimationCLIPS** («casas gratis en Japón»), **@Emuuexplains** («el chiste más peligroso de Francia») y **la bomba que no explotaba**. Todas duran 60–69 s, 140–250 palabras, frases de 2–8 palabras, un plano nuevo cada 1–2,5 s, sin silencios, y terminan en **bucle** (la última frase enlaza con la primera). Nuestra voz «Stickmans» va a ≈ 2,97 palabras/s → 180–190 palabras para 62–63 s (ANULADO el 02-01-2027: 150–170 palabras para 55–65 s).
 
 ## El molde (en este orden)
 1. **Gancho paradójico en 1–2 frases, en presente y casi siempre en 2.ª persona o con una regla rara**: «Metió una bomba en el campamento enemigo… pero se aseguró de que NO explotara» / «Tu rey te nombra bufón… si deja de reír, dejas de respirar» / «En Japón las casas son gratis». Con prueba visual en el primer segundo. Nunca «en 1990 un hombre…».

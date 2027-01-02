@@ -26,7 +26,7 @@ Se trabaja con el equipo de agentes (`equipo.md`). El clip de prueba y el del mo
 - **Prueba de lógica:** escribir las tres preguntas que haría un comentario listo («¿y por qué no…?», «¿y por qué se lo dan a él?») y contestarlas DENTRO de la historia, con gracia y en una frase. Si una se queda sin respuesta, el guion no se enseña.
 
 ## El guion
-- 61–70 s, 180–200 palabras.
+- 55–65 s, 150–170 palabras (50 s también vale; el usuario, 02-01-2027).
 - Gancho: empieza por el verbo, sin sujeto, con el dato raro, 5 s como mucho. En el fotograma 0 el protagonista ya está a media acción con el objeto en la mano.
 - Frases largas y encadenadas (12–17 palabras) con «pero», «así que», «hasta que»; las cortas, para el golpe.
 - De uno a tres diálogos cortos. Alguien con autoridad se ríe o no se entera.

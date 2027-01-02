@@ -3,7 +3,7 @@ Se pasa **3 veces**: (A) al terminar el guion, (B) con los bocetos/fotos y (C) c
 enseñar NADA. Si un punto falla, no se enseña. Detalle e historia de cada queja en `lessons.md`. El listón es el 82 «el titiritero».
 
 ## A · GUION
-- [ ] 61–70 s: **180–200 palabras** a ≈3 palabras/s de «Stickmans». Contarlo antes de animar (el 83 dio 1:34).
+- [ ] 55–65 s (50 también vale): **150–170 palabras**, calculando a 2,7 palabras/s. Contarlo antes de animar (el 83 dio 1:34).
 - [ ] Fórmula 80/82: absurdo → **burla con chiste o mote** → punto de vista del enemigo → **«Verás:»** + comparación de casa → funciona y **remata el que se burlaba**.
 - [ ] Gancho = la acción rara en una frase completa (no telegráfica, no de ambiente, sin el resultado). La razón se guarda hasta el 60–70 %.
 - [ ] Sin fechas ni países en el gancho, sin nombres que no aporten, sin bucle final, sin series nuevas.
@@ -569,3 +569,4 @@ Comprobado al compararlo con el 86 y el 107 (`proyectos/109_garbanzos/comparacio
 - **02-01-2027, guion (le enseñé «Las cervezas» v4, con paracaídas y un campo de minas):** «Haz el guion al estilo de los últimos vídeos como el de la casa y eso. Pero también como el titiritero pero sin verás. También copia cosas del vídeo original». REGLA (A, guion): en ideas de guerra sacadas de un viral, juntar el 110 (empieza por el verbo, una frase que se repite y se vuelve en contra, el que se ríe agranda su propio error, «Resulta que…» tarde) con el 82 (un soldado y una tarea pequeña, el jefe le grita «¡nos están… y tú…!», frase seca, mote, enemigo cómodo que acaba enseñando dónde está). SIN «Verás». Y conservar cosas del original (objeto, truco y sitio): en la v4 solo quedaba la imagen del avión.
 
 - **01-01-2027, ideas (petición 13, cuenta anterior a la sesión del 111):** «Quiero q según los vídeo q estamos haciendo como el de la casa q me Gus ta mucho porq tiene un gancho muy potente. Quiero q pienses en varias ideas super top y de todas las q sabes hagas un clip de 3/4 segundos del gancho.» REGLA (A, ideas): a las ideas de este molde se les puede enseñar el gancho YA ANIMADO (3–4 s): personaje a medias de la tontería y, sin corte, la cámara sale y se ve la locura entera. Solo el clip, nunca el vídeo sin su sí.
+- **02-01-2027, duración (111):** «El vídeo sale q dura 1.17… Quiero cambiar una norma: no pasa nada si un vídeo dura 50 segundos tampoco. Acorta el guion un poco para q dure entre 55-65». REGLA (A, guion): 55–65 s, 150–170 palabras, 50 s también vale. Anula la de 61–70 s. Fallo mío: calculé a 2,97 palabras/s y dije «unos 70 segundos»; con tantos diálogos y pausas salió a 2,7.

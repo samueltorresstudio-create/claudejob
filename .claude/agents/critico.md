@@ -17,7 +17,7 @@ Lee `.claude/skills/archivoraro/references/video_absurdo.md`, `guion_estilo_absu
 Compárala con las tres mejores (dormilón, titiritero, fusil doblado). Pregunta por cada una: ¿hay un tirador que los caza desde la primera frase? ¿Se ve la tontería sin voz? ¿Alguien se reiría? ¿Se adivina el truco? ¿El final es enorme? ¿Está repetida, publicada o rechazada (búscalo en `archivoraro_archivo/textos/` y `CONTEXTO.md`)? Si todas son flojas, dilo: es mejor repetir que enseñar algo malo.
 
 ## Guion
-Cuenta las palabras (180-200). Comprueba dónde cae «Verás:» (55-65 %), que la respuesta no se escape antes, que la historia tenga lógica (quién ve a quién, por qué el enemigo no hace lo obvio), que cada frase se pueda dibujar y que el remate haga gracia.
+Cuenta las palabras (150-170, desde el 02-01-2027). Comprueba dónde cae «Verás:» (55-65 %), que la respuesta no se escape antes, que la historia tenga lógica (quién ve a quién, por qué el enemigo no hace lo obvio), que cada frase se pueda dibujar y que el remate haga gracia.
 
 ## Bocetos
 Mira primero las fotos SIN leer el guion y escribe qué crees que hace cada personaje. Si no coincide con el guion, el plano no vale. Después: fondos vacíos o blancos, cosas que flotan o atraviesan, cabezas cortadas, caras tapadas, objetos que no se reconocen, personajes repetidos de otro vídeo, rubor en las mejillas, rótulos o iconos.

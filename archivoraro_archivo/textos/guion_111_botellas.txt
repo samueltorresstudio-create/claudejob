@@ -1,4 +1,5 @@
-111 · «LAS BOTELLAS» · v6, APROBADO POR ÉL (02-01-2027: «Sí»). Falta su MP3.
+111 · «LAS BOTELLAS» · v7 (02-01-2027), recorte de la v6 APROBADA («Sí»). Falta su MP3.
+POR QUÉ v7: grabó la v6 (208 palabras) y salía de 1:17; pide «acorta el guion un poco para que dure entre 55-65». v7: 168 palabras, ≈62 s al ritmo de su grabación. Misma historia y mismas escenas; fuera el mote «Basurero» y «la base que los hunde».
 PEDIDO DEL USUARIO (02-01-2027): «Haz el guion al estilo de los últimos vídeos como el de la casa y eso. Pero también como el titiritero pero sin verás. También copia cosas del vídeo original».
 ORIGEN: «Why WW2 American Bomber Crews Threw Beer Bottles at Japan», War Zone, 11 M, https://www.youtube.com/shorts/otHCGk2tjG8. NO visto entero (YouTube pide «no eres un robot»): solo sus 3 fotogramas y las fuentes del hecho real (theamericanwarrior.com, anzacportal.dva.gov.au).
 COPIADO DEL ORIGINAL: botellas de cerveza vacías tiradas desde un bombardero; silban como bombas al caer; el enemigo corre a esconderse y no duerme; la selva de palmeras vista desde arriba; el soldado con la botella en la mano; la botella cayendo desde muy alto.
@@ -6,6 +7,30 @@ DEL 110 (la casa): empieza por el verbo; frase que se repite tres veces y se le 
 DEL 82 (titiritero): un soldado y una tarea pequeña con un objeto; su jefe le grita «¡nos están… y tú…!»; frase seca sin explicar; mote; enemigo cómodo; es el enemigo quien enseña dónde está. Sin «Verás».
 
 PARA ELEVENLABS («Stickmans», estabilidad «Natural»):
+Bombardeó al enemigo con seiscientas botellas de cerveza… vacías.
+[angry] Su capitán suelta los mandos: «¡Nos hunden los barcos… y tú tirando la basura!»
+Pero él, sentado en la única bomba, sopla otra: [deadpan] «Esta desafina.»
+Abajo, en plena selva, el general enemigo se mece en la hamaca: «¡Aquí no nos encuentra nadie!»
+Hasta que silba una bomba. Trescientos soldados corren al búnker… y clinc.
+El general se ríe: [laughing] «¡Tiran a ciegas! ¡Aquí no nos encuentra nadie!»
+Pero silba otra, y como no saben si es botella o bomba… corren siempre.
+[curious] «¿Los quieres dejar sin dormir?» [calm] «Eso también.»
+A oscuras se estampan contra las palmeras, así que el general reparte faroles.
+Esa noche silba una botella, corren todos… y lo siguiente que cae no hace clinc.
+¡BUM! Justo en la puerta.
+[serious] Resulta que desde arriba todo era negro… hasta que trescientos faroles corrieron al mismo sitio.
+Como no encontraba su escondite… los mandó a esconderse.
+Dentro, el general pregunta cuándo vendrán a sacarlos.
+[deadpan] «Mi general… aquí no nos encuentra nadie.»
+=====
+PORQUÉ ESCONDIDO: no quiere que no duerman, quiere ver ADÓNDE corren. PISTA FALSA: dejarlos sin dormir (es lo que pasa en el original). PISTAS BUENAS: no suelta la bomba, se sienta encima; «Eso también».
+NO ENSEÑAR ANTES DE TIEMPO: las luces vistas desde el avión. El reparto de faroles se ve solo a ras de suelo.
+LÓGICA: ¿por qué siguen corriendo? Hasta que cae no se sabe si es botella o bomba. ¿Por qué no duermen en el búnker? No caben, están apretujados. ¿Por qué encienden luces? El general cree que tiran a ciegas: enseñar botellas cayendo por TODA la selva. ¿Cómo apunta? Primero cae una botella, corren con los faroles, él lo ve y solo entonces suelta la bomba. ¿Y los de dentro? La bomba solo tapa la puerta: quedan encerrados.
+CRÍTICO sobre la v5: NO PASA por dos frases (la bomba silbaba antes de ver las luces; un cañón se delata al disparar), «con esas dos corregidas, por mí pasa». La v6 las corrige, presenta mejor el mote y cambia «lucecitas» (era del 86); no la ha releído.
+MOMENTO ESPECIAL: la selva negra desde el avión; se encienden trescientas lucecitas, corren haciendo caminos y se juntan en un punto; la bomba baja silbando justo ahí.
+
+
+############ HISTORIAL: v6 (208 palabras, 1:17 en su ElevenLabs)
 Bombardeó al enemigo con seiscientas botellas de cerveza… vacías.
 [angry] Su capitán suelta los mandos: «¡Nos están hundiendo los barcos… y tú tirando la basura!»
 Pero él, sentado en la única bomba que les queda, sopla otra y escucha: [deadpan] «Esta desafina.»
@@ -21,13 +46,6 @@ Esa noche silba una botella, corren todos… y lo siguiente que cae no hace clin
 Como no encontraba su escondite… los mandó a esconderse.
 Dentro, con la puerta tapada, el general pregunta cuándo vendrán a sacarlos.
 [deadpan] «Mi general… aquí no nos encuentra nadie.»
-=====
-PORQUÉ ESCONDIDO: no quiere que no duerman, quiere ver ADÓNDE corren. PISTA FALSA: dejarlos sin dormir (es lo que pasa en el original). PISTAS BUENAS: no suelta la bomba, se sienta encima; «Eso también».
-NO ENSEÑAR ANTES DE TIEMPO: las luces vistas desde el avión. El reparto de faroles se ve solo a ras de suelo.
-LÓGICA: ¿por qué siguen corriendo? Hasta que cae no se sabe si es botella o bomba. ¿Por qué no duermen en el búnker? No caben, están apretujados. ¿Por qué encienden luces? El general cree que tiran a ciegas: enseñar botellas cayendo por TODA la selva. ¿Cómo apunta? Primero cae una botella, corren con los faroles, él lo ve y solo entonces suelta la bomba. ¿Y los de dentro? La bomba solo tapa la puerta: quedan encerrados.
-CRÍTICO sobre la v5: NO PASA por dos frases (la bomba silbaba antes de ver las luces; un cañón se delata al disparar), «con esas dos corregidas, por mí pasa». La v6 las corrige, presenta mejor el mote y cambia «lucecitas» (era del 86); no la ha releído.
-MOMENTO ESPECIAL: la selva negra desde el avión; se encienden trescientas lucecitas, corren haciendo caminos y se juntan en un punto; la bomba baja silbando justo ahí.
-
 
 ############ HISTORIAL: v4 «Las cervezas» (enseñada el 02-01-2027; pidió rehacerla)
 111 · «LAS CERVEZAS» · BORRADOR v4 (02-01-2027). Idea JZ4 rehecha: el usuario dijo «La única q podría encajar cambiando el guion es la 4». NO ELEGIDA TODAVÍA: falta su sí.

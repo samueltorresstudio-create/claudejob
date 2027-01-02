@@ -50,7 +50,7 @@ Referencia completa: `references/ref_arbol_ww1.md`.
 
 | el usuario… | haces |
 |---|---|
-| escribe solo `/archivoraro` o pide ideas | Lee `references/ideas_guardadas.md` y propón 3 ideas en el **estilo absurdo** (`references/video_absurdo.md`), inventadas, 2–3 líneas cada una; la fórmula de guerras del 80/82 con «Verás:», solo si la pide. Vídeo suelto de 60–70 s. Espera su elección. |
+| escribe solo `/archivoraro` o pide ideas | Lee `references/ideas_guardadas.md` y propón 3 ideas en el **estilo absurdo** (`references/video_absurdo.md`), inventadas, 2–3 líneas cada una; la fórmula de guerras del 80/82 con «Verás:», solo si la pide. Vídeo suelto de 55–65 s. Espera su elección. |
 | elige una idea o pide el guion | Guion para ElevenLabs (ver `references/video_absurdo.md`; en los de guerra del 80/82, `references/ideas.md` y `references/nivel.md`) + resumen de 5 líneas + **el MOMENTO ESPECIAL** (qué efecto, en qué frase, capa por palabra) y las entradas extravagantes de los objetos clave. Revisa la lógica antes de darlo. Espera el audio. |
 | pasa un MP3 | Resincroniza el vídeo con la voz (tiempos de cada frase), sonido, subtítulos, COMPROBADOR y entrega de los 3 archivos (ver «Montar un vídeo»). |
 | pide portada / descripción / título | `references/publishing.md`. Si pide «una buena portada» o es la de un monstruo o personaje → **póster dedicado** con `references/portadas.md`. |
@@ -122,7 +122,7 @@ python3 -I scripts/comprobador.py <video>.mp4 --audit <WS>/comp<N>/audit<N>.json
 
 **Antes de renderizar** (0,3 s): `python3 scripts/pruebas_escena.py fV.json`. Con un ERROR no se lanza el render. Mira: piernas en X parado · metido dentro de un vehículo sin ir sentado · objeto pegado a la cara sin mano · herramienta en uso fuera de cuadro · objetos que aparecen ya puestos · objetos que entran o salen de la mano de golpe · subtítulo sobre una cara. En la entrega se pasa al comprobador con `--escena fV.json`.
 
-**Quejas del usuario como pruebas (15-12-2026, «cada queja que te di, añádela al comprobador»)**: duración fuera de 61–71 s = ERROR ·
+**Quejas del usuario como pruebas (15-12-2026, «cada queja que te di, añádela al comprobador»)**: duración fuera de 50–66 s = ERROR ·
 escena PARADA (≥ 1 s casi sin movimiento = ERROR; ≥ 2 s con muy poco = aviso) · media pantalla en NEGRO ≥ 2 s (mirilla, prismáticos) = ERROR ·
 hueco sin VOZ/subtítulo ≥ 1,8 s o final de > 2 s sin voz = ERROR · escenario POBRE (poco detalle ≥ 1,5 s) · sonido «tuctuctuc» (pulsos regulares) ·
 con `--pistas pistas.json` (cada proyecto lo escribe; ejemplo: `86_dormilon/three/pistas86.py`): personaje que APARECE/desaparece de golpe sin corte,
@@ -160,7 +160,7 @@ Render con el kit del proyecto (en el PC con `GPU=1` o en la nube, según diga e
 - **⛔ CÁMARA: MÁXIMO 2 CORTES EN TODO EL VÍDEO.** Entre un plano y el siguiente la cámara NO corta: se mueve DENTRO DEL MISMO SITIO (se acerca, gira, sigue a un personaje o una acción, un objeto o personaje tapa la cámara) y llega al siguiente encuadre. Por eso la historia se cuenta en POCOS SITIOS cercanos (como la trinchera del 82). **NO** vuelos largos entre sitios lejanos ni con objetos que cambian de posición durante el vuelo: el usuario los llamó «malas transiciones» (83). Los cortes solo se usan para un cambio de lugar real (como mucho 2). Esto manda sobre cualquier referencia que tenga más cortes. Antes de renderizar, cuenta los cortes de la lista de planos. Cómo hacerlo: cámara global encadenada (`mv`/`fly` del 82, `lessons.md` «82 v2 · Sin cortes»).
 
 - Hashtags solo en la descripción, nunca en el título; en TikTok la primera línea es el gancho.
-- **⛔ DURACIÓN: SIEMPRE entre 61 y 70 s.** También en las versiones sin voz: los tiempos provisionales se calculan a ~3 palabras/s (ritmo medido de «Stickmans»: 2,97, `guion_estilo_virales.md`), así que el guion tiene **180–200 palabras**. Si no cabe, se acorta el guion ANTES de animar (el 83 salió de 1:34 por no contarlo). Sin series nuevas: vídeos sueltos.
+- **⛔ DURACIÓN (norma cambiada por el usuario, 02-01-2027: «no pasa nada si un vídeo dura 50 segundos tampoco… que dure entre 55-65»): entre 55 y 65 s, y 50 s también vale.** El guion tiene **150–170 palabras**. El ritmo de «Stickmans» cambia mucho con las pausas y los diálogos: 3,2 palabras/s en el 110 (206 palabras, 64,8 s) y 2,7 en el 111 (208 palabras, 1:17). Para no pasarse, calcular a 2,7. También en las versiones sin voz. Si no cabe, se acorta el guion ANTES de animar (el 83 salió de 1:34 por no contarlo). Sin series nuevas: vídeos sueltos.
 - **⛔ LO QUE DICE EL GUION SE VE (casi siempre):** cada frase tiene su imagen literal en pantalla en el momento en que se dice.
 - **⛔ CARAS QUE CAMBIAN CADA POCO:** la expresión cambia cada 1–2 s (solo caras aprobadas), siguiendo lo que pasa.
 - **⛔ NADIE QUIETO MÁS DE 1 s, PERO SIN BUCLES:** cada personaje en pantalla está siempre haciendo algo visible (gesto, paso, mirada con giro de cabeza, reacción, objeto en la mano). Cada gesto se dirige a mano según la frase (anticipación → acción → exceso → asentamiento). **Prohibidos los gestos automáticos en bucle y los vaivenes con senos**: el usuario los ve «robóticos y repetitivos» (83). El script `quieto83.py` solo sirve para encontrar huecos, no para rellenarlos con bucles.

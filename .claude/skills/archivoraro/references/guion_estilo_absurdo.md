@@ -11,7 +11,7 @@ Cómo está hecho:
 7. **Final: no ha aprendido nada** y vuelve a hacer lo mismo en la cárcel. Empalma con el principio.
 
 Tono: narrador serio, sin reírse ni decir «qué absurdo». Presente. Frases de 3 a 10 palabras. Protagonista tonto pero convencido; un objeto o animal secundario que reacciona (el loro). Casi sin adjetivos. 2–4 diálogos muy cortos.
-Para nosotros: español de España, 61–70 s, y nuestras reglas de cámara y calidad (los cortes rápidos de ese vídeo NO se copian: máximo 2).
+Para nosotros: español de España, 55–65 s, y nuestras reglas de cámara y calidad (los cortes rápidos de ese vídeo NO se copian: máximo 2).
 
 # ⭐⭐⭐ EL ESTILO, EXPLICADO POR ÉL (31-12-2026). MANDA SOBRE TODO LO DEMÁS PARA IDEAS
 «Te voy a explicar bien. Con el ejemplo de un ladrón que mueve los muebles de una casa 1 cm. Hace eso durante meses hasta que la familia tiene miedo y devuelve la casa a mitad de precio al vendedor, y realmente el ladrón era el vendedor. Es algo súper ilógico y entretenido que realmente funciona y engancha. Y quieres saber por qué hace esa tontería el ladrón.»

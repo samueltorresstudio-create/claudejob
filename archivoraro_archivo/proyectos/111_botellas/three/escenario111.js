@@ -11,6 +11,8 @@ export function construir(E){
  const U=cosas(E,Y);avion(E,Y,U);selva(E,Y);base(E,Y,U);
  G.suelo=(x,z)=>CLARO(x,z)<1.15?0:G.altura(x,z);window.SUELO=G.suelo;
  const AV=G.avion,av=new T3.Vector3(),GR=G.botella();scene.add(GR);G.una=GR;
+ // ---------- nubes sueltas: estado.nubesP = [[x,y,z, ancho, opacidad, cuál, color]…]
+ const NP=[];G.nubesP=L=>{NP.forEach(q=>q.visible=false);(L||[]).forEach(([x,y,z,w,o=.9,k=0,c='#7f9fe0'],i)=>{if(!NP[i]){NP[i]=new T3.Sprite(new T3.SpriteMaterial({transparent:true,depthWrite:false,fog:false}));NP[i].name='nubeP';NP[i].renderOrder=-5;scene.add(NP[i]);}const q=NP[i];q.visible=true;q.material.map=txt('nube'+(k%4),1,1);q.material.color.set(c).multiplyScalar(1.5);q.material.opacity=o;q.position.set(x,y,z);q.scale.set(w,w/1.7,1);});};
  // ---------- ¡BUM!: bola de fuego, chorros de tierra, humo y cosas volando. estado.boom = {p:[x,y,z], u:0..1}
  const BO=new T3.Group();BO.name='boom';scene.add(BO);const r=(()=>{let s=90210;return()=>(s=(s*16807)%2147483647)/2147483647;})(),ra=(a,b)=>a+(b-a)*r();
  const chorro=E.tex(256,1024,(g,w,h)=>{g.clearRect(0,0,w,h);for(let i=0;i<300;i++){const u=Math.pow(r(),.8),x=w/2+(r()-.5)*w*(.16+.60*u),y=h*(1-u*.97),s=(3+r()*15)*(1-.45*u);g.globalAlpha=(.95-.6*u)*(.5+.5*r());g.fillStyle=['#6a4226','#8a5a34','#4e3020','#b07a48','#3a2418'][(r()*5)|0];g.beginPath();g.ellipse(x,y,s,s*(1.3+r()*2.2),(x-w/2)*.002,0,7);g.fill();}g.globalAlpha=1;const q=g.createLinearGradient(0,h,0,h*.25);q.addColorStop(0,'rgba(106,66,38,.96)');q.addColorStop(1,'rgba(106,66,38,0)');g.globalCompositeOperation='destination-over';g.fillStyle=q;g.beginPath();g.moveTo(w*.34,h);g.lineTo(w*.14,h*.2);g.lineTo(w*.86,h*.2);g.lineTo(w*.66,h);g.fill();},1);
@@ -29,13 +31,14 @@ export function construir(E){
   AV.visible=enAv;if(enAv){AV.position.set(...s.avion.p);AV.rotation.set(...(s.avion.r||[0,0,0]));AV.updateMatrixWorld(true);}G.puertas(s.compuertas??1);for(const [h,k] of G.helices)h.rotation.z=(s.t||0)*26*k+k;
   const par=(o,m)=>{const p=enAv&&!m?AV:scene;if(o.parent!==p)p.add(o);};
   const b=s.bomba;G.bomba.visible=!!b;if(b){par(G.bomba,b.mundo);G.bomba.position.set(...b.p);G.bomba.rotation.set(...(b.r||[0,0,0]));par(G.cables,b.mundo);G.cuelga(1,b.cuelga);}else G.cuelga(0);
-  G.cajas(s.cajas);if(enAv)scene.children.filter(o=>o.name==='caja'&&o.visible).forEach(o=>AV.add(o));G.botellas(s.botellas);G.gotas(s.gotas);G.faroles3(s.faroles3);
+  G.cajas(s.cajas);if(enAv)scene.children.filter(o=>o.name==='caja'&&o.visible).forEach(o=>AV.add(o));G.botellas(s.botellas,c);G.gotas(s.gotas);G.faroles3(s.faroles3);
   GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);}
   G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
   const an=s.antorchas??1;for(const [f,a,i] of G.fuego){const k=1+.10*Math.sin((s.t||0)*17+i*2);f.visible=a.visible=an>.02;f.scale.set(.52*an*k,.80*an/k,1);f.material.rotation=.06*Math.sin((s.t||0)*9+i);a.material.opacity=.50*an;}
-  G.boom(s.boom);G.marU.uD.value.copy(s.luna?V(s.luna[0],s.luna[1],s.luna[2]):V(0,.3,-1));G.marU.uT.value=s.t||0;if(scene.fog)G.marU.uF.value.copy(scene.fog.color);};
- G.luces=(s)=>{const L=[];if(s.avion)G.lamparas.forEach((p,i)=>{av.set(...p).applyMatrix4(AV.matrixWorld);L.push({p:av.toArray(),c:'#ffb35a',i:(i<3?8.5:5)*(s.lamp??1),d:11});});
+  G.nubesP(s.nubesP);G.matas(s.matas);{const q=s.gramo,k=q?q[3]||1:1;G.gramo.scale.setScalar(k);if(q)G.gramo.position.set(q[0]-2.3*k,q[1]-.56*k,q[2]-1.52*k);else G.gramo.position.set(0,0,0);}G.boom(s.boom);G.marU.uD.value.copy(s.luna?V(s.luna[0],s.luna[1],s.luna[2]):V(0,.3,-1));G.marU.uT.value=s.t||0;G.marU.uN.value=s.marI??1;if(scene.fog)G.marU.uF.value.copy(scene.fog.color);};
+ G.luces=(s)=>{const L=[];if(s.avion)G.lamparas.forEach((p,i)=>{av.set(...p).applyMatrix4(AV.matrixWorld);L.push({p:av.toArray(),c:'#ffbe82',i:(i<3?6.5:4)*(s.lamp??1),d:11});});
+  if(s.avion&&s.azul!==0)for(const [p,i,d] of [[[0,.7,-6.3],9,6],[[0,-2.0,.4],7,5]])L.push({p:av.set(...p).applyMatrix4(AV.matrixWorld).toArray(),c:'#5c9cff',i:i*(s.azul??1),d});
   if(s.avion&&s.lampF)L.push({p:V(...s.lampF).applyMatrix4(AV.matrixWorld).toArray(),c:'#ffae55',i:s.lampFi??14,d:10});
-  if(G.base.visible){const an=s.antorchas??1,f=1+.06*Math.sin((s.t||0)*13);for(const [x,z,h] of G.antor)L.push({p:[x,h+.45,z+.25],c:'#ff9a3c',i:13*an*f,d:11});L.push({p:[0,2.45,-5.2],c:'#ffc46a',i:5*(s.lampP??1),d:6});}
+  if(G.base.visible){const an=s.antorchas??1,f=1+.06*Math.sin((s.t||0)*13);for(const [x,z,h] of G.antor)L.push({p:[x,h+.45,z+.25],c:'#ffa050',i:6.5*an*f,d:9});L.push({p:[0,2.45,-5.2],c:'#ffc46a',i:5*(s.lampP??1),d:6});}
   for(const q of s.faroles3||[])L.push({p:[q.p[0],q.p[1]+.2,q.p[2]+.1],c:'#ffae50',i:6,d:6});if(s.boom){const [x,y,z]=s.boom.p;L.push({p:[x,y+1.8,z+1.6],c:'#ff9a3a',i:90*(s.boom.luz??1),d:30});}for(const q of s.focos||[])L.push({p:q[0],c:q[1],i:q[2],d:q[3]||10});return L;};
  return G;}

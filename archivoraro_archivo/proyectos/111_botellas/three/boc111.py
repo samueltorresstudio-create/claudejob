@@ -52,25 +52,72 @@ P0, L0 = av(.55, -6.15, -2.0), av(.02, -4.15, .25); R0 = -7; C0 = cam(P0, L0, 74
 B0 = [0, -4.62, 0]
 S0 = av(0, -5.06, .05)
 def f0(C):
-    b = un(C, 905, 800, 2.6); a = un(C, 625, 905, 2.6)
-    return [per(C, 'bo', S0, ('w', a), ('w', b), 'k_burla', (.5, .7), plano=1, legIK=MONTA, n=dict(tilt=-9), noContacto=1, oL=dict(k='nada'), oR=O('caja', 1.12, 160, n=5))]
-CH0 = [bot(C0, *q) for q in [(700, 1000, 2.5, 200, 0), (800, 965, 2.45, 160, 10), (890, 1010, 2.4, 232, -10), (655, 1085, 2.2, 120, 10), (765, 1100, 2.1, 190, 20), (880, 1135, 2.0, 100, 0), (985, 1090, 2.2, 60, 0), (700, 1240, 1.7, 235, 10), (845, 1290, 1.55, 160, 25), (1000, 1270, 1.6, 205, 0), (640, 1420, 1.35, 100, 10), (800, 1480, 1.15, 198, 30), (985, 1500, 1.1, 130, 10), (610, 1730, .85, 168, 35), (930, 1780, .75, 228, 25)]]
-plano('F0', P0, L0, 74, f0, roll=R0, avion=dict(p=AV), luna=lunaEn(C0, 1010, 590, 1.35), luzD=[.55, .42, -.72], hemiI=1.35, entI=.8, bomba=dict(p=B0, r=[.08, pi + .85, 0], cuelga=1.3), botellas=CH0, botella=dict(p=un(C0, 250, 1620, .74), r=giroB(C0, 207, 38)), **AIRE)
+    a = un(C, 612, 905, 2.6); b = un(C, 612 + 276, 905 - 100, 2.6)
+    return [per(C, 'bo', S0, ('w', a), ('w', b), 'k_burla', (.5, .7), plano=1, legIK=MONTA, n=dict(tilt=-9), noContacto=1, oL=O('caja', 1.12, -20, n=5, inv=1), oR=dict(k='nada'))]
+NU0 = [un(C0, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(250, 1600, 230, 200, .9, 0, '#4f74c4'), (880, 1690, 210, 210, .9, 1, '#5a80cc'), (560, 1850, 170, 210, .95, 2, '#7296de'), (60, 1880, 140, 130, .95, 3, '#84a8ea'), (1040, 1890, 130, 120, .95, 0, '#84a8ea')]]
+CH0 = [bot(C0, *q) for q in [(720, 1010, 2.5, 200, 0), (815, 985, 2.45, 160, 10), (900, 1030, 2.4, 232, -10), (680, 1100, 2.25, 130, 10), (785, 1110, 2.1, 190, 20), (985, 1110, 2.2, 60, 0), (725, 1270, 1.7, 235, 10), (880, 1290, 1.55, 160, 25), (1020, 1330, 1.7, 205, 0), (640, 1480, 1.35, 105, 10), (815, 1530, 1.15, 198, 30), (1000, 1560, 1.15, 130, 10), (590, 1790, .85, 168, 35), (925, 1830, .78, 222, 25)]]
+plano('F0', P0, L0, 74, f0, roll=R0, avion=dict(p=AV), luna=lunaEn(C0, 1010, 590, 1.35), luzD=[.55, .42, -.72], hemiI=1.35, entI=.8, azul=.12, lamp=1.9, nubesP=NU0, bomba=dict(p=B0, r=[.08, pi + .85, 0], cuelga=1.3), botellas=CH0, botella=dict(p=un(C0, 250, 1620, .74), r=giroB(C0, 207, 38)), **AIRE)
 # ---- F1 · 1 s: la cámara cae con ellas: el bombardero entero, la luna enorme y las botellas en hileras, como bombas
-P1, L1 = av(-15.5, -23, -21), av(-1.2, -7.2, .5); R1 = 24; C1 = cam(P1, L1, 58, R1)
+P1, L1 = av(-16.5, -24.5, -22.5), av(-3.5, -7.4, 1.6); R1 = 24; C1 = cam(P1, L1, 60, R1)
 S1 = av(0, -5.06, .05)
 def f1(C): return [per(C, 'bo', S1, ('l', -.62, 1.25), ('l', .62, 1.25), 'k_burla', (0, .5), plano=1, legIK=MONTA, noContacto=1, oL=dict(k='nada'), oR=dict(k='nada'))]
 r1 = random.Random(3); CH1 = []
 for c in range(7):
-    fin = un(C1, 120 + c * 150, 2250, 2.1 + .5 * abs(c - 3))
-    ini = av((c - 3) * .28, -2.0, -.6 + .5 * (c % 2)); mid = [ini[0] + (c - 3) * .9, ini[1] - 7.5, ini[2] + 2.5]
-    for i in range(46):
-        u = ((i + .5 * (c % 2)) / 46) ** 1.0; w = [(1 - u) ** 2 * ini[k] + 2 * u * (1 - u) * mid[k] + u * u * fin[k] for k in range(3)]
-        CH1.append([round(v, 3) for v in w] + [round(v, 3) for v in giroB(C1, 186 - R1 * 0 + r1.uniform(-9, 9), r1.uniform(8, 26))] + [round(2.3 - 1.3 * u ** .7, 2)])
-plano('F1', P1, L1, 58, f1, roll=R1, avion=dict(p=AV, r=[0, 0, .10]), luna=lunaEn(C1, 640, 470, 3.6), luzD=[-.35, .30, -.80], hemiI=1.3, entI=.9, bomba=dict(p=[0, -4.62, 0], r=[.08, pi + .85, 0], cuelga=1.3), botellas=CH1, dof=0, **AIRE)
+    fin = un(C1, 540 + (c - 3) * 235, 2050, 2.3 + .25 * abs(c - 3)); ini = av((c - 3) * .26, -1.9, -1.2 + .7 * (c % 2)); m1 = un(C1, 540 + (c - 3) * 62, 1010, 25); m2 = un(C1, 540 + (c - 3) * 150, 1420, 11)
+    for i in range(30):
+        u = ((i + .5 * (c % 2) + .2) / 30) ** .92; w = [(1 - u) ** 3 * ini[k] + 3 * u * (1 - u) ** 2 * m1[k] + 3 * u * u * (1 - u) * m2[k] + u ** 3 * fin[k] for k in range(3)]
+        x, y, _, _ = pr(C1, w); q = pr(C1, av(0, -4.0, 0))
+        if abs(x - q[0]) < 62 and -90 < y - q[1] < 75: continue
+        CH1.append([round(v, 3) for v in w] + [round(v, 3) for v in giroB(C1, 184 - (c - 3) * 3 * u + r1.uniform(-7, 7), r1.uniform(5, 22))] + [round(2.5 - 1.5 * u ** .8, 2)])
+plano('F1', P1, L1, 60, f1, roll=R1, avion=dict(p=AV, r=[0, 0, .10]), luna=lunaEn(C1, 640, 470, 3.6), luzD=[-.35, .30, -.80], hemiI=1.3, entI=.9, bomba=dict(p=[0, -4.62, 0], r=[.08, pi + .85, 0], cuelga=1.3), botellas=CH1, dof=0, **AIRE)
 # ---- F2 · 2 s: pegados a una sola botella boca abajo; se le escapa la última gota; muy abajo, la selva y la playa
 P2, L2 = (6, 118, -62), (3, 30, -128); C2 = cam(P2, L2, 56, 9)
-B2 = un(C2, 560, 800, 1.02)
-CH2 = [bot(C2, *q) for q in [(930, 330, 3.6, 205, 0, 1), (170, 1240, 4.2, 160, 0, 1), (890, 1330, 5.5, 215, -10, 1), (240, 300, 6.5, 190, 0, 1), (730, 1560, 8, 170, 0, 1), (980, 900, 9, 200, 0, 1), (100, 760, 10, 185, 0, 1), (420, 1480, 12, 195, 0, 1), (650, 210, 11, 180, 0, 1)]]
-plano('F2', P2, L2, 56, lambda C: [], roll=9, selva=1, base=0, luna=[-.25, .34, -.9, 1.6], luzD=[-.45, .62, -.35], somR=120, botella=dict(p=B2, r=giroB(C2, 192, 14)), botellas=CH2, gotas=[un(C2, 482, 1375, 1.0) + [.030, giroB(C2, 8)]], foco=[6, 60, 3.2], niebla=3.2, far=5000, hemiI=1.15)
+B2 = un(C2, 560, 770, .74)
+CH2 = [bot(C2, *q) for q in [(930, 330, 3.6, 205, 0, 1), (170, 1240, 4.2, 160, 0, 1), (890, 1330, 5.5, 215, -10, 1), (240, 300, 6.5, 190, 0, 1), (730, 1560, 8, 170, 0, 1), (980, 900, 9, 200, 0, 1), (100, 760, 10, 185, 0, 1), (560, 1640, 12, 195, 0, 1), (650, 210, 11, 180, 0, 1)]]
+plano('F2', P2, L2, 56, lambda C: [], roll=9, selva=1, base=0, luna=[-.25, .34, -.9, 1.6], luzD=[-.45, .62, -.35], somR=120, botella=dict(p=B2, r=giroB(C2, 192, 14)), botellas=CH2, gotas=[un(C2, 400, 1400, .70) + [.046, giroB(C2, 8)], un(C2, 412, 1318, .70) + [.014, giroB(C2, 8)]], foco=[6, 60, 3.0], niebla=3.2, far=5000, hemiI=.42, solI=.62, marI=.95)
+# ---- F3 · 3 s: la cámara sube y entra por la compuerta: el capitán ha soltado los mandos
+P3, L3 = av(-.15, -.62, .55), av(.10, -.38, -4); R3 = 12; C3 = cam(P3, L3, 62, R3)
+S3 = av(.16, -1.10, -2.62)
+def f3(C): return [per(C, 'ca', S3, ('w', av(-1.12, .44, -2.56)), ('l', .70, 1.30), 'k_histerico', (0, .1), lean=-5, buf=1, n=dict(tilt=-7), libre=[[*av(-1.12, .44, -2.56), .25]], oL=dict(k='nada'), oR=dict(k='nada'), legIK=dict(hip=[0, 10], L=[-60, 0], R=[90, 0], kneeOut=.3))]
+CJ3 = [dict(p=[.84, -1.10, -3.55], r=[0, -.25, 0]), dict(p=[.80, -.73, -3.60], r=[0, .15, 0]), dict(p=[-.86, -1.10, -3.9], r=[0, .2, 0]), dict(p=[-.62, -.90, -2.35], r=[.35, .5, .42]), dict(p=[.66, -1.02, -2.20], r=[-.45, -.35, -.30])]
+CH3 = [bot(C3, *q) for q in [(300, 1500, 1.9, 110, 10), (180, 1290, 2.2, 60, 0), (760, 1560, 1.7, 205, 10), (880, 1380, 2.1, 150, 0), (520, 1700, 1.3, 195, 20), (960, 1700, 1.25, 240, 10), (130, 1690, 1.15, 160, 20), (380, 1830, 1.0, 215, 15)]]
+plano('F3', P3, L3, 62, f3, roll=R3, avion=dict(p=AV), luna=lunaEn(C3, 600, 660, 1.5), cajas=CJ3, botellas=CH3, nubesP=[un(C3, x, y, 90) + [90, .9, i, '#6f93dc'] for i, (x, y) in enumerate([(200, 1750), (620, 1850), (1000, 1760)])], luzD=[-.35, .35, -.85], azul=.75, hemiI=1.1, **AIRE)
+def suelo(C, x, y, h=0): q = un(C, x, y, 1); t = (h - C[1]) / (q[1] - C[1]); return [C[i] + (q[i] - C[i]) * t for i in range(3)]   # el punto del suelo (a altura h) que se ve en ese píxel
+def suelto(C, k, p, rot=0, s=1, **x): return dict(dict(who='ob', id='%s%d' % (k, rn.randint(0, 9999)), ob2=dict(k=k + '111'), foot=p, H=1.46 * s, rot=rot, zBias=.3, noContacto=1, sinSil=1), **x)
+# ---- E1 · frase 4: el general, tan a gusto en su hamaca; detrás, la base
+PE1, LE1 = (.12, 1.50, 7.7), (.05, 1.86, 0); CE1 = cam(PE1, LE1, 47)
+SE1 = [.12, .30, 2.92]; TUMBA = dict(hip=[0, 0], L=[690, -880], R=[500, -800], rotL=70, rotR=78, kneeOut=.15)
+def e1(C): return [per(C, 'ge', SE1, ('l', -.80, 1.20), ('l', .66, 1.36), 'k_carcajada', (.2, 0), lean=-24, n=dict(tilt=14), legIK=TUMBA, noContacto=1, oL=O('coco', 1.05, -4), oR=dict(k='nada')),
+    per(C, 'ay', [1.30, 0, -.3], ('l', -.34, .86), ('l', .24, .96), 'k_deadpan', (-.6, .1), oL=O('libreta', .95, -6), oR=dict(k='nada')),
+    suelto(C, 'coco', suelo(C, 215, 1560), -78, .85), suelto(C, 'coco', suelo(C, 420, 1480), 6, .85), suelto(C, 'coco', suelo(C, 130, 1740), 8, .9)]
+MA1 = [[-1.9, 0, 3.6, .9, 0, .3, 0, 1], [1.95, 0, 3.4, .9, 0, 1.2, 0, 1]]
+plano('E1', PE1, LE1, 47, e1, luna=[-.30, .62, -1, .9], luzD=[-.55, .62, .50], matas=MA1, gramo=[.66, 0, 4.25, .72])
+# ---- E2 · frase 5: los trescientos, apretujados en la puerta… y «clinc»
+PE2, LE2 = (.05, .95, 1.15), (0, 1.66, -6); CE2 = cam(PE2, LE2, 54)
+def e2(C):
+    F = [('s08', -1.40, 0, -4.50, 'k_susto'), ('s03', -.72, 0, -4.62, 'k_miedo'), ('ge', .02, 0, -4.55, 'k_susto'), ('s06', .76, 0, -4.64, 'k_panico'), ('s04', 1.42, 0, -4.50, 'k_susto'),
+         ('s02', -1.06, .66, -5.0, 'k_panico'), ('ay', -.37, .80, -5.04, 'k_deadpan'), ('s07', .38, .74, -5.02, 'k_miedo'), ('s12', 1.06, .68, -5.0, 'k_panico'),
+         ('s01', -.74, 1.26, -5.42, 'k_miedo'), ('s05', .02, 1.34, -5.46, 'k_sorpresa'), ('s11', .76, 1.28, -5.42, 'k_miedo')]
+    return [vec(w, x, z, (round(-.35 * x, 2), .75), y=y, face=f, n=dict(tilt=round(-5 * x + (3 if i % 2 else -3), 1)), **(dict(noContacto=1, corteP=[[-1, y + .42, z], [1, y + .42, z]], oL=dict(k='nada'), oR=dict(k='nada')) if y else {}), **(dict(oL=dict(k='nada'), oR=dict(k='nada')) if w in ('ge', 'ay') else {})) for i, (w, x, y, z, f) in enumerate(F)]
+GB2 = suelo(CE2, 470, 1545); B2b = [GB2[0], .20, GB2[2]]
+plano('E2', PE2, LE2, 54, e2, luna=[.55, .8, -1, .9], luzD=[-.45, .62, .62], puerta=1.95, botella=dict(p=B2b, r=giroB(CE2, 112, 12), s=1.55), hide=['hamaca', 'palH', 'gramo'], foco=[9, 60, 3], fx=[dict(t='clinc111', c=[round(v) for v in pr(CE2, [B2b[0] + .18, .05, B2b[2]])[:2]])], matas=[[-1.5, 0, -2.2, .8, 0, .4, 0, 1], [1.6, 0, -2.0, .8, 0, 2, 0, 1]])
+# ---- M2 · trescientos faroles que corren al mismo punto
+PM2, LM2 = (6, 130, 190), (0, 47, 0); CM2 = cam(PM2, LM2, 60)
+def faroles(n, u0=0, seed=4):   # n faroles en 11 caminos que se curvan y se juntan en la puerta; u0 0 = lejos, 1 = todos en la puerta
+    r = random.Random(seed); L = []; K = 11
+    for i in range(n):
+        k = i % K; a = k / K * 2 * pi + .25 * math.sin(k * 2.3); u = ((i // K) + r.random() * .8) / (n / K); R = 3 + (1 - u0) * (104 if math.sin(a) > -.2 else 88) * u ** 1.25; b = a + .75 * math.sin(k * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + k)
+        L.append([round(R * math.cos(b) + r.uniform(-.7, .7), 2), round(-3 + R * math.sin(b) * 1.0 + r.uniform(-.7, .7), 2), round(.62 + .25 * r.random(), 2), 8])
+    return L
+plano('M2', PM2, LM2, 60, lambda C: [], faroles=faroles(299) + [[0, -3, 1.7, 24]], antorchas=0, lampP=0, luna=lunaEn(CM2, 330, 118, .62), luzD=[-.3, .5, -.8], hemiI=.36, solI=.45, marI=.5, entI=.3, somR=130, far=5000, niebla=2.4, dof=0)
+# ---- M4 · ¡BUM! en la puerta
+PM4, LM4 = (.1, 1.20, 7.2), (0, 3.15, -6); CM4 = cam(PM4, LM4, 58)
+r4 = random.Random(11)
+def vuela(C):
+    Q = [('almohada', 190, 640, 6.4, -35, 1.5), ('oso', 880, 800, 6.2, 24, 1.5), ('reloj', 790, 330, 7, -25, 1.5), ('botella', 300, 260, 7, 130, 1.5)]
+    return [suelto(C, k, un(C, x, y, z), a, s, plano=1, zBias=3) for k, x, y, z, a, s in Q]
+TE4 = [dict(k=r4.choice(['terron', 'terronC']), p=un(CM4, 540 + 560 * math.cos(a) * m, 1190 - 1000 * abs(math.sin(a)) * m, r4.uniform(5, 10)), s=r4.uniform(.7, 2.1), r=[r4.random() * 6, r4.random() * 6, 0]) for a, m in [(r4.random() * 6.28, r4.uniform(.40, 1.05)) for _ in range(150)]]
+MA4 = [un(CM4, 540 + 520 * math.cos(a) * m, 1100 - 950 * abs(math.sin(a)) * m, r4.uniform(5, 9)) + [r4.uniform(.45, .85), r4.random() * 6, r4.random() * 6, r4.random() * 6, r4.choice([2, 2, 3])] for a, m in [(r4.random() * 6.28, r4.uniform(.55, 1.05)) for _ in range(20)]]
+F4a, F4b = suelo(CM4, 265, 1700), suelo(CM4, 860, 1560)
+plano('M4', PM4, LM4, 58, vuela, boom=dict(p=[0, .1, -3.2], u=.55, luz=.55), tapada=1, puerta=0, obj3=TE4, matas=MA4, faroles3=[dict(p=[F4a[0], .09, F4a[2]], r=[0, .5, 1.45], s=1.2), dict(p=[F4b[0], 0, F4b[2]], r=[0, .2, .05], s=1.2)], luna=[.5, .7, -1, .9], luzD=[-.5, .6, .55], hide=['hamaca', 'palH', 'gramo'], foco=[14, 70, 3])
 json.dump(ST, open(sys.argv[1], 'w'))
