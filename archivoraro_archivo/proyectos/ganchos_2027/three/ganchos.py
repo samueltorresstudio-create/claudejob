@@ -75,28 +75,28 @@ def noche(t):
     return C, ch, dict(gan='noche', luna13=round(v, 4), estre=round(est, 3), avan=round(kl(t, [(0, .0), (1.4, .0), (4, .0)]), 3), fx=fx, bgfx=bg, hora=11.5)
 # ================= 2 · LA CASA BORRADA =================
 VERDE = dict(c='#4fae3a', cl='#b6ea8a', co='#1f6a1c')
-BOR = [[(2.55, .2), (2.6, 13.3)], [(3.45, 13.3), (3.42, -.2)], [(4.32, -.2), (4.34, 13.3)], [(5.2, 13.3), (5.2, -.2)], [(6.05, -.2), (6.05, 13.3)], [(6.95, 13.3), (6.95, -.2)], [(7.85, -.2), (7.85, 13.3)]]
+BOR = [[(2.55, .2), (2.6, 13.3)], [(3.45, 13.3), (3.42, -.2)], [(4.32, -.2), (4.34, 13.3)], [(5.2, 13.3), (5.2, -.2)], [(6.05, -.2), (6.05, 13.3)]]
 @clip('borra', 3.9)
 def borra(t):
     C = camara(t, [(0, (3.15, 2.1, 8.3), (3.15, 2.25, 0), 50), (1.1, (3.15, 2.75, 8.5), (3.15, 2.95, 0), 50), (1.95, (.5, 3.5, 25.2), (.35, 5.45, 0), 56), (2.6, (.3, 3.3, 25.9), (.3, 5.35, 0), 56), (3.9, (.3, 3.3, 25.5), (.3, 5.35, 0), 56)])
-    f0 = kl(t, [(-.3, .06), (0, .135), (.5, .215), (1.08, .30), (1.5, 1.0)]); T = [1.5, 1.76, 2.0, 2.24, 2.48, 2.72, 2.96]
-    b = [round(f0 if i == 0 else lin(T[i - 1] if i else 0, T[i], t), 4) for i in range(7)]; i = max([0] + [j for j in range(7) if b[j] > 0]); A, B = BOR[i]; tip = mezc(A, B, b[i]) + [.85]
+    f0 = kl(t, [(-.3, .06), (0, .135), (.5, .215), (1.08, .30), (1.5, 1.0)]); T = [1.5, 1.80, 2.10, 2.40, 2.70]
+    b = [round(f0 if i == 0 else lin(T[i - 1] if i else 0, T[i], t), 4) for i in range(5)]; i = max([0] + [j for j in range(5) if b[j] > 0]); A, B = BOR[i]; tip = mezc(A, B, b[i]) + [.85]
     if t < 1.2: tip[0] += .10 * math.sin(t * 9)
     ch = []; fx = []; bg = []
-    if t < 2.98:
-        rb = kl(t, [(0, 118), (.5, 96), (1.1, 112), (1.45, 140), (1.65, 70), (1.9, 130), (2.1, 60), (2.35, 150), (2.6, 20), (2.96, 165)])
+    if t < 2.72:
+        rb = kl(t, [(0, 118), (.5, 96), (1.1, 112), (1.45, 135), (1.65, 75), (1.8, 70), (1.95, 130), (2.1, 120), (2.25, 60), (2.4, 50), (2.55, 165), (2.72, 170)])
         c, f = brocha(C, 'la', tip, rb, 1.55, (.62, -1.10), 'k_burla' if t < 1.1 else 'k_esfuerzo', (-.8, .1), col=VERDE, lean=round(-8 + 7 * math.sin(t * 5), 1), legs=piernas(t, 7), air=3, n=dict(tilt=round(-7 + 5 * math.sin(t * 4), 1)), z=1.7)
         bg.append(soga([f[0] + .1, max(13.4, f[1] + 2.5), 1.6], f)); ch.append(c)
         if t < 1.8: fx.append(dict(t='vuela110', col='#4fae3a', b=gotas_(tip, 18, t, 0, r=.9)))
     else:      # ha acabado: se asoma por la puerta que no borró
-        u = ss(2.98, 3.16, t); ch.append(per_(C, 'la', [round(-1.25 + .98 * 0 + .55 * u, 3), .36, 1.15], ('l', -.34, .82), ('l', .46, 1.72 + .06 * math.sin(t * 16)), 'k_guinio', (.3, 0), lean=round(8 * (1 - u), 1), oL=dict(k='nada'), oR=dict(k='nada')))
+        u = ss(2.72, 2.9, t); ch.append(per_(C, 'la', [round(-1.25 + .98 * 0 + .55 * u, 3), .36, 1.15], ('l', -.34, .82), ('l', .46, 1.72 + .06 * math.sin(t * 16)), 'k_guinio', (.3, 0), lean=round(8 * (1 - u), 1), oL=dict(k='nada'), oR=dict(k='nada')))
     # policías: llegan, buscan la casa y no la ven
     if t > 1.35:
         g1, s1 = andar(t, 0); g2, s2 = andar(t, 1.2); u = ss(1.5, 2.35, t); x1 = 5.4 - 3.9 * u; x2 = 7.0 - 3.9 * u; par = t > 2.35
         rasca = .05 * math.sin(t * 15); q1 = {} if par else g1; q2 = {} if par else g2
         ch.append(per_(C, 'p2', [x1, 0, 12.2], ('l', -.36, 1.02), ('l', .42, 1.05) if not par else ('l', .40, 2.02 + rasca), 'k_duda' if par else 'k_sospecha', (round(-.7 * math.cos(t * 3.1), 2), .1), oL=dict(k='plano110', s=.95, r=-6), oR=dict(k='nada'), **q1))
         ch.append(per_(C, 'p1', [x2, 0, 13.0], ('l', -1.0, 1.50 + .05 * math.sin(t * 8)) if par else ('l', -.52, .9), ('l', .52, .9), 'k_pasmo' if par else 'k_sospecha', (-.8, 0), oL=dict(k='dedo110', s=1.1, r=-90) if par else dict(k='nada'), oR=dict(k='nada'), **q2))
-    return C, ch, dict(gan='borra', borra=b, pintado=0, tarjeta=None, sinCordel=1, hide=['mansion', 'baranda', 'lujo', 'reja', 'trono', 'viga', 'cordel'], fx=fx, bgfx=bg, patB=[r3([-.55 - 9 * (1 - ss(1.3, 2.25, t))])[0], 16.4, 0])
+    return C, ch, dict(gan='borra', borra=b, pintado=0, tarjeta=None, sinCordel=1, hide=['vecD', 'vecE', 'mansion', 'baranda', 'lujo', 'reja', 'trono', 'porche', 'viga', 'cordel'], fx=fx, bgfx=bg, patB=[r3([-.55 - 9 * (1 - ss(1.3, 2.25, t))])[0], 16.4, 0])
 # ================= 3 · EL FURGÓN EN EL SALÓN =================
 X3, Z3 = -200, 300
 @clip('salon', 3.9)
@@ -130,7 +130,7 @@ P4, L4 = (-19.5, 16.0, 37.6), (-19.5, 1.5, 11.4)
 @clip('hoyo', 3.9)
 def hoyo(t):
     d = [P4[i] - L4[i] for i in range(3)]; q = lambda k, x=0, y=0: [L4[0] + d[0] * k + x, L4[1] + d[1] * k + y, L4[2] + d[2] * k]
-    C = camara(t, [(0, (-18.3, 5.0, 26.6), (-18.3, .9, 18.2), 46), (1.05, (-18.4, 5.1, 26.8), (-18.4, .95, 18.0), 46), (1.9, tuple(q(.97)), L4, 53), (2.6, tuple(q(1.0)), L4, 53), (3.9, tuple(q(.96)), L4, 53)])
+    C = camara(t, [(0, (-18.3, 5.0, 26.6), (-18.3, .9, 18.2), 46), (1.05, (-18.4, 5.1, 26.8), (-18.4, .95, 18.0), 46), (1.9, tuple(q(.97)), L4, 53), (2.25, tuple(q(.97)), L4, 53), (3.5, (-19.5, 13.1, 34.0), (-19.5, .7, 13.9), 51), (3.9, (-19.5, 12.9, 33.7), (-19.5, .7, 14.0), 51)])
     u = kl(t, [(0, 10), (1.05, 10), (1.9, 13), (4, 13)]); zg = kl(t, [(-.2, .12), (0, .2), (1.1, .78), (1.5, 1), (4, 1)])
     ch = []; fx = []
     az_ = zg * math.pi * 8; tip = [-18.95 + .85 * math.sin(az_), .05, 14.9 + 3.9 + 2.1 * zg + .25]; rb = 54 + 15 * math.cos(az_)
@@ -139,13 +139,13 @@ def hoyo(t):
     if t < 1.7: fx.append(dict(t='vuela110', col='#5a46a0', b=gotas_([tip[0], .15, tip[2]], 14, t, 0, r=.5, fuerza=1.1)))
     # el otro cruza por encima del vacío con las sacas
     if t > 1.2:
-        g, s = andar(t, 0, 7.5); zz = kl(t, [(1.2, 11.0), (2.3, 14.0), (3.9, 18.2)]); ch.append(per_(C, 'l2', [-19.6 + .1 * math.sin(t * 3), .04, zz], ('l', -.78, 1.02 + .05 * s), ('l', .78, 1.02 - .05 * s), 'k_orgullo', (-.3, -.4), oL=dict(k='saca110', s=1.0, r=round(6 * s, 1)), oR=dict(k='saca110', s=1.0, r=round(-6 * s, 1)), noContacto=1, **g))
+        g, s = andar(t, 0, 7.5); zz = kl(t, [(1.2, 11.0), (2.3, 14.3), (3.9, 18.4)]); ch.append(per_(C, 'l2', [-19.6 + .1 * math.sin(t * 3), .04, zz], ('l', -.78, 1.02 + .05 * s), ('l', .78, 1.02 - .05 * s), 'k_orgullo', (-.3, -.4), oL=dict(k='saca110', s=1.0, r=round(6 * s, 1)), oR=dict(k='saca110', s=1.0, r=round(-6 * s, 1)), noContacto=1, **g))
     # coches que frenan en el borde y policías espantados
     u1 = ss(1.2, 2.05, t); pat = [[round(-36.1 + 10.0 * u1 + .18 * golpe(t, 2.05, 5, 16) * (t > 2.05), 3), 17.4, 0], [round(-2.9 - 10.0 * ss(1.3, 2.15, t), 3), 16.0, math.pi]]
     if t > 1.9:
         k = ss(1.95, 2.2, t); tem = .03 * math.sin(t * 40)
-        ch.append(per_(C, 'p1', [-24.6, 0, 20.2], ('l', -.62 + tem, 1.72), ('l', .62 - tem, 1.72), 'k_espanto', (.6, .6), lean=round(-9 * k, 1), id='q1', oL=dict(k='nada'), oR=dict(k='nada')))
-        ch.append(per_(C, 'p3', [-14.2, 0, 20.0], ('l', -.56 + tem, 1.66), ('l', .56 - tem, 1.66), 'k_panico', (-.6, .6), lean=round(9 * k, 1), id='q2', oL=dict(k='nada'), oR=dict(k='nada')))
+        ch.append(per_(C, 'p1', [-23.9, 0, 20.6], ('l', -.62 + tem, 1.72), ('l', .62 - tem, 1.72), 'k_espanto', (.6, .6), lean=round(-9 * k, 1), id='q1', oL=dict(k='nada'), oR=dict(k='nada')))
+        ch.append(per_(C, 'p3', [-14.9, 0, 20.4], ('l', -.56 + tem, 1.66), ('l', .56 - tem, 1.66), 'k_panico', (-.6, .6), lean=round(9 * k, 1), id='q2', oL=dict(k='nada'), oR=dict(k='nada')))
     return C, ch, dict(gan='hoyo', hoyo=round(u, 4), zig=round(zg, 4), pat=pat, tarjeta=None, sinCordel=1, hide=['enf', 'cordel', 'farolas'], fx=fx, bgfx=[], cajeroTxt=[['HOLA', 110], ['Meta su tarjeta', 60]])
 # ================= 5 · TODAS LAS CASAS IGUALES =================
 ROSA = dict(c='#e2306f', cl='#ff9cc0', co='#8e0f3c'); X5 = 200
