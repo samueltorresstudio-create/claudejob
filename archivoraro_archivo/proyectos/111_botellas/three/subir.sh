@@ -1,6 +1,6 @@
 #!/bin/bash
 # subir.sh "mensaje" → guarda el 111 (y el contexto) en GitHub mezclando con lo que suba la otra sesión, SIN tocar los archivos de trabajo (una fusión normal escondía archivos del motor)
-cd "$(dirname "$0")/../../../.." && git add --sparse -A archivoraro_archivo/proyectos/111_botellas archivoraro_archivo/CONTEXTO.md .claude/skills/archivoraro 2>/dev/null
+cd "$(dirname "$0")/../../../.." && git add --sparse -A archivoraro_archivo/proyectos/111_botellas archivoraro_archivo/CONTEXTO.md archivoraro_archivo/textos/publicar_111_botellas.txt .claude/skills/archivoraro 2>/dev/null
 T='Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01YHrXZ4JCyqaEqF4jyyPkmK'
 git diff --cached --quiet || git commit -qm "$1" -m "$T"
