@@ -1,6 +1,10 @@
-# ⛔ ESTADO AL 02-01-2027, 04:50 (Madrid): RONDA 1 HECHA, RONDA 2 EN MARCHA
-Encargo de la ronda 1 en `RONDA1.md`. Los cuatro trozos están rehechos (A = gancho, A2 = avión frases 8/12/13, B = base, C = a oscuras y búnker) y el sonido de 0–34 s casado. Crítico del gancho: NO PASA, con doce arreglos (en marcha). Hojas: `revision/gf0…4.jpg` (gancho fotograma a fotograma, antes de la ronda 2) y `revision/v2_*.jpg`.
-Falta: acabar la ronda 2 de los cuatro → sonido 34–65 s → pase entero en movimiento a media resolución → revisor → arreglos → gancho otra vez → render final → comprobador → portada → entregar. Textos ya escritos: `textos/publicar_111_botellas.txt`. Portada decidida: fotograma 0 con cámara más abierta, el basurero riendo sin guiño, botellas enormes transparentes y el capitán gritando detrás, sin rótulo y sin luces en la selva.
+# ⛔ ESTADO AL 02-01-2027, 11:20 (Madrid): RONDA 2 CASI CERRADA
+- Visto el vídeo entero a media resolución (hojas `revision/pase1_1…4.jpg`). Aprobado: avión (A2), base (B), a oscuras, puerta, BUM y búnker (C). Sonido casado de 0 a 65,2 s (−15 LUFS), medido, no oído.
+- Gancho, ronda 3: cristal incoloro, las botellas se ven vacías; la gota es lo único color cerveza. El crítico da por resueltas las tres quejas del usuario; NO PASA todavía por cinco retoques cortos (gorra f148, entrada al avión f133, gota f124, volante f166, ojo f398).
+- En marcha: A = esos cinco retoques · B = nuca del general (parecía cara marrón), soldado rosado, empalme 34,5, saltos de postura 21,9–22,4 · C = momento especial: los faroles iban en ocho hileras como collares; tienen que parecer trescientos hombres corriendo (también el tramo 5 de A2).
+- Falta: pase entero en movimiento → revisor → arreglos → crítico del gancho otra vez → render final (`three/reanudar.sh TALLER`) → comprobador → portada → entregar. Textos: `textos/publicar_111_botellas.txt`. Portada decidida: fotograma 0 con cámara más abierta, el basurero riendo sin guiño, botellas enormes transparentes (una con «CERVEZA» legible), capitán gritando detrás, sin rótulo ni luces en la selva.
+- Comprobador de escena: PRISAS del gancho (cámara 70 m/s) sale porque la escena es una caída desde un avión; decidir mirando el movimiento, sin tocar el comprobador.
+- Máquina: no más de 4 navegadores en total (con 7 se quedó sin memoria).
 
 # 111 «LAS BOTELLAS» · PARA LA OTRA CUENTA (02-01-2027). SIN PRISA, SIN HORA LÍMITE
 **Palabras del usuario:** «no tengo prisa ahí ni hora ni nada. Q haga el vídeo entero revisando varias veces fallos y cosas q se puedan mejorar y q lo haga sin preguntar nada. Q el vídeo quede perfecto. Sobretodo revisar un par de veces el gancho (los primeros segundos del vídeo q enganchen, sean muy visuales y esté perfecto)».

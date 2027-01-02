@@ -46,7 +46,7 @@ def hojas_b(s, t0, x, z, n=7, sd=1, y0=.9, e=1):      # hojas que saltan de la m
     for j in range(n): vx, vy, vz = (H(j, sd) - .5) * 3.2 * e, (2.6 + 2.4 * H(j, sd + 1)) * e, .3 + 1.2 * H(j, sd + 2); r.append(r3([x + vx * y, max(.03, y0 + vy * y - 4.2 * y * y), z + vz * y, (.16 + .12 * H(j, sd + 3)) * e * min(1, (.95 - y) / .2), H(j, sd + 4) * 6 + y * 5, H(j, sd + 5) * 6 + y * 4, y * 3]) + [3])
     return r
 # ================= LA HAMACA: péndulo de verdad, colgada de sus dos puntas =================
-PIV_b = (0, 2.20, 2.90); SE_b = (.12, .30, 2.92)
+PIV_b = (0, 2.20, 2.90); SE_b = (.12, .30, 2.92); TUM_b = dict(hip=[0, 0], L=[420, -810], R=[590, -900], rotL=78, rotR=70, kneeOut=.15)      # como TUMBA, sin cruzar las piernas
 def hama_b(t):      # → (giro hacia la cámara, giro de lado, corrimiento, altura); SE MECE: empujón del ayudante en «mece», vuelta de campana cuando el general salta
     A = kl(t, [(0, .62), (SEL_b, .75), (MEC_b, .55), (MEC_b + .45, 1.45), (AQ_b, 1.05), (F4_b, .62), (SIL_b, .40), (SAL_b, .3), (SAL_b + .9, .9), (99, .2)]); w = 2 * pi * (t - T_2) / 2.15 + .5
     vu = -2 * pi * ss(SAL_b + .02, SAL_b + .58, t) + .55 * golpe(t, SAL_b + .56, 2.6, 9) * (t > SAL_b + .56)
@@ -119,22 +119,23 @@ AVA_b = [
     ("s02v", "s02", [(T0_b + .56, 3.6, -1.7), (T0_b + .98, 1.55, -1.9), (T0_b + 1.56, .1, -5.0), (T0_b + 1.90, .0, -7.0), (T0_b + 2.12, .0, -9)], "rueda", "k_panico", {})]
 MATA_b = [q for q in AVA_b if q[3] == "mata"]; BID_b = next(q for q in AVA_b if q[3] == "bidon"); TRO_b = T0_b + .98      # el que tropieza
 def sube_b(u, h=.46, d=.24):      # brota: sale disparado de detrás, se pasa y cae
-    if u < d: return -1.7 + 1.7 * u / d
+    if u < d: return -1.05 + 1.05 * u / d
     u = (u - d) / .22; return h * 4 * u * (1 - u) if u < 1 else 0
 def avalancha_b(t, s):
     for n, (id, w, K, mo, fc, x) in enumerate(AVA_b):
         if not K[0][0] <= t < K[-1][0]: continue
-        q = t - K[0][0]; f, lg, wb, k = va(w, t, K, 240, 160, .8); h = abs(wb); s_ = 1 if f[0] < 0 else -1; y = 0; nu, sx = 0, 1; rot = None; leg = lg; X = dict(x)
+        q = t - K[0][0]; f, lg, wb, k = va(w, t, K, 240, 160, .8); h = abs(wb); s_ = 1 if f[0] < 0 else -1; y = 0; nu, sx = 0, 1; rot = None; leg = lg; X = dict(x); X['cal'] = 0      # cara blanca: sin la luz naranja de lado
         LL, RR = bra(wb, .34, 1.02, .34) if n % 3 else ((-.56, 1.72 + .10 * math.sin(t * 17 + n)), (.54, 1.66 - .10 * math.sin(t * 17 + n)))      # unos corren con los codos, otros con los brazos en alto
         le = (9 if (K[1][1] > K[0][1]) else -9) if mo == "lado" else -4 * s_; ti = 7 * s_; lk = (.2 * s_, .8) if q < .3 else (0, .25)
         if mo in ("mata", "bidon"):
             tc = K[1][0]; nu, sx = gira_b(t, [(0, 0), (tc + .035, 1)]); y = sube_b(q, .62 if mo == "bidon" else .46, .22)
             if t < tc: LL, RR = ((-.54, 1.80), (.54, 1.70)) if q < .30 else ((-.50, 1.30), (.50, 1.20)); leg = mezP_b(PARA_b, VUELO_b, min(1, max(0, y) / .3)); le = 0
-            elif t < tc + .10: leg = AGA_b
+            vu_ = mezP_b(PARA_b, VUELO_b, min(1, max(0, sube_b(min(q, tc - K[0][0] - .13), .62 if mo == 'bidon' else .46, .22)) / .3))      # la caída y la levantada, repartidas en 6–7 fotogramas cada una
+            if t > tc - .13: leg = mezP_b(vu_, AGA_b, (t - tc + .13) / .22) if t < tc + .09 else mezP_b(AGA_b, lg, (t - tc - .09) / .24)
             if mo == "bidon" and q < .22: f = [f[0], f[1] - .04]
         elif mo == "espalda": nu = 1
         elif mo == "rueda" and t > TRO_b - .10:      # tropieza, da dos vueltas de campana y entra rodando
-            u = ss(TRO_b - .10, TRO_b + .66, t); rot = -760 * u; c = .60 * (1 - .25 * hop(u * 1.2)) + .30 * hop((t - TRO_b + .10) / .34); k_ = ss(0, .25, u); leg = dict(hip=[0, 60], L=[-60, -160], R=[80, -230], rotL=20, rotR=-20, kneeOut=.8); LL, RR = (-.50, 1.25), (.50, 1.2)
+            u = lin(TRO_b - .10, TRO_b + .76, t); u = .7 * u + .3 * ss(0, 1, u); rot = -360 * u; c = .60 * (1 - .25 * hop(u * 1.2)) + .18 * hop((t - TRO_b + .10) / .40); k_ = ss(0, .25, u) * (1 - ss(.85, 1, u)); leg = dict(hip=[0, 60], L=[-60, -160], R=[80, -230], rotL=20, rotR=-20, kneeOut=.8); LL, RR = (-.50, 1.25), (.50, 1.2)
             a = rad(rot); f = [f[0] - c * math.sin(a) * k_, f[1]]; y = c - c * math.cos(a); X.update(noContacto=1, rot=round(rot, 1)); nu = 0; fc = "k_mareo" if u > .35 else "k_susto"
         pj(s, w, id, [f[0], f[1]], dict(rap=1.5, c=[(0, fc)], lk=[(0, lk)], ti=[(0, ti)], le=[(0, le)], L=[(0, LL)], R=[(0, RR)], imp=[(K[0][0] + .01, .14), (K[1][0], -.13)] if mo in ("mata", "bidon") else [(K[0][0] + .2, .05)]), legs=leg, air=round(y, 3), nuca=1 if nu else None, sx=sx if sx < .999 else None, oL=NADA, **dict(dict(oR=NADA), **X))
         if mo in ("mata", "bidon"): polvo(s, K[1][0], [K[1][1], 0, K[1][2] + .15], .42, 6, n, .55, "#e6c49a", .8)
@@ -204,8 +205,8 @@ def soldados_b(t, s):
 def general_b(t, s):
     a, c_, dx, dy = hama_b(t); K, Y = RUTA_b["ge"]; f, y, lg, wb, k = sitio_b(t, "ge")
     if t < ATE_b:
-        u = lin(SAL_b, ATE_b, t); h0 = hama_b(min(t, SAL_b)); f = enh_b(t, SE_b, h0); f[2] -= .11 * ss(.03, .16, abs(h0[0])) + .30 * ss(.13, .30, -h0[0]); rot = -math.degrees(h0[1]) * 1.4 + 5 * math.sin(2 * pi * (t - T_2) / 2.15 + 1.3) * kl(t, [(0, .5), (MEC_b + .1, .4), (MEC_b + .5, 1.1), (AQ_b, .6), (SIL_b, .1)]); lg = dict(TUMBA); g = math.sin(2 * pi * (t - T_2) / 2.15 - .4); lg["R"] = [420 + 26 * g, -810 - 40 * max(0, g)]; lg["L"] = [590 - 20 * g, -900 - 30 * max(0, -g)]
-        if u > 0: f = [lerp(f[0], .05, u), lerp(f[1], 0, u) + 1.15 * 4 * u * (1 - u), lerp(f[2], .9, u)]; lg = mezP_b(TUMBA, VUELO_b, u / .35) if u < .7 else mezP_b(VUELO_b, PARA_b, (u - .7) / .3); rot *= 1 - u
+        u = lin(SAL_b, ATE_b, t); h0 = hama_b(min(t, SAL_b)); f = enh_b(t, SE_b, h0); f[2] -= .11 * ss(.03, .16, abs(h0[0])) + .30 * ss(.13, .30, -h0[0]); rot = -math.degrees(h0[1]) * 1.4 + 5 * math.sin(2 * pi * (t - T_2) / 2.15 + 1.3) * kl(t, [(0, .5), (MEC_b + .1, .4), (MEC_b + .5, 1.1), (AQ_b, .6), (SIL_b, .1)]); lg = dict(TUM_b); g = math.sin(2 * pi * (t - T_2) / 2.15 - .4); lg["L"] = [420 + 26 * g, -810 - 40 * max(0, g)]; lg["R"] = [590 - 20 * g, -900 - 30 * max(0, -g)]
+        if u > 0: f = [lerp(f[0], .05, u), lerp(f[1], 0, u) + 1.15 * 4 * u * (1 - u), lerp(f[2], .9, u)]; lg = mezP_b(TUM_b, VUELO_b, u / .35) if u < .7 else mezP_b(VUELO_b, PARA_b, (u - .7) / .3); rot *= 1 - u
         nu, sx = (1 if t >= SAL_b + .17 else 0), 1      # la hamaca le tapa entero en ese momento
         KK = dict(rap=1.1,
             c=[(0, "k_tranquila"), (T_2 + .42, "k_contento"), (SEL_b - .18, "k_tranquila"), (SEL_b + .36, "k_contento"), (GE4_b + .02, "k_orgullo"), (MEC_b + .02, "k_sorpresa"), (MEC_b + .24, "k_carcajada"), (HAM_b + .12, "k_contento"), (AQ_b - .1, "k_orgullo"), (NAD_b - .05, "k_carcajada"), (F4_b + .16, "k_tranquila"), (SIL_b + .04, "k_sorpresa"), (BOM_b - .10, "k_panico")],
@@ -219,7 +220,7 @@ def general_b(t, s):
     if cerrada_b(t, f[1]): return
     nu, sx = (1 if t < GIR_b else 0), 1; cor = k > .25; bot2 = visto(t, COGE_b + .04, S1_b + .22); c, lk, ti, imp, le = [list(x) for x in CL_b["ge"]]; m = mira_b("ge", t); px = PILA_b["ge"][0]
     ag = kl(t, [(0, 0), (COGE_b - .28, 0), (COGE_b, 1), (COGE_b + .08, 1), (COGE_b + .32, 0), (99, 0)]); pb = bote1_b(min(t, COGE_b))["p"]
-    if cor and not ag: LL, RR = bra(wb, .34, .98, .34) if t < CLI_b else bra(wb, .44, .80, .08) if t < S1_b else ((-.56, 1.62 + .14 * math.sin(t * 21)), (.56, 1.58 - .14 * math.sin(t * 21)))
+    if cor and not ag: LL, RR = bra(wb, .34, .98, .34) if t < CLI_b else bra(wb, .44, .80, .08) if t < S1_b else ((-.54, 1.40 + .14 * math.sin(t * 21)), (.54, 1.38 - .14 * math.sin(t * 21)))
     else:
         LL = st(t, sua_b([(0, (-.26, .96)), (CLI_b + .02, (-.40, 1.20)), (CLI_b + .36, (-.26, .96)), (SU_b, (-.32, .70)), (COGE_b - .22, anca([pb[0], pb[1] + .10, pb[2]])), (COGE_b + .04, (-.48, .80)), (COGE_b + .12, (-.44, 1.34)), (RI0_b + .02, (-.64, 1.06)), (RI0_b + .30, (-.50, .84)), (TIR_b - .10, (-.40, 1.00)), (TIR_b + .02, (-.80, 1.48)), (TIR_b + .20, (-.74, 1.34)), (CIE_b - .06, (-.60, 1.60)), (CIE_b + .10, (-.47, 1.84)), (AQ6_b - .12, (-.52, 1.20)), (AQ6_b + .14, (-.56, .96)), (ENC6_b + .1, (-.68, 1.12)), (NAD6_b - .14, (-.56, .96)), (NAD6_b - .05, (-.56, 1.40)), (NAD6_b + .05, (-.46, 2.10)), (F6_b - .06, (-.54, 1.50)), (F6_b + .14, (-.56, 1.10)), (S1_b + .05, (-.60, 1.30)), (S1_b + .17, (-.50, 1.84)), (VUE_b[0][1], (-.26, .96)), (C1_b + .25, (-.34, .72)), (S2_b + .02, (-.46, 1.25)), (VUE_b[1][1], (-.24, .98)), (C2_b + .15, (-.40, .80)), (S3_b + .02, (-.52, 1.6)), (VUE_b[3][1], (-.26, .96)), (SIE_b + .1, (-.34, .66))]))
         RR = st(t, sua_b([(0, (.26, .98)), (CLI_b + .02, (.40, 1.22)), (CLI_b + .36, (.26, .98)), (SU_b, (.34, .72)), (COGE_b - .22, (.52, .96)), (COGE_b + .12, (.40, .90)), (RI0_b - .02, (.12, .86)), (RI0_b + .26, (.46, .62)), (RI0_b + .36, (.44, .78)), (RI0_b + .46, (.46, .60)), (TIR_b - .05, (.44, .96)), (TIR_b + .06, (.52, 1.16)), (CIE_b - .02, (.52, 1.02)), (CIE_b + .20, (.48, .84)), (AQ6_b - .10, (.58, 1.24)), (AQ6_b + .06, (.58, .58)), (AQ6_b + .24, (.56, .84)), (AQ6_b + .34, (.58, .58)), (ENC6_b - .10, (.16, 1.24)), (ENC6_b + .06, (.86, 1.58)), (ENC6_b + .30, (.92, 1.34)), (NAD6_b, (.44, .90)), (NAD6_b + .30, (.14, .86)), (F6_b + .10, (.50, 1.00)), (S1_b + .05, (.56, 1.40)), (S1_b + .17, (.58, 1.76)), (VUE_b[0][1], (.26, .98)), (C1_b + .22, (.20, .88)), (S2_b + .02, (.50, 1.3)), (VUE_b[1][1], (.24, .98)), (C2_b + .18, (.44, .76)), (S3_b + .02, (.54, 1.56)), (VUE_b[3][1], (.26, .98)), (SIE_b + .14, (.34, .68))]))
@@ -273,7 +274,7 @@ def corte_b(t, s):      # la vida de la base: uno abanica al general, otro pasa 
         if k > .3: LL, RR = bra(wb, .30, .96, .25); RR = (.40, 1.5) if t < SAL_b else RR
         else: LL, RR = (-.26, .82), LA
         if t > CAE4_b - .1: RR = (.42, 1.28)
-        if t > bo: LL, RR = ((-.5, 1.7), (.5, 1.62)) if k < .3 else bra(wb, .34, 1.0, .34)
+        if t > bo: LL, RR = ((-.40, 1.22), (.46, 1.40)) if t < bo + .07 else ((-.5, 1.64), (.5, 1.62)) if k < .3 else bra(wb, .34, 1.0, .34)
         pj(s, "s11", "s11v", f, dict(rap=1.3, c=[(0, "k_aburrido"), (MEC_b + .1, "k_preocupado"), (HAM_b, "k_aburrido"), (CAE4_b - .16, "k_sorpresa"), (CAE4_b + .45, "k_duda"), (SIL_b + .14, "k_susto")], lk=[(0, (.5, .1)), (MEC_b, (.6, -.2)), (AQ_b, (.3, .3)), (CAE4_b - .2, (.8, .9)), (CAE4_b + .05, (.9, .5)), (F4_b, (.6, .0)), (SIL_b + .12, (.3, .95))], ti=[(0, 5), (MEC_b, -7), (AQ_b, 6), (CAE4_b - .15, -8), (F4_b, 8), (SIL_b + .1, -5)], le=[(0, 0 if k > .3 else 3 * (-1) ** n)], imp=[(CAE4_b, .06), (SIL_b + .14, .09), (SAL_b + .20, -.10)], L=[(0, LL)], R=[(0, RR)]), legs=lg, oL=NADA, oR=O("abanico", 1.25, round(an, 1)) if t < bo else NADA, nuca=1 if nu else None, sx=sx if sx < .999 else None)
     if t < 18.6:
         K = [(T_2 - .5, -3.9, -2.9), (T_2 + 1.5, -1.9, -2.8), (ENE_b, -.9, -2.75), (MEC_b + .1, .55, -2.7), (AQ_b + .3, 3.2, -2.7)]; f, lg, wb, k = va("s05", t, K, 130, 70, .8); n = int(t / .17)
@@ -332,7 +333,7 @@ def botellas_b(t, s):
     for q in MAS_b: polvo(s, q[0], [q[1][0], 0, q[1][1]], .20, 4, 6, .35, "#b98052", .4)
     if CLI_b <= t < CLI_b + .3: sacude(s, CLI_b, 6, 12, .3)
     # la sombra redonda que crece en el suelo mientras todos corren: ahí va a caer
-    if BOM_b + .55 < t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); suelto(s, "som_b", "sombra", [B2_b[0], .05, B2_b[2]], 0, 1, dict(r=round(.22 + .50 * u ** 1.5, 3), a=round(.40 + .35 * u, 2)), zBias=.6)
+    if BOM_b + .55 < t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); suelto(s, "som_b", "sombra", [B2_b[0], .05, B2_b[2]], 0, round(.04 + .96 * u ** 1.15, 3), dict(r=.72, a=round(.75 * ss(0, .25, u), 2)), zBias=.6)
 # ================= LO DEMÁS: COCO, HOJAS, PUERTA, LUNA, BIDÓN =================
 LEJ_b = [2.75, 4.5, -6.6]
 def mundo_b(t, s):
@@ -381,6 +382,15 @@ def mundo_b(t, s):
     if b1 <= t < b1 + .3: sacude(s, b1, 6, 9, .3)
     if visto(t, AQ6_b + .28, AQ6_b + .8): polvo(s, AQ6_b + .28, [GEP_b[0] + .18, 0, GEP_b[1] + .1], .26, 5, 2, .45, "#e6c49a", .8)
 COCA_b = un(kl(BOM_b, KC_b), 210, 1210, 3.5)
+def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las palmas; las hojas bajan, tapan el cuadro ENTERO antes de que cambie el sitio y lo destapan ya en el cielo
+    u = (t - TEL_b) * 30
+    if not 0 <= u < 13: return
+    M = []
+    for j in range(46):
+        c, r = j % 5, j // 5; d = .62 + .075 * (j % 7); y = -2050 + 250 * r + 90 * H(j, 2) + (470 * u if u < 4.4 else 2068 + 60 * (u - 4.4) if u < 7.5 else 2254 + 620 * (u - 7.5)); x = 540 + 300 * (c - 2) + 150 * (H(j, 3) - .5) + 60 * math.sin(u * .5 + j)
+        if -900 < y < 2900: M.append([round(q, 3) for q in un(CAM, x, y, d)] + [round(.46 + .14 * H(j, 4), 2), round(1.45 + .5 * (H(j, 5) - .5), 2), round(.5 * (H(j, 6) - .5), 2), round((H(j, 7) - .5) * 1.6 + .04 * u, 2), 2 + j % 2])
+    s.ex.setdefault("matas", []); amb(s, matas=list(s.ex["matas"]) + M)
+TEL_b = T_3 - 5.2 / 30
 PLB2 += [(T_2, 0, lambda t: kl(t, KC_b), {})]
-FB2 += [mundo_b, corte_b, general_b, ayudante_b, avalancha_b, peloton_b, soldados_b, botellas_b]
+FB2 += [mundo_b, corte_b, general_b, ayudante_b, avalancha_b, peloton_b, soldados_b, botellas_b, telon_b]
 # (empalmes: el avión llama a las funciones de FB2 en los dos viajes, de_b_a en escenas111_a.py)
