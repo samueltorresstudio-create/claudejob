@@ -86,6 +86,6 @@ if (window.PJNEXT && typeof OBJ92 !== 'undefined' && window.HINCHAS110) {
   OBJ92.velo111 = (o = {}) => `<rect x="-9000" y="-9000" width="18000" height="18000" fill="${o.c || '#0c0a30'}" opacity="${o.a ?? .2}"/>`;
   OBJ92.brillo111 = (o = {}) => `<defs><radialGradient id="brB"><stop offset="0" stop-color="#fff2c0" stop-opacity="${o.a ?? .85}"/><stop offset=".14" stop-color="#ffc95a" stop-opacity="${(o.a ?? .85) * .62}"/><stop offset=".45" stop-color="#ff9a2a" stop-opacity="${(o.a ?? .85) * .20}"/><stop offset="1" stop-color="#ff8a10" stop-opacity="0"/></radialGradient></defs><circle r="600" fill="url(#brB)"/>`;
   // s02 sin el antifaz puesto cuando su id acaba en «sinA» (se le ha caído)
-  const h2 = CAST82.s02.hat; CAST82.s02.hat = id => { const h = h2(id); if (!/sinA/.test(id || '')) return h; const i = h.indexOf('<path d="M212,540'); if (i < 0) return h; const a = h.slice(0, i), n = (a.match(/<g[ >]/g) || []).length - (a.match(/<\/g>/g) || []).length; return a + '</g>'.repeat(Math.max(0, n)); };
+  const h2 = CAST82.s02.hat; CAST82.s02.hat = id => { const h = h2(id); if (!/sinA/.test(id || '')) return h; return h.replace(/<!--anti-->.*?<!--fin-->/s, ''); };
 }
 })();

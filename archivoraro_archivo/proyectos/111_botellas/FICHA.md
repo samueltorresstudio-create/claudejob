@@ -30,3 +30,6 @@ M1 desde el avión, todo negro: una lucecita; luego otra. · M2 trescientos faro
 Hoja del reparto · F0 F1 F2 F3 · E1 (frase 4) el general en la hamaca, con la base detrás · E2 (frase 5) los trescientos apretados en la puerta del búnker y la botella que hace clinc · M2 la selva con los faroles · M4 la explosión en la puerta.
 ## 2.ª TANDA (después de su sí)
 E3 el general con la botella, muerto de risa · E4 capitán y basurero («¿los quieres dejar sin dormir?») · E5 a oscuras contra las palmeras · E6 reparto de faroles · M1 · M3 · E7 dentro, a oscuras, «aquí no nos encuentra nadie».
+
+## Soldados (cambio del 02-01-2027)
+De UNIFORME, no en pijama (piezas `casco`, `gorraM` y `guerrera` en `three/soldados111.js`). Encima, el chiste de que los pillan durmiendo. Lo que diga «pijama» más arriba ya no vale.
