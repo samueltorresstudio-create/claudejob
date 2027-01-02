@@ -58,7 +58,63 @@ def CAI_a(t):      # la caída del avión a la hamaca, detrás de la botella
     y = kl(u, [(0, a[1]), (.14, AV[1] - 1.9), (.25, 262)]) if u < .25 else math.exp(kl(u, [(.14, math.log(AV[1] - 1.9)), (.25, math.log(262)), (.44, math.log(112)), (.66, math.log(36)), (.86, math.log(5.2)), (1, math.log(b[1]))]))
     x = kl(u, [(0, a[0]), (.4, .3), (1, b[0])]); z = kl(u, [(0, a[2]), (.18, AV[2] - .55), (.45, 26), (.66, 20), (.85, 8.6), (1, b[2])]); ya = kl(u, [(0, a[3]), (.07, a[3]), (.34, b[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.11, rad(-74)), (.24, rad(-70)), (.42, rad(-46)), (.66, rad(-52)), (.88, rad(-9)), (1, b[4])])
     f = kl(u, [(0, a[5]), (.4, 72), (.75, 66), (1, b[5])]); r = kl(u, [(0, a[6]), (.35, -14), (.72, 10), (1, b[6])]); return V8([x, y, z], [x + math.sin(ya) * math.cos(e) * 5, y + math.sin(e) * 5, z - math.cos(ya) * math.cos(e) * 5], f, r)
-PLA1.append((0, 0, lambda t: CAM1_a(t) if t < CAE_a else CAI_a(t), {}))
+# ================= «¡NOS HUNDEN LOS BARCOS!»: la cámara se tira por el hueco detrás de una botella, llega al mar (abierto: marA) y vuelve a subir. Un solo viaje, sin corte. Todo cuelga de BA0_a… en FOTOGRAMAS =================
+BA0_a, BA1_a = 196, 236      # entre estos dos fotogramas manda CBA_a; fuera, la cámara de siempre
+def _kc(f): return f / 30, _ang(CAM1_a(f / 30))
+def _ka(f, p, y, e, fo, r): return f / 30, list(p) + [rad(y), rad(e), fo, r]
+KBA_a = [_kc(194), _kc(195), _kc(196), _ka(198, av(-.13, -.50, .06), 4, -3, 62, 9), _ka(199, av(-.11, -.56, .0), 4, -14, 62, 8), _ka(200, av(-.08, -.66, -.12), 3, -33, 63, 7), _ka(201, av(-.04, -.95, -.28), 2, -55, 64, 5), _ka(202, av(0, -2.3, -.42), 1, -73, 66, 2), _ka(203, av(0, -8.5, -.5), 0, -83, 67, -1),
+    _ka(204, (0, 294, -.5), 0, -86, 67, -4), _ka(205, (0, 245, -.4), 0, -86, 67, -7), _ka(206, (0, 180, -.3), 0, -84, 66, -9), _ka(207, (0, 118, .6), 0, -79, 65, -10), _ka(208, (-.1, 68, 2.0), 0, -69, 64, -9), _ka(209, (-.2, 38, 4.0), 0, -54, 63, -7), _ka(210, (-.3, 22, 6.0), 0, -38, 62, -5), _ka(211, (-.4, 13.5, 7.2), 0, -25, 62, -3), _ka(212, (-.4, 9.8, 7.6), 0, -17, 62, -2), _ka(214, (-.3, 7.9, 7.4), 0, -12.5, 62, -1),
+    _ka(226, (.5, 6.9, 5.4), -1, -10.5, 60, 2), _ka(227, (.5, 8.2, 5.2), -1, -5, 61, 3), _ka(228, (.5, 18, 4.4), -1, 14, 64, 5), _ka(229, (.4, 52, 3.0), -1, 42, 66, 7), _ka(230, (.3, 118, 1.2), 0, 64, 67, 7), _ka(231, (.2, 198, 0), 0, 76, 67, 6), _ka(232, av(.1, -52, -.5), 0, 80, 67, 4), _ka(233, av(.05, -14, -.55), 0, 79, 67, 2), _ka(234, av(0, -2.2, -.40), 1, 62, 66, 0), _ka(235, av(-.10, -.55, -.58), 3, 22, 63, -4), _kc(236), _kc(237), _kc(238)]
+def CBA_a(t): q = kl(t, KBA_a); y, e = q[3], q[4]; return V8(q[:3], [q[0] + math.sin(y) * math.cos(e) * 5, q[1] + math.sin(e) * 5, q[2] - math.cos(y) * math.cos(e) * 5], q[5], q[6])
+PLA1.append((0, 0, lambda t: CBA_a(t) if BA0_a / 30 < t < BA1_a / 30 else CAM1_a(t) if t < CAE_a else CAI_a(t), {}))
+for _w, _b in (("mr1", "ay"), ("mr2", "bo"), ("mr3", "ay")): MD[_w] = (1.46,) + tuple(MD[_b][1:]); LX[_w] = LX[_b]; TORSO[_w] = TORSO[_b]
+HIT_a = 216 / 30      # la botella le da en el gorro al que achica
+def eul_a(r, q):      # giro YXZ (rumbo, cabeceo, escora), como barco111.js
+    a, b, c = r; x, y, z = q; x, y = x * math.cos(c) - y * math.sin(c), x * math.sin(c) + y * math.cos(c); y, z = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a); return [x * math.cos(b) + z * math.sin(b), y, -x * math.sin(b) + z * math.cos(b)]
+def nave_a(W, rumbo, cab, esc, zw): r = [rad(cab), rad(rumbo), rad(esc)]; o = eul_a(r, (0, 0, zw)); return [W[i] - o[i] for i in range(3)], r      # zw: qué punto de la quilla está a flor de agua (baja = se hunde)
+def barcos_a(t):
+    k = lin(203 / 30, 231 / 30, t); w = math.sin(t * 9)
+    return nave_a((2.4, -.75, -15.5), 33, 46 + 12 * k, 9 + 1.5 * w, 2.6 - 4.4 * k), nave_a((-9.5, -.75, -44), 38, 74 + 8 * k, 4, -4.6 - 1.8 * k)
+def gorroM_a(t): p, r = barcos_a(t)[0]; o = eul_a(r, (-.1, 1.72, -11.75)); return [p[i] + o[i] for i in range(3)]      # los pies del que achica: en la punta de la popa
+def mar_a(t, s):
+    f = t * 30
+    if not 201 <= f <= 234.5: return
+    N1, N2 = barcos_a(t); L = []; E = []; pie = gorroM_a(t); hun = lambda N, zl, y=1.6, x=0: [N[0][i] + eul_a(N[1], (x, y, zl))[i] for i in range(3)]
+    def col(o, n, h, a0, w0, w1, sem, ve=.9, dx=1.6, op=.95):      # columna de humo: bolas que suben, crecen y se van con el viento
+        for j in range(n): u = (H(j, sem) + t * ve / (1 + .4 * H(j, sem + 1))) % 1; L.append((u, ['h%d' % (j % 3), o[0] + dx * u * u * h * .35 + (H(j, sem + 2) - .5) * (1 + 3 * u), o[1] + a0 + h * u, o[2] - .8 - 2.5 * u + (H(j, sem + 3) - .5), w0 + (w1 - w0) * u, w0 + (w1 - w0) * u, op * min(1, u * 8) * (1 - ss(.72, 1, u)), H(j, sem + 4) * 6 + .8 * u]))
+    c1, c2 = hun(N1, -2.5, 4.2), hun(N1, 1.2, 3.0); m2 = hun(N2, -6.5, 1.2)
+    col(c1, 16, 15, .2, 1.8, 6.5, 201); col(c2, 12, 12, 0, 1.6, 5.0, 211, 1.1, 2.0); col(m2, 12, 20, -.5, 3.0, 9.0, 221, .8, 2.2)
+    L.sort(key=lambda q: -q[0]); L = [q[1] for q in L]
+    for o, n, w, h, sem in ((hun(N1, -3.0, 2.9, .5), 4, 1.2, 2.5, 231), (hun(N1, .2, 3.6, -.4), 4, 1.2, 2.4, 241), (hun(N1, -5.6, 2.2, -.9), 2, .8, 1.6, 251), (hun(N2, -6.8, 1.2), 4, 2.6, 5.0, 261)):
+        L.append(['g', o[0], o[1] + .8, o[2] + .5, w * 4, w * 4, .32 + .1 * math.sin(t * 31 + sem), 0])
+        for j in range(n): q = .78 + .30 * math.sin(t * (23 + 5 * H(j, sem)) + 6 * H(j, sem + 1)); L.append(['f%d' % ((j + int(t * 15)) % 3), o[0] + (j - (n - 1) / 2) * w * .46, o[1] - .25, o[2] + .35 + .1 * (j % 2), w * (.8 + .4 * H(j, sem + 2)), h * q * (.7 + .5 * H(j, sem + 3)), 1, .12 * math.sin(t * 17 + j)])
+    for W, rx, rz_, n, sem, e in (((2.4, -15.5), 3.2, 3.0, 24, 271, 1), ((-9.5, -44), 3.6, 3.0, 12, 281, 1.5)):      # el agua hierve alrededor del casco
+        for j in range(n): a = j * 6.283 / n; u = (H(j, sem) + t * 2.2) % 1; x, z = W[0] + math.cos(a) * rx * (.85 + .5 * u), W[1] + math.sin(a) * rz_ * (.85 + .5 * u); w = e * (1.0 + 1.3 * u) * (.7 + .6 * H(j, sem + 1)); L.append(['e%d' % (j % 3), x, -.75 + w * .22 + .5 * math.sin(pi * u) * H(j, sem + 2), z, w * 1.3, w, (1 - u) * .95 * min(1, u * 6), H(j, sem + 3) * 6])
+        for j in range(4): u = (H(j, sem + 4) + t * 1.7) % 1; a = 1.57 + (j - 1.5) * .75; L.append(['c', W[0] + math.cos(a) * rx * .9, -.9, W[1] + math.sin(a) * rz_ * .9, e * (1.0 + .6 * u), e * 2.2 * math.sin(pi * min(1, u * 1.15)) + .05, .9 * (1 - ss(.6, 1, u)), (j - 1.5) * -.16])
+        for j in range(3): u = (j / 3 + t * .9) % 1; E.append([W[0], W[1], 2 * rx * (1.1 + 1.5 * u), 2 * rz_ * (1.1 + 1.5 * u), j * 2 + .6 * t, .95 * (1 - u)])
+    # los de abajo: dos en un bote, remando a la desesperada, y uno en un salvavidas
+    yb = -.62 + .16 * math.sin(t * 7); bo_ = (-3.5 - .4 * lin(203 / 30, 231 / 30, t), yb, -10.8); fl = (-.9, -.62 + .12 * math.sin(t * 6 + 1), -4.0); E.append([bo_[0], bo_[2], 3.2, 5.2, 1.2, .5]); E.append([fl[0], fl[2], 2.4, 2.0, t, .7])
+    amb(s, marA=1, selva=1, base=0, dof=0, marI=1.15, hemiI=1.25, solI=1.15, entI=1, niebla=3, luzD=[-.45, .55, .70], luna=[-.235, .315, -1, 1.1], nubes=.75, barcos=[dict(p=r3(N1[0]), r=[round(v, 4) for v in N1[1]], h=round(t * 7, 3)), dict(p=r3(N2[0]), r=[round(v, 4) for v in N2[1]], h=round(t * 5, 3))], bote=dict(p=r3(bo_), r=[.07 * math.sin(t * 7 + 1), 1.15, .08 * math.sin(t * 6)], s=1.25), flota=[[round(v, 3) for v in fl] + [round(.15 * math.sin(t * 5), 3), round(.12 * math.sin(t * 6), 3), 1.35]], fxB=[[q[0]] + [round(v, 3) for v in q[1:]] for q in L], espuma=[[round(v, 3) for v in q] for q in E],
+        focos=[[r3(hun(N1, -2.6, 4.6, 1.6)), '#ff8a30', 26, 14], [r3(hun(N1, 1.0, 4.6, -1.8)), '#ff8a30', 11, 12], [r3(hun(N2, -7, 3)), '#ff8a30', 90, 22]],
+        nubesP=[[x, y, z, w, .9, i % 4, c] for i, (x, y, z, w, c) in enumerate([(-34, 262, -22, 46, '#8fb0f0'), (36, 250, 10, 50, '#7f9fe0'), (-30, 205, 20, 44, '#9cbcf6'), (34, 190, -30, 46, '#8fb0f0'), (-38, 130, -18, 44, '#7f9fe0'), (40, 120, 22, 46, '#9cbcf6'), (10, 232, -52, 50, '#7f9fe0'), (-8, 150, 48, 50, '#8fb0f0')])])
+    if f < 205 or f > 232: return
+    GE = 1.95; y = t - HIT_a; g = 0 if y < -.01 else max(0, math.exp(-y * 5) * math.cos(y * 24)); saca = lambda u: u - int(u); u = saca(t / .36)      # achica con un cubo: carga (abajo) y tira (arriba y afuera)
+    R_ = [(0, (.5, .8))] + [(a * .18, ((.34, .50) if a % 2 else (.78, 1.32))) for a in range(36, 44)]; L_ = [(0, (-.5, .8))] + [(a * .18, ((-.02, .56) if a % 2 else (.34, 1.20))) for a in range(36, 44)]
+    c = pj(s, 'mr1', 'mr1', pie, dict(rap=1.7, c=[(0, "k_panico"), (HIT_a, "k_susto"), (HIT_a + .22, "k_panico")], L=L_, R=R_, lk=[(0, (.3, -.6)), (HIT_a, (0, 1)), (HIT_a + .22, (.3, -.5))], ti=[(0, 6), (HIT_a, -12), (HIT_a + .2, 7)], le=[(a * .18, 7 if a % 2 else -6) for a in range(36, 44)], sq=[(0, 1), (HIT_a - .01, .86), (HIT_a + .12, 1.05), (HIT_a + .25, 1)]), noContacto=1, zBias=1.2, sinParp=1, oR=O('cubo', 1.9, kl(t, [(a * .18, -8 if a % 2 else 105) for a in range(36, 44)]), agua=1), oL=NADA); c["H"] *= GE
+    if g > .01: c.setdefault("n2", {})["gor"] = round(g, 3)
+    for j in range(7):      # el agua que tira
+        v = (t - .36 * math.floor(t / .36)) - .03 * (j % 3)
+        if 0 < v < .33: L_w = [pie[0] + 1.8 + (2.2 + .8 * H(j, 291)) * v, pie[1] + 2.75 + (1.8 + 1.2 * H(j, 292)) * v - 6 * v * v, pie[2] + .2]; s.ex["fxB"].append(['e%d' % (j % 3)] + [round(a, 3) for a in L_w] + [round(.45 + .7 * v, 3)] * 2 + [round(.95 * (1 - v / .36), 3), j])
+    for w, id_, dx, dz, K in (("mr2", "mr2", -.62, .30, dict(c=[(0, "k_panico")], L=[(a * .15, (-.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], R=[(a * .15, (.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], le=[(a * .15, 9 if a % 2 else -7) for a in range(44, 54)])), ("mr3", "mr3", .86, -.35, dict(c=[(0, "k_susto")], L=[(a * .14, (-.34, 1.72 if a % 2 else 1.5)) for a in range(47, 57)], R=[(a * .14, (.34, 1.5 if a % 2 else 1.72)) for a in range(47, 57)], lk=[(0, (.9, .5))], le=[(a * .28, 5 if a % 2 else -5) for a in range(23, 29)]))):
+        q = pj(s, w, id_, [bo_[0] + dx, bo_[1] - .30, bo_[2] + dz], dict(rap=1.6, **K), noContacto=1, zBias=.05, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35
+    q = pj(s, 'mr3', 'mr4', [fl[0], fl[1] - 1.42, fl[2] - .05], dict(rap=1.6, c=[(0, "k_histerico")], L=[(a * .13, (-.44, 1.55 if a % 2 else 1.25)) for a in range(50, 62)], R=[(a * .13, (.44, 1.25 if a % 2 else 1.55)) for a in range(50, 62)], lk=[(0, (.3, .7))], le=[(a * .26, 6 if a % 2 else -6) for a in range(25, 31)]), noContacto=1, zBias=.42, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35
+def bajaB_a(t):      # la botella que seguimos: por el hueco, abajo, y al gorro
+    f = t * 30
+    if not 200 <= f < 230: return None
+    pie = gorroM_a(HIT_a); G_ = [pie[0], pie[1] + 3.62, pie[2] + .5]; C_ = CAM
+    if t >= HIT_a: y = t - HIT_a; return [G_[0] - 5.6 * y, G_[1] + 5.4 * y - 13 * y * y, G_[2] + 1.5 * y], giroM_a(C_, 96 + 900 * y, 10, 200 * y), 2.5
+    x, yy, z = pr(C_, G_)[:3] if f > 208 else (540, 700, 30); k = ss(206.5, 215.6, f) ** 1.5
+    a = kl(f, [(200, [640, 2500, 1.5]), (201, [610, 1650, 1.5]), (202, [580, 1120, 1.7]), (203, [560, 900, 1.9]), (206, [545, 820, 2.4]), (209, [560, 400, 3.4]), (211, [570, 130, 4.4]), (213, [560, -60, 5]), (216, [540, 0, 6])]); d = math.exp(lerp(math.log(a[2]), math.log(max(.5, z)), k)); return un(C_, lerp(a[0], x, k), lerp(a[1], yy, k), d), giroM_a(C_, 96 - 1500 * (HIT_a - t), 20 * math.sin(t * 9), 300 * t), lerp(1, 2.5, k)
 # ================= TRAMO 1: LA BOMBA Y EL BASURERO =================
 BAC_a = [V3_a + .10, SEN_a + .02, UNI_a + .12, BOM_a + .30, OTR_a + .30, EST_a + .14]; FUB_a = UNI_a + .12      # baches: la bomba bota y él con ella
 def bache_a(t, L, h=.05): return sum((2.6 if b == FUB_a else 1) * (h * hop((t - b) / .24) + h * .35 * hop((t - b - .24) / .16)) for b in L if 0 <= t - b < .42)      # el de «única», el fuerte
@@ -69,7 +125,7 @@ def bomba1_a(t):
 CJA_a, CJB_a = manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 612, 905, 2.6), 'L'), manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 888, 805, 2.6), 'R')
 LAB_a, OIDO_a = (.0, 1.165), (-.47, 1.38)      # la mano con la botella: la boca justo debajo de los labios · pegada a la oreja
 def basurero1_a(t, s):
-    if T1C_a + .1 < t < T2B_a + .12 or TSU_a < t < F2_a - .1 or t > CAE_a + .30: return
+    if T1C_a + .1 < t < T2B_a + .12 or (TSU_a < t < F2_a - .1 and not 230.5 < t * 30 < 235.5) or t > CAE_a + .30: return
     p, r = bomba1_a(t); salta = bache_a(t - .05, BAC_a, .12); f = av(p[0], p[1] - .44 + salta, p[2] + (.05 if t < 3 else -.02)); le = dict(MONTA); le["L"] = [-150 - 90 * salta * 5, -60 - salta * 520]; le["R"] = [150 + 90 * salta * 5, -60 - salta * 420]
     if t < 3:      # vuelca la caja a sacudidas, la tira cuando está vacía y coge OTRA (el avión sigue cerca: se le ve pequeño, pero claro)
         sac = .10 * math.sin(t * 24) * (1 if t < .95 else 1.15 if t > 1.30 else 0); dx = lambda q, a, b: (q[0] + a, q[1] + b + sac); K2 = (CJA_a[0] - .02, CJA_a[1] + .10)
@@ -212,6 +268,8 @@ KB_a = 4.6      # todo ×4,6 y 4,6 veces más lejos: se ve igual y no la corta e
 PK_a = [(T1C_a - .02, 980, 2300, 5.0), (T1C_a + .14, 800, 1300, 1.9), (CER_a - .05, 556, 930, .42), (CER_a + .03, 540, 950, .268), (CER_a + .10, 541, 940, .266), (CER_a + .18, 545, 860, .36), (CER_a + .34, 560, 780, .58), (CER_a + .55, 552, 760, .66), (GIR_a, 540, 740, .76), (VAC_a + .08, 560, 660, .84), (T2B_a - .10, 552, 590, .86), (T2B_a - .02, 556, 610, .86), (T2B_a + .06, 600, 1500, .80), (T2B_a + .13, 700, 4200, .80)]
 AK_a = [(T1C_a - .02, [-230, 10, -60]), (T1C_a + .14, [-70, 52, -30]), (CER_a - .05, [-8, 84, -6]), (CER_a + .03, [0, 91, -2]), (CER_a + .10, [3, 91, 0]), (CER_a + .28, [14, 24, -14]), (CER_a + .38, [11, 14, 12]), (CER_a + .50, [1, 9, 62]), (CER_a + .66, [-12, 7, 136]), (GIR_a, [-16, 8, 184]), (VAC_a + .07, [187, 12, 184]), (VAC_a + .15, [179, 12, 180]), (SA1_a, [180, 12, 180]), (T2B_a, [183, 14, 185]), (T2B_a + .13, [215, 30, 190])]      # antes de darse la vuelta gira sobre sí misma (la etiqueta está a los dos lados)
 def prota_a(t, s):
+    q_ = bajaB_a(t)
+    if q_: amb(s, botella=dict(p=r3(q_[0]), r=[round(v, 4) for v in q_[1]], s=round(q_[2], 3)))
     if PK_a[0][0] < t < PK_a[-1][0]:
         an, inc, sp = kl(t, AK_a); tr = sum(h * math.sin(pi * lin(a, a + .11, t)) for a, h in ((SA1_a, 80), (SA2_a, 120)))      # cada golpe: sube y baja de golpe
         B_ = enC_a(CAM, PK_a, t); q = pr(CAM, B_); B_ = un(CAM, q[0], q[1] - tr, q[2] * KB_a); amb(s, botella=dict(p=r3(B_), r=[round(v, 4) for v in giroM_a(CAM, an, inc, sp)], s=KB_a))
@@ -237,8 +295,8 @@ def capitan1_a(t, s):
     y = -.86 - .24 * ss(-4.66, -4.50, f[1]) + .20 * hop((t - SUE_a + .02) / .22) + .09 * hop((t - BAS_a) / .16) + .07 * hop((t - BAS_a - .24) / .15); fo = av(f[0], y, f[1]); bl, br = (-.56, 1.42 + .26 * w), (.56, 1.42 - .26 * w)      # corre con los brazos abiertos, haciendo equilibrio
     # una mano por gesto y gestos largos: agarrado a la cuaderna con la izquierda, la derecha cuenta; en «barcos», las dos a la gorra; en «tú», el dedo; en «basura», los dos puños abajo
     L_ = [(0, anca(wl(-1))), (SUE_a, (-.56, 1.62)), (R0 + .10, bl), (NOS_a - .23, (-.74, 1.46)), (NOS_a - .16, anca(M3_a)), (BAR_a - .06, (-.56, 1.36)), (BAR_a + .04, (-.36, 1.80)), (YTU_a - .06, (-.52, 1.20)), (TIR_a - .02, (-.46, .98)), (BAS_a - .10, (-.56, 1.36)), (BAS_a + .07, (-.60, .72)), (BAS_a + .34, (-.50, 1.10))]
-    R_ = [(0, anca(wl(1))), (SUE_a, (.56, 1.66)), (R0 + .10, br), (NOS_a - .10, (.62, 1.36)), (HUN_a + .04, (.66, .84)), (BAR_a - .08, (.60, 1.34)), (BAR_a + .03, (.36, 1.82)), (YTU_a - .02, (.64, 1.34)), (TUU_a + .02, (.72, 1.04)), (TIR_a + .10, (.60, .70)), (TIR_a + .30, (.66, .92)), (BAS_a - .08, (.62, 1.30)), (BAS_a + .07, (.58, .80)), (BAS_a + .32, (.56, 1.26)), (BAS_a + .42, (.34, 1.70))]
-    c = pj(s, 'ca', 'ca', fo, dict(rap=1.15, c=[(0, "k_preocupado"), (GOL_a, "k_sorpresa"), (SUE_a - .03, "k_susto"), (NOS_a - .1, "k_histerico"), (BAR_a, "k_panico"), (YTU_a - .06, "k_rabia")], L=L_, R=R_, lk=[(0, (-.3, -.3)), (GOL_a + .02, (.5, 1)), (GOL_a + .30, (-.6, .2)), (SUE_a, (0, .2)), (HUN_a, (.2, -.7)), (BAR_a, (0, .1)), (YTU_a, (.3, -.2)), (TIR_a, (.2, -.9)), (BAS_a, (0, .1))], ti=[(0, -6), (GOL_a, 11), (GOL_a + .12, -3), (GOL_a + .30, -9), (SUE_a, -8), (NOS_a, 6), (HUN_a + .05, -5), (BAR_a, 8), (YTU_a, -8), (TIR_a + .1, 7), (BAS_a + .05, -7), (F2_a, 5)], le=[(0, 3), (GOL_a, 7), (GOL_a + .14, -3), (GOL_a + .28, -6), (SUE_a, -7), (R0 + .06, 9), (NOS_a - .1, -5), (HUN_a + .1, 6), (BAR_a, -6), (YTU_a + .02, 7), (TIR_a + .12, 4), (BAS_a + .05, -6), (F2_a, 3)], sq=[(0, 1), (REB_a - .02, .94), (REB_a + .10, 1.04), (REB_a + .24, 1)], imp=[(SUE_a + .22, .5), (HUN_a + .12, .5), (BAS_a + .16, .7), (BAS_a + .40, .5)], b=[(NOS_a, tw(2, "barcos", 0, True))]), sinParp=1, legs=lg or dict(hip=[0, 10], L=[-60, 0], R=[90, 0], rotL=0, rotR=0, kneeOut=.3), noContacto=1, buf=round(.75 + .25 * math.sin(t * 6), 2), oL=NADA, oR=NADA, libre=[[*M3_a, .25]] if NOS_a - .1 < t < BAR_a + .1 else None)
+    R_ = [(0, anca(wl(1))), (SUE_a, (.56, 1.66)), (R0 + .10, br), (NOS_a - .06, (.60, 1.62)), (NOS_a + .07, (.40, .50)), (HUN_a + .04, (.44, .46)), (BAR_a - .08, (.60, 1.34)), (BAR_a + .03, (.36, 1.82)), (YTU_a - .02, (.64, 1.34)), (TUU_a + .02, (.72, 1.04)), (TIR_a + .10, (.60, .70)), (TIR_a + .30, (.66, .92)), (BAS_a - .08, (.62, 1.30)), (BAS_a + .07, (.58, .80)), (BAS_a + .32, (.56, 1.26)), (BAS_a + .42, (.34, 1.70))]
+    c = pj(s, 'ca', 'ca', fo, dict(rap=1.15, c=[(0, "k_preocupado"), (GOL_a, "k_sorpresa"), (SUE_a - .03, "k_susto"), (NOS_a - .1, "k_histerico"), (BAR_a, "k_panico"), (YTU_a - .06, "k_rabia")], L=L_, R=R_, lk=[(0, (-.3, -.3)), (GOL_a + .02, (.5, 1)), (GOL_a + .30, (-.6, .2)), (SUE_a, (0, .2)), (HUN_a, (.2, -.7)), (BAR_a, (0, .1)), (YTU_a, (.3, -.2)), (TIR_a, (.2, -.9)), (BAS_a, (0, .1))], ti=[(0, -6), (GOL_a, 11), (GOL_a + .12, -3), (GOL_a + .30, -9), (SUE_a, -8), (NOS_a, 6), (NOS_a + .07, -9), (BAR_a, 8), (YTU_a, -8), (TIR_a + .1, 7), (BAS_a + .05, -7), (F2_a, 5)], le=[(0, 3), (GOL_a, 7), (GOL_a + .14, -3), (GOL_a + .28, -6), (SUE_a, -7), (R0 + .06, 9), (NOS_a - .1, -5), (HUN_a + .1, 6), (BAR_a, -6), (YTU_a + .02, 7), (TIR_a + .12, 4), (BAS_a + .05, -6), (F2_a, 3)], sq=[(0, 1), (REB_a - .02, .94), (REB_a + .10, 1.04), (REB_a + .24, 1)], imp=[(SUE_a + .22, .5), (HUN_a + .12, .5), (BAS_a + .16, .7), (BAS_a + .40, .5)], b=[(NOS_a, tw(2, "barcos", 0, True))]), sinParp=1, legs=lg or dict(hip=[0, 10], L=[-60, 0], R=[90, 0], rotL=0, rotR=0, kneeOut=.3), noContacto=1, buf=round(.75 + .25 * math.sin(t * 6), 2), oL=NADA, oR=NADA, libre=[[*M3_a, .25]] if NOS_a - .1 < t < BAR_a + .1 else None)
     if YTU_a <= t < F2_a + .30:      # la bronca: cejas de rabia y dientes; en «basura», además, los ojos fuera de las órbitas
         gr = t >= BAS_a - .04; c["n2"] = dict(ex=dict(o='oo' if gr else 'DD', c=[[26, 30], [26, 30]] if gr else [[24, 28], [24, 28]], b=('alarido', 'grito', 'dientes')[int((t - YTU_a) / .11) % 3] if t < F2_a - .05 else 'dientes'))
     if abs(aplasta_a(t)) > .01: c.setdefault("n2", {})["gor"] = round(aplasta_a(t), 3)
@@ -290,4 +348,4 @@ def mundo1_a(t, s):
     if t > CAE_a and y_ > 13: b["matas"] = [[q[0], q[1] - 7 * ss(30, 14, y_)] + q[2:] for q in MA5_a2]      # copas encima del claro: desde arriba no se adivina la base
     amb(s, **b)
     if t > TB0 and y_ > 14: s.ch[:] = [c for c in s.ch if c.get("id") in ("bo", "ca")]      # desde arriba, todo negro: ni luces ni gente hasta estar debajo de las hojas
-FA1 += [mundo1_a, bots1_a, basurero1_a, capitan1_a]
+FA1 += [mundo1_a, mar_a, bots1_a, basurero1_a, capitan1_a]

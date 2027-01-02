@@ -64,7 +64,7 @@
     s12: { c: 'fino', p: ['casco', VD, { r: 3, pel: 0 }], r: gV(A(VD)), cara: [['gafas', '#3a3f52']], barba: ['#47291a', '#8a5c3c', '#25140b'], f: 'k_panico', m: [[-.34, .84], [.34, .84]] },
     // de relleno, para el montón
     s13: { c: 'mayor', p: ['casco', VD, { dor: ['#e2452a', '#ffffff', '#ffffff'], r: 6 }], r: gV(A(VD)), bigo: ['fino', '#2b2635'], f: 'k_miedo', m: [[-.30, .80], [.30, .80]] },
-    s14: { c: 'fuerte', p: ['casco', VC, { hojas: 1, pel: RUB }], r: gV(A(VC)), barba: RUB, f: 'k_susto', m: [[-.36, .86], [.36, .86]] },
+    s14: { c: 'fuerte', p: ['casco', VC, { hojas: 1, pel: RUB }], r: gV(A(VC)), barba: ['#8a4a17', '#cf8638', '#4f2609'], f: 'k_susto', m: [[-.36, .86], [.36, .86]] },
     s15: { c: 'alto', p: ['casco', VO, { anti: '#1f9aa8', pel: RUB }], r: gV(A(VO)), f: 'k_panico', m: [[-.30, .84], [.30, .84]] },
     s16: { c: 'fino', p: ['gorraM', VD, { pel: RUB, r: 9 }], r: gV(A(VD)), cara: ['pecas'], f: 'k_sorpresa', m: [[-.28, .84], [.28, .84]] },
     s17: { c: 'redondo', p: ['casco', VO, { r: -6, pel: NEG }], r: gV(A(VO, { ca: 1 })), bigo: ['caido', '#2b2635'], f: 'k_miedo', m: [[-.36, .86], [.36, .86]] },

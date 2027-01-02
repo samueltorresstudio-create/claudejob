@@ -31,13 +31,14 @@ varying vec3 vWo;uniform sampler2D tT,tTn,tH,tG;vec3 gN;float cos_(float x){retu
  diffuseColor.rgb=mix(mix(t,h,k),sa,ar);vec3 n=texture2D(tTn,p*.34).xyz*2.-1.;gN=n*1.2*(1.-smoothstep(10.,40.,d))*(1.-ar);}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(gN.x,0.,-gN.y,0.)).xyz);');};ms.customProgramCacheKey=()=>'suelo111';
   const q=new T3.Mesh(g,conLuz(ms,1.2));q.name='suelo';q.receiveShadow=true;SV.add(q);}
  // ---------- mar: turquesa en la orilla, espuma y el camino de luna
- const uM={uN:{value:1},uT:{value:0},uD:{value:new T3.Vector3(0,.3,-1)},uF:{value:new T3.Color('#37a3c4')},uS:{value:new T3.Color('#1a4fae')}};G.marU=uM;
+ const uM={uN:{value:1},uT:{value:0},uD:{value:new T3.Vector3(0,.3,-1)},uAb:{value:0},uF:{value:new T3.Color('#37a3c4')},uS:{value:new T3.Color('#1a4fae')}};G.marU=uM;
  {const g=new T3.PlaneGeometry(9000,6000,1,1);g.rotateX(-PI/2);g.translate(0,-.75,-3000-60);const m=new T3.ShaderMaterial({uniforms:uM,fog:false,vertexShader:'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',
-  fragmentShader:`uniform float uT,uN;uniform vec3 uD,uF,uS;varying vec3 vP;
+  fragmentShader:`uniform float uT,uN,uAb;uniform vec3 uD,uF,uS;varying vec3 vP;
 float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
 float al(vec2 p){return n2(p*.16+uT*.3)*.6+n2(p*.47-uT*.5)*.3+n2(p*1.3+uT*.8)*.12;}
 void main(){vec2 p=vP.xz;float d=distance(cameraPosition,vP);float e=.4+d*.004;vec2 gr=vec2(al(p+vec2(e,0.))-al(p-vec2(e,0.)),al(p+vec2(0.,e))-al(p-vec2(0.,e)))/(2.*e);vec3 N=normalize(vec3(-gr.x*1.5,1.,-gr.y*1.5));vec3 Vw=normalize(cameraPosition-vP);float fr=.03+.97*pow(1.-max(0.,Vw.y),5.);
  float co=-(max(p.y-(-150.+26.*sin(p.x*.016+.6)+11.*sin(p.x*.047+2.)+5.*sin(p.x*.11)),26.-length((p-vec2(78.,-252.))*vec2(1.,1.5))+4.*sin(p.x*.2)));
+ if(uAb>.5)co=400.;   // estado.marA: mar abierto (barco111.js)
  if(co<-14.)discard;   // tierra adentro no hay mar (se veía un charco entre las palmeras)
  vec3 c=mix(vec3(.02,.30,.36),vec3(.006,.075,.20),smoothstep(0.,46.,co));c=mix(c,vec3(.004,.035,.13),smoothstep(40.,200.,co));c*=(.75+.5*al(p))*uN;c=mix(c,mix(uF,uS,.35),fr*.85);
  vec3 R=reflect(-Vw,N);vec3 L=normalize(uD);vec2 a=normalize(R.xz),b=normalize(L.xz);float ca=max(0.,dot(a,b));float br=pow(ca,70.)*.55+pow(ca,900.)*.6;float sp=smoothstep(.60,.84,n2(p*vec2(.55,.20)+uT*.6)*.6+n2(p*vec2(1.7,.5)-uT)*.4);c+=uN*vec3(.75,.92,1.)*br*(.14+1.3*sp)*smoothstep(0.,20.,co);

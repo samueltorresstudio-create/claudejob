@@ -3,7 +3,8 @@ Tramo 4: 37.07 → 49.83 (corte al salir) · tramo 6: 58.70 → 65.23 (corte al 
 
 | segundo | palabra | qué pasa y cómo suena |
 |---|---|---|
-| 37,07 – 37,50 | oscuras | la cámara cae sobre la selva negra y entre hojas de palmera: viento y hojas que rozan; ya se oye a gente corriendo a ciegas desde 37,2 |
+| 36,98 – 37,13 | (eso también) | una botella de cerveza cae pegada a la cámara y tapa el cuadro entero: «fiuuu» de cristal muy cerca |
+| 37,10 – 37,50 | oscuras | la cámara se tira detrás de la botella, que se aleja dando vueltas hacia la selva negra y entre hojas de palmera: viento y hojas que rozan; ya se oye a gente corriendo a ciegas desde 37,2 |
 | 37,98 | estampan | PRIMER golpazo, el barbudo contra su tronco (derecha): PLAF seco de carne y madera; la palmera se dobla y cruje; sale volando el antifaz |
 | 38,10 – 38,60 |  | caen cocos y hojas: «toc» de coco en el suelo, hojas que planean |
 | 38,49 | contra | SEGUNDO golpazo, el del casco: PLAF, otro crujido |
@@ -31,7 +32,7 @@ Tramo 4: 37.07 → 49.83 (corte al salir) · tramo 6: 58.70 → 65.23 (corte al 
 | 46,60 – 46,95 | clinc | las caras apretadas en la puerta mirando arriba: SILENCIO, solo un tragar saliva y faroles que tiemblan |
 | 46,95 – 47,10 |  | entra el último de espaldas, a empujones: pasos y «uf» |
 | 47,23 |  | PORTAZO de hierro con eco |
-| 47,27 |  | el osito se queda fuera: «pof» de peluche |
+| 47,0 – 47,2 |  | al último, que lo traía en la mano, se le cae el osito en el umbral; se queda fuera: «pof» de peluche en 47,2 |
 | 47,43 |  | asoma la bomba: medio segundo escaso de silbido |
 | 47,51 | ¡BUM! | la explosión: fogonazo de 5 fotogramas, onda de luz y de polvo, temblor hasta 48,4 |
 | 48,0 – 48,5 |  | cosas rozando la cámara: botella (48,0), coco y almohada (48,1), osito (48,25), despertador (48,35), cepillo de dientes (48,45), hoja enorme (48,43): un «fiu» distinto por cada una |

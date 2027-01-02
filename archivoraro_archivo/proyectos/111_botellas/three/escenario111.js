@@ -6,10 +6,11 @@ import {cosas} from './cosas111.js';
 import {avion} from './avion111.js';
 import {selva,costa,CLARO} from './selva111.js';
 import {base} from './base111.js';
+import {barco} from './barco111.js';
 import {txt,std} from './acabado110.js';
 export function construir(E){
  const {THREE:T3,scene}=E,Y=ayudas(E),{V,G,PI}=Y;G.RIN.value=0;G.dentro=0;G.BANDERAS=[];G.costa=costa;
- const U=cosas(E,Y);avion(E,Y,U);selva(E,Y);base(E,Y,U);
+ const U=cosas(E,Y);avion(E,Y,U);selva(E,Y);base(E,Y,U);const MARB=barco(E,Y,U);
  G.suelo=(x,z)=>CLARO(x,z)<1.15?0:G.altura(x,z);window.SUELO=G.suelo;
  const AV=G.avion,av=new T3.Vector3(),GR=G.botella();scene.add(GR);G.una=GR;
  // ---------- nubes sueltas: estado.nubesP = [[x,y,z, ancho, opacidad, cuál, color]…]
@@ -54,7 +55,8 @@ export function construir(E){
   if(s.cab){const B=G.bomba,p0=B.position.clone(),r0=B.rotation.clone();B.position.set(...s.cab.p);B.rotation.set(...s.cab.r);par(G.cables,0);G.cuelga(1,s.cab.y);B.position.copy(p0);B.rotation.copy(r0);}   // A2: los cables que se quedan al soltar la bomba. estado.cab = {p,r,y}, en medidas del avión
   G.cajas(s.cajas);if(enAv)scene.children.filter(o=>o.name==='caja'&&o.visible).forEach(o=>AV.add(o));G.botellas(s.botellas,c);G.gotas(s.gotas);G.faroles3(s.faroles3);
   GR.visible=!!s.botella;if(s.botella){GR.position.set(...s.botella.p);GR.rotation.set(...(s.botella.r||[0,0,0]));GR.scale.setScalar(s.botella.s||1);GR.pon(s.botella.liq);}
-  G.osc.value=s.selvaO||0;G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam,s.farolesO);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});
+  G.osc.value=s.selvaO||0;G.selva.visible=!!tie;G.base.visible=!!ba;const lejos=c.y>40;scene.traverse(o=>{if(o.name==='palL')o.visible=!!tie;});G.faroles(s.faroles,x.cam,s.farolesO);G.monton.visible=!!s.tapada;G.hoja.forEach((h,i)=>{h.rotation.y=(i?1:-1)*(s.puerta||0);});if(G.marcoP)G.marcoP.visible=(s.puerta||0)<1.2;if(G.somB)G.somB(s.somB);
+  MARB(s);   // barco111.js: barcos, bote, flota, fxB, espuma, marA
   G.lampC.position.set(...(s.lampC||[0,0,0]));   // lampC [dx,dy,dz]: aparta la lámpara de la cabina
   const an=s.antorchas??1;for(const [f,a,i] of G.fuego){const k=1+.10*Math.sin((s.t||0)*17+i*2);f.visible=a.visible=an>.02;f.scale.set(.52*an*k,.80*an/k,1);f.material.rotation=.06*Math.sin((s.t||0)*9+i);a.material.opacity=.50*an;}
   if(G.hamaca)G.hamaca.position.set(...(s.hamaca||[0,0,0]));   // B: la hamaca se mece (desplazamiento)
