@@ -10,10 +10,11 @@ T_E6_c = fot(ASI_c - .10)      # la cámara pasa entre las palmeras, hacia el ca
 T_CLA_c = fot(BOT_c + .36)      # la botella toca el suelo
 T_ECH_c = fot(COR_c - .24)      # arranca la estampida
 T_SUB_c = fot(COR_c + .24)      # la cámara despega
-T_L1_c, T_L2_c = fot(TOD_c + .30), fot(TOD_c + .46)      # la primera lucecita · la segunda · y luego todas
-T_BOM_c = fot(CAE_c - .08)      # entra la bomba
-T_ABJ_c = fot(CLI_c - .02)      # el picado final
-T_ATE_c = T_ABJ_c + .54      # la cámara, a ras de suelo delante de la puerta
+T_L1_c, T_L2_c, T_W_c = fot(TOD_c + .30), fot(TOD_c + .46), fot(YLO_c - .14)      # la primera lucecita · la segunda · y luego todas
+T_BOM_c = fot(CAE_c)      # entra la bomba
+T_CON_c = fot(CLI_c - .02)      # «clinc»: todo se para un instante
+T_ABJ_c = T_CON_c + 4 / 30      # el picado final
+T_ATE_c = T_CON_c + .54      # la cámara, a ras de suelo delante de la puerta
 T_ULT_c = T_BUM - .44      # entra el último
 T_POR_c = fot(T_BUM - .28)      # portazo
 NO_c = dict(k="nada")
@@ -28,13 +29,15 @@ def trx_c(P, h):      # dónde está el tronco (x) a la altura h
 # ================= CÁMARA DEL TRAMO 4 =================
 # los golpes se siguen con un solo barrido, de derecha a izquierda
 c5_c = kc((T_4, gir_c((.0, 1.55, 10.3), 7, -1, 53)), (G1_c - .05, gir_c((.02, 1.50, 9.9), 12.5, .5, 51)), (G2_c, gir_c((.04, 1.48, 9.65), 2, 1, 49)), (G3_c, gir_c((.02, 1.52, 9.55), -11, 2, 49)), (G3_c + .28, gir_c((.0, 1.56, 9.45), -12, 1, 49)), (G3_c + .8, gir_c((-.05, 1.70, 8.9), -3, -2, 49)))
-c6_c = kc((T_E6_c, V8((-.16, 1.95, 5.6), (.02, .95, -5.1), 51)), (T_E6_c + .5, V8((-.06, 2.18, 5.2), (.03, .88, -5.1), 50)), (REP_c - .12, V8((-.22, 2.05, 4.55), (-.35, .90, -5.1), 48)), (FAR_c + .28, V8((1.02, 1.98, 4.15), (2.05, 1.0, -5.1), 49)), (ESA_c + .02, V8((1.04, 1.96, 4.20), (1.95, 1.02, -5.1), 49)), (SIL_c + .10, V8((.16, 2.00, 4.60), (.08, 1.35, -5.1), 51)), (BOT_c - .05, V8((.10, 2.06, 4.78), (.06, 1.70, -5.1), 52)), (T_CLA_c, V8((.12, 2.10, 4.72), (.05, .75, -5.1), 50)), (T_ECH_c, V8((.12, 2.04, 4.80), (.05, .78, -5.1), 50)), (T_SUB_c + .2, V8((.10, 2.30, 5.9), (.03, .95, -5.1), 54)))
-c2_c = kc((T_SUB_c, V8((5, 118, 172), (0, 44, 0), 60)), (TOD_c + .55, V8((6, 126, 184), (0, 46, 0), 60)), (CAE_c, V8((3, 118, 160), (0, 40, 0), 58)), (CAE_c + .9, V8((-1, 104, 130), (0, 26, 0), 57)))
-HB_c = lambda t: kl(t, [(CAE_c - .5, 74), (CAE_c + .3, 64), (NOH_c + .3, 51), (T_ABJ_c, 41), (T_ABJ_c + .5, 24)])
-def c3_c(t): h = HB_c(t); r = kl(t, [(CAE_c, -7), (NOH_c + .1, -1), (T_ABJ_c, 5)]); return V8((.22, h + 4.0, -3.1), (.10, h + 4.0 - math.cos(rad(7)) * 10, -3.1 - math.sin(rad(7)) * 10), 66, r)
+c6_c = kc((T_E6_c, V8((-.16, 1.95, 5.6), (.02, .95, -5.1), 51)), (T_E6_c + .5, V8((-.06, 2.18, 5.2), (.03, .88, -5.1), 50)), (REP_c - .12, V8((-.22, 2.05, 4.55), (-.35, .90, -5.1), 48)), (FAR_c + .06, V8((.60, 2.00, 4.30), (1.30, 1.0, -5.1), 49)), (FAR_c + .62, V8((1.72, 1.94, 3.50), (3.95, 1.02, -5.1), 48)), (ESA_c + .24, V8((1.78, 1.92, 3.44), (3.95, 1.04, -5.1), 48)), (SIL_c + .10, V8((.16, 2.00, 4.60), (.08, 1.35, -5.1), 51)), (BOT_c - .05, V8((.10, 2.06, 4.78), (.06, 1.70, -5.1), 52)), (T_CLA_c, V8((.12, 2.10, 4.72), (.05, .75, -5.1), 50)), (T_ECH_c, V8((.12, 2.04, 4.80), (.05, .78, -5.1), 50)), (T_SUB_c + .2, V8((.10, 2.30, 5.9), (.03, .95, -5.1), 54)))
+c2_c = kc((T_SUB_c, V8((5, 118, 172), (0, 44, 0), 60)), (TOD_c + .55, V8((5, 126, 186), (0, 43, 0), 60)), (CAE_c, V8((2, 120, 166), (0, 38, 0), 60)), (CAE_c + .9, V8((-1, 104, 130), (0, 26, 0), 57)))
+def par_c(t): return t if t < T_CON_c else T_CON_c if t < T_ABJ_c else t      # el reloj, parado en «clinc»
+HB_c = lambda t: kl(t, [(CAE_c - .5, 84), (CAE_c + .3, 72), (NOH_c + .25, 52), (T_CON_c, 33), (T_ABJ_c, 33), (T_ABJ_c + .5, 20)])      # la bomba cae cada vez más deprisa
+def c3_c(t): t = par_c(t); h = HB_c(t); r = kl(t, [(CAE_c, -12), (NOH_c + .1, -2), (T_CON_c, 8)]); return V8((.22, h + 4.0, -3.1), (.10, h + 4.0 - math.cos(rad(7)) * 10, -3.1 - math.sin(rad(7)) * 10), 66, r)
 c4_c = kc((T_ABJ_c, V8((.02, 1.80, -2.35), (.0, 1.40, -6.3), 50)), (T_ATE_c, V8((.02, 1.78, -2.45), (.0, 1.38, -6.3), 48)), (T_POR_c - .03, V8((.03, 1.66, -2.7), (.0, 1.42, -6.3), 48)), (T_BUM - .03, V8((.08, 1.05, 2.6), (0, 2.55, -6), 54)), (T_BUM + .16, V8((.1, 1.15, 7.3), (0, 3.15, -6), 60)), (T_BUM + .62, V8((.1, 1.30, 7.0), (0, 2.9, -6), 57)), (JUS_c + .05, V8((.10, 1.45, 5.2), (0, 2.05, -6), 54)), (PUE_c + .10, V8((.02, 1.62, 3.0), (-.05, 1.72, -6), 51)), (T_C1, V8((-.04, 1.66, 2.1), (-.10, 1.74, -6), 49)))
-PLC4 += [(T_4, 0, lambda t: VISTA_4, {}), (T_4, T_LLE_c - T_4, c5_c, dict(log=1, mira=([.3, .6, 5], .22, .55), g=(0, .9))), (T_E6_c, .62, c6_c, {}), (T_SUB_c, .78, c2_c, dict(log=1, ctr=([.3, 24, 10], [4, 92, 110]))), (T_BOM_c - .12, .86, c3_c, {}), (T_ABJ_c, T_ATE_c - T_ABJ_c, c4_c, dict(log=1, mira=([0, 1.5, -6.2], .18, .6)))]
+PLC4 += [(T_4, 0, lambda t: VISTA_4, {}), (T_4, T_LLE_c - T_4, c5_c, dict(log=1, mira=([.3, .6, 5], .22, .55), g=(0, .9))), (T_E6_c, .62, c6_c, {}), (T_SUB_c, .78, c2_c, dict(log=1, ctr=([.3, 24, 10], [4, 92, 110]))), (T_BOM_c - .02, .80, c3_c, {}), (T_ABJ_c, T_ATE_c - T_ABJ_c, c4_c, dict(log=1, mira=([0, 1.5, -6.2], .18, .6)))]
 # ================= EL AMBIENTE: todo lo que cambia, sin saltos =================
+OSC_MAX_c = .88
 NEG_c = dict(top='#03061c', mid='#08153c', hor='#173a6c')      # el cielo del tramo 5: casi negro
 def mez_c(a, b, k): q = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b)]; return '#' + ''.join('%02x' % round(x + (y - x) * k) for x, y in zip(*q))
 def amb_c(t, s):
@@ -42,11 +45,14 @@ def amb_c(t, s):
     z = lambda *v: round(kl(t, list(zip(K, v))), 4); w = lambda *v: [round(a, 4) for a in kl(t, list(zip(K, v)))]
     A, B, C, D, E, F = [-.35, .5, -.6], [.42, .62, .40], [-.5, .6, .45], [-.42, .34, -.84], [-.55, .50, -.55], [-.5, .6, .55]
     L5, L6, L2, L4 = [.35, .42, -.85, 1.5], [-.45, .48, -.8, 1.4], lunaEn(CM2_c, 430, 130, .66), [.5, .7, -1, .9]
-    amb(s, hemiI=z(1.0, .82, .82, .95, .95, .045, .045, .06, .06, .80, .80, 1), solI=z(.9, 1.15, 1.15, .95, .95, .42, .42, .36, .36, .9, .9, 1), entI=z(.7, .6, .6, .55, .55, .22, .22, .30, .30, .5, .5, .55), luzD=w(A, B, B, C, C, D, D, E, E, F, F, F), luna=w([-.3, .25, -.9, 1.2], L5, L5, L6, L6, L2, L2, [-.4, .7, -.6, 1], [-.4, .7, -.6, 1], L4, L4, L4),
+    amb(s, hemiI=z(.40, .60, .70, .95, .95, .03, .03, .04, .04, .80, .80, 1), solI=z(.34, .80, 1.0, .95, .95, .40, .40, .36, .36, .9, .9, 1), entI=z(.30, .40, .55, .55, .55, .24, .24, .28, .28, .5, .5, .55), luzD=w(A, B, B, C, C, D, D, E, E, F, F, F), luna=w([-.3, .25, -.9, 1.2], L5, L5, L6, L6, L2, L2, [-.4, .7, -.6, 1], [-.4, .7, -.6, 1], L4, L4, L4),
         antorchas=round(kl(t, [(GEN_c + .25, 0), (FAR_c + .2, .85), (T_SUB_c, .85), (T_SUB_c + .3, 0), (99, 0)]), 3), lampP=round(kl(t, [(T_E6_c, 0), (GEN_c, 0), (GEN_c + .3, .8), (T_SUB_c, .8), (T_SUB_c + .3, 0), (T_ABJ_c, 0), (T_ABJ_c + .3, 1), (T_BUM, 1), (T_BUM + .1, 0)]), 3),
         selva=1, base=1, hide=["hamaca", "palH", "gramo"] + (["interior"] if t < T_ABJ_c + .05 or t > T_BUM else []), puerta=round(kl(t, [(T_ABJ_c, 1.75), (T_POR_c - .13, 1.75), (T_POR_c, 0), (T_POR_c + .05, .07), (T_POR_c + .10, 0), (99, 0)]), 3) if t > T_ABJ_c else 0)
     k = ss(T_SUB_c + .15, T_SUB_c + .6, t) * (1 - ss(T_ABJ_c + .1, T_ABJ_c + .45, t)); alto = CAM[1]
     if k > 0: amb(s, cielo={q: mez_c(a, NEG_c[q], k) for q, a in dict(top='#060d3c', mid='#113a8c', hor='#2a86ae').items()}, marI=round(1 - .30 * k, 3))
+    osc = ss(T_SUB_c + .10, T_SUB_c + .50, t) * (1 - ss(T_ABJ_c + .08, T_ABJ_c + .34, t))
+    osc = max(osc, .85 * (1 - ss(T_4 + .22, T_4 + .42, t)))      # y el picado de «a oscuras»
+    if osc > 0: amb(s, selvaO=round(OSC_MAX_c * osc, 3))
     if alto > 14: amb(s, **AIRE, dof=0)
     if T_SUB_c < t < T_ABJ_c + .3 and alto > 14: amb(s, niebla=3.4, somR=130 if alto > 90 else 90)
     if t < T_4 + .34: amb(s, avion=dict(p=AV), azul=1)
@@ -88,7 +94,7 @@ def head_c(i, k, h=1.57): return trx_c(PA_c[i], h) + (1, -1, -1)[i] * (.15 + .32
 CAB_c = [lambda t, i=i: [head_c(i, .85), 1.71, 0] for i in range(3)]
 def choque_c(t, s, i, who, K, caras, ini_, mu=1.0):
     g = (G1_c, G2_c, G3_c)[i]; l = (-1, 1, 1)[i]; Z = PA_c[i][1] + .20; t0 = g - .13; hx = head_c(i, .85); L_ = alto_c(who); an = rad(13)
-    if not ini_ < t < T_E6_c + .60: return
+    if not ini_ < t < (T_E6_c + .60 if i == 2 else G3_c + .17): return      # los dos primeros ya están fuera de cuadro: no vuelven a salir cortados
     xh = hx - l * L_ * math.sin(an)      # pies en el momento del golpe: el cuerpo va por el aire, la cara por delante
     desliza = kl(t, [(g + .22, 0), (g + .5, .10), (g + .95, .42), (g + 1.4, .55), (99, .55)]) * mu      # y luego resbala tronco abajo, despacito
     pv = 1.6
@@ -100,69 +106,76 @@ def choque_c(t, s, i, who, K, caras, ini_, mu=1.0):
         lg = dict(hip=[0, 0], L=[-l * 420 + 40, -170], R=[-l * 190, -290], rotL=40 * l, rotR=58 * l, kneeOut=.5) if t < g + .10 else dict(hip=[0, round(480 * desliza, 1)], L=[round(-70 - 120 * desliza - 110 * v), round(-150 * v - 60 * abs(u) * (1 - ss(g + .3, g + .6, t)))], R=[round(70 + 120 * desliza + 110 * v), round(-230 * v - 60 * abs(1 - u) * (1 - ss(g + .2, g + .55, t)))], rotL=round(-20 * v), rotR=round(20 * v), kneeOut=.8)
     ap = kl(t, [(g - .035, 0), (g, 1), (g + .10, .78), (g + .17, .95), (g + .45, .85), (99, .62)]); tx = trx_c(PA_c[i], 1.5); base = f[1] - .41 * desliza
     CAB_c[i] = lambda tt, c=[f[0] + math.sin(rad(ro if t >= t0 else 0)) * L_, base + L_, Z]: c
-    A = [tx - l * .02, 1.95 - .42 * desliza, Z + .02]; B = [tx + l * .10, 1.05 - .42 * desliza, Z + .02]; cerca, lejos = ("L", "R") if l < 0 else ("R", "L"); agarra = t > t0 + .07
+    B = [tx + l * .14, 1.06 - .42 * desliza, Z + .02]; cerca, lejos = ("L", "R") if l < 0 else ("R", "L"); agarra = t > t0 + .07
     toc = TOC_c[i]
     pj(s, who, who + ("sinA" if who == "s02" and t >= g else ""), f, dict(rap=1.6, c=[(0, caras[0]), (g - .05, caras[1]), (g + .42, caras[2]), (toc, "k_susto"), (toc + .22, caras[3])],
-        **{cerca: [(0, (.52 * l, 1.34)), (t0 - .25, (.62 * l, 1.44))] + ([(t0, anca(A))] if agarra else []), lejos: [(0, (.20 * l, 1.22)), (t0 - .3, (.34 * l, 1.34))] + ([(t0, anca(B))] if agarra else [])},
+        **{cerca: [(0, (.52 * l, 1.34)), (t0 - .25, (.62 * l, 1.44))] + ([(t0, anca(B))] if agarra else []), lejos: [(0, (.20 * l, 1.22)), (t0 - .3, (.34 * l, 1.34)), (t0, (-.30 * l, 1.30)), (g + .03, (-.78 * l, 1.66)), (g + .22, (-.66 * l, 1.30)), (g + .40, (-.74 * l, 1.52)), (toc, (-.52 * l, 1.20)), (toc + .18, (-.60 * l, 1.36)), (toc + .5, (-.44 * l, .90))]},
         le=[(0, 6 * l), (t0, 3 * l), (g + .3, 0)], ti=[(0, -4 * l), (t0, 4 * l), (g + .05, -3 * l), (g + .5, 5 * l), (toc, -6 * l), (toc + .25, 4 * l)], lk=[(0, (.7 * l, .2)), (g + .3, (-.3 * l, .2)), (toc - .15, (-.2 * l, .8)), (toc + .2, (-.6 * l, 0))], imp=[(g, .10), (toc, -.13)]),
         legs=lg, rot=round(ro, 2), noContacto=1 if t > t0 else None, n2=dict(ex=OJ, apl=[l, round(ap, 3)]), oL=NO_c, oR=NO_c)
 def golpazos_c(t, s):
     hx = [head_c(i, .85) for i in range(3)]
     # 1: el barbudo entra por la derecha · 2: el del casco viene de frente desde el búnker · 3: el del tupé cruza al fondo, da la vuelta a ciegas y llega el primero a la cámara
-    choque_c(t, s, 0, "s02", [(T_4 + .05, 3.3, 5.7), (G1_c + .02, hx[0] + .55, 6.0)], ("k_miedo", "k_esfuerzo", "k_deadpan", "k_mareado"), T_4 + .25)
-    choque_c(t, s, 1, "s07", [(T_4, -.9, .6), (T_4 + .55, -1.0, 2.0), (G2_c - .02, hx[1] - .55, 5.25)], ("k_panico", "k_esfuerzo", "k_triste", "k_mareado"), T_4 + .25)
-    choque_c(t, s, 2, "s18", [(T_4, 2.6, 2.0), (G1_c - .05, .2, 2.4), (G1_c + .30, -1.35, 3.3), (G3_c - .02, hx[2] - .60, 7.4)], ("k_miedo", "k_esfuerzo", "k_susto", "k_mareado"), T_4 + .25, .45)
+    choque_c(t, s, 0, "s02", [(T_4 + .05, 3.3, 5.7), (G1_c + .02, hx[0] + .55, 6.0)], ("k_miedo", "k_esfuerzo", "k_deadpan", "k_mareado"), T_4 + .05)
+    choque_c(t, s, 1, "s07", [(T_4, -.9, .6), (T_4 + .55, -1.0, 2.0), (G2_c - .02, hx[1] - .55, 5.25)], ("k_panico", "k_esfuerzo", "k_triste", "k_mareado"), T_4 + .05)
+    choque_c(t, s, 2, "s18", [(T_4, 2.6, 2.0), (G1_c - .05, .2, 2.4), (G1_c + .30, -1.35, 3.3), (G3_c - .02, hx[2] - .60, 7.4)], ("k_miedo", "k_esfuerzo", "k_susto", "k_mareado"), T_4 + .05, .45)
     if t >= G1_c:      # el antifaz sale volando hacia la cámara
         y = t - G1_c; A = [hx[0], 2.05, 6.1]; d = .95; p = arco(t, G1_c, G1_c + d, A, [1.15, .10, 8.0], 1.0)
         if y < d: suelto(s, "antifaz_c", "antifaz", p, -24 - 420 * y, .9, plano=1, zBias=1.5)
     for i, (w, K) in enumerate((("s12", [(T_4, -2.6, -1.5), (G1_c + .2, -.9, .2), (G2_c + .2, 1.2, .8), (T_E6_c + .3, 3.6, 0)]), ("s16", [(T_4 + .1, 2.4, -2.2), (G1_c + .3, .9, -1.4), (G2_c + .3, -.8, -.4), (T_E6_c + .3, -3.0, 0)]))):      # al fondo, dos más andan a tientas
-        if T_4 + .25 < t < T_E6_c + .2: q, lg, ww, k = va(w, t, K, 210, 130); d = 1 if w == "s12" else -1; r = math.sin(t * 8 + i); pj(s, w, w + "f", [q[0], .05 * k, q[1]], dict(rap=1.3, c=[(0, "k_miedo"), (G2_c, "k_susto")], L=[(0, (.30 * d - .18, 1.30 + .1 * r))], R=[(0, (.30 * d + .18, 1.34 - .1 * r))], le=[(0, 7 * d)], ti=[(0, -5 * d + 3 * r)], lk=[(0, (.5 * d, .2))]), legs=lg, n2=dict(ex=OJ), oL=NO_c, oR=NO_c)
+        if T_4 + .05 < t < T_E6_c + .2: q, lg, ww, k = va(w, t, K, 210, 130); d = 1 if w == "s12" else -1; r = math.sin(t * 8 + i); pj(s, w, w + "f", [q[0], .05 * k, q[1]], dict(rap=1.3, c=[(0, "k_miedo"), (G2_c, "k_susto")], L=[(0, (.30 * d - .18, 1.30 + .1 * r))], R=[(0, (.30 * d + .18, 1.34 - .1 * r))], le=[(0, 7 * d)], ti=[(0, -5 * d + 3 * r)], lk=[(0, (.5 * d, .2))]), legs=lg, n2=dict(ex=OJ), oL=NO_c, oR=NO_c)
 # ================= FRASE 9 (2.ª mitad) y 10: EL CARRO DE LOS FAROLES Y LA ESTAMPIDA =================
 CA_c = pie3(C6_c, 226, 5.05); GE_c = pie3(C6_c, 236, 5.7)
-def carX_c(t): return kl(t, [(T_E6_c - .10, -2.9), (GEN_c + .08, .10), (GEN_c + .22, -.05), (GEN_c + .34, 0), (99, 0)])      # el carro entra rodando, se pasa un pelo y se asienta
-COLA_c = [("s05", 660, 5.35, (.36, .98), "k_contento"), ("s16", 846, 6.55, (.38, 1.12), "k_contento"), ("s03", 1000, 7.6, (.40, 1.08), "k_sorpresa"), ("s12", 1165, 8.2, (.38, 1.2), "k_contento"), ("s11", 1320, 8.6, (.38, 1.2), "k_sorpresa"), ("s09", 1465, 8.8, (.38, 1.2), "k_contento"), ("s01", 1600, 8.9, (.38, 1.25), "k_contento")]
-NC_c = len(COLA_c); HP_c = .10; DK_c = .135; T0P_c = REP_c - .12      # cadena: lo que tarda cada pase · cada cuánto sale un farol · el primero
+def carX_c(t): return kl(t, [(T_E6_c - .24, -2.9), (GEN_c + .08, .10), (GEN_c + .22, -.05), (GEN_c + .34, 0), (99, 0)])      # el carro entra rodando, se pasa un pelo y se asienta
+COLA_c = [("s05", 660, 5.35, (.36, .98), "k_contento"), ("s16", 846, 6.55, (.38, 1.12), "k_contento"), ("s03", 1000, 7.6, (.40, 1.08), "k_sorpresa"), ("s12", 1165, 8.2, (.38, 1.2), "k_contento"), ("s11", 1320, 8.6, (.38, 1.2), "k_sorpresa"), ("s09", 1465, 8.8, (.38, 1.2), "k_contento"), ("s01", 1665, 8.5, (.38, 1.25), "k_contento")]
+NC_c = len(COLA_c); HP_c = .125; DK_c = .20; T0P_c = REP_c - .12; NF_c = NC_c - 1      # cadena: lo que tarda cada pase · cada cuánto sale un farol · el primero
 def sale_c(k): return T0P_c + DK_c * k      # el farol k sale del carro…
 def llega_c(k, j): return sale_c(k) + HP_c * (j + 1)      # …y pasa por las manos del soldado j
-def dueno_c(j): return NC_c - 1 - j      # el que se queda el soldado j (el último de la cola, el primero)
+def dueno_c(j): return NF_c - 1 - j      # el que se queda el soldado j (el último de la cola, el primero)
+T_ROB_c = llega_c(0, 5) + .04      # al último no le llega: alarga las manos… y nada
+T_CAR_c = T_ROB_c + .55      # uno se alumbra la cara con el suyo
+def tuyo_c(i): return llega_c(dueno_c(i), i) if i < NF_c else 99
+lim_c = lambda L: [q for q in L if q[0] < 90]
 def farol_c(s, id, q, e, rot=0, a=1): suelto(s, "fa" + id + "_c", "farolL", q, rot, e, plano=1, zBias=.55, sinLuz=1)
 def huye_c(who, t, f0, i, xf, t1, d, via=None):
     d = math.hypot(xf - f0[0], 6.6 - f0[2]) / 6.3      # da un respingo y sale corriendo HACIA la cámara, farol en alto
     if t < t1: return f0, None, hop((t - t1 + .16) / .16) * .16 * (t > t1 - .16), 0, False
     K = [(t1, f0[0], f0[2])] + ([(t1 + d * .42, via[0], via[1])] if via else []) + [(t1 + d, xf, 6.6)]; q, lg, w, k = va(who, t, K, 240, 170); return [q[0], 0, q[1]], lg, .09 * abs(w), w, True
 def colas_c(t, s):
-    if not T_E6_c - .12 < t < T_SUB_c + .7 or CAM[1] > 16: return
+    if not T_E6_c - .26 < t < T_SUB_c + .7 or CAM[1] > 16: return
     cx = carX_c(t); enc = int(22 * lin(T_E6_c - .02, GEN_c + .30, t) ** 1.2 + .5)      # los faroles del carro se van encendiendo uno a uno: de ahí sale la luz
     amb(s, carro=dict(p=[round(CA_c[0] + cx, 4), 0, CA_c[2]], ry=.10, s=.80, enc=enc, luz=round(.62 * enc / 22 * (1 - ss(T_SUB_c, T_SUB_c + .5, t)), 3)))
     sale = un(C6_c, 380, 1040, 5.1); sus = SIL_c + .10; PS = []
     for i, (w, x, z, m, c) in enumerate(COLA_c):
-        f0 = pie3(C6_c, x, z); ent = T_E6_c - .05 + .05 * i; tl = llega_c(dueno_c(i), i); xf = (.08, 1.45, 1.9, .55, 2.3, 1.4, 2.0)[i]; f, lg, y, ww, co = huye_c(w, t, f0, i, xf, T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])
+        f0 = pie3(C6_c, x, z); ent = T_E6_c - .22 + .05 * i; tl = tuyo_c(i); xf = (2.0, 1.25, 2.5, .75, 2.8, 2.0, 2.6)[i]; f, lg, y, ww, co = huye_c(w, t, f0, i, xf, T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])
         if t < ent + .60: q, lg, ww, k = va(w, t, [(ent, f0[0] + 2.6, f0[2] + .2), (ent + .60, f0[0], f0[2])], 220, 140); f = [q[0], 0, q[1]]
         y += salto_c(t, tl, .22, .12) + salto_c(t, sus + .03 * i, .24, .18) + salto_c(t, T_CLA_c + .02 * i, .2, .12)
-        sube = ss(T_ECH_c, T_ECH_c + .25, t) * (.55 if co else 0); b = m[1] + (.08 * math.sin(t * 9 + i) if t > tl + .2 else 0) + sube; PS.append((f, y, manoP_c([f[0], f[1] + y, f[2]], m[0] + .03 * math.sin(t * 7 + i * 2), b), tl, f0, m))
+        sube = ss(T_ECH_c, T_ECH_c + .25, t) * (.55 if co else 0); b = m[1] + (.08 * math.sin(t * 9 + i) if t > tl + .2 else 0) + sube; ca = ss(T_CAR_c, T_CAR_c + .14, t) * (1 - ss(sus, sus + .12, t)) if i == 2 else 0; b += .14 * ca; PS.append((f, y, manoP_c([f[0], f[1] + y, f[2]], lerp(m[0], .04, ca) + .03 * math.sin(t * 7 + i * 2), b), tl, f0, m))
     for i, (w, x, z, m, c) in enumerate(COLA_c):
-        f, y, P, tl, f0, m = PS[i]; ent = T_E6_c - .05 + .05 * i; co = t >= T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i]; lg = None; ww = 0
+        f, y, P, tl, f0, m = PS[i]; ent = T_E6_c - .22 + .05 * i; co = t >= T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i]; lg = None; ww = 0
         if t < ent + .60: lg = va(w, t, [(ent, f0[0] + 2.6, f0[2] + .2), (ent + .60, f0[0], f0[2])], 220, 140)[1]
-        if co: lg = huye_c(w, t, f0, i, (.08, 1.45, 1.9, .55, 2.3, 1.4, 2.0)[i], T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])[1]
-        pasa = [llega_c(k, i) for k in range(NC_c - i)]; L_ = [(0, (-.1, 1.22)), (ent + .5, (-.30, .90))]; R_ = [(0, (.30, 1.24)), (ent + .55, (.34, .90))]; ti = [(0, -5), (ent + .6, 4)]
+        if co: lg = huye_c(w, t, f0, i, (2.0, 1.25, 2.5, .75, 2.8, 2.0, 2.6)[i], T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])[1]
+        pasa = [llega_c(k, i) for k in range(NF_c - i)] or [T_ROB_c]; L_ = [(0, (-.1, 1.22)), (ent + .5, (-.30, .90))]; R_ = [(0, (.30, 1.24)), (ent + .55, (.34, .90))]; ti = [(0, -5), (ent + .6, 4)]
         for n, a in enumerate(pasa):      # de mano en mano: lo coge con la izquierda, se gira y lo suelta con la derecha
             L_ += [(a - .09, (-.56, 1.24 + .06 * (n % 2))), (a + .01, (.02, 1.10))]; R_ += [(a - .05, (.04, 1.08)), (a + .04, (.58, 1.22 - .05 * (n % 2)))]; ti += [(a - .09, -8), (a + .02, 8)]
         en = t > tl - .03; r = (.6 if i % 2 else -.5); R_ += [(tl, anca(P))] if en else []; L_ += [(tl + .18, (-.44, 1.34)), (tl + .5, (-.34, .88)), (sus + .04 * i, (-.50, 1.66)), (T_CLA_c, (-.40, 1.15)), (T_ECH_c, (-.52, 1.75 + .1 * (i % 2)))]
-        pj(s, w, w, f, dict(rap=1.5, c=[(0, "k_miedo"), (pasa[0] - .1, "k_sorpresa"), (tl + .06, c), (sus + .04 * i, "k_susto"), (T_CLA_c + .02, "k_sorpresa"), (T_ECH_c - .02, "k_panico" if i % 3 else "k_histerico")], L=L_, R=R_,
-            le=[(0, -9), (ent + .6, 3), (tl, 6), (tl + .2, -3), (sus + .04 * i, -7), (T_CLA_c, 6), (T_ECH_c, -5), (T_ECH_c + .1, 5 - 10 * (i % 2))], ti=ti + [(tl, 9), (tl + .35, -6), (ESA_c + .1 * i, 7), (sus + .04 * i, -11), (T_CLA_c, 9), (T_ECH_c, -8 + 16 * (i % 2))], lk=[(0, (-.8, .1)), (tl + .05, (.6, -.2)), (tl + .4, (r, 0)), (ESA_c, (-r, .1)), (sus + .04 * i, (-.2, .95)), (T_CLA_c - .05, (-.3, -.8)), (T_CLA_c + .14, (.7 - 1.4 * (i % 2), 0)), (T_ECH_c, (0, 0))], imp=[(tl, -.07), (sus + .04 * i, .09), (T_CLA_c + .2, -.06), (T_ECH_c, .09)]),
+        solo = i == NF_c; C_ = [(0, "k_miedo"), (pasa[0] - .1, "k_contento" if solo else "k_sorpresa"), (tl + .06, c)] + ([(T_ROB_c + .12, "k_sorpresa"), (T_ROB_c + .34, "k_triste")] if solo else [(T_CAR_c, "k_burla")] if i == 2 else [(T_CAR_c + .05 + .07 * i, ("k_contento", "k_burla", c, "k_sorpresa", "k_contento", "k_pillo")[i])])
+        if solo: L_ = L_[:2] + [(T_ROB_c, (.42, 1.30)), (T_ROB_c + .14, (-.34, 1.36)), (T_ROB_c + .34, (-.50, 1.22)), (T_CAR_c + .1, (-.36, .86))] + L_[-5:]; R_ = R_[:2] + [(T_ROB_c, (-.05, 1.16)), (T_ROB_c + .14, (.40, 1.36)), (T_ROB_c + .34, (.56, 1.22)), (T_CAR_c + .1, (.38, .86)), (sus + .04, (.50, 1.60)), (T_ECH_c, (.52, 1.70))]; ti = ti[:2] + [(T_ROB_c, -9), (T_ROB_c + .3, 8), (T_CAR_c, -8)]
+        L_, R_, C_, ti = lim_c(L_), lim_c(R_), lim_c(C_), lim_c(ti)
+        pj(s, w, w, f, dict(rap=1.5, c=C_ + [(sus + .04 * i, "k_susto"), (T_CLA_c + .02, "k_sorpresa"), (T_ECH_c - .02, "k_panico" if i % 3 else "k_histerico")], L=L_, R=R_,
+            le=lim_c([(0, -9), (ent + .6, 3), (tl, 6), (tl + .2, -3)]) + [(sus + .04 * i, -7), (T_CLA_c, 6), (T_ECH_c, -5), (T_ECH_c + .1, 5 - 10 * (i % 2))], ti=ti + lim_c([(tl, 9), (tl + .35, -6)]) + [(ESA_c + .1 * i, 7), (sus + .04 * i, -11), (T_CLA_c, 9), (T_ECH_c, -8 + 16 * (i % 2))], lk=lim_c([(0, (-.8, .1)), (tl + .05, (.6, -.2)), (tl + .4, (r, 0))]) + ([(T_ROB_c + .12, (-.1, -.9)), (T_ROB_c + .42, (-.7, -.3))] if solo else [(ESA_c, ((.9, .1) if i > 2 else (-r, .1)))]) + [(sus + .04 * i, (-.2, .95)), (T_CLA_c - .05, (-.3, -.8)), (T_CLA_c + .14, (.7 - 1.4 * (i % 2), 0)), (T_ECH_c, (0, 0))], imp=lim_c([(tl, -.07)]) + [(sus + .04 * i, .09), (T_CLA_c + .2, -.06), (T_ECH_c, .09)]),
             legs=lg, air=max(0, y), noContacto=1 if co else None, n2=dict(ex=OJ), oL=NO_c, oR=NO_c)
         if t >= tl: farol_c(s, w, P, 1.18 * (1 + .45 * golpe(t, tl, 9, 26)), 10 * math.sin(t * 8 + i) + (16 * math.sin(t * 19 + i) if co else 0))
         if co and i < 3: s.ex["focos"].append([r3(P), '#ffae50', 7, 5])
-    for k in range(NC_c):      # los faroles que van de mano en mano
-        j1 = NC_c - 1 - k; a = sale_c(k)
+    for k in range(NF_c):      # los faroles que van de mano en mano
+        j1 = NF_c - 1 - k; a = sale_c(k)
         if not a <= t < llega_c(k, j1): continue
         v = (t - a) / HP_c; j = int(v); u = v - j; n = COLA_c; de = sale if j == 0 else [(p + q) / 2 for p, q in zip(PS[j - 1][2], manoP_c(PS[j - 1][0], 0, 1.1))]; al = PS[j][2] if j == j1 else [(p + q) / 2 for p, q in zip(PS[j][2], manoP_c(PS[j][0], 0, 1.1))]; Q = [lerp(p, q, u * u * (3 - 2 * u)) for p, q in zip(de, al)]; Q[1] += .22 * 4 * u * (1 - u); farol_c(s, COLA_c[j1][0], Q, 1.25, 26 * math.sin(v * pi)); s.ex["focos"].append([r3(Q), '#ffae50', 8, 5])
     # el general: empuja el carro y va sacando faroles
-    f0 = GE_c; t1 = T_ECH_c + .04; f, lg, y, ww, co = huye_c("ge", t, f0, 0, .98, t1, .74, via=(.72, -.55))
-    if t < GEN_c + .5: K = [(a, GE_c[0] + carX_c(a), GE_c[2]) for a in [T_E6_c - .10 + .06 * j for j in range(16)]]; q, lg, ww, k = va("ge", t, K, 170, 110); f = [q[0], 0, q[1]]
+    f0 = GE_c; t1 = T_ECH_c + .04; f, lg, y, ww, co = huye_c("ge", t, f0, 0, .15, t1, .74, via=(.70, -.55))
+    if t < GEN_c + .5: K = [(a, GE_c[0] + carX_c(a), GE_c[2]) for a in [T_E6_c - .24 + .06 * j for j in range(16)]]; q, lg, ww, k = va("ge", t, K, 170, 110); f = [q[0], 0, q[1]]
     L_, R_, le, ti, lk = [(0, (-.30, .96)), (GEN_c + .1, (-.60, 1.0))], [(0, (.52, .92)), (GEN_c + .10, (.44, 1.30))], [(0, 12), (GEN_c + .08, -8)], [(0, -5), (GEN_c + .1, 7)], [(0, (.7, 0))]
-    for i in range(NC_c): l = sale_c(i); L_ += [(l - .05, (-.46 - .08 * (i % 2), .92 + .2 * (i % 2)))]; R_ += [(l - .07, (.36, .88)), (l + .01, (.66, 1.30 + .07 * (i % 3)))]; le += [(l - .07, -3), (l + .01, 6)]; ti += [(l - .07, 6), (l + .01, -7)]; lk += [(l - .07, (.1, -.6)), (l + .01, (.8, .1))]
-    z5 = sale_c(NC_c - 1); sus = SIL_c + .06; P = manoP_c([f[0], f[1] + y, f[2]], .62, 1.06 + .05 * math.sin(t * 7) + .6 * ss(t1, t1 + .25, t)); g0 = z5 + .22
+    for i in range(NF_c): l = sale_c(i); L_ += [(l - .05, (-.46 - .08 * (i % 2), .92 + .2 * (i % 2)))]; R_ += [(l - .07, (.36, .88)), (l + .01, (.66, 1.30 + .07 * (i % 3)))]; le += [(l - .07, -3), (l + .01, 6)]; ti += [(l - .07, 6), (l + .01, -7)]; lk += [(l - .07, (.1, -.6)), (l + .01, (.8, .1))]
+    z5 = sale_c(NF_c - 1); sus = SIL_c + .06; P = manoP_c([f[0], f[1] + y, f[2]], .62, 1.06 + .05 * math.sin(t * 7) + .6 * ss(t1, t1 + .25, t)); g0 = z5 + .22
     R_ += [(z5 + .12, (.50, .86)), (g0, anca(P) if t >= g0 else (.5, .9))]; L_ += [(z5 + .2, (-.46, 1.26)), (ESA_c + .1, (-.50, .92)), (sus, (-.58, 1.62)), (T_CLA_c, (-.5, 1.1)), (t1, (-.62, 1.70))]
     pj(s, "ge", "ge", f, dict(rap=1.5, c=[(0, "k_esfuerzo"), (GEN_c + .10, "k_orgullo"), (sus, "k_susto"), (T_CLA_c + .02, "k_sorpresa"), (t1 - .04, "k_panico")], L=L_, R=R_, le=le + [(z5 + .3, -4), (ESA_c + .2, 4), (sus, -8), (T_CLA_c, 7), (t1, -5), (t1 + .2, 4)], ti=ti + [(z5 + .3, 6), (ESA_c + .15, -6), (sus, -9), (T_CLA_c, 8), (t1, -7), (t1 + .25, 7)], lk=lk + [(z5 + .3, (.3, 0)), (ESA_c + .2, (-.3, .1)), (sus, (.2, .95)), (T_CLA_c - .05, (.3, -.8)), (T_CLA_c + .14, (.8, 0)), (t1, (0, 0))], imp=[(GEN_c + .10, -.06), (sus, .09), (t1, .10)]),
         legs=lg, air=max(0, y + salto_c(t, sus, .24, .16)), noContacto=1 if co else None, oL=NO_c, oR=NO_c)
@@ -189,37 +202,39 @@ def chispa_c(t, s):      # la cámara sube detrás de una chispa del farol del g
     v = u; d = 2.7 + 3.2 * v; s.ob.append(dict(k="brillo", p=r3(un(CAM, 540 + (190 * (1 - v) + 40) * math.sin(v * 9.5), lerp(1180, 820, ss(0, .35, v)) - 330 * ss(.45, 1, v), d)), s=round(.34 * (1 - ss(.55, .95, u)) * d / 3, 3), o=round(.16 * (1 - ss(.30, .55, u)), 3), c="#ff9a30"))
     if .06 < u < .52:
         k = ss(.06, .14, u) * (1 - ss(.42, .52, u)); amb(s, matas=[[round(q, 3) for q in un(CAM, 540 + (1 if j % 2 else -1) * (760 - 200 * H(j, 3)) * (1 + .5 / d), 960 + 1900 * (H(j, 2) - .5), d)] + [round(.44 * k, 3), round(H(j, 4) * 6, 2), round(H(j, 5) * 6, 2), round(H(j, 6) * 6, 2), [2, 3][j % 2]] for j in range(16) for d in [((H(j, 1) - u * 5) % 1) * 2.4 + .6]])
-NL_c = 300; KL_c = 11
-def caminos_c():      # cada farol: camino, lo lejos que empieza, su hueco delante de la puerta, su hora de encenderse
-    r = random.Random(12); L = []
-    for i in range(NL_c): L.append([i % KL_c, 9 + 88 * (((i // KL_c) + r.random()) / (NL_c / KL_c)) ** 1.1, r.uniform(-1, 1), r.random() * 6.28, r.random(), r.uniform(.8, 1.25), r.uniform(-1, 1)])
-    L.sort(key=lambda q: q[1]); n = 0; H_ = []      # huecos de la puerta: apretados y en desorden, los que empiezan más cerca llegan antes
-    for i in range(NL_c): R = .62 * math.sqrt((i + 1.5) * 2 / pi) * .92; a = (i * 2.39996) % pi; H_.append([R * math.cos(a) * 1.18 + r.uniform(-.28, .28), -4.7 + R * math.sin(a) + r.uniform(-.28, .28)])
-    for q, h in zip(L, H_): q.append(h)
-    r.shuffle(L); return L
-LU_c = caminos_c()
-def sitio_c(k, R):      # el camino k, a R metros de la puerta: serpentea entre las palmeras
-    a = k / KL_c * 2 * pi + .35 * math.sin(k * 2.3) + .2; A = min(1, R / 30); b = a + .55 * math.sin(k * 1.7 + 1) * (R / 80) + (.34 * math.sin(R * .17 + k * 2.1) + .13 * math.sin(R * .41 + k)) * (.35 + .65 * A); return R * math.cos(b), -4.5 + R * math.sin(b) * (1 if math.sin(b) > 0 else .82)
+MA_c = [[round(15.5 * math.sqrt(H(j, 41)) * math.cos(j * 2.4), 2), round(.2 + 1.6 * H(j, 42), 2), round(2 + 13 * math.sqrt(H(j, 41)) * math.sin(j * 2.4), 2), round(3.2 + 1.8 * H(j, 43), 2), 0, round(6 * H(j, 44), 2), 0, j % 2] for j in range(120)]      # copas encima del claro (las mismas del tramo 5): desde lo alto no se ve la base
+# Los MISMOS trescientos del tramo 5 (CAM_a2), por los mismos caminos y a la misma puerta (DI_a2): allí se cuentan desde el avión y aquí desde encima de la selva
+def g_c(t): return max(0, kl(t, [(T_W_c, 1), (T_W_c + .22, .93), (T_BOM_c, .50), (NOH_c, .30), (NOH_c + .32, .13), (T_CON_c - .06, 0), (99, 0)]))
+def luz_c(q, i, t, t0):      # dónde va el farol q en el instante t → x, z, cerca de la puerta 0..1
+    R = q["R0"] * g_c(t) ** q["ve"]; b = q["a"] + .75 * math.sin(q["k"] * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + q["k"]); m = .55 * min(3.4, .6 + R / 30); w = ss(15, 3, R); al = (1 + .22 * math.sin(3 * q["q"][0] + 1) * w) * 8.5 * q["q"][1]
+    return R * math.cos(b) + lerp(q["dx"] * m, al * math.cos(q["q"][0]), w) + .3 * math.sin(t * 13 + i), R * math.sin(b) + lerp(q["dz"] * m, al * math.sin(q["q"][0]), w) + .3 * math.sin(t * 11 + 2.3 * i) + DI_a2[2], w
 def faroles_c(t, s):
+    if CAM[1] > 14: k = ss(16, 40, CAM[1]); amb(s, matas=(s.ex.get("matas") or []) + [q[:3] + [round(q[3] * k, 2)] + q[4:] for q in MA_c])
     if not T_L1_c - .02 < t < T_ABJ_c + .5 or CAM[1] < 6: return
-    F = []; cer = ss(150, 55, CAM[1]); vis = ss(8, 24, CAM[1]); suel = ss(14, 34, CAM[1])
-    for i, (k, R0, j, fa, e, ve, j2, hu) in enumerate(LU_c):
-        t0 = T_L1_c if i == 0 else T_L2_c if i == 1 else T_L2_c + .12 + .55 * (i / NL_c) ** .75 + .05 * e; en = ss(t0, t0 + .07, t)
-        if en < .02: continue
-        g = kl(t - .10 * e, [(T_L1_c + .15, 1), (SIG_c, .93), (T_BOM_c, .66), (NOH_c, .40), (NOH_c + .35, .17), (T_ABJ_c + .05, .0), (99, 0)]); R = R0 * g ** ve; x, z = sitio_c(k, R + 1.5); q = ss(13, 2.5, R); x += j * (.6 + .018 * R); z += j2 * (.6 + .018 * R); x = lerp(x, hu[0], q) + .22 * math.sin(t * 15 + fa); z = lerp(z, hu[1], q) + .22 * math.cos(t * 13 + fa); pa = 1 - q
-        f = en * (.80 + .14 * math.sin(t * 11 + fa) + .9 * golpe(t, t0 + .05, 7, 12)) * vis * (1 if i > 1 or t > SIG_c else 1.5) * (.50 + .50 * pa); hp = lerp(50, 70, cer) * (.62 + .38 * pa); np = lerp(13, 21, cer) * (.80 + .2 * pa)
-        F.append([round(x, 2), round(z, 2), round(min(1.3, f), 3), round(lerp(3.2, 5.0, pa), 1), round(hp, 1), round(np, 1), round((.028 + lerp(.34, .13, cer) * pa ** 2) * en * suel, 3)])
-    c = ss(NOH_c, T_ABJ_c, t); F.append([0, -3.4, 0, 13, 1, 1, round(.26 * c * suel, 3)])      # y un resplandor cálido, suave, debajo de todos
-    amb(s, faroles=F, farolesO=dict(sube=round(lerp(.12, .25, cer), 3)))
+    t = par_c(t); F, E = [], []; cer = ss(150, 50, CAM[1]); vis = ss(8, 24, CAM[1]); suel = ss(14, 30, CAM[1]); ap = ss(NOH_c - .1, T_CON_c - .05, t)
+    for i, q in enumerate([dict(k=3, a=2.75, R0=40, u=.1, dx=0, dz=0, ve=1, q=(1, .3), e=0), dict(k=7, a=.55, R0=62, u=.1, dx=0, dz=0, ve=1, q=(2, .5), e=0)] + CAM_a2[1:]):
+        t0 = (T_L1_c, T_L2_c)[i] if i < 2 else T_W_c + .40 * (.88 * q["u"] + .12 * q["e"]); y = t - t0; en = ss(0, .05, y)      # la OLA: de la puerta hacia los bordes
+        if y <= 0: continue
+        x, z, w = luz_c(q, i, t, t0); gp = math.exp(-9 * y); solo = (1 - ss(T_W_c, T_W_c + .2, t)) if i < 2 else 0; f = en * (.86 + .16 * math.sin(t * 14 + i * 2.1) + 1.1 * gp + .5 * solo) * vis * lerp(.62 + .62 * H(i, 61), .95, w)
+        F.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(6.5, 4.5, w), 1), round(lerp(lerp(38, 62, cer), lerp(38, 84, cer), w) * (1 + .9 * gp + .8 * solo), 1), round(lerp(lerp(13, 21, cer), lerp(13, 25, cer), w) * (1 + .5 * gp + .5 * solo), 1), round(en * lerp(lerp(.60, .34, cer), .07, w) * suel, 3)])
+        if i > 1 and w < .9:      # la estela: por donde acaba de pasar
+            for n in (1, 2, 3):
+                v = .030 * n
+                if y > v: X, Z, _ = luz_c(q, i, t - v, t0); E.append([round(X, 2), round(Z, 2), round(min(1, f) * (.62, .36, .18)[n - 1] * (1 - w), 3), 1, round(lerp(26, 42, cer), 1), round(lerp(10, 15, cer) * (1 - .18 * n), 1), 0])
+    u = (t - T_W_c) / .46      # el frente de la ola enciende las copas
+    if 0 < u < 1: F += [[round(R * math.cos(b), 1), round(R * math.sin(b) + DI_a2[2], 1), 0, 13, 1, 1, round(.26 * ss(0, .15, u) * (1 - u) ** .5, 3)] for j in range(44) for b in [j / 44 * 2 * pi] for R in [10 + lerp(88, 150, max(0, math.sin(b))) * u ** .85]]
+    F.append([DI_a2[0], DI_a2[2], 0, round(lerp(16, 26, ap), 1), 1, 1, round((.08 * ss(T_W_c + .3, CAE_c, t) + .20 * ap) * suel, 3)]); gr = ss(T_BOM_c, T_CON_c - .05, t) * vis
+    if gr > 0: F += [[DI_a2[0], DI_a2[2], round(.34 * gr, 3), 1, round(lerp(260, 1150, gr)), 1, 0], [DI_a2[0], DI_a2[2], round(.34 * gr, 3), 1, round(lerp(140, 620, gr)), 1, 0]]      # el resplandor crece en las copas según llegan
+    amb(s, faroles=F + E, farolesO=dict(sube=round(lerp(.15, .25, cer), 3)))
 def bomba_c(t, s):
     t0 = T_BOM_c
     if not t0 <= t < T_BUM: return
-    t2 = NOH_c + .28; caida = lambda t: lerp(HB_c(T_ABJ_c), 1.5, lin(T_ABJ_c, T_BUM, t) ** 1.25)
+    tq = t; t = par_c(t); t2 = T_BOM_c + .80; caida = lambda t: lerp(HB_c(T_ABJ_c), 1.5, lin(T_ABJ_c, T_BUM, t) ** 1.25)
     if t < t2:      # entra por arriba, enorme, rozando la cámara, y la cámara se va detrás
-        q = pr(c3_c(t2), [0, HB_c(t2), -5]); x, y, z = kl(t, [(t0, [1500, -1500, 1.25]), (t0 + .10, [1120, -260, 1.55]), (t0 + .22, [760, 560, 2.15]), (t0 + .36, [590, 800, 3.1]), (t2, list(q[:3]))]); p = un(CAM, x, y, z); rx = kl(t, [(t0, 2.5), (t0 + .4, 1.95), (t2, pi / 2)]); p = mix(p, [0, HB_c(t), -5], ss(t2 - .22, t2, t))
-    elif t < T_ABJ_c: p = [0, HB_c(t), -5]; rx = pi / 2
+        q = pr(c3_c(t2), [0, HB_c(t2), -5]); x, y, z = kl(t, [(t0, [1420, -1300, 1.25]), (t0 + .08, [1080, -160, 1.5]), (t0 + .18, [860, 420, 2.1]), (t0 + .32, [740, 430, 3.2]), (t2, list(q[:3]))]); p = un(CAM, x, y, z); rx = kl(t, [(t0, 2.5), (t0 + .4, 1.95), (t2, pi / 2)])
+    elif tq < T_ABJ_c: p = [0, HB_c(t), -5]; rx = pi / 2
     else: u = lin(T_ABJ_c, T_BUM, t); p = [0, caida(t), -5 + 1.1 * ss(.2, .9, u)]; rx = pi / 2
-    amb(s, bomba=dict(p=r3(p), r=[round(rx + .03 * math.sin(t * 9), 4), 0, round(.5 + 1.1 * (t - t0), 4)], mundo=1))
+    amb(s, bomba=dict(p=r3(p), r=[round(rx + .03 * math.sin(t * 9), 4), 0, round(.5 + 9 * (t - t0), 4)], mundo=1))
     if CAM[1] > 20: s.ex["focos"] += [[[p[0] + .9, p[1] + 2.2, p[2] + 1.6], '#9cc4ff', 13, 6], [[p[0] - 1.3, p[1] + .6, p[2] + 1.0], '#7fa8ff', 8, 5], [[p[0] - .5, p[1] - 2.3, p[2] + 1.0], '#ffb050', round(15 * ss(CAE_c, NOH_c, t), 2), 6]]
     elif t > T_POR_c: s.ex["focos"] += [[[p[0] + .8, p[1], p[2] + 1.4], '#9cc4ff', 9, 5]]
 # ================= LA PUERTA, EL SILENCIO Y EL ¡BUM! =================
@@ -308,9 +323,9 @@ MI_c, MIG_c, AQ_c, ENC_c, NAD_c, F15_c = ini(15), tw(15, "general"), tw(15, "aqu
 LU1_c, LU2_c, LU3_c = fot(DEN_c + .12), fot(DEN_c + .60), fot(GE6_c + .16)      # se encienden los tres faroles
 T_APA_c = fot(F15_c + .20)      # y se apaga
 C7_c = V8((.05, 2.50, 3.9), (.05, 1.50, -3), 54)
-c7_c = kc((T_C2, V8((-.16, 2.20, 2.72), (-.06, 1.28, -3), 50)), (LU1_c + .2, V8((-.18, 2.22, 2.70), (-.08, 1.28, -3), 50)), (PRE_c + .1, V8((-.02, 2.46, 3.52), (.0, 1.40, -3), 53)), (VEN_c, V8((-.16, 2.42, 3.28), (-.08, 1.42, -3), 52)), (F14_c, V8((-.10, 2.38, 3.10), (-.03, 1.34, -3), 52)), (AQ_c, V8((.16, 2.28, 2.78), (.10, 1.26, -3), 51)), (NAD_c + .1, V8((-.07, 2.22, 2.48), (-.07, 1.24, -3), 50)), (T_APA_c, V8((-.10, 2.22, 2.46), (-.08, 1.24, -3), 50)), (TOT, V8((-.10, 2.28, 2.62), (-.08, 1.26, -3), 50)))
+c7_c = kc((T_C2, V8((-.16, 2.20, 2.72), (-.06, 1.28, -3), 50)), (LU1_c + .2, V8((-.18, 2.22, 2.70), (-.08, 1.28, -3), 50)), (PRE_c + .1, V8((-.02, 2.46, 3.52), (.0, 1.40, -3), 53)), (VEN_c, V8((-.16, 2.42, 3.28), (-.08, 1.42, -3), 52)), (F14_c, V8((-.10, 2.38, 3.10), (-.03, 1.34, -3), 52)), (MI_c + .05, V8((-.02, 2.36, 3.16), (.10, 1.34, -3), 52)), (MIG_c + .45, V8((.44, 2.26, 3.20), (.42, 1.30, -3), 52)), (ENC_c + .10, V8((.40, 2.22, 3.16), (.38, 1.24, -3), 52)), (NAD_c - .02, V8((.06, 2.26, 3.66), (.05, 1.27, -3), 54)), (T_APA_c, V8((.05, 2.24, 3.56), (.04, 1.26, -3), 54)), (TOT, V8((.05, 2.28, 3.68), (.04, 1.28, -3), 54)))      # se va con el ayudante, que es quien remata; y en «nadie» se abre: él delante, el general detrás
 PLC6 += [(T_C2, 0, c7_c, {})]
-FILAS_c = [('s03', 540, 4.25, 0, 'k_triste'), ('s06', 84, 4.95, .46, 'k_preocupado'), ('s09', 318, 4.9, .48, 'k_aburrido'), ('s12', 548, 4.95, .46, 'k_miedo'), ('s02', 778, 4.9, .48, 'k_aburrido'), ('s07', 1000, 4.95, .46, 'k_triste'), ('s01', 196, 5.55, .90, 'k_aburrido'), ('s08', 428, 5.55, .93, 'k_triste'), ('s05', 656, 5.55, .90, 'k_preocupado'), ('s11', 890, 5.55, .93, 'k_aburrido'), ('s10', 312, 6.1, 1.30, 'k_triste'), ('s14', 546, 6.1, 1.32, 'k_aburrido'), ('s16', 776, 6.1, 1.30, 'k_miedo')]
+FILAS_c = [('s03', 540, 4.25, 0, 'k_triste'), ('s06', 84, 4.95, .46, 'k_preocupado'), ('s09', 318, 4.9, .48, 'k_aburrido'), ('s12', 548, 4.95, .46, 'k_miedo'), ('s02', 778, 4.9, .48, 'k_aburrido'), ('s07', 1000, 4.95, .46, 'k_triste'), ('s01', 196, 5.55, .90, 'k_aburrido'), ('s08', 428, 5.55, .93, 'k_triste'), ('s05', 656, 5.55, .90, 'k_preocupado'), ('s11', 890, 5.55, .93, 'k_aburrido'), ('s10', 312, 6.1, 1.30, 'k_triste'), ('s14', 546, 6.1, 1.32, 'k_aburrido'), ('s16', 776, 6.1, 1.30, 'k_miedo'), ('s04', 1078, 4.3, 0, 'k_aburrido'), ('s13', 1215, 4.85, .44, 'k_preocupado'), ('s17', 1112, 5.5, .90, 'k_triste'), ('s15', 996, 6.1, 1.31, 'k_aburrido')]
 CAS_c = .47      # del ojo del general a lo alto del salacot
 TEM_c = [fot(CUA_c + .05), fot(NAD_c - .07)]      # cae polvo del techo
 def ojos_c(s, id, who, f, dx, lk, p, e=1, t=1):      # los ojos blancos en la oscuridad, justo donde estaba la cara
@@ -331,16 +346,17 @@ def bunker_c(t, s):
         le=[(0, 2), (GE6_c, -4), (PRE_c, 5), (VEN_c, -5), (SAC_c, 4), (F14_c + .1, 0), (MIG_c, 7), (AQ_c, 3), (NAD_c + .1, 0)], ti=[(0, -5), (LU2_c, 5), (GE6_c, -6), (PRE_c, -9), (CUA_c, 7), (VEN_c, -7), (SAC_c, 7), (F14_c + .1, -3), (MI_c + .1, 9), (AQ_c, 5), (ENC_c, -5), (NAD_c + .14, 0)], lk=lkg, imp=[(LU1_c, .05), (CUA_c + .05, -.09), (VEN_c, .06), (SAC_c, .05), (MIG_c, -.05), (NAD_c + .06, -.11)]), oL=NO_c, oR=NO_c)
     OJOS.append(("ge", "ge", fg, 0, None))
     # ---- el ayudante: apunta sin parar y ni mira
-    fa = pie3(C7_c, 806, 3.58); es = math.sin(t * 17) if not (F14_c < t < MI_c + .1) else 0
+    fa = pie3(C7_c, 806, 3.58); _q, lgA, _w, kA = va('ay', t, [(MI_c + .10, fa[0], fa[2]), (AQ_c - .05, .47, .80), (AQ_c + .05, .47, .80), (NAD_c, .25, 1.30)], 150, 90); fa = [_q[0], .03 * kA, _q[1]]; es = math.sin(t * 17) if not (F14_c < t < MI_c + .1) else 0
     raya = (.12 + .045 * es, 1.06 + .03 * math.sin(t * 11) + .05 * math.sin(t * 2.1))
-    pj(s, "ay", "ay", fa, dict(rap=1.1, c=[(0, "k_deadpan"), (F15_c + .02, "k_deadpan")], b=[(MI_c, MI_c + .6), (AQ_c, F15_c)], L=[(0, (-.20, 1.02)), (MI_c, (-.18, 1.12)), (AQ_c, (-.24, 1.04))], R=[(0, raya), (MIG_c + .12, (.34, 1.26)), (MIG_c + .42, raya), (MIG_c + .62, (.20, 1.34)), (AQ_c - .10, raya), (ENC_c, (.36, 1.20)), (ENC_c + .3, raya), (NAD_c + .22, (.14, 1.12))], le=[(0, 0), (PRE_c, 2), (MI_c, -3), (AQ_c, 3), (NAD_c, -2)], ti=[(0, 4), (GE6_c, 8), (CUA_c, 2), (SAC_c, 8), (MI_c, -4), (AQ_c, 5), (ENC_c, -2), (NAD_c, 5)], lk=[(0, (-.45, -.75)), (CUA_c, (-.15, -.8)), (SAC_c, (-.5, -.75)), (AQ_c, (-.3, -.8))], imp=[(MI_c, .04), (NAD_c, .04)]), oL=O("libreta", .95, -6), oR=NO_c)
+    pj(s, "ay", "ay", fa, dict(rap=1.1, c=[(0, "k_deadpan")], b=[(MI_c, MI_c + .6), (AQ_c, F15_c)], L=[(0, (-.20, 1.02)), (MI_c, (-.18, 1.12)), (AQ_c, (-.24, 1.04))], R=[(0, raya), (MIG_c + .12, (.34, 1.26)), (MIG_c + .42, raya), (MIG_c + .62, (.20, 1.34)), (AQ_c - .10, raya), (ENC_c, (.36, 1.20)), (ENC_c + .3, raya), (NAD_c + .22, (.14, 1.12))], le=[(0, 0), (PRE_c, 2), (MI_c, -3), (AQ_c, 3), (NAD_c, -2)], ti=[(0, 4), (GE6_c, 8), (CUA_c, 2), (SAC_c, 8), (MI_c, -4), (AQ_c, 5), (ENC_c, -2), (NAD_c, 5)], lk=[(0, (-.45, -.75)), (CUA_c, (-.15, -.8)), (SAC_c, (-.5, -.75)), (AQ_c, (-.3, -.8)), (NAD_c + .04, (0, -.05)), (NAD_c + .34, (-.55, .05))], imp=[(MI_c, .04), (NAD_c, .04)]), legs=lgA, oL=O("libreta", .95, -6), oR=NO_c)
     OJOS.append(("ay", "ay", fa, 0, None))
     # ---- los demás, mejilla con mejilla: respiran, se empujan y miran a quien habla
     for i, (w, x, z, y, c) in enumerate(FILAS_c):
+        su, ca = .62 * H(i, 71), .75 * H(i, 72); sus = ("k_miedo", "k_susto", "k_preocupado", "k_sorpresa", "k_esfuerzo")[int(H(i, 73) * 5)]      # cada uno se asusta (y se le pasa) a su hora y a su manera
         f = pie3(C7_c, x, z, y); q = .9 * i; em = .035 * math.sin(t * 1.9 + q) + .05 * sum(golpe(t, a + .05 * (i % 4), 4, 13) for a in (LU1_c + .2, LU3_c, VEN_c, MIG_c + .1, NAD_c)) * (1 if i % 2 else -1); d = round((540 - x) / 700, 2); iz, de = ((262 - x) / 420, -.35), ((806 - x) / 420, -.35); iz, de = [(max(-1, min(1, a)), b) for a, b in (iz, de)]
-        pj(s, w, w, [f[0] + em, f[1] + .012 * math.sin(t * 2.6 + q), f[2]], dict(rap=1.2, c=[(0, c), (LU2_c + .05 * (i % 5), "k_sorpresa" if i % 3 == 0 else c), (GE6_c + .1 * (i % 4), c), (TEM_c[0] + .04 * (i % 4), "k_miedo"), (F14_c - .1 + .03 * i, c), (NAD_c + .10 + .03 * i, ("k_triste", "k_aburrido", "k_preocupado")[i % 3])],
-            lk=[(0, (d, 0)), (LU2_c + .03 * i, (-d, .2)), (GE6_c + .05 * (i % 4), iz), (TEM_c[0] + .05 * (i % 3), (.1, .9)), (VEN_c + .05 * (i % 5), iz), (F14_c - .15 + .04 * (i % 5), de), (AQ_c + .05 * (i % 3), de), (NAD_c + .12 + .03 * (i % 6), iz)], ti=[(0, 6 - 12 * (i % 2)), (LU2_c + .05 * i, -5 + 10 * (i % 2)), (GE6_c + .07 * i, 5 - 10 * (i % 2)), (CUA_c + .06 * i, -6 + 12 * (i % 2)), (SAC_c + .05 * i, 4 - 8 * (i % 2)), (MI_c + .03 * i, -6 + 12 * (i % 2)), (MIG_c + .36 + .03 * i, 5 - 10 * (i % 2)), (AQ_c - .04 + .03 * i, -5 + 10 * (i % 2)), (ENC_c + .03 * i, 5 - 10 * (i % 2)), (NAD_c + .2, -7 + 14 * (i % 2))], imp=[(LU3_c, .05), (TEM_c[0] + .03, -.06), (NAD_c + .10, -.05)]),
-            zBias=1.6 if i else .6, noContacto=1, n2=dict(ex=OJ), oL=NO_c, oR=NO_c); OJOS.append((w, w, f, em, i))
+        pj(s, w, w, [f[0] + em, f[1] + .012 * math.sin(t * 2.6 + q), f[2]], dict(rap=1.2, c=[(0, c), (LU2_c + .05 * (i % 5), "k_sorpresa" if i % 3 == 0 else c), (GE6_c + .1 * (i % 4), c), (TEM_c[0] + .04 + su, sus), (SAC_c + .25 + ca, c), (NAD_c + .10 + .03 * i, ("k_triste", "k_aburrido", "k_preocupado")[i % 3])],
+            lk=[(0, (d, 0)), (LU2_c + .03 * i, (-d, .2)), (GE6_c + .05 * (i % 4), iz), (TEM_c[0] + .02 + .8 * su, (.1, .9)), (VEN_c + .12 + .6 * ca, iz), (F14_c - .25 + .55 * H(i, 74), de), (AQ_c + .05 * (i % 3), de), (NAD_c + .12 + .03 * (i % 6), iz)], ti=[(0, 6 - 12 * (i % 2)), (LU2_c + .05 * i, -5 + 10 * (i % 2)), (GE6_c + .07 * i, 5 - 10 * (i % 2)), (CUA_c + .06 * i, -6 + 12 * (i % 2)), (SAC_c + .05 * i, 4 - 8 * (i % 2)), (MI_c + .03 * i, -6 + 12 * (i % 2)), (MIG_c + .36 + .03 * i, 5 - 10 * (i % 2)), (AQ_c - .04 + .03 * i, -5 + 10 * (i % 2)), (ENC_c + .03 * i, 5 - 10 * (i % 2)), (NAD_c + .2, -7 + 14 * (i % 2))], imp=[(LU3_c, .05), (TEM_c[0] + .03 + .8 * su, -.06), (NAD_c + .10, -.05)]),
+            zBias=1.6 if z > 4.5 else .6, noContacto=1, n2=dict(ex=OJ), oL=NO_c, oR=NO_c); OJOS.append((w, w, f, em, i))
     # el osito, apretado entre dos mejillas
     suelto(s, "osb_c", "oso", un(CAM, *[pr(CAM, pie3(C7_c, 545, 5.45, 2.55))[q] for q in (0, 1)], pr(CAM, pie3(C7_c, 545, 5.45, 2.55))[2]), 8 * math.sin(t * 2.2) + 5, .62, plano=1, zBias=1.0)
     # ---- sombra azulada por capas: cada farol que se enciende destapa una fila más
@@ -352,18 +368,20 @@ def bunker_c(t, s):
     # ---- a oscuras solo se ven los OJOS
     if t < LU3_c + .05 or t > T_APA_c - .01:
         for id, w, f, em, i in OJOS:
-            n = {"ge": 20, "ay": 21}.get(id, i); ven = l1 if n in (20, 21) else l2 if n < 6 else l3
-            if ven > .25 or (n < 6 and l1 > .2 and t < 60): continue
+            n = {"ge": 20, "ay": 21}.get(id, i); ven = l1 if n in (20, 21) else l2 if FILAS_c[n][2] < 5.2 else l3
+            if ven > .25 or (n < 20 and FILAS_c[n][2] < 5.2 and l1 > .2 and t < 60): continue
             if w != "ge":      # los que quedan detrás del salacot no asoman por encima
                 a, b = pr(CAM, [f[0] + (em or 0), f[1] + alto_c(w), f[2]]), pr(CAM, [fg[0], fg[1] + alto_c("ge"), fg[2]])
-                if w != "ay" and abs(a[0] - b[0]) < 300 and -485 < a[1] - b[1] < 200: continue
+                if w != "ay" and abs(a[0] - b[0]) < .42 * b[3] and -.70 * b[3] < a[1] - b[1] < .35 * b[3]: continue
+                h = pr(CAM, [fa[0], fa[1] + alto_c("ay"), fa[2]])      # ni por encima del ayudante
+                if w != "ay" and abs(a[0] - h[0]) < .40 * h[3] and -.50 * h[3] < a[1] - h[1] < .35 * h[3]: continue
             if t < 60:
                 pb = parp_c(t, n, [T_C2 + .10 + .05 * (n * 7 % 6), T_C2 + .45 + .09 * (n * 5 % 7)]); lk = (.5 * math.sin(n * 2.1 + t * 3), .2)
                 if w == "ay": lk = (-.3, -.8)
             else:      # el final: todos parpadean y al general se le van los ojos hacia el ayudante
                 y = t - T_APA_c; pb = parp_c(y, n, [.10 + .045 * (n * 7 % 6), .36 + .04 * (n * 5 % 5)]); lk = (.35 * (1 if n % 2 else -1) * (1 - ss(.2, .3, y)) + max(-1, min(1, (pr(CAM, fa)[0] - pr(CAM, f)[0]) / 500)) * ss(.2, .3, y), 0)
                 if w == "ge": pb = parp_c(y, n, [.08]); lk = (ss(.24, .36, y) * 1.0, 0)
-                if w == "ay": pb = parp_c(y, n, [.42]); lk = (-.2, -.8)
+                if w == "ay": pb = parp_c(y, n, [.16]); lk = (-.55 * (1 - ss(.20, .30, y)), 0)
             ojos_c(s, id, w, f, em or 0, lk, pb, 1, 1.12 if w == "ge" else 1)
     a = TEM_c[0]      # piedrecitas del techo
     for j in range(16):

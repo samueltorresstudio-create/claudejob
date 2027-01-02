@@ -332,7 +332,7 @@ def botellas_b(t, s):
     for q in MAS_b: polvo(s, q[0], [q[1][0], 0, q[1][1]], .20, 4, 6, .35, "#b98052", .4)
     if CLI_b <= t < CLI_b + .3: sacude(s, CLI_b, 6, 12, .3)
     # la sombra redonda que crece en el suelo mientras todos corren: ahí va a caer
-    if BOM_b + .55 < t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); suelto(s, "som_b", "sombra", [B2_b[0], .012, B2_b[2]], 0, 1, dict(r=round(.16 + .46 * u ** 1.5, 3), a=round(.30 + .40 * u, 2)), zBias=-.3)
+    if BOM_b + .55 < t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); suelto(s, "som_b", "sombra", [B2_b[0], .05, B2_b[2]], 0, 1, dict(r=round(.22 + .50 * u ** 1.5, 3), a=round(.40 + .35 * u, 2)), zBias=.6)
 # ================= LO DEMÁS: COCO, HOJAS, PUERTA, LUNA, BIDÓN =================
 LEJ_b = [2.75, 4.5, -6.6]
 def mundo_b(t, s):
