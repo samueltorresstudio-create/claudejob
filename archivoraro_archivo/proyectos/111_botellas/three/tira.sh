@@ -1,6 +1,6 @@
 #!/bin/bash
 # bash tira.sh TALLER hoja.jpg columnas ancho "f0-f1/paso,f0-f1/paso…" → tiras de fotogramas del vídeo, con subtítulo (2 navegadores). NAV=1 para uno solo
-W=$1; O=$2; C=$3; A=$4; R=$5; H=$(cd "$(dirname "$0")" && pwd); cp $H/*.py $H/pinta111.js $H/stills.js $W/; cd $W
+W=$1; O=$2; cp "$(dirname "$0")/voz111.json" $W/; C=$3; A=$4; R=$5; H=$(cd "$(dirname "$0")" && pwd); cp $H/*.py $H/pinta111.js $H/stills.js $W/; cd $W
 python3 video111.py rango "$R" sub > tira.json || exit 1; rm -rf tira; N=${NAV:-2}
 for i in $(seq 0 $((N-1))); do I=$i K=$N PJN=1 TRAZO=1 timeout ${TO:-600} node stills.js tira.json tira 2>&1 | grep -v 'ERR_FILE\|^f0\|^carga' & done; wait
 python3 - "$O" $C $A <<'P'

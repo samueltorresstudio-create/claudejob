@@ -37,7 +37,7 @@ VISTA_2 = V8((.12, 1.50, 7.7), (.05, 1.86, 0), 47)      # boceto E1: la hamaca. 
 VISTA_3 = V8((-.10, 1.40, .55), (-.02, 1.30, -6), 50)      # boceto E3: delante de la puerta. Acaba el 2, sale el 3
 VISTA_4 = V8(av(.10, .34, 1.85), av(.05, .10, -2.6), 54)      # boceto E4: dentro del avión. Acaba el 3, sale el 4
 FA1, PLA1, FB2, PLB2, FA3, PLA3, FC4, PLC4, FA5, PLA5, FC6, PLC6 = [[] for _ in range(12)]
-for _f in ("escenas111_a.py", "escenas111_b.py", "escenas111_c.py"):
+for _f in ("escenas111_a.py", "escenas111_a2.py", "escenas111_b.py", "escenas111_c.py"):
     if os.path.exists(os.path.join(AQUI, _f)): exec(open(os.path.join(AQUI, _f)).read())
 TRAMOS = [(0, FA1, PLA1, VISTA_4), (T_2, FB2, PLB2, VISTA_2), (T_3, FA3, PLA3, VISTA_3), (T_4, FC4, PLC4, VISTA_4), (T_C1, FA5, PLA5, VISTA_2), (T_C2, FC6, PLC6, VISTA_2)]
 TRAMOS = [(a, f, p or [(a, 0, lambda t, v=v: v, {})]) for a, f, p, v in TRAMOS]      # plano de relleno mientras una parte no está hecha
