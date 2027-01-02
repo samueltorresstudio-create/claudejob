@@ -1,13 +1,10 @@
-# ⛔ ESTADO AL 02-01-2027, 11:20 (Madrid): RONDA 2 CASI CERRADA
-- Visto el vídeo entero a media resolución (hojas `revision/pase1_1…4.jpg`). Aprobado: avión (A2), base (B), a oscuras, puerta, BUM y búnker (C). Sonido casado de 0 a 65,2 s (−15 LUFS), medido, no oído.
-- Gancho: el crítico dice PASA (tercer juicio). Mejora en marcha (animador A): que se vean hundirse los barcos en «nos hunden los barcos» (6,6–7,7 s), con un viaje de cámara por el hueco; si queda peor, se deja como estaba (commit 3e4e6f0).
-- Base (B): retocada y pintada entera a media resolución, sin saltos; la está mirando el revisor.
-- Segunda mitad: el revisor pidió once arreglos; los tres del avión hechos, los demás los tiene el animador C. Faroles nuevos (gente corriendo) aprobados. Manos sin dedos en todo el vídeo (comprobado en los datos).
-- Sonido: el sonidista recoloca los golpes que han cambiado.
-- OJO al pintar el final: `render111.js` solo repinta si cambian los DATOS de un fotograma, no si cambia el dibujo o el código. Usar un taller NUEVO y vacío.
-- Falta: pase entero en movimiento → revisor → arreglos → crítico del gancho otra vez → render final (`three/reanudar.sh TALLER`) → comprobador → portada → entregar. Textos: `textos/publicar_111_botellas.txt`. Portada decidida: fotograma 0 con cámara más abierta, el basurero riendo sin guiño, botellas enormes transparentes (una con «CERVEZA» legible), capitán gritando detrás, sin rótulo ni luces en la selva.
-- Comprobador de escena: PRISAS del gancho (cámara 70 m/s) sale porque la escena es una caída desde un avión; decidir mirando el movimiento, sin tocar el comprobador.
-- Máquina: no más de 4 navegadores en total (con 7 se quedó sin memoria).
+# ⛔ ESTADO AL 02-01-2027, 12:15 (Madrid): ANIMACIÓN CERRADA, PINTANDO A CALIDAD COMPLETA
+- Las cuatro partes están acabadas y revisadas (crítico: el gancho PASA; revisor: todos sus puntos hechos). Nuevo en el gancho: se ven hundirse los barcos en «nos hunden los barcos» (`three/barco111.js`, `marineros111.js`). Hamaca con suceso (coco en la visera). Faroles = gente corriendo. Sin dedos en ninguna mano.
+- Sonido entero casado (`three/audio111.py`): −15 LUFS; la voz entra TAL CUAL, solo volumen. Medido, no oído.
+- Portada hecha: `video/portada_111.jpg` (estado para repetirla: `three/portada111_estado.json`). Textos: `textos/publicar_111_botellas.txt`.
+- Si la sesión se corta: los fotogramas pintados se pierden; repintar todo con `bash three/reanudar.sh /tmp/taller111` (pinta, monta y sube solo).
+- Falta: acabar de pintar → montar → comprobador y revisor sobre el vídeo final → arreglos → entregar.
+- Único ERROR de las pruebas de escena: PRISAS 0–3,2 s (cámara a 70 m/s): es la caída desde el avión; contárselo al usuario al entregar.
 
 # 111 «LAS BOTELLAS» · PARA LA OTRA CUENTA (02-01-2027). SIN PRISA, SIN HORA LÍMITE
 **Palabras del usuario:** «no tengo prisa ahí ni hora ni nada. Q haga el vídeo entero revisando varias veces fallos y cosas q se puedan mejorar y q lo haga sin preguntar nada. Q el vídeo quede perfecto. Sobretodo revisar un par de veces el gancho (los primeros segundos del vídeo q enganchen, sean muy visuales y esté perfecto)».
