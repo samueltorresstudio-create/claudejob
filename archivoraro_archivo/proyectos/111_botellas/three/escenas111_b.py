@@ -198,7 +198,7 @@ def soldados_b(t, s):
 def general_b(t, s):
     a, c_, dx, dy = hama_b(t); K, Y = RUTA_b["ge"]; f, y, lg, wb, k = sitio_b(t, "ge")
     if t < ATE_b:
-        u = lin(SAL_b, ATE_b, t); h0 = hama_b(min(t, SAL_b)); f = enh_b(t, SE_b, h0); f[2] -= .11 * ss(.03, .16, abs(h0[0])); rot = -math.degrees(h0[1]) * 1.4 + 5 * math.sin(2 * pi * (t - T_2) / 2.15 + 1.3) * kl(t, [(0, .5), (MEC_b + .1, .4), (MEC_b + .5, 1.1), (AQ_b, .6), (SIL_b, .1)]); lg = dict(TUMBA); g = math.sin(2 * pi * (t - T_2) / 2.15 - .4); lg["R"] = [420 + 26 * g, -810 - 40 * max(0, g)]; lg["L"] = [590 - 20 * g, -900 - 30 * max(0, -g)]
+        u = lin(SAL_b, ATE_b, t); h0 = hama_b(min(t, SAL_b)); f = enh_b(t, SE_b, h0); f[2] -= .11 * ss(.03, .16, abs(h0[0])) + .30 * ss(.13, .30, -h0[0]); rot = -math.degrees(h0[1]) * 1.4 + 5 * math.sin(2 * pi * (t - T_2) / 2.15 + 1.3) * kl(t, [(0, .5), (MEC_b + .1, .4), (MEC_b + .5, 1.1), (AQ_b, .6), (SIL_b, .1)]); lg = dict(TUMBA); g = math.sin(2 * pi * (t - T_2) / 2.15 - .4); lg["R"] = [420 + 26 * g, -810 - 40 * max(0, g)]; lg["L"] = [590 - 20 * g, -900 - 30 * max(0, -g)]
         if u > 0: f = [lerp(f[0], .05, u), lerp(f[1], 0, u) + 1.15 * 4 * u * (1 - u), lerp(f[2], .9, u)]; lg = mezP_b(TUMBA, VUELO_b, u / .35) if u < .7 else mezP_b(VUELO_b, PARA_b, (u - .7) / .3); rot *= 1 - u
         nu, sx = (1 if t >= SAL_b + .17 else 0), 1      # la hamaca le tapa entero en ese momento
         KK = dict(rap=1.1,

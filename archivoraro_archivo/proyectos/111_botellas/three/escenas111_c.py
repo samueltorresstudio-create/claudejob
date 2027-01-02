@@ -136,14 +136,14 @@ def colas_c(t, s):
     amb(s, carro=dict(p=[round(CA_c[0] + cx, 4), 0, CA_c[2]], ry=.10, s=.80, enc=enc, luz=round(.62 * enc / 22 * (1 - ss(T_SUB_c, T_SUB_c + .5, t)), 3)))
     sale = un(C6_c, 380, 1040, 5.1); sus = SIL_c + .10; PS = []
     for i, (w, x, z, m, c) in enumerate(COLA_c):
-        f0 = pie3(C6_c, x, z); ent = T_E6_c - .05 + .05 * i; tl = llega_c(dueno_c(i), i); xf = (.95, .30, 1.7, .75, 2.3, 1.4, 2.0)[i]; f, lg, y, ww, co = huye_c(w, t, f0, i, xf, T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])
+        f0 = pie3(C6_c, x, z); ent = T_E6_c - .05 + .05 * i; tl = llega_c(dueno_c(i), i); xf = (.08, 1.45, 1.9, .55, 2.3, 1.4, 2.0)[i]; f, lg, y, ww, co = huye_c(w, t, f0, i, xf, T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])
         if t < ent + .60: q, lg, ww, k = va(w, t, [(ent, f0[0] + 2.6, f0[2] + .2), (ent + .60, f0[0], f0[2])], 220, 140); f = [q[0], 0, q[1]]
         y += salto_c(t, tl, .22, .12) + salto_c(t, sus + .03 * i, .24, .18) + salto_c(t, T_CLA_c + .02 * i, .2, .12)
         sube = ss(T_ECH_c, T_ECH_c + .25, t) * (.55 if co else 0); b = m[1] + (.08 * math.sin(t * 9 + i) if t > tl + .2 else 0) + sube; PS.append((f, y, manoP_c([f[0], f[1] + y, f[2]], m[0] + .03 * math.sin(t * 7 + i * 2), b), tl, f0, m))
     for i, (w, x, z, m, c) in enumerate(COLA_c):
         f, y, P, tl, f0, m = PS[i]; ent = T_E6_c - .05 + .05 * i; co = t >= T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i]; lg = None; ww = 0
         if t < ent + .60: lg = va(w, t, [(ent, f0[0] + 2.6, f0[2] + .2), (ent + .60, f0[0], f0[2])], 220, 140)[1]
-        if co: lg = huye_c(w, t, f0, i, (.95, .30, 1.7, .75, 2.3, 1.4, 2.0)[i], T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])[1]
+        if co: lg = huye_c(w, t, f0, i, (.08, 1.45, 1.9, .55, 2.3, 1.4, 2.0)[i], T_ECH_c + (.0, .03, .05, .05, .07, .06, .09)[i], (.44, .54, .66, .74, .8, .84, .86)[i])[1]
         pasa = [llega_c(k, i) for k in range(NC_c - i)]; L_ = [(0, (-.1, 1.22)), (ent + .5, (-.30, .90))]; R_ = [(0, (.30, 1.24)), (ent + .55, (.34, .90))]; ti = [(0, -5), (ent + .6, 4)]
         for n, a in enumerate(pasa):      # de mano en mano: lo coge con la izquierda, se gira y lo suelta con la derecha
             L_ += [(a - .09, (-.56, 1.24 + .06 * (n % 2))), (a + .01, (.02, 1.10))]; R_ += [(a - .05, (.04, 1.08)), (a + .04, (.58, 1.22 - .05 * (n % 2)))]; ti += [(a - .09, -8), (a + .02, 8)]
@@ -158,7 +158,7 @@ def colas_c(t, s):
         if not a <= t < llega_c(k, j1): continue
         v = (t - a) / HP_c; j = int(v); u = v - j; n = COLA_c; de = sale if j == 0 else [(p + q) / 2 for p, q in zip(PS[j - 1][2], manoP_c(PS[j - 1][0], 0, 1.1))]; al = PS[j][2] if j == j1 else [(p + q) / 2 for p, q in zip(PS[j][2], manoP_c(PS[j][0], 0, 1.1))]; Q = [lerp(p, q, u * u * (3 - 2 * u)) for p, q in zip(de, al)]; Q[1] += .22 * 4 * u * (1 - u); farol_c(s, COLA_c[j1][0], Q, 1.25, 26 * math.sin(v * pi)); s.ex["focos"].append([r3(Q), '#ffae50', 8, 5])
     # el general: empuja el carro y va sacando faroles
-    f0 = GE_c; t1 = T_ECH_c + .04; f, lg, y, ww, co = huye_c("ge", t, f0, 0, -.30, t1, .74, via=(.62, -.55))
+    f0 = GE_c; t1 = T_ECH_c + .04; f, lg, y, ww, co = huye_c("ge", t, f0, 0, .98, t1, .74, via=(.72, -.55))
     if t < GEN_c + .5: K = [(a, GE_c[0] + carX_c(a), GE_c[2]) for a in [T_E6_c - .10 + .06 * j for j in range(16)]]; q, lg, ww, k = va("ge", t, K, 170, 110); f = [q[0], 0, q[1]]
     L_, R_, le, ti, lk = [(0, (-.30, .96)), (GEN_c + .1, (-.60, 1.0))], [(0, (.52, .92)), (GEN_c + .10, (.44, 1.30))], [(0, 12), (GEN_c + .08, -8)], [(0, -5), (GEN_c + .1, 7)], [(0, (.7, 0))]
     for i in range(NC_c): l = sale_c(i); L_ += [(l - .05, (-.46 - .08 * (i % 2), .92 + .2 * (i % 2)))]; R_ += [(l - .07, (.36, .88)), (l + .01, (.66, 1.30 + .07 * (i % 3)))]; le += [(l - .07, -3), (l + .01, 6)]; ti += [(l - .07, 6), (l + .01, -7)]; lk += [(l - .07, (.1, -.6)), (l + .01, (.8, .1))]

@@ -10,13 +10,14 @@ export function selva(E,Y){
  const ISL=[78,-252,26],tierra=(x,z)=>Math.max(z-costa(x),ISL[2]-Math.hypot(x-ISL[0],(z-ISL[1])*1.5)+4*Math.sin(x*.2));
  const alt=(x,z)=>{const k=S(1.15,3,CLARO(x,z)),t=tierra(x,z);return (k*(2.6*rui(x*.03,z*.03)+.9*rui(x*.11+9,z*.11))-k*1.2)*S(8,40,t)+(t<14?-1.3*(1-cl((t+6)/20)):0);};G.altura=alt;
  // ---------- mapa de luz (x,z) → naranja. 1024 px = 420 m
- const LM={x0:-210,z0:-230,l:420},cv=document.createElement('canvas');cv.width=cv.height=1024;const gl=cv.getContext('2d');gl.fillStyle='#000';gl.fillRect(0,0,1024,1024);const LT=new T3.CanvasTexture(cv);LT.colorSpace=T3.NoColorSpace;LT.flipY=false;const uL={value:LT},uK={value:0};
- const conLuz=(m,k=1,key='')=>{const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{if(o)o(s,r);s.uniforms.uLuz=uL;s.uniforms.uLk=uK;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLz;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ const LM={x0:-210,z0:-230,l:420},cv=document.createElement('canvas');cv.width=cv.height=1024;const gl=cv.getContext('2d');gl.fillStyle='#000';gl.fillRect(0,0,1024,1024);const LT=new T3.CanvasTexture(cv);LT.colorSpace=T3.NoColorSpace;LT.flipY=false;const uL={value:LT},uK={value:0},uOs={value:0};G.osc=uOs;   // A2 · estado.selvaO 0..1: selva casi negra con filo de luna azulado (sin la clave, todo igual)
+ const conLuz=(m,k=1,key='')=>{const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{if(o)o(s,r);s.uniforms.uLuz=uL;s.uniforms.uLk=uK;s.uniforms.uOs=uOs;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vLz;').replace('#include <begin_vertex>',`#include <begin_vertex>
 #ifdef USE_INSTANCING
 vLz=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
 #else
 vLz=(modelMatrix*vec4(position,1.)).xyz;
-#endif`);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLz;uniform sampler2D uLuz;uniform float uLk;').replace('#include <opaque_fragment>',`{vec2 q=(vLz.xz-vec2(${LM.x0}.,${LM.z0}.))/${LM.l}.;float l=texture2D(uLuz,q).r*uLk;outgoingLight+=(diffuseColor.rgb*1.6+vec3(.10,.05,.01))*vec3(1.,.50,.14)*l*${k.toFixed(2)}*(1.-.55*smoothstep(2.,10.,vLz.y));}
+#endif`);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vLz;uniform sampler2D uLuz;uniform float uLk,uOs;').replace('#include <opaque_fragment>',`if(uOs>0.){float f=smoothstep(.022,.120,dot(outgoingLight,vec3(.34)));outgoingLight=mix(outgoingLight,vec3(.0022,.0050,.0150)+vec3(.046,.100,.225)*f*f,uOs);}
+{vec2 q=(vLz.xz-vec2(${LM.x0}.,${LM.z0}.))/${LM.l}.;float l=texture2D(uLuz,q).r*uLk;outgoingLight+=(diffuseColor.rgb*1.6+vec3(.10,.05,.01))*vec3(1.,.50,.14)*l*${k.toFixed(2)}*(1.-.55*smoothstep(2.,10.,vLz.y));}
 #include <opaque_fragment>`);};const c=m.customProgramCacheKey?m.customProgramCacheKey():'';m.customProgramCacheKey=()=>c+'luz'+k+key;return m;};
  // ---------- suelo
  {const nx=230,nz=210,X0=-640,X1=640,Z0=-300,Z1=420,P=[],I=[],U=[];const fx=u=>{const t=u*2-1;return 640*Math.sign(t)*(.22*Math.abs(t)+.78*Math.abs(t)**2.4);};for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=fx(i/nx),z=Z0+(Z1-Z0)*j/nz;P.push(x,alt(x,z),z);U.push(x,z);}const m=nx+1;for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*m+i;I.push(a,a+m,a+1,a+1,a+m,a+m+1);}
