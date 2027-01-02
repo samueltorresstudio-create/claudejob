@@ -5,7 +5,7 @@ OSC_c, EST_c, CON_c, PAL_c, ASI_c, GEN_c, REP_c, FAR_c = tw(9, "oscuras"), tw(9,
 ESA_c, SIL_c, BOT_c, COR_c, TOD_c, YLO_c, SIG_c, CAE_c, NOH_c, CLI_c, FIN_c = ini(10), tw(10, "silba"), tw(10, "botella"), tw(10, "corren"), tw(10, "todos"), tw(10, "y"), tw(10, "siguiente"), tw(10, "cae"), tw(10, "no"), tw(10, "clinc"), ult(10)
 JUS_c, PUE_c = tw(11, "Justo"), tw(11, "puerta")
 G1_c, G2_c, G3_c = fot(EST_c + .13), fot(CON_c + .10), fot(PAL_c + .10)      # los tres golpazos
-T_LLE_c = T_4 + .60      # la cámara ya está abajo
+T_LLE_c = T_4 + .92      # la cámara ya está abajo
 T_E6_c = fot(ASI_c - .10)      # la cámara pasa entre las palmeras, hacia el carro
 T_CLA_c = fot(BOT_c + .36)      # la botella toca el suelo
 T_ECH_c = fot(COR_c - .24)      # arranca la estampida
@@ -14,7 +14,7 @@ T_L1_c, T_L2_c, T_W_c = fot(TOD_c + .30), fot(TOD_c + .46), fot(YLO_c - .14)    
 T_BOM_c = fot(CAE_c)      # entra la bomba
 T_CON_c = fot(CLI_c - .02)      # «clinc»: todo se para un instante
 T_ABJ_c = T_CON_c + 4 / 30      # el picado final
-T_ATE_c = T_CON_c + .54      # la cámara, a ras de suelo delante de la puerta
+T_ATE_c = T_CON_c + .72      # la cámara, a ras de suelo delante de la puerta
 T_ULT_c = T_BUM - .44      # entra el último
 T_POR_c = fot(T_BUM - .28)      # portazo
 NO_c = dict(k="nada")
@@ -35,7 +35,7 @@ def par_c(t): return t if t < T_CON_c else T_CON_c if t < T_ABJ_c else t      # 
 HB_c = lambda t: kl(t, [(CAE_c - .5, 84), (CAE_c + .3, 72), (NOH_c + .25, 52), (T_CON_c, 33), (T_ABJ_c, 33), (T_ABJ_c + .5, 20)])      # la bomba cae cada vez más deprisa
 def c3_c(t): t = par_c(t); h = HB_c(t); r = kl(t, [(CAE_c, -12), (NOH_c + .1, -2), (T_CON_c, 8)]); return V8((.22, h + 4.0, -3.1), (.10, h + 4.0 - math.cos(rad(7)) * 10, -3.1 - math.sin(rad(7)) * 10), 66, r)
 c4_c = kc((T_ABJ_c, V8((.02, 1.80, -2.35), (.0, 1.40, -6.3), 50)), (T_ATE_c, V8((.02, 1.78, -2.45), (.0, 1.38, -6.3), 48)), (T_POR_c - .03, V8((.03, 1.66, -2.7), (.0, 1.42, -6.3), 48)), (T_BUM - .03, V8((.08, 1.05, 2.6), (0, 2.55, -6), 54)), (T_BUM + .16, V8((.1, 1.15, 7.3), (0, 3.15, -6), 60)), (T_BUM + .62, V8((.1, 1.30, 7.0), (0, 2.9, -6), 57)), (JUS_c + .05, V8((.10, 1.45, 5.2), (0, 2.05, -6), 54)), (PUE_c + .10, V8((.02, 1.62, 3.0), (-.05, 1.72, -6), 51)), (T_C1, V8((-.04, 1.66, 2.1), (-.10, 1.74, -6), 49)))
-PLC4 += [(T_4, 0, lambda t: VISTA_4, {}), (T_4, T_LLE_c - T_4, c5_c, dict(log=1, mira=([.3, .6, 5], .22, .55), g=(0, .9))), (T_E6_c, .62, c6_c, {}), (T_SUB_c, .78, c2_c, dict(log=1, ctr=([.3, 24, 10], [4, 92, 110]))), (T_BOM_c - .02, .80, c3_c, {}), (T_ABJ_c, T_ATE_c - T_ABJ_c, c4_c, dict(log=1, mira=([0, 1.5, -6.2], .18, .6)))]
+PLC4 += [(T_4, 0, lambda t: VISTA_4, {}), (T_4, T_LLE_c - T_4, c5_c, dict(log=1, mira=([.3, .6, -60], .30, .50), g=(0, 1))), (T_E6_c, .80, c6_c, {}), (T_SUB_c, 1.0, c2_c, dict(log=1, ctr=([.3, 24, 10], [4, 92, 110]))), (T_BOM_c - .02, .80, c3_c, {}), (T_ABJ_c, T_ATE_c - T_ABJ_c, c4_c, dict(log=1, mira=([0, 1.5, -6.2], .18, .6)))]
 # ================= EL AMBIENTE: todo lo que cambia, sin saltos =================
 OSC_MAX_c = .88
 NEG_c = dict(top='#03061c', mid='#08153c', hor='#173a6c')      # el cielo del tramo 5: casi negro
@@ -51,11 +51,11 @@ def amb_c(t, s):
     k = ss(T_SUB_c + .15, T_SUB_c + .6, t) * (1 - ss(T_ABJ_c + .1, T_ABJ_c + .45, t)); alto = CAM[1]
     if k > 0: amb(s, cielo={q: mez_c(a, NEG_c[q], k) for q, a in dict(top='#060d3c', mid='#113a8c', hor='#2a86ae').items()}, marI=round(1 - .30 * k, 3))
     osc = ss(T_SUB_c + .10, T_SUB_c + .50, t) * (1 - ss(T_ABJ_c + .08, T_ABJ_c + .34, t))
-    osc = max(osc, .85 * (1 - ss(T_4 + .30, T_4 + .48, t)))      # y el picado de «a oscuras»
+    osc = max(osc, .85 * (1 - ss(T_4 + .46, T_4 + .72, t)))      # y el picado de «a oscuras»
     if osc > 0: amb(s, selvaO=round(OSC_MAX_c * osc, 3))
     if alto > 14: amb(s, **AIRE, dof=0)
     if T_SUB_c < t < T_ABJ_c + .3 and alto > 14: amb(s, niebla=3.4, somR=130 if alto > 90 else 90)
-    if t < T_4 + .34: amb(s, avion=dict(p=AV), azul=1)
+    if t < T_4 + .46: amb(s, avion=dict(p=AV), azul=1)
     if t > T_BUM + .25: amb(s, foco=[14, 70, 3])
     s.ex.setdefault("focos", [])
     if T_4 + .3 < t < T_E6_c + .6: k = 1 - ss(T_E6_c, T_E6_c + .6, t); s.ex["focos"] += [[[-1.0, 2.5, 8.2], '#7fabff', round(15 * k, 2), 7], [[1.2, 2.4, 7.0], '#7fabff', round(14 * k, 2), 7], [[.1, 2.6, 3.4], '#6f9dff', round(13 * k, 2), 8]]
@@ -354,6 +354,7 @@ def bum_c(t, s):
 TAP3_c = 12      # desde este fotograma (1118) sigue la dibujada, ya lejos; con 12, toda la caída es de cristal
 def tapon3_c(t, s):      # la botella de CRISTAL de la lluvia pasa rozando la cámara: la etiqueta llena el cuadro justo en el cambio y nos tiramos detrás de ella
     f = t * FPS - math.ceil(T_4 * FPS - 1e-6) - 1      # 0 = el primero que ya no es el avión (1113)
+    if f > 1: f = 1 + (f - 1) * .62      # la caída dura más
     if not -4.5 < f < TAP3_c - .5: return
     e = 2.4; k = 960 / math.tan(rad(CAM[6]) / 2); q = kl(f, [(-5, 2500), (-1, 2800), (0, 2800), (1, 1500), (2, 800), (3, 430), (4, 235), (5, 147), (8, 54), (11, 10)]); X = kl(f, [(-5, 620), (0, 540), (11, 560)]); Y = kl(f, [(-5, -3300), (-4, -2400), (-3, -1520), (-2, -560), (-1, 700), (0, 1130), (1, 1330), (2, 1190), (3, 1050), (4, 990), (5, 980), (11, 1010)])
     a = rad(kl(f, [(-5, -3), (-1, 0), (0, 5.5), (1, 31.5), (11, 291.5)])); g = rad(kl(f, [(-5, -34), (0, -4), (5, 50), (11, 150)])); z = .125 * e * k / q + .0606 * e; _, F_, r, u = ejes(CAM)[:4]

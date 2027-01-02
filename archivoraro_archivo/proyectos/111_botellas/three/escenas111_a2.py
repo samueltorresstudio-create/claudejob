@@ -1,18 +1,20 @@
 # escenas111_a2.py — (se carga DESPUÉS de escenas111_a.py y usa sus ayudas) EL AVIÓN, tramo 3 (frase 8) y tramo 5 (frases 12-13). Nombres propios: los nuevos acaban en _a2.
 # ================= TRAMO 3: «¿LOS QUIERES DEJAR SIN DORMIR?» =================
 V8_a, QUI_a, DEJ_a, SIN_a, DOR_a, ESO_a, TAM_a, F8_a = ini(8), tw(8, "quieres"), tw(8, "dejar"), tw(8, "sin"), tw(8, "dormir"), tw(8, "eso"), tw(8, "también"), ult(8)
-LL8_a = T_3 + .56      # ya dentro del avión
+DU8_a = .84      # lo que dura la subida (antes .56: demasiado rápida)
+_u8 = lambda d: T_3 + d * DU8_a / .56
+LL8_a = T_3 + DU8_a      # ya dentro del avión
 SOP_a2 = F8_a + .22      # vuelve a soplar
 D_a2 = [-.36, -.80, .48]      # desde dónde se mira el avión en la subida: por debajo, por detrás y por la izquierda
 def _sub(D, px=540, py=880, f=62, r=0):      # cámara a D metros del avión, con el avión en el píxel px,py
     p = [AV[i] + D_a2[i] * D for i in range(3)]; k = 960 / math.tan(rad(f) / 2); y = math.atan2(-D_a2[0], D_a2[2]) - math.atan((px - 540) / k); e = math.atan2(-D_a2[1], math.hypot(D_a2[0], D_a2[2])) + math.atan((py - 960) / k); return VA_a(p, math.degrees(y), math.degrees(e), f, r)
-SUBE_a2 = KA_a([(T_3, VISTA_3), (T_3 + .06, VA_a((-.3, 3.2, 1.6), 4, 42, 60, 4)), (T_3 + .13, VA_a((-2.5, 12, 7), 22, 60, 64, 12)), (T_3 + .22, _sub(150, 560, 980, 62, 16)), (T_3 + .32, _sub(62, 560, 900, 62, 8)), (T_3 + .41, _sub(24, 540, 860, 64, -4)), (T_3 + .47, VA_a(av(-.9, -6.2, 2.6), 10, 58, 66, -6)), (T_3 + .51, VA_a(av(-.05, -1.9, 1.55), 2, 26, 62, -4)), (LL8_a, VA_a(av(.12, .10, 1.98), -1, 1, 58, -2)),
+SUBE_a2 = KA_a([(T_3, VISTA_3), (_u8(.06), VA_a((-.3, 2.6, 1.6), 4, 15, 58, 2)), (_u8(.13), VA_a((-2.0, 9, 6), 18, 40, 62, 6)), (_u8(.22), _sub(150, 560, 980, 62, 16)), (_u8(.32), _sub(62, 560, 900, 62, 8)), (_u8(.41), _sub(24, 540, 860, 64, -4)), (_u8(.47), VA_a(av(-.9, -7.2, 3.6), 16, 42, 66, -3)), (_u8(.51), VA_a(av(-.05, -1.9, 2.1), 5, 18, 62, -2)), (LL8_a, VA_a(av(.12, .10, 1.98), -1, 1, 58, -2)),
     (DEJ_a + .36, VA_a(av(.20, .31, 1.74), -1, -2.5, 54, 0)), (ESO_a - .05, VA_a(av(.16, .37, 1.56), -2, -4, 54, 1)), (TAM_a + .12, VA_a(av(.14, .42, 1.44), -2, -8, 54.5, 1)), (SOP_a2 - .10, VA_a(av(.12, .41, 1.38), -2, -7.5, 54.5, 1)), (T_4, VISTA_4)])
 PLA3.append((T_3, 0, SUBE_a2, {}))
 BA3_a = [LL8_a - .04, DOR_a + .30, ESO_a + .02]
-_c8 = SUBE_a2(T_3 + .32); LU8_a2 = lunaEn(_c8, 690, 640, 3.3); NU8_a2 = [un(_c8, x, y, 520) + [w, o, k, c] for x, y, w, o, k, c in [(60, 1560, 330, .9, 0, '#5a80cc'), (1010, 1700, 360, .9, 1, '#4f74c4'), (1050, 300, 260, .8, 2, '#5a80cc'), (70, 250, 250, .75, 3, '#4f74c4')]]
+_c8 = SUBE_a2(_u8(.32)); LU8_a2 = lunaEn(_c8, 690, 640, 3.3); NU8_a2 = [un(_c8, x, y, 520) + [w, o, k, c] for x, y, w, o, k, c in [(60, 1560, 330, .9, 0, '#5a80cc'), (1010, 1700, 360, .9, 1, '#4f74c4'), (1050, 300, 260, .8, 2, '#5a80cc'), (70, 250, 250, .75, 3, '#4f74c4')]]
 def mundo3_a(t, s):
-    k = ss(T_3, LL8_a, t); dy = t - T_3
+    k = ss(T_3, LL8_a, t); dy = (t - T_3) * .56 / DU8_a
     if dy < .30: de_b_a(t, s, FB2)
     e = s.ex; G = lambda a, b: round(lerp(e.get(a, 1), b, ss(0, .12, dy)), 4); f = ss(LL8_a - .12, LL8_a + .02, t); luz0 = mix(e.get("luzD", [-.55, .6, .5]), [-.35, .30, -.80], ss(.06, .14, dy))
     b = dict(avion=dict(p=AV), selva=1, base=1 if t < LL8_a else 0, far=5000, niebla=round(lerp(e.get("niebla", 1), 6, ss(0, .15, dy)), 3), hemiI=round(lerp(G("hemiI", 1.3), 1.1, f), 3), entI=round(lerp(G("entI", .95), .8, f), 3), luzD=r3(mix(luz0, [-.35, .5, -.6], f)), luna=LU8_a2 if dy > .08 and t < LL8_a else [-.3, .25, -.9, 1.2] if t >= LL8_a else e.get("luna", LU8_a2), azul=round(lerp(1, .8, f), 3),
@@ -25,7 +27,7 @@ def mundo3_a(t, s):
         b["matas"] = (e.get("matas") or []) + M
     if .14 < dy < .53:      # las que siguen cayendo: salen de la compuerta, se abren en abanico y las grandes rozan la cámara
         o = pr(CAM, av(0, -2, 0)); D = o[2]; B = []
-        for j in range(64 if D > 34 else 40 if D > 14 else 16):
+        for j in range(64 if D > 34 else 30 if D > 14 else 7):
             v = (H(j, 21) - dy * (1.6 + H(j, 27))) % 1; d = .75 + (min(D, 46) - .75) * v ** 1.7; w = 1 - d / max(D, 1.5); a = H(j, 22) * 2 * pi; R = (120 + 620 * H(j, 23) ** .7) * (.15 + w ** 3) * (1 + .7 / d); B.append(bot(CAM, lerp(540, o[0], 1 - w * .8) + R * math.cos(a), lerp(960, o[1], 1 - w * .8) + 1.5 * R * math.sin(a), d, 180 + 360 * H(j, 24) + 500 * dy * (H(j, 28) - .5), 70 * (H(j, 25) - .5), round((1 + .9 * v) * min(1, (1.02 - v) * 8), 2)))
         b["botellas"] = [q for q in B if math.dist(q[:3], CAM[:3]) > .6]
     amb(s, **b)
@@ -35,7 +37,7 @@ def cable_a2(t, h=.42):      # punto del cable de la derecha, a h de alto
 def s_bomba3_a2(t): q = giro((0, .42, .66), (.06, .98, 0)); return [-.27 + q[0], -.70 + bache_a(t, BA3_a) + q[1], -1.28 + q[2]]
 def sopla_a2(t): return dict(ex=dict(b='infla' if int(t * 7.5) % 2 else 'infla2'))      # mofletes hinchados que sueltan y cogen aire
 def gente3_a(t, s):
-    if t < T_3 + .30: return
+    if t < _u8(.30): return
     sa = bache_a(t - .05, BA3_a, .11); f = av(-.27, -1.14 + sa, -1.26); le = dict(MONTA); le["L"] = [-150 - 450 * sa, -60 - sa * 520]; le["R"] = [150 + 450 * sa, -60 - sa * 420]
     pj(s, 'bo', 'bo', f, dict(rap=1.3, c=[(0, "k_beso"), (DOR_a + .12, "k_sospecha"), (ESO_a - .06, "k_pillo"), (TAM_a + .02, "k_contento"), (SOP_a2 - .03, "k_beso")],
         L=[(0, LAB_a), (DEJ_a + .12, LAB_a), (DOR_a - .04, LAB_a), (DOR_a + .10, (-.14, 1.06)), (ESO_a - .04, (-.34, .98)), (TAM_a + .02, (-.40, .88)), (SOP_a2 - .10, (-.14, 1.06)), (SOP_a2 + .02, LAB_a)],

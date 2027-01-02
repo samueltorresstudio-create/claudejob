@@ -43,30 +43,32 @@ C3_a = V8(av(-.15, -.62, .25), av(.10, -.38, -4.3), 62, 12)      # F3, 30 cm má
 PAV_a = av(0, -1.5, 0)
 def CL_a(k, roll=0, d=(0, 0, 0), f=0):      # F1 más cerca o más lejos sobre la misma recta: el avión se va haciendo pequeño sin salirse de la luna
     p = [PAV_a[i] + (C1_a[i] - PAV_a[i]) * k for i in range(3)]; return V8(p, [p[i] + C1_a[3 + i] - C1_a[i] + d[i] for i in range(3)], C1_a[6] + f, C1_a[7] + roll)
-T1B_a, T1C_a, T2A_a, T2B_a = 1.18, BOT_a + .17, CER_a + .06, VAC_a + .56      # avión entero · se vuelca hacia abajo · LA botella, de frente contra la cámara · sale disparada
+T1B_a, T1C_a, T2A_a, T2B_a = 1.34, 1.78, CER_a + .20, VAC_a + .42      # avión entero · se vuelca hacia abajo · LA botella, de frente contra la cámara · sale disparada
 TSU_a = CAP_a      # el capitán, GRANDE
-BD0_a, BD1_a = T2B_a + .29, T2B_a + .50      # en la subida, la cámara se frena aquí: el basurero entero, grande, con otra caja
-CAM1_a = KA_a([(0, C0_a), (.40, mv_a(C0_a, (-.06, -.14, -.08), (0, -.04, 0), 0, 2)), (.78, mv_a(C0_a, (-.16, -.36, -.26), (-.02, -.10, -.04), 0, 5)), (T1B_a, CL_a(.56, -4, (0, -1.0, 0))), (1.62, CL_a(.66, 1, (.3, -1.5, 0))), (2.02, CL_a(1.05, 6, (-.5, -1.9, .3))), (T1C_a, CL_a(2.1, 15, (0, -4.5, 0), -2)),
-    (T2A_a, mv_a(C2_a, (-.3, 22, 6), (0, 17, 3), 3, -22)), (3.20, mv_a(C2_a, (0, 8, 2), None, 1, -4)), (VAC_a, mv_a(C2_a, (.2, -1, -.5), None, -1, 2)), (T2B_a - .05, mv_a(C2_a, (.4, -9, -3), None, -4, 7)),
-    (T2B_a, VA_a(av(5.7, -195, -43), -4, -54, 57, 11)), (T2B_a + 1 / 30, VA_a(av(4.7, -172, -18), -3, -37, 62, 7)), (T2B_a + 2 / 30, VA_a(av(3.7, -144, 3), -3, -15, 66, 4)), (T2B_a + 3 / 30, VA_a(av(2.6, -104, 17), -2, 8, 68, 2)), (T2B_a + 4 / 30, VA_a(av(1.4, -62, 25), -1, 28, 68, 0)), (T2B_a + 5 / 30, VA_a(av(.6, -36, 25), -1, 42, 68, 0)), (T2B_a + 6 / 30, VA_a(av(.0, -16.5, 13.5), 0, 50, 67, 0)),      # el cabeceo, repartido: unos 20° por fotograma
-    (T2B_a + 7 / 30, VA_a(av(-.28, -6.0, 3.7), 3, 55, 66, 0)), (T2B_a + 8 / 30, VA_a(av(-.33, -2.5, 2.35), 6, 37, 66, 1)), (BD0_a, VA_a(av(-.34, -.95, 2.55), 8, 20, 66, 1)), (BD1_a, VA_a(av(-.44, -.30, 2.10), 10, 5, 65, -2)), (BD1_a + .09, VA_a(av(-.74, .02, .30), 9, 4, 64, -4)), (TSU_a + .03, EN_a(av(-.05, .12, -2.20), av(0, .85, -4.72), 530, 692, 64, -4)),
-    (SUE_a - .04, EN_a(av(.10, .20, -2.34), av(0, .85, -4.72), 550, 692, 63, 3)), (SUE_a + .10, VA_a(av(.06, .22, -2.30), 3, 8, 58, 6)), (SUE_a + .42, VA_a(av(-.25, -.28, -1.35), 7, 6, 62, 15)), (NOS_a - .06, C3_a), (HUN_a + .08, CC_a((-.10, .05, -.86), 560, 640, 61, 3)),
-    (BAR_a + .12, CC_a((.44, -.40, -.78), 560, 660, 63, -9)), (TUU_a + .02, CC_a((-.30, .55, -.62), 560, 600, 61, -3)), (TIR_a + .22, CC_a((-.42, .32, -.46), 590, 620, 63, 8)), (BAS_a + .08, CC_a((.04, .40, -.86), 540, 650, 59, 3)), (F2_a + .02, CC_a((.10, .44, -.98), 540, 660, 58, -5)),
-    (F2_a + .15, VA_a(av(.42, .30, -.95), -50, -13, 62, -8)), (V3_a + .03, VA_a(av(.60, .16, -.72), -122, -12, 62, 6)), (EL_a - .02, MI_a((.34, .30, -.60), (.30, .20), 57, 3)), (SEN_a + .05, MI_a((-.15, -.05, -1.10), (.22, .06), 60, -3)), (UNI_a + .02, MI_a((-.58, -.42, -1.34), (.12, .00), 62, -6)), (UNI_a + .40, MI_a((-.62, -.20, -1.40), (.14, .02), 62, -2)), (BOM_a + .34, MI_a((-.46, .10, -1.42), (.18, .10), 59, 3)), (SOP_a + .22, MI_a((-.02, .36, -1.14), (.24, .30), 54, 2)), (OTR_a + .40, MI_a((.10, .44, -1.16), (.33, .34), 54, 4)), (EST_a + .12, MI_a((.20, .48, -1.14), (.33, .36), 54, 0)), (LAN_a - .06, MI_a((.34, .52, -1.02), (.36, .48), 55, -3)), (CAE_a, MI_a((.16, .42, -1.00), (.30, .44), 58, -6))])
-def CAI_a(t):      # la caída del avión a la hamaca, detrás de la botella
-    u = lin(CAE_a, T_2, t); A = CAM1_a(CAE_a); a, b = _ang(A), _ang(VISTA_2); b[3] = a[3] + (b[3] - a[3] + pi) % (2 * pi) - pi
-    y = kl(u, [(0, a[1]), (.14, AV[1] - 1.9), (.25, 262)]) if u < .25 else math.exp(kl(u, [(.14, math.log(AV[1] - 1.9)), (.25, math.log(262)), (.44, math.log(112)), (.66, math.log(36)), (.86, math.log(5.2)), (1, math.log(b[1]))]))
-    x = kl(u, [(0, a[0]), (.4, .3), (1, b[0])]); z = kl(u, [(0, a[2]), (.18, AV[2] - .55), (.45, 26), (.66, 20), (.85, 8.6), (1, b[2])]); ya = kl(u, [(0, a[3]), (.07, a[3]), (.34, b[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.11, rad(-74)), (.24, rad(-70)), (.42, rad(-46)), (.66, rad(-52)), (.88, rad(-9)), (1, b[4])])
-    f = kl(u, [(0, a[5]), (.4, 72), (.75, 66), (1, b[5])]); r = kl(u, [(0, a[6]), (.35, -14), (.72, 10), (1, b[6])]); return V8([x, y, z], [x + math.sin(ya) * math.cos(e) * 5, y + math.sin(e) * 5, z - math.cos(ya) * math.cos(e) * 5], f, r)
-# ================= «¡NOS HUNDEN LOS BARCOS!»: la cámara se tira por el hueco detrás de una botella, llega al mar (abierto: marA) y vuelve a subir. Un solo viaje, sin corte. Todo cuelga de BA0_a… en FOTOGRAMAS =================
-BA0_a, BA1_a = 196, 236      # entre estos dos fotogramas manda CBA_a; fuera, la cámara de siempre
-def _kc(f): return f / 30, _ang(CAM1_a(f / 30))
-def _ka(f, p, y, e, fo, r): return f / 30, list(p) + [rad(y), rad(e), fo, r]
-KBA_a = [_kc(194), _kc(195), _kc(196), _ka(198, av(-.13, -.50, .06), 4, -3, 62, 9), _ka(199, av(-.11, -.56, .0), 4, -14, 62, 8), _ka(200, av(-.08, -.66, -.12), 3, -33, 63, 7), _ka(201, av(-.04, -.95, -.28), 2, -55, 64, 5), _ka(202, av(0, -2.3, -.42), 1, -73, 66, 2), _ka(203, av(0, -8.5, -.5), 0, -83, 67, -1),
-    _ka(204, (0, 294, -.5), 0, -86, 67, -4), _ka(205, (0, 245, -.4), 0, -86, 67, -7), _ka(206, (0, 180, -.3), 0, -84, 66, -9), _ka(207, (0, 118, .6), 0, -79, 65, -10), _ka(208, (-.1, 68, 2.0), 0, -69, 64, -9), _ka(209, (-.2, 38, 4.0), 0, -54, 63, -7), _ka(210, (-.3, 22, 6.0), 0, -38, 62, -5), _ka(211, (-.4, 13.5, 7.2), 0, -25, 62, -3), _ka(212, (-.4, 9.8, 7.6), 0, -17, 62, -2), _ka(214, (-.3, 7.9, 7.4), 0, -12.5, 62, -1),
-    _ka(226, (.5, 6.9, 5.4), -1, -10.5, 60, 2), _ka(227, (.5, 8.2, 5.2), -1, -5, 61, 3), _ka(228, (.5, 18, 4.4), -1, 14, 64, 5), _ka(229, (.4, 52, 3.0), -1, 42, 66, 7), _ka(230, (.3, 118, 1.2), 0, 64, 67, 7), _ka(231, (.2, 198, 0), 0, 76, 67, 6), _ka(232, av(.1, -52, -.5), 0, 80, 67, 4), _ka(233, av(.05, -14, -.55), 0, 79, 67, 2), _ka(234, av(0, -2.2, -.40), 1, 62, 66, 0), _ka(235, av(-.10, -.55, -.58), 3, 22, 63, -4), _kc(236), _kc(237), _kc(238)]
-def CBA_a(t): q = kl(t, KBA_a); y, e = q[3], q[4]; return V8(q[:3], [q[0] + math.sin(y) * math.cos(e) * 5, q[1] + math.sin(e) * 5, q[2] - math.cos(y) * math.cos(e) * 5], q[5], q[6])
-PLA1.append((0, 0, lambda t: CBA_a(t) if BA0_a / 30 < t < BA1_a / 30 else CAM1_a(t) if t < CAE_a else CAI_a(t), {}))
+BJ0_a, BJ1_a, BJ2_a, BJ3_a = NOS_a - .10, HUN_a + .30, BAR_a + .46, TUU_a + .12      # se agacha · llega · empieza a volver · otra vez el capitán
+MB_a = [av(-.05, -2.55, -.9), av(.25, -2.75, -1.6)]      # los dos sitios de la cámara debajo de la panza
+OF_a = [MB_a[0][0] + .3, MB_a[0][1] - 7.9, MB_a[0][2] - 7.4]      # cuánto se sube el mar con sus barcos (la escena se compuso con el mar en y = 0)
+BA0_a, BA1_a = 194, 239      # en fotogramas, para el sonido (audio111.py)
+MAR0_a, MAR1_a = T2B_a + .62, V3_a - .02      # entre estos dos momentos, debajo del avión hay mar abierto
+BD0_a, BD1_a = T2B_a + .44, T2B_a + .62      # en la subida, la cámara se frena aquí: el basurero entero, grande, con otra caja
+# CÁMARA EN CALMA (02-01, «la cámara se mueve demasiado rápido»): nada de ir y volver cientos de metros. La botella cae justo debajo del avión, los giros duran más de medio segundo y no hay balanceo mientras alguien habla.
+AB_a = av(.3, -15, 7)      # desde aquí se mira caer a la protagonista: unos metros por debajo del hueco
+CAM1_a = KA_a([(0, C0_a), (.34, mv_a(C0_a, (-.05, -.12, -.07), (0, -.04, 0), 0, 1)), (.62, mv_a(C0_a, (-.12, -.30, -.22), (-.02, -.09, -.03), 0, 3)), (T1B_a, CL_a(.60, -6, (0, -1.0, 0))), (T1C_a, CL_a(.74, -4, (.1, -1.5, 0))),
+    (T2A_a, VA_a(AB_a, 52, -58, 57, 0)), (VAC_a, VA_a(mv_a(V8(AB_a, AB_a, 0, 0), (0, .5, -.3))[:3], 30, -60, 56, 0)), (T2B_a, VA_a(mv_a(V8(AB_a, AB_a, 0, 0), (-.1, 1.0, -.8))[:3], 16, -54, 57, 0)),
+    (T2B_a + .24, VA_a(av(-.20, -9.5, 4.4), 8, -12, 62, 0)), (BD0_a, VA_a(av(-.34, -1.0, 2.75), 7, 14, 65, 0)), (BD1_a, VA_a(av(-.44, -.25, 2.15), 9, 5, 65, -1)), (BD1_a + .17, VA_a(av(-.74, .04, .10), 7, 4, 64, -1)), (TSU_a + .16, EN_a(av(-.05, .14, -2.20), av(0, .85, -4.72), 530, 692, 64, -1)),
+    (SUE_a + .04, EN_a(av(.04, .20, -2.26), av(0, .85, -4.72), 545, 692, 62, 0)), (SUE_a + .46, VA_a(av(-.12, -.02, -1.35), 4, 3, 61, 3)), (BJ0_a, VA_a(av(-.10, .02, -1.02), 3, 1, 61, 2)), (BJ1_a, VA_a(MB_a[0], 0, -11.5, 62, 0)), (BJ2_a, VA_a(MB_a[1], -1, -10.5, 60, 1)), (BJ3_a, CC_a((.02, .34, -.66), 560, 620, 61, 0)),
+    (BAS_a + .08, CC_a((.30, .40, -.90), 560, 650, 59, 0)), (F2_a - .04, CC_a((.52, .42, -.98), 600, 655, 59, 0)),
+    (F2_a + .30, VA_a(av(.56, .36, -.92), -84, -7, 61, 0)), (EL_a + .15, MI_a((.44, .24, -.72), (.30, .18), 58, 0)), (UNI_a + .02, MI_a((-.10, -.12, -1.22), (.18, .04), 60, -1)), (BOM_a + .34, MI_a((-.22, .08, -1.30), (.20, .10), 59, 0)), (SOP_a + .22, MI_a((-.02, .34, -1.16), (.24, .30), 55, 0)), (EST_a + .12, MI_a((.12, .44, -1.10), (.32, .36), 54, 0)), (CAE_a, MI_a((.16, .46, -1.02), (.32, .40), 56, 0))])
+TLL_a = T_2 + .44      # cuándo acaba de aterrizar: ya dentro del tramo 2 (escenas111_b.py usa esta cámara hasta aquí)
+def CAI_a(t):      # la caída del avión a la hamaca, detrás de la botella: la vuelta se reparte por todo el viaje
+    b = _ang(kl(TLL_a, KC_b) if "KC_b" in globals() else VISTA_2); a = _ang(CAM1_a(CAE_a)); b[3] = a[3] + (b[3] - a[3] + pi) % (2 * pi) - pi; d = t - CAE_a; D = TLL_a - CAE_a
+    if d < .36: y = kl(d, [(0, a[1]), (.20, AV[1] - .9), (.36, 288)])
+    else: y = math.exp(kl(d, [(.20, math.log(AV[1] - .9)), (.36, math.log(288)), (.52, math.log(130)), (.66, math.log(38)), (T_2 - CAE_a, math.log(13)), (D - .22, math.log(3.6)), (D, math.log(b[1]))]))
+    x = kl(d, [(0, a[0]), (.5, .3), (D, b[0])]); z = kl(d, [(0, a[2]), (.20, AV[2] - .75), (.5, 24), (.66, 19), (T_2 - CAE_a, 13.5), (D - .22, 9.2), (D, b[2])]); ya = a[3] + (b[3] - a[3]) * kl(d, [(0, 0), (.20, .10), (.60, .72), (T_2 - CAE_a, .97), (D, 1)])
+    e = kl(d, [(0, a[4]), (.26, rad(-62)), (.50, rad(-62)), (T_2 - CAE_a, rad(-38)), (D - .2, rad(-11)), (D, b[4])]); f = kl(d, [(0, a[5]), (.4, 68), (.75, 62), (D, b[5])]); r = lerp(a[6], b[6], ss(0, D, d))
+    return V8([x, y, z], [x + math.sin(ya) * math.cos(e) * 5, y + math.sin(e) * 5, z - math.cos(ya) * math.cos(e) * 5], f, r)
+# ================= «¡NOS HUNDEN LOS BARCOS!»: la cámara se agacha por el hueco (dos metros) y ahí delante, con el avión volando bajo, están los barcos. Sin viaje. =================
+PLA1.append((0, 0, lambda t: CAM1_a(t) if t < CAE_a else CAI_a(t), {}))
 for _w, _b in (("mr1", "ay"), ("mr2", "bo"), ("mr3", "ay")): MD[_w] = (1.46,) + tuple(MD[_b][1:]); LX[_w] = LX[_b]; TORSO[_w] = TORSO[_b]
 HIT_a = 216 / 30      # la botella le da en el gorro al que achica
 def eul_a(r, q):      # giro YXZ (rumbo, cabeceo, escora), como barco111.js
@@ -78,7 +80,8 @@ def barcos_a(t):
 def gorroM_a(t): p, r = barcos_a(t)[0]; o = eul_a(r, (-.1, 1.72, -11.75)); return [p[i] + o[i] for i in range(3)]      # los pies del que achica: en la punta de la popa
 def mar_a(t, s):
     f = t * 30
-    if not 201 <= f <= 234.5: return
+    if not BJ0_a - .02 <= t <= BJ3_a + .02: return
+    pass
     N1, N2 = barcos_a(t); L = []; E = []; pie = gorroM_a(t); hun = lambda N, zl, y=1.6, x=0: [N[0][i] + eul_a(N[1], (x, y, zl))[i] for i in range(3)]
     def col(o, n, h, a0, w0, w1, sem, ve=.9, dx=1.6, op=.95):      # columna de humo: bolas que suben, crecen y se van con el viento
         for j in range(n): u = (H(j, sem) + t * ve / (1 + .4 * H(j, sem + 1))) % 1; L.append((u, ['h%d' % (j % 3), o[0] + dx * u * u * h * .35 + (H(j, sem + 2) - .5) * (1 + 3 * u), o[1] + a0 + h * u, o[2] - .8 - 2.5 * u + (H(j, sem + 3) - .5), w0 + (w1 - w0) * u, w0 + (w1 - w0) * u, op * min(1, u * 8) * (1 - ss(.72, 1, u)), H(j, sem + 4) * 6 + .8 * u]))
@@ -95,9 +98,8 @@ def mar_a(t, s):
     # los de abajo: dos en un bote, remando a la desesperada, y uno en un salvavidas
     yb = -.62 + .16 * math.sin(t * 7); bo_ = (-3.5 - .4 * lin(203 / 30, 231 / 30, t), yb, -10.8); fl = (-.9, -.62 + .12 * math.sin(t * 6 + 1), -4.0); E.append([bo_[0], bo_[2], 3.2, 5.2, 1.2, .5]); E.append([fl[0], fl[2], 2.4, 2.0, t, .7])
     amb(s, marA=1, selva=1, base=0, dof=0, marI=1.15, hemiI=1.25, solI=1.15, entI=1, niebla=3, luzD=[-.45, .55, .70], luna=[-.185, .315, -1, 1.1], nubes=.75, barcos=[dict(p=r3(N1[0]), r=[round(v, 4) for v in N1[1]], h=round(t * 7, 3)), dict(p=r3(N2[0]), r=[round(v, 4) for v in N2[1]], h=round(t * 5, 3))], bote=dict(p=r3(bo_), r=[.07 * math.sin(t * 7 + 1), 1.15, .08 * math.sin(t * 6)], s=1.25), flota=[[round(v, 3) for v in fl] + [round(.15 * math.sin(t * 5), 3), round(.12 * math.sin(t * 6), 3), 1.35]], fxB=[[q[0]] + [round(v, 3) for v in q[1:]] for q in L], espuma=[[round(v, 3) for v in q] for q in E],
-        focos=[[r3(hun(N1, -2.6, 4.6, 1.6)), '#ff8a30', 26, 14], [r3(hun(N1, 1.0, 4.6, -1.8)), '#ff8a30', 11, 12], [r3(hun(N2, -7, 3)), '#ff8a30', 90, 22]],
-        nubesP=[[x, y, z, w, .9, i % 4, c] for i, (x, y, z, w, c) in enumerate([(-34, 262, -22, 46, '#8fb0f0'), (36, 250, 10, 50, '#7f9fe0'), (-30, 205, 20, 44, '#9cbcf6'), (34, 190, -30, 46, '#8fb0f0'), (-38, 130, -18, 44, '#7f9fe0'), (40, 120, 22, 46, '#9cbcf6'), (10, 232, -52, 50, '#7f9fe0'), (-8, 150, 48, 50, '#8fb0f0')])])
-    if f < 205 or f > 232: return
+        focos=[[r3(hun(N1, -2.6, 4.6, 1.6)), '#ff8a30', 26, 14], [r3(hun(N1, 1.0, 4.6, -1.8)), '#ff8a30', 11, 12], [r3(hun(N2, -7, 3)), '#ff8a30', 90, 22]])
+    
     GE = 1.95; y = t - HIT_a; g = 0 if y < -.01 else max(0, math.exp(-y * 5) * math.cos(y * 24)); saca = lambda u: u - int(u); u = saca(t / .36)      # achica con un cubo: carga (abajo) y tira (arriba y afuera)
     R_ = [(0, (.5, .8))] + [(a * .18, ((.34, .50) if a % 2 else (.78, 1.32))) for a in range(36, 44)]; L_ = [(0, (-.5, .8))] + [(a * .18, ((-.02, .56) if a % 2 else (.34, 1.20))) for a in range(36, 44)]
     c = pj(s, 'mr1', 'mr1', pie, dict(rap=1.7, c=[(0, "k_panico"), (HIT_a, "k_susto"), (HIT_a + .22, "k_panico")], L=L_, R=R_, lk=[(0, (.3, -.6)), (HIT_a, (0, 1)), (HIT_a + .22, (.3, -.5))], ti=[(0, 6), (HIT_a, -12), (HIT_a + .2, 7)], le=[(a * .18, 7 if a % 2 else -6) for a in range(36, 44)], sq=[(0, 1), (HIT_a - .01, .86), (HIT_a + .12, 1.05), (HIT_a + .25, 1)]), noContacto=1, zBias=1.2, sinParp=1, oR=O('cubo', 1.9, kl(t, [(a * .18, -8 if a % 2 else 105) for a in range(36, 44)]), agua=1), oL=NADA); c["H"] *= GE
@@ -108,10 +110,23 @@ def mar_a(t, s):
     for w, id_, dx, dz, K in (("mr2", "mr2", -.62, .30, dict(c=[(0, "k_panico")], L=[(a * .15, (-.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], R=[(a * .15, (.56, 1.0 if a % 2 else .62)) for a in range(44, 54)], le=[(a * .15, 9 if a % 2 else -7) for a in range(44, 54)])), ("mr3", "mr3", .86, -.35, dict(c=[(0, "k_susto")], L=[(a * .14, (-.34, 1.72 if a % 2 else 1.5)) for a in range(47, 57)], R=[(a * .14, (.34, 1.5 if a % 2 else 1.72)) for a in range(47, 57)], lk=[(0, (.9, .5))], le=[(a * .28, 5 if a % 2 else -5) for a in range(23, 29)]))):
         q = pj(s, w, id_, [bo_[0] + dx, bo_[1] - .30, bo_[2] + dz], dict(rap=1.6, **K), noContacto=1, zBias=.05, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35; q["corteP"] = [[round(bo_[0] + dx + e, 3), round(bo_[1] + .22, 3), round(bo_[2] + dz, 3)] for e in (-1, 1)]      # por debajo de la borda no se dibuja: las botas no asoman
     q = pj(s, 'mr3', 'mr4', [fl[0], fl[1] - 1.42, fl[2] - .05], dict(rap=1.6, c=[(0, "k_histerico")], L=[(a * .13, (-.44, 1.55 if a % 2 else 1.25)) for a in range(50, 62)], R=[(a * .13, (.44, 1.25 if a % 2 else 1.55)) for a in range(50, 62)], lk=[(0, (.3, .7))], le=[(a * .26, 6 if a % 2 else -6) for a in range(25, 31)]), noContacto=1, zBias=.42, sinParp=1, oL=NADA, oR=NADA); q["H"] *= 1.35
+_mar0 = mar_a
+def mar_a(t, s):      # la escena del mar, subida hasta debajo del avión, y con la luz entrando y saliendo poco a poco
+    n = len(s.ch); ant = {k: s.ex.get(k) for k in ("marI", "hemiI", "solI", "entI", "niebla", "luzD", "luna", "nubes")}; _mar0(t, s)
+    if not s.ex.get("barcos"): return
+    w = ss(BJ0_a, BJ0_a + .30, t) * (1 - ss(BJ3_a - .30, BJ3_a, t)); e = s.ex; su = lambda p: [round(p[i] + OF_a[i], 3) for i in range(3)]
+    for k, a in ant.items():
+        if a is not None: e[k] = [round(x + (y - x) * w, 4) for x, y in zip(a, e[k])] if isinstance(a, (list, tuple)) else round(a + (e[k] - a) * w, 4)
+    if w < .5: e.pop("dof", 0)
+    for q in e["barcos"] + [e["bote"]]: q["p"] = su(q["p"])
+    e["flota"] = [su(q[:3]) + q[3:] for q in e["flota"]]; e["fxB"] = [[q[0]] + su(q[1:4]) + q[4:] for q in e["fxB"]]; e["espuma"] = [[round(q[0] + OF_a[0], 3), round(q[1] + OF_a[2], 3)] + q[2:] for q in e["espuma"]]; e["focos"] = [[su(q[0])] + q[1:] for q in e["focos"]]
+    for c in s.ch[n:]:
+        c["foot"] = su(c["foot"])
+        if "corteP" in c: c["corteP"] = [su(q) for q in c["corteP"]]
 def bajaB_a(t):      # la botella que seguimos: por el hueco, abajo, y al gorro
     f = t * 30
     if not 200 <= f < 230: return None
-    pie = gorroM_a(HIT_a); G_ = [pie[0], pie[1] + 3.62, pie[2] + .5]; C_ = CAM
+    pie = gorroM_a(HIT_a); G_ = [pie[0] + OF_a[0], pie[1] + 3.62 + OF_a[1], pie[2] + .5 + OF_a[2]]; C_ = CAM
     if t >= HIT_a: y = t - HIT_a; return [G_[0] - 5.6 * y, G_[1] + 5.4 * y - 13 * y * y, G_[2] + 1.5 * y], giroM_a(C_, 96 + 900 * y, 10, 200 * y), 2.5
     x, yy, z = pr(C_, G_)[:3] if f > 208 else (540, 700, 30); k = ss(206.5, 215.6, f) ** 1.5
     a = kl(f, [(200, [640, 2500, 1.5]), (201, [610, 1650, 1.5]), (202, [580, 1120, 1.7]), (203, [560, 900, 1.9]), (206, [545, 820, 2.4]), (209, [560, 400, 3.4]), (211, [570, 130, 4.4]), (213, [560, -60, 5]), (216, [540, 0, 6])]); d = math.exp(lerp(math.log(a[2]), math.log(max(.5, z)), k)); return un(C_, lerp(a[0], x, k), lerp(a[1], yy, k), d), giroM_a(C_, 96 - 1500 * (HIT_a - t), 20 * math.sin(t * 9), 300 * t), lerp(1, 2.5, k)
@@ -238,6 +253,7 @@ def bots1_a(t, s):
         for j in range(n):
             y = t - t0 - .045 * j - .03 * H(j, 30 + c)
             if 0 <= y < .9: sg = 1 if x0 < 0 else -1; w = av(x0 * (1 - .25 * H(j, 31 + c)) + sg * y * (.3 + .9 * H(j, 32 + c)), -.72 + (.9 + .9 * H(j, 37 + c)) * y - 4.9 * y * y, -2.35 + .2 * H(j, 33 + c) + 1.7 * y * (.35 + H(j, 34 + c))); B.append(r3(w) + [round(H(j, 35 + c) * 6 + y * 9 * _h3(j, 38 + c) * 2, 3), round(H(j, 36 + c) * 6, 3), round(y * 8 * (H(j, 39 + c) + .3), 3), 1])
+    if BJ0_a - .06 < t < BJ3_a + .06: B[:] = [b for b in B if math.dist(b[:3], CAM[:3]) > .85]      # al agacharse por el hueco ninguna atraviesa la cámara (salía cortada)
     for K in ROZ2_a: pasa_a(B, t, K)
     if F2_a - .05 < t < SEN_a + .2:      # el bandazo: botellas rodando por el aire dentro de la bodega mientras la cámara gira
         for j in range(16):
@@ -309,7 +325,8 @@ def cajas1_a(t):      # con el avión ladeado, las cajas resbalan y se asoman al
             dict(p=[-1.0, -.90 + b, -.95], r=[0, pi / 2 + .06, .05]), dict(p=[-1.0, -.90 + .7 * b, .05], r=[0, pi / 2 - .10, .04]), dict(p=[-.98, -.53 + 1.6 * b, -.55], r=[2 * b, pi / 2 + .16, .05 + b]), dict(p=[-1.0, -.90 + b, -1.86], r=[0, pi / 2 + .03, .05]), dict(p=[-.99, -.53 + 1.4 * b, -1.50], r=[b, pi / 2 - .08, .05 + b])]      # estas cinco, estibadas contra la pared izquierda: lo que se ve en el latigazo
 L0_a, L1_a, L3_a = lunaEn(C0_a, 1010, 590, 1.35), lunaEn(C1_a, 640, 470, 3.6), lunaEn(C3_a, 600, 660, 1.5)
 NU0_a = [un(C0_a, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(250, 1600, 230, 200, .9, 0, '#4f74c4'), (880, 1690, 210, 210, .9, 1, '#5a80cc'), (560, 1850, 170, 210, .95, 2, '#7296de'), (60, 1880, 140, 130, .95, 3, '#84a8ea'), (1040, 1890, 130, 120, .95, 0, '#84a8ea')]]
-_c25 = CAM1_a(T1C_a + .13); NU2_a = [un(_c25, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(100, 1050, 150, 130, 1, 0, '#7f9fe0'), (980, 900, 170, 150, 1, 1, '#8fb0f0'), (560, 1180, 120, 110, 1, 2, '#7296de'), (1200, 1280, 110, 110, 1, 3, '#8fb0f0'), (-60, 1420, 90, 90, .95, 1, '#9cbcf6'), (640, 1560, 80, 70, .9, 0, '#8fb0f0'), (300, 760, 190, 150, 1, 3, '#6f93dc'), (420, 1830, 100, 110, 1, 0, '#6f93dc'), (1060, 1760, 120, 110, 1, 2, '#7f9fe0')]]      # banco de nubes que se atraviesa al volcarse hacia abajo
+_c25 = CAM1_a(T1C_a + .52); NU2_a = [un(_c25, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(100, 1050, 150, 130, 1, 0, '#7f9fe0'), (980, 900, 170, 150, 1, 1, '#8fb0f0'), (560, 1180, 120, 110, 1, 2, '#7296de'), (1200, 1280, 110, 110, 1, 3, '#8fb0f0'), (-60, 1420, 90, 90, .95, 1, '#9cbcf6'), (640, 1560, 80, 70, .9, 0, '#8fb0f0'), (300, 760, 190, 150, 1, 3, '#6f93dc'), (420, 1830, 100, 110, 1, 0, '#6f93dc'), (1060, 1760, 120, 110, 1, 2, '#7f9fe0')]]      # banco de nubes que se atraviesa al volcarse hacia abajo
+_c25b = CAM1_a(T1C_a + .34); NU2_a += [un(_c25b, x, y, z) + [w, 1, k, c] for x, y, z, w, k, c in [(150, 1500, 210, 190, 2, '#7296de'), (900, 1620, 200, 190, 0, '#6f93dc'), (520, 1250, 260, 200, 1, '#5f86d8'), (1000, 900, 280, 190, 3, '#5579cf'), (60, 800, 300, 190, 0, '#5579cf')]]      # y otro más abajo: tapa el borde del mundo al volcarse
 _c26 = CAM1_a(T2B_a + .20); NU6_a = [un(_c26, x, y, z) + [w, .95, k, c] for x, y, z, w, k, c in [(60, 300, 150, 120, 0, '#7f9fe0'), (1040, 520, 170, 130, 1, '#8fb0f0'), (80, 1500, 140, 120, 2, '#7f9fe0'), (1000, 1700, 150, 120, 3, '#8fb0f0'), (560, 20, 200, 130, 1, '#6f93dc')]]
 _c27 = CAM1_a(T2B_a + .06); NU6_a += [[round(_c27[0] + 560 * math.sin(rad(a - 3)), 1), round(_c27[1] - 34 + 16 * (i % 2), 1), round(_c27[2] - 560 * math.cos(rad(a - 3)), 1), 290, 1, i % 4, c] for i, (a, c) in enumerate([(-40, '#31529f'), (-21, '#3b61b4'), (-4, '#2c4a94'), (14, '#3b61b4'), (32, '#31529f')])]      # banco de nubes en el horizonte: no se ve la raya donde acaba el mar
 def NU1_a(t):      # jirones que la cámara va dejando atrás mientras cae: suben por los lados
@@ -319,7 +336,7 @@ def NU1_a(t):      # jirones que la cámara va dejando atrás mientras cae: sube
 NU3_a = [un(C3_a, x, y, 90) + [90, .9, i, '#6f93dc'] for i, (x, y) in enumerate([(200, 1750), (620, 1850), (1000, 1760)])]
 V4M_a = V8(av(-.06, .34, -1.6), av(-.05, .15, 2.8), 53); NU4_a = [un(V4M_a, x, y, 80) + [w, .95, i, c] for i, (x, y, w, c) in enumerate([(150, 1700, 70, "#5f86d8"), (900, 1720, 76, "#4f74c4"), (520, 1840, 80, "#7296de"), (1000, 1900, 60, "#84a8ea"), (60, 1910, 60, "#84a8ea")])]
 NU5_a = [[-9, 300, 6, 20, .8, 2, '#8fb0f0'], [12, 288, 16, 26, .85, 0, '#7f9fe0'], [-16, 276, 22, 30, .8, 3, '#8fb0f0'], [14, 250, 30, 30, .8, 1, '#9cbcf6'], [-34, 262, -6, 60, .75, 0, '#7f9fe0'], [40, 236, 2, 70, .8, 1, '#8fb0f0'], [-16, 196, -26, 44, .7, 2, '#9cbcf6'], [30, 160, -14, 46, .7, 3, '#8fb0f0'], [-30, 128, -8, 40, .6, 1, '#9cbcf6'], [20, 100, -22, 30, .5, 0, '#9cbcf6']]      # las de la caída a la base
-_c39 = CAI_a(CAE_a + .05); NU5_a += [un(_c39, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(260, 820, 150, 150, 1, 0, '#7f9fe0'), (860, 900, 140, 140, 1, 1, '#8fb0f0'), (560, 1080, 120, 110, .95, 2, '#9cbcf6'), (520, 430, 190, 210, 1, 3, '#7f9fe0'), (980, 560, 180, 190, 1, 1, '#8fb0f0')]]
+_c39 = CAI_a(CAE_a + .30); NU5_a = [q for q in NU5_a if q[1] > 205] + [un(_c39, x, y, z * .42) + [w * .42, o, k, c] for x, y, z, w, o, k, c in [(260, 820, 150, 150, 1, 0, '#7f9fe0'), (860, 900, 140, 140, 1, 1, '#8fb0f0'), (560, 1080, 120, 110, .95, 2, '#9cbcf6'), (520, 430, 190, 210, 1, 3, '#7f9fe0'), (980, 560, 180, 190, 1, 1, '#8fb0f0')]]
 def mezC_a(a, b, u): A, B = [[int(c[i:i + 2], 16) for i in (1, 3, 5)] for c in (a, b)]; return "#" + "".join("%02x" % round(x + (y - x) * u) for x, y in zip(A, B))
 def de_b_a(t, s, F_):      # lo que hay en la base lo ponen los de B, también mientras la cámara llega o se va
     for f in F_: f(t, s)
@@ -335,11 +352,13 @@ def mundo1_a(t, s):
     y_ = CAM[1]; ho = ss(T1C_a - .02, T1C_a + .16, t) * (1 - ss(T2B_a + .04, T2B_a + .13, t)) if t < 6 else 1; ba = ss(Z - .245, Z + .005, t) if t > CAE_a else 0      # ho: la cámara mira a la selva, negra y azul; ba: ya está debajo de las hojas
     num = dict(hemiI=[(0, 1.35), (.5, 1.35), (A_, 1.3), (T1C_a, 1.3), (B_, .42), (T2B_a, .42), (T2B_a + .12, 1.2), (C_, 1.1), (E_, 1.1), (E_ + .12, .34), (TB0, .34), (Z, e.get("hemiI", 1))], entI=[(0, .8), (A_, .9), (T1C_a, .9), (B_, .75), (T2B_a, .75), (T2B_a + .12, .9), (C_, 1), (D_, .8), (E_, .8), (E_ + .12, .5), (TB0, .5), (Z, e.get("entI", 1))], solI=[(0, 1), (T1C_a, 1), (B_, .62), (T2B_a, .62), (T2B_a + .12, 1), (C_, 1), (E_, 1), (E_ + .12, .6), (TB0, .6), (Z, e.get("solI", 1))], azul=[(0, .12), (.5, .12), (A_, 1), (T2B_a, 1), (C_, .75), (D_, .55), (Z, .5)], lamp=[(0, 1.9), (.5, 1.9), (A_, 1), (C_, 1), (D_, 1.35), (Z, 1)], niebla=[(0, 6), (T1C_a, 6), (B_, 4), (T2B_a, 4), (C_, 6), (E_, 6), (Z - .15, 2.5), (Z, e.get("niebla", 1))], marI=[(0, 1), (T1C_a, 1), (T1C_a + .12, .50), (T2B_a, .50), (C_, 1), (CAE_a, 1), (E_, .34), (TB0, .34), (Z, 1)])
     b.update({k: round(G(K), 4) for k, K in num.items()}); b["luna"] = [round(v, 4) for v in lu] if t < TB0 else e.get("luna", lu)
-    if 2.0 < t < T2B_a + .36 or t > CAE_a: b["selva"] = 1; b["base"] = 1 if t > CAE_a else 0
+    if 2.24 < t < T2B_a + .36 or t > CAE_a: b["selva"] = 1; b["base"] = 1 if t > CAE_a else 0
+    if 1.9 < t < T2B_a + .44 or CAE_a < t < T_2 - .30: b["marY"] = 168 if t < 6 else round(150 * (1 - ss(CAE_a + .30, T_2 - .32, t)), 3)      # la selva, subida: desde tan alto las copas no se distinguían
+    if MAR0_a < t < MAR1_a: b["selva"] = 1; b["marA"] = 1; b["marY"] = round(OF_a[1], 3); b["base"] = 0
     if B_ - .3 < t < T2B_a + .25: b["somR"] = 120
     if T1B_a - .2 < t < T2A_a or T2B_a < t < C_ - .2 or CAE_a < t < Z - .30: b["dof"] = 0
     if T2A_a <= t <= T2B_a: b["foco"] = [6, 60, 1.6]
-    b["nubesP"] = NU0_a if t < 1.0 else NU1_a(t) + (NU2_a if t > 2.2 else []) if t < T2A_a + .1 else NU6_a if T2B_a < t <= T2B_a + .36 else NU3_a if T2B_a + .36 < t < V3_a else NU4_a if V3_a <= t < CAE_a - .02 else NU5_a if t >= CAE_a else []
+    b["nubesP"] = NU0_a if t < 1.0 else NU1_a(t) + (NU2_a if t > 1.95 else []) if t < T2A_a + .1 else NU6_a if T2B_a < t <= T2B_a + .36 else NU3_a if T2B_a + .36 < t < V3_a else NU4_a if V3_a <= t < CAE_a - .02 else NU5_a if t >= CAE_a else []
     if t > T2B_a: b["cajas"] = cajas1_a(t)
     if t > Z - .25: b.pop("cajas", 0); b.pop("bomba", 0)
     if t < 6 or t > CAE_a: b["selvaO"] = round((.72 if t < 6 else .92) * ho * (1 - ba), 3); hc = ss(CAE_a, CAE_a + .09, t) if t > 6 else ss(T1C_a - .02, T1C_a + .16, t) * (1 - ss(T2B_a + .10, T2B_a + .22, t)); b["nubes"] = round(1 - .9 * hc * (1 - ba), 3); b["cielo"] = {k: mezC_a(v, w, hc * (1 - ba)) for k, v, w in (("top", "#060d3c", "#03061a"), ("mid", "#113a8c", "#071236"), ("hor", "#2a86ae", "#01113f"), ("fog", "#1d6696", "#01113f"))}

@@ -452,6 +452,6 @@ def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las
         if -900 < y < 2900: M.append([round(q, 3) for q in un(CAM, x + (-190 if not g else 190), y, d)] + [round(.44 + .14 * H(j, 4), 2), round(1.45 + .5 * (H(j, 5) - .5), 2), round(.5 * (H(j, 6) - .5), 2), round(g + (H(j, 7) - .5) * 1.5 + .04 * u, 2), 2 + j % 2])
     s.ex.setdefault("matas", []); amb(s, matas=list(s.ex["matas"]) + M)
 TEL_b = T_3 - 6.2 / 30
-PLB2 += [(T_2, 0, lambda t: kl(t, KC_b), {})]
+PLB2 += [(T_2, 0, lambda t: CAI_a(t) if t < TLL_a else kl(t, KC_b), {})]      # la caída termina ya dentro de este tramo
 FB2 += [mundo_b, corte_b, general_b, ayudante_b, avalancha_b, peloton_b, soldados_b, botellas_b, telon_b]
 # (empalmes: el avión llama a las funciones de FB2 en los dos viajes, de_b_a en escenas111_a.py)
