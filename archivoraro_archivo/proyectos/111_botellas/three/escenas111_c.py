@@ -145,8 +145,8 @@ def colas_c(t, s):
 def salto_c(t, t0, d, h): u = (t - t0) / d; return h * 4 * u * (1 - u) if 0 < u < 1 else 0
 def botella_c(t, s):      # la botella que silba: baja dando vueltas desde el cielo y… clinc
     if not SIL_c - .05 < t < T_SUB_c + .9: return
-    g = suelo(C6_c, 560, 1560); y = t - T_CLA_c
-    if y < 0: u = lin(SIL_c - .05, T_CLA_c, t); h = 9.5 * (1 - u ** 1.5) + .12; p = [g[0] + .35 * (1 - u), h, g[2] - 2.4 * (1 - u)]; a = 200 + 620 * (1 - u)
+    g = suelo(C6_c, 470, 1700); y = t - T_CLA_c
+    if y < 0: u = lin(SIL_c - .05, T_CLA_c, t); h = 8.0 * (1 - u ** 1.35) + .12; p = [g[0] + .30 * (1 - u), h, g[2] - 5.0 * (1 - u)]; a = 200 + 620 * (1 - u)
     else:
         h = .12; x = 0; w = y
         for d, k in ((.24, .46), (.16, .20), (.10, .08)):

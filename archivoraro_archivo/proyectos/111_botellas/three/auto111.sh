@@ -14,5 +14,4 @@ for i in range(int(sys.argv[1])):
 print('RELLENADOS',n)
 P
 echo "MONTAJE $(date +%T)"; bash $H/montar111.sh $W && echo MONTADO_OK $(date +%T)
-cd $H/../../../.. && git add --sparse -A archivoraro_archivo/proyectos/111_botellas && git commit -qm "111 «Las botellas»: vídeo montado (automático)" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01Rq1nnQuKn4vv6biweyaDoe" && for k in 1 2 3; do git push -q origin HEAD:claude/archivoraro-skill && echo SUBIDO && break; git fetch -q origin claude/archivoraro-skill && git merge -q --no-edit FETCH_HEAD; done
+bash $H/subir.sh "111 «Las botellas»: vídeo montado (automático)"
