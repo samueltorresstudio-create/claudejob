@@ -112,7 +112,7 @@ if hasattr(V, 'PK_a'): pasa([(k[0], *k[1:]) for k in V.PK_a if BOCA + .05 < k[0]
 p('silbido_botella_2', T1Ca, -4, CERa + .62, .30, fe=.15, fs=.40, pan=-.1, nota='cae con nosotros')
 x_ = tt(.40); pon((np.sin(2 * pi * np.cumsum(235 * (1 + .10 * np.sin(pi * x_ / .40))) / SR) * .5 + nor(filt(B.bl(len(x_)), 400, 2600)) * .6) * np.sin(pi * x_ / .40) ** 1.3, CERa + .47, -11, n='media vuelta sobre sí misma: cristal y aire')
 pon(barrido(.20, 350, 4200, .7), GIRa - .01, -7, n='se da la vuelta de golpe')
-for k, t in enumerate((SA1, SA2)): toc(cap(vidrio((880, 1010)[k], .05, .2, .6) * .7, bar(420, 300, .04, .012), tarde(chof(.06) * .25, .02)), t + .08, (-8, -6)[k], .08, n=f'sacudida {k + 1}')
+for k, t in enumerate((SA1, SA2)): toc(cap(vidrio((880, 1010)[k], .05, .2, .6) * .7, bar(420, 300, .04, .012), tarde(chof(.06) * .25, .02)), t + .055, (-8, -6)[k], .08, n=f'sacudida {k + 1}')
 toc(cap(gota(1500), burbuja(900, 1.5, .05, .015) * .5), GOTa, -7, .05, n='se desprende la ÚLTIMA gota')
 d_ = T2Ba - GOTa - .06; x_ = tt(d_); u_ = x_ / d_; ph_ = 2 * pi * np.cumsum(950 * .40 ** u_) / SR; pon(ap((np.sin(ph_) + .25 * np.sin(2 * ph_)) * np.sin(pi * u_) ** .8, 5), GOTa + .06, -14, n='la gota cae: silbidito que baja')
 toc(plop(), T2Ba, 3, n='¡PLOP!, la gota, fuera de plano')
@@ -173,7 +173,7 @@ if hasattr(V, 'MAS_b'): cristalitos([(a + R(-.006, .012), (.9 if k < 6 else R(.2
 x_ = tt(.34); ron = filt(np.sign(np.sin(2 * pi * 62 * x_ * (1 + .08 * np.sin(2 * pi * 3 * x_)))) * .5 + B.bl(len(x_)) * .35, 220, 1100); pon(nor(ron) * np.sin(pi * x_ / .34) ** 1.2, ult(7) - .06, -13, -.3, n='uno ronca de pie')
 # ================= C · OTRA VEZ EL AVIÓN (frase 8) · escenas111_a2.py =================
 LL8, DEJ, DOR, TAM, SOP2 = v('LL8_a', T3 + .56), v('DEJ_a', w(8, 'dejar')), v('DOR_a', w(8, 'dormir')), v('TAM_a', w(8, 'también')), v('SOP_a2', ult(8) + .22)
-pon(cohete(LL8 - T3), T3 - .03, -3, n='la cámara sale disparada hacia arriba'); TEL = v('TEL_b', T3 - .21); pon(ap(filt(hojas(.50), None, 5200), 30), TEL + .03, -8, n='las hojas tapan el cuadro: roce suave'); pon(hojas(.26), T3 + .06, -10, n='y se apartan')
+pon(cohete(LL8 - T3), T3 - .03, -3, n='la cámara sale disparada hacia arriba'); TEL = v('TEL_b', T3 - .21); pon(ap(filt(hojas(.42), None, 5200), 30), TEL + .08, -10, n='las hojas tapan el cuadro: roce suave'); pon(hojas(.26), T3 + .06, -10, n='y se apartan')
 for d_, pa, e in ((.17, -.6, -9), (.29, .6, -8), (.40, -.4, -5)): toc(barrido(.17, 220, 3600, .55), T3 + d_ - .02, e, pa, n='' if d_ > .2 else 'botellas que caen y rozan')
 cristalitos([(T3 + .15 + R(0, .36), R(.2, .9), R(-.8, .8)) for _ in range(16)], -9); p('viento', T3 - .02, 3, T4 + .05, 1.5, bus='AMB', fe=.05, fs=.1, cur=[(T3, 6), (LL8 - .03, 8), (LL8 + .02, -6)])
 p('motor_fuera', T3 + .22, 3, LL8 + .03, 2., bus='AMB', fe=.15, fs=.03, cur=[(T3 + .22, -8), (LL8, 5)]); p('motor_dentro', LL8 - .02, 3, T4 + .03, 2., bus='AMB', fe=.03, fs=.05, cur=[(TAM - .02, 0), (TAM + .12, -9), (SOP2 - .05, -9), (SOP2 + .05, 0)])
@@ -280,7 +280,7 @@ def suave(x, sube, baja):      # baja deprisa, vuelve más despacio (s)
 al = lambda c: np.interp(np.arange(N), np.arange(M) * HO, c)[:, None]; voz = None
 if not os.environ.get('SINVOZ'):
     import wave as W_; W = W_.open(os.path.join(H, '../audio/voz111.wav')); assert W.getframerate() == SR and W.getnchannels() == 1; voz = np.frombuffer(W.readframes(W.getnframes()), '<i2') / 32768; assert len(voz) <= N, 'la voz no cabe'
-    voz = np.pad(voz, (0, N - len(voz))); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); VOZ = tono(np.repeat(np.tanh(voz / rv * .20)[:, None], 2, 1))
+    voz = np.pad(voz, (0, N - len(voz))); rv = math.sqrt((voz[np.abs(voz) > .01] ** 2).mean()); VOZ = np.repeat((voz / rv * .20)[:, None], 2, 1)      # su voz TAL CUAL: solo volumen, sin ecualizar ni redondear picos (norma del usuario)
     ev = rms(VOZ, .03); hab = (ev > ev.max() * .03).astype(float); hab = ven(hab, 10, 8, np.max); hs = 1 - suave(1 - hab, .07, .012)      # se aparta 50 ms antes y vuelve en cuanto calla
     FX *= al(1 - .45 * hs); MUS *= al(1 - .35 * hs); AMB *= al(1 - .40 * hs)
     vb = lambda X: filt(X, 300, 4000); VB = vb(VOZ); rm = lambda X, a, b: math.sqrt((X[int(a * SR):int(b * SR)] ** 2).mean() + 1e-14)
