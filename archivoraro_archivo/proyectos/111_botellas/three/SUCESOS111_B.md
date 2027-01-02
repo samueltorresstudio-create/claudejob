@@ -20,33 +20,34 @@
 -  20.65 · la botella se ve en el cielo, crece y sale por arriba en 21,35
 -  21.05 · se le cae el coco y al otro el abanico («bomba»)
 -  21.15 · salto del general; la hamaca da la vuelta de campana
+-  21.39 · s04: entra o cruza corriendo de lado
+-  21.44 · PELOTÓN: los trescientos, 26 grupos por los dos lados hasta 23.49: estampida llena, que crece
 -  21.51 · coco contra el suelo, hueco
+-  21.51 · s10: brota de una mata (hojas) y se vuelve al caer
+-  21.59 · s14: brota de una mata (hojas) y se vuelve al caer
 -  21.60 · sombra redonda en el suelo que crece hasta el clinc
 -  21.61 · cae detrás de la hamaca y corre
--  21.64 · s10: brota de una mata (hojas) y se vuelve al caer
--  21.68 · s04: entra o cruza corriendo de lado
--  21.75 · s14: brota de una mata (hojas) y se vuelve al caer
--  21.82 · s17: salta de un bidón, que vuelca y rueda fuera
+-  21.72 · s17: salta de un bidón, que vuelca y rueda fuera
+-  21.78 · s13: brota de una mata (hojas) y se vuelve al caer
+-  21.81 · s15: entra o cruza corriendo de lado
+-  21.86 · s05: brota de una mata (hojas) y se vuelve al caer
 -  21.86 · s09: entra o cruza corriendo de lado
--  21.90 · s13: brota de una mata (hojas) y se vuelve al caer
 -  21.94 · s07: entra o cruza corriendo de lado
--  21.99 · s05: brota de una mata (hojas) y se vuelve al caer
--  22.02 · s15: entra o cruza corriendo de lado
 -  22.10 · s16: entra o cruza corriendo de lado
 -  22.16 · s08: entra desde la cámara
 -  22.18 · s18: entra o cruza corriendo de lado
 -  22.22 · s02: entra, tropieza y rueda
+-  22.23 · s12: entra o cruza corriendo de lado
 -  22.28 · puertas del búnker se abren de golpe
--  22.32 · s12: entra o cruza corriendo de lado
 -  22.36 · s01: entra desde la cámara
 -  22.40 · s17: entra o cruza corriendo de lado
--  22.46 · s14: entra o cruza corriendo de lado
--  22.54 · s10: entra o cruza corriendo de lado
 -  22.58 · s13: entra o cruza corriendo de lado
 -  22.64 · tropezón (s02): golpe y dos vueltas de campana hasta dentro
--  22.72 · s12: entra o cruza corriendo de lado
+-  22.64 · s10: entra o cruza corriendo de lado
 -  22.72 · s16: entra o cruza corriendo de lado
 -  22.76 · s09: entra o cruza corriendo de lado
+-  23.17 · s14: entra o cruza corriendo de lado
+-  23.54 · s14 cruza enorme por delante de la cámara (soplo) y tapa el giro del general
 -  23.59 · AMONTONADOS: golpe blando y chirrido («búnker»); después, SILENCIO
 -  24.31 · CLINC 1 (fuerte)
 -  24.65 · clinc 2

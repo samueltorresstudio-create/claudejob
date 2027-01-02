@@ -29,7 +29,7 @@ def mundo3_a(t, s):
             v = (H(j, 21) - dy * (1.6 + H(j, 27))) % 1; d = .75 + (min(D, 46) - .75) * v ** 1.7; w = 1 - d / max(D, 1.5); a = H(j, 22) * 2 * pi; R = (120 + 620 * H(j, 23) ** .7) * (.15 + w ** 3) * (1 + .7 / d); B.append(bot(CAM, lerp(540, o[0], 1 - w * .8) + R * math.cos(a), lerp(960, o[1], 1 - w * .8) + 1.5 * R * math.sin(a), d, 180 + 360 * H(j, 24) + 500 * dy * (H(j, 28) - .5), 70 * (H(j, 25) - .5), round((1 + .9 * v) * min(1, (1.02 - v) * 8), 2)))
         b["botellas"] = [q for q in B if math.dist(q[:3], CAM[:3]) > .6]
     amb(s, **b)
-CA3_a2 = [(T_3, .96, -3.75), (LL8_a - .10, .96, -3.75), (DEJ_a + .40, .86, -2.42), (ESO_a + .22, .70, -2.46), (TAM_a + .30, .62, -2.52)]      # el capitán se acerca por el pasillo y se arrima
+CA3_a2 = [(T_3, .96, -3.75), (LL8_a - .10, .96, -3.75), (DEJ_a + .40, .86, -2.42), (ESO_a + .10, .80, -2.46), (TAM_a + .02, .80, -2.48), (TAM_a + .36, .66, -2.52)]      # el capitán se acerca por el pasillo y se arrima
 def cable_a2(t, h=.42):      # punto del cable de la derecha, a h de alto
     q = s_bomba3_a2(t); k = (h - q[1]) / (1.3 - q[1]); return av(q[0] * (1 - .25 * k), h, q[2] * (1 - .25 * k))
 def s_bomba3_a2(t): q = giro((0, .42, .66), (.06, .98, 0)); return [-.27 + q[0], -.70 + bache_a(t, BA3_a) + q[1], -1.28 + q[2]]
@@ -43,7 +43,7 @@ def gente3_a(t, s):
         sq=[(0, .97), (QUI_a, 1.03), (DEJ_a + .1, .96), (DOR_a, 1.02), (ESO_a, 1.03), (TAM_a + .04, .97), (SOP_a2 - .08, 1.04), (SOP_a2 + .06, .96)], b=[(ESO_a, F8_a)]), legs=le, n2=dict(ex=dict(o='OO', b='media', c=[[6, 14], [-44, -6]])) if TAM_a + .02 <= t < SOP_a2 - .03 else None, noContacto=1, zBias=.75, oL=O('botella', 1.0, kl(t, [(0, 0), (DOR_a + .1, 0), (ESO_a, -16), (SOP_a2 - .12, -12), (SOP_a2 + .04, 0)])), oR=NADA)
     q, lg, w, v = va('ca', t, CA3_a2, 170, 130); c = av(q[0], -1.10, q[1]); cb = cable_a2(t, -.05); k = ss(DEJ_a + .30, ESO_a, t)
     pj(s, 'ca', 'ca', c, dict(rap=1.3, c=[(0, "k_duda"), (SIN_a, "k_preocupado"), (DOR_a + .10, "k_sospecha"), (TAM_a + .08, "k_sorpresa"), (SOP_a2, "k_duda")],
-        L=[(0, (-.34, .86)), (DEJ_a + .10, anca(cb)), (TAM_a + .10, (-.40, .84)), (SOP_a2, anca(cb))], R=[(0, (.34, .84)), (V8_a + .1, (.56, .78)), (DEJ_a - .02, (.60, 1.30)), (SIN_a + .04, (.52, 1.12)), (DOR_a - .03, (.34, 1.34)), (ESO_a - .12, (.44, 1.00)), (TAM_a + .10, (.56, 1.34)), (SOP_a2 - .04, (.46, .92))],
+        L=[(0, (-.34, .86)), (DEJ_a + .10, anca(cb)), (TAM_a + .10, (-.40, .84)), (SOP_a2, anca(cb))], R=[(0, (.34, .84)), (V8_a + .1, (.56, .78)), (DEJ_a - .02, (.60, 1.30)), (SIN_a + .04, (.52, 1.12)), (DOR_a - .03, (.34, 1.34)), (ESO_a - .12, (.32, .92)), (TAM_a + .10, (.56, 1.34)), (SOP_a2 - .04, (.46, .92))],
         lk=[(0, (-.6, -.4)), (QUI_a, (-.4, -.8)), (DEJ_a + .1, (-.8, -.1)), (TAM_a + .14, (-.6, -.9)), (SOP_a2 + .04, (-.8, 0))], ti=[(0, -5), (DEJ_a, 4), (DOR_a - .03, 17), (ESO_a - .12, -7), (TAM_a + .10, 7), (SOP_a2, -6)], le=[(0, 0), (DEJ_a + .2, -4), (DOR_a, -7), (ESO_a - .10, -8), (TAM_a + .10, 4), (SOP_a2, -3)], b=[(V8_a, tw(8, "dormir", 0, True))]),
         legs=lg or dict(hip=[0, round(10 + 24 * k, 1)], L=[-46, 0], R=[52, 0], rotL=-6, rotR=8, kneeOut=.4), buf=round(.5 + .3 * math.sin(t * 5), 2), oL=NADA, oR=dict(k='palma110', s=1, r=-12) if DOR_a - .06 <= t < ESO_a - .12 else NADA, libre=[[*cb, .22]])
 FA3 += [mundo3_a, gente3_a]
