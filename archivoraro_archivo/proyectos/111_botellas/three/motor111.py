@@ -75,7 +75,7 @@ def muelles(Fs):
                 u = (i - n0 + 1) / 4
                 if de and u < 1: c["faceFrom"] = de; c["faceU"] = round(u, 3)
                 prox = next((S_[m][0] for m in range(j, min(len(S_), j + 12)) if S_[m][1]["face"] != cv), 10 ** 6)
-                if i - ub > 46 + (i * 7 + sd) % 31 and i - n0 > 12 and prox - i > 9 and c["face"] in VALE and not c.get("dormido"): ub = i
+                if i - ub > 46 + (i * 7 + sd) % 31 and i - n0 > 12 and prox - i > 9 and c["face"] in VALE and not c.get("dormido") and not c.get("sinParp"): ub = i
                 if 0 <= i - ub < 3: c["blink"] = 1
                 lk = [round(M["lk" + a](d["lk"][q]), 3) for q, a in enumerate("xy")]; ti = M["ti"](an(d["ti"], fut["ti"]) + 5 * lk[0]); le = M["le"](an(d["le"], fut["le"])); be = M["be"](d["be"] + 30 * lk[0] + 5 * N(t * 2.3, sd))
                 c["look"] = lk; c["lean"] = round(le + .7 * N(t * 1.9, sd + 1), 2); sq = M["sq"](d["sq"]) if abs(d["sq"] - 1) < .05 else M["sq"](d["sq"])

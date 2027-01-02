@@ -317,6 +317,8 @@ def botellas_b(t, s):
     if -.46 <= y < 0: u = -y / .46; L.append(r3([LEJ_b[0] + .9 * u, LEJ_b[1] + 5.6 * u, LEJ_b[2]]) + [round(v, 3) for v in giroB(VISTA_2, 200 + 300 * u, 10)] + [2.6])
     y = t - SIL_b - .16      # «silba una bomba»: se la ve venir, primero un punto y luego encima
     if 0 <= y < BOM_b - SIL_b + .34: u = y / (BOM_b - SIL_b + .34); d = lerp(16, 4.6, u ** .8); L.append(bot(CAM, lerp(880, 600, u) , lerp(330, 300, ss(0, .6, u)) - 760 * ss(.50, 1, u) ** 1.6, d, 200 + 760 * y, 25, round(lerp(1.5, 2.7, u), 2)))
+    for k, (a, b, x0, x1) in enumerate(((S1_b, C1_b - .36, 860, 700), (S2_b - .02, C2_b - .34, 880, 760), (S3_b - .06, C3_b - .33, 200, 330))):      # el silbido de cada vuelta también se ve: la botella que viene por el cielo
+        if a <= t < b: u = (t - a) / (b - a); d = lerp(15, 7, u); L.append(bot(CAM, lerp(x0, x1, u), lerp(200, 60, ss(0, .6, u)) - 260 * ss(.6, 1, u), d, 90 + 900 * (t - a), 25, round(lerp(1.5, 2.3, u), 2)))
     if L: amb(s, botellas=L)
     for k, (a, T) in enumerate([(CLI_b, T1B_b)] + [(q[0], q[3]) for q in CAE_b]):
         t0 = a

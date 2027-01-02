@@ -1,3 +1,7 @@
+# ⛔ ESTADO AL 02-01-2027, 04:50 (Madrid): RONDA 1 HECHA, RONDA 2 EN MARCHA
+Encargo de la ronda 1 en `RONDA1.md`. Los cuatro trozos están rehechos (A = gancho, A2 = avión frases 8/12/13, B = base, C = a oscuras y búnker) y el sonido de 0–34 s casado. Crítico del gancho: NO PASA, con doce arreglos (en marcha). Hojas: `revision/gf0…4.jpg` (gancho fotograma a fotograma, antes de la ronda 2) y `revision/v2_*.jpg`.
+Falta: acabar la ronda 2 de los cuatro → sonido 34–65 s → pase entero en movimiento a media resolución → revisor → arreglos → gancho otra vez → render final → comprobador → portada → entregar. Textos ya escritos: `textos/publicar_111_botellas.txt`. Portada decidida: fotograma 0 con cámara más abierta, el basurero riendo sin guiño, botellas enormes transparentes y el capitán gritando detrás, sin rótulo y sin luces en la selva.
+
 # 111 «LAS BOTELLAS» · PARA LA OTRA CUENTA (02-01-2027). SIN PRISA, SIN HORA LÍMITE
 **Palabras del usuario:** «no tengo prisa ahí ni hora ni nada. Q haga el vídeo entero revisando varias veces fallos y cosas q se puedan mejorar y q lo haga sin preguntar nada. Q el vídeo quede perfecto. Sobretodo revisar un par de veces el gancho (los primeros segundos del vídeo q enganchen, sean muy visuales y esté perfecto)».
 - **NO preguntarle nada hasta entregar el vídeo terminado.** En este vídeo los errores del comprobador se arreglan sin consultarle, y luego se le cuentan en palabras sencillas. Las horas límite de antes (04:25 / 04:40) ya no valen. Esa cuenta tiene el uso entero: usar el equipo de agentes.
