@@ -26,7 +26,7 @@ Los nombres y sitios de aquí ya no cambian. Ejemplos de uso: `three/boc111.py`.
 | `bomba:{p,r,cuelga,mundo}` | la bomba; morro +z. Con avión, `p` va en medidas del avión; `cuelga` = altura de donde salen los cables (1,3); `mundo:1` = suelta, en el mundo |
 | `cajas:[{p,r,s,v}]` | cajas de cervezas (con avión, en sus medidas). `v:1` vacía. Miden 0,78 × 0,36 × 0,50 |
 | `botellas:[[x,y,z,rx,ry,rz,s]…]` | hasta 700, en el mundo. Miden 0,42 m. En Python: `bot(C, px, py, metros, ángulo, inclinación, escala)` la coloca por píxel |
-| `botella:{p,r,s}` · `gotas:[[x,y,z,tam,[r]]…]` | la botella protagonista · gotas |
+| `botella:{p,r,s,liq}` (vidrio limpio, se ve a través; `liq:[nx,ny,nz,d]` = culito de cerveza donde n·p < d, en medidas de la botella) · `gotas:[[x,y,z,tam,[r]]…]` | la botella protagonista · gotas |
 | `faroles:[[x,z,fuerza,radio]…]` | hasta 420 faroles vistos de lejos: punto, halo y mancha cálida en las copas (M1, M2, M3) |
 | `faroles3:[{p,r,s}]` | faroles de verdad, de cerca, con luz |
 | `antorchas` 0…1 · `lamp` · `azul` | fuego de la base · luz cálida de la bodega · luz fría de la luna en cabina y compuerta |

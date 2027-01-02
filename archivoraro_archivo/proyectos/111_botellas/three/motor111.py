@@ -167,6 +167,8 @@ for _i, _w in enumerate(WORDS):
     if (not _x or _x[3] != _w[3] or re.search(r'[.:…?!»]$', _w[2]) or (_w[2].endswith(',') and not _t.startswith('«')) or (not _co and (len(_c) >= 2 or len(_nr(_w[2])) >= 9)) or (_x and len(_nr(_x[2])) >= 9 and not _co) or len(_c) >= 3): _fl()
 def subt(t):
     r = ''
+    for q in CORTES:      # al llegar un corte, el subtítulo de la escena anterior no se queda colgado
+        if q - .001 <= t < q + .2: t = max([t] + [c[0] for c in CH_ if q - .05 < c[0] < q + .2])
     for i, c in enumerate(CH_):
         nx = CH_[i + 1] if i + 1 < len(CH_) else None
         if t >= c[0] - .04 and (not nx or t < nx[0] - .04): r = '' if ((nx and nx[0] - c[1] > .7 and t > c[1] + .35) or (not nx and t > c[1] + .5)) else c[2]
