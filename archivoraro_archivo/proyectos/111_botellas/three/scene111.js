@@ -1,6 +1,7 @@
 // scene111.js — LAS BOTELLAS (selva de noche y bombardero). Sale de scene110.js: luz, cielo, objetos sueltos y SHOT/HGT. El mundo está en escenario111.js. Claves: ../CLAVES_ESCENARIO.md
 import * as THREE from 'three';
 import {construir} from './escenario111.js';
+import {rocaG} from './roca111.js';
 import {cargaTex,txt,TH,TIE,entorno,revelado} from './acabado110.js';
 await cargaTex();
 const W=1080,H=1920,PI=Math.PI;
@@ -89,17 +90,18 @@ function ondea(t){for(const [g,p0] of BAND){const a=g.attributes.position.array;
 const TM=(c,e)=>new TH.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},e||{}));
 const puffT=tex(256,256,(g,w,h)=>{const q=g.createRadialGradient(128,128,4,128,128,125);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.55,'rgba(255,255,255,.6)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,w,h);});
 const _m=(f,c)=>()=>{const g=new THREE.Group(),q=f(),m=new THREE.Mesh(q,TM(c));m.castShadow=true;g.add(m);return g;};
+const _pi=(i,t,k,c)=>{const g=new THREE.Group(),q=rocaG(THREE,i,t,1);q.scale(k,k,k);const m=new THREE.Mesh(q,new THREE.MeshStandardMaterial({color:c,roughness:.92,vertexColors:true}));m.castShadow=m.receiveShadow=true;g.add(m);return g;};
 const roca=(a,b,c)=>()=>{const q=new THREE.DodecahedronGeometry(1,0);q.scale(a,b,c);return q;};
 const O3MK={
  piedra:_m(roca(.09,.07,.08),0xb7a68c),
  hoja:_m(()=>new THREE.BoxGeometry(.21,.005,.29),0xfaf4ea),billete:_m(()=>new THREE.BoxGeometry(.26,.006,.13),0x8fc49a),chispa:_m(()=>new THREE.CylinderGeometry(.006,.012,.22,5),0xff9a4a),tuerca:_m(()=>new THREE.CylinderGeometry(.05,.05,.03,6),0xb8c2ca),
- terron:_m(roca(.075,.055,.065),0x54381f),terronC:_m(roca(.06,.045,.055),0x6b4a2c),
+ terron:i=>_pi(i*2+1,'terron',.072,['#6a4426','#5a3820','#7c5230'][i%3]),terronC:i=>_pi(i*2+2,'piedra',.064,['#9a8b7a','#857566','#a89a86'][i%3]),
  polvo:()=>new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xdcc49c})),humo:()=>new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,color:0xd8d4d0})),
  brillo:()=>new THREE.Sprite(new THREE.SpriteMaterial({map:puffT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xffc060})),
  plato:()=>{const g=new THREE.Group(),q=new THREE.CylinderGeometry(.17,.11,.035,22),m=new THREE.Mesh(q,TM(0xf4f1e6));m.castShadow=true;g.add(m);return g;},
  taza:()=>{const g=new THREE.Group(),q=new THREE.CylinderGeometry(.075,.065,.14,18),m=new THREE.Mesh(q,TM(0xd8dfe4));m.castShadow=true;const a=new THREE.Mesh(new THREE.TorusGeometry(.045,.014,8,16),TM(0xd8dfe4));a.position.x=.085;const c=new THREE.Mesh(new THREE.CylinderGeometry(.066,.066,.004,16),TM(0x4a2c18));c.position.y=.07;const b=new THREE.Mesh(new THREE.TorusGeometry(.075,.010,8,20),TM(0x3a68a8));b.rotation.x=PI/2;b.position.y=.07;g.add(m,a,c,b);return g;}};
 G.puffT=puffT;const O3POOL={},_Y=new THREE.Vector3(0,1,0),_d3=new THREE.Vector3();
-function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]),i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k]();o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
+function obj3(list){for(const k in O3POOL)O3POOL[k].forEach(o=>o.visible=false);const n={};for(const e of (list||[])){const pool=O3POOL[e.k]||(O3POOL[e.k]=[]),i=n[e.k]=(n[e.k]||0);n[e.k]++;if(!pool[i]){const o=O3MK[e.k](i);o.name='fx3_'+e.k;scene.add(o);pool[i]=o;}
  const o=pool[i];o.visible=true;o.position.set(...e.p);const q=e.s??1;if(o.isSprite){o.scale.set(q,q,1);o.material.opacity=e.o??.7;o.material.rotation=e.spin||0;if(e.c)o.material.color.set(e.c);continue;}o.scale.setScalar(q);if(e.d){_d3.set(...e.d).normalize();o.quaternion.setFromUnitVectors(_Y,_d3);}else o.rotation.set(...(e.r||[0,0,0]));}}
 // ---------- SHOT ----------
 function topNamed(k){const o=[];scene.traverse(q=>{if(q.name&&q.name.startsWith(k)&&!(q.parent&&q.parent.name&&q.parent.name.startsWith(k)))o.push(q);});return o;}

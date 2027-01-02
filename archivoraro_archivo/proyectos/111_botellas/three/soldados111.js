@@ -37,4 +37,11 @@
     s09: { c: 'mayor', p: ['ducha', ['#45c8e8', '#ffffff', '#2a7fa0']], r: ['bata', { c: '#f4f6ff', cl: '#cfe0ff', ci: '#35a2b0' }], bigo: ['fino', '#2b2635'], f: 'k_rabia', m: [[-.40, .84], [.40, .90]] },
     s10: { c: 'redondo', p: ['dormir', ['#8b5bd0', '#ffd76a', '#ffd76a'], { tie: 1, pel: NEG }], r: ['camiseta', { c: '#ffffff', c2: '#8b5bd0', pa: '#8b5bd0' }], f: 'k_sorpresa', m: [[-.52, .90], [.52, 1.10]], oR: { k: 'reloj111', s: 1, r: 10 } },
     s11: { c: 'fuerte', p: ['almohadazo', PEL], r: ['imperio', { pa: '#5b6a48' }], x: [['mantaC', ['#3f9d6a', '#c8f0b0', '#206040']]], f: 'k_miedo', m: [[-.24, 1.0], [.24, 1.0]] },
-    s12: { c: 'fino', p: ['calvo'], r: ['camiseta', { c: '#ff8a5a', c2: '#ffffff', pa: '#5b6a48' }], cara: [['gafas', '#3a3f52']], barba: CLA, f: 'k_panico', m: [[-.34, .84], [.34, .84]] } };
+    s12: { c: 'fino', p: ['calvo'], r: ['camiseta', { c: '#ff8a5a', c2: '#ffffff', pa: '#5b6a48' }], cara: [['gafas', '#3a3f52']], barba: CLA, f: 'k_panico', m: [[-.34, .84], [.34, .84]] },
+    // de relleno, para el montón
+    s13: { c: 'mayor', p: ['dormir', ['#e2452a', '#ffffff', '#ffffff'], { s: -1 }], r: ['pijama', { c: '#c8d8ff', c2: '#5a78c8' }], bigo: ['fino', '#2b2635'], f: 'k_miedo', m: [[-.30, .80], [.30, .80]] },
+    s14: { c: 'fuerte', p: ['cascoD', ['#8a7a4a', '#d8c88a', '#5a4e2c']], r: ['imperio', {}], barba: RUB, f: 'k_susto', m: [[-.36, .86], [.36, .86]] },
+    s15: { c: 'alto', p: ['antifaz', RUB, { c: '#1f9aa8', p: 'picos' }], r: ['pijama', { c: '#b8f0c8', c2: '#3f9d6a' }], f: 'k_panico', m: [[-.30, .84], [.30, .84]] },
+    s16: { c: 'fino', p: ['dormir', ['#3fae7a', '#ffffff', '#ffd76a'], { tie: 1, pel: RUB }], r: ['camiseta', { c: '#ffd76a', c2: '#e2352f' }], cara: ['pecas'], f: 'k_sorpresa', m: [[-.28, .84], [.28, .84]] },
+    s17: { c: 'redondo', p: ['rulos', NEG], r: ['bata', { c: '#7a5bd0', cl: '#d0c0ff', ci: '#40308a' }], bigo: ['caido', '#2b2635'], f: 'k_miedo', m: [[-.36, .86], [.36, .86]] },
+    s18: { c: 'largo', p: ['tupe', NEG], r: ['pijama', { c: '#ffb3a0', c2: '#ffffff' }], cara: [['gafas', '#3a3f52']], f: 'k_susto', m: [[-.30, .84], [.30, .84]] } };

@@ -1,0 +1,188 @@
+ 1    0.04 –   4.40  Bombardeó al enemigo con seiscientas botellas de cerveza… vacías.
+ 2    4.68 –   9.14  Su capitán suelta los mandos: «¡Nos hunden los barcos… y tú tirando la basura!»
+ 3    9.48 –  13.69  Pero él, sentado en la única bomba, sopla otra: «Esta desafina.»
+ 4   14.16 –  19.89  Abajo, en plena selva, el general enemigo se mece en la hamaca: «¡Aquí no nos encuentra nadie!»
+ 5   20.13 –  24.74  Hasta que silba una bomba. Trescientos soldados corren al búnker… y clinc.
+ 6   24.98 –  29.53  El general se ríe: «¡Tiran a ciegas! ¡Aquí no nos encuentra nadie!»
+ 7   29.80 –  34.04  Pero silba otra, y como no saben si es botella o bomba… corren siempre.
+ 8   34.37 –  36.54  «¿Los quieres dejar sin dormir?» «Eso también.»
+ 9   37.00 –  41.14  A oscuras se estampan contra las palmeras, así que el general reparte faroles.
+10   41.38 –  46.46  Esa noche silba una botella, corren todos… y lo siguiente que cae no hace clinc.
+11   46.71 –  48.46  ¡BUM! Justo en la puerta.
+12   48.76 –  54.25  Resulta que desde arriba todo era negro… hasta que trescientos faroles corrieron al mismo sitio.
+13   54.52 –  57.31  Como no encontraba su escondite… los mandó a esconderse.
+14   57.62 –  60.64  Dentro, el general pregunta cuándo vendrán a sacarlos.
+15   60.94 –  63.40  «Mi general… aquí no nos encuentra nadie.»
+
+RISA
+ 26.15 –  26.70  (frase 6)
+
+PALABRAS
+  0.04 –   0.63   1  Bombardeó
+  0.63 –   0.70   1  al
+  0.70 –   1.15   1  enemigo
+  1.15 –   1.34   1  con
+  1.34 –   2.18   1  seiscientas
+  2.18 –   2.63   1  botellas
+  2.63 –   2.70   1  de
+  2.70 –   3.29   1  cerveza…
+  3.64 –   4.40   1  vacías.
+  4.68 –   4.88   2  Su
+  4.88 –   5.34   2  capitán
+  5.34 –   5.69   2  suelta
+  5.69 –   5.85   2  los
+  5.85 –   6.33   2  mandos:
+  6.52 –   6.72   2  «¡Nos
+  6.72 –   7.00   2  hunden
+  7.00 –   7.18   2  los
+  7.18 –   7.69   2  barcos…
+  7.77 –   7.97   2  y
+  7.97 –   8.15   2  tú
+  8.15 –   8.56   2  tirando
+  8.56 –   8.66   2  la
+  8.66 –   9.14   2  basura!»
+  9.48 –   9.67   3  Pero
+  9.67 –  10.00   3  él,
+ 10.00 –  10.54   3  sentado
+ 10.54 –  10.67   3  en
+ 10.67 –  10.75   3  la
+ 10.75 –  11.12   3  única
+ 11.12 –  11.60   3  bomba,
+ 11.60 –  12.06   3  sopla
+ 12.06 –  12.44   3  otra:
+ 12.77 –  13.09   3  «Esta
+ 13.09 –  13.69   3  desafina.»
+ 14.16 –  14.75   4  Abajo,
+ 14.75 –  14.92   4  en
+ 14.92 –  15.26   4  plena
+ 15.26 –  15.71   4  selva,
+ 15.71 –  15.92   4  el
+ 15.92 –  16.27   4  general
+ 16.27 –  16.75   4  enemigo
+ 16.75 –  16.95   4  se
+ 16.95 –  17.34   4  mece
+ 17.34 –  17.43   4  en
+ 17.43 –  17.54   4  la
+ 17.54 –  17.96   4  hamaca:
+ 18.22 –  18.56   4  «¡Aquí
+ 18.56 –  18.68   4  no
+ 18.68 –  18.85   4  nos
+ 18.85 –  19.36   4  encuentra
+ 19.36 –  19.89   4  nadie!»
+ 20.13 –  20.33   5  Hasta
+ 20.33 –  20.49   5  que
+ 20.49 –  20.89   5  silba
+ 20.89 –  21.05   5  una
+ 21.05 –  21.46   5  bomba.
+ 21.72 –  22.37   5  Trescientos
+ 22.37 –  22.86   5  soldados
+ 22.86 –  23.22   5  corren
+ 23.22 –  23.37   5  al
+ 23.37 –  23.84   5  búnker…
+ 24.14 –  24.24   5  y
+ 24.31 –  24.74   5  clinc.
+ 24.98 –  25.07   6  El
+ 25.07 –  25.50   6  general
+ 25.50 –  25.64   6  se
+ 25.64 –  25.97   6  ríe:
+ 26.80 –  27.05   6  «¡Tiran
+ 27.05 –  27.17   6  a
+ 27.17 –  27.81   6  ciegas!
+ 27.97 –  28.24   6  ¡Aquí
+ 28.24 –  28.34   6  no
+ 28.34 –  28.51   6  nos
+ 28.51 –  28.99   6  encuentra
+ 28.99 –  29.53   6  nadie!»
+ 29.80 –  29.93   7  Pero
+ 29.93 –  30.29   7  silba
+ 30.29 –  30.73   7  otra,
+ 30.73 –  30.92   7  y
+ 30.92 –  31.17   7  como
+ 31.17 –  31.31   7  no
+ 31.31 –  31.68   7  saben
+ 31.68 –  31.80   7  si
+ 31.80 –  31.91   7  es
+ 31.91 –  32.38   7  botella
+ 32.38 –  32.48   7  o
+ 32.48 –  32.89   7  bomba…
+ 33.17 –  33.53   7  corren
+ 33.53 –  34.04   7  siempre.
+ 34.37 –  34.53   8  «¿Los
+ 34.53 –  34.79   8  quieres
+ 34.79 –  35.02   8  dejar
+ 35.02 –  35.15   8  sin
+ 35.15 –  35.54   8  dormir?»
+ 35.85 –  36.12   8  «Eso
+ 36.12 –  36.54   8  también.»
+ 37.00 –  37.05   9  A
+ 37.05 –  37.53   9  oscuras
+ 37.53 –  37.65   9  se
+ 37.65 –  38.19   9  estampan
+ 38.19 –  38.44   9  contra
+ 38.44 –  38.59   9  las
+ 38.59 –  39.22   9  palmeras,
+ 39.30 –  39.55   9  así
+ 39.55 –  39.63   9  que
+ 39.63 –  39.72   9  el
+ 39.72 –  40.13   9  general
+ 40.13 –  40.56   9  reparte
+ 40.56 –  41.14   9  faroles.
+ 41.38 –  41.59  10  Esa
+ 41.59 –  41.92  10  noche
+ 41.92 –  42.28  10  silba
+ 42.28 –  42.44  10  una
+ 42.44 –  42.98  10  botella,
+ 43.20 –  43.59  10  corren
+ 43.59 –  44.13  10  todos…
+ 44.35 –  44.42  10  y
+ 44.42 –  44.51  10  lo
+ 44.51 –  44.95  10  siguiente
+ 44.95 –  45.09  10  que
+ 45.09 –  45.45  10  cae
+ 45.45 –  45.74  10  no
+ 45.74 –  46.04  10  hace
+ 46.09 –  46.46  10  clinc.
+ 46.71 –  47.26  11  ¡BUM!
+ 47.44 –  47.85  11  Justo
+ 47.85 –  47.92  11  en
+ 47.92 –  48.00  11  la
+ 48.00 –  48.46  11  puerta.
+ 48.76 –  49.21  12  Resulta
+ 49.21 –  49.34  12  que
+ 49.34 –  49.62  12  desde
+ 49.62 –  50.00  12  arriba
+ 50.00 –  50.38  12  todo
+ 50.38 –  50.53  12  era
+ 50.53 –  50.98  12  negro…
+ 51.28 –  51.46  12  hasta
+ 51.46 –  51.63  12  que
+ 51.63 –  52.31  12  trescientos
+ 52.31 –  52.74  12  faroles
+ 52.74 –  53.23  12  corrieron
+ 53.23 –  53.40  12  al
+ 53.40 –  53.80  12  mismo
+ 53.80 –  54.25  12  sitio.
+ 54.52 –  54.68  13  Como
+ 54.68 –  54.77  13  no
+ 54.77 –  55.24  13  encontraba
+ 55.24 –  55.33  13  su
+ 55.33 –  55.94  13  escondite…
+ 56.19 –  56.37  13  los
+ 56.37 –  56.68  13  mandó
+ 56.68 –  56.73  13  a
+ 56.73 –  57.31  13  esconderse.
+ 57.62 –  58.07  14  Dentro,
+ 58.07 –  58.28  14  el
+ 58.28 –  58.67  14  general
+ 58.67 –  59.11  14  pregunta
+ 59.11 –  59.58  14  cuándo
+ 59.58 –  59.90  14  vendrán
+ 59.90 –  59.98  14  a
+ 59.98 –  60.64  14  sacarlos.
+ 60.94 –  61.05  15  «Mi
+ 61.05 –  61.63  15  general…
+ 62.02 –  62.31  15  aquí
+ 62.31 –  62.44  15  no
+ 62.44 –  62.59  15  nos
+ 62.59 –  63.02  15  encuentra
+ 63.02 –  63.40  15  nadie.»
