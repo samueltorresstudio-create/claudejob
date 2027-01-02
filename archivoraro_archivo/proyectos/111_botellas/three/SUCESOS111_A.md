@@ -35,9 +35,14 @@ Tramo 1: 0 → 14.03 · tramo 3: 34.47 → 37.07 · tramo 5: 49.83 → 58.70 (co
 | 5,69 | mandos | el avión se ladea, las cajas resbalan (arrastre de madera) y golpean en +0,2 |
 | 5,74 |  | doce botellas por el hueco; una enorme roza la cámara en 6,10 |
 | 6,36 |  | mano a la cuaderna: golpe de metal |
-| 6,76 | hunden | el brazo derecho se hunde: fiu; siete botellas más por la derecha |
-| 7,22 | barcos | las dos manos a la gorra |
-| 7,71 | y | se le pone cara de RABIA (hasta 9,4) |
+| 6,60 | hunden | el capitán baja el puño hacia el hueco: fiu corto |
+| 6,63 – 6,77 | hunden | la cámara se tira por las compuertas detrás de una botella: el motor se aleja de golpe, viento fuerte |
+| 6,77 – 7,03 | los | caída al mar: silbido de bomba que baja; el fuego y el crujido de chapa entran desde 6,93 |
+| 7,03 – 7,57 | barcos | abajo: destructor de morro hacia abajo, hundiéndose (crujido grave largo, fuego, borboteo de espuma); otro detrás, solo la popa; gritos lejanos de marineros |
+| 7,20 | barcos | la botella le da en el gorro al marinero que achica con un cubo: TOC de vidrio (el golpe gracioso, que se oiga solo); sale rebotada |
+| 7,14 · 7,26 · 7,50 |  | cubo: chof de agua |
+| 7,57 – 7,80 | barcos → y | latigazo hacia arriba: barrido largo que sube; el fuego se apaga y vuelve el motor; panza del avión en 7,73 |
+| 7,80 | y | entra por las compuertas: el viento se corta; el capitán ya está con cara de RABIA (hasta 9,4) |
 | 7,92 | tú | siete botellas por la izquierda |
 | 8,16 | tirando | señala abajo; la caja de la derecha vuelca: veinte botellas al vacío, una enorme en 8,63 |
 | 8,72 | basura | primer pisotón y puños abajo, ojos desorbitados; segundo pisotón en 8,96; una enorme de lado a lado en 8,93 |

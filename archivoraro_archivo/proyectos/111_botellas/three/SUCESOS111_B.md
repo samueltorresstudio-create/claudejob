@@ -9,23 +9,28 @@
 -  16.87 · empujón del ayudante a la hamaca («mece»), salpica el coco
 -  16.93 · abanicazo
 -  17.19 · carcajada muda del general
+-  17.20 · NUEVO: un coco se suelta de la palmera (crujido, hojas)
 -  17.25 · abanicazo
+-  17.56 · NUEVO: TOC hueco, el coco rebota en la visera del ayudante (ni pestañea)
 -  17.67 · abanicazo
 -  17.97 · abanicazo
+-  18.12 · NUEVO: el general lo caza al vuelo, palmada seca en la mano
 -  18.43 · abanicazo
 -  18.79 · abanicazo
--  19.29 · una BOTELLA cae lejos entre las palmeras, arriba a la derecha: hojas (él ni se entera; el ayudante y el del abanico la miran)
+-  18.79 · NUEVO: una botella GRANDE entra por arriba a la izquierda y cruza el cielo por detrás del general (soplo suave hasta 19.29)
+-  19.29 · la BOTELLA pega en la copa de una palmera: hojas; sale dando tumbos por la derecha hasta 19.75 (él ni se entera; el ayudante la sigue con los ojos)
 -  19.46 · brinda con el coco, salpica («nadie»)
 -  20.54 · SILBIDO (baja hasta el clinc); escupe el sorbo
 -  20.65 · la botella se ve en el cielo, crece y sale por arriba en 21,35
 -  21.05 · se le cae el coco y al otro el abanico («bomba»)
+-  21.05 · al general se le cae también el coco entero (toca el suelo en 21.82, fuera de cuadro)
 -  21.15 · salto del general; la hamaca da la vuelta de campana
 -  21.39 · s04: entra o cruza corriendo de lado
 -  21.44 · PELOTÓN: los trescientos, 26 grupos por los dos lados hasta 23.49: estampida llena, que crece
 -  21.51 · coco contra el suelo, hueco
 -  21.51 · s10: brota de una mata (hojas) y se vuelve al caer
 -  21.59 · s14: brota de una mata (hojas) y se vuelve al caer
--  21.60 · sombra redonda en el suelo que crece hasta el clinc
+-  21.60 · sombra de la botella en el suelo: girando, se encoge y oscurece hasta el clinc
 -  21.61 · cae detrás de la hamaca y corre
 -  21.72 · s17: salta de un bidón, que vuelca y rueda fuera
 -  21.78 · s13: brota de una mata (hojas) y se vuelve al caer

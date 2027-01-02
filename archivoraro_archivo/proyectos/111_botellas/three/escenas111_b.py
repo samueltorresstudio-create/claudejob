@@ -123,10 +123,13 @@ MATA_b = [q for q in AVA_b if q[3] == "mata"]; BID_b = next(q for q in AVA_b if 
 def sube_b(u, h=.46, d=.24):      # brota: sale disparado de detrás, se pasa y cae
     if u < d: return -1.05 + 1.05 * u / d
     u = (u - d) / .22; return h * 4 * u * (1 - u) if u < 1 else 0
+def barre_b(t): return pr(CAM, [-2.3 + 6.2 * (t - GIR_b + 2.3 / 6.2), 1, -.75])[0] - 40 if t > GIR_b - .25 else -9e3      # columna por la que va s14 (el barbudo que cruza por delante): lo que deja atrás ya se ha metido dentro
 def avalancha_b(t, s):
     for n, (id, w, K, mo, fc, x) in enumerate(AVA_b):
         if not K[0][0] <= t < K[-1][0]: continue
-        q = t - K[0][0]; f, lg, wb, k = va(w, t, K, 240, 160, .8); h = abs(wb); s_ = 1 if f[0] < 0 else -1; y = 0; nu, sx = 0, 1; rot = None; leg = lg; X = dict(x); X['cal'] = 0      # cara blanca: sin la luz naranja de lado
+        q = t - K[0][0]; f, lg, wb, k = va(w, t, K, 240, 160, .8)
+        if id != "s14w" and pr(CAM, [f[0], 1, f[1]])[0] < barre_b(t): continue
+        h = abs(wb); s_ = 1 if f[0] < 0 else -1; y = 0; nu, sx = 0, 1; rot = None; leg = lg; X = dict(x); X['cal'] = 0      # cara blanca: sin la luz naranja de lado
         LL, RR = bra(wb, .34, 1.02, .34) if n % 3 else ((-.56, 1.72 + .10 * math.sin(t * 17 + n)), (.54, 1.66 - .10 * math.sin(t * 17 + n)))      # unos corren con los codos, otros con los brazos en alto
         le = (9 if (K[1][1] > K[0][1]) else -9) if mo == "lado" else -4 * s_; ti = 7 * s_; lk = (.2 * s_, .8) if q < .3 else (0, .25)
         if mo in ("mata", "bidon"):
@@ -150,8 +153,8 @@ for j in range(26):
 def peloton_b(t, s):
     for j, (a, g, K) in enumerate(PEL_b):
         if a <= t < K[-1][0] and t < GIR_b + .3:
-            x, z = kl(t, [(q[0], [q[1], q[2]]) for q in K]); ba = pr(CAM, [-2.3 + 6.2 * (t - GIR_b + 2.3 / 6.2), 1, -.75])[0]      # dónde va s14 (el barbudo que cruza por delante)
-            if t > GIR_b - .25 and pr(CAM, [x, 1, z])[0] < ba - 40: continue
+            x, z = kl(t, [(q[0], [q[1], q[2]]) for q in K])
+            if pr(CAM, [x, 1, z])[0] < barre_b(t): continue
             suelto(s, f"pel{j}_b", "peloton", [x, 0, z], 0, 1.16, dict(n=3, f=2, sd=j, w=round(t * 17 + j, 2), m=-g if z > -4.6 else 0), zBias=.05)
 # ================= HACIA DÓNDE MIRAN =================
 def sigue_b(w, t, P, px=None):      # los ojos siguen la botella de verdad, fotograma a fotograma
@@ -282,7 +285,7 @@ def corte_b(t, s):      # la vida de la base: uno abanica al general, otro pasa 
         if t > CAE4_b - .1: RR = (.52, 1.34)
         if t > bo: LL, RR = ((-.40, 1.22), (.46, 1.40)) if t < bo + .07 else ((-.5, 1.64), (.5, 1.62)) if k < .3 else bra(wb, .34, 1.0, .34)
         pj(s, "s11", "s11v", f, cal=0, K=dict(rap=1.3, c=[(0, "k_aburrido"), (MEC_b + .1, "k_preocupado"), (HAM_b, "k_aburrido"), (CAE4_b - .16, "k_sorpresa"), (CAE4_b + .45, "k_duda"), (SIL_b + .14, "k_susto")], lk=[(0, (.5, .1)), (MEC_b, (.6, -.2)), (CC0_b + .12, (.9, .8)), (CC1_b + .1, (.9, .5)), (AQ_b, (.3, .3)), (CAE4_b - .24, (.0, .95)), (CAE4_b, (.8, .9)), (CAE4_b + .25, (.95, .7)), (F4_b, (.6, .0)), (SIL_b + .12, (.3, .95))], ti=[(0, 5), (MEC_b, -7), (AQ_b, 6), (CAE4_b - .15, -8), (F4_b, 8), (SIL_b + .1, -5)], le=[(0, 0 if k > .3 else 3 * (-1) ** n)], imp=[(CAE4_b, .06), (SIL_b + .14, .09), (SAL_b + .20, -.10)], L=[(0, LL)], R=[(0, RR)]), legs=lg, oL=NADA, oR=O("abanico", 1.25, round(an, 1)) if t < bo else NADA, nuca=1 if nu else None, sx=sx if sx < .999 else None)
-    if t < 18.6:
+    if t < 18.5:
         K = [(T_2 - .5, -3.9, -2.9), (T_2 + 1.5, -1.9, -2.8), (ENE_b, -.9, -2.75), (MEC_b + .1, .55, -2.7), (AQ_b + .3, 3.2, -2.7)]; f, lg, wb, k = va("s05", t, K, 130, 70, .8); n = int(t / .17)
         pj(s, "s05", "s05f", f, dict(c=[(0, "k_aburrido"), (MEC_b, "k_contento")], lk=[(0, (.6, 0)), (ENE_b, (.1, .1)), (MEC_b, (.7, .1))], ti=[(0, 5), (ENE_b, -6), (MEC_b + .2, 6)], L=[(0, (-.24 - .10 * wb, .82))], R=[(0, ((.10, 1.26), (.17, 1.33), (.08, 1.30))[n % 3])]), legs=lg, oL=NADA, oR=O("cepillo", 1, -52))
 # ================= LAS BOTELLAS =================
@@ -343,7 +346,7 @@ def botellas_b(t, s):
     if BOM_b + .55 < t < COGE_b + .10: amb(s, somB=somb_b(t))
 def somb_b(t):      # la sombra de la botella (3D, pegada al suelo: la botella la tapa): ancha y floja arriba, girando, se encoge y oscurece hasta el golpe; luego va debajo de ella en cada bote
     b = bote1_b(max(t, CLI_b)); d = giro((0, 1, 0), b["r"]); g = math.atan2(-d[0], -d[2]); n = max(.45, math.hypot(d[0], d[2])); h = max(0, b["p"][1] - .17)
-    if t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); k = lerp(2.0, 1.0, u ** .8); return [round(v, 4) for v in (b["p"][0], b["p"][2] + .03, .92 * k * n, .42 * k, g + 9.5 * (1 - u) ** 1.5, .80 * ss(0, .25, u) * lerp(.38, 1, u ** 1.3))]
+    if t < CLI_b: u = lin(BOM_b + .55, CLI_b, t); k = lerp(2.0, 1.0, u ** .8); return [round(v, 4) for v in (b["p"][0], b["p"][2] + .03, .92 * k * n, .42 * k, g + 9.5 * (1 - u) ** 1.5, .88 * ss(0, .25, u) * lerp(.55, 1, u ** 1.3))]
     return [round(v, 4) for v in (b["p"][0], b["p"][2] + .03, .92 * n * (1 + .25 * h), .42 * (1 + .25 * h), g, .80 * (1 - .45 * min(1, h)) * (1 - ss(COGE_b - .04, COGE_b + .08, t)))]
 # ================= LO DEMÁS: COCO, HOJAS, PUERTA, LUNA, BIDÓN =================
 LEJ_b = un(kl(CAE4_b, KC_b), 690, 350, 7.3)
@@ -353,7 +356,7 @@ def mundo_b(t, s):
         a0, x, z = q[2][0]; i = 2 + n
         if i < 6: g = .10 * math.sin(t * 46) * ss(a0 - .22, a0, t) * (t < a0) + .34 * golpe(t, a0, 5, 17); M[i][4] = round(g, 3); M[i][6] = round(.5 * g, 3)
         M += hojas_b(s, a0 + .03, x, z + .25, 8, 5 + n)
-    M += hojas_b(s, CAE4_b, LEJ_b[0], LEJ_b[2] + .2, 11, 3, LEJ_b[1], 1.3) + hojas_b(s, CC0_b, COP_b[0], COP_b[2], 6, 21, COP_b[1], .9)
+    M += hojas_b(s, CAE4_b, LEJ_b[0], LEJ_b[2] + .2, 11, 3, LEJ_b[1], 1.3) + hojas_b(s, CC0_b + .08, COP_b[0], COP_b[2], 6, 21, COP_b[1] - .9, .9)
     q = t - T_2      # hojas que ha arrancado la botella al entrar
     if -.2 <= q < 2.4:
         for j in range(5): M.append(r3([(-.5 + .28 * j) + .18 * math.sin(q * 3 + j), 3.1 - .75 * (q + .2) - .15 * j, 1.0 - .2 * j, .15 + .03 * j, q * 2 + j, q * 1.3 + j * 2, q * 1.7]) + [3]) if 3.1 - .75 * (q + .2) - .15 * j > .03 else None
@@ -399,7 +402,7 @@ def mundo_b(t, s):
     if PIL_b - .05 <= t < PIL_b + .4: sacude(s, PIL_b - .05, 9, 14, .4)
     if b1 <= t < b1 + .3: sacude(s, b1, 6, 9, .3)
     if visto(t, AQ6_b + .28, AQ6_b + .8): polvo(s, AQ6_b + .28, [GEP_b[0] + .18, 0, GEP_b[1] + .1], .26, 5, 2, .45, "#e6c49a", .8)
-VIS_b = [1.02, 1.66, 1.85]; COP_b = [1.10, 4.3, 1.6]; MAN_b = un(kl(CC2_b, KC_b), 897, 545, 2.95); COE_b = [.72, 2.1, 3.0]      # visera del ayudante · copa · mano del general al cazarlo y al soltarlo
+VIS_b = [1.02, 1.66, 1.85]; COP_b = [1.10, 5.1, 1.6]; MAN_b = un(kl(CC2_b, KC_b), 897, 545, 2.95); COE_b = [.72, 2.1, 3.0]      # visera del ayudante · copa · mano del general al cazarlo y al soltarlo
 COCA_b = un(kl(BOM_b, KC_b), 210, 1210, 3.5)
 def telon_b(t, s):      # acaba el tramo: la cámara se va para arriba entre las palmas; las hojas bajan, tapan el cuadro ENTERO antes de que cambie el sitio y lo destapan ya en el cielo
     u = (t - TEL_b) * 30
