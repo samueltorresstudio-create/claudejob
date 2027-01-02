@@ -51,7 +51,7 @@ def amb_c(t, s):
     k = ss(T_SUB_c + .15, T_SUB_c + .6, t) * (1 - ss(T_ABJ_c + .1, T_ABJ_c + .45, t)); alto = CAM[1]
     if k > 0: amb(s, cielo={q: mez_c(a, NEG_c[q], k) for q, a in dict(top='#060d3c', mid='#113a8c', hor='#2a86ae').items()}, marI=round(1 - .30 * k, 3))
     osc = ss(T_SUB_c + .10, T_SUB_c + .50, t) * (1 - ss(T_ABJ_c + .08, T_ABJ_c + .34, t))
-    osc = max(osc, .85 * (1 - ss(T_4 + .22, T_4 + .42, t)))      # y el picado de «a oscuras»
+    osc = max(osc, .85 * (1 - ss(T_4 + .30, T_4 + .48, t)))      # y el picado de «a oscuras»
     if osc > 0: amb(s, selvaO=round(OSC_MAX_c * osc, 3))
     if alto > 14: amb(s, **AIRE, dof=0)
     if T_SUB_c < t < T_ABJ_c + .3 and alto > 14: amb(s, niebla=3.4, somR=130 if alto > 90 else 90)
@@ -216,7 +216,7 @@ def faroles_c(t, s):
         t0 = (T_L1_c, T_L2_c)[i] if i < 2 else T_W_c + .40 * (.88 * q["u"] + .12 * q["e"]); y = t - t0; en = ss(0, .05, y)      # la OLA: de la puerta hacia los bordes
         if y <= 0: continue
         x, z, w = luz_c(q, i, t, t0); gp = math.exp(-9 * y); solo = (1 - ss(T_W_c, T_W_c + .2, t)) if i < 2 else 0; f = en * (.86 + .16 * math.sin(t * 14 + i * 2.1) + 1.1 * gp + .5 * solo) * vis * lerp(.62 + .62 * H(i, 61), .95, w)
-        F.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(6.5, 4.5, w), 1), round(lerp(lerp(38, 62, cer), lerp(38, 84, cer), w) * (1 + .9 * gp + .8 * solo), 1), round(lerp(lerp(13, 21, cer), lerp(13, 25, cer), w) * (1 + .5 * gp + .5 * solo), 1), round(en * lerp(lerp(.60, .34, cer), .07, w) * suel, 3)])
+        F.append([round(x, 2), round(z, 2), round(min(1.6, f), 3), round(lerp(6.5, 4.5, w), 1), round(lerp(lerp(38, 62, cer), lerp(38, 84, cer), w) * (1 + .9 * gp + .8 * solo), 1), round(lerp(lerp(13, 21, cer), lerp(13, 25, cer), w) * (1 + .5 * gp + .5 * solo), 1), round(en * lerp(lerp(.60, .24, cer), .07, w) * suel, 3)])
         if i > 1 and w < .9:      # la estela: por donde acaba de pasar
             for n in (1, 2, 3):
                 v = .030 * n
@@ -224,7 +224,7 @@ def faroles_c(t, s):
     u = (t - T_W_c) / .46      # el frente de la ola enciende las copas
     if 0 < u < 1: F += [[round(R * math.cos(b), 1), round(R * math.sin(b) + DI_a2[2], 1), 0, 13, 1, 1, round(.26 * ss(0, .15, u) * (1 - u) ** .5, 3)] for j in range(44) for b in [j / 44 * 2 * pi] for R in [10 + lerp(88, 150, max(0, math.sin(b))) * u ** .85]]
     F.append([DI_a2[0], DI_a2[2], 0, round(lerp(16, 26, ap), 1), 1, 1, round((.08 * ss(T_W_c + .3, CAE_c, t) + .20 * ap) * suel, 3)]); gr = ss(T_BOM_c, T_CON_c - .05, t) * vis
-    if gr > 0: F += [[DI_a2[0], DI_a2[2], round(.34 * gr, 3), 1, round(lerp(260, 1150, gr)), 1, 0], [DI_a2[0], DI_a2[2], round(.34 * gr, 3), 1, round(lerp(140, 620, gr)), 1, 0]]      # el resplandor crece en las copas según llegan
+    if gr > 0: F += [[DI_a2[0], DI_a2[2], round(.24 * gr, 3), 1, round(lerp(260, 1250, gr)), 1, 0], [DI_a2[0], DI_a2[2], round(.12 * gr, 3), 1, round(lerp(140, 700, gr)), 1, 0]]      # el resplandor crece en las copas según llegan
     amb(s, faroles=F + E, farolesO=dict(sube=round(lerp(.15, .25, cer), 3)))
 def bomba_c(t, s):
     t0 = T_BOM_c

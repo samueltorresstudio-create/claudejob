@@ -17,6 +17,7 @@ Tramo 1: 0 → 14.03 · tramo 3: 34.47 → 37.07 · tramo 5: 49.83 → 58.70 (co
 | 2,55 – 2,73 | de | LA botella viene DE FRENTE, de boca, creciendo: fiu que sube |
 | 2,73 – 2,80 | cerveza | la boca llena la pantalla: GOLPE grande y hueco («pom» de botella vacía) |
 | 2,88 – 3,05 | cerveza | rebota hacia atrás y enseña la etiqueta: cristal que gira |
+| 3,20 – 3,50 | cerveza | da media vuelta sobre sí misma: cristal que gira, suave |
 | 3,52 – 3,71 | vacías | se da la vuelta de golpe: «fium». Está VACÍA desde el principio: nada de «glup» ni de líquido |
 | 3,71 – 3,81 | vacías | quieta boca abajo: silencio |
 | 3,81 · 3,91 | vacías | una sacudida de dos golpes: toc-toc |
