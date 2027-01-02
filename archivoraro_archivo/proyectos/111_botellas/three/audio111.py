@@ -16,18 +16,20 @@ def v(n, d):      # momento de un animador (escenas111_a/_b/_c.py): si lo mueve,
     return getattr(V, n, d)
 T2, T3, T4, C1, C2, BUM = V.T_2, V.T_3, V.T_4, V.T_C1, V.T_C2, V.T_BUM
 PAR = w(10, 'clinc')      # aquí se para TODO: la bomba, los motores y la música; la voz dice «clinc» sola
-FX, AMB, MUS, BOM, PUN = [np.zeros((NB, 2)) for _ in range(5)]; BUS = dict(FX=FX, AMB=AMB, MUS=MUS, BOM=BOM, PUN=PUN); EV = []; USADOS = set()
+FX, AMB, MUS, BOM, PUN, SOP = [np.zeros((NB, 2)) for _ in range(6)]; BUS = dict(FX=FX, AMB=AMB, MUS=MUS, BOM=BOM, PUN=PUN, SOP=SOP); EV = []; USADOS = set()      # PUN = golpes cortos · SOP = soplidos de botella (tono puro)
 def pon(x, t, db=0., pan=0., bus='FX', n=''):
     x = x if x.ndim == 2 else np.repeat(x[:, None], 2, 1); i = int(round(t * SR)); x = x[max(0, -i):]; i = max(0, i); x = x[:NB - i]
     BUS[bus][i:i + len(x)] += x * g_(db) * np.array([math.sqrt((1 - pan) / 2), math.sqrt((1 + pan) / 2)]) * 1.414
     if n: EV.append((round(t, 3), n, round(db, 1)))
-def p(n, t, ex=0, hasta=None, desde=0, fe=.004, fs=.03, pan=0, bus='FX', lo=None, hi=None, vel=1., nota=''):      # un sonido del banco, con el volumen que le toca (+ex dB)
+def p(n, t, ex=0, hasta=None, desde=0, fe=.004, fs=.03, pan=0, bus='FX', lo=None, hi=None, vel=1., cur=None, nota=''):      # un sonido del banco, con el volumen que le toca (+ex dB)
     USADOS.add(n); y = B.lee(n); bucle = B.S[n][1]
     if vel != 1: q = np.arange(0, len(y) - 1, vel); y = np.stack([np.interp(q, np.arange(len(y)), y[:, c]) for c in (0, 1)], 1)
     if hasta is not None: L = int((hasta - t) * SR); y = np.tile(y, (math.ceil((desde * SR + L) / len(y)) + 1, 1)) if bucle else y; y = y[int(desde * SR):][:L]
     elif desde: y = y[int(desde * SR):]
     if lo or hi: y = filt(y, lo, hi)
-    y = y.copy(); a, b = int(fe * SR), min(len(y), int(fs * SR)); y[:a] *= np.linspace(0, 1, a)[:, None]; y[-b:] *= np.linspace(1, 0, b)[:, None]
+    y = y.copy(); a, b = min(len(y), int(fe * SR)), min(len(y), int(fs * SR))
+    if cur: y *= g_(np.interp(t + np.arange(len(y)) / SR, [k[0] for k in cur], [k[1] for k in cur]))[:, None]      # volumen que sube y baja (dB)
+    y[:a] *= np.linspace(0, 1, a)[:, None]; y[-b:] *= np.linspace(1, 0, b)[:, None]
     pon(y, t, B.S[n][3] + ex, pan, bus, n + (f' — {nota}' if nota else ''))
 # ================= lo poco que no estaba en el banco (mismas herramientas) =================
 def barrido(d, lo=250, hi=3200, pico=.6): x = tt(d); u = x / d; return nor(filt(B.bl(len(x)), lo, hi)) * np.where(u < pico, (u / pico) ** 2, ((1 - u) / (1 - pico)) ** 1.5)      # aire que pasa
@@ -49,33 +51,114 @@ def gota(f=1300): x = tt(.09); return np.sin(2 * pi * np.cumsum(f * (1 + 1.2 * x
 golpazo = lambda f=150: cap(bar(f, f * .4, .22, .05), rui(.12, 200, 2200, .001, .03) * .6)
 def clinc(k, t, T, db, pan=0, f=2050, nota='', hi=None):      # el clinc_piedra del banco, con los botes que se ven (T = lo que tarda cada bote)
     USADOS.add(f'clinc_piedra_{k}'); q = np.cumsum(T); y = B.clinc_piedra(f, [(a, x) for a, x in zip(q, (.80, .66, .42, .2))]); y = np.repeat(y[:, None], 2, 1); y = B.tope(y * g_(-20 - B.mmax(y))); y = filt(y, None, hi) if hi else y; pon(ap(y, .2), t, db, pan, 'PUN', f'clinc_piedra_{k} — {nota}')
+toc = lambda *a, **k: pon(*a, bus='PUN', **k)      # golpe corto: asoma un instante sobre la cama, sin tapar la palabra
+# ---------- ayudas de la RONDA 1: sonidos que se calculan con el camino de verdad de cada botella ----------
+mc = lambda a, b, u: a + (b - a) * u
+def en(K, t): return np.interp(t, [k[0] for k in K], [k[1] for k in K])      # curva por llaves
+def abre(y, c):      # ruido que se va abriendo: c = 0 grave y lejano, 1 brillante y encima
+    c = np.clip(c, 0, 1); return nor(filt(y, 170, 620)) * (1 - .35 * c) + nor(filt(y, 620, 1900)) * .85 * c + nor(filt(y, 1900, 7000)) * .75 * c ** 2
+def pasa(K, db=-6, f0=None, n='', fin=.10):      # fiu de una botella enorme: volumen, brillo, tono y lado salen de su distancia a la cámara. K = (t, x, y, z…) del animador
+    a, b = K[0][0], K[-1][0]; q = np.arange(a, b + .004, .004); P = np.array([V.kl(t, [(k[0], [(k[1] - 540) * k[3], (k[2] - 960) * k[3], k[3]]) for k in K]) for t in q]); z = P[:, 2]; r = np.sqrt((P[:, 0] / 1500) ** 2 + (P[:, 1] / 1500) ** 2 + z ** 2)
+    m = int(fin / .004); q = np.append(q, q[-1] + .004 * np.arange(1, m + 1)); r = np.append(r, r[-1] + np.arange(1, m + 1) * .004 * 7); pa = np.clip((P[:, 0] / z) / 620, -.85, .85); pa = np.append(pa, np.full(m, pa[-1])); vr = np.convolve(np.gradient(r, .004), np.ones(9) / 9, 'same')
+    T = a + np.arange(int((q[-1] - a) * SR)) / SR; I = lambda y: np.interp(T, q, y); ce = np.clip(I(r.min() / r), 0, 1) ** 1.6; f0 = f0 or R(150, 250); hueco = max([k[5] for k in K if len(k) > 5] + [0]) > 55
+    f = f0 * 2 ** -np.clip(I(vr) / 7, -.55, .55); ph = 2 * pi * np.cumsum(f) / SR; ai = filt(B.bl(len(T)), None, 45); ai = ai / ai.std(); hum = (np.sin(ph) + .5 * np.sin(2 * ph + .4) + .25 * np.sin(3 * ph)) * (.55 + .35 * np.clip(ai, -1.5, 1.5) if not hueco else 1 + .1 * ai)
+    y = abre(B.bl(len(T)), ce) * ce + hum * ce * (.8 if hueco else .45); pa = filt(I(pa) - pa[0], None, 12) + pa[0]; y = ap(nor(y), 8); pon(np.stack([y * np.sqrt((1 - pa) / 2), y * np.sqrt((1 + pa) / 2)], 1) * 1.414, a, db, bus='PUN', n=n and f'{n} (encima en {q[r.argmin()]:.2f})')
+def burbuja(f, sube=2.8, d=.12, c=.045): x = tt(d); return np.sin(2 * pi * np.cumsum(f * sube ** np.minimum(1, x / (d * .6))) / SR) * env(d, .003, c)      # glu
+def chof(d=.16): return rui(d, 700, 5200, .006, .035)
+def plop():      # el goterón contra el cristal de la cámara: gordo, blando y con gracia
+    x = tt(.16); g = np.sin(2 * pi * np.cumsum(165 * 3.4 ** np.minimum(1, x / .085)) / SR); g = np.tanh(1.6 * g) * env(.16, .004, .055); return cap(g, bar(210, 75, .22, .06) * .8, tarde(burbuja(300, 2.2, .10, .03) * .45, .125), tarde(chof(.20) * .30, .012))
+def cohete(d):      # la cámara sale disparada hacia arriba: rugido que se abre y un tono que sube
+    x = tt(d); u = x / d; f = 170 * 5.2 ** (u ** 1.2); ph = 2 * pi * np.cumsum(f) / SR; ai = filt(B.bl(len(x)), None, 60); ai /= ai.std(); return nor(abre(B.bl(len(x)), .25 + .75 * u) * (.35 + .65 * u) + (np.sin(ph) + .4 * np.sin(2 * ph)) * (.28 + .10 * ai) * np.sin(pi * np.minimum(1, u * 1.05)) ** .5) * np.minimum(1, x / .10) * np.clip((d - x) / .05, 0, 1)
+def zambullida(d, pico=.55): x = tt(d); u = x / d; c = np.where(u < pico, u / pico, (1 - u) / (1 - pico)); return nor(abre(B.bl(len(x)), c * .8) * c ** 1.5 + nor(filt(B.bl(len(x)), 60, 240)) * c ** 1.2 * .8)
+def cristalitos(L, db, n='', f=(1350, 3300)):      # muchos vidrios pequeños: L = [(hora, fuerza, lado)…], cada uno con su nota
+    C = [cap(vidrio(R(*f), R(.025, .07), .28, .62), rui(.012, 2500, 9000, .0003, .003) * .35) for _ in range(20)]; t0 = min(t for t, _, _ in L); y = np.zeros((int((max(t for t, _, _ in L) - t0 + .4) * SR), 2))
+    for t, g, pa in L: c = C[int(R(0, 20))]; i = int((t - t0) * SR); y[i:i + len(c)] += c[:, None] * g * np.array([math.sqrt((1 - pa) / 2), math.sqrt((1 + pa) / 2)]) * 1.414
+    pon(y / (np.abs(y).max() + 1e-9), t0, db, n=n)
+def tanda(t, x, n, db, d=None): cristalitos([(t + .045 * j + R(0, .035), R(.25, 1) * (1 - .6 * j / n), mc(x, x * .2, j / n)) for j in range(n)], db)      # botellas que se salen por un lado del hueco
+def arrastra(d): x = tt(d); return nor(filt(B.bl(len(x)), 180, 1100) * (.55 + .45 * np.abs(B.lento(len(x), 30)))) * np.sin(pi * np.clip(x / d, 0, 1)) ** .7 + B.chirrido(d, (55, 90), ((380, .02, 1), (820, .012, .5)), .12, .3)[:len(x)] * .25
+def bota(f=105): return cap(bar(f * 1.5, f * .6, .16, .035), rui(.07, 250, 2200, .001, .016) * .55, mod(f * 2.1, MADERA, .14, .025) * .4)      # dos botas contra la tabla
+def bong(f=196, c=.16): return cap(mod(f, (1, 1.52, 2.43, 3.6, 5.2), .6, c, .62) * .9, rui(.03, 700, 3800, .0004, .007) * .7, bar(150, 90, .08, .025) * .5)      # palmada en la panza hueca de la bomba
+def cadena(n=5): return cap(*[tarde(mod(R(1500, 2900), HIERRO, .06, .012, .6) * R(.3, 1), R(0, .13)) for _ in range(n)])
+def bache(t, db=-9, pan=.05, n=''): pon(cadena(), t, db - 9, pan); toc(cap(hierro(R(150, 190), .4, .07) * .6, golpazo(120) * .7), t + .24, db, pan, n=n)      # la bomba salta (cadena) y cae (golpe)
+def abanico(): return rui(.24, 250, 1700, .09, .05)
+def frota(d=.18): return rui(d, 500, 2600, d * .4, d * .25)
 # ================= A · EL AVIÓN (frases 1-3) =================
-p('chorro_botellas', 0, 5, nota='las seiscientas, con la imagen'); p('motor_fuera', 0, 2, v('TSU_a', 5.24) + .1, bus='AMB', fs=.5); p('viento', 0, 2, T2, bus='AMB', fs=.35)
-pon(barrido(.9), .36, -12, n='la cámara cae con ellas'); p('silbido_botella_2', w(1, 'cerveza') - .1, 0, pan=-.2, nota='la botella que gira'); pon(gota(), w(1, 'vacías') + .02, -12, .1, n='última gota'); pon(gota(1050), f_(1, 'vacías') + .04, -10, .1)
-pon(barrido(.95, pico=.45), v('T2B_a', ini(2) - .42), -9, n='la cámara sube disparada'); p('motor_dentro', v('TSU_a', 5.24) - .35, 3, v('CAE_a', 13.25) + .35, bus='AMB', fe=.4, fs=.4)
-pon(palanca(), w(2, 'suelta') + .10, -6, -.25, n='suelta los mandos'); pon(tarde(caja(), .0), w(2, 'suelta') + .55, -9, .3, n='se ladea y resbalan las cajas')
-for t, pa in ((f_(2, 'mandos') + .02, .4), (f_(2, 'mandos') + .14, -.3), (f_(2, 'barcos') + .02, .2), (w(2, 'basura') + .24, -.35), (f_(2, 'basura') + .06, .3)): pon(caja(), t, -9, pa)
-for k, t in enumerate(v('BAC_a', [9.70, 10.02, 10.87, 11.42, 12.36, 12.91])): pon(cap(hierro(R(150, 190), .4, .07) * .6, golpazo(120) * .7), t + .24, -9, .05, n='' if k else 'la bomba bota en cada bache')
-p('soplo_afinado', w(3, 'sopla') + .05, 3, w(3, 'otra') + .0, fs=.08, nota='nota limpia'); p('soplo_desafina', w(3, 'otra') + .07, 3, w(3, 'otra') + .64, .90, fe=.02, fs=.10, nota='el gallo')
-LAN = v('LAN_a', w(3, 'desafina') + .02); pon(barrido(.28, 500, 5000), LAN - .06, -9, .3, n='la tira por encima del hombro'); p('silbido_botella_2', T2 + .10 - .90, 4, T2 + .10, .78, fe=.10, fs=.04, nota='la que se lleva la cámara abajo')
+SUEa, NOSa, HUNa, BARa, TUa, TIRa, BASa, F2a = v('SUE_a', w(2, 'suelta')), v('NOS_a', w(2, 'nos')), v('HUN_a', w(2, 'hunden')), v('BAR_a', w(2, 'barcos')), v('TUU_a', w(2, 'tú')), v('TIR_a', w(2, 'tirando')), v('BAS_a', w(2, 'basura')), ult(2)
+VACa, CERa, T1Ba, T1Ca, T2Ba, TSUa = v('VAC_a', w(1, 'vacías')), v('CER_a', w(1, 'cerveza')), v('T1B_a', 1.10), v('T1C_a', w(1, 'botellas') + .17), v('T2B_a', w(1, 'vacías') + .72), v('TSU_a', w(2, 'capitán')); GIRa, SA1, SA2, GOTa = v('GIR_a', VACa - .03), v('SA1_a', VACa + .20), v('SA2_a', VACa + .33), v('GOT_a', VACa + .40)
+DENT = T2Ba + .36      # aquí cruza la compuerta: se corta el viento y empieza el motor por dentro
+SEN, BOMa, SOPa, OTRa, LAN, CAE = v('SEN_a', w(3, 'sentado')), v('BOM_a', w(3, 'bomba')), v('SOP_a', w(3, 'sopla')), v('OTR_a', w(3, 'otra')), v('LAN_a', w(3, 'desafina') + .02), v('CAE_a', w(3, 'desafina') + .16)
+# --- camas: los motores se acercan y se alejan con la cámara; el viento manda en la caída, se calla para la última gota y ruge en la subida
+p('motor_fuera', 0, 2, DENT + .03, bus='AMB', fe=.001, fs=.03, cur=[(0, 0), (.5, 1), (T1Ba - .1, 4), (T1Ba + .4, 0), (T1Ca, -7), (CERa + .2, -12), (T2Ba, -14), (T2Ba + .25, 0), (DENT, 4)])
+p('viento', 0, 2, T2 + .02, bus='AMB', fe=.001, fs=.20, cur=[(0, 2), (.45, 3), (.9, 8), (T1Ca, 7), (CERa + .1, 3), (GIRa, 1), (SA2, -2), (GOTa - .04, -14), (T2Ba - .03, -14), (T2Ba + .04, 9), (DENT - .03, 11), (DENT + .03, -4), (CAE, -3), (CAE + .12, 8), (T2 - .15, 9), (T2, 0)])
+p('motor_dentro', DENT - .02, 3, CAE + .20, bus='AMB', fe=.03, fs=.12)
+# --- 0 → 2,4: el chorro. Empieza ya en marcha: el vidrio suena en el fotograma 0
+p('chorro_botellas', 0, 7, vel=1.4, desde=.27, fe=.001, cur=[(.35, 0), (1.2, -4), (2.2, -9)], nota='la caja volcada, desde el fotograma 0'); tuc = cap(mod(165, MADERA, .22, .05), rui(.05, 300, 3000, .001, .012)); toc(tuc, .004, -3, .25, n='la caja se vuelca')
+for k, (q, g) in enumerate(((.327, -7), (.589, -10))): toc(cap(mod((205, 178)[k], MADERA, .2, .04), rui(.05, 300, 3000, .001, .012) * .7), q, g, .3, n=f'sacudida de la caja {k + 2}')      # mismas crestas que sac = sen(24·t) en basurero1_a
+cristalitos([(L['t'], R(.15, 1) * L['s'], max(-.9, min(.9, 1.1 * L['a']))) for L in v('LL_a', [dict(t=.5, s=1, a=0)])], -5, n='seiscientas: un vidrio por botella de la lluvia', f=(2300, 5600))
+pon(zambullida(.95, .6), .30, -13, n='zambullida: la cámara cae con ellas')
+for k, K in enumerate(v('ROZ_a', [])): pasa(K, 1 if k < 8 else -7 if k < 11 else -3, (140, 185, 165, 210, 150, 200, 170, 130, 230, 210, 240, 190, 220)[k % 13], n=f'botella enorme {k + 1}')
+pon(zambullida(.62, .42), T1Ca - .10, -12, -.1, n='se vuelca hacia abajo y cruza las nubes')
+# --- 2,7 → 4,9: la botella, las últimas gotas y el goterón
+if hasattr(V, 'PK_a'): pasa(V.PK_a[:5], -4, 125, n='LA botella llega y se para')
+p('silbido_botella_2', T1Ca, -4, CERa + .62, .30, fe=.15, fs=.40, pan=-.1, nota='cae con nosotros')
+x_ = tt(.46); gi_ = np.sin(2 * pi * np.cumsum(235 * (1 + .10 * np.sin(pi * x_ / .46))) / SR) * (1 + .25 * filt(B.bl(len(x_)), None, 40) / .02 * .02) * .5 + nor(filt(B.bl(len(x_)), 400, 2600)) * .6; pon(gi_ * np.sin(pi * x_ / .46) ** 1.3, CERa + .34, -11, n='da una vuelta: cristal y aire'); toc(cap(burbuja(420, 1.7, .09, .03) * .7, chof(.12) * .25), CERa + .60, -13, .1, n='el culito se mece')
+pon(barrido(.20, 350, 4200, .7), GIRa - .01, -7, n='se da la vuelta de golpe'); toc(cap(burbuja(210, 2.4, .11, .04), tarde(burbuja(290, 2.3, .09, .03) * .8, .085), tarde(chof() * .55, .13)), VACa + .10, -4, n='glup, glup, chof')
+for k, t in enumerate((SA1, SA2)): toc(cap(vidrio((880, 1010)[k], .05, .2, .6) * .7, bar(420, 300, .04, .012), tarde(chof(.06) * .25, .02)), t + .10, (-9, -7)[k], .08, n=f'sacudida {k + 1}')
+toc(cap(gota(1500), burbuja(900, 1.5, .05, .015) * .5), GOTa, -7, .05, n='se desprende la ÚLTIMA gota')
+d_ = T2Ba - .03 - GOTa - .03; x_ = tt(d_); u_ = x_ / d_; f_g = 150 * 3.1 ** (u_ ** 1.6) * (1 + .03 * np.sin(22 * x_)); ph_ = 2 * pi * np.cumsum(f_g) / SR; pon(ap((np.sin(ph_) + .45 * np.sin(2 * ph_) + .2 * np.sin(3 * ph_)) * u_ ** 2.2, 5), GOTa + .03, -7, n='la gota crece y crece')
+toc(plop(), T2Ba - .03, 3, n='¡PLOP! el goterón llena la pantalla')
+pon(cohete(DENT - T2Ba - .03), T2Ba + .05, -2, n='la cámara sale disparada hacia arriba'); toc(cap(golpazo(140), hierro(210, .4, .07) * .5), DENT, -6, n='cruza la compuerta')
+# --- 4,9 → 9,1: el capitán
+toc(cap(hierro(250, .25, .03) * .5, golpazo(130) * .6), TSUa, -12, n='el capitán, de golpe'); toc(palanca(), SUEa, -4, n='suelta el volante'); d_ = .85; pon(B.chirrido(d_, (105, 80, 55), ((720, .02, 1), (1500, .012, .5)), .1, .15) * np.linspace(1, 0, int(d_ * SR))[:len(tt(d_))] ** .8, SUEa + .10, -15, n='el volante gira solo')
+toc(bota(), SUEa + .22, -7, n='cae con los dos pies')
+for k, u in enumerate((.10, .36, .66, .96)): toc(bota(95 + 14 * (k % 2)) * (1, .7, .9, .75)[k], mc(SUEa + .46, NOSa - .10, u), -13, -.1 + .1 * k, n='' if k else 'cuatro pasos, haciendo equilibrio')
+pon(arrastra(.42), SUEa + .14, -10, .1, n='las cajas resbalan'); toc(cap(caja(), tarde(caja() * .7, .05)), SUEa + .55, -4, .35, n='y chocan')
+for (t, x, n_), e in zip(((SUEa + .40, -.6, 12), (HUNa + .05, .6, 7), (TUa - .05, -.6, 7), (TIRa + .12, .6, 20)), (-9, -12, -12, -7)): tanda(t, x, n_, e)      # las cuatro tandas de bots1_a
+toc(cap(hierro(420, .25, .04), golpazo(170) * .5), NOSa - .14, -10, -.5, n='mano a la cuaderna'); pon(barrido(.20, 300, 2200), HUNa - .08, -15, .3, n='se hunden'); toc(cap(frota(), tarde(golpazo(210) * .5, .07)), BARa - .03, -12, n='las manos a la gorra')
+pon(barrido(.18, 400, 3000), TIRa - .02, -14, .2); toc(cap(caja(), tarde(arrastra(.25) * .5, .02)), TIRa + .06, -6, .5, n='la caja de la derecha vuelca')
+toc(cap(bota(120), golpazo(150) * .6), BASa + .16, -6, n='pisotón'); toc(cap(bota(108), golpazo(135) * .6), BASa + .39, -8, n='y otro')
+for k, K in enumerate(v('ROZ2_a', [])): pasa(K, (-4, -7, -6, -5, -6, -3, -6)[k % 7], (170, 210, 180, 150, 205, 160, 230)[k % 7], n=f'botella enorme por la bodega {k + 1}')
+pon(zambullida(.50, .45), F2a - .02, -4, n='latigazo de cámara'); toc(cap(caja(), tarde(caja() * .8, .035)), F2a + .24 + .14, -11, -.4, n='botan las cajas'); cristalitos([(F2a + .12 + R(0, .42), R(.2, 1), R(-.8, .8)) for _ in range(14)], -8, n='botellas por el aire, dentro')
+# --- 9,5 → 14: el basurero
+for k, t in enumerate(v('BAC_a', [9.58, 10.02, 10.87, 11.42, 12.36, 12.91])): bache(t, (-6, -8, -9, -12, -11, -9)[k % 6], n='' if k else 'la bomba bota en cada bache')
+for k, (t, f) in enumerate(((SEN + .07, 205), (BOMa + .08, 190), (BOMa + .36, 214))): toc(bong(f), t, (-7, -4, -7)[k], .1, n=f'palmada en la bomba {k + 1}')
+p('soplo_afinado', SOPa + .05, 5, OTRa - .03, fs=.07, bus='SOP', nota='nota limpia'); p('soplo_desafina', OTRa + .06, 6, OTRa + .52, .86, fe=.02, fs=.09, bus='SOP', nota='se tuerce'); d_ = .25; u_ = tt(d_) / d_; pon(B.soplo(293.66 * 2 ** (np.interp(u_, [0, .12, .45, .75, 1], [7, 19.5, 17.5, 20, 9]) / 12) * (1 + .02 * np.sin(2 * pi * 13 * tt(d_))), d_, .04), OTRa + .32, -2, bus='SOP', n='¡el GALLO!'); pon(frota(.10), OTRa + .01, -18); toc(vidrio(2300, .09, .35), OTRa + .54, -17, -.2, n='a la oreja: tin')
+pon(barrido(.30, 400, 5200, .55), LAN - .10, -5, .25, n='la tira por encima del hombro')
+d_ = T2 - CAE; pon(zambullida(d_ + .05, .62), CAE - .02, -2, n='la cámara se tira detrás: caída larga'); pon(barrido(.22, 250, 1500, .5), CAE + .05, -10, n='nubes'); p('silbido_botella_2', T2 + .08 - .88, 5, T2 + .08, .80, fe=.12, fs=.05, nota='la que se lleva la cámara abajo')
 # ================= B · LA BASE (frases 4-7): atado a las variables de escenas111_b.py (si alguna desaparece, a su palabra) =================
-pon(hojas(.6), T2 - .12, -8, n='atraviesa las hojas'); p('clinc_palmera_1', T2 + .12, -3, pan=.45, nota='lejos'); p('selva_noche', 13.6, 3, T3 + .15, bus='AMB', fe=.35, fs=.3)
-for k in range(6): p(f'hamaca_{k % 2 + 1}', T2 + .43 + 1.15 * k - .45, 1 + (k > 1), pan=-.15)      # cruje en cada punta del vaivén (2,3 s)
-NADb, BOMb, SALb, PILb, CLIb = v('NAD_b', w(4, 'nadie')), v('BOM_b', w(5, 'bomba')), v('SAL_b', w(5, 'bomba') + .1), v('PIL_b', w(5, 'búnker') + .22), v('CLI_b', w(5, 'clinc')); TREb = w(5, 'trescientos')
-pon(ap(rui(.22, 700, 3800, .05, .06) * (.5 + .5 * np.abs(B.lento(int(round(.22 * SR)), 40)))), 15.15 - 14.03 + T2, -14, -.3, n='sorbo de coco'); pon(coco(520), NADb + .05, -9, -.3, n='brinda con el coco'); [pon(gota(R(700, 1200)), NADb + .25 + .07 * k, -15, -.3) for k in range(3)]
-p('silbido_botella_3', CLIb - .04 - 3.4 / .93, 2, CLIb - .04, fs=.05, vel=.93, nota='¿una bomba?: baja hasta el clinc'); p('hamaca_1', SALb - .05, 4, nota='salta de la hamaca'); pon(golpazo(), v('ATE_b', SALb + .46), -8, n='cae detrás'); pon(coco(330), BOMb + .46, -6, -.3, n='se le cae el coco'); pon(coco(360), BOMb + .80, -12, -.3)
-for k, d_ in enumerate((.02, .16, .34, .48, .72)): pon(hojas(.35), TREb + d_, -12, (-.5, .5, -.2, .3, .7)[k], n='' if k else 'brotan de las matas')
-p('corren_300', SALb + .10, 2, PILb, fe=.25, fs=.12, nota='trescientos'); p('puerta_hierro', PILb - .46 - .40, 3, PILb - .05, .46, fe=.05, fs=.10, nota='la puerta, de golpe'); pon(golpazo(), PILb - .09, -4, n='todos contra la puerta'); p('apretujon', PILb + .28 - 1.95 + 1.1, 4, PILb + .46, 1.1, fe=.05, fs=.06, nota='como sardinas')
-clinc(1, CLIb, (.27, .19, .13), 7, .1, nota='¡y era una botella!')
-n_ = int(.55 * SR); rueda = nor(filt(B.bl(n_), 1700, 5200, 2)) * (.45 + .55 * np.abs(B.lento(n_, 16))) * np.linspace(1, 0, n_) ** 1.4; pon(rueda, CLIb + .60, -14, .05, n='y rueda hasta la puerta'); pon(rui(.42, 300, 2200, .10, .14), CLIb + .66, -17, n='suspiran (solo aire)')
-for k in range(3): pon(B.paso(True), v('GEN_b', w(6, 'general')) + .2 * k, -12, .1, n='' if k else 'pasos del general')
-COGb, RI0, RI1, CIEb, NA6 = v('COGE_b', w(6, 'ríe') + .1), *V.RISAS[0], w(6, 'ciegas'), w(6, 'nadie'); pon(vidrio(1900, .10, .4), COGb, -12, .2, n='coge la botella'); pon(risas(RI1 - RI0 + .2, 7), RI0 + .15, -1, n='risas de fondo con la del general'); pon(vidrio(1750, .08, .3), f_(6, 'ciegas') + .03, -14, .2); pon(risas(.55, 5, True), NA6 + .22, 0, n='los de atrás, sin ganas')
-VUE, C_ = v('VUE_b', [(30.375, 30.875, 31.316, 31.676), (31.80, 32.13, 32.385, 32.605), (32.725, 32.995, 33.17, 33.35), (33.38, 33.69, 99, 100)]), [v(f'C{k}_b', x) for k, x in ((1, 31.16), (2, 32.30), (3, 33.12), (4, 34.14))]; S_ = [v('S1_b', 30.14) - .05, v('S2_b', 31.75), v('S3_b', 32.67), VUE[3][1] - .02]
-for k, ((a, b, c, d), q, c_) in enumerate(zip(VUE, S_, C_)):      # tres vueltas y media: silbido, carrera, portazo, clinc; cada vez más deprisa
-    L = min(1.66, c_ - q); p('silbido_botella_2', c_ - L, 3, c_ + .01, 1.69 - L, fe=.03, fs=.02, nota=f'vuelta {k + 1}'); p('corren_300', a - .05, 1, b + .03, .7 + .8 * k, fe=.05, fs=.06); p('puerta_hierro', b - .03, 3, b + .36, .83, fe=.01, fs=.15, bus='PUN', nota=f'portazo {k + 1}')
-    if k < 3: p('corren_300', c, -4, d, 2. + .5 * k, fe=.05, fs=.08)
-    clinc((2, 3, 2, 3)[k], c_, ((.14, .10, .08), (.13, .09, .07), (.12, .09, .07), (.16, .11, .08))[k], (4, 4, 5, 5)[k], (-.25, .25, 0, -.4)[k], (2380, 2150, 2520, 1900)[k], nota=f'vuelta {k + 1}')
-p('clinc_palmera_2', C_[0] + .09, -2, pan=.5, nota='la que suelta el general'); p('clinc_palmera_3', VUE[2][3] + .02, 0, pan=.55, nota='otra, lejos')
+NADb, SILb, BOMb, SALb, PILb, CLIb = v('NAD_b', w(4, 'nadie')), v('SIL_b', w(5, 'silba')), v('BOM_b', w(5, 'bomba')), v('SAL_b', w(5, 'bomba') + .1), v('PIL_b', w(5, 'búnker') + .22), v('CLI_b', w(5, 'clinc')); T0b, TROb, CA4, MECb, ENEb, SELb = v('T0_b', w(5, 'trescientos') - .06), v('TRO_b', w(5, 'trescientos') + .92), v('CAE4_b', w(4, 'encuentra') + .44), v('MEC_b', w(4, 'mece')), v('ENE_b', w(4, 'enemigo')), v('SEL_b', w(4, 'selva'))
+pon(cap(hojas(.55), tarde(hojas(.3) * .7, .12)), T2 - .22, -4, n='ramalazo entre las palmeras'); p('selva_noche', T2 - .35, 3, T3 + .15, bus='AMB', fe=.35, fs=.3)
+k = 0
+while (t := T2 + 2.15 * ((pi / 2 - .5) / (2 * pi) + k / 2)) < SALb - .3: p(f'hamaca_{k % 2 + 1}', t - .45 + R(-.03, .03), en([(T2, 0), (SELb, 1), (MECb, 0), (MECb + .5, 5), (w(4, 'aquí'), 3), (ult(4), 0), (SILb, -4)], t), pan=-.15, nota='' if k else 'cruje en cada punta del vaivén'); k += 1
+pon(ap(rui(.22, 700, 3800, .05, .06) * (.5 + .5 * np.abs(B.lento(int(round(.22 * SR)), 40)))), SELb - .10, -12, -.3, n='sorbo de coco')
+for k, d_ in enumerate((0, .36, .68, 1.10, 1.40, 1.86, 2.22)): pon(abanico(), v('AB0_b', w(4, 'general') - .3) + .95 + d_ - .07, -19 - 2 * (k % 2), -.45, n='' if k else 'abanicazos')
+for k, d_ in enumerate((.11, .37)): toc(cap(bar(190, 110, .1, .03), rui(.03, 500, 2600, .0005, .006) * .5), ENEb + d_, -11 - 2 * k, n='' if k else 'palmadas en la barriga')
+p('hamaca_1', MECb - .10, 7, nota='el empujón'); [toc(gota(R(700, 1200)), MECb + .30 + .08 * k + R(0, .03), -15, -.4) for k in range(3)]
+pon(hojas(.5), CA4 - .02, -9, .6, n='una botella cae lejos, a su espalda'); p('clinc_palmera_1', CA4 + .05, -4, pan=.7, nota='lejos, entre las palmeras')
+toc(coco(520), NADb + .06, -8, -.3, n='brinda con el coco'); [toc(gota(R(700, 1200)), NADb + .28 + .07 * k + R(0, .03), -14, -.3) for k in range(3)]
+q = CLIb - .03 - (SILb + .04); p('silbido_botella_3', SILb + .04, 3, CLIb - .03, fs=.05, vel=3.4 / q, bus='SOP', nota='¿una bomba?: baja hasta el clinc'); pon(chof(.22), SILb + .07, -8, -.1, n='escupe el sorbo')
+toc(coco(330), BOMb + .46, -5, -.3, n='se le cae el coco'); toc(coco(365), BOMb + .80, -12, -.25); pon(cap(frota(.10), tarde(golpazo(260) * .3, .05)), BOMb + .58, -15, -.5, n='y al otro el abanico'); p('hamaca_1', SALb - .05, 6, nota='salta de la hamaca'); pon(barrido(.5, 250, 2000), SALb + .02, -11, n='la hamaca da la vuelta'); toc(cap(bota(), golpazo()), v('ATE_b', SALb + .46), -6, n='cae detrás')
+for k, (_, _, K, *_x) in enumerate(v('MATA_b', [])): pon(hojas(.40), K[0][0] - .02, -8, max(-.8, min(.8, K[0][1] / 2.4)), n='' if k else 'brotan de las matas'); toc(bota(110 + 9 * k), K[1][0], -13, max(-.8, min(.8, K[1][1] / 2.4)))
+if hasattr(V, 'BID_b'): K = V.BID_b[2]; toc(cap(mod(118, HIERRO, .5, .10, .7), rui(.05, 300, 2500, .001, .012) * .6), K[0][0] + .06, -5, -.3, n='uno sale de un bidón'); toc(mod(104, HIERRO, .6, .12, .7), K[0][0] + .36, -10, -.5, n='que vuelca')
+T00 = min([q[2][0][0] for q in v('AVA_b', [])] + [T0b]); p('corren_300', T00, 3, PILb - .02, fe=.30, fs=.06, cur=[(T00, -6), (T0b + .8, 0), (PILb - .3, 3)], nota='trescientos'); toc(cap(hierro(150, .6, .10), golpazo(110) * .6), T0b + .62 + .13, -7, .1, n='las puertas del búnker se abren de golpe')
+toc(golpazo(135), TROb + .05, -5, .3, n='uno tropieza'); toc(golpazo(120), TROb + .37, -8, .1, n='y entra rodando')
+toc(cap(golpazo(105), tarde(golpazo(140) * .7, .05), tarde(frota(.3) * .5, .01)), PILb - .05, 0, n='amontonados: golpe blando'); p('apretujon', PILb + .02, 4, PILb + .44, .98, fe=.02, fs=.06, nota='como sardinas; después, silencio')
+T1B = v('T1B_b', (.34, .20, .13)); clinc(1, CLIb, T1B, 7, .1, nota='¡y era una botella!')
+sb = CLIb + sum(T1B); n_ = int(.55 * SR); rueda = nor(filt(B.bl(n_), 1700, 5200, 2)) * (.45 + .55 * np.abs(B.lento(n_, 16))) * np.linspace(1, 0, n_) ** 1.2; pon(rueda, sb, -21, .05, n='y rueda'); toc(vidrio(1500, .05, .2), sb + .52, -15, .1, n='hasta la bota del general'); pon(rui(.45, 300, 2200, .12, .15), v('SU_b', CLIb + .66), -20, n='suspiran (solo aire)'); pon(frota(.35), v('SU_b', CLIb + .66) + .12, -24)
+for k, u in enumerate((.05, .5, .95)): toc(B.paso(True), mc(v('GEN_b', w(6, 'general')), w(6, 'ríe') - .12, u), -11, .1, n='' if k else 'pasos del general')
+COGb, RI0, RI1, TIR6, AQ6, NA6 = v('COGE_b', w(6, 'ríe') + .1), *V.RISAS[0], w(6, 'tiran'), v('AQ6_b', w(6, 'aquí')), w(6, 'nadie'); toc(vidrio(1900, .10, .4), COGb, -11, .2, n='coge la botella'); pon(risas(RI1 - RI0 + .2, 7), RI0 + .15, -1, n='risas de fondo con la del general')
+q = AQ6 - .07 - (TIR6 + .42); z = risas(q, 6, True)[:int(q * SR)].copy(); z[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR))[:, None]; pon(z, TIR6 + .42, 1, n='los de atrás se ríen sin ganas… y PARAN de golpe'); toc(vidrio(1750, .07, .3), w(6, 'ciegas') + .10, -16, .2, n='mira por la botella'); toc(bota(112), AQ6 + .28, -15, .15, n='pisotón: ¡aquí!'); pon(barrido(.22, 400, 2600), NA6 - .10, -16, .1); toc(vidrio(1620, .07, .3), NA6 + .06, -13, .1, n='brinda con la botella')
+VUE, CAEb = v('VUE_b', []), v('CAE_b', []); S_ = [v('S1_b', w(7, 'silba')), v('S2_b', w(7, 'saben') + .24), v('S3_b', w(7, 'bomba'))]
+for k, ((a, b, c, d), (c_, P_, _, T_)) in enumerate(zip(VUE, CAEb)):      # tres vueltas y media: silbido, carrera, golpe (1 y 4: montón; 2 y 3: portazo), clinc; cada vez más deprisa
+    if k < 3: L = min(1.66, c_ - S_[k]); p('silbido_botella_2', c_ - L, 4, c_ + .005, 1.69 - L, fe=.03, fs=.02, bus='SOP', nota=f'vuelta {k + 1}')
+    p('corren_300', a - .02, 1, b + .02, .7 + .8 * k, fe=.05, fs=.05)
+    if k in (1, 2): p('puerta_hierro', b + .05, 3, b + .40, .86, fe=.001, fs=.15, bus='PUN', nota=f'portazo {k + 1}'); toc(cap(hierro(165 + 20 * k, .35, .06), frota(.12) * .4), c + .07, -10, n='y se abre de golpe')
+    else: toc(cap(golpazo(110 + 15 * (k > 0)), tarde(golpazo(150) * .6, .04), frota(.2) * .4), b, -2 - 2 * (k > 0), n='amontonados')
+    if k < 2: p('corren_300', c + .02, -6, min(d, S_[k + 1]), 2. + .5 * k, fe=.05, fs=.08)
+    clinc((2, 3, 2, 3)[k], c_, T_, (5, 4, 4, 6)[k], max(-.6, min(.6, P_[0])), (2380, 2150, 2520, 1900)[k], nota=f'vuelta {k + 1}')
+toc(cap(vidrio(1500, .07, .4), bar(300, 200, .05, .015) * .4), S_[0] + .20 + .883, -9, .3, n='la que suelta el general, al suelo')
+if hasattr(V, 'MAS_b'): cristalitos([(a + R(-.006, .012), (.9 if k < 6 else R(.25, .75)), max(-.8, min(.8, P_[0]))) for k, (a, P_, _) in enumerate(V.MAS_b)], -7, n='y otras, al montón')
+x_ = tt(.34); ron = filt(np.sign(np.sin(2 * pi * 62 * x_ * (1 + .08 * np.sin(2 * pi * 3 * x_)))) * .5 + B.bl(len(x_)) * .35, 220, 1100); pon(nor(ron) * np.sin(pi * x_ / .34) ** 1.2, ult(7) - .06, -13, -.3, n='uno ronca de pie')
 # ================= C · OTRA VEZ EL AVIÓN (frase 8) =================
 LL8 = v('LL8_a', T3 + .66); pon(hojas(.5), T3 - .05, -6, n='sube entre las hojas'); pon(barrido(.7), T3 - .02, -9); p('motor_dentro', LL8 - .35, 3, T4 + .15, 2., bus='AMB', fe=.35, fs=.25); p('viento', T3, 3, T4 + .25, 1.5, bus='AMB', fe=.2, fs=.3)
 for t in v('BA3_a', []): pon(cap(hierro(R(150, 190), .4, .07) * .6, golpazo(120) * .7), t + .24, -11, .05)
@@ -116,12 +199,13 @@ FIN = f_(15, 'nadie') + .02; z = base(C1, FIN, 1, 7, 0, fs=.35); j = int((C2 - C
 faltan = [n for n in B.S if n not in USADOS]
 # ================= MEZCLA =================
 def calla(X, a, b, f=.012): i, j, n = int(a * SR), int(b * SR), int(f * SR); X[i:j] = 0; X[i - n:i] *= np.linspace(1, 0, n)[:, None]
-for X in (FX, MUS, AMB, PUN): calla(X, PAR, BUM)      # el silencio, de verdad
+for X in (FX, MUS, AMB, PUN, SOP): calla(X, PAR, BUM)      # el silencio, de verdad
 for b in BUS: BUS[b] = BUS[b][:N]
-FX, AMB, MUS, BOM, PUN = [BUS[b] * g_(6) for b in ('FX', 'AMB', 'MUS', 'BOM', 'PUN')]
+FX, AMB, MUS, BOM, PUN, SOP = [BUS[b] * g_(6) for b in ('FX', 'AMB', 'MUS', 'BOM', 'PUN', 'SOP')]
 def tono(x):      # pensado para el altavoz del móvil, como en el 110: menos bombo y más chasquido
     m = B.rapido(len(x) + 6000); s = 1j * np.fft.rfftfreq(m, 1 / SR); h2 = lambda c: (s / c) ** 2 / ((s / c) ** 2 + 1.41421 * s / c + 1); G = h2(28) * (1 - .38 / (1 + s / 95) + .55 * (s / 2200) / (1 + s / 2200)); return np.fft.irfft(np.fft.rfft(x, m, axis=0) * G[:, None], m, axis=0)[:len(x)]
-FX, AMB, MUS, BOM, PUN = map(tono, (FX, AMB, MUS, BOM, PUN)); HO = SR // 200; M = N // HO + 1; tq = np.arange(M) * HO / SR      # curvas cada 5 ms
+CRUDO = PUN + SOP
+FX, AMB, MUS, BOM, PUN, SOP = map(tono, (FX, AMB, MUS, BOM, PUN, SOP)); HO = SR // 200; M = N // HO + 1; tq = np.arange(M) * HO / SR      # curvas cada 5 ms
 def rms(x, v=.06): c = np.concatenate([[0], np.cumsum((x ** 2).mean(1) if x.ndim == 2 else x ** 2)]); i = np.arange(M) * HO; k = int(v * SR / 2); a, b = np.clip(i - k, 0, N), np.clip(i + k, 0, N); return np.sqrt((c[b] - c[a]) / np.maximum(1, b - a) + 1e-14)
 def ven(x, a, b, fn): L = [np.roll(x, k) for k in range(-a, b + 1)]; return fn(np.stack(L), axis=0)      # ventana: a pasos hacia delante, b hacia atrás
 def suave(x, sube, baja):      # baja deprisa, vuelve más despacio (s)
@@ -140,14 +224,19 @@ if not os.environ.get('SINVOZ'):
         for a, b, _, l in V.WORDS: k = (tq >= a - .05) & (tq <= b + .03); te[k] = np.minimum(te[k], max(rm(X, a, b), rm(X, V.T0[l], ult(l + 1)) * g_(-5)))
         te = np.where(hab > 0, te, 9.); k = (ev > ev.max() * .03) & (te > 8); te[k] = rm(X, .04, 64) * g_(-2); return te
     TE, TB = techo_(VOZ), techo_(VB)
-    def aparta(X, db, v=.06, libre=None):      # db por debajo de la palabra, entero y en la banda de la voz (300–4000 Hz)
-        g = np.minimum(1, np.minimum(TE * g_(-db) / rms(X, v), TB * g_(-db + 1) / rms(vb(X), v))); g = np.where(TE > 8, 1, g); g = g if libre is None else np.where(libre, 1, g); return al(np.clip(suave(ven(g, 8, 4, np.min), .06, .008), 0, 1))
+    nivel = math.sqrt((VOZ[np.repeat(hab, HO)[:N] > 0] ** 2).mean()) if len(np.repeat(hab, HO)) >= N else rm(VOZ, 0, TOT)
+    def aparta(X, db, v=.06, libre=None, tapa=None):      # db por debajo de la palabra, entero y en la banda de la voz (300–4000 Hz)
+        g = np.minimum(1, np.minimum(TE * g_(-db) / rms(X, v), TB * g_(-db + 1) / rms(vb(X), v))); g = np.where(TE > 8, 1 if tapa is None else np.minimum(1, nivel * g_(tapa) / rms(X, .12)), g); g = g if libre is None else np.where(libre, 1, g); return al(np.clip(suave(ven(g, 8, 4, np.min), .06, .008), 0, 1))
     tras = tq > f_(11, 'BUM') + .2; L = filt(BOM, None, 150); D = BOM - L; BOM = L * al(1 - .55 * hs) + D * aparta(D, 12, libre=(tq > BUM - .01) & (tq < BUM + .050))      # la explosión: el chasquido entra 60 ms antes que la voz; mientras dice «¡BUM!» se apartan los medios y queda el golpe grave
     BOM *= aparta(BOM, 15.5, libre=~tras)      # en «Justo en la puerta» se aparta entera
-    FX = FX * aparta(FX, 15, .12); PUN = PUN * aparta(PUN, 13, .36)      # los golpes cortos se miden con ventana larga: asoman un instante sin tapar la palabra
+    PLO = (tq > T2Ba) & (tq < T2Ba + .30)      # el ¡PLOP! cae cuando la voz ya se apaga: no se aparta
+    FX = FX * aparta(FX, 15, .25, tapa=1); dP = np.full(M, 14.)      # lo que se aparta cada golpe corto: los clincs son el chiste y su tono agudo no tapa la voz
+    for c_, T_ in [(q[0], q[3]) for q in CAEb]: dP[(tq > c_ - .05) & (tq < c_ + sum(T_))] = 10
+    dP[(tq > CLIb - .05) & (tq < CLIb + sum(T1B) + .15)] = 6
+    PUN = PUN * aparta(PUN, dP, .36, libre=PLO, tapa=3); dS = np.full(M, 12.); dS[(tq > OTRa + .31) & (tq < OTRa + .60)] = 3; SOP = SOP * aparta(SOP, dS, .12, tapa=-1)      # el gallo asoma en cuanto se apaga «otra»      # los golpes cortos se miden con ventana larga: asoman un instante sin tapar la palabra
     CAMA = MUS + AMB; c_ = aparta(CAMA, 15, .50); MUS, AMB = MUS * c_, AMB * c_
 else: VOZ = np.zeros((N, 2))
-FX = FX + PUN; FON = FX + MUS + AMB + BOM; MZ = FON + VOZ
+FX = FX + PUN + SOP; FON = FX + MUS + AMB + BOM; MZ = FON + VOZ
 def lufs(x):      # BS.1770 con puertas
     q = np.concatenate([np.zeros((1, 2)), np.cumsum(B.K(x) ** 2, 0)]); n, s = int(.4 * SR), int(.1 * SR); i = np.arange(0, len(x) - n, s); z = ((q[i + n] - q[i]) / n).sum(1); l = -.691 + 10 * np.log10(z + 1e-12); u = -.691 + 10 * np.log10(z[l > -70].mean()) - 10; return -.691 + 10 * np.log10(z[(l > u) & (l > -70)].mean())
 def pico4(x):      # pico real (4 muestras por cada una), por tramos de 32 muestras
@@ -172,5 +261,5 @@ if voz is not None:
     FB = vb(FON); print('solo en la banda de la voz (300–4000 Hz), por frase:', ' '.join(f'{l + 1}:{fr(VB, l) - fr(FB, l):+.0f}' for l in range(15)), '· palabras por debajo de 10:', [(f'{d:.1f}', s_, a) for d, s_, a in sorted((dB(tr(VB, a, b)) - dB(tr(FB, a, b)), s_, round(a, 2)) for a, b, s_, l in V.WORDS) if d < 10], '· «¡BUM!»', f'{dB(tr(VB, BUM + .06, BUM + .5)) - dB(tr(FB, BUM + .06, BUM + .5)):+.0f}')
 print(f'silencio {f_(10, "clinc") + .15:.2f}–{min(BUM, PORT) - .02:.2f}: {dB(tr(Y, f_(10, "clinc") + .15, min(BUM, PORT) - .02)):.0f} dB · el golpe {BUM:.2f}–{BUM + .1:.2f}: {dB(tr(Y, BUM, BUM + .1)):.0f} dB')
 print('dB por medio segundo:', ' '.join(f'{dB(tr(Y, k / 2, k / 2 + .5)):.0f}' for k in range(int(TOT * 2))))
-if os.environ.get('PISTAS'): np.savez(os.path.splitext(OUT)[0] + '_pistas.npz', **{k: (v * gan).astype(np.float32) for k, v in dict(fx=FX, mus=MUS, amb=AMB, bom=BOM, voz=VOZ).items()})
+if os.environ.get('PISTAS'): np.savez(os.path.splitext(OUT)[0] + '_pistas.npz', **{k: (v * gan).astype(np.float32) for k, v in dict(fx=FX, mus=MUS, amb=AMB, bom=BOM, voz=VOZ, golpes=CRUDO).items()})
 if 'lista' in sys.argv: [print(f'{a:6.2f}  {n}  {g}') for a, n, g in EV]

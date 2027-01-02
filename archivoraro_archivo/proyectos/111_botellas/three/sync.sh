@@ -15,3 +15,10 @@ grep -q 'src="pjn.js"' $W/comp111.html || sed -i 's#</body>#<script src="pjn.js"
 sed -i 's#<script src="extra111_b.js"></script>##; s#</body>#<script src="extra111_b.js"></script></body>#' $W/comp111.html
 # (C) cara aplastada contra un tronco: n.apl = [lado, 0..1] (APL111 está en extra111_b.js)
 sed -i 's/CAB = `${CABt}${c}<\/g>`/CAB = `${CABt}${X.apl \&\& X.apl[1] > .01 ? APL111(c, X.apl) : c}<\/g>`/' $W/pjn.js
+# (A) parpadeo y cambio de cara: cerrados del todo = una línea gruesa, nunca los ojos aplastados en dos rayitas
+python3 - $W/pjn.js <<'PARP'
+import sys; p = sys.argv[1]; s = open(p).read()
+for a, b in (("t = ch.blink > .5 ? '-'", "t = ch.blink > .5 || (E.ab ?? 1) < .3 ? '-'"), ("${r1((E.ab ?? 1) * 100) / 100})${/[DSR]/", "${t === '-' ? 1 : r1((E.ab ?? 1) * 100) / 100})${/[DSR]/"), ("""`<path d="M-60,4 H60" ${L}/>`""", """`<path d="M-62,2 Q0,15 62,2" ${L.replace('"21"', '"30"')}/>`""")):
+    assert s.count(a) == 1, a; s = s.replace(a, b)
+open(p, 'w').write(s)
+PARP

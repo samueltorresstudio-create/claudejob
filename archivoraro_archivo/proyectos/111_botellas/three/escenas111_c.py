@@ -186,7 +186,7 @@ def chispa_c(t, s):      # la cámara sube detrás de una chispa del farol del g
     if not 0 < u < 1: return
     for j in range(12):      # la chispa y su cola
         v = max(0, u - .011 * j); d = 2.6 + 3.2 * v; x = 540 + (190 * (1 - v) + 40) * math.sin(v * 9.5); y = lerp(1180, 820, ss(0, .35, v)) - 330 * ss(.45, 1, v); s.ob.append(dict(k="brillo", p=r3(un(CAM, x, y, d)), s=round((.11 if j == 0 else .075 * (1 - j / 12)) * (1 - ss(.82, 1, u)) * d / 3, 3), o=round(1 if j == 0 else .8 * (1 - j / 12), 2), c="#ffe9a8" if j == 0 else "#ffb040"))
-    v = u; d = 2.7 + 3.2 * v; s.ob.append(dict(k="brillo", p=r3(un(CAM, 540 + (190 * (1 - v) + 40) * math.sin(v * 9.5), lerp(1180, 820, ss(0, .35, v)) - 330 * ss(.45, 1, v), d)), s=round(.42 * (1 - ss(.82, 1, u)) * d / 3, 3), o=.22, c="#ff9a30"))
+    v = u; d = 2.7 + 3.2 * v; s.ob.append(dict(k="brillo", p=r3(un(CAM, 540 + (190 * (1 - v) + 40) * math.sin(v * 9.5), lerp(1180, 820, ss(0, .35, v)) - 330 * ss(.45, 1, v), d)), s=round(.34 * (1 - ss(.55, .95, u)) * d / 3, 3), o=round(.16 * (1 - ss(.30, .55, u)), 3), c="#ff9a30"))
     if .06 < u < .52:
         k = ss(.06, .14, u) * (1 - ss(.42, .52, u)); amb(s, matas=[[round(q, 3) for q in un(CAM, 540 + (1 if j % 2 else -1) * (760 - 200 * H(j, 3)) * (1 + .5 / d), 960 + 1900 * (H(j, 2) - .5), d)] + [round(.44 * k, 3), round(H(j, 4) * 6, 2), round(H(j, 5) * 6, 2), round(H(j, 6) * 6, 2), [2, 3][j % 2]] for j in range(16) for d in [((H(j, 1) - u * 5) % 1) * 2.4 + .6]])
 NL_c = 300; KL_c = 11

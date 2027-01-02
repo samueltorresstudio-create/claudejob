@@ -61,7 +61,7 @@ ENV_a2 = [-.10, -4.20, -1.28]; DEN_a2 = [-.30, -1.04, -1.46]
 kS_a2 = lambda t: ss(SUB0_a2, SUB1_a2, t)
 def P5_a2(t): k = kS_a2(t); p = mix(ENV_a2, DEN_a2, k); p[1] += bache_a(t, [ENC_a + .04]); return p
 def R5_a2(t): k = kS_a2(t); return [.05 + .03 * math.sin(t * 2.4), pi + lerp(.52, 1.12, k) + .03 * math.sin(t * 1.7), .03 * math.sin(t * 2.1)]
-CAM5_a2 = KA_a([(T_C1, VA_a((-.30, -3.15, .98), .5, -9, 57, -2)), (ARR_a, VA_a((-.36, -3.00, 1.06), 1, -13, 57, -1)), (NEG_a + .1, VA_a((-.34, -2.84, 1.06), 0, -18, 57, 1)), (HAS_a, VA_a((-.32, -2.80, 1.10), -1, -19, 57, 1)), (TRE_a + .1, VA_a((-.34, -2.62, 1.30), -3, -24, 59, 2)), (COR_a, VA_a((-.38, -2.38, 1.50), -5, -30, 60, 0)), (SIT_a, VA_a((-.36, -2.42, 1.28), -7, -33, 60, -2)), (SUB0_a2, VA_a((-.35, -2.42, 1.20), -7, -33, 60, -2)),
+CAM5_a2 = KA_a([(T_C1, VA_a((-.27, -3.17, 1.06), .5, -8, 58, -3)), (ARR_a, VA_a((-.22, -3.00, 1.10), .5, -13, 57, -1)), (NEG_a + .1, VA_a((-.24, -2.84, 1.06), 0, -18, 57, 1)), (HAS_a, VA_a((-.25, -2.76, .98), 0, -19, 57, 2)), (TRE_a + .1, VA_a((-.34, -2.62, 1.30), -3, -24, 59, 2)), (COR_a, VA_a((-.38, -2.38, 1.50), -5, -30, 60, 0)), (SIT_a, VA_a((-.36, -2.42, 1.28), -7, -33, 60, -2)), (SUB0_a2, VA_a((-.35, -2.42, 1.20), -7, -33, 60, -2)),
     (SUB0_a2 + .24, VA_a((-.16, -1.10, 2.10), -3, -9.5, 71, 0)), (SUB1_a2, VA_a((.02, .50, 1.80), -.5, -14, 60, 1)), (BAJ_a - .1, VA_a((.04, .62, 1.55), 0, -15, 59, 0)), (LOS_a, VA_a((.06, .74, 1.62), 1.5, -20, 62, -1)), (PAT_a + .22, VA_a((.05, .74, 1.58), 1, -19.5, 62, 1)), (T_C2 + .1, VA_a((.10, .66, 1.38), 2, -17.5, 62, 2))])
 BUM_a2 = 58.42      # el fogonazo, allá abajo
 def cam5_a2(t): v = CAM5_a2(t); A = A5_a2(t); d = .05 * golpe(t, BUM_a2 + .05, 9, 34) if t > BUM_a2 + .05 else 0; v = list(v); v[1] += d; v[4] += d; v[7] += 22 * d; return [v[0] + A[0], v[1] + A[1], v[2] + A[2], v[3] + A[0], v[4] + A[1], v[5] + A[2], v[6], v[7]]
@@ -73,7 +73,7 @@ JUN_a2 = SIT_a + .16      # aquí están todos, apretados en el mismo sitio
 def faroles_a(t):
     if t < HAS_a: return []
     L = []; g = kl(t, [(FAR_a - .12, 1), (FAR_a + .16, .93), (COR_a, .70), (MIS_a, .24), (SIT_a, .045), (JUN_a2, 0), (99, 0)]); ap = ss(MIS_a, JUN_a2, t)
-    for i, q in enumerate([dict(k=3, a=.9, R0=17, u=.1, dx=0, dz=0, ve=1, q=(1, .3), e=0)] + CAM_a2):
+    for i, q in enumerate([dict(k=3, a=2.75, R0=19, u=.1, dx=0, dz=0, ve=1, q=(1, .3), e=0)] + CAM_a2):
         t0 = HAS_a + .03 if i == 0 else TRE_a - .12 + .62 * (.25 * q["e"] + .75 * q["u"]); e = ss(t0, t0 + .08, t); y = max(0, t - t0)
         if e < .02: continue
         R = q["R0"] * max(0, g) ** q["ve"]; b = q["a"] + .75 * math.sin(q["k"] * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + q["k"]); m = min(3.4, .6 + R / 30); w = ss(15, 3, R)
@@ -84,7 +84,7 @@ def faroles_a(t):
     y = t - BUM_a2
     if y >= 0:      # el fogonazo: destello y un anillo de luz que corre por las copas; los faroles se apagan de golpe
         for q in L: q[2] = round(q[2] * (1 - ss(0, .05, y)), 3); q[6] = round(q[6] * (1 - ss(0, .05, y)), 3)
-        de = kl(y, [(0, .9), (.034, 1.9), (.10, 1.4), (.30, .55), (9, .5)]); L.append([DI_a2[0], DI_a2[2], round(de, 3), 42, round(1500 * (.55 + .45 * eo(y / .1, 2)) * min(1, de), 1), round(620 * min(1, de), 1), round(min(1, de), 3)]); R = 5 + 62 * eo(y / .42, 2)
+        de = kl(y, [(0, .9), (.034, 1.9), (.10, 1.4), (.30, .55), (9, .5)]); L.append([DI_a2[0], DI_a2[2], round(de, 3), 60, round(1500 * (.55 + .45 * eo(y / .1, 2)) * min(1, de), 1), round(620 * min(1, de), 1), round(min(1, de), 3)]); R = 5 + 62 * eo(y / .42, 2)
         L += [[round(R * math.cos(b), 2), round(DI_a2[2] + R * math.sin(b), 2), 0, 9, 1, 1, round(.62 * (1 - ss(.05, .40, y)), 3)] for j in range(56) for b in [j / 56 * 2 * pi]]
     return L
 MA5_a2 = [[round(15.5 * math.sqrt(H(j, 41)) * math.cos(j * 2.4), 2), round(.2 + 1.6 * H(j, 42), 2), round(2 + 13 * math.sqrt(H(j, 41)) * math.sin(j * 2.4), 2), round(3.2 + 1.8 * H(j, 43), 2), 0, round(6 * H(j, 44), 2), 0, j % 2] for j in range(120)]      # copas encima del claro de la base: desde arriba no se ve nada
@@ -99,11 +99,11 @@ def mundo5_a(t, s):
         if y < .24: b["cab"] = dict(p=r3([p0[0], p0[1] + 1.9 * (y / .24), p0[2]]), r=r3(r0), y=1.3)
     b["faroles"] = faroles_a(t); b["farolesO"] = dict(sube=.15); z = t - BUM_a2
     if z >= 0:      # la bodega se enciende de naranja desde abajo; queda una bola pequeña y su humo
-        fu = luz_a2(t); b["focos"] = [[p5_a2(t, -.1, -3.5, 1.1), '#ff5a10', round(70 * fu, 2), 12], [p5_a2(t, .1, -.9, .5), '#ff6a1c', round(20 * fu, 2), 7]]; b["lamp"] = round(b["lamp"] * (1 - .55 * min(1, fu)), 3)
+        fu = luz_a2(t); b["focos"] = [[p5_a2(t, x_, -2.5, .5), '#ff5a10', round(52 * fu, 2), 12] for x_ in (-2.7, 2.7)]; b["lamp"] = round(b["lamp"] * (1 - .55 * min(1, fu)), 3)
         b["nubesP"] = [[round(3.2 * math.cos(j * 2.1) * (1 + 3 * z), 2), round(5 + 2.2 * (j % 3) + 13 * z * (1 + .3 * (j % 2)), 2), round(DI_a2[2] + 2.6 * math.sin(j * 2.1), 2), round((7 + 2.2 * (j % 3)) * (.45 + .9 * eo(z / .3, 2)), 2), round(.72 * ss(.03, .12, z), 3), j % 3, ['#d88a4c', '#b8683c', '#8c5a48'][j % 3]] for j in range(5)]      # humo pequeño, con la luz por dentro
     amb(s, **b)
 def luz_a2(t): z = t - BUM_a2; return 0 if z < 0 else kl(z, [(0, .6), (.034, 1), (.10, .85), (.20, .55), (.32, .38), (9, .3)])      # fuerza del fogonazo
-CA5_a2 = [(T_C1, .58, -5.0), (SUB0_a2 + .08, .58, -5.0), (ENC_a + .22, .76, -2.44)]
+CA5_a2 = [(T_C1, .16, -5.0), (SUB0_a2 + .16, .16, -5.0), (ENC_a + .22, .76, -2.44)]
 def gente5_a(t, s):
     p = P5_a2(t); k = ss(BAJ_a, BAJ_a + .34, t); sa = bache_a(t - .05, [ENC_a + .04], .11) + .17 * hop((t - HAS_a - .06) / .26); bb = .06 * hop((t - BUM_a2 - .05) / .16); D = [-.40, -1.10, -2.46]; q = mix([p[0], p[1] - .44 + sa, p[2] + .02], D, k); q[1] += .46 * hop((t - BAJ_a) / .34) + bb
     le = dict(MONTA); le["L"] = [-150 - 300 * sa, -60 - sa * 620]; le["R"] = [150 + 300 * sa, -60 - sa * 520]; pa = t - PAT_a
