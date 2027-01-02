@@ -1,0 +1,50 @@
+# SUCESOS · TRAMO 2, LA BASE (frases 4-7)
+-  14.03 · 14,1 · la cámara aterriza, hojas que caen
+-  14.13 · chasquido de la hamaca; vaivén de 2,3 s todo el rato
+-  15.15 · sorbo de coco
+-  16.95 · empujón del ayudante a la hamaca («mece»)
+-  19.36 · brinda, salpica el coco («nadie»)
+-  20.49 · SILBIDO (baja de tono hasta el clinc, pasa por debajo de la carrera)
+-  21.05 · se le cae el coco («bomba»)
+-  21.15 · salto de muelle del general
+-  21.51 · coco contra el suelo, hueco
+-  21.61 · cae detrás de la hamaca y corre
+-  21.74 · s03: brota de una mata (hojas)
+-  21.88 · s06: brota de una mata (hojas)
+-  22.06 · s08: brota de una mata (hojas)
+-  22.10 · s04: entra corriendo por un lado
+-  22.12 · estampida de botas
+-  22.20 · s07: brota de una mata (hojas)
+-  22.22 · s02: entra corriendo por un lado
+-  22.44 · s12: entra corriendo por un lado
+-  22.56 · s01: entra corriendo por un lado
+-  22.62 · s18: entra corriendo por un lado
+-  23.13 · puertas del búnker, golpe de hierro
+-  23.49 · AMONTONADOS: golpe blando y chirrido («búnker»); después, SILENCIO
+-  24.31 · CLINC 1 (fuerte)
+-  24.58 · clinc 2
+-  24.77 · clinc 3, y rueda hasta la puerta
+-  24.97 · suspiro general, el montón se deshace
+-  25.28 · pasos del general
+-  25.94 · coge la botella («se ríe»)
+-  26.35 · carcajada (voz), barriga que bota
+-  27.37 · se tapa los ojos con la mano («ciegas»)
+-  29.19 · brinda con la botella («nadie»); risita floja de los de atrás
+-  30.14 · vuelta 1: SILBIDO (cada vez más corto)
+-  30.38 · vuelta 1: carrera
+-  30.88 · vuelta 1: amontonados, golpe
+-  31.09 · la botella que suelta el general, al suelo fuera de cuadro
+-  31.16 · vuelta 1: clinc
+-  31.75 · vuelta 2: SILBIDO (cada vez más corto)
+-  31.80 · vuelta 2: carrera
+-  32.13 · vuelta 2: amontonados, golpe
+-  32.30 · vuelta 2: clinc
+-  32.67 · vuelta 3: SILBIDO (cada vez más corto)
+-  32.72 · vuelta 3: carrera
+-  32.99 · vuelta 3: amontonados, golpe
+-  33.05 · vuelta 3: clinc
+-  33.42 · vuelta 4: carrera sin silbido («corren»)
+-  33.42 · vuelta 4: carrera
+-  33.73 · vuelta 4: amontonados, golpe
+-  33.98 · «siempre»: uno se duerme de pie (ronquido corto)
+-  34.14 · vuelta 4: clinc (ya nadie se asusta)

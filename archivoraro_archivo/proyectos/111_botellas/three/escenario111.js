@@ -45,7 +45,8 @@ export function construir(E){
    else if(t==='polvo'){const b=(i9(a)-4)/4;s=(2.2+1.2*w)*e;q.center.set(.5,0);q.material.rotation=0;q.position.set(b*3.6*e,-.03,1.3+.8*v);q.scale.set(s*1.6,s*.62,1);q.renderOrder=9;continue;}
    else{const L=(4.0+3.6*w)*e*(.42+.58*Math.min(1,Math.abs(a)/.55)),an=-a*.80;q.center.set(.5,0);q.material.rotation=an;q.position.set(a*.85,-.10,.75+w*.3);q.scale.set(1.15*e+L*.20,L*(1-.30*Math.abs(a)/1.3),1);q.renderOrder=8;continue;}
    q.scale.set(s*1.15,s,1);}
-  FLA.position.set(0,1.5,.9);FLA.scale.set(10*e,10*e,1);FLA.renderOrder=10;for(const [q,a,el,l,s] of CHI){const d=l*e;q.position.set(Math.cos(a)*Math.cos(el)*d,.6+Math.sin(el)*d*1.1,Math.abs(Math.sin(a))*Math.cos(el)*d*.7+.9);q.scale.set(s*1.6,s*1.6,1);q.renderOrder=11;}};
+  FLA.position.set(0,1.5,.9);FLA.scale.set(10*e,10*e,1);FLA.renderOrder=10;for(const [q,a,el,l,s] of CHI){const d=l*e;q.position.set(Math.cos(a)*Math.cos(el)*d,.6+Math.sin(el)*d*1.1,Math.abs(Math.sin(a))*Math.cos(el)*d*.7+.9);q.scale.set(s*1.6,s*1.6,1);q.renderOrder=11;}
+   const A=b.a??1,AF=Math.min(A,b.af??1);for(const [q,t] of [...PZ,[FLA,'rojo'],...CHI.map(c=>[c[0],'rojo'])]){q.userData.o??=q.material.opacity;q.material.opacity=q.userData.o*(t==='rojo'||t==='fuego'||t==='nucleo'?AF:A);}};   // boom.a = se disipa el humo · boom.af = se apaga el fuego
  G.estado=(s,x)=>{const c=x.cam.position,enAv=!!s.avion,tie=s.selva??(enAv?0:1),ba=s.base??tie;
   AV.visible=enAv;if(enAv){AV.position.set(...s.avion.p);AV.rotation.set(...(s.avion.r||[0,0,0]));AV.updateMatrixWorld(true);}G.puertas(s.compuertas??1);for(const [h,k] of G.helices)h.rotation.z=(s.t||0)*26*k+k;
   const par=(o,m)=>{const p=enAv&&!m?AV:scene;if(o.parent!==p)p.add(o);};

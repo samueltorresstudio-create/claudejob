@@ -23,6 +23,10 @@ window.DRAW=(cam,chars,extra='')=>{const zv=p=>cam.m[2]*p[0]+cam.m[6]*p[1]+cam.m
 // 1) cada personaje se rasteriza aparte; 2) luz de la escena (lado del sol cálido, lado contrario frío, pies con oclusión);
 // 3) sombra proyectada en el suelo en la dirección del sol (como la del tanque); 4) lo que está delante en 3D (hierba, sacos, tanque) lo TAPA
 // (máscara con la profundidad de la escena); 5) mismo etalonaje que el fondo.
+// RECUADRO del personaje (con margen): todo lo suyo se pinta solo ahí. Mismo resultado, mucho más rápido. ?sincaja lo quita
+const SINCAJA=/sincaja/.test(location.search),CJ=new OffscreenCanvas(108,192),cj=CJ.getContext('2d',{willReadFrequently:true}),OC0=window.OffscreenCanvas;
+window.OffscreenCanvas=class extends OC0{getContext(t,o){const v=!this.__c,c=super.getContext(t,o);if(v){this.__c=1;const b=window.__BB;if(b&&t==='2d'&&this.width===1080&&this.height===1920){c.beginPath();c.rect(...b);c.clip();}}return c;}};
+const CAJA=(O,ch,G)=>{if(SINCAJA||ch.giro||ch.pared||ch.media||ch.agua!=null||ch.esc!=null)return null;cj.globalCompositeOperation='copy';cj.imageSmoothingQuality='high';cj.drawImage(O,0,0,108,192);const d=cj.getImageData(0,0,108,192).data;let x0=999,x1=-1,y0=999,y1=-1;for(let y=0,j=3;y<192;y++)for(let x=0;x<108;x++,j+=4)if(d[j]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}if(x1<0)return [0,0,2,2];const m=5+Math.ceil(Math.min(40,Math.abs(G.pxw)*.25/10));x0=Math.max(0,(x0-m)*10);y0=Math.max(0,(y0-m)*10);x1=Math.min(1080,(x1+1+m)*10);y1=Math.min(1920,(y1+1+m)*10);return [x0,y0,x1-x0,y1-y0];};
 const LOADIMG=src=>new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=src;});
 function charG(cam,ch){if(ch.ob2&&!ch.svg){ch.svg=OBJ92[ch.ob2.k](ch.ob2);ch.pivot=ch.pivot||[0,0];}if(ch.hatOf&&!ch.svg){ch.svg=CAST82[ch.hatOf].hat(ch.id+'h');ch.pivot=ch.pivot||[590,420];ch.noCast=true;ch.H=ch.H||CAST82[ch.hatOf].H;}const s=ch.svg||PJ82(ch);const f=proj(cam,ch.foot),u=proj(cam,[ch.foot[0],ch.foot[1]+1,ch.foot[2]]);const pxw=ch.plano?cam.pr[5]*960/Math.max(.2,-(cam.m[2]*ch.foot[0]+cam.m[6]*ch.foot[1]+cam.m[10]*ch.foot[2]+cam.m[14])):Math.hypot(u[0]-f[0],u[1]-f[1]);
  const S=pxw*(ch.H||(CAST82[ch.who]&&CAST82[ch.who].H)||1.6)/1700;const pv=ch.pivot||[595,2100];
@@ -72,7 +76,7 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun,luz)=>{window.__CH=chars;window.__
  const rx=cam.m[0],rz=cam.m[8],rl=Math.hypot(rx,rz)||1,R3=[rx/rl,0,rz/rl];
  for(const ch of chars){const G=charG(cam,ch);const svgD=g=>'<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">'+g+'</svg>',svg=svgD(G.g),PN=!!window.PJN&&!ch.svgx,SU=!!window.PJN,rgbN=luz&&luz.n>.02;
   let im;try{im=await LOADIMG('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));}catch(e){console.error('SVG '+ch.who);continue;}
-  const O=new OffscreenCanvas(1080,1920),ox=O.getContext('2d');ox.drawImage(im,0,0);if(ch.giro){   // girando como una peonza: cada fila se funde en su color medio (barrido de giro) y encima corren vetas curvas; nada de medias caras
+  window.__BB=null;const O=new OffscreenCanvas(1080,1920),ox=O.getContext('2d');ox.drawImage(im,0,0);const BB=CAJA(O,ch,G);if(BB){ox.beginPath();ox.rect(...BB);ox.clip();window.__BB=BB;}if(ch.giro){   // girando como una peonza: cada fila se funde en su color medio (barrido de giro) y encima corren vetas curvas; nada de medias caras
    const w=1.0*G.pxw,cx=G.f[0],t=new OffscreenCanvas(3,1920),tx=t.getContext('2d');tx.imageSmoothingQuality='high';const h=new OffscreenCanvas(48,1920),hx=h.getContext('2d');hx.imageSmoothingQuality='high';const S0=new OffscreenCanvas(1080,1920);S0.getContext('2d').drawImage(O,0,0);hx.drawImage(O,cx-w*.15,0,w*.3,1920,0,0,48,1920);tx.drawImage(h,0,0,48,1920,0,0,3,1920);
    ox.globalCompositeOperation='source-atop';ox.imageSmoothingEnabled=true;for(let i=0;i<3;i++){ox.globalAlpha=ch.giro*.8;ox.drawImage(t,.5,0,2,1920,cx-w*.47,0,w*.98,1920);}
    ox.lineCap='round';for(let i=0;i<13;i++){const y=G.f[1]-G.pxw*(.35+i*.135),u=((ch.gph*.42+i*.37)%1),x=cx-w*.62+u*w*1.24;ox.globalAlpha=ch.giro*(.75-Math.abs(u-.5));ox.strokeStyle=i%3==0?'rgba(70,35,15,.7)':'rgba(255,250,235,.9)';ox.lineWidth=G.pxw*(.012+.014*(i%3));ox.beginPath();ox.moveTo(x-w*.24,y-w*.03);ox.quadraticCurveTo(x,y+w*.07,x+w*.24,y-w*.03);ox.stroke();}
@@ -131,11 +135,11 @@ window.DRAW2=async(cam,chars,img,depthSrc,sun,luz)=>{window.__CH=chars;window.__
       const pin=(d,c,sel)=>{ox.fillStyle=c;ox.beginPath();for(const b of B)if(sel(b)){ox.moveTo(b[0]+b[2]+d,b[1]);ox.arc(b[0],b[1],b[2]+d,0,7);}ox.fill();};
       const del=b=>b[1]>=y-h*.35,atr=b=>!del(b);ox.globalCompositeOperation='destination-over';pin(0,'#f4fcfa',atr);ox.globalCompositeOperation='source-over';pin(2.5,'#3f8890',del);pin(0,'#f4fcfa',del);}}}
   // --- lo que está delante lo tapa ---
-  if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const id=ox.getImageData(0,0,1080,1920),q=id.data;
+  if(D){const fz=-zv(ch.foot),bias=ch.zBias??.35;const [bx,by,bw,bh]=BB||[0,0,1080,1920],id=ox.getImageData(bx,by,bw,bh),q=id.data;
    const LB=(ch.libre||[]).map(v=>{const c=proj(cam,v),r=proj(cam,[v[0],v[1]+v[3],v[2]]);return [c[0],c[1],(r[0]-c[0])**2+(r[1]-c[1])**2];});   // 100 · ch.libre=[[x,y,z,radio]…]: ahí el 3D de delante no lo tapa (manos que agarran la rueda, la puerta…)
    const A=window.AUDT?{semi:new Uint8Array(D.length),sobre:new Uint8Array(D.length),y:ch.foot[1]-(ch.air||0)+.22}:null,yW=A&&ALTO3(cam,D);
-   for(let i=0,j=3;i<D.length;i++,j+=4){if(!q[j])continue;const d=D[i];if(d<fz-bias){if(LB.length){const xx=i%1080,yy=(i/1080)|0;if(LB.some(c=>(xx-c[0])**2+(yy-c[1])**2<c[2]))continue;}const k=Math.min(1,(fz-bias-d)/(ch.rampa||.03));if(A&&q[j]>200&&k<.95&&yW(i)>A.y)A.semi[i]=1;q[j]=q[j]*(1-k);}else if(A&&q[j]>200&&d<fz-.04&&yW(i)>A.y)A.sobre[i]=1;}ox.putImageData(id,0,0);if(A)AUDITA(A,ch,D,fz);}
-  X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
+   for(let n=0,j=3,N=bw*bh;n<N;n++,j+=4){if(!q[j])continue;const i=BB?(by+(n/bw|0))*1080+bx+n%bw:n,d=D[i];if(d<fz-bias){if(LB.length){const xx=i%1080,yy=(i/1080)|0;if(LB.some(c=>(xx-c[0])**2+(yy-c[1])**2<c[2]))continue;}const k=Math.min(1,(fz-bias-d)/(ch.rampa||.03));if(A&&q[j]>200&&k<.95&&yW(i)>A.y)A.semi[i]=1;q[j]=q[j]*(1-k);}else if(A&&q[j]>200&&d<fz-.04&&yW(i)>A.y)A.sobre[i]=1;}ox.putImageData(id,bx,by);if(A)AUDITA(A,ch,D,fz);}window.__BB=null;
+  X.filter='saturate(1.1) contrast(1.05)';X.globalAlpha=ch.op??1;BB?X.drawImage(O,...BB,...BB):X.drawImage(O,0,0);X.filter='none';X.globalAlpha=1;}
  // viñeta igual que el fondo, solo sobre los personajes no hace falta (ya va en el fondo)
 };
 </script><script>

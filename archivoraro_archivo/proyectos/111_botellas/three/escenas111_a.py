@@ -21,26 +21,26 @@ def manoP_a(C, who, foot, q, lado):      # como mano(), pero para personajes con
 # ================= TRAMO 1: CÁMARA =================
 C0_a = V8(av(.55, -6.15, -2.0), av(.02, -4.15, .25), 74, -7)      # F0
 C1_a = V8(av(-16.5, -24.5, -22.5), av(-3.5, -7.4, 1.6), 60, 24)      # F1
-C2_a = V8((6, 118, -62), (3, 30, -113), 56, 9)      # F2
+C2_a = V8((6, 118, -60), (3.2, 30, -103), 56, 9)      # F2
 C3_a = V8(av(-.15, -.62, .25), av(.10, -.38, -4.3), 62, 12)      # F3, 30 cm más adelante
-T1B_a, T1C_a, T2A_a, T2B_a = SEI_a - .05, 2.28, CER_a + .42, VAC_a + .62      # llega a F1 · la deja · llega a F2 · la deja
+T1B_a, T1C_a, T2A_a, T2B_a = SEI_a + .14, 2.42, CER_a + .48, VAC_a + .62      # llega a F1 · la deja · llega a F2 · la deja
 TSU_a = V2_a + .56      # ya dentro de la cabina
 def mv_a(v, d, l=None, f=0, r=0): l = d if l is None else l; return V8([v[i] + d[i] for i in range(3)], [v[3 + i] + l[i] for i in range(3)], v[6] + f, v[7] + r)
-CAM1_a = KA_a([(0, C0_a), (.34, mv_a(C0_a, (-.25, -.75, -.5), (-.05, -.15, -.1), 0, 4)), (T1B_a, C1_a), (T1C_a, mv_a(C1_a, (-.9, -3.6, -1.2), (.5, -1.5, .3), -2, -5)), (T2A_a, mv_a(C2_a, (-.3, 5, 2), None, 2, -3)), (T2B_a, mv_a(C2_a, (.3, -7, -1.5), None, -3, 5)),
-    (T2B_a + .40, VA_a((3.0, 262, -22), -8, 62, 66, 0)), (TSU_a - .18, VA_a(av(-.12, -3.3, -.75), 0, 62, 66, -4)), (TSU_a, VA_a(av(-.10, -.55, -1.15), 1, 8, 62, -3)), (SUE_a, VA_a(av(-.06, -.22, -1.55), 0, 1, 60, 2)), (NOS_a - .12, C3_a),
+CAM1_a = KA_a([(0, C0_a), (.30, mv_a(C0_a, (-.10, -.22, -.12), (0, -.06, 0), 0, 2)), (.64, mv_a(C0_a, (-.55, -1.30, -.95), (-.12, -.35, -.15), 0, 7)), (T1B_a, C1_a), (T1C_a, mv_a(C1_a, (-.9, -3.6, -1.2), (.5, -1.5, .3), -2, -5)), (T2A_a, mv_a(C2_a, (-.3, 5, 2), None, 2, -3)), (T2B_a, mv_a(C2_a, (.3, -7, -1.5), None, -3, 5)),
+    (T2B_a + .36, VA_a((1.2, 258, 7), -6, 80, 64, 0)), (TSU_a - .20, VA_a(av(-.12, -4.6, .75), -1, 70, 66, -5)), (TSU_a, VA_a(av(-.10, -.55, -1.15), 1, 8, 62, -3)), (SUE_a, VA_a(av(-.06, -.22, -1.55), 0, 1, 60, 2)), (NOS_a - .12, C3_a),
     (BAR_a + .1, mv_a(C3_a, (.10, .06, -.12), (.05, .12, 0), -2, -20)), (TIR_a + .1, mv_a(C3_a, (.02, .05, -.02), (.1, -.05, 0), 0, -6)), (F2_a + .02, mv_a(C3_a, (.12, .12, -.25), (.2, .1, 0), 1, -12)),
     (V3_a + .30, VA_a(av(-.06, .22, -1.55), -182, -3, 58, -2)), (SEN_a + .1, VA_a(av(-.10, .34, -1.80), -180.8, -3.2, 54, 0)), (SOP_a + .05, VA_a(av(.05, .34, -1.50), -182, -1.5, 52, 2)), (EST_a + .1, VA_a(av(.08, .36, -1.22), -184, 1.5, 50, -2)), (CAE_a, VA_a(av(.05, .30, -1.24), -183, 0, 52, 0))])
 def CAI_a(t):      # la caída del avión a la hamaca, detrás de la botella
     u = lin(CAE_a, T_2, t); A = CAM1_a(CAE_a); a, b = _ang(A), _ang(VISTA_2); b[3] = a[3] + (b[3] - a[3] + pi) % (2 * pi) - pi
     y = kl(u, [(0, a[1]), (.16, AV[1] - 1.9), (.30, 292)]) if u < .30 else math.exp(kl(u, [(.16, math.log(AV[1] - 1.9)), (.30, math.log(292)), (.62, math.log(60)), (.86, math.log(5.2)), (1, math.log(b[1]))]))
-    x = kl(u, [(0, a[0]), (.4, .3), (1, b[0])]); z = kl(u, [(0, a[2]), (.20, AV[2] - .75), (.6, 4.5), (.85, 8.2), (1, b[2])]); ya = kl(u, [(0, a[3]), (.28, a[3]), (.84, b[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.20, rad(-58)), (.34, rad(-76)), (.66, rad(-66)), (.88, rad(-9)), (1, b[4])])
+    x = kl(u, [(0, a[0]), (.4, .3), (1, b[0])]); z = kl(u, [(0, a[2]), (.18, AV[2] - .55), (.6, 4.5), (.85, 8.2), (1, b[2])]); ya = kl(u, [(0, a[3]), (.28, a[3]), (.84, b[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.13, rad(-66)), (.30, rad(-78)), (.66, rad(-66)), (.88, rad(-9)), (1, b[4])])
     f = kl(u, [(0, a[5]), (.4, 70), (.75, 66), (1, b[5])]); r = kl(u, [(0, a[6]), (.4, -14), (.75, 10), (1, b[6])]); return V8([x, y, z], [x + math.sin(ya) * math.cos(e) * 5, y + math.sin(e) * 5, z - math.cos(ya) * math.cos(e) * 5], f, r)
 PLA1.append((0, 0, lambda t: CAM1_a(t) if t < CAE_a else CAI_a(t), {}))
 # ================= TRAMO 1: LA BOMBA Y EL BASURERO =================
 BAC_a = [V3_a + .22, SEN_a + .02, UNI_a + .12, BOM_a + .30, OTR_a + .30, EST_a + .14]      # baches: la bomba bota y él con ella
 def bache_a(t, L, h=.05): return sum(h * hop((t - b) / .24) + h * .35 * hop((t - b - .24) / .16) for b in L if 0 <= t - b < .42)
 def bomba1_a(t):
-    y = kl(t, [(0, -4.62), (.40, -4.62), (T1B_a, -2.35), (T1C_a, -2.30), (T2B_a, -.70), (99, -.70)]); z = kl(t, [(0, 0), (T1C_a, 0), (T2B_a, 1.28), (99, 1.28)]); x = kl(t, [(0, 0), (T1C_a, 0), (T2B_a, .27), (99, .27)]); ry = pi + kl(t, [(0, .85), (T1C_a, .85), (T2B_a, .98), (99, .98)])
+    y = kl(t, [(0, -4.62), (.62, -4.62), (T1B_a, -2.35), (T1C_a, -2.30), (T2B_a, -.70), (99, -.70)]); z = kl(t, [(0, 0), (T1C_a, 0), (T2B_a, 1.28), (99, 1.28)]); x = kl(t, [(0, 0), (T1C_a, 0), (T2B_a, .27), (99, .27)]); ry = pi + kl(t, [(0, .85), (T1C_a, .85), (T2B_a, .98), (99, .98)])
     return [x, y + bache_a(t, BAC_a), z], [.08 + .035 * math.sin(t * 2.7), ry + .03 * math.sin(t * 1.9), .03 * math.sin(t * 2.3 + 1)]
 CJA_a, CJB_a = manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 612, 905, 2.6), 'L'), manoP_a(C0_a, 'bo', av(0, -5.06, .05), un(C0_a, 888, 805, 2.6), 'R')
 def basurero1_a(t, s):
@@ -60,8 +60,8 @@ FI_a = []      # siete hileras, del vientre del avión a la cámara
 for _c in range(7): FI_a.append((av((_c - 3) * .26, -1.9, -1.2 + .7 * (_c % 2)), un(C1_a, 540 + (_c - 3) * 62, 1010, 25), un(C1_a, 540 + (_c - 3) * 150, 1420, 11), un(C1_a, 540 + (_c - 3) * 235, 2250, 2.1 + .25 * abs(_c - 3))))
 def bots1_a(t, s):
     B = []
-    if t < 1.6:      # lo que sale de la caja: las 14 del fotograma 0 y las que va soltando
-        for j in range(14 + 46):
+    if t < 1.25:      # lo que sale de la caja: las 14 del fotograma 0 y las que va soltando
+        for j in range(14 + 36):
             if j < 14: q = CH0_a[j]; t0 = 0; w = un(C0_a, *q[:3]); an, inc = q[3], q[4]
             else:
                 t0 = .03 + (j - 14) * .020; w = un(C0_a, 690 + 210 * H(j, 1), 960 + 50 * H(j, 2), 2.5); an, inc = 180 + 120 * (H(j, 3) - .5), 20 * H(j, 4)
@@ -69,24 +69,23 @@ def bots1_a(t, s):
             if y < 0: continue
             v = [(C0_a[i] - w[i]) * (.9 + .5 * H(j, 6)) + (H(j, 7 + i) - .5) * 1.1 for i in range(3)]; w = [w[0] + v[0] * y - 2.2 * y * y, w[1] + min(0, v[1]) * y - 5.5 * y * y, w[2] + v[2] * y - 2.6 * y * y]
             if math.dist(w, CAM[:3]) > .42: B.append(r3(w) + [round(v, 4) for v in giroB(C0_a, an + (H(j, 11) - .5) * 560 * y, inc + 90 * y * (H(j, 12) - .3))] + [1])
-    if .30 < t < 3.3:
-        fr = lin(.30, T1B_a + .22, t)
+    if .50 < t < 3.3:
+        fr = lin(.50, T1B_a + .05, t); CF = C1_a if t <= T1B_a else CAM1_a(min(t, T1C_a))
         for c in range(7):
-            a, m1, m2, fin = FI_a[c]; n = 34
+            a = FI_a[c][0]; m1, m2, fin = un(CF, 540 + (c - 3) * 62, 1010, 25), un(CF, 540 + (c - 3) * 150, 1420, 11), un(CF, 540 + (c - 3) * 235, 2300, 1.9 + .25 * abs(c - 3)); n = 36
             for i in range(n):
                 u = ((i + .5 * (c % 2) + t * 7.5) % n) / n; u = u ** .92
                 if u > fr * 1.05: continue
                 w = [(1 - u) ** 3 * a[k] + 3 * u * (1 - u) ** 2 * m1[k] + 3 * u * u * (1 - u) * m2[k] + u ** 3 * fin[k] for k in range(3)]
-                if math.dist(w, CAM[:3]) < .9: continue
+                if math.dist(w, CAM[:3]) < .8: continue
                 x, y, _, _ = pr(C1_a, w); q = pr(C1_a, av(0, -1.9, 0)); g = H(i * 7 + c, 5)
                 B.append([round(v, 3) for v in w] + [round(v, 3) for v in giroB(C1_a, 184 - (c - 3) * 3 * u + 12 * math.sin(t * 5 + g * 6), 5 + 17 * g)] + [round(2.5 - 1.5 * u ** .8, 2)])
     if T1C_a < t < T2B_a + .5:      # las que caen a la vez que la cámara
         e = (1 - ss(T1C_a + .05, T2A_a + .05, t)) * -2300 + (t - 3.7) * 90 + 3600 * ss(T2B_a - .02, T2B_a + .34, t) ** 1.4
         for j, q in enumerate([(930, 330, 3.6, 205), (170, 1240, 4.2, 160), (890, 1330, 5.5, 215), (240, 300, 6.5, 190), (730, 1560, 8, 170), (980, 900, 9, 200), (100, 760, 10, 185), (560, 1640, 12, 195), (650, 210, 11, 180)]): B.append(bot(CAM, q[0] + 26 * math.sin(t * 2.2 + j), q[1] + e * (1.1 - .04 * q[2]) + 40 * math.sin(t * 1.7 + 2 * j), q[2], q[3] + 200 * (t - 3.7) * (H(j, 3) - .5) * 1.6, 12 * math.sin(t * 3 + j)))
     if T2B_a - .1 < t < V3_a + .2:      # la cámara sube entre las que siguen cayendo
-        for j in range(70):
-            h = 130 + 186 * ((H(j, 21) - (t - T2B_a) * .10) % 1); k = (h - 118) / 200; a = H(j, 22) * 6.28; R = (1.0 + 4.5 * H(j, 23)) * (1.15 - k * .85); w = [6 * (1 - k) + math.cos(a) * R, h, -62 + 61 * k + math.sin(a) * R]
-            if t < TSU_a and math.dist(w, CAM[:3]) > .8: B.append(r3(w) + [round(3.1 + .5 * math.sin(t * 6 + j), 3), 0, round(.6 * math.sin(t * 5 + 2 * j), 3), 1])
+        if T2B_a + .06 < t < TSU_a - .14:
+            for j in range(46): d = ((H(j, 21) - t * 1.9) % 1) * 30 + 1.2; B.append(bot(CAM, 540 + 900 * (H(j, 22) - .5) * (1 + 2.4 / d), 960 + 1500 * (H(j, 23) - .5) * (1 + 2.4 / d), d, 185 + 50 * (H(j, 24) - .5), -60 + 40 * H(j, 25), min(1, (31.2 - d) / 5)))
         for t0, x0, n in ((SUE_a + .42, -.62, 9), (BAS_a - .42, .62, 14)):      # las que se salen de las cajas por el hueco
             for j in range(n):
                 y = t - t0 - .05 * j
@@ -123,6 +122,7 @@ def cajas1_a(t):      # con el avión ladeado, las cajas resbalan y se asoman al
 L0_a, L1_a, L3_a = lunaEn(C0_a, 1010, 590, 1.35), lunaEn(C1_a, 640, 470, 3.6), lunaEn(C3_a, 600, 660, 1.5)
 NU0_a = [un(C0_a, x, y, z) + [w, o, k, c] for x, y, z, w, o, k, c in [(250, 1600, 230, 200, .9, 0, '#4f74c4'), (880, 1690, 210, 210, .9, 1, '#5a80cc'), (560, 1850, 170, 210, .95, 2, '#7296de'), (60, 1880, 140, 130, .95, 3, '#84a8ea'), (1040, 1890, 130, 120, .95, 0, '#84a8ea')]]
 NU3_a = [un(C3_a, x, y, 90) + [90, .9, i, '#6f93dc'] for i, (x, y) in enumerate([(200, 1750), (620, 1850), (1000, 1760)])]
+V4M_a = V8(av(-.06, .34, -1.6), av(-.05, .15, 2.8), 53); NU4_a = [un(V4M_a, x, y, 80) + [w, .95, i, c] for i, (x, y, w, c) in enumerate([(150, 1700, 70, "#5f86d8"), (900, 1720, 76, "#4f74c4"), (520, 1840, 80, "#7296de"), (1000, 1900, 60, "#84a8ea"), (60, 1910, 60, "#84a8ea")])]
 def de_b_a(t, s, F_):      # lo que hay en la base lo ponen los de B, también mientras la cámara llega o se va
     for f in F_:
         f(t, s)
@@ -130,8 +130,8 @@ def mundo1_a(t, s):
     TB0 = T_2 - .40
     if t > TB0: de_b_a(t, s, FB2)
     e = s.ex; G = lambda K: kl(t, K); A_ = T1B_a; B_ = T2A_a; C_ = TSU_a; D_ = V3_a + .2; E_ = CAE_a + .1; Z = T_2
-    lz = G([(0, [.55, .42, -.72]), (.5, [.55, .42, -.72]), (A_, [-.35, .30, -.80]), (T1C_a, [-.35, .30, -.80]), (B_, [-.45, .62, -.35]), (T2B_a, [-.45, .62, -.35]), (C_, [-.35, .35, -.85]), (F2_a, [-.35, .35, -.85]), (D_, [.35, .5, .6]), (E_, [.35, .5, .6]), (Z, [-.55, .62, .50])])
-    lu = G([(0, L0_a), (.4, L0_a), (A_ - .1, L1_a), (T1C_a, L1_a), (B_, [-.72, .34, -.70, 1.6]), (T2B_a, [-.72, .34, -.70, 1.6]), (C_, L3_a), (Z - .4, L3_a), (Z, [-.30, .62, -1, .9])])
+    lz = G([(0, [.55, .42, -.72]), (.7, [.55, .42, -.72]), (A_, [-.35, .30, -.80]), (T1C_a, [-.35, .30, -.80]), (B_, [-.45, .62, -.35]), (T2B_a, [-.45, .62, -.35]), (C_, [-.35, .35, -.85]), (F2_a, [-.35, .35, -.85]), (D_, [.35, .5, .6]), (E_, [.35, .5, .6]), (Z, [-.55, .62, .50])])
+    lu = G([(0, L0_a), (.6, L0_a), (A_ - .1, L1_a), (T1C_a, L1_a), (B_, [-.72, .34, -.70, 1.6]), (T2B_a, [-.72, .34, -.70, 1.6]), (C_, L3_a), (Z - .4, L3_a), (Z, [-.30, .62, -1, .9])])
     p, r = bomba1_a(t); b = dict(avion=dict(p=AV, r=[0, 0, 0]), bomba=dict(p=r3(p), r=r3(r), cuelga=1.3), luzD=r3(lz), far=5000)
     num = dict(hemiI=[(0, 1.35), (.5, 1.35), (A_, 1.3), (T1C_a, 1.3), (B_, .42), (T2B_a, .42), (C_, 1.1), (E_, 1.1), (Z, e.get("hemiI", 1))], entI=[(0, .8), (A_, .9), (T1C_a, .9), (B_, 1), (T2B_a, 1), (C_, 1), (D_, .8), (E_, .8), (Z, e.get("entI", 1))], solI=[(0, 1), (T1C_a, 1), (B_, .62), (T2B_a, .62), (C_, 1), (Z, e.get("solI", 1))], azul=[(0, .12), (.5, .12), (A_, 1), (T2B_a, 1), (C_, .75), (D_, .55), (Z, .5)], lamp=[(0, 1.9), (.5, 1.9), (A_, 1), (C_, 1), (D_, 1.35), (Z, 1)], niebla=[(0, 6), (T1C_a, 6), (B_, 3.2), (T2B_a, 3.2), (C_, 6), (E_, 6), (Z - .15, 2.5), (Z, e.get("niebla", 1))], marI=[(0, 1), (T1C_a, 1), (B_, .95), (Z, 1)])
     b.update({k: round(G(K), 4) for k, K in num.items()}); b["luna"] = [round(v, 4) for v in lu] if t < TB0 else e.get("luna", lu)
@@ -139,7 +139,7 @@ def mundo1_a(t, s):
     if B_ - .5 < t < T2B_a + .25: b["somR"] = 120
     if T1B_a - .2 < t < C_ - .2 or CAE_a < t < Z - .30: b["dof"] = 0
     if T2A_a - .2 < t < T2B_a + .05: b.pop("dof", 0); b["foco"] = [6, 60, 1.8]
-    b["nubesP"] = NU0_a if t < 2.2 else NU3_a if C_ - .1 < t < D_ else []
+    b["nubesP"] = NU0_a if t < 2.2 else NU3_a if C_ - .1 < t < V3_a else NU4_a if V3_a <= t < CAE_a - .02 else []
     if t > T2B_a: b["cajas"] = cajas1_a(t)
     if t > Z - .25: b.pop("cajas", 0); b.pop("bomba", 0)
     amb(s, **b)
@@ -149,7 +149,7 @@ V8_a, QUI_a, DEJ_a, SIN_a, DOR_a, ESO_a, TAM_a, F8_a = ini(8), tw(8, "quieres"),
 LL8_a = T_3 + .66
 def SUB_a(t):
     u = lin(T_3, LL8_a, t); a, b = _ang(VISTA_3), _ang(VISTA_4); y = math.exp(kl(u, [(0, math.log(a[1])), (.18, math.log(2.6)), (.42, math.log(28)), (.70, math.log(270)), (.84, math.log(AV[1] - 1.6)), (1, math.log(b[1]))]))
-    x = kl(u, [(0, a[0]), (.5, .25), (1, b[0])]); z = kl(u, [(0, a[2]), (.45, 2.6), (.80, 1.55), (1, b[2])]); ya = kl(u, [(0, a[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.26, rad(56)), (.60, rad(74)), (.80, rad(40)), (1, b[4])]); f = kl(u, [(0, a[5]), (.45, 70), (1, b[5])]); r = kl(u, [(0, a[6]), (.5, -14), (1, b[6])])
+    x = kl(u, [(0, a[0]), (.5, .25), (1, b[0])]); z = kl(u, [(0, a[2]), (.45, 2.6), (.80, 1.55), (1, b[2])]); ya = kl(u, [(0, a[3]), (1, b[3])]); e = kl(u, [(0, a[4]), (.24, rad(62)), (.58, rad(83)), (.80, rad(46)), (1, b[4])]); f = kl(u, [(0, a[5]), (.45, 70), (1, b[5])]); r = kl(u, [(0, a[6]), (.5, -14), (1, b[6])])
     if t > LL8_a: k = lin(LL8_a, T_4, t); q = mv_a(VISTA_4, (-.03 * hop(k), 0, -.16 * hop(k)), (.02 * hop(k), .05 * hop(k), 0), 0, -2.5 * hop(k)); return q
     return V8([x, y, z], [x + math.sin(ya) * math.cos(e) * 5, y + math.sin(e) * 5, z - math.cos(ya) * math.cos(e) * 5], f, r)
 PLA3.append((T_3, 0, SUB_a, {}))
@@ -159,7 +159,11 @@ def mundo3_a(t, s):
     if t < T_3 + .42: de_b_a(t, s, FB2)
     e = s.ex; G = lambda a, b: round(lerp(e.get(a, 1), b, k), 4); b = dict(avion=dict(p=AV), selva=1, base=1 if t < LL8_a else 0, far=5000, niebla=round(lerp(e.get("niebla", 1), 6, ss(T_3, T_3 + .3, t)), 3), hemiI=G("hemiI", 1.1), entI=G("entI", .8), luzD=r3(mix(e.get("luzD", [-.55, .6, .5]), [-.35, .5, -.6], k)), luna=[-.3, .25, -.9, 1.2],
         bomba=dict(p=r3([-.27, -.70 + bache_a(t, BA3_a), -1.28]), r=r3([.06 + .03 * math.sin(t * 2.6), .98 + .03 * math.sin(t * 1.9), .03 * math.sin(t * 2.2)]), cuelga=1.3), cajas=[dict(p=[-.78, -1.10, -3.0], r=[0, .25, 0]), dict(p=[-.74, -.73, -3.05], r=[0, .05, 0], v=1), dict(p=[-.05, -1.10, -3.6], r=[0, -.15, 0])])
-    if T_3 + .12 < t < LL8_a: b["dof"] = 0
+    if T_3 + .10 < t < LL8_a: b["dof"] = 0
+    u = lin(T_3, LL8_a, t)
+    if .04 < u < .50:      # entre las hojas de las palmeras
+        b["matas"] = (e.get("matas") or []) + [un(CAM, 540 + (1 if j % 2 else -1) * (620 - 150 * H(j, 3)) * (1 + .35 / d), 960 + 1700 * (H(j, 2) - .5), d) + [.42, round(H(j, 4) * 6, 2), round(H(j, 5) * 6, 2), round(H(j, 6) * 6, 2), [2, 3][j % 2]] for j in range(14) for d in [((H(j, 1) - u * 4.5) % 1) * 2.2 + .55]]
+    if .40 < u < .84: b["botellas"] = [bot(CAM, 540 + 900 * (H(j, 22) - .5) * (1 + 2.4 / d), 960 + 1500 * (H(j, 23) - .5) * (1 + 2.4 / d), d, 185 + 50 * (H(j, 24) - .5), -60 + 40 * H(j, 25), min(1, (31.2 - d) / 5)) for j in range(20) for d in [((H(j, 21) - t * 1.9) % 1) * 30 + 1.2]]
     amb(s, **b)
 def gente3_a(t, s):
     if t < T_3 + .30: return
@@ -172,16 +176,16 @@ FA3 += [mundo3_a, gente3_a]
 V12_a, ARR_a, TOD_a, NEG_a, HAS_a, TRE_a, FAR_a, COR_a, MIS_a, SIT_a, F12_a = ini(12), tw(12, "arriba"), tw(12, "todo"), tw(12, "negro"), tw(12, "hasta"), tw(12, "trescientos"), tw(12, "faroles"), tw(12, "corrieron"), tw(12, "mismo"), tw(12, "sitio"), ult(12)
 V13_a, ENC_a, ESC_a, LOS_a, MAN_a, AES_a, F13_a = ini(13), tw(13, "encontraba"), tw(13, "escondite"), tw(13, "los"), tw(13, "mandó"), tw(13, "esconderse"), ult(13)
 YB_a = lambda t: kl(t, [(T_C1, -3.55), (F12_a - .1, -3.30), (V13_a + .55, -.70), (99, -.70)]); ZB_a = lambda t: kl(t, [(T_C1, 0), (F12_a - .1, 0), (V13_a + .55, -1.28), (99, -1.28)]); XB_a = lambda t: kl(t, [(T_C1, .22), (F12_a - .1, .22), (V13_a + .55, -.27), (99, -.27)]); RB_a = lambda t: kl(t, [(T_C1, pi + .98), (F12_a - .1, pi + .98), (V13_a + .55, pi + 1.15), (99, pi + 1.15)])
-V5A_a = V8(a1(-.80, -1.62, 3.55), a1(-.28, -4.45, -3), 58); V5B_a = V8(a1(-.72, -1.70, 3.30), a1(-.50, -5.05, -3), 54, -3); V5C_a = V8(a1(-.66, -1.72, 3.1), a1(-.62, -5.3, -3), 50, 2); V5D_a = V8(a1(.10, .34, 1.85), a1(.05, .10, -2.6), 54)
+V5A_a = V8(a1(-.74, -1.66, 3.2), a1(-.20, -4.50, -3), 57); V5B_a = V8(a1(-.72, -1.70, 3.30), a1(-.20, -4.95, -3), 55, -3); V5C_a = V8(a1(-.66, -1.72, 3.1), a1(-.16, -5.15, -3), 54, 2); V5D_a = V8(a1(.10, .34, 1.85), a1(.05, .10, -2.6), 54)
 PAT_a = MAN_a + .10      # la patadita
 CAM5_a = KA_a([(T_C1, V5A_a), (HAS_a, V5B_a), (F12_a - .18, V5C_a), (F12_a + .12, VA_a(a1(-.35, -2.0, 2.0), 4, -4, 58, -4)), (V13_a + .38, V5D_a), (LOS_a - .05, mv_a(V5D_a, (-.04, .02, -.28), (0, -.05, 0), -1, 2)), (PAT_a + .14, mv_a(V5D_a, (.0, .06, -.34), (0, -.42, 0), 1, -2)), (T_C2 + .1, mv_a(V5D_a, (.10, .02, -.62), (.14, .05, 0), -4, 1))])
 PLA5.append((T_C1, 0, CAM5_a, {}))
 def faroles_a(t):      # trescientos faroles por once caminos que se curvan hasta la puerta; se encienden a la vez que se nombran
     if t < HAS_a - .02: return []
-    r = random.Random(4); L = []; K = 11; n = 299; u0 = kl(t, [(TRE_a - .1, 0), (FAR_a, .10), (COR_a + .1, .42), (MIS_a + .1, .86), (SIT_a + .1, 1), (99, 1)])
+    r = random.Random(4); L = []; K = 11; n = 299; u0 = kl(t, [(TRE_a - .1, 0), (FAR_a, .10), (COR_a + .1, .42), (MIS_a + .1, .80), (SIT_a + .22, 1), (99, 1)])
     for i in range(n):
         k = i % K; a = k / K * 2 * pi + .25 * math.sin(k * 2.3); u = ((i // K) + r.random() * .8) / (n / K); R = 3 + (1 - u0) * (104 if math.sin(a) > -.2 else 88) * u ** 1.25; b = a + .75 * math.sin(k * 1.7 + 1) * (R / 100) + .16 * math.sin(R * .13 + k); dx, dz, fu = r.uniform(-.7, .7), r.uniform(-.7, .7), .62 + .25 * r.random(); t0 = HAS_a + .02 + (.95 * H(i, 5) if i else 0); e = ss(t0, t0 + .12, t) * (1 + .5 * golpe(t, t0 + .1, 6, 14))
-        if e > .01: L.append([round(R * math.cos(b) + dx, 2), round(-3 + R * math.sin(b) + dz, 2), round(fu * e * (1.9 if i == 0 else 1.25), 3), 8])
+        if e > .01: L.append([round(R * math.cos(b) + dx, 2), round(-3 + R * math.sin(b) + dz, 2), round(fu * e * (1.9 if i == 0 else 1.0), 3), 6.5])
     g = ss(MIS_a - .1, F12_a, t); return L + ([[0, -3, round(1.9 * g, 2), 24]] if g > .01 else [])
 def mundo5_a(t, s):
     k = ss(F12_a - .1, V13_a + .4, t); y = t - PAT_a; b = dict(avion=dict(p=A1), selva=1, base=0, antorchas=0, lampP=0, faroles=faroles_a(t), luna=[-.18, .16, -.95, 1.5], luzD=r3(mix([-.3, .5, -.7], [-.35, .5, -.6], k)), hemiI=round(lerp(.09, .95, k), 3), solI=round(lerp(.05, .7, k), 3), entI=round(lerp(.30, .75, k), 3), marI=.24, niebla=6, far=5000, cielo=dict(top='#03061a', mid='#071236', hor='#12295f'), focos=[[a1(.2, -1.2, .8), '#ffb468', round(12 * (1 - k), 2), 7], [a1(-1.4, -2.6, 1.6), '#7fb0ff', round(7 * (1 - k), 2), 6]],

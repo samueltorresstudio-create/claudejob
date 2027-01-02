@@ -11,3 +11,5 @@ cp $H/*.js $H/*.html $W/; cp $H/*.py $W/ 2>/dev/null || true
 python3 $H/multitud111.py $D/multitud110.js $H/soldados111.js $W/multitud111.js   # piezas del 110 + lista de soldados del 111
 cp $R/personajes_v2/{repartos_hoja.js,caras_frente.js,ojos_hoja.js,parpadeo_hoja.js} $W/; sed -i 's/comp100/comp111/' $W/caras_frente.js; python3 $R/personajes_v2/poner.py $W/comp111.html $W/reparto111_v3.js >/dev/null
 grep -q 'src="pjn.js"' $W/comp111.html || sed -i 's#</body>#<script src="pjn.js"></script></body>#' $W/comp111.html
+# extra111_b.js usa lo de pjn.js: tiene que cargarse el último (si no, no hay farolL, brillo, velo, antifaz ni ojeras)
+sed -i 's#<script src="extra111_b.js"></script>##; s#</body>#<script src="extra111_b.js"></script></body>#' $W/comp111.html
