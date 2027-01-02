@@ -127,7 +127,7 @@ for (t, x, n_), e in zip(((SUEa + .40, -.6, 12), (HUNa + .05, .6, 7), (TUa - .05
 toc(cap(hierro(420, .25, .04), golpazo(170) * .5), NOSa - .14, -10, -.5, n='mano a la cuaderna'); pon(barrido(.20, 300, 2200), HUNa - .08, -15, .3, n='se hunden'); toc(cap(frota(), tarde(golpazo(210) * .5, .07)), BARa - .03, -12, n='las manos a la gorra')
 pon(barrido(.18, 400, 3000), TIRa - .02, -14, .2); toc(cap(caja(), tarde(arrastra(.25) * .5, .02)), TIRa + .06, -6, .5, n='la caja de la derecha vuelca')
 toc(cap(bota(120), golpazo(150) * .6), BASa + .16, -6, n='pisotón'); toc(cap(bota(108), golpazo(135) * .6), BASa + .39, -8, n='y otro')
-for k, K in enumerate(v('ROZ2_a', [])): pasa(K, (-7, -6, -5, -6, -3, -6)[k % 6], (170, 210, 180, 150, 205, 160, 230)[k % 7], n=f'botella enorme por la bodega {k + 1}')
+for k, K in enumerate(v('ROZ2_a', [])): pasa(K, (-7, -6, -5, -6, -3, -6)[k % 6], (210, 180, 150, 205, 160, 230)[k % 6], n=f'botella enorme por la bodega {k + 1}')
 pon(zambullida(.50, .45), F2a - .02, -4, n='latigazo de cámara'); toc(cap(caja(), tarde(caja() * .8, .035)), F2a + .24 + .14, -11, -.4, n='botan las cajas'); cristalitos([(F2a + .12 + R(0, .42), R(.2, 1), R(-.8, .8)) for _ in range(14)], -8, n='botellas por el aire, dentro')
 # --- 9,5 → 14: el basurero
 for k, t in enumerate(v('BAC_a', [9.58, 10.02, 10.87, 11.42, 12.36, 12.91])): bache(t, (-6, -8, -2, -12, -11, -9)[k % 6], n='' if k else 'la bomba bota en cada bache')
@@ -289,10 +289,10 @@ if not os.environ.get('SINVOZ'):
         g = np.minimum(1, np.minimum(TE * g_(-db) / rms(X, v), TB * g_(-db + 1) / rms(vb(X), v))); g = np.where(TE > 8, 1 if tapa is None else np.minimum(1, nivel * g_(tapa) / rms(X, .12)), g); g = g if libre is None else np.where(libre, 1, g); return al(np.clip(suave(ven(g, 8, 4, np.min), .06, .008), 0, 1))
     tras = tq > f_(11, 'BUM') + .2; L = filt(BOM, None, 150); D = BOM - L; BOM = L * al(1 - .55 * hs) + D * aparta(D, 12, libre=(tq > BUM - .01) & (tq < BUM + .050))      # la explosión: el chasquido entra 60 ms antes que la voz; mientras dice «¡BUM!» se apartan los medios y queda el golpe grave
     BOM *= aparta(BOM, 15.5, libre=~tras)      # en «Justo en la puerta» se aparta entera
-    FX = FX * aparta(FX, np.where(tq < T1Ca, 16.5, 15.), .25, tapa=1); dP = np.full(M, 14.)      # lo que se aparta cada golpe corto: los clincs son el chiste y su tono agudo no tapa la voz
+    FX = FX * aparta(FX, np.where(tq < T1Ca, 20., 15.), .25, tapa=1); dP = np.full(M, 14.)      # lo que se aparta cada golpe corto: los clincs son el chiste y su tono agudo no tapa la voz
     for c_, T_ in [(q[0], q[3]) for q in CAEb]: dP[(tq > c_ - .05) & (tq < c_ + sum(T_))] = 10
     dP[(tq > CLIb - .05) & (tq < CLIb + sum(T1B) + .15)] = 6
-    dP[tq < T1Ca] = 12.6; dP[(tq > L1 - .05) & (tq < TW)] = 7; dP[(tq > CLA - .05) & (tq < CLA + .16)] = 5; dP[(tq > BOMc - .15) & (tq < BOMc + .4)] = 16; dP[(tq > SA1) & (tq < T2Ba + .3)] = 10; dP[(tq > BU2 - .02) & (tq < C2)] = 10; dP[(tq > HAS) & (tq < HAS + .2)] = 13      # los fius del gancho, la gota, el fogonazo y la primera luz
+    dP[tq < T1Ca] = 9.8; dP[(tq > w(1, 'al') - .05) & (tq < f_(1, 'al') + .03)] = 12.8; dP[(tq > L1 - .05) & (tq < TW)] = 7; dP[(tq > CLA - .05) & (tq < CLA + .16)] = 5; dP[(tq > BOMc - .15) & (tq < BOMc + .4)] = 16; dP[(tq > SA1) & (tq < T2Ba + .3)] = 10; dP[(tq > BU2 - .02) & (tq < C2)] = 10; dP[(tq > HAS) & (tq < HAS + .2)] = 13      # los fius del gancho, la gota, el fogonazo y la primera luz
     PUN = PUN * aparta(PUN, dP, .36, tapa=3); dS = np.full(M, 12.); dS[(tq > T1Ca) & (tq < BOCA + .02)] = 10; dS[(tq > OTRa + .28) & (tq < OTRa + .60)] = 3; SOP = SOP * aparta(SOP, dS, .12, tapa=-1)      # el gallo asoma en cuanto se apaga «otra»      # los golpes cortos se miden con ventana larga: asoman un instante sin tapar la palabra
     CAMA = MUS + AMB; c_ = aparta(CAMA, 15, .50); MUS, AMB = MUS * c_, AMB * c_
 else: VOZ = np.zeros((N, 2))
